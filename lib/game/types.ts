@@ -17,6 +17,8 @@ export interface Building {
   rotation: Rotation
   /** Housing upgrade level 1-3 for houses; 1 for everything else. */
   level: number
+  /** Target level while an upgrade timer runs; undefined when not upgrading. */
+  pendingLevel?: number
   status: BuildingStatus
   /** When construction/upgrade finishes. null once complete. */
   endsAt: number | null
@@ -124,6 +126,8 @@ export interface PlacementError {
     | "storage_full"
     | "not_found"
     | "already_settled"
+    | "limit_reached"
+    | "invalid_state"
   message: string
 }
 

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, type FormEvent } from "react"
-import MayorsDashboard from "./mayors-dashboard"
+import GameApp from "./game-app"
 import { clearSession, getSession, loadCity, login, setSession, signup } from "@/lib/accounts"
 import { Building2, Lock, UserPlus } from "lucide-react"
 
@@ -23,7 +23,7 @@ export default function AccountGate() {
 
   if (username) {
     return (
-      <MayorsDashboard
+      <GameApp
         key={username}
         username={username}
         initialCity={loadCity(username)}

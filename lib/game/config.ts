@@ -81,6 +81,10 @@ export interface BuildingDef {
   service?: { kind: string; radius: number }
   // pollution emitted (penalizes nearby houses)
   pollution?: number
+  // extra warehouse capacity granted per building (storage category)
+  storageCapacity?: number
+  // pre-placed, not buildable from the catalog (e.g. City Hall)
+  fixed?: boolean
 }
 
 export const BUILDINGS: readonly BuildingDef[] = [
@@ -287,6 +291,19 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 600, planks: 30 },
     buildSeconds: 480,
     unlockLevel: 3,
+    storageCapacity: 100, // +100 storage per resource per Warehouse
+  },
+  {
+    id: "city_hall",
+    name: "City Hall",
+    category: "service",
+    width: 2,
+    height: 2,
+    cost: {},
+    buildSeconds: 0,
+    unlockLevel: 1,
+    fixed: true,
+    jobs: 8,
   },
 ] as const
 

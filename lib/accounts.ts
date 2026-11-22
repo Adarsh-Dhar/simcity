@@ -1,16 +1,16 @@
-import { initialCityObjects, type CityObject } from "./city-model"
+import { createInitialCity } from "./game/engine"
+import type { CityState } from "./game/types"
 
 // Client-side account store. Accounts and city saves live in localStorage —
 // this is a local demo, not a secure backend. Passwords are stored as a
 // salted FNV-1a hash so they aren't plaintext, but treat this as cosmetic.
+// The spec calls for server-side authoritative state; this stands in for it.
 
-const ACCOUNTS_KEY = "mayors-network:accounts:v1"
+const ACCOUNTS_KEY = "mayors-network:accounts:v2"
 const SESSION_KEY = "mayors-network:session:v1"
 
 export interface SavedCity {
-  objects: CityObject[]
-  coins: number
-  taxRate: number
+  city: CityState
 }
 
 export interface AccountRecord {
@@ -22,8 +22,13 @@ export interface AccountRecord {
 
 type AccountStore = Record<string, AccountRecord>
 
-function defaultCity(): SavedCity {
-  return { objects: initialCityObjects(), coins: 24800, taxRate: 8 }
+function defaultCity(username: string): SavedCity {
+  return { city: createInitialCity(`city-${username}`) }
+}
+
+function isCityState(value: unknown): value is CityState {
+  const v = value as CityState | null
+  return Boolean(v && typeof v === "object" && Array.isArray(v.buildings) && typeof v.inventory === "object" && typeof v.lastSettledAt === "number")
 }
 
 // Seeds the store with the original demo account on first run.
@@ -33,7 +38,7 @@ function seedStore(): AccountStore {
     username: "demo_account",
     passwordHash: hashPassword("demo_account", "demo"),
     createdAt: Date.now(),
-    city: defaultCity(),
+    city: defaultCity("demo_account"),
   }
   return store
 }
@@ -47,7 +52,12 @@ export function getAccounts(): AccountStore {
       window.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(seeded))
       return seeded
     }
-    return JSON.parse(raw) as AccountStore
+    const parsed = JSON.parse(raw) as AccountStore
+    // v1 saves used a different shape ({objects, coins, taxRate}); drop them.
+    for (const record of Object.values(parsed)) {
+      if (record.city && !isCityState(record.city.city)) record.city = null
+    }
+    return parsed
   } catch {
     return {}
   }
@@ -83,7 +93,7 @@ export function signup(username: string, password: string): AuthResult {
   if (password.length < 4) return { ok: false, error: "Password must be at least 4 characters." }
   const store = getAccounts()
   if (store[name]) return { ok: false, error: "That username is already taken." }
-  store[name] = { username: name, passwordHash: hashPassword(name, password), createdAt: Date.now(), city: defaultCity() }
+  store[name] = { username: name, passwordHash: hashPassword(name, password), createdAt: Date.now(), city: defaultCity(name) }
   writeAccounts(store)
   return { ok: true }
 }
@@ -99,7 +109,8 @@ export function login(username: string, password: string): AuthResult {
 
 export function loadCity(username: string): SavedCity {
   const record = getAccounts()[username]
-  return record?.city ?? defaultCity()
+  if (record?.city && isCityState(record.city.city)) return record.city
+  return defaultCity(username)
 }
 
 export function saveCity(username: string, city: SavedCity) {
