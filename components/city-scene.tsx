@@ -1,166 +1,299 @@
 "use client"
 
-import { Canvas } from "@react-three/fiber"
-import { ContactShadows, Environment, OrbitControls, OrthographicCamera } from "@react-three/drei"
-import { Component, type ReactNode, useEffect, useMemo, useState } from "react"
+import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber"
+import { ContactShadows, Environment, OrbitControls, PerspectiveCamera } from "@react-three/drei"
+import * as THREE from "three"
+import { Component, type ReactNode, useEffect, useMemo, useRef, useState } from "react"
+import { catalogByKind, expansionZones, isRoadKind, isTileLocked, MAP_HEIGHT, MAP_WIDTH, sectionAt, zoneCenter, type BuildingKind, type CityObject, type Overlay, type RoadKind, type Tool } from "@/lib/city-model"
 
-type CityObject = { id: number; kind: "cottage" | "house" | "apartments" | "farm" | "park" | "road" | "tree" | "shop"; x: number; y: number; name: string; level: number }
-type Tool = "select" | "build" | "road" | "move" | "demolish"
-type Props = { objects: CityObject[]; tool: Tool; chosen: CityObject["kind"]; selected: number | null; rotation: number; zoom: number; onTileClick: (x: number, y: number) => void; onTilePointerDown: (x: number, y: number) => void; onTilePointerEnter: (x: number, y: number) => void; onTilePointerUp: (x: number, y: number) => void }
+const GRID_OFFSET_X = (MAP_WIDTH - 1) / 2
+const GRID_OFFSET_Z = (MAP_HEIGHT - 1) / 2
 
-const palette = {
-  plaster: "#f4d69b", cream: "#fff0cc", timber: "#9a6042", redRoof: "#c75d4f", blueRoof: "#527fa4", mint: "#d8e8d1", glass: "#a8dce3", gold: "#dfb657", brick: "#ba7157", green: "#68a96d", darkGreen: "#367954", grass: "#a9d88e", road: "#9ba9a7",
+type Props = { objects: CityObject[]; tool: Tool; chosen: BuildingKind; selected: number | null; rotation: number; zoom: number; overlay: Overlay; cityLevel: number; onTileClick: (x: number, y: number) => void; onTilePointerDown: (x: number, y: number) => void; onTilePointerEnter: (x: number, y: number) => void; onTilePointerUp: (x: number, y: number) => void }
+
+const palette: Record<string, string> = {
+  peach: "#f1b183", mint: "#9fd8b4", blue: "#8fb7df", gold: "#e6c878", violet: "#9b8bd1", teal: "#6fb7bd", slate: "#7f8b96", green: "#6f8f5f", cyan: "#62b8c9", charcoal: "#59616b", sun: "#e4b95f", nuclear: "#8fd0c2", aqua: "#6fb7d8", indigo: "#7f8fd0", brown: "#9b7654", emerald: "#62b983", red: "#d8736a", navy: "#5f7190", rose: "#d78b96", orange: "#df9a58", purple: "#9b78c9", magenta: "#c9789b", sand: "#d9c48a", crimson: "#b94f63", ocean: "#5fa8c9", lavender: "#a98fc9", sky: "#79b8df", forest: "#5f9a63", earth: "#a98a67", amber: "#d9a44f", steel: "#8d99a5",
 }
 
-function Box({ position, size, color, castShadow = true, material = {} }: { position: [number, number, number]; size: [number, number, number]; color: string; castShadow?: boolean; material?: { roughness?: number; metalness?: number } }) {
-  return <mesh position={position} castShadow={castShadow} receiveShadow><boxGeometry args={size}/><meshStandardMaterial color={color} roughness={material.roughness ?? 0.88} metalness={material.metalness ?? 0}/></mesh>
-}
-
-function Window({ position, color = "#9bd9e7", size = [0.17, 0.19, 0.035] as [number, number, number] }: { position: [number, number, number]; color?: string; size?: [number, number, number] }) {
-  return <group position={position}><Box position={[0, 0, 0]} size={[size[0] + 0.055, size[1] + 0.055, size[2] + 0.02]} color="#fff0ca" castShadow={false}/><Box position={[0, 0, size[2] / 2 + 0.013]} size={size} color={color} castShadow={false}/><Box position={[0, 0, size[2] / 2 + 0.033]} size={[0.018, size[1], 0.009]} color="#fff2ce" castShadow={false}/><Box position={[0, 0, size[2] / 2 + 0.034]} size={[size[0], 0.018, 0.009]} color="#fff2ce" castShadow={false}/></group>
-}
-
-function Roof({ position, color, size = 0.57 }: { position: [number, number, number]; color: string; size?: number }) {
-  return <mesh position={position} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[size, size * 0.72, 4]}/><meshStandardMaterial color={color} flatShading roughness={0.82}/></mesh>
+function Box({ position, size, color, castShadow = true }: { position: [number, number, number]; size: [number, number, number]; color: string; castShadow?: boolean }) {
+  return <mesh position={position} castShadow={castShadow} receiveShadow><boxGeometry args={size}/><meshStandardMaterial color={color} roughness={0.9} metalness={0.05}/></mesh>
 }
 
 function Tree({ position, scale = 1, pine = false }: { position: [number, number, number]; scale?: number; pine?: boolean }) {
   return <group position={position} scale={scale}><mesh position={[0, 0.24, 0]} castShadow><cylinderGeometry args={[0.075, 0.1, 0.5, 6]}/><meshStandardMaterial color="#896043"/></mesh>{pine ? <><mesh position={[0, 0.69, 0]} castShadow><coneGeometry args={[0.36, 0.65, 7]}/><meshStandardMaterial color="#347d57" flatShading/></mesh><mesh position={[0, 1.02, 0]} castShadow><coneGeometry args={[0.27, 0.56, 7]}/><meshStandardMaterial color="#469466" flatShading/></mesh></> : <><mesh position={[0, 0.72, 0]} castShadow><icosahedronGeometry args={[0.39, 1]}/><meshStandardMaterial color="#5da86c" flatShading/></mesh><mesh position={[-0.15, 0.89, 0.08]} castShadow><icosahedronGeometry args={[0.25, 1]}/><meshStandardMaterial color="#86c979" flatShading/></mesh><mesh position={[0.19, 0.63, 0.1]} castShadow><icosahedronGeometry args={[0.25, 1]}/><meshStandardMaterial color="#3f925c" flatShading/></mesh></>}</group>
 }
 
-function Cottage({ level }: { level: number }) {
-  if (level >= 4) {
-    const floors = Math.min(level - 2, 11)
-    const floorHeight = 0.27
-    const towerHeight = floors * floorHeight
-    const towerColor = level >= 10 ? "#8eb8c5" : "#e5d3b0"
-    return <group>
-      <Box position={[0, 0.16, 0]} size={[0.94, 0.32, 0.82]} color="#c9aa78"/>
-      <Box position={[0, 0.32 + towerHeight / 2, 0]} size={[0.76, towerHeight, 0.7]} color={towerColor}/>
-      {Array.from({ length: floors }, (_, floor) => <group key={floor}>
-        {[-0.24, 0, 0.24].map((x) => <Window key={x} position={[x, 0.32 + floor * floorHeight + 0.15, 0.365]} size={[0.11, 0.13, 0.025]} color={floor % 3 === 0 ? "#f4d47d" : "#a8dce3"}/>) }
-        <Box position={[0, 0.32 + (floor + 1) * floorHeight, 0.36]} size={[0.78, 0.025, 0.035]} color="#f3e6cb" castShadow={false}/>
-      </group>)}
-      <Box position={[0, 0.32 + towerHeight + 0.1, 0]} size={[0.9, 0.16, 0.82]} color={level >= 10 ? "#536f83" : "#8e5960"}/>
-      {level >= 10 && <><Box position={[0, 0.32 + towerHeight + 0.25, 0]} size={[0.36, 0.16, 0.35]} color="#748e99"/><Box position={[0, 0.32 + towerHeight + 0.42, 0]} size={[0.035, 0.2, 0.035]} color="#d8b85b"/></>}
-      <Box position={[0, 0.31, 0.39]} size={[0.16, 0.34, 0.06]} color={palette.timber}/>
-      <Box position={[0, 0.1, 0.56]} size={[0.54, 0.08, 0.28]} color="#cfb27e"/>
-    </group>
+function Road({ kind }: { kind: RoadKind }) {
+  const color = kind === "highway" ? "#46566b" : kind === "dirt-road" ? "#a98a67" : "#8d99a5"
+  const stripe = kind === "highway" ? "#f2d57c" : "#eaddaa"
+  return <group><Box position={[0, 0.09, 0]} size={[0.98, 0.14, 0.98]} color={color}/><Box position={[0, 0.166, 0]} size={[kind === "highway" ? 0.88 : 0.07, 0.01, 0.97]} color={stripe} castShadow={false}/>{kind === "highway" && <Box position={[0, 0.166, 0]} size={[0.07, 0.01, 0.97]} color={stripe} castShadow={false}/>}</group>
+}
+
+function GenericBuilding({ object }: { object: CityObject }) {
+  const design = catalogByKind.get(object.kind)
+  const color = palette[design?.color ?? "blue"] ?? "#8fb7df"
+  const height = object.kind.includes("high") || object.kind.includes("tower") || object.kind === "eiffel-tower" ? 1.25 + object.level * 0.08 : object.kind.includes("plant") || object.kind.includes("station") || object.kind === "airport" || object.kind === "stadium" ? 0.68 : 0.48 + object.level * 0.05
+  const windowed = !["farm", "tree", "solar-farm", "stadium", "eiffel-tower", "terrain", "traffic-light"].includes(object.kind)
+  const winY = height * 0.52 + 0.06
+  const winH = Math.max(0.14, height * 0.4)
+  return <group>
+    <Box position={[0, height / 2 + 0.06, 0]} size={[0.78, height, 0.72]} color={color}/>
+    <Box position={[0, height + 0.12, 0]} size={[0.88, 0.12, 0.82]} color="#f0e5cf" castShadow={false}/>
+    {windowed && <>
+      <Box position={[0, winY, 0.362]} size={[0.56, winH, 0.012]} color="#d9ecf9" castShadow={false}/>
+      <Box position={[0, winY, -0.362]} size={[0.56, winH, 0.012]} color="#bfdcf0" castShadow={false}/>
+      <Box position={[0.392, winY, 0]} size={[0.012, winH, 0.48]} color="#cfe5f4" castShadow={false}/>
+      <Box position={[-0.392, winY, 0]} size={[0.012, winH, 0.48]} color="#cfe5f4" castShadow={false}/>
+    </>}
+    {object.kind === "eiffel-tower" && <mesh position={[0, height + 0.45, 0]} castShadow><coneGeometry args={[0.18, 0.8, 4]}/><meshStandardMaterial color="#c98f63" flatShading/></mesh>}
+    {object.kind === "stadium" && <mesh position={[0, height + 0.18, 0]} castShadow><cylinderGeometry args={[0.5, 0.58, 0.22, 18]}/><meshStandardMaterial color="#f0e5cf"/></mesh>}
+    {object.kind === "solar-farm" && <group>{[-0.24, 0, 0.24].map((x) => <Box key={x} position={[x, 0.28, 0]} size={[0.38, 0.05, 0.5]} color="#284b73" castShadow={false}/>)}</group>}
+    {object.kind === "tree" && <Tree position={[0, 0, 0]} scale={0.9} pine={object.name.toLowerCase().includes("pine")}/>} 
+    {object.kind === "farm" && <><Box position={[-0.15, 0.2, 0.15]} size={[0.45, 0.32, 0.3]} color="#b95e49"/><Box position={[0.25, 0.16, -0.1]} size={[0.3, 0.22, 0.24]} color="#ded5a4"/></>}
+    {object.kind === "park" || object.kind === "playground" || object.kind === "library" || object.kind === "museum" ? <Tree position={[-0.2, 0.1, -0.18]} scale={0.55}/> : null}
+  </group>
+}
+
+function TerrainFeature() {
+  return <group><mesh position={[0, 0.12, 0]} castShadow><cylinderGeometry args={[0.34, 0.44, 0.24, 10]} /><meshStandardMaterial color="#8fbf6f" roughness={1} /></mesh><mesh position={[0, 0.34, 0]} castShadow><coneGeometry args={[0.24, 0.34, 8]} /><meshStandardMaterial color="#6f9a58" flatShading /></mesh><Tree position={[0.18, 0.1, 0.08]} scale={0.45} /></group>
+}
+
+function PlacedBuilding({ object, selected, onClick, onPointerDown, onPointerUp }: { object: CityObject; objects: CityObject[]; selected: boolean; onClick: () => void; onPointerDown: () => void; onPointerUp: () => void }) {
+  const kind = object.kind
+  return <group position={[object.x - GRID_OFFSET_X, 0.13, object.y - GRID_OFFSET_Z]} onPointerDown={(event) => { event.stopPropagation(); onPointerDown() }} onPointerUp={(event) => { event.stopPropagation(); onPointerUp() }} onClick={(event) => { event.stopPropagation(); onClick() }} onPointerOver={() => { document.body.style.cursor = "grab" }} onPointerOut={() => { document.body.style.cursor = "default" }}>
+    {selected && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}><ringGeometry args={[0.48, 0.54, 32]} /><meshBasicMaterial color="#ffe37e" /></mesh>}
+    {isRoadKind(kind) ? <Road kind={kind} /> : kind === "terrain" ? <TerrainFeature /> : <GenericBuilding object={object} />}
+    {!isRoadKind(kind) && kind !== "tree" && kind !== "terrain" && <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><circleGeometry args={[0.42, 24]} /><meshBasicMaterial color={selected ? "#ffe889" : "#4e735244"} transparent opacity={selected ? 0.32 : 0.16} /></mesh>}
+  </group>
+}
+
+const coverageServices: Partial<Record<Overlay, string>> = { fire: "fire", crime: "police", health: "health", education: "education" }
+
+type OverlayTile = { x: number; y: number; color: string }
+
+function overlayObjectColor(object: CityObject, overlay: Overlay): string | null {
+  const kind = object.kind
+  switch (overlay) {
+    case "power": return object.service === "power" ? "#ffd166" : object.powerUse > 0 ? "#8fb7df" : null
+    case "water": return object.service === "water" ? "#6fb7d8" : object.service === "sewage" ? "#7f8fd0" : object.waterUse > 0 ? "#9fd8ff" : null
+    case "garbage": return object.service === "waste" ? "#62b983" : object.population + object.jobs > 0 ? "#d9a44f" : null
+    case "pollution": return kind.includes("dirty") || kind.includes("coal") || kind === "landfill" ? "#e07856" : kind.includes("solar") || kind === "recycling-center" || kind === "tree" || kind === "park" ? "#8fd0a0" : null
+    case "crime": return object.service === "police" ? "#7ed3a5" : object.service === "parks" || object.service === "health" || object.service === "education" ? "#9fd8b4" : isRoadKind(kind) || kind.includes("industrial") ? "#e07856" : null
+    case "traffic": return kind === "highway" ? "#46566b" : kind === "dirt-road" ? "#a98a67" : isRoadKind(kind) ? "#8d99a5" : kind === "traffic-light" ? "#d9a44f" : kind === "rail-station" || kind === "airport" || kind === "bus-depot" ? "#6f8f5f" : null
+    case "land": return object.service === "parks" || kind === "tree" || kind === "terrain" || kind === "playground" ? "#8fd0a0" : kind === "city-hall" || kind === "eiffel-tower" || kind === "stadium" || kind === "museum" ? "#c9a0dc" : kind.startsWith("residential") ? "#f1d38a" : kind.startsWith("commercial") ? "#e6c878" : null
+    case "zones": return kind.startsWith("residential") ? "#f1b183" : kind.startsWith("commercial") ? "#e6c878" : kind.startsWith("industrial") || kind === "farm" ? "#7f8b96" : kind === "tree" || kind === "terrain" || kind === "park" || kind === "playground" ? "#5f9a63" : kind === "coal-plant" || kind === "solar-farm" || kind === "nuclear-plant" ? "#ffd166" : kind === "water-tower" || kind === "pump-station" ? "#6fb7d8" : kind === "sewage-plant" ? "#7f8fd0" : kind === "landfill" || kind === "recycling-center" ? "#9b7654" : kind === "fire-station" || kind === "police-station" || kind === "hospital" || kind === "school" || kind === "university" || kind === "library" || kind === "museum" || kind === "city-hall" || kind === "stadium" || kind === "aquarium" || kind === "theatre" || kind === "eiffel-tower" ? "#9b8bd1" : isRoadKind(kind) || kind === "rail-station" || kind === "airport" || kind === "bus-depot" || kind === "traffic-light" ? "#8d99a5" : null
+    case "noise": return kind === "industrial-dirty" || kind === "coal-plant" || isRoadKind(kind) ? "#e07856" : kind === "tree" || kind === "terrain" || kind === "park" || kind === "playground" ? "#8fd0a0" : null
+    case "density": { const load = object.population + object.jobs; return load <= 0 ? null : load < 25 ? "#d9f0d0" : load < 55 ? "#e6c878" : "#e07856" }
+    case "happiness": return object.operating === false ? "#e07856" : object.happiness >= 70 ? "#8fd0a0" : object.happiness >= 45 ? "#e6c878" : "#e07856"
+    default: return null
   }
-  const footprint = level >= 3 ? 0.84 : level === 2 ? 0.77 : 0.68
-  return <group>
-    <Box position={[0, 0.29, 0]} size={[footprint, 0.58, 0.68]} color={level === 3 ? "#e8c982" : palette.plaster}/>
-    {level >= 2 && <Box position={[-0.42, 0.2, 0.03]} size={[0.25, 0.39, 0.54]} color="#e7c58a"/>}
-    <Roof position={[0, 0.79, 0]} color={level >= 3 ? "#8e5960" : palette.redRoof} size={level >= 2 ? 0.61 : 0.55}/>
-    <Window position={[-0.18, 0.35, 0.35]}/><Window position={[0.17, 0.35, 0.35]}/>
-    <Box position={[0.015, 0.2, 0.364]} size={[0.14, 0.38, 0.055]} color={palette.timber}/>
-    <Box position={[0.22, 0.91, -0.14]} size={[0.11, 0.34, 0.12]} color="#b46b50"/>
-    {level >= 2 && <><Box position={[0, 0.05, 0.55]} size={[0.44, 0.08, 0.32]} color="#cfb27e"/><Box position={[-0.16, 0.12, 0.66]} size={[0.05, 0.15, 0.045]} color="#926b49"/><Box position={[0.16, 0.12, 0.66]} size={[0.05, 0.15, 0.045]} color="#926b49"/></>}
-    {level >= 3 && <><Roof position={[0.17, 0.93, 0.01]} color="#b96a61" size={0.2}/><Box position={[-0.48, 0.07, -0.02]} size={[0.22, 0.12, 0.16]} color="#dfbf7b"/></>}
+}
+
+function baseTileColor(x: number, y: number, cityLevel: number): string {
+  if (isTileLocked(x, y, cityLevel)) return "#77836c"
+  const section = sectionAt(x, y)
+  if (section) return (x + y) % 2 === 0 ? section.color : section.alt
+  return (x + y) % 2 === 0 ? "#a6d78d" : "#9fd184"
+}
+
+function buildTileGeometry(cityLevel: number): THREE.BufferGeometry {
+  const tileCount = MAP_WIDTH * MAP_HEIGHT
+  const positions = new Float32Array(tileCount * 4 * 3)
+  const colors = new Float32Array(tileCount * 4 * 3)
+  const index = new Uint32Array(tileCount * 6)
+  const color = new THREE.Color()
+  const half = 0.47
+  const y = 0.16
+  let v = 0
+  let ii = 0
+  for (let ty = 0; ty < MAP_HEIGHT; ty++) {
+    for (let tx = 0; tx < MAP_WIDTH; tx++) {
+      const cx = tx - GRID_OFFSET_X
+      const cz = ty - GRID_OFFSET_Z
+      const corners: [number, number][] = [[cx - half, cz - half], [cx + half, cz - half], [cx + half, cz + half], [cx - half, cz + half]]
+      color.set(baseTileColor(tx, ty, cityLevel))
+      for (const [px, pz] of corners) {
+        positions[v * 3] = px
+        positions[v * 3 + 1] = y
+        positions[v * 3 + 2] = pz
+        colors[v * 3] = color.r
+        colors[v * 3 + 1] = color.g
+        colors[v * 3 + 2] = color.b
+        v++
+      }
+      index[ii++] = v - 4
+      index[ii++] = v - 2
+      index[ii++] = v - 3
+      index[ii++] = v - 4
+      index[ii++] = v - 1
+      index[ii++] = v - 2
+    }
+  }
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3))
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3))
+  geometry.setIndex(new THREE.Uint32BufferAttribute(index, 1))
+  return geometry
+}
+
+function computeOverlayTiles(objects: CityObject[], objectAt: Map<string, CityObject>, overlay: Overlay): OverlayTile[] {
+  if (!overlay) return []
+  const tiles: OverlayTile[] = []
+  const service = coverageServices[overlay]
+  if (service) {
+    const servers = objects.filter((object) => object.service === service && object.operating !== false)
+    for (let y = 0; y < MAP_HEIGHT; y++) {
+      for (let x = 0; x < MAP_WIDTH; x++) {
+        const covered = servers.some((object) => Math.hypot(object.x - x, object.y - y) <= (object.coverage || 3) + 0.6)
+        tiles.push({ x, y, color: covered ? "#7ed3a5" : "#f0a58f" })
+      }
+    }
+    return tiles
+  }
+  for (let y = 0; y < MAP_HEIGHT; y++) {
+    for (let x = 0; x < MAP_WIDTH; x++) {
+      const object = objectAt.get(`${x}:${y}`)
+      if (!object) continue
+      const color = overlayObjectColor(object, overlay)
+      if (color) tiles.push({ x, y, color })
+    }
+  }
+  return tiles
+}
+
+function buildOverlayMesh(tiles: OverlayTile[]): THREE.InstancedMesh | null {
+  if (!tiles.length) return null
+  const geometry = new THREE.PlaneGeometry(0.94, 0.94)
+  const material = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.4, depthWrite: false })
+  const mesh = new THREE.InstancedMesh(geometry, material, tiles.length)
+  const matrix = new THREE.Matrix4()
+  const position = new THREE.Vector3()
+  const quaternion = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
+  const scale = new THREE.Vector3(1, 1, 1)
+  const tint = new THREE.Color()
+  tiles.forEach((tile, index) => {
+    position.set(tile.x - GRID_OFFSET_X, 0.18, tile.y - GRID_OFFSET_Z)
+    matrix.compose(position, quaternion, scale)
+    mesh.setMatrixAt(index, matrix)
+    mesh.setColorAt(index, tint.set(tile.color))
+  })
+  mesh.instanceMatrix.needsUpdate = true
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+  mesh.frustumCulled = false
+  return mesh
+}
+
+function CameraZoomRig({ zoom }: { zoom: number }) {
+  const camera = useThree((state) => state.camera)
+  useEffect(() => {
+    const perspective = camera as { zoom: number; updateProjectionMatrix: () => void }
+    perspective.zoom = zoom
+    perspective.updateProjectionMatrix()
+  }, [camera, zoom])
+  return null
+}
+
+function LockMark({ position }: { position: [number, number, number] }) {
+  return <group position={position}>
+    <mesh position={[0, 0.17, 0]} castShadow><boxGeometry args={[0.2, 0.15, 0.07]} /><meshStandardMaterial color="#46543f" roughness={0.9} /></mesh>
+    <mesh position={[0, 0.26, 0]} castShadow><torusGeometry args={[0.055, 0.014, 8, 20]} /><meshStandardMaterial color="#46543f" roughness={0.9} /></mesh>
+    <mesh position={[0, 0.13, 0.045]}><boxGeometry args={[0.05, 0.07, 0.02]} /><meshStandardMaterial color="#dfe8d2" /></mesh>
   </group>
 }
 
-function FamilyHome({ level }: { level: number }) {
-  const floors = level === 1 ? 1 : level === 2 ? 2 : 3
-  return <group>
-    <Box position={[0, 0.27 + (floors - 1) * 0.3, 0]} size={[0.77, 0.54 + (floors - 1) * 0.6, 0.7]} color={level >= 3 ? "#d9e8d0" : "#dce6cd"}/>
-    {Array.from({length:floors},(_,floor)=><group key={floor}>{[-0.19,0.19].map((x)=><Window key={x} position={[x,0.33+floor*0.53,0.36]} color={level>=2&&floor===floors-1?"#e4c77a":"#a6d8e2"}/>)}</group>)}
-    <Roof position={[0, 0.63 + (floors - 1) * 0.54, 0]} color={level >= 3 ? "#536d87" : palette.blueRoof} size={0.62}/>
-    <Box position={[0, 0.2, 0.39]} size={[0.15, 0.37, 0.06]} color="#8c674e"/>
-    {level >= 2 && <><Box position={[0,0.59,0.43]} size={[0.9,0.055,0.12]} color="#f6edcc"/><Box position={[-0.38,0.49,0.49]} size={[0.045,0.2,0.045]} color="#7c8c7c"/><Box position={[0.38,0.49,0.49]} size={[0.045,0.2,0.045]} color="#7c8c7c"/></>}
-    {level >= 3 && <><Box position={[0.39,0.75,0]} size={[0.21,0.53,0.74]} color="#c9d9c8"/><Roof position={[0.39,1.07,0]} color="#6a798c" size={0.22}/><Box position={[-0.39,0.09,0]} size={[0.18,0.15,0.12]} color="#b1c875"/></>}
-  </group>
-}
+function World({ objects, tool, selected, rotation, zoom, overlay, cityLevel, onTileClick, onTilePointerDown, onTilePointerEnter, onTilePointerUp }: Props) {
+  const groupRef = useRef<THREE.Group>(null)
+  const lastTileRef = useRef<{ x: number; y: number } | null>(null)
+  const lastEnterRef = useRef<{ x: number; y: number } | null>(null)
+  const [hoverTile, setHoverTile] = useState<{ x: number; y: number } | null>(null)
+  const lockedZones = useMemo(() => expansionZones.filter((zone) => cityLevel < zone.unlockLevel), [cityLevel])
+  const objectAt = useMemo(() => {
+    const map = new Map<string, CityObject>()
+    for (const object of objects) map.set(`${object.x}:${object.y}`, object)
+    return map
+  }, [objects])
+  const tileGeometry = useMemo(() => buildTileGeometry(cityLevel), [cityLevel])
+  useEffect(() => () => tileGeometry.dispose(), [tileGeometry])
+  const overlayTiles = useMemo(() => computeOverlayTiles(objects, objectAt, overlay), [objects, objectAt, overlay])
+  const overlayMesh = useMemo(() => buildOverlayMesh(overlayTiles), [overlayTiles])
+  useEffect(() => () => {
+    if (!overlayMesh) return
+    overlayMesh.dispose()
+    overlayMesh.geometry.dispose()
+    ;(overlayMesh.material as THREE.Material).dispose()
+  }, [overlayMesh])
 
-function Apartments({ level }: { level: number }) {
-  const floors = 2 + level * 2
-  const height = floors * 0.29
-  return <group>
-    <Box position={[0,height/2+0.05,0]} size={[0.86,height,0.72]} color={level===1?"#94bdc8":level===2?"#83aec2":"#d3d5c8"}/>
-    {Array.from({length:floors},(_,floor)=><group key={floor}>{[-0.27,0,0.27].map((x)=><Window key={x} position={[x,0.22+floor*0.29,0.375]} size={[0.14,0.17,0.025]} color={level>=2&&floor%2===0?"#efd58a":"#b9e5e7"}/>)}</group>)}
-    <Box position={[0,height+0.11,0]} size={[0.92,0.12,0.78]} color={level>=3?"#e8e1cf":"#758e9b"}/>
-    {level>=2&&Array.from({length:floors-1},(_,floor)=><Box key={floor} position={[0,0.29+floor*0.29,0.43]} size={[0.92,0.035,0.12]} color="#e8e1cf"/>)}
-    {level>=3&&<><Box position={[-0.35,height+0.3,0]} size={[0.14,0.48,0.15]} color="#b8c5bd"/><Box position={[0.35,height+0.23,0]} size={[0.14,0.34,0.15]} color="#b8c5bd"/></>}
-  </group>
-}
+  const tileFromPoint = (point: THREE.Vector3) => {
+    const group = groupRef.current
+    if (!group) return null
+    const local = group.worldToLocal(point.clone())
+    const x = Math.round(local.x + GRID_OFFSET_X)
+    const y = Math.round(local.z + GRID_OFFSET_Z)
+    return x >= 0 && y >= 0 && x < MAP_WIDTH && y < MAP_HEIGHT ? { x, y } : null
+  }
 
-function Farm({ level }: { level: number }) {
-  return <group>
-    <Box position={[-0.14,0.28,0]} size={[0.66,0.55,0.62]} color={level>=3?"#c87345":"#b95e49"}/><Roof position={[-0.14,0.71,0]} color={level>=2?"#6e7654":"#894b45"} size={0.55}/>
-    <Box position={[-0.14,0.21,0.324]} size={[0.21,0.41,0.055]} color="#e7c78b"/><Box position={[-0.35,0.4,0.328]} size={[0.11,0.13,0.035]} color="#a4dce6"/>
-    <mesh position={[0.35,0.43,-0.02]} castShadow><cylinderGeometry args={[0.18,0.18,0.82,10]}/><meshStandardMaterial color="#ded5a4"/></mesh><mesh position={[0.35,0.85,-0.02]} castShadow><coneGeometry args={[0.2,0.13,10]}/><meshStandardMaterial color="#c7bb8e"/></mesh>
-    {level>=2&&<group position={[0.05,0,0.55]}><Box position={[0,0.24,0]} size={[0.54,0.46,0.42]} color="#add3b0"/><Box position={[0,0.5,0]} size={[0.58,0.055,0.46]} color="#d8e8cf"/><Box position={[0,0.23,0.22]} size={[0.48,0.32,0.025]} color="#9ed1d2"/></group>}
-    {level>=3&&<group position={[0.53,0,0.53]}><mesh position={[0,0.77,0]} castShadow><cylinderGeometry args={[0.025,0.025,0.8,6]}/><meshStandardMaterial color="#705b47"/></mesh>{[0,Math.PI/2,Math.PI,Math.PI*1.5].map((angle)=><Box key={angle} position={[Math.sin(angle)*0.28,0.84,Math.cos(angle)*0.28]} size={[0.08,0.04,0.58]} color="#f0e2b5"/>)}</group>}
-  </group>
-}
+  const handlePointerMove = (event: ThreeEvent<PointerEvent>) => {
+    const tile = tileFromPoint(event.point)
+    lastTileRef.current = tile
+    setHoverTile((previous) => (previous === null && tile === null) || (previous && tile && previous.x === tile.x && previous.y === tile.y) ? previous : tile)
+    if (tile && (!lastEnterRef.current || lastEnterRef.current.x !== tile.x || lastEnterRef.current.y !== tile.y)) {
+      lastEnterRef.current = tile
+      onTilePointerEnter(tile.x, tile.y)
+    }
+  }
 
-function Shop({ level }: { level: number }) {
-  const stories=level===1?1:level===2?2:3
-  const height=stories*0.34
-  return <group>
-    <Box position={[0,height/2+0.04,0]} size={[0.78,height,0.68]} color={level>=3?"#dfc98f":"#e7ca8b"}/>
-    <Box position={[0,0.1,0.37]} size={[0.72,0.12,0.08]} color="#9b6952"/>
-    <Box position={[0,0.26,0.425]} size={[0.53,0.13,0.045]} color={level>=2?"#558566":"#d97862"}/>
-    {Array.from({length:stories},(_,floor)=><group key={floor}><Window position={[-0.21,0.39+floor*0.34,0.35]} size={[0.16,0.17,0.03]}/><Window position={[0.21,0.39+floor*0.34,0.35]} size={[0.16,0.17,0.03]}/></group>)}
-    <Box position={[0,0.68,0.44]} size={[0.16,0.48,0.06]} color="#886149"/>
-    <Box position={[0,height+0.12,0]} size={[0.88,0.1,0.74]} color={level===1?"#cb6157":level===2?"#4f8872":"#547aa0"}/>
-    {level>=2&&<><Box position={[0,0.22,0.5]} size={[0.9,0.055,0.18]} color="#f0d884"/><Box position={[-0.39,0.1,0.53]} size={[0.035,0.21,0.035]} color="#947457"/><Box position={[0.39,0.1,0.53]} size={[0.035,0.21,0.035]} color="#947457"/></>}
-    {level>=3&&<><Box position={[0,height+0.3,0]} size={[0.62,0.22,0.52]} color="#f0e5cf"/><Box position={[0,height+0.43,0]} size={[0.28,0.08,0.28]} color="#b7d8d5"/></>}
-  </group>
-}
+  const handlePointerDown = (event: ThreeEvent<PointerEvent>) => {
+    const tile = tileFromPoint(event.point)
+    lastTileRef.current = tile
+    lastEnterRef.current = tile
+    if (tile) onTilePointerDown(tile.x, tile.y)
+  }
 
-function Park({ level }: { level: number }) {
-  return <group><Box position={[0,0.055,0]} size={[0.92,0.12,0.92]} color={level>=2?"#8dca7a":"#79bb70"}/><Tree position={[-0.22,0.11,-0.19]} scale={0.63}/><Tree position={[0.27,0.11,0.22]} scale={0.48}/><Box position={[0,0.13,0.11]} size={[0.13,0.045,0.63]} color="#dfcf9a"/>
-    <Box position={[0.02,0.17,0.47]} size={[0.3,0.055,0.08]} color="#916849"/><Box position={[-0.09,0.11,0.47]} size={[0.035,0.12,0.035]} color="#715c45"/><Box position={[0.13,0.11,0.47]} size={[0.035,0.12,0.035]} color="#715c45"/>
-    {level>=2&&<><mesh position={[0.03,0.3,-0.35]} castShadow><cylinderGeometry args={[0.13,0.17,0.24,8]}/><meshStandardMaterial color="#d2e8e4"/></mesh><mesh position={[0.03,0.43,-0.35]}><cylinderGeometry args={[0.11,0.11,0.035,12]}/><meshStandardMaterial color="#82cbd1"/></mesh></>}
-    {level>=3&&<><Tree position={[0.34,0.11,-0.23]} scale={0.38} pine/><Box position={[-0.34,0.17,0.22]} size={[0.12,0.05,0.12]} color="#efc763"/></>}
-  </group>
-}
+  const handlePointerUp = (event: ThreeEvent<PointerEvent>) => {
+    const tile = lastTileRef.current ?? tileFromPoint(event.point)
+    lastTileRef.current = null
+    lastEnterRef.current = null
+    if (tile) onTilePointerUp(tile.x, tile.y)
+  }
 
-function Road({ x, y, objects }: { x:number; y:number; objects:CityObject[] }) {
-  const east=objects.some((item)=>item.kind==="road"&&item.x===x+1&&item.y===y)
-  const west=objects.some((item)=>item.kind==="road"&&item.x===x-1&&item.y===y)
-  const north=objects.some((item)=>item.kind==="road"&&item.x===x&&item.y===y-1)
-  const south=objects.some((item)=>item.kind==="road"&&item.x===x&&item.y===y+1)
-  const horizontal=east||west
-  const vertical=north||south
-  return <group><Box position={[0,0.09,0]} size={[0.98,0.14,0.98]} color="#aebbb5"/><Box position={[0,0.166,0]} size={[horizontal?0.97:0.065,0.01,vertical?0.97:0.065]} color="#eaddaa" castShadow={false}/><Box position={[0,0.173,0]} size={[horizontal?0.16:0.035,0.012,vertical?0.16:0.035]} color="#f8efcb" castShadow={false}/></group>
-}
+  const handleClick = (event: ThreeEvent<MouseEvent>) => {
+    const tile = tileFromPoint(event.point)
+    if (tile) onTileClick(tile.x, tile.y)
+  }
 
-function PlacedBuilding({ object, objects, selected, onClick, onPointerDown, onPointerUp }: { object:CityObject; objects:CityObject[]; selected:boolean; onClick:()=>void; onPointerDown:()=>void; onPointerUp:()=>void }) {
-  return <group position={[object.x-4.5,0.13,object.y-4]} onPointerDown={(event)=>{event.stopPropagation();onPointerDown()}} onPointerUp={(event)=>{event.stopPropagation();onPointerUp()}} onClick={(event)=>{event.stopPropagation();onClick()}} onPointerOver={()=>{document.body.style.cursor="grab"}} onPointerOut={()=>{document.body.style.cursor="default"}}>
-    {selected&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,0.012,0]}><ringGeometry args={[0.48,0.54,32]}/><meshBasicMaterial color="#ffe37e"/></mesh>}
-    {object.kind==="road"?<Road x={object.x} y={object.y} objects={objects}/>:object.kind==="tree"?<Tree position={[0,0,0]} pine={object.name.toLowerCase().includes("pine")}/>:<group>{object.kind==="cottage"?<Cottage level={object.level}/>:object.kind==="house"?<FamilyHome level={object.level}/>:object.kind==="apartments"?<Apartments level={object.level}/>:object.kind==="farm"?<Farm level={object.level}/>:object.kind==="shop"?<Shop level={object.level}/>:<Park level={object.level}/>}</group>}
-    {object.kind!=="road"&&object.kind!=="tree"&&<mesh position={[0,0.015,0]} rotation={[-Math.PI/2,0,0]} receiveShadow><circleGeometry args={[0.42,24]}/><meshBasicMaterial color={selected?"#ffe889":"#4e735244"} transparent opacity={selected?0.32:0.16}/></mesh>}
-  </group>
-}
+  const handlePointerOut = () => {
+    setHoverTile(null)
+    lastEnterRef.current = null
+  }
 
-function World({ objects, tool, chosen, selected, rotation, zoom, onTileClick, onTilePointerDown, onTilePointerEnter, onTilePointerUp }: Props) {
-  const tiles = useMemo(()=>Array.from({length:90},(_,index)=>({x:index%10,y:Math.floor(index/10)})),[])
+  const hoverObject = hoverTile ? objectAt.get(`${hoverTile.x}:${hoverTile.y}`) : undefined
+  const showGhost = Boolean(hoverTile && !hoverObject && !isTileLocked(hoverTile.x, hoverTile.y, cityLevel) && ["build", "zone", "utilities", "services", "terrain"].includes(tool))
+
   return <>
-    <color attach="background" args={["#b9e4f0"]}/>
-    <ambientLight intensity={1.35}/><hemisphereLight args={["#eefaff","#668b57",1.6]}/><directionalLight position={[-7,12,8]} intensity={2.3} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12}/>
-    <group rotation={[0,rotation*Math.PI/180,0]}>
-      <mesh rotation={[-Math.PI/2,0,0]} position={[0,-0.25,0]} receiveShadow><planeGeometry args={[80,80]}/><meshStandardMaterial color="#9dd08c" roughness={1}/></mesh>
-      <mesh position={[0,-0.04,0]} receiveShadow castShadow><boxGeometry args={[10.42,0.34,9.42]}/><meshStandardMaterial color="#79a86e" roughness={1}/></mesh>
-      {tiles.map(({x,y})=>{
-        const object=objects.find((entry)=>entry.x===x&&entry.y===y)
-        const occupied=Boolean(object)
-        const tileColor=(x+y)%2===0?"#a6d78d":"#9fd184"
-        const ghost=tool==="build"&&!occupied&&chosen!=="road"&&x===4&&y===3
-        return <group key={`${x}-${y}`} position={[x-4.5,0.14,y-4]}>
-          <mesh position={[0,0,0]} receiveShadow onPointerDown={(event)=>{event.stopPropagation();onTilePointerDown(x,y)}} onPointerUp={(event)=>{event.stopPropagation();onTilePointerUp(x,y)}} onPointerEnter={()=>onTilePointerEnter(x,y)} onClick={(event)=>{event.stopPropagation();onTileClick(x,y)}} onPointerOver={()=>{document.body.style.cursor=tool==="road"?"crosshair":"pointer"}} onPointerOut={()=>{document.body.style.cursor="default"}}><boxGeometry args={[0.98,0.09,0.98]}/><meshStandardMaterial color={ghost?"#c5ee91":tileColor} roughness={1}/></mesh>
-          {tool==="build"&&!occupied&&<mesh position={[0,0.19,0]} onClick={(event)=>{event.stopPropagation();onTileClick(x,y)}}><boxGeometry args={[0.9,0.02,0.9]}/><meshBasicMaterial color="#d8ffad" transparent opacity={0.1}/></mesh>}
-        </group>
-      })}
-      {objects.map((object)=><PlacedBuilding key={object.id} object={object} objects={objects} selected={object.id===selected} onClick={()=>onTileClick(object.x,object.y)} onPointerDown={()=>onTilePointerDown(object.x,object.y)} onPointerUp={()=>onTilePointerUp(object.x,object.y)}/>)}
-      <group position={[-5.6,0,-4.5]}><Tree position={[0,0,0]} scale={1.25}/><Tree position={[10.9,0,-0.1]} scale={1.15} pine/><Tree position={[10.7,0,8.2]} scale={1.2}/><Tree position={[0.3,0,8.4]} scale={1.05} pine/></group>
-      <group position={[5,0.01,0]}><mesh rotation={[-Math.PI/2,0,0]} position={[0,0.01,0]}><circleGeometry args={[0.62,32]}/><meshStandardMaterial color="#65c5d0"/></mesh><mesh position={[0,0.16,0]}><torusGeometry args={[0.57,0.07,8,32]}/><meshStandardMaterial color="#a8d58c"/></mesh></group>
+    <color attach="background" args={["#b9e4f0"]} />
+    <fog attach="fog" args={["#b9e4f0", 320, 1100]} />
+    <ambientLight intensity={1.1} /><hemisphereLight args={["#eefaff", "#668b57", 1.45]} /><directionalLight position={[-70, 120, 80]} intensity={2.4} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-170} shadow-camera-right={170} shadow-camera-top={170} shadow-camera-bottom={-170} />
+    <group ref={groupRef} rotation={[0, rotation * Math.PI / 180, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.25, 0]} receiveShadow><planeGeometry args={[MAP_WIDTH + 60, MAP_HEIGHT + 60]} /><meshStandardMaterial color="#9dd08c" roughness={1} /></mesh>
+      <mesh position={[0, -0.04, 0]} receiveShadow castShadow><boxGeometry args={[MAP_WIDTH + 0.42, 0.34, MAP_HEIGHT + 0.42]} /><meshStandardMaterial color="#79a86e" roughness={1} /></mesh>
+      <mesh geometry={tileGeometry} receiveShadow onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onClick={handleClick} onPointerOut={handlePointerOut}>
+        <meshStandardMaterial vertexColors roughness={1} side={THREE.DoubleSide} />
+      </mesh>
+      {overlayMesh && <primitive object={overlayMesh} />}
+      {showGhost && hoverTile && <mesh position={[hoverTile.x - GRID_OFFSET_X, 0.2, hoverTile.y - GRID_OFFSET_Z]}><boxGeometry args={[0.9, 0.02, 0.9]} /><meshBasicMaterial color="#d8ffad" transparent opacity={0.25} /></mesh>}
+      {objects.map((object) => <PlacedBuilding key={object.id} object={object} objects={objects} selected={object.id === selected} onClick={() => onTileClick(object.x, object.y)} onPointerDown={() => onTilePointerDown(object.x, object.y)} onPointerUp={() => onTilePointerUp(object.x, object.y)} />)}
+      {lockedZones.map((zone) => { const center = zoneCenter(zone); return <LockMark key={zone.id} position={[center.x - GRID_OFFSET_X, 0.3, center.y - GRID_OFFSET_Z]} /> })}
+      <group position={[-GRID_OFFSET_X - 3, 0, -GRID_OFFSET_Z - 3]}><Tree position={[0, 0, 0]} scale={1.25} /><Tree position={[1.1, 0, 0.4]} scale={1.05} pine /></group>
+      <group position={[GRID_OFFSET_X + 3, 0, -GRID_OFFSET_Z - 3]}><Tree position={[0, 0, 0]} scale={1.15} pine /><Tree position={[-0.9, 0, 0.5]} scale={1.25} /></group>
+      <group position={[GRID_OFFSET_X + 3, 0, GRID_OFFSET_Z + 3]}><Tree position={[0, 0, 0]} scale={1.2} /><Tree position={[-1, 0, -0.4]} scale={1.05} pine /></group>
+      <group position={[-GRID_OFFSET_X - 3, 0, GRID_OFFSET_Z + 3]}><Tree position={[0, 0, 0]} scale={1.1} pine /><Tree position={[0.9, 0, -0.3]} scale={1.2} /></group>
+      <group position={[0, 0.01, 0]}><mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}><circleGeometry args={[0.62, 32]} /><meshStandardMaterial color="#65c5d0" /></mesh><mesh position={[0, 0.16, 0]}><torusGeometry args={[0.57, 0.07, 8, 32]} /><meshStandardMaterial color="#a8d58c" /></mesh></group>
     </group>
-    <ContactShadows position={[0,-0.065,0]} opacity={0.25} scale={16} blur={2.5} far={8}/>
-    <Environment preset="park"/>
-    <OrthographicCamera makeDefault position={[11,15,14]} zoom={43*zoom} near={0.1} far={100}/>
-    <OrbitControls makeDefault target={[0,0,0]} enablePan={false} enableRotate minPolarAngle={0.55} maxPolarAngle={1.23} minDistance={10} maxDistance={26} zoomSpeed={0.6}/>
+    <ContactShadows position={[0, -0.24, 0]} opacity={0.25} scale={420} blur={2.5} far={60} />
+    <Environment preset="park" />
+    <PerspectiveCamera makeDefault position={[130, 165, 165]} fov={40} near={0.1} far={2000} />
+    <CameraZoomRig zoom={zoom} />
+    <OrbitControls makeDefault target={[0, 0, 0]} enablePan={false} enableRotate minPolarAngle={0.22} maxPolarAngle={1.42} minDistance={30} maxDistance={800} zoomSpeed={0.7} rotateSpeed={0.55} mouseButtons={{ LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }} touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE }} />
   </>
 }
 
@@ -175,17 +308,15 @@ function checkGraphicsCapability() {
         const context = canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: false }) ?? canvas.getContext("webgl", { failIfMajorPerformanceCaveat: false })
         available = Boolean(context)
         context?.getExtension("WEBGL_lose_context")?.loseContext()
-      } catch {
-        available = false
-      }
+      } catch { available = false }
       window.setTimeout(() => resolve(available), 60)
     })
   }
   return graphicsCapability
 }
 
-function useWebGLSupport() {
-  const [supported, setSupported] = useState(false)
+export function useWebGLSupport(): boolean | undefined {
+  const [supported, setSupported] = useState<boolean | undefined>(undefined)
   useEffect(() => { void checkGraphicsCapability().then(setSupported) }, [])
   return supported
 }
@@ -199,28 +330,17 @@ class SceneErrorBoundary extends Component<BoundaryProps, { failed: boolean }> {
 
 export default function CityScene(props: Props) {
   const graphicsAvailable = useWebGLSupport()
-  const accessiblePlots = <div className="scene-sr-grid" aria-label="City plot controls">{Array.from({length:90},(_,index)=>{const x=index%10,y=Math.floor(index/10),object=props.objects.find((entry)=>entry.x===x&&entry.y===y);return <button key={`${x}-${y}`} type="button" aria-label={object?`${object.name}, level ${object.level}, plot ${x+1}, ${y+1}`:`Empty plot ${x+1}, ${y+1}`} onClick={()=>props.onTileClick(x,y)}/>})}</div>
   const fallback = <div className="webgl-fallback" role="status">3D graphics are unavailable in this browser. A playable map view is shown instead.</div>
-  if (!graphicsAvailable) return fallback
+  if (graphicsAvailable === false) return fallback
   return <SceneErrorBoundary fallback={fallback}>
     <div className="city-3d-scene" role="application" aria-label="Interactive 3D city map. Drag to orbit, scroll to zoom, and select plots or buildings to build and manage your city.">
-      <Canvas shadows dpr={[1,1.75]} gl={{antialias:true,alpha:false}} camera={{position:[11,15,14],zoom:43,near:0.1,far:100}}>
-        <World {...props}/>
-      </Canvas>
-      {accessiblePlots}
+      <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true, alpha: false }} camera={{ position: [130, 165, 165], fov: 40, near: 0.1, far: 2000 }}><World {...props} /></Canvas>
     </div>
   </SceneErrorBoundary>
 }
 
-export function BuildingPreview({ kind, level = 1 }: { kind: CityObject["kind"]; level?: number }) {
-  const graphicsAvailable = useWebGLSupport()
-  const symbol = kind === "cottage" || kind === "house" ? "⌂" : kind === "apartments" ? "▥" : kind === "farm" || kind === "park" ? "♧" : kind === "shop" ? "▤" : kind === "tree" ? "♣" : "▰"
-  const fallback = <span className={`preview-fallback preview-${kind} preview-level-${level}`} aria-hidden="true"><i/><b/><em>{symbol}</em></span>
-  if (!graphicsAvailable) return fallback
-  return <SceneErrorBoundary fallback={fallback}>
-    <div className="building-preview" aria-hidden="true"><Canvas dpr={[1,1.5]} camera={{position:[2.1,2.1,2.8],zoom:1.1}} gl={{antialias:true,alpha:true}}>
-      <ambientLight intensity={1.7}/><directionalLight position={[-3,5,4]} intensity={2.2} castShadow/>
-      <group position={[0,-0.05,0]}>{kind==="cottage"?<Cottage level={level}/>:kind==="house"?<FamilyHome level={level}/>:kind==="apartments"?<Apartments level={level}/>:kind==="farm"?<Farm level={level}/>:kind==="shop"?<Shop level={level}/>:kind==="park"?<Park level={level}/>:kind==="tree"?<Tree position={[0,0,0]}/>:<Road x={0} y={0} objects={[]}/>}</group>
-    </Canvas></div>
-  </SceneErrorBoundary>
+export function BuildingPreview({ kind, level = 1 }: { kind: BuildingKind; level?: number }) {
+  const design = catalogByKind.get(kind)
+  const symbol = design?.icon ?? "⌂"
+  return <span className={`preview-fallback preview-${design?.color ?? "blue"} preview-level-${Math.min(level, 3)}`} aria-hidden="true"><i /><b /><em>{symbol}</em></span>
 }

@@ -1,6 +1,7 @@
-import MayorsDashboard from "@/components/mayors-dashboard"
+import AccountGate from "@/components/account-gate"
 import "./city-game.css"
+import "./city-game-overrides.css"
 
 export default function Page() {
-  return <MayorsDashboard />
+  return <AccountGate />
 }
