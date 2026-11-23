@@ -7,19 +7,22 @@ import {
   BUILDING_BY_ID,
   BUILDINGS,
   GRID,
-  HOUR_MS,
+  HOUSING_CAPACITY,
   HOUSING_UPGRADES,
+  HOUR_MS,
   JOBS,
+  PEOPLE_PER_HOUSEHOLD,
   PROGRESSION,
   RESOURCES,
   SIMULATION,
   STARTING_CITY,
-  STARTING_LAYOUT,
   xpNeededForLevel,
   type BuildingDef,
   type Cost,
+  type NetKind,
   type ResourceId,
 } from "./config"
+import { computeCoverage, isOperational, type Coverage } from "./coverage"
 import type {
   ActionResult,
   Building,
@@ -44,9 +47,17 @@ function uid(prefix: string): string {
 }
 
 const LEDGER_LIMIT = 300
+const IDEMPOTENCY_LIMIT = 500
 
-function makeEntry(kind: LedgerEntry["kind"], resource: ResourceId, delta: number, reason: string, at: number): LedgerEntry {
-  return { id: uid("led"), at, kind, resource, delta, reason }
+function makeEntry(
+  kind: LedgerEntry["kind"],
+  resource: ResourceId,
+  delta: number,
+  reason: string,
+  at: number,
+  idempotencyKey?: string,
+): LedgerEntry {
+  return { id: uid("led"), at, kind, resource, delta, reason, idempotencyKey }
 }
 
 function ledger(
@@ -55,9 +66,24 @@ function ledger(
   resource: ResourceId,
   delta: number,
   reason: string,
+  at: number,
   idempotencyKey?: string,
 ): LedgerEntry[] {
-  return [...state.ledger, { ...makeEntry(kind, resource, delta, reason, Date.now()), idempotencyKey }].slice(-LEDGER_LIMIT)
+  return [...state.ledger, makeEntry(kind, resource, delta, reason, at, idempotencyKey)].slice(-LEDGER_LIMIT)
+}
+
+function hasIdempotencyKey(state: CityState, key?: string): boolean {
+  return Boolean(key && state.idempotencyKeys?.includes(key))
+}
+
+function withIdempotencyKey(state: CityState, key?: string): CityState {
+  if (!key) return state
+  const keys = [...(state.idempotencyKeys ?? []), key]
+  return { ...state, idempotencyKeys: keys.slice(-IDEMPOTENCY_LIMIT) }
+}
+
+function duplicateAction(city: CityState, key?: string): ActionResult | null {
+  return hasIdempotencyKey(city, key) ? { ok: true, state: city } : null
 }
 
 function fail(error: PlacementError): ActionResult {
@@ -127,7 +153,7 @@ export function computeConnected(buildings: Building[]): Set<string> {
     for (const b of buildings) {
       if (connected.has(b.id)) continue
       const def = defFor(b)
-      if (!def || def.category !== "road") continue
+      if (!def || def.category !== "road" || b.status !== "active") continue
       const touches = footprintTiles(def, b.x, b.y, b.rotation).some((t) =>
         [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => network.has(key(t.x + dx, t.y + dy)) || network.has(key(t.x, t.y))),
       )
@@ -155,16 +181,14 @@ export function computeConnected(buildings: Building[]): Set<string> {
   return connected
 }
 
+function withConnectivityBuildings(buildings: Building[]): Building[] {
+  const connected = computeConnected(buildings)
+  return buildings.map((b) => ({ ...b, connected: connected.has(b.id) }))
+}
+
 function withConnectivity(state: CityState): CityState {
-  const connected = computeConnected(state.buildings)
-  let changed = false
-  const buildings = state.buildings.map((b) => {
-    const now = connected.has(b.id)
-    if (b.connected === now) return b
-    changed = true
-    return { ...b, connected: now }
-  })
-  return changed ? { ...state, buildings } : state
+  const buildings = withConnectivityBuildings(state.buildings)
+  return buildings.some((b, i) => b.connected !== state.buildings[i]?.connected) ? { ...state, buildings } : state
 }
 
 // ---------------------------------------------------------------------------
@@ -181,18 +205,32 @@ function distance(a: { x: number; y: number }, b: { x: number; y: number }): num
   return Math.hypot(a.x - b.x, a.y - b.y)
 }
 
-/** A building does work only when finished and connected to the road network. */
+/** A building is "working" when finished and connected to the road network. */
 export function isWorking(b: Building): boolean {
   return b.status === "active" && b.connected
 }
 
-export function simulate(city: CityState): CityStats {
-  const working = city.buildings.filter(isWorking)
+export { computeCoverage, isOperational }
+export type { Coverage }
+
+/** Housing capacity in people at the building's current effective level. */
+export function houseCapacity(b: Building, def: BuildingDef): number {
+  const base = HOUSING_CAPACITY[def.id] ?? 0
+  return base * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, b.level - 1)
+}
+
+/** Municipal service kinds are coverage nets, not happiness bonuses. */
+const MUNICIPAL_KINDS = new Set(["fire", "police", "clinic", "school"])
+
+function simulateBuildings(buildings: Building[]): CityStats {
+  const connected = withConnectivityBuildings(buildings)
+  const cov = computeCoverage(connected)
+  const working = connected.filter(isWorking)
   const defs = working.map((b) => ({ b, def: defFor(b) })).filter((e): e is { b: Building; def: BuildingDef } => Boolean(e.def))
 
-  // Happiness inputs first (they don't depend on population).
   const houses = defs.filter((e) => e.def.category === "housing")
-  const services = defs.filter((e) => e.def.service)
+  // Parks / cafés / plazas give happiness; fire/police/clinic/school are coverage nets.
+  const services = defs.filter((e) => e.def.service && !MUNICIPAL_KINDS.has(e.def.service.kind))
 
   const serviceBonusFor = (b: Building, def: BuildingDef): number => {
     const c = buildingCenter(b, def)
@@ -220,69 +258,120 @@ export function simulate(city: CityState): CityStats {
     return penalty
   }
 
-  const avg = (values: number[]): number => (values.length ? values.reduce((a, c) => a + c, 0) / values.length : 0)
-
-  const serviceBonus = avg(houses.map((e) => serviceBonusFor(e.b, e.def)))
-  const pollutionPenalty = avg(houses.map((e) => pollutionFor(e.b, e.def)))
+  interface HouseRow {
+    b: Building
+    def: BuildingDef
+    capacity: number
+    happiness: number
+    utilitiesServed: boolean
+    occupancy: number
+    population: number
+  }
 
   const powerDemand = defs.reduce((sum, e) => {
-    if (e.def.category === "road") return sum
-    return sum + (e.def.category === "housing" ? SIMULATION.housePowerDemand : SIMULATION.otherPowerDemand)
+    if (e.def.category === "road" || e.def.category === "park") return sum
+    if (e.def.category === "housing") {
+      return sum + Math.ceil(houseCapacity(e.b, e.def) / PEOPLE_PER_HOUSEHOLD)
+    }
+    return sum + (e.def.needs?.power ?? 0)
   }, 0)
-  const powerSupply = defs.reduce((sum, e) => sum + (e.def.powerSupply ?? 0), 0)
   const waterDemand = defs.reduce((sum, e) => {
-    if (e.def.category === "road") return sum
-    return sum + (e.def.category === "housing" ? SIMULATION.houseWaterDemand : SIMULATION.otherWaterDemand)
+    if (e.def.category === "road" || e.def.category === "park") return sum
+    if (e.def.category === "housing") {
+      return sum + Math.ceil(houseCapacity(e.b, e.def) / PEOPLE_PER_HOUSEHOLD)
+    }
+    return sum + (e.def.needs?.water ?? 0)
   }, 0)
-  const waterSupply = defs.reduce((sum, e) => sum + (e.def.waterSupply ?? 0), 0)
-
-  const ratio = (supply: number, demand: number) => (demand <= 0 ? 1 : Math.min(1, supply / demand))
-  const powerRatio = ratio(powerSupply, powerDemand)
-  const waterRatio = ratio(waterSupply, waterDemand)
-  const utilityRatio = Math.min(powerRatio, waterRatio)
-
-  const housingCapacity = houses.reduce((sum, e) => {
-    const cap = e.def.housingCapacity ?? 0
-    return sum + cap * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, e.b.level - 1)
-  }, 0)
+  const powerSupply = defs.reduce((sum, e) => sum + (e.def.provides?.power ?? 0), 0)
+  const waterSupply = defs.reduce((sum, e) => sum + (e.def.provides?.water ?? 0), 0)
 
   const jobs = defs.reduce((sum, e) => sum + (e.def.jobs ?? 0), 0)
 
-  // Happiness uses pre-population values; occupancy then derives population.
-  const placeholderHappiness = Math.min(
-    SIMULATION.happinessMax,
-    Math.max(SIMULATION.happinessMin, SIMULATION.happinessBase + serviceBonus - pollutionPenalty),
-  )
-  const occupancy = SIMULATION.occupancyBase + (1 - SIMULATION.occupancyBase) * (placeholderHappiness / 100)
-  const population = Math.round(housingCapacity * occupancy)
-  const workforce = population * SIMULATION.workforceFraction
-  const employment = workforce <= 0 ? 1 : Math.min(1, jobs / workforce)
-
-  const happiness = Math.round(
-    Math.min(
+  // Pass 1: per-house happiness without the employment penalty (which needs
+  // the population we're about to compute).
+  const houseRows: HouseRow[] = houses.map((e) => {
+    const capacity = houseCapacity(e.b, e.def)
+    const serviceBonus = serviceBonusFor(e.b, e.def)
+    const pollutionPenalty = pollutionFor(e.b, e.def)
+    const noPolice = !cov.served.police.has(e.b.id)
+    const happiness = Math.min(
       SIMULATION.happinessMax,
       Math.max(
         SIMULATION.happinessMin,
         SIMULATION.happinessBase +
           serviceBonus -
-          SIMULATION.utilityHappinessPenalty * (1 - utilityRatio) -
-          SIMULATION.employmentHappinessPenalty * (1 - employment) -
-          pollutionPenalty,
+          pollutionPenalty -
+          (noPolice ? SIMULATION.noPoliceHappinessPenalty : 0),
       ),
-    ),
-  )
+    )
+    return { b: e.b, def: e.def, capacity, happiness, utilitiesServed: true, occupancy: 0, population: 0 }
+  })
 
-  const storeCount = defs.filter((e) => e.b.type === "general_store").length
+  const prePop = houseRows.reduce((sum, h) => {
+    const occ = SIMULATION.occupancyBase + (1 - SIMULATION.occupancyBase) * (h.happiness / 100)
+    return sum + h.capacity * occ
+  }, 0)
+  const workforce = prePop * SIMULATION.workforceFraction
+  const employment = workforce <= 0 ? 1 : Math.min(1, jobs / workforce)
+  const employmentPenalty = SIMULATION.employmentHappinessPenalty * (1 - employment)
+
+  // Pass 2: final per-house occupancy. Houses without power or water hold only
+  // a quarter occupancy and their residents pay no taxes.
+  let population = 0
+  let taxPopulation = 0
+  let happinessSum = 0
+  let capacitySum = 0
+  for (const h of houseRows) {
+    const powered = cov.served.power.has(h.b.id)
+    const watered = cov.served.water.has(h.b.id)
+    const served = powered && watered
+    const happiness = Math.max(SIMULATION.happinessMin, h.happiness - employmentPenalty)
+    const occ = served
+      ? SIMULATION.occupancyBase + (1 - SIMULATION.occupancyBase) * (happiness / 100)
+      : SIMULATION.unservedOccupancy
+    const pop = h.capacity * occ
+    h.utilitiesServed = served
+    h.occupancy = occ
+    h.population = pop
+    h.happiness = happiness
+    population += pop
+    if (served) taxPopulation += pop
+    happinessSum += happiness * h.capacity
+    capacitySum += h.capacity
+  }
+
+  const happiness = capacitySum > 0 ? Math.round(happinessSum / capacitySum) : SIMULATION.happinessBase
+  const taxBonus = defs.reduce((sum, e) => sum + (e.def.taxBonus ?? 0), 0)
   const taxPerHour =
-    population *
+    taxPopulation *
     SIMULATION.taxCoinsPerPersonPerHour *
     (SIMULATION.taxHappinessFactorBase + happiness / SIMULATION.taxHappinessFactorDivisor) *
-    (1 + SIMULATION.generalStoreTaxBonusPerStore * storeCount)
+    (1 + taxBonus)
+
+  const ratio = (served: number, demand: number) => (demand <= 0 ? 1 : Math.min(1, served / demand))
+  const powerServedUnits = [...cov.served.power].reduce((sum, id) => {
+    const e = defs.find((x) => x.b.id === id)
+    if (!e) return sum
+    return sum + (e.def.category === "housing" ? Math.ceil(houseCapacity(e.b, e.def) / PEOPLE_PER_HOUSEHOLD) : e.def.needs?.power ?? 0)
+  }, 0)
+  const waterServedUnits = [...cov.served.water].reduce((sum, id) => {
+    const e = defs.find((x) => x.b.id === id)
+    if (!e) return sum
+    return sum + (e.def.category === "housing" ? Math.ceil(houseCapacity(e.b, e.def) / PEOPLE_PER_HOUSEHOLD) : e.def.needs?.water ?? 0)
+  }, 0)
+  const powerRatio = ratio(powerServedUnits, powerDemand)
+  const waterRatio = ratio(waterServedUnits, waterDemand)
+
+  const coverageSummary = {} as Record<NetKind, { served: number; total: number }>
+  for (const k of Object.keys(cov.served) as NetKind[]) {
+    const total = cov.served[k].size + cov.unserved[k].length
+    coverageSummary[k] = { served: cov.served[k].size, total }
+  }
 
   return {
-    population,
-    housingCapacity: Math.round(housingCapacity),
-    occupancy: Math.round(occupancy * 100) / 100,
+    population: Math.round(population),
+    housingCapacity: Math.round(houseRows.reduce((sum, h) => sum + h.capacity, 0)),
+    occupancy: population > 0 ? Math.round((population / Math.max(1, houseRows.reduce((s, h) => s + h.capacity, 0))) * 100) / 100 : 0,
     jobs,
     workforce: Math.round(workforce),
     employment: Math.round(employment * 100) / 100,
@@ -290,12 +379,20 @@ export function simulate(city: CityState): CityStats {
     powerSupply,
     waterDemand,
     waterSupply,
-    utilityRatio: Math.round(utilityRatio * 100) / 100,
+    powerRatio: Math.round(powerRatio * 100) / 100,
+    waterRatio: Math.round(waterRatio * 100) / 100,
+    utilityRatio: Math.round(Math.min(powerRatio, waterRatio) * 100) / 100,
     happiness,
     taxPerHour,
-    connectedBuildings: working.length,
-    totalBuildings: city.buildings.length,
+    connectedBuildings: connected.filter((b) => b.connected).length,
+    totalBuildings: connected.length,
+    coverage: coverageSummary,
+    unservedHouses: houseRows.filter((h) => !h.utilitiesServed).length,
   }
+}
+
+export function simulate(city: CityState): CityStats {
+  return simulateBuildings(city.buildings)
 }
 
 // ---------------------------------------------------------------------------
@@ -319,21 +416,43 @@ function utcDate(now: number): string {
   return new Date(now).toISOString().slice(0, 10)
 }
 
-function rollObjectives(now: number): Objective[] {
+function hashSeed(input: string): number {
+  let hash = 2166136261
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+function mulberry32(seed: number): () => number {
+  let state = seed >>> 0
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let t = state
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function rollObjectives(now: number, seed: string): Objective[] {
+  const random = mulberry32(hashSeed(seed))
   const pool = [...OBJECTIVE_POOL]
   const picked: Objective[] = []
+  const date = utcDate(now)
   for (let i = 0; i < PROGRESSION.dailyObjectiveCount && pool.length; i++) {
-    const index = Math.floor(Math.random() * pool.length)
+    const index = Math.floor(random() * pool.length)
     const spec = pool.splice(index, 1)[0]
     picked.push({
-      id: `obj-${utcDate(now)}-${i}`,
+      id: `obj-${date}-${i}`,
       kind: spec.kind,
       target: spec.target,
       description: spec.description,
       progress: 0,
       goal: spec.goal,
-      rewardCoins: PROGRESSION.objectiveCoinRewardMin + Math.floor(Math.random() * (PROGRESSION.objectiveCoinRewardMax - PROGRESSION.objectiveCoinRewardMin + 1)),
-      rewardXp: PROGRESSION.xpObjectiveMin + Math.floor(Math.random() * (PROGRESSION.xpObjectiveMax - PROGRESSION.xpObjectiveMin + 1)),
+      rewardCoins: PROGRESSION.objectiveCoinRewardMin + Math.floor(random() * (PROGRESSION.objectiveCoinRewardMax - PROGRESSION.objectiveCoinRewardMin + 1)),
+      rewardXp: PROGRESSION.xpObjectiveMin + Math.floor(random() * (PROGRESSION.xpObjectiveMax - PROGRESSION.xpObjectiveMin + 1)),
       completed: false,
       claimed: false,
     })
@@ -344,7 +463,7 @@ function rollObjectives(now: number): Objective[] {
 function ensureObjectives(state: CityState, now: number): CityState {
   const date = utcDate(now)
   if (state.objectivesDate === date && state.objectives.length > 0) return state
-  return { ...state, objectives: rollObjectives(now), objectivesDate: date, rerollsUsed: 0 }
+  return { ...state, objectives: rollObjectives(now, `${state.id}:${date}:daily`), objectivesDate: date, rerollsUsed: 0 }
 }
 
 function bumpObjective(state: CityState, kind: ObjectiveKind, amount: number, target?: string): CityState {
@@ -369,15 +488,13 @@ function gainXp(state: CityState, amount: number): { state: CityState; events: G
   let { xp, level } = state
   xp += amount
   const events: GameEvent[] = []
-  let leveled = false
   while (xp >= xpNeededForLevel(level)) {
     xp -= xpNeededForLevel(level)
     level += 1
-    leveled = true
+    const unlocked = BUILDINGS.filter((b) => b.unlockLevel === level && !b.fixed).map((b) => b.id)
+    events.push({ type: "level_up", level, unlocked })
   }
-  if (!leveled) return { state: { ...state, xp }, events }
-  const unlocked = BUILDINGS.filter((b) => b.unlockLevel === level && !b.fixed).map((b) => b.id)
-  events.push({ type: "level_up", level, unlocked })
+  if (!events.length) return { state: { ...state, xp }, events }
   return { state: { ...state, xp, level }, events }
 }
 
@@ -393,19 +510,19 @@ function canAfford(state: CityState, cost: Cost): boolean {
   return true
 }
 
-function payCost(state: CityState, cost: Cost, kind: LedgerEntry["kind"], reason: string, at: number): CityState {
+function payCost(state: CityState, cost: Cost, kind: LedgerEntry["kind"], reason: string, at: number, idempotencyKey?: string): CityState {
   let coins = state.coins - (cost.coins ?? 0)
   const inventory: Inventory = { ...state.inventory }
   for (const r of RESOURCES) inventory[r] -= cost[r] ?? 0
-  let ledgerEntries = ledger(state, kind, "coins", -(cost.coins ?? 0), reason)
+  let ledgerEntries = ledger(state, kind, "coins", -(cost.coins ?? 0), reason, at, idempotencyKey)
   for (const r of RESOURCES) {
     const amount = cost[r] ?? 0
-    if (amount > 0) ledgerEntries = [...ledgerEntries, makeEntry(kind, r, -amount, reason, at)].slice(-LEDGER_LIMIT)
+    if (amount > 0) ledgerEntries = [...ledgerEntries, makeEntry(kind, r, -amount, reason, at, idempotencyKey)].slice(-LEDGER_LIMIT)
   }
   return { ...state, coins, inventory, ledger: ledgerEntries }
 }
 
-function grantResources(state: CityState, outputs: Partial<Record<Exclude<ResourceId, "coins">, number>>, kind: LedgerEntry["kind"], reason: string, at: number): { state: CityState; granted: number } {
+function grantResources(state: CityState, outputs: Partial<Record<Exclude<ResourceId, "coins">, number>>, kind: LedgerEntry["kind"], reason: string, at: number, idempotencyKey?: string): { state: CityState; granted: number } {
   const inventory: Inventory = { ...state.inventory }
   let granted = 0
   let entries = state.ledger
@@ -417,7 +534,7 @@ function grantResources(state: CityState, outputs: Partial<Record<Exclude<Resour
     if (take <= 0) continue
     inventory[r] += take
     granted += take
-    entries = [...entries, makeEntry(kind, r, take, reason, at)].slice(-LEDGER_LIMIT)
+    entries = [...entries, makeEntry(kind, r, take, reason, at, idempotencyKey)].slice(-LEDGER_LIMIT)
   }
   return { state: { ...state, inventory, ledger: entries }, granted }
 }
@@ -426,33 +543,15 @@ function grantResources(state: CityState, outputs: Partial<Record<Exclude<Resour
 // initial city
 
 export function createInitialCity(id: string, now = Date.now()): CityState {
+  // Blank canvas — the player founds the city by placing the City Hall first.
   const buildings: Building[] = []
-  const mk = (type: string, x: number, y: number, rotation: Building["rotation"] = 0): Building => ({
-    id: uid("b"),
-    type,
-    x,
-    y,
-    rotation,
-    level: 1,
-    status: "active",
-    endsAt: null,
-    buffer: 0,
-    connected: false,
-    jobs: [],
-  })
-
-  buildings.push(mk(CITY_HALL_ID, STARTING_LAYOUT.cityHall.x, STARTING_LAYOUT.cityHall.y))
-  for (const r of STARTING_LAYOUT.road) buildings.push(mk("road", r.x, r.y))
-  buildings.push(mk("cottage", STARTING_LAYOUT.cottage.x, STARTING_LAYOUT.cottage.y))
-  const farm = STARTING_LAYOUT.farm
-  buildings.push(mk("farm", farm.x, farm.y))
 
   let state: CityState = {
     id,
     level: STARTING_CITY.level,
     xp: 0,
     coins: STARTING_CITY.coins,
-    inventory: { timber: STARTING_CITY.resources.timber, stone: STARTING_CITY.resources.stone, planks: STARTING_CITY.resources.planks, bricks: 0, food: 0, metal: 0 },
+    inventory: { timber: STARTING_CITY.resources.timber, stone: STARTING_CITY.resources.stone, planks: STARTING_CITY.resources.planks, bricks: 0, food: 0, metal: 0, goods: 0 },
     warehouseCapacity: STARTING_CITY.warehouseCapacityPerResource,
     buildings,
     pendingTaxes: 0,
@@ -461,6 +560,7 @@ export function createInitialCity(id: string, now = Date.now()): CityState {
     objectivesDate: "",
     rerollsUsed: 0,
     ledger: [],
+    idempotencyKeys: [],
   }
   state = withConnectivity(state)
   state = ensureObjectives(state, now)
@@ -470,12 +570,268 @@ export function createInitialCity(id: string, now = Date.now()): CityState {
 // ---------------------------------------------------------------------------
 // settle — the only place time passes
 
+function buildingStateAt(building: Building, at: number): Building {
+  if (building.pendingLevel !== undefined && building.endsAt !== null && building.endsAt <= at) {
+    const { pendingLevel, ...rest } = building
+    return { ...rest, level: pendingLevel, endsAt: null }
+  }
+  if (building.status === "under_construction" && building.endsAt === null) return { ...building, status: "active" }
+  if (building.status === "under_construction" && building.endsAt !== null && building.endsAt <= at) {
+    return { ...building, status: "active", endsAt: null }
+  }
+  return building
+}
+
+function connectedBuildingsAt(buildings: Building[], at: number): Building[] {
+  return withConnectivityBuildings(buildings.map((b) => buildingStateAt(b, at)))
+}
+
+// ---------------------------------------------------------------------------
+// settle helpers — warehouse, shop sales, factory auto-run
+
+/** Coin buffer cap for shops (resource buffers use produces.bufferSize). */
+const SHOP_BUFFER_CAP = 2000
+
+/** Max event-loop iterations per building per segment (safety bound). */
+const MAX_JOB_EVENTS = 500
+
+function warehouseCapFor(buildings: Building[]): number {
+  let cap = STARTING_CITY.warehouseCapacityPerResource
+  for (const b of buildings) {
+    if (b.status !== "active" || !b.connected) continue
+    cap += defFor(b)?.storageCapacity ?? 0
+  }
+  return cap
+}
+
+function buildingCenterOf(b: Building, def: BuildingDef): { x: number; y: number } {
+  return buildingCenter(b, def)
+}
+
+/** Residents (people) living in houses within `radius` cells of `center`. */
+function residentsNear(
+  center: { x: number; y: number },
+  radius: number,
+  buildings: Building[],
+  occupancy: number,
+): number {
+  let people = 0
+  for (const b of buildings) {
+    const def = defFor(b)
+    if (!def || def.category !== "housing" || !isWorking(b)) continue
+    if (distance(center, buildingCenterOf(b, def)) > radius) continue
+    people += houseCapacity(b, def) * occupancy
+  }
+  return people
+}
+
+/**
+ * Shops sell warehouse stock to residents living nearby. Demand is
+ * per-capita consumption × residents in range, capped by maxPerHour and by
+ * whatever the warehouse actually holds. Proceeds accumulate in the shop's
+ * coin buffer for manual collection.
+ */
+function settleShopSales(
+  b: Building,
+  def: BuildingDef,
+  segmentBuildings: Building[],
+  occupancy: number,
+  hours: number,
+  inventory: Inventory,
+  bufferDelta: Map<string, number>,
+  soldTotals: Partial<Record<Exclude<ResourceId, "coins">, number>>,
+): void {
+  const sells = def.sells
+  if (!sells) return
+  const customers = residentsNear(buildingCenterOf(b, def), sells.customerRadius, segmentBuildings, occupancy)
+  if (customers <= 0) return
+
+  const wants = sells.resources.map((r) => ({
+    r,
+    want: customers * (sells.consumptionPerHour[r] ?? 0) * hours,
+  }))
+  const totalWant = wants.reduce((s, w) => s + w.want, 0)
+  if (totalWant <= 0) return
+  const scale = Math.min(1, (sells.maxPerHour * hours) / totalWant)
+
+  let coins = 0
+  for (const { r, want } of wants) {
+    const amount = Math.min(want * scale, Math.max(0, inventory[r]))
+    if (amount <= 0) continue
+    inventory[r] -= amount
+    coins += amount * sells.pricePerUnit
+    soldTotals[r] = (soldTotals[r] ?? 0) + amount
+  }
+  if (coins > 0) bufferDelta.set(b.id, (bufferDelta.get(b.id) ?? 0) + coins)
+}
+
+function canAffordInputs(inventory: Inventory, inputs: Cost): boolean {
+  for (const r of RESOURCES) {
+    if ((inputs[r] ?? 0) > inventory[r]) return false
+  }
+  return true
+}
+
+function deductInputs(inventory: Inventory, inputs: Cost, entries: LedgerEntry[], at: number, def: BuildingDef): void {
+  for (const r of RESOURCES) {
+    const amount = inputs[r] ?? 0
+    if (amount <= 0) continue
+    inventory[r] -= amount
+    entries.push(makeEntry("production_input", r, -amount, `Auto-ran ${def.name} job`, at))
+  }
+}
+
+/**
+ * Deliver a finished job's outputs straight into the warehouse.
+ * All-or-nothing per job: if any output won't fit, the job stalls as "ready".
+ */
+function deliverOutputs(
+  job: ProductionJob,
+  def: BuildingDef,
+  inventory: Inventory,
+  warehouseCap: number,
+  entries: LedgerEntry[],
+  at: number,
+  deliveredTotals: Partial<Record<Exclude<ResourceId, "coins">, number>>,
+): boolean {
+  for (const [r, amount] of Object.entries(job.outputs) as [Exclude<ResourceId, "coins">, number][]) {
+    if (amount > 0 && inventory[r] + amount > warehouseCap) return false
+  }
+  for (const [r, amount] of Object.entries(job.outputs) as [Exclude<ResourceId, "coins">, number][]) {
+    if (amount <= 0) continue
+    inventory[r] += amount
+    deliveredTotals[r] = (deliveredTotals[r] ?? 0) + amount
+    entries.push(makeEntry("production_output", r, amount, `Auto-delivered ${def.name} output`, at))
+  }
+  return true
+}
+
+/**
+ * Advance one recipe building through a settle segment. Auto-run factories
+ * deliver outputs to the warehouse and immediately restart when inputs are
+ * available; manual buildings just accrue work (marked ready by the caller).
+ */
+function advanceBuildingJobs(
+  b: Building,
+  def: BuildingDef,
+  segmentStart: number,
+  segmentEnd: number,
+  inventory: Inventory,
+  warehouseCap: number,
+  entries: LedgerEntry[],
+  jobWork: Map<string, { work: number; durationMs: number }>,
+  jobsByBuilding: Map<string, ProductionJob[]>,
+  deliveredTotals: Partial<Record<Exclude<ResourceId, "coins">, number>>,
+): void {
+  const recipe = def.recipe
+  if (!recipe) return
+  const autoRun = b.autoRun ?? def.autoRun ?? true
+  const jobs = jobsByBuilding.get(b.id)
+  if (!jobs) return
+  const durationMs = recipe.durationSeconds * 1000
+
+  if (!autoRun) {
+    // Manual mode: accrue work at full speed for the whole segment.
+    for (const job of jobs) {
+      if (job.status !== "running") continue
+      const progress = jobWork.get(job.id)
+      if (!progress) continue
+      const left = Math.max(0, progress.durationMs - progress.work)
+      progress.work += Math.min(left, segmentEnd - segmentStart)
+    }
+    return
+  }
+
+  // Retry delivery for jobs that stalled on a full warehouse.
+  for (let i = jobs.length - 1; i >= 0; i--) {
+    const job = jobs[i]
+    if (job.status !== "ready") continue
+    if (deliverOutputs(job, def, inventory, warehouseCap, entries, segmentStart, deliveredTotals)) {
+      jobs.splice(i, 1)
+      jobWork.delete(job.id)
+    }
+  }
+
+  // Event loop: refill slots, complete jobs at their finish time, deliver.
+  let cursor = segmentStart
+  for (let guard = 0; guard < MAX_JOB_EVENTS; guard++) {
+    // Refill free slots while inputs are in the warehouse.
+    for (;;) {
+      const runningCount = jobs.filter((j) => j.status === "running").length
+      if (runningCount >= recipe.jobSlots || !canAffordInputs(inventory, recipe.inputs)) break
+      deductInputs(inventory, recipe.inputs, entries, cursor, def)
+      const job: ProductionJob = {
+        id: uid("job"),
+        buildingId: b.id,
+        inputs: { ...recipe.inputs },
+        outputs: { ...recipe.outputs },
+        startedAt: cursor,
+        endsAt: cursor + durationMs,
+        status: "running",
+        workDone: 0,
+      }
+      jobs.push(job)
+      jobWork.set(job.id, { work: 0, durationMs })
+    }
+
+    const running = jobs.filter((j) => j.status === "running")
+    if (!running.length) break
+
+    let earliest = Infinity
+    for (const job of running) {
+      const p = jobWork.get(job.id)
+      if (!p) continue
+      earliest = Math.min(earliest, cursor + Math.max(0, p.durationMs - p.work))
+    }
+    if (earliest === Infinity) break
+
+    if (earliest > segmentEnd) {
+      const dt = segmentEnd - cursor
+      for (const job of running) {
+        const p = jobWork.get(job.id)
+        if (p) p.work += dt
+      }
+      cursor = segmentEnd
+      break
+    }
+
+    const dt = earliest - cursor
+    for (const job of running) {
+      const p = jobWork.get(job.id)
+      if (p) p.work += dt
+    }
+    cursor = earliest
+
+    // Complete every job whose work is done at this instant.
+    for (let i = jobs.length - 1; i >= 0; i--) {
+      const job = jobs[i]
+      if (job.status !== "running") continue
+      const p = jobWork.get(job.id)
+      if (!p || p.work < p.durationMs) continue
+      jobWork.delete(job.id)
+      if (deliverOutputs(job, def, inventory, warehouseCap, entries, cursor, deliveredTotals)) {
+        jobs.splice(i, 1)
+      } else {
+        jobs[i] = { ...job, status: "ready" as const, workDone: p.durationMs }
+      }
+    }
+  }
+}
+
+function objectiveCompletionEvents(before: CityState, after: CityState): GameEvent[] {
+  const prior = new Map(before.objectives.map((o) => [o.id, o.completed]))
+  return after.objectives
+    .filter((o) => o.completed && !o.claimed && prior.get(o.id) === false)
+    .map((o) => ({ type: "objective_complete" as const, objectiveId: o.id }))
+}
+
 export function settle(city: CityState, now: number): { state: CityState; events: GameEvent[] } {
   const events: GameEvent[] = []
-  const rawHours = Math.max(0, (now - city.lastSettledAt) / HOUR_MS)
-  const hours = Math.min(rawHours, SIMULATION.settleCapHours)
+  const capMs = SIMULATION.settleCapHours * HOUR_MS
+  const settleStart = Math.max(city.lastSettledAt, now - capMs)
+  const windowMs = Math.max(0, now - settleStart)
 
-  // 1. finish construction / upgrades
+  // 1. finish construction / upgrades that are due by `now`.
   let buildings = city.buildings.map((b) => {
     if (b.endsAt === null || b.endsAt > now) return b
     if (b.pendingLevel !== undefined) {
@@ -490,38 +846,131 @@ export function settle(city: CityState, now: number): { state: CityState; events
     return { ...b, endsAt: null }
   })
 
-  // 2. production buffer accrual (active + connected resource buildings)
-  if (hours > 0) {
-    buildings = buildings.map((b) => {
-      const def = defFor(b)
-      if (!def?.produces || b.status !== "active") return b
-      const produced = def.produces
-      const gained = produced.perHour * hours
-      const next = Math.min(produced.bufferSize, b.buffer + gained)
-      return next === b.buffer ? b : { ...b, buffer: next }
-    })
+  const bufferDelta = new Map<string, number>()
+  const deliveredTotals: Partial<Record<Exclude<ResourceId, "coins">, number>> = {}
+  const soldTotals: Partial<Record<Exclude<ResourceId, "coins">, number>> = {}
+  let taxAccrual = 0
+  let inventory: Inventory = { ...city.inventory }
+  const ledgerEntries: LedgerEntry[] = []
 
-    // 3. processing jobs become ready
-    buildings = buildings.map((b) =>
-      b.jobs.some((j) => j.status === "running" && j.endsAt <= now)
-        ? { ...b, jobs: b.jobs.map((j) => (j.status === "running" && j.endsAt <= now ? { ...j, status: "ready" as const } : j)) }
-        : b,
-    )
+  // Job simulation state, keyed by job id. Job objects themselves are only
+  // replaced (never mutated) so the input city stays untouched.
+  const jobWork = new Map<string, { work: number; durationMs: number }>()
+  const jobsByBuilding = new Map<string, ProductionJob[]>()
+  for (const b of city.buildings) {
+    jobsByBuilding.set(b.id, [...b.jobs])
+    const def = defFor(b)
+    if (!def?.recipe) continue
+    const durationMs = def.recipe.durationSeconds * 1000
+    for (const job of b.jobs) {
+      if (job.status !== "running") continue
+      let work = job.workDone
+      if (work === undefined) {
+        const total = Math.max(1, job.endsAt - job.startedAt || durationMs)
+        const beforeWindow = Math.min(Math.max(0, settleStart - job.startedAt), total)
+        work = durationMs * Math.min(1, beforeWindow / total)
+      }
+      jobWork.set(job.id, { work, durationMs })
+    }
   }
 
-  let state: CityState = { ...city, buildings, lastSettledAt: Math.max(city.lastSettledAt, now) }
+  if (windowMs > 0) {
+    const boundaries = new Set<number>([settleStart, now])
+    for (const b of city.buildings) {
+      if (b.endsAt !== null && b.endsAt > settleStart && b.endsAt < now) boundaries.add(b.endsAt)
+    }
+    const times = [...boundaries].sort((a, b) => a - b)
+
+    for (let i = 0; i < times.length - 1; i++) {
+      const segmentStart = times[i]
+      const segmentEnd = times[i + 1]
+      if (segmentEnd <= segmentStart) continue
+      const hours = (segmentEnd - segmentStart) / HOUR_MS
+      const segmentBuildings = connectedBuildingsAt(city.buildings, segmentStart)
+      const cov = computeCoverage(segmentBuildings)
+      const stats = simulateBuildings(segmentBuildings)
+      taxAccrual += stats.taxPerHour * hours
+      const warehouseCap = warehouseCapFor(segmentBuildings)
+
+      for (const b of segmentBuildings) {
+        const def = defFor(b)
+        if (!def) continue
+        if (!isOperational(b, def, cov)) continue
+
+        if (def.produces) {
+          bufferDelta.set(b.id, (bufferDelta.get(b.id) ?? 0) + def.produces.perHour * hours)
+        }
+        if (def.sells) {
+          settleShopSales(b, def, segmentBuildings, stats.occupancy, hours, inventory, bufferDelta, soldTotals)
+        }
+        if (def.recipe) {
+          advanceBuildingJobs(b, def, segmentStart, segmentEnd, inventory, warehouseCap, ledgerEntries, jobWork, jobsByBuilding, deliveredTotals)
+        }
+      }
+    }
+  }
+
+  buildings = buildings.map((b) => {
+    const gain = bufferDelta.get(b.id)
+    const def = defFor(b)
+    const jobs = jobsByBuilding.get(b.id)
+    let next = b
+    if (gain && (def?.produces || def?.sells)) {
+      const cap = def.produces?.bufferSize ?? SHOP_BUFFER_CAP
+      next = { ...next, buffer: Math.min(cap, next.buffer + gain) }
+    }
+    if (jobs) next = { ...next, jobs }
+    return next
+  })
+
+  // Write accrued work back onto still-running jobs; finished manual jobs
+  // become "ready". Auto-run buildings already delivered what they could.
+  buildings = buildings.map((b) => {
+    const jobs = jobsByBuilding.get(b.id)
+    if (!jobs?.length) return b
+    let changed = false
+    const nextJobs = jobs.map((job) => {
+      if (job.status !== "running") return job
+      const progress = jobWork.get(job.id)
+      if (!progress) return job
+      const work = Math.min(progress.durationMs, progress.work)
+      if (work >= progress.durationMs) {
+        changed = true
+        events.push({ type: "job_ready", buildingId: b.id })
+        return { ...job, status: "ready" as const, workDone: progress.durationMs }
+      }
+      if (job.workDone === work) return job
+      changed = true
+      return { ...job, workDone: work }
+    })
+    return changed || nextJobs.some((j, idx) => j !== jobs[idx]) ? { ...b, jobs: nextJobs } : b
+  })
+
+  let state: CityState = {
+    ...city,
+    buildings,
+    inventory,
+    ledger: [...city.ledger, ...ledgerEntries].slice(-LEDGER_LIMIT),
+    lastSettledAt: Math.max(city.lastSettledAt, now),
+  }
   state = withConnectivity(state)
 
-  // 4. taxes accrue against the settled population/happiness
-  if (hours > 0) {
+  if (windowMs > 0) {
     const stats = simulate(state)
-    const accrual = stats.taxPerHour * hours
     const cap = stats.taxPerHour * SIMULATION.pendingTaxesCapHours
-    state = { ...state, pendingTaxes: Math.min(cap, state.pendingTaxes + accrual) }
+    state = { ...state, pendingTaxes: Math.min(cap, state.pendingTaxes + taxAccrual) }
   }
 
-  // 5. daily objectives + population progress
   state = ensureObjectives(state, now)
+  // Factory auto-deliveries and shop sales count toward collection objectives.
+  for (const [r, amount] of Object.entries(deliveredTotals)) {
+    if (amount > 0) state = bumpObjective(state, "produce_resource", amount, r)
+  }
+  for (const [r, amount] of Object.entries(soldTotals)) {
+    if (amount <= 0) continue
+    state = bumpObjective(state, "produce_resource", amount, r)
+    if (r === "goods") state = bumpObjective(state, "collect_goods", amount)
+  }
   const stats = simulate(state)
   state = {
     ...state,
@@ -532,6 +981,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
       return progress === o.progress && completed === o.completed ? o : { ...o, progress, completed }
     }),
   }
+  events.push(...objectiveCompletionEvents(city, state))
 
   return { state, events }
 }
@@ -546,10 +996,22 @@ export interface PlaceRequest {
   rotation?: Building["rotation"]
 }
 
+/** Roads are 2 cells wide — snap placement to even coordinates. */
+export function snapRequest(req: PlaceRequest): PlaceRequest {
+  const def = BUILDING_BY_ID.get(req.type)
+  if (!def || def.category !== "road") return req
+  const even = (n: number) => n - (((n % 2) + 2) % 2)
+  return { ...req, x: even(req.x), y: even(req.y) }
+}
+
 export function validatePlacement(city: CityState, req: PlaceRequest): PlacementError | null {
+  req = snapRequest(req)
   const def = BUILDING_BY_ID.get(req.type)
   if (!def) return err("not_found", "Unknown building type.")
   if (def.fixed) return err("locked", `${def.name} is part of your starting city.`)
+  if (req.type === CITY_HALL_ID && city.buildings.some((b) => b.type === CITY_HALL_ID)) {
+    return err("occupied", "Your city already has a City Hall.")
+  }
   if (city.level < def.unlockLevel) return err("locked", `${def.name} unlocks at city level ${def.unlockLevel}.`)
 
   const rotation = req.rotation ?? 0
@@ -561,13 +1023,14 @@ export function validatePlacement(city: CityState, req: PlaceRequest): Placement
   if (tiles.some((t) => occupied.has(key(t.x, t.y)))) return err("occupied", "Part of that footprint is already occupied.")
   if (!canAfford(city, def.cost)) return err("unaffordable", "You can't afford that yet.")
 
-  if (def.category !== "road") {
+  // The City Hall seeds the network itself, so it doesn't need to touch a road.
+  if (def.category !== "road" && def.id !== CITY_HALL_ID) {
     const connected = computeConnected(city.buildings)
     const networkTiles = new Set<string>()
     for (const b of city.buildings) {
       if (!connected.has(b.id)) continue
       const bd = defFor(b)
-      if (!bd) continue
+      if (!bd || (bd.category !== "road" && b.type !== CITY_HALL_ID)) continue
       for (const t of footprintTiles(bd, b.x, b.y, b.rotation)) networkTiles.add(key(t.x, t.y))
     }
     const touchesRoad = tiles.some((t) =>
@@ -575,17 +1038,27 @@ export function validatePlacement(city: CityState, req: PlaceRequest): Placement
     )
     if (!touchesRoad) return err("no_road", `${def.name} must touch a road connected to City Hall.`)
   }
+
+  const providesUtility = (def.provides?.power ?? 0) > 0 || (def.provides?.water ?? 0) > 0
+  if (def.category !== "road" && !providesUtility) {
+    const stats = simulateBuildings(withConnectivityBuildings(city.buildings))
+    if (stats.powerDemand > 0 && stats.powerSupply <= 0) return err("no_power", `${def.name} needs power — build a Power Plant first.`)
+    if (stats.waterDemand > 0 && stats.waterSupply <= 0) return err("no_water", `${def.name} needs water — build a Water Tower first.`)
+  }
   return null
 }
 
-export function placeBuilding(city: CityState, req: PlaceRequest, now = Date.now()): ActionResult {
+export function placeBuilding(city: CityState, req: PlaceRequest, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  req = snapRequest(req)
   const problem = validatePlacement(city, req)
   if (problem) return fail(problem)
   const def = BUILDING_BY_ID.get(req.type)!
   const rotation = req.rotation ?? 0
 
   let state = ensureObjectives(city, now)
-  state = payCost(state, def.cost, "construction_cost", `Built ${def.name}`, now)
+  state = payCost(state, def.cost, "construction_cost", `Built ${def.name}`, now, idempotencyKey)
 
   const building: Building = {
     id: uid("b"),
@@ -599,6 +1072,7 @@ export function placeBuilding(city: CityState, req: PlaceRequest, now = Date.now
     buffer: 0,
     connected: false,
     jobs: [],
+    autoRun: def.autoRun,
   }
   state = { ...state, buildings: [...state.buildings, building] }
   state = withConnectivity(state)
@@ -606,22 +1080,93 @@ export function placeBuilding(city: CityState, req: PlaceRequest, now = Date.now
   const xpGain = (def.cost.coins ?? 0) * PROGRESSION.xpPerCoinSpentOnConstruction
   const { state: xpState, events } = gainXp(state, xpGain)
   state = bumpObjective(xpState, "place_building", 1)
-  return { ok: true, state, events }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events }
 }
 
 // ---------------------------------------------------------------------------
-// demolish / upgrade
+// demolish / move / upgrade
 
-export function demolishBuilding(city: CityState, buildingId: string): ActionResult {
+export function demolishBuilding(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
   const target = city.buildings.find((b) => b.id === buildingId)
   if (!target) return fail(err("not_found", "Building not found."))
   if (target.type === CITY_HALL_ID) return fail(err("invalid_state", "The City Hall cannot be demolished."))
   let state: CityState = { ...city, buildings: city.buildings.filter((b) => b.id !== buildingId) }
   state = withConnectivity(state)
-  return { ok: true, state }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }
 
-export function upgradeBuilding(city: CityState, buildingId: string, now = Date.now()): ActionResult {
+export interface MoveRequest {
+  buildingId: string
+  x: number
+  y: number
+  rotation?: Building["rotation"]
+}
+
+function roadNetworkTiles(buildings: Building[], excludeId?: string): Set<string> {
+  const connected = computeConnected(buildings.filter((b) => b.id !== excludeId))
+  const networkTiles = new Set<string>()
+  for (const b of buildings) {
+    if (b.id === excludeId || !connected.has(b.id)) continue
+    const bd = defFor(b)
+    if (!bd || (bd.category !== "road" && b.type !== CITY_HALL_ID)) continue
+    for (const t of footprintTiles(bd, b.x, b.y, b.rotation)) networkTiles.add(key(t.x, t.y))
+  }
+  return networkTiles
+}
+
+export function validateMove(city: CityState, req: MoveRequest): PlacementError | null {
+  const target = city.buildings.find((b) => b.id === req.buildingId)
+  if (!target) return err("not_found", "Building not found.")
+  const def = defFor(target)
+  if (!def) return err("not_found", "Unknown building type.")
+  if (target.type === CITY_HALL_ID) return err("invalid_state", "The City Hall cannot be moved.")
+  if (def.category === "road") {
+    const even = (n: number) => n - (((n % 2) + 2) % 2)
+    req = { ...req, x: even(req.x), y: even(req.y) }
+  }
+
+  const rotation = req.rotation ?? target.rotation
+  const tiles = footprintTiles(def, req.x, req.y, rotation)
+  if (tiles.some((t) => t.x < 0 || t.y < 0 || t.x >= GRID.width || t.y >= GRID.height)) {
+    return err("out_of_bounds", "That footprint hangs off the map.")
+  }
+  const occupied = occupiedTiles(city.buildings.filter((b) => b.id !== target.id))
+  if (tiles.some((t) => occupied.has(key(t.x, t.y)))) return err("occupied", "Part of that footprint is already occupied.")
+
+  if (def.category !== "road") {
+    const networkTiles = roadNetworkTiles(city.buildings, target.id)
+    const touchesRoad = tiles.some((t) =>
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => networkTiles.has(key(t.x + dx, t.y + dy))),
+    )
+    if (!touchesRoad) return err("no_road", `${def.name} must touch a road connected to City Hall.`)
+  }
+  return null
+}
+
+export function moveBuilding(city: CityState, buildingId: string, x: number, y: number, rotation?: Building["rotation"], now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  const targetDef = city.buildings.find((b) => b.id === buildingId)
+  if (targetDef && defFor(targetDef)?.category === "road") {
+    const even = (n: number) => n - (((n % 2) + 2) % 2)
+    x = even(x)
+    y = even(y)
+  }
+  const problem = validateMove(city, { buildingId, x, y, rotation })
+  if (problem) return fail(problem)
+  let state: CityState = {
+    ...city,
+    buildings: city.buildings.map((b) => (b.id === buildingId ? { ...b, x, y, rotation: rotation ?? b.rotation } : b)),
+  }
+  state = withConnectivity(state)
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
+}
+
+export function upgradeBuilding(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
   const target = city.buildings.find((b) => b.id === buildingId)
   if (!target) return fail(err("not_found", "Building not found."))
   const def = defFor(target)
@@ -640,7 +1185,7 @@ export function upgradeBuilding(city: CityState, buildingId: string, now = Date.
   }
   if (!canAfford(city, cost)) return fail(err("unaffordable", "You can't afford that upgrade."))
 
-  let state = payCost(city, cost, "upgrade_cost", `Upgraded ${def.name}`, now)
+  let state = payCost(city, cost, "upgrade_cost", `Upgraded ${def.name}`, now, idempotencyKey)
   state = {
     ...state,
     buildings: state.buildings.map((b) =>
@@ -649,13 +1194,15 @@ export function upgradeBuilding(city: CityState, buildingId: string, now = Date.
   }
   const { state: xpState, events } = gainXp(state, (cost.coins ?? 0) * PROGRESSION.xpPerCoinSpentOnConstruction)
   state = bumpObjective(xpState, "upgrade_house", 1)
-  return { ok: true, state, events }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events }
 }
 
 // ---------------------------------------------------------------------------
 // taxes / collection
 
-export function collectTaxes(city: CityState, now = Date.now()): ActionResult {
+export function collectTaxes(city: CityState, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
   const amount = city.pendingTaxes
   if (amount <= 0) return fail(err("invalid_state", "No taxes are waiting to be collected."))
   const coins = Math.floor(amount)
@@ -663,14 +1210,16 @@ export function collectTaxes(city: CityState, now = Date.now()): ActionResult {
     ...city,
     coins: city.coins + coins,
     pendingTaxes: city.pendingTaxes - coins,
-    ledger: [...city.ledger, makeEntry("taxes", "coins", coins, "Collected city taxes", now)].slice(-LEDGER_LIMIT),
+    ledger: [...city.ledger, makeEntry("taxes", "coins", coins, "Collected city taxes", now, idempotencyKey)].slice(-LEDGER_LIMIT),
   }
   state = bumpObjective(state, "collect_taxes", coins)
-  return { ok: true, state }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }
 
 /** Collect a resource building's output buffer, or a processing building's ready jobs. */
-export function collectBuildingOutput(city: CityState, buildingId: string, now = Date.now()): ActionResult {
+export function collectBuildingOutput(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
   const target = city.buildings.find((b) => b.id === buildingId)
   if (!target) return fail(err("not_found", "Building not found."))
   const def = defFor(target)
@@ -693,9 +1242,20 @@ export function collectBuildingOutput(city: CityState, buildingId: string, now =
       ...state,
       inventory,
       buildings: state.buildings.map((b) => (b.id === buildingId ? { ...b, buffer: b.buffer - take } : b)),
-      ledger: [...state.ledger, makeEntry("collection", res, take, `Collected ${def.name} output`, now)].slice(-LEDGER_LIMIT),
+      ledger: [...state.ledger, makeEntry("collection", res, take, `Collected ${def.name} output`, now, idempotencyKey)].slice(-LEDGER_LIMIT),
     }
     collected = take
+  } else if (def.sells) {
+    // Shop buffer holds coins earned from sales.
+    const amount = Math.floor(target.buffer)
+    if (amount <= 0) return fail(err("invalid_state", "No sales to collect yet."))
+    state = {
+      ...state,
+      coins: state.coins + amount,
+      buildings: state.buildings.map((b) => (b.id === buildingId ? { ...b, buffer: b.buffer - amount } : b)),
+      ledger: [...state.ledger, makeEntry("collection", "coins", amount, `Collected ${def.name} sales`, now, idempotencyKey)].slice(-LEDGER_LIMIT),
+    }
+    collected = amount
   } else if (def.recipe) {
     const ready = target.jobs.filter((j) => j.status === "ready")
     if (!ready.length) return fail(err("invalid_state", "No finished jobs to collect."))
@@ -713,7 +1273,7 @@ export function collectBuildingOutput(city: CityState, buildingId: string, now =
       }
       collected += Object.values(job.outputs).reduce((a, c) => a + c, 0)
       for (const [r, amount] of Object.entries(job.outputs) as [Exclude<ResourceId, "coins">, number][]) {
-        entries.push(makeEntry("production_output", r, amount, `Collected ${def.name} job`, now))
+        entries.push(makeEntry("production_output", r, amount, `Collected ${def.name} job`, now, idempotencyKey))
       }
     }
     state = {
@@ -727,18 +1287,21 @@ export function collectBuildingOutput(city: CityState, buildingId: string, now =
   }
 
   const { state: xpState, events } = gainXp(state, collected * PROGRESSION.xpPerUnitCollected)
-  state = bumpObjective(xpState, "collect_goods", collected)
+  state = def.sells ? xpState : bumpObjective(xpState, "collect_goods", collected)
   for (const [r, amount] of Object.entries(perResource)) {
-    if (amount > 0) state = bumpObjective(state, "produce_resource", amount, r)
+    if (amount > 0 && r !== "coins") state = bumpObjective(state, "produce_resource", amount, r)
   }
-  return { ok: true, state, events }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events }
 }
 
 // ---------------------------------------------------------------------------
 // production jobs
 
-export function startProductionJob(city: CityState, buildingId: string, now = Date.now()): ActionResult {
-  const target = city.buildings.find((b) => b.id === buildingId)
+export function startProductionJob(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  const base = withConnectivity(city)
+  const target = base.buildings.find((b) => b.id === buildingId)
   if (!target) return fail(err("not_found", "Building not found."))
   const def = defFor(target)
   const recipe = def?.recipe
@@ -749,36 +1312,59 @@ export function startProductionJob(city: CityState, buildingId: string, now = Da
   if (running >= recipe.jobSlots) return fail(err("slots_full", "All job slots are busy."))
   for (const r of RESOURCES) {
     const need = recipe.inputs[r] ?? 0
-    if (need > 0 && city.inventory[r] < need) return fail(err("insufficient_input", `Not enough ${r}.`))
+    if (need > 0 && base.inventory[r] < need) return fail(err("insufficient_input", `Not enough ${r}.`))
   }
 
+  const cov = computeCoverage(base.buildings)
+  if (def.needs?.power && !cov.served.power.has(buildingId)) return fail(err("no_power", "That building has no power coverage."))
+  if (def.needs?.water && !cov.served.water.has(buildingId)) return fail(err("no_water", "That building has no water coverage."))
+
   const inputs = { ...recipe.inputs }
-  const inventory: Inventory = { ...city.inventory }
+  const inventory: Inventory = { ...base.inventory }
   for (const r of RESOURCES) inventory[r] -= recipe.inputs[r] ?? 0
-  let entries = city.ledger
+  let entries = base.ledger
   for (const r of RESOURCES) {
     const amount = recipe.inputs[r] ?? 0
-    if (amount > 0) entries = [...entries, makeEntry("production_input", r, -amount, `Started ${def.name} job`, now)].slice(-LEDGER_LIMIT)
+    if (amount > 0) entries = [...entries, makeEntry("production_input", r, -amount, `Started ${def.name} job`, now, idempotencyKey)].slice(-LEDGER_LIMIT)
   }
+  const durationMs = recipe.durationSeconds * 1000
   const job: ProductionJob = {
     id: uid("job"),
     buildingId,
     inputs,
     outputs: { ...recipe.outputs },
     startedAt: now,
-    endsAt: now + recipe.durationSeconds * 1000,
+    endsAt: now + durationMs,
     status: "running",
+    workDone: 0,
   }
   const state: CityState = {
-    ...city,
+    ...base,
     inventory,
     ledger: entries,
-    buildings: city.buildings.map((b) => (b.id === buildingId ? { ...b, jobs: [...b.jobs, job] } : b)),
+    buildings: base.buildings.map((b) => (b.id === buildingId ? { ...b, jobs: [...b.jobs, job] } : b)),
   }
-  return { ok: true, state }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }
 
-export function cancelProductionJob(city: CityState, jobId: string, now = Date.now()): ActionResult {
+/** Toggle whether a recipe building auto-starts jobs and auto-delivers output. */
+export function setBuildingAutoRun(city: CityState, buildingId: string, autoRun: boolean, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  const target = city.buildings.find((b) => b.id === buildingId)
+  if (!target) return fail(err("not_found", "Building not found."))
+  const def = defFor(target)
+  if (!def?.recipe) return fail(err("invalid_recipe", "That building has no recipe."))
+  const state: CityState = {
+    ...city,
+    buildings: city.buildings.map((b) => (b.id === buildingId ? { ...b, autoRun } : b)),
+  }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
+}
+
+export function cancelProductionJob(city: CityState, jobId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
   const owner = city.buildings.find((b) => b.jobs.some((j) => j.id === jobId))
   const job = owner?.jobs.find((j) => j.id === jobId)
   if (!owner || !job) return fail(err("not_found", "Job not found."))
@@ -793,7 +1379,7 @@ export function cancelProductionJob(city: CityState, jobId: string, now = Date.n
     const take = Math.min(refund, space)
     if (take <= 0) continue
     inventory[r] += take
-    entries.push(makeEntry("adjustment", r, take, `Cancelled ${owner.type} job (50% refund)`, now))
+    entries.push(makeEntry("adjustment", r, take, `Cancelled ${owner.type} job (50% refund)`, now, idempotencyKey))
   }
   const state: CityState = {
     ...city,
@@ -801,13 +1387,15 @@ export function cancelProductionJob(city: CityState, jobId: string, now = Date.n
     ledger: [...city.ledger, ...entries].slice(-LEDGER_LIMIT),
     buildings: city.buildings.map((b) => (b.id === owner.id ? { ...b, jobs: b.jobs.filter((j) => j.id !== jobId) } : b)),
   }
-  return { ok: true, state }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }
 
 // ---------------------------------------------------------------------------
 // objectives
 
-export function claimObjective(city: CityState, objectiveId: string, now = Date.now()): ActionResult {
+export function claimObjective(city: CityState, objectiveId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
   const objective = city.objectives.find((o) => o.id === objectiveId)
   if (!objective) return fail(err("not_found", "Objective not found."))
   if (!objective.completed) return fail(err("invalid_state", "That objective isn't complete yet."))
@@ -817,28 +1405,31 @@ export function claimObjective(city: CityState, objectiveId: string, now = Date.
     ...city,
     coins: city.coins + objective.rewardCoins,
     objectives: city.objectives.map((o) => (o.id === objectiveId ? { ...o, claimed: true } : o)),
-    ledger: [...city.ledger, makeEntry("objective_reward", "coins", objective.rewardCoins, `Objective: ${objective.description}`, now)].slice(-LEDGER_LIMIT),
+    ledger: [...city.ledger, makeEntry("objective_reward", "coins", objective.rewardCoins, `Objective: ${objective.description}`, now, idempotencyKey)].slice(-LEDGER_LIMIT),
   }
   const { state: xpState, events } = gainXp(state, objective.rewardXp)
   state = xpState
-  return { ok: true, state, events }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events }
 }
 
-export function rerollObjectives(city: CityState, now = Date.now()): ActionResult {
+export function rerollObjectives(city: CityState, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
   const date = utcDate(now)
   const state = ensureObjectives(city, now)
   if (state.rerollsUsed >= PROGRESSION.freeRerollsPerDay) return fail(err("limit_reached", "No rerolls left today."))
   const kept = state.objectives.filter((o) => o.claimed)
-  const fresh = rollObjectives(now).map((o, i) => ({ ...o, id: `obj-${date}-r${state.rerollsUsed}-${i}` }))
-  return { ok: true, state: { ...state, objectives: [...kept, ...fresh], rerollsUsed: state.rerollsUsed + 1 } }
+  const fresh = rollObjectives(now, `${state.id}:${date}:reroll:${state.rerollsUsed}`).map((o, i) => ({ ...o, id: `obj-${date}-r${state.rerollsUsed}-${i}` }))
+  return { ok: true, state: withIdempotencyKey({ ...state, objectives: [...kept, ...fresh], rerollsUsed: state.rerollsUsed + 1 }, idempotencyKey) }
 }
 
 // ---------------------------------------------------------------------------
 // warehouse capacity (derived, not stored)
 
 export function effectiveWarehouseCapacity(city: CityState): number {
+  const connected = computeConnected(city.buildings)
   const bonus = city.buildings.reduce((sum, b) => {
-    if (!isWorking(b)) return sum
+    if (b.status !== "active" || !connected.has(b.id)) return sum
     const def = defFor(b)
     return sum + (def?.storageCapacity ?? 0)
   }, 0)

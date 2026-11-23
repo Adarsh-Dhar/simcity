@@ -1,4 +1,4 @@
-import type { BuildingDef, Cost, ResourceId } from "./config"
+import type { BuildingDef, Cost, NetKind, ResourceId } from "./config"
 
 // All timestamps are epoch milliseconds. The server stores timestamps, never
 // running processes — settle(city, now) derives everything.
@@ -26,8 +26,10 @@ export interface Building {
   buffer: number
   /** Whether the footprint touches the road network connected to City Hall. */
   connected: boolean
-  /** Processing jobs for this building (processing category only). */
+  /** Processing jobs for this building (industry category only). */
   jobs: ProductionJob[]
+  /** When false, recipe jobs only run when started manually. Default true. */
+  autoRun?: boolean
 }
 
 export type JobStatus = "running" | "ready"
@@ -40,8 +42,11 @@ export interface ProductionJob {
   /** Outputs to grant on collection. */
   outputs: Partial<Record<Exclude<ResourceId, "coins">, number>>
   startedAt: number
+  /** Nominal finish at full utility. `workDone` is the authoritative progress. */
   endsAt: number
   status: JobStatus
+  /** Full-speed milliseconds of work completed so far. */
+  workDone?: number
 }
 
 export type Inventory = Record<Exclude<ResourceId, "coins">, number>
@@ -106,6 +111,8 @@ export interface CityState {
   objectivesDate: string
   rerollsUsed: number
   ledger: LedgerEntry[]
+  /** Recently applied action keys; retries return the already-mutated state. */
+  idempotencyKeys?: string[]
 }
 
 // ---- Placement / validation ----
@@ -143,6 +150,8 @@ export interface GameEvent {
     | "objective_complete"
     | "unlocks"
   buildingId?: string
+  jobId?: string
+  objectiveId?: string
   level?: number
   unlocked?: string[]
 }
@@ -160,11 +169,126 @@ export interface CityStats {
   powerSupply: number
   waterDemand: number
   waterSupply: number
+  powerRatio: number
+  waterRatio: number
   utilityRatio: number
   happiness: number
   taxPerHour: number
   connectedBuildings: number
   totalBuildings: number
+  /** served/total consumer counts per coverage network */
+  coverage: Record<NetKind, { served: number; total: number }>
+  /** Houses without both power and water. */
+  unservedHouses: number
+}
+
+// ---- Marketplace / region / rankings (schema for the server-backed release) ----
+
+export type MarketResource = Exclude<ResourceId, "coins">
+export type MarketOrderSide = "buy" | "sell"
+export type MarketListingStatus = "active" | "filled" | "expired" | "cancelled"
+export type MarketOrderStatus = "open" | "filled" | "cancelled" | "expired"
+
+export interface MarketPrice {
+  resource: MarketResource
+  referenceCoins: number
+  lowCoins: number
+  highCoins: number
+  municipalBuyCoins: number
+  municipalSellCoins: number
+  lastPriceCoins: number
+  volume24h: number
+  updatedAt: number
+}
+
+export interface MarketListing {
+  id: string
+  cityId: string
+  resource: MarketResource
+  quantity: number
+  pricePerUnitCoins: number
+  listedAt: number
+  expiresAt: number
+  status: MarketListingStatus
+  idempotencyKey?: string
+}
+
+export interface MarketOrder {
+  id: string
+  cityId: string
+  side: MarketOrderSide
+  resource: MarketResource
+  quantity: number
+  filledQuantity: number
+  pricePerUnitCoins: number
+  placedAt: number
+  expiresAt: number
+  status: MarketOrderStatus
+  idempotencyKey?: string
+}
+
+export interface MarketTrade {
+  id: string
+  at: number
+  buyerCityId: string
+  sellerCityId: string
+  resource: MarketResource
+  quantity: number
+  pricePerUnitCoins: number
+  feeCoins: number
+  listingId?: string
+  orderId?: string
+  idempotencyKey?: string
+}
+
+export interface MarketState {
+  prices: MarketPrice[]
+  listings: MarketListing[]
+  orders: MarketOrder[]
+  trades: MarketTrade[]
+}
+
+export type RegionProjectStatus = "planned" | "active" | "complete"
+
+export interface RegionProject {
+  id: string
+  name: string
+  description: string
+  goalCities: number
+  progress: number
+  contributorCityIds: string[]
+  startsAt: number
+  endsAt: number
+  status: RegionProjectStatus
+}
+
+export interface Region {
+  id: string
+  name: string
+  cityCount: number
+  minCities: number
+  maxCities: number
+  projects: RegionProject[]
+}
+
+export type RankingKind = "level" | "population" | "happiness" | "economy"
+
+export interface RankingEntry {
+  cityId: string
+  cityName: string
+  level: number
+  population: number
+  happiness: number
+  taxPerHour: number
+  score: number
+  updatedAt: number
+}
+
+export interface RankingBoard {
+  id: RankingKind
+  name: string
+  entries: RankingEntry[]
+  generatedAt: number
 }
 
 // Re-export for convenience

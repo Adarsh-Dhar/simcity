@@ -1,0 +1,753 @@
+"use client"
+
+import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber"
+import { OrbitControls } from "@react-three/drei"
+import { CanvasTexture, DataTexture, RepeatWrapping, SRGBColorSpace, type Mesh } from "three"
+import { memo, useEffect, useMemo, useRef } from "react"
+import { BUILDING_BY_ID, GRID, type NetKind } from "@/lib/game/config"
+import type { Coverage } from "@/lib/game/coverage"
+import type { Building } from "@/lib/game/types"
+import type { BuildingDef } from "@/lib/game/config"
+
+export interface SceneTile {
+  x: number
+  y: number
+}
+
+interface Props {
+  buildings: Building[]
+  selectedId: string | null
+  ghostTiles: SceneTile[] | null
+  ghostOk: boolean
+  now: number
+  coverage?: Coverage | null
+  overlay?: NetKind | null
+  ghostNet?: NetKind | null
+  ghostRange?: number
+  onTileClick: (tile: SceneTile) => void
+  onTileHover: (tile: SceneTile | null) => void
+}
+
+const HALF_W = GRID.width / 2
+const HALF_H = GRID.height / 2
+const SPAN = Math.max(GRID.width, GRID.height)
+
+function worldX(tile: number) {
+  return tile - (GRID.width - 1) / 2
+}
+
+function worldZ(tile: number) {
+  return tile - (GRID.height - 1) / 2
+}
+
+function tileFromPoint(point: { x: number; z: number }): SceneTile | null {
+  const x = Math.floor(point.x + HALF_W)
+  const y = Math.floor(point.z + HALF_H)
+  return x >= 0 && y >= 0 && x < GRID.width && y < GRID.height ? { x, y } : null
+}
+
+// Checkerboard ground: one texture tile covers GROUND_CELLS map cells, repeated
+// across the whole grid — far cheaper than one mesh per tile.
+const GROUND_CELLS = 8
+const GROUND_PX = 8
+
+function makeGroundTexture(): DataTexture {
+  const size = GROUND_CELLS * GROUND_PX
+  const data = new Uint8Array(size * size * 4)
+  const even: [number, number, number] = [0xa6, 0xd7, 0x8d]
+  const odd: [number, number, number] = [0x9f, 0xd1, 0x84]
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const c = (Math.floor(x / GROUND_PX) + Math.floor(y / GROUND_PX)) % 2 === 0 ? even : odd
+      const i = (y * size + x) * 4
+      data[i] = c[0]
+      data[i + 1] = c[1]
+      data[i + 2] = c[2]
+      data[i + 3] = 255
+    }
+  }
+  const tex = new DataTexture(data, size, size)
+  tex.wrapS = tex.wrapT = RepeatWrapping
+  tex.repeat.set(GRID.width / GROUND_CELLS, GRID.height / GROUND_CELLS)
+  tex.colorSpace = SRGBColorSpace
+  tex.needsUpdate = true
+  return tex
+}
+
+// ---------------------------------------------------------------------------
+// per-type visuals
+
+function hashId(id: string): number {
+  let h = 0
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0
+  return h
+}
+
+const HOUSE_WALLS = ["#f6d9b8", "#f2c9a4", "#ecd2b4", "#f8e0c4"]
+const HOUSE_ROOFS = ["#c96f4a", "#b85c3e", "#a9714b", "#8f5f43"]
+
+function houseHeight(b: Building): number {
+  return 0.5 + b.level * 0.18
+}
+
+/** The distinct look for each building type. */
+function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: number; h: number }) {
+  const variant = hashId(b.id) % 4
+  const wall = HOUSE_WALLS[variant]
+  const roof = HOUSE_ROOFS[variant]
+  const under = b.status === "under_construction"
+  const opacity = under ? 0.55 : b.connected ? 1 : 0.5
+
+  const box = (color: string, sx: number, sy: number, sz: number, x = 0, y = 0, z = 0, extra?: object) => (
+    <mesh key={color + sx + sy + sz + x + y + z} position={[x, y, z]} castShadow={!under} raycast={() => null} {...extra}>
+      <boxGeometry args={[sx, sy, sz]} />
+      <meshStandardMaterial color={color} roughness={0.9} transparent={opacity < 1} opacity={opacity} />
+    </mesh>
+  )
+  const cyl = (color: string, rTop: number, rBot: number, height: number, x = 0, y = 0, z = 0, seg = 10) => (
+    <mesh key={`c${color}${rTop}${height}${x}${y}${z}`} position={[x, y, z]} castShadow={!under} raycast={() => null}>
+      <cylinderGeometry args={[rTop, rBot, height, seg]} />
+      <meshStandardMaterial color={color} roughness={0.9} transparent={opacity < 1} opacity={opacity} />
+    </mesh>
+  )
+  const cone = (color: string, r: number, height: number, x = 0, y = 0, z = 0, seg = 4) => (
+    <mesh key={`k${color}${r}${height}${x}${y}${z}`} position={[x, y, z]} rotation={[0, Math.PI / 4, 0]} castShadow={!under} raycast={() => null}>
+      <coneGeometry args={[r, height, seg]} />
+      <meshStandardMaterial color={color} roughness={0.9} transparent={opacity < 1} opacity={opacity} />
+    </mesh>
+  )
+
+  const id = def.id
+  const cat = def.category
+
+  // ---- roads ----
+  if (cat === "road") {
+    if (id === "dirt_road") return <>{box("#9a7b52", w * 0.96, 0.07, h * 0.96, 0, 0.035, 0)}</>
+    if (id === "avenue") {
+      return (
+        <>
+          {box("#5d6b76", w * 0.96, 0.09, h * 0.96, 0, 0.045, 0)}
+          {box("#e8e4d4", 0.18, 0.1, h * 0.96, 0, 0.05, 0)}
+          {[-1, 1].map((s) => box("#7fae62", 0.3, 0.12, h * 0.9, s * (w / 2 - 0.4), 0.06, 0))}
+        </>
+      )
+    }
+    if (id === "roundabout") {
+      return (
+        <>
+          {cyl("#6d7883", w * 0.46, w * 0.5, 0.08, 0, 0.04, 0, 24)}
+          {cyl("#87a96b", w * 0.3, w * 0.3, 0.09, 0, 0.045, 0, 20)}
+        </>
+      )
+    }
+    // street
+    return (
+      <>
+        {box("#59636d", w * 0.96, 0.1, h * 0.96, 0, 0.05, 0)}
+        {box("#d9d4c4", w * 0.9, 0.11, 0.12, 0, 0.055, 0)}
+      </>
+    )
+  }
+
+  // ---- housing ----
+  if (cat === "housing") {
+    const hh = id === "highrise" ? 1.9 + b.level * 0.25 : houseHeight(b)
+    if (id === "highrise") {
+      return (
+        <>
+          {box("#9fc3e8", w * 0.8, hh, h * 0.8, 0, hh / 2, 0)}
+          {box("#7aa8d4", w * 0.84, 0.12, h * 0.84, 0, hh, 0)}
+          {[-1, 1].map((sx) => [-1, 1].map((sz) => box("#eaf4ff", 0.18, hh * 0.8, 0.1, sx * w * 0.28, hh / 2, sz * h * 0.28)))}
+        </>
+      )
+    }
+    if (id === "apartment_block") {
+      return (
+        <>
+          {box(wall, w * 0.86, hh * 0.8, h * 0.86, 0, (hh * 0.8) / 2, 0)}
+          {box("#8a6f55", w * 0.9, 0.14, h * 0.9, 0, hh * 0.8, 0)}
+          {box("#5b7d99", w * 0.3, 0.5, 0.08, 0, hh * 0.4, h * 0.44)}
+          {cyl("#7d8a94", 0.22, 0.22, 0.35, w * 0.3, hh * 0.8 + 0.17, -h * 0.2, 8)}
+        </>
+      )
+    }
+    // cottage / small_house / townhouse — pitched roof + chimney
+    const bodies = id === "townhouse" ? 3 : 1
+    const bw = (w * 0.8) / bodies
+    return (
+      <>
+        {Array.from({ length: bodies }, (_, i) => {
+          const ox = (i - (bodies - 1) / 2) * bw
+          return (
+            <group key={i} position={[ox, 0, 0]}>
+              {box(wall, bw * 0.92, hh * 0.62, h * 0.86, 0, (hh * 0.62) / 2, 0)}
+              {cone(roof, Math.max(bw, h * 0.86) * 0.72, hh * 0.5, 0, hh * 0.62 + hh * 0.25, 0, 4)}
+              {box("#6d4c33", 0.16, 0.3, 0.16, bw * 0.28, hh * 0.75, -h * 0.2)}
+            </group>
+          )
+        })}
+      </>
+    )
+  }
+
+  // ---- resources ----
+  if (cat === "resource") {
+    if (id === "farm") {
+      return (
+        <>
+          {box("#8a6b45", w * 0.94, 0.1, h * 0.94, 0, 0.05, 0)}
+          {[-0.25, 0, 0.25].map((o) => box("#5da24a", w * 0.8, 0.14, 0.3, 0, 0.16, o * h))}
+          {box("#b04a3a", w * 0.3, 0.42, h * 0.24, -w * 0.3, 0.21, -h * 0.28)}
+          {cone("#a8552f", 0.3, 0.3, -w * 0.3, 0.52, -h * 0.28, 4)}
+        </>
+      )
+    }
+    if (id === "forestry_camp") {
+      return (
+        <>
+          {box("#7a5b3a", w * 0.9, 0.12, h * 0.9, 0, 0.06, 0)}
+          {[[-0.3, -0.3], [0.28, -0.25], [-0.28, 0.3], [0.3, 0.28]].map(([x, z], i) => (
+            <group key={i} position={[x * w, 0, z * h]}>
+              {cyl("#6d4c2f", 0.07, 0.09, 0.5, 0, 0.25, 0, 6)}
+              {cone("#3f7d3a", 0.34, 0.7, 0, 0.85, 0, 6)}
+            </group>
+          ))}
+          {box("#c9a06a", 0.5, 0.3, 0.5, w * 0.28, 0.15, h * 0.28)}
+        </>
+      )
+    }
+    if (id === "quarry" || id === "iron_mine") {
+      const rock = id === "quarry" ? "#9a9a92" : "#5d5a66"
+      return (
+        <>
+          {box("#8d8578", w * 0.94, 0.1, h * 0.94, 0, 0.05, 0)}
+          {[[-0.28, -0.2, 0.5], [0.05, -0.3, 0.7], [0.3, 0.05, 0.45], [-0.1, 0.28, 0.6]].map(([x, z, s], i) => (
+            <mesh key={i} position={[x * w, 0.1 + s * 0.28, z * h]} castShadow={!under} raycast={() => null}>
+              <dodecahedronGeometry args={[s * 0.5, 0]} />
+              <meshStandardMaterial color={rock} roughness={1} transparent={opacity < 1} opacity={opacity} />
+            </mesh>
+          ))}
+          {box("#c9a06a", 0.4, 0.5, 0.4, w * 0.32, 0.25, -h * 0.3)}
+        </>
+      )
+    }
+    return null
+  }
+
+  // ---- industry ----
+  if (cat === "industry") {
+    const hh = 0.7 + b.level * 0.05
+    return (
+      <>
+        {box("#b98d5f", w * 0.9, hh, h * 0.85, 0, hh / 2, 0)}
+        {box("#8a6a45", w * 0.94, 0.12, h * 0.89, 0, hh, 0)}
+        {[-0.25, 0.25].map((x, i) => cyl(i === 0 ? "#c96f4a" : "#8d99a5", 0.16, 0.2, hh + 0.5, x * w, (hh + 0.5) / 2, -h * 0.25, 8))}
+        {box("#5d4a33", w * 0.2, 0.3, 0.08, 0, 0.15, h * 0.43)}
+        {id === "factory" && box("#7fae62", w * 0.2, 0.1, h * 0.2, w * 0.3, hh + 0.17, h * 0.2)}
+      </>
+    )
+  }
+
+  // ---- commercial ----
+  if (cat === "commercial") {
+    const palettes: Record<string, [string, string]> = {
+      general_store: ["#e8b64c", "#8a5a2b"],
+      grocery: ["#7fbf6a", "#4c7a3d"],
+      cafe: ["#c98d5f", "#6d4c33"],
+      market_square: ["#d9a05b", "#9c6b3d"],
+      bank: ["#c9c2b4", "#6d7683"],
+      mall: ["#b9c6d4", "#5d7290"],
+    }
+    const [wallC, trimC] = palettes[id] ?? ["#d9c9a8", "#8a7a5f"]
+    if (id === "market_square") {
+      return (
+        <>
+          {box("#b8ad96", w * 0.94, 0.08, h * 0.94, 0, 0.04, 0)}
+          {[[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]].map(([x, z], i) => (
+            <group key={i} position={[x * w, 0, z * h]}>
+              {cyl("#8a6f4d", 0.05, 0.05, 0.5, 0, 0.25, 0, 6)}
+              {cone("#d95f4b", 0.4, 0.35, 0, 0.65, 0, 4)}
+            </group>
+          ))}
+          {cyl("#7fb3d9", 0.3, 0.34, 0.25, 0, 0.2, 0, 10)}
+        </>
+      )
+    }
+    const hh = id === "mall" ? 1.1 : 0.55
+    return (
+      <>
+        {box(wallC, w * 0.88, hh, h * 0.88, 0, hh / 2, 0)}
+        {box(trimC, w * 0.92, 0.14, h * 0.92, 0, hh, 0)}
+        {box("#f5e9c9", w * 0.5, hh * 0.4, 0.06, 0, hh * 0.25, h * 0.45)}
+        {id === "bank" && box("#e8c85a", 0.3, 0.3, 0.3, 0, hh + 0.15, 0)}
+        {id === "mall" && [-0.2, 0, 0.2].map((x, i) => box("#8fb7df", 0.1, 0.7, 0.1, x * w, hh + 0.4, 0))}
+      </>
+    )
+  }
+
+  // ---- utilities ----
+  if (cat === "utility") {
+    if (id === "wind_turbine") return <WindTurbine under={under} opacity={opacity} />
+    if (id === "power_plant") {
+      return (
+        <>
+          {box("#7d8a94", w * 0.9, 0.7, h * 0.85, 0, 0.35, 0)}
+          {[-0.25, 0.25].map((x, i) => (
+            <group key={i} position={[x * w, 0, -h * 0.15]}>
+              {cyl("#cfd6da", 0.3 - i * 0.06, 0.38 - i * 0.06, 1.1, 0, 0.55, 0, 12)}
+              {cyl("#9aa5ad", 0.34 - i * 0.06, 0.34 - i * 0.06, 0.12, 0, 1.12, 0, 12)}
+            </group>
+          ))}
+          {box("#5d4a33", w * 0.2, 0.5, 0.2, w * 0.3, 0.25, h * 0.3)}
+        </>
+      )
+    }
+    if (id === "solar_farm") {
+      return (
+        <>
+          {box("#7a8a94", w * 0.94, 0.08, h * 0.94, 0, 0.04, 0)}
+          {[[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]].map(([x, z], i) => (
+            <group key={i} position={[x * w, 0.15, z * h]} rotation={[-0.5, 0, 0]}>
+              {box("#2e4a6b", 0.7, 0.06, 0.9, 0, 0, 0)}
+              {box("#b9c6d4", 0.74, 0.03, 0.94, 0, 0.04, 0)}
+            </group>
+          ))}
+        </>
+      )
+    }
+    if (id === "water_tower") {
+      return (
+        <>
+          {[-0.2, 0.2].map((x) => [-0.2, 0.2].map((z) => cyl("#8a7a5f", 0.05, 0.05, 0.7, x * w, 0.35, z * h, 6)))}
+          {cyl("#5b8fc4", 0.42, 0.42, 0.6, 0, 0.95, 0, 12)}
+          {cyl("#3f6f9e", 0.46, 0.46, 0.1, 0, 1.28, 0, 12)}
+          {cone("#3f6f9e", 0.3, 0.25, 0, 1.42, 0, 12)}
+        </>
+      )
+    }
+    if (id === "water_pump") {
+      return (
+        <>
+          {box("#7d94a8", w * 0.9, 0.5, h * 0.8, 0, 0.25, 0)}
+          {cyl("#5b8fc4", 0.14, 0.14, 0.9, w * 0.28, 0.45, -h * 0.2, 8)}
+          {box("#4a6b80", 0.5, 0.1, 0.5, -w * 0.3, 0.05, h * 0.3)}
+        </>
+      )
+    }
+    return null
+  }
+
+  // ---- services ----
+  if (cat === "service") {
+    if (id === "city_hall") {
+      return (
+        <>
+          {box("#e8dfc8", w * 0.9, 0.8, h * 0.9, 0, 0.4, 0)}
+          {box("#d4c8a8", w * 0.94, 0.14, h * 0.94, 0, 0.87, 0)}
+          {cone("#8a5a2b", 0.3, 0.5, 0, 1.1, 0, 4)}
+          {[-0.28, 0.28].map((x) => cyl("#f5f0e0", 0.12, 0.14, 0.7, x * w, 0.35, h * 0.42, 8))}
+          {box("#4c9de9", 0.5, 0.34, 0.06, 0, 0.5, h * 0.46)}
+        </>
+      )
+    }
+    if (id === "fire_station") {
+      return (
+        <>
+          {box("#c94f42", w * 0.9, 0.6, h * 0.85, 0, 0.3, 0)}
+          {box("#f5f0e0", w * 0.5, 0.42, 0.08, 0, 0.3, h * 0.43)}
+          {box("#f5f0e0", w * 0.94, 0.12, h * 0.89, 0, 0.66, 0)}
+          {cyl("#8a8f96", 0.06, 0.06, 0.5, w * 0.36, 0.9, -h * 0.3, 6)}
+        </>
+      )
+    }
+    if (id === "police_station") {
+      return (
+        <>
+          {box("#4a6b9e", w * 0.9, 0.6, h * 0.85, 0, 0.3, 0)}
+          {box("#f5f0e0", w * 0.5, 0.42, 0.08, 0, 0.3, h * 0.43)}
+          {box("#f5d94c", 0.24, 0.24, 0.08, 0, 0.72, h * 0.44)}
+        </>
+      )
+    }
+    if (id === "clinic") {
+      return (
+        <>
+          {box("#eef2f5", w * 0.9, 0.65, h * 0.85, 0, 0.33, 0)}
+          {box("#e0654f", w * 0.3, 0.3, 0.08, 0, 0.62, h * 0.43)}
+          {box("#e0654f", 0.1, 0.5, 0.08, 0, 0.62, h * 0.43)}
+        </>
+      )
+    }
+    if (id === "school") {
+      return (
+        <>
+          {box("#d9b878", w * 0.88, 0.55, h * 0.82, 0, 0.28, 0)}
+          {box("#b8925a", w * 0.94, 0.12, h * 0.88, 0, 0.6, 0)}
+          {box("#8a5a2b", 0.3, 0.6, 0.3, 0, 0.85, -h * 0.25)}
+          {cone("#8a5a2b", 0.3, 0.3, 0, 1.3, -h * 0.25, 4)}
+        </>
+      )
+    }
+    return null
+  }
+
+  // ---- parks ----
+  if (cat === "park") {
+    const greens = ["#7fbf6a", "#74b460", "#86c475", "#6fae58"]
+    const g = greens[variant]
+    if (id === "lake_park") {
+      return (
+        <>
+          {box("#6fae58", w * 0.96, 0.1, h * 0.96, 0, 0.05, 0)}
+          {cyl("#5b9fd4", w * 0.3, w * 0.3, 0.12, -w * 0.15, 0.08, -h * 0.15, 16)}
+          {[[-0.3, 0.3], [0.3, 0.25], [0.25, -0.3]].map(([x, z], i) => (
+            <group key={i} position={[x * w, 0, z * h]}>
+              {cyl("#6d4c2f", 0.05, 0.07, 0.4, 0, 0.2, 0, 6)}
+              {cone(g, 0.32, 0.65, 0, 0.7, 0, 6)}
+            </group>
+          ))}
+        </>
+      )
+    }
+    if (id === "sports_field") {
+      return (
+        <>
+          {box("#5da24a", w * 0.94, 0.08, h * 0.94, 0, 0.04, 0)}
+          {box("#4c8a3d", w * 0.7, 0.09, h * 0.5, 0, 0.045, 0)}
+          {box("#f0ead0", 0.08, 0.1, h * 0.5, 0, 0.05, 0)}
+          {[-0.3, 0.3].map((x) => cyl("#d8d2c0", 0.05, 0.05, 0.5, x * w, 0.25, -h * 0.3, 6))}
+        </>
+      )
+    }
+    if (id === "plaza") {
+      return (
+        <>
+          {box("#c9c2b4", w * 0.94, 0.08, h * 0.94, 0, 0.04, 0)}
+          {cyl("#7fb3d9", 0.3, 0.34, 0.2, 0, 0.12, 0, 12)}
+          {cyl("#e8e4d4", 0.08, 0.12, 0.5, 0, 0.3, 0, 8)}
+          {[[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]].map(([x, z], i) => (
+            <group key={i} position={[x * w, 0, z * h]}>
+              {cyl("#8a6f4d", 0.04, 0.04, 0.35, 0, 0.18, 0, 6)}
+              {cone(g, 0.26, 0.5, 0, 0.55, 0, 6)}
+            </group>
+          ))}
+        </>
+      )
+    }
+    // pocket park / playground
+    return (
+      <>
+        {box(g, w * 0.94, 0.1, h * 0.94, 0, 0.05, 0)}
+        {id === "playground" ? (
+          <>
+            {box("#d95f4b", 0.5, 0.5, 0.5, -w * 0.2, 0.3, 0)}
+            {cone("#f0d94c", 0.3, 0.4, w * 0.25, 0.35, 0, 4)}
+          </>
+        ) : (
+          <>
+            {cyl("#8a6f4d", 0.04, 0.04, 0.4, 0, 0.2, 0, 6)}
+            {cone(g, 0.4, 0.8, 0, 0.6, 0, 6)}
+            {box("#e8e4d4", 0.3, 0.1, 0.3, w * 0.25, 0.15, h * 0.2)}
+          </>
+        )}
+      </>
+    )
+  }
+
+  // ---- storage ----
+  if (cat === "storage") {
+    return (
+      <>
+        {box("#c9a97e", w * 0.92, 0.7, h * 0.9, 0, 0.35, 0)}
+        {box("#8a6f4d", w * 0.96, 0.12, h * 0.94, 0, 0.76, 0)}
+        {[-0.25, 0, 0.25].map((x, i) => box("#a8875f", 0.14, 0.5, 0.06, x * w, 0.35, h * 0.46))}
+      </>
+    )
+  }
+
+  return box("#8fb7df", w * 0.8, 0.5, h * 0.8, 0, 0.25, 0)
+}
+
+function WindTurbine({ under, opacity }: { under: boolean; opacity: number }) {
+  const blades = useRef<Mesh>(null)
+  const reduced = useRef(false)
+  useEffect(() => {
+    reduced.current = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  }, [])
+  useFrame((_, delta) => {
+    if (blades.current && !reduced.current) blades.current.rotation.z += delta * 1.4
+  })
+  return (
+    <group>
+      <mesh position={[0, 0.7, 0]} castShadow={!under} raycast={() => null}>
+        <cylinderGeometry args={[0.06, 0.1, 1.4, 8]} />
+        <meshStandardMaterial color="#e8e4d4" roughness={0.8} transparent={opacity < 1} opacity={opacity} />
+      </mesh>
+      <mesh ref={blades} position={[0, 1.45, 0]} raycast={() => null}>
+        <group>
+          {[0, 1, 2].map((i) => (
+            <mesh key={i} rotation={[0, 0, (i * Math.PI * 2) / 3]} position={[0, 0.28, 0]}>
+              <boxGeometry args={[0.08, 0.62, 0.03]} />
+              <meshStandardMaterial color="#f5f5f0" roughness={0.7} side={2} transparent={opacity < 1} opacity={opacity} />
+            </mesh>
+          ))}
+          <mesh>
+            <sphereGeometry args={[0.09, 8, 8]} />
+            <meshStandardMaterial color="#c94f42" />
+          </mesh>
+        </group>
+      </mesh>
+    </group>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// coverage overlay helpers
+
+const NET_COLORS: Record<NetKind, string> = {
+  power: "#f4c542",
+  water: "#4fa8e0",
+  fire: "#e0654f",
+  police: "#5b7fd6",
+  clinic: "#e88bb0",
+  school: "#8fd06a",
+}
+
+function isConsumerOf(b: Building, def: BuildingDef, kind: NetKind): boolean {
+  if (def.category === "road" || def.category === "park") return false
+  if (kind === "power" || kind === "water") {
+    if (def.category === "housing") return true
+    return (def.needs?.[kind] ?? 0) > 0
+  }
+  return def.category === "housing"
+}
+
+function isProviderOf(b: Building, def: BuildingDef, kind: NetKind): boolean {
+  if (kind === "power" || kind === "water") return (def.provides?.[kind] ?? 0) > 0
+  return def.service?.kind === kind && (def.service.capacity ?? 0) > 0
+}
+
+function providerRange(def: BuildingDef, kind: NetKind): number {
+  if (kind === "power" || kind === "water") return def.provides?.range ?? 0
+  return def.service?.kind === kind ? def.service.radius : 0
+}
+
+// Badge sprites (⚡/💧/🔥/👮/✚/🏫) drawn once to canvas textures.
+const badgeCache = new Map<string, CanvasTexture>()
+const BADGE_SYMBOL: Record<NetKind, string> = { power: "⚡", water: "💧", fire: "🔥", police: "👮", clinic: "✚", school: "🏫" }
+
+function badgeTexture(kind: NetKind): CanvasTexture {
+  const hit = badgeCache.get(kind)
+  if (hit) return hit
+  const size = 64
+  const canvas = document.createElement("canvas")
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext("2d")!
+  ctx.beginPath()
+  ctx.arc(size / 2, size / 2, size / 2 - 4, 0, Math.PI * 2)
+  ctx.fillStyle = "#ffffff"
+  ctx.fill()
+  ctx.lineWidth = 4
+  ctx.strokeStyle = NET_COLORS[kind]
+  ctx.stroke()
+  ctx.font = "34px serif"
+  ctx.textAlign = "center"
+  ctx.textBaseline = "middle"
+  ctx.fillText(BADGE_SYMBOL[kind], size / 2, size / 2 + 2)
+  const tex = new CanvasTexture(canvas)
+  tex.colorSpace = SRGBColorSpace
+  badgeCache.set(kind, tex)
+  return tex
+}
+
+// ---------------------------------------------------------------------------
+// building mesh
+
+const BuildingMesh = memo(function BuildingMesh({
+  building,
+  selected,
+  coverage,
+  overlay,
+  now,
+}: {
+  building: Building
+  selected: boolean
+  coverage: Coverage | null
+  overlay: NetKind | null
+  now: number
+}) {
+  const def = BUILDING_BY_ID.get(building.type)
+  if (!def) return null
+  const swap = building.rotation === 1 || building.rotation === 3
+  const w = swap ? def.height : def.width
+  const h = swap ? def.width : def.height
+  const cx = building.x + (w - 1) / 2
+  const cy = building.y + (h - 1) / 2
+  const under = building.status === "under_construction"
+
+  // Construction progress drives the rise animation (0 -> fully built).
+  const progress =
+    under && def.buildSeconds > 0 && building.endsAt !== null
+      ? Math.max(0.06, Math.min(1, 1 - (building.endsAt - now) / (def.buildSeconds * 1000)))
+      : 1
+
+  const isRoad = def.category === "road"
+  const bodyHeight = isRoad ? 0.1 : building.type === "city_hall" ? 1.4 : 0.9
+
+  // coverage state for this building under the active overlay
+  let coverageRing: "served" | "unserved" | null = null
+  let badgeKind: NetKind | null = null
+  let showRange = false
+  let range = 0
+  if (overlay && coverage && def.category !== "road") {
+    if (isConsumerOf(building, def, overlay)) {
+      if (coverage.served[overlay].has(building.id)) coverageRing = "served"
+      else {
+        coverageRing = "unserved"
+        badgeKind = overlay
+      }
+    }
+    if (isProviderOf(building, def, overlay)) {
+      showRange = true
+      range = providerRange(def, overlay)
+    }
+  }
+
+  return (
+    <group position={[worldX(cx), 0, worldZ(cy)]}>
+      {/* construction: scaffold + rising body */}
+      {under && (
+        <mesh position={[0, bodyHeight * 0.6, 0]} raycast={() => null}>
+          <boxGeometry args={[Math.max(0.9, w * 0.98), bodyHeight * 1.15, Math.max(0.9, h * 0.98)]} />
+          <meshBasicMaterial color="#c9a97e" wireframe transparent opacity={0.5} />
+        </mesh>
+      )}
+      <group scale={[1, under ? progress : 1, 1]}>
+        <BuildingVisual b={building} def={def} w={w} h={h} />
+      </group>
+      {selected && (
+        <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+          <ringGeometry args={[Math.max(w, h) * 0.55, Math.max(w, h) * 0.65, 28]} />
+          <meshBasicMaterial color="#ffe37e" transparent opacity={0.95} />
+        </mesh>
+      )}
+      {coverageRing && (
+        <mesh position={[0, 0.045, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+          <ringGeometry args={[Math.max(w, h) * 0.6, Math.max(w, h) * 0.72, 28]} />
+          <meshBasicMaterial color={coverageRing === "served" ? "#37d67a" : "#e0654f"} transparent opacity={0.9} />
+        </mesh>
+      )}
+      {showRange && range > 0 && (
+        <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+          <ringGeometry args={[range - 0.22, range, 48]} />
+          <meshBasicMaterial color={NET_COLORS[overlay!]} transparent opacity={0.3} side={2} depthWrite={false} />
+        </mesh>
+      )}
+      {badgeKind && (
+        <sprite position={[0, bodyHeight + 0.55, 0]} scale={[0.7, 0.7, 1]} raycast={() => null}>
+          <spriteMaterial map={badgeTexture(badgeKind)} transparent depthWrite={false} />
+        </sprite>
+      )}
+    </group>
+  )
+})
+
+// ---------------------------------------------------------------------------
+// scene
+
+export default function CityScene3D({
+  buildings,
+  selectedId,
+  ghostTiles,
+  ghostOk,
+  now,
+  coverage = null,
+  overlay = null,
+  ghostNet = null,
+  ghostRange = 0,
+  onTileClick,
+  onTileHover,
+}: Props) {
+  const groundTexture = useMemo(makeGroundTexture, [])
+  useEffect(() => () => groundTexture.dispose(), [groundTexture])
+
+  const handleMove = (event: ThreeEvent<PointerEvent>) => {
+    const tile = tileFromPoint(event.point)
+    onTileHover(tile)
+  }
+
+  const handleClick = (event: ThreeEvent<MouseEvent>) => {
+    event.stopPropagation()
+    const tile = tileFromPoint(event.point)
+    if (tile) onTileClick(tile)
+  }
+
+  // ghost provider range preview
+  const ghostCenter = useMemo(() => {
+    if (!ghostTiles?.length || !ghostNet || ghostRange <= 0) return null
+    const xs = ghostTiles.map((t) => t.x)
+    const ys = ghostTiles.map((t) => t.y)
+    return {
+      x: worldX((Math.min(...xs) + Math.max(...xs)) / 2 + 0.5 - 0.5),
+      z: worldZ((Math.min(...ys) + Math.max(...ys)) / 2 + 0.5 - 0.5),
+    }
+  }, [ghostTiles, ghostNet, ghostRange])
+
+  return (
+    <Canvas
+      shadows="percentage"
+      dpr={[1, 1.75]}
+      camera={{ position: [SPAN * 0.9, SPAN * 0.85, SPAN * 0.9], fov: 40, near: 0.5, far: SPAN * 8 }}
+      gl={{ antialias: true }}
+      style={{ background: "linear-gradient(180deg,#b8e5f4 0%,#d1edf3 55%,#d1eac9 100%)" }}
+    >
+      <ambientLight intensity={0.75} />
+      <directionalLight
+        position={[SPAN * 0.4, SPAN * 0.6, SPAN * 0.3]}
+        intensity={1.15}
+        castShadow
+        shadow-camera-left={-SPAN}
+        shadow-camera-right={SPAN}
+        shadow-camera-top={SPAN}
+        shadow-camera-bottom={-SPAN}
+        shadow-camera-near={1}
+        shadow-camera-far={SPAN * 2}
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+      />
+      <directionalLight position={[-SPAN * 0.3, SPAN * 0.4, -SPAN * 0.3]} intensity={0.25} />
+      {/* grassy apron around the playable grid */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} raycast={() => null}>
+        <planeGeometry args={[GRID.width + 2, GRID.height + 2]} />
+        <meshStandardMaterial color="#79a86e" roughness={1} />
+      </mesh>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.012, 0]}
+        onClick={handleClick}
+        onPointerMove={handleMove}
+        onPointerLeave={() => onTileHover(null)}
+      >
+        <planeGeometry args={[GRID.width, GRID.height]} />
+        <meshStandardMaterial map={groundTexture} roughness={1} />
+      </mesh>
+      {ghostCenter && ghostNet && (
+        <mesh position={[ghostCenter.x, 0.07, ghostCenter.z]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+          <ringGeometry args={[ghostRange - 0.22, ghostRange, 48]} />
+          <meshBasicMaterial color={NET_COLORS[ghostNet]} transparent opacity={0.3} side={2} depthWrite={false} />
+        </mesh>
+      )}
+      {ghostTiles?.map((tile) => (
+        <mesh key={`footprint-${tile.x}-${tile.y}`} position={[worldX(tile.x), 0.04, worldZ(tile.y)]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+          <planeGeometry args={[1.04, 1.04]} />
+          <meshBasicMaterial color={ghostOk ? "#55bd72" : "#e07856"} transparent opacity={0.3} depthWrite={false} />
+        </mesh>
+      ))}
+      {buildings.map((building) => (
+        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} coverage={coverage} overlay={overlay} now={now} />
+      ))}
+      <OrbitControls makeDefault enablePan={false} minDistance={SPAN * 0.04} maxDistance={SPAN * 2} maxPolarAngle={Math.PI / 2.8} />
+    </Canvas>
+  )
+}

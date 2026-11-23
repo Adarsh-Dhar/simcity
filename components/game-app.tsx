@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { BUILDING_BY_ID, BUILDINGS, GRID, HOUSING_UPGRADES, RESOURCES, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost } from "@/lib/game/config"
+import { BUILDING_BY_ID, BUILDINGS, GRID, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, MARKET_REFERENCE_PRICES, RESOURCES, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
+import { computeCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import {
   cancelProductionJob,
   claimObjective,
@@ -12,15 +13,19 @@ import {
   effectiveWarehouseCapacity,
   footprintTiles,
   isWorking,
+  moveBuilding,
   placeBuilding,
   rerollObjectives,
+  setBuildingAutoRun,
   settle,
   simulate,
   startProductionJob,
   upgradeBuilding,
+  validateMove,
   validatePlacement,
 } from "@/lib/game/engine"
-import type { ActionResult, Building, CityState, GameEvent, Objective } from "@/lib/game/types"
+import type { ActionResult, Building, CityState, GameEvent, MarketPrice, Objective } from "@/lib/game/types"
+import CityScene3D from "./city-scene-3d"
 import { saveCity, type SavedCity } from "@/lib/accounts"
 import {
   ArrowUp,
@@ -36,6 +41,7 @@ import {
   Home,
   Lock,
   Map as MapIcon,
+  Move,
   Package,
   RotateCw,
   Store,
@@ -73,36 +79,76 @@ function costLabel(cost: Cost): string {
 const CATEGORY_LABEL: Record<BuildingCategory, string> = {
   housing: "Housing",
   resource: "Resources",
-  processing: "Processing",
+  commercial: "Shops",
+  industry: "Industry",
   utility: "Utilities",
   service: "Services",
+  park: "Parks",
   storage: "Storage",
   road: "Roads",
 }
 
-const CATEGORY_ORDER: BuildingCategory[] = ["housing", "resource", "processing", "utility", "service", "storage", "road"]
+const CATEGORY_ORDER: BuildingCategory[] = ["road", "housing", "commercial", "resource", "industry", "utility", "service", "park", "storage"]
 
 const BUILDABLE = BUILDINGS.filter((b) => !b.fixed)
 
 const GLYPH: Record<string, string> = {
-  road: "▬",
+  dirt_road: "▬",
+  street: "▬",
+  avenue: "▤",
+  roundabout: "◉",
   cottage: "⌂",
   small_house: "⌂",
   townhouse: "⌂",
   apartment_block: "▥",
+  highrise: "▯",
   farm: "♧",
   forestry_camp: "♣",
   quarry: "◆",
+  iron_mine: "⚒",
   lumber_mill: "⚙",
   brickworks: "▦",
+  factory: "⚙",
   general_store: "▤",
+  grocery: "❋",
+  cafe: "☕",
+  market_square: "▦",
+  bank: "¤",
+  mall: "▣",
+  wind_turbine: "✳",
   power_plant: "⚡",
+  solar_farm: "☀",
   water_tower: "◉",
+  water_pump: "≈",
   park: "♧",
+  playground: "⚐",
+  plaza: "⛲",
+  sports_field: "⚑",
+  lake_park: "≈",
   fire_station: "▲",
+  police_station: "★",
   clinic: "✚",
-  warehouse: "▣",
+  school: "✎",
   city_hall: "⌂",
+  warehouse: "▣",
+}
+
+const NET_LABEL: Record<NetKind, string> = {
+  power: "Power",
+  water: "Water",
+  fire: "Fire",
+  police: "Police",
+  clinic: "Clinic",
+  school: "School",
+}
+
+const NET_ICON: Record<NetKind, string> = {
+  power: "⚡",
+  water: "💧",
+  fire: "🔥",
+  police: "👮",
+  clinic: "✚",
+  school: "🏫",
 }
 
 type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "profile"
@@ -239,7 +285,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [placing, setPlacing] = useState<string | null>(null)
   const [placingRotation, setPlacingRotation] = useState<0 | 1 | 2 | 3>(0)
   const [ghost, setGhost] = useState<{ x: number; y: number } | null>(null)
+  const [moveGhost, setMoveGhost] = useState<{ x: number; y: number } | null>(null)
+  const [moving, setMoving] = useState<{ id: string; rotation: 0 | 1 | 2 | 3 } | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [overlay, setOverlay] = useState<NetKind | null>(null)
+  const [levelUps, setLevelUps] = useState<{ level: number; unlocked: string[] }[]>([])
   const [toast, setToast] = useState("")
   const toastTimer = useRef<number | null>(null)
   const lastSave = useRef(0)
@@ -271,11 +321,13 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const notifyEvents = (events: GameEvent[] | undefined, state: CityState) => {
     for (const event of events ?? []) {
       if (event.type === "level_up") {
-        const names = (event.unlocked ?? []).map((id) => BUILDING_BY_ID.get(id)?.name).filter(Boolean)
-        showToast(`City level ${event.level}!${names.length ? ` Unlocked: ${names.join(", ")}` : ""}`)
+        setLevelUps((queue) => [...queue, { level: event.level ?? state.level, unlocked: event.unlocked ?? [] }])
       } else if (event.type === "construction_complete") {
         const name = state.buildings.find((b) => b.id === event.buildingId)
         showToast(`${name ? BUILDING_BY_ID.get(name.type)?.name ?? "A building" : "A building"} finished construction.`)
+      } else if (event.type === "job_ready") {
+        const name = state.buildings.find((b) => b.id === event.buildingId)
+        showToast(`${name ? BUILDING_BY_ID.get(name.type)?.name ?? "A building" : "A building"} finished a job.`)
       } else if (event.type === "objective_complete") {
         showToast("Objective complete — claim your reward!")
       }
@@ -283,10 +335,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   }
 
   /** Run an action against a freshly-settled state, then persist. */
-  const apply = (fn: (base: CityState, t: number) => ActionResult, okMessage?: string): boolean => {
+  const apply = (fn: (base: CityState, t: number, key: string) => ActionResult, okMessage?: string): boolean => {
     const t = Date.now()
+    const key = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${t}-${Math.random()}`
     const { state: base, events: settleEvents } = settle(city, t)
-    const result = fn(base, t)
+    const result = fn(base, t, key)
     notifyEvents(settleEvents, base)
     if (!result.ok) {
       showToast(result.error.message)
@@ -301,25 +354,19 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   }
 
   const stats = useMemo(() => simulate(city), [city])
+  const cov = useMemo(() => computeCoverage(city.buildings), [city])
   const capacity = useMemo(() => effectiveWarehouseCapacity(city), [city])
   const selected = city.buildings.find((b) => b.id === selectedId) ?? null
   const selectedDef = selected ? BUILDING_BY_ID.get(selected.type) : undefined
   const placingDef = placing ? BUILDING_BY_ID.get(placing) : undefined
+  const movingBuilding = moving ? city.buildings.find((b) => b.id === moving.id) ?? null : null
+  const movingDef = movingBuilding ? BUILDING_BY_ID.get(movingBuilding.type) : undefined
 
   const xpIntoLevel = city.xp
   const xpForNext = xpNeededForLevel(city.level)
   const xpProgress = xpForNext > 0 ? Math.min(100, (xpIntoLevel / xpForNext) * 100) : 100
 
   // ---- map interactions ----
-
-  const tileFromEvent = (event: React.MouseEvent): { x: number; y: number } | null => {
-    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
-    const fx = (event.clientX - rect.left) / rect.width
-    const fy = (event.clientY - rect.top) / rect.height
-    const x = Math.floor(fx * GRID.width)
-    const y = Math.floor(fy * GRID.height)
-    return x >= 0 && y >= 0 && x < GRID.width && y < GRID.height ? { x, y } : null
-  }
 
   const buildingAt = (x: number, y: number): Building | undefined =>
     city.buildings.find((b) => {
@@ -328,13 +375,22 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       return footprintTiles(def, b.x, b.y, b.rotation).some((t) => t.x === x && t.y === y)
     })
 
-  const handleTileClick = (event: React.MouseEvent) => {
-    const tile = tileFromEvent(event)
-    if (!tile) return
+  const handleTileClick = (tile: { x: number; y: number }) => {
     const hit = buildingAt(tile.x, tile.y)
+    if (moving) {
+      const ok = apply(
+        (s, t, k) => moveBuilding(s, moving.id, tile.x, tile.y, moving.rotation, t, k),
+        "Building moved.",
+      )
+      if (ok) {
+        setMoving(null)
+        setMoveGhost(null)
+      }
+      return
+    }
     if (placing && placingDef) {
       const ok = apply(
-        (s, t) => placeBuilding(s, { type: placing, x: tile.x, y: tile.y, rotation: placingRotation }, t),
+        (s, t, k) => placeBuilding(s, { type: placing, x: tile.x, y: tile.y, rotation: placingRotation }, t, k),
         `${placingDef.name} placed.`,
       )
       // Roads stay in paint mode so you can lay a run; everything else exits.
@@ -349,25 +405,49 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     }
   }
 
-  const handleMapMove = (event: React.MouseEvent) => {
-    if (!placing) return
-    setGhost(tileFromEvent(event))
+  const handleTileHover = (tile: { x: number; y: number } | null) => {
+    if (placing) setGhost(tile)
+    if (moving) setMoveGhost(tile)
   }
 
   const ghostTiles = useMemo(() => {
     if (!placing || !placingDef || !ghost) return null
-    const tiles = footprintTiles(placingDef, ghost.x, ghost.y, placingRotation)
+    // Roads snap to even coordinates, same as placement.
+    const gx = placingDef.category === "road" ? ghost.x - (((ghost.x % 2) + 2) % 2) : ghost.x
+    const gy = placingDef.category === "road" ? ghost.y - (((ghost.y % 2) + 2) % 2) : ghost.y
+    const tiles = footprintTiles(placingDef, gx, gy, placingRotation)
     const ok = !validatePlacement(city, { type: placing, x: ghost.x, y: ghost.y, rotation: placingRotation })
     return { tiles, ok }
   }, [placing, placingDef, ghost, placingRotation, city])
 
+  const moveGhostTiles = useMemo(() => {
+    if (!moving || !movingBuilding || !movingDef || !moveGhost) return null
+    const tiles = footprintTiles(movingDef, moveGhost.x, moveGhost.y, moving.rotation)
+    const ok = !validateMove(city, { buildingId: moving.id, x: moveGhost.x, y: moveGhost.y, rotation: moving.rotation })
+    return { tiles, ok }
+  }, [moving, movingBuilding, movingDef, moveGhost, city])
+
   const startPlacing = (type: string) => {
     setPlacing(type)
     setPlacingRotation(0)
+    setMoving(null)
+    setMoveGhost(null)
     setSelectedId(null)
     setScreen("city")
     const def = BUILDING_BY_ID.get(type)
     showToast(`Placing ${def?.name ?? "building"} — click a tile on the map.`)
+  }
+
+  const startMoving = (buildingId: string) => {
+    const building = city.buildings.find((b) => b.id === buildingId)
+    if (!building) return
+    setMoving({ id: building.id, rotation: building.rotation })
+    setMoveGhost(null)
+    setPlacing(null)
+    setGhost(null)
+    setSelectedId(building.id)
+    setScreen("city")
+    showToast(`Moving ${BUILDING_BY_ID.get(building.type)?.name ?? "building"} — click a new top-left tile.`)
   }
 
   // ---- renderers per screen ----
@@ -404,13 +484,26 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           <div><Wallet size={15} /><span>Pending taxes</span><b>{fmt(city.pendingTaxes, 1)}</b></div>
           <div><Timer size={15} /><span>Tax income</span><b>{fmt(stats.taxPerHour, 1)}/h</b></div>
         </div>
-        <button className="mn-btn primary block" onClick={() => apply((s, t) => collectTaxes(s, t), "Taxes collected.")} disabled={city.pendingTaxes < 1}>
+        <button className="mn-btn primary block" onClick={() => apply((s, t, k) => collectTaxes(s, t, k), "Taxes collected.")} disabled={city.pendingTaxes < 1}>
           Collect taxes
         </button>
       </Card>
       <Card title="Utilities" className="span-2">
         <Meter label="Power" value={stats.powerSupply} max={Math.max(stats.powerDemand, stats.powerSupply)} suffix={` / ${fmt(stats.powerDemand)} demand`} />
         <Meter label="Water" value={stats.waterSupply} max={Math.max(stats.waterDemand, stats.waterSupply)} suffix={` / ${fmt(stats.waterDemand)} demand`} />
+        <div className="mn-stat-list">
+          {NET_KINDS.map((kind) => {
+            const c = stats.coverage[kind]
+            if (!c.total) return null
+            return (
+              <div key={kind}>
+                <span>{NET_ICON[kind]} {NET_LABEL[kind]}</span>
+                <b className={c.served === c.total ? "mn-ok" : "mn-bad"}>{c.served}/{c.total} served</b>
+              </div>
+            )
+          })}
+          {stats.unservedHouses > 0 && <div><Zap size={15} /><span>Unserved houses</span><b className="mn-bad">{stats.unservedHouses}</b></div>}
+        </div>
       </Card>
       <Card title="Warehouse">
         {RESOURCES.map((r) => (
@@ -421,12 +514,12 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       <Card title="Daily objectives" className="span-3">
         <div className="mn-objectives">
           {city.objectives.map((o) => (
-            <ObjectiveRow key={o.id} objective={o} onClaim={() => apply((s, t) => claimObjective(s, o.id, t))} />
+            <ObjectiveRow key={o.id} objective={o} onClaim={() => apply((s, t, k) => claimObjective(s, o.id, t, k))} />
           ))}
         </div>
         <div className="mn-objectives-foot">
           <small className="mn-muted">Resets daily (UTC). {PROGRESSION_FREE_REROLLS - city.rerollsUsed} free reroll{PROGRESSION_FREE_REROLLS - city.rerollsUsed === 1 ? "" : "s"} left.</small>
-          <button className="mn-btn" onClick={() => apply((s, t) => rerollObjectives(s, t), "Objectives rerolled.")} disabled={city.rerollsUsed >= PROGRESSION_FREE_REROLLS}>
+          <button className="mn-btn" onClick={() => apply((s, t, k) => rerollObjectives(s, t, k), "Objectives rerolled.")} disabled={city.rerollsUsed >= PROGRESSION_FREE_REROLLS}>
             Reroll
           </button>
         </div>
@@ -434,60 +527,97 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     </div>
   )
 
-  const renderMap = () => (
-    <div className="mn-map-wrap">
-      {placing && (
-        <div className="mn-placing-bar">
-          <Hammer size={15} />
-          <span>
-            Placing <b>{placingDef?.name}</b>
-            {placingDef && placingDef.buildSeconds > 0 && ` · ${fmtDuration(placingDef.buildSeconds * 1000)}`}
-          </span>
-          <button className="mn-btn small" onClick={() => setPlacingRotation((r) => ((r + 1) % 4) as 0 | 1 | 2 | 3)} title="Rotate footprint">
-            <RotateCw size={13} /> Rotate
-          </button>
-          <button className="mn-btn small" onClick={() => setPlacing(null)}>
-            <X size={13} /> Cancel
-          </button>
-        </div>
-      )}
-      <div
-        className={`mn-map ${placing ? "is-placing" : ""}`}
-        onClick={handleTileClick}
-        onMouseMove={handleMapMove}
-        onMouseLeave={() => setGhost(null)}
-      >
-        <div className="mn-tiles">
-          {Array.from({ length: GRID.width * GRID.height }, (_, i) => {
-            const x = i % GRID.width
-            const y = Math.floor(i / GRID.width)
-            const inGhost = ghostTiles?.tiles.some((t) => t.x === x && t.y === y)
-            return <div key={i} className={`mn-tile ${inGhost ? (ghostTiles?.ok ? "ghost-ok" : "ghost-bad") : ""}`} />
-          })}
-        </div>
-        {city.buildings.map((b) => {
-          const def = BUILDING_BY_ID.get(b.type)
-          if (!def) return null
-          return <BuildingMarker key={b.id} building={b} def={def} selected={b.id === selectedId} now={now} onSelect={() => { setSelectedId(b.id); setPlacing(null) }} />
-        })}
-      </div>
-      <div className="mn-map-foot">
-        <span>
-          GRID {GRID.width} × {GRID.height} · {fmt(stats.population)} residents · {stats.happiness}% happy
-        </span>
-        {placing && ghostTiles && (
-          <span className={ghostTiles.ok ? "mn-ok" : "mn-bad"}>{ghostTiles.ok ? "Click to place" : "Can't place here"}</span>
+  const renderMap = () => {
+    const sceneGhost = placing ? ghostTiles?.tiles ?? null : moveGhostTiles?.tiles ?? null
+    const sceneGhostOk = placing ? ghostTiles?.ok ?? true : moveGhostTiles?.ok ?? true
+    // Range preview when placing a utility or municipal service.
+    let ghostNet: NetKind | null = null
+    let ghostRange = 0
+    if (placingDef) {
+      if (placingDef.provides?.power) { ghostNet = "power"; ghostRange = placingDef.provides.range }
+      else if (placingDef.provides?.water) { ghostNet = "water"; ghostRange = placingDef.provides.range }
+      else if (placingDef.service?.kind && ["fire", "police", "clinic", "school"].includes(placingDef.service.kind)) {
+        ghostNet = placingDef.service.kind as NetKind
+        ghostRange = placingDef.service.radius
+      }
+    }
+    return (
+      <div className="mn-map-wrap">
+        {placing && (
+          <div className="mn-placing-bar">
+            <Hammer size={15} />
+            <span>
+              Placing <b>{placingDef?.name}</b>
+              {placingDef && placingDef.buildSeconds > 0 && ` · ${fmtDuration(placingDef.buildSeconds * 1000)}`}
+            </span>
+            <button className="mn-btn small" onClick={() => setPlacingRotation((r) => ((r + 1) % 4) as 0 | 1 | 2 | 3)} title="Rotate footprint">
+              <RotateCw size={13} /> Rotate
+            </button>
+            <button className="mn-btn small" onClick={() => { setPlacing(null); setGhost(null) }}>
+              <X size={13} /> Cancel
+            </button>
+          </div>
         )}
+        {moving && movingDef && (
+          <div className="mn-placing-bar move">
+            <Move size={15} />
+            <span>
+              Moving <b>{movingDef.name}</b>
+            </span>
+            <button className="mn-btn small" onClick={() => setMoving((m) => (m ? { ...m, rotation: ((m.rotation + 1) % 4) as 0 | 1 | 2 | 3 } : m))} title="Rotate footprint">
+              <RotateCw size={13} /> Rotate
+            </button>
+            <button className="mn-btn small" onClick={() => { setMoving(null); setMoveGhost(null) }}>
+              <X size={13} /> Cancel
+            </button>
+          </div>
+        )}
+        <div className="mn-map is-3d">
+          <CityScene3D
+            buildings={city.buildings}
+            selectedId={selectedId}
+            ghostTiles={sceneGhost}
+            ghostOk={sceneGhostOk}
+            now={now}
+            coverage={cov}
+            overlay={overlay}
+            ghostNet={ghostNet}
+            ghostRange={ghostRange}
+            onTileClick={handleTileClick}
+            onTileHover={handleTileHover}
+          />
+        </div>
+        <div className="mn-overlay-bar">
+          <span className="mn-overlay-label">Coverage</span>
+          {NET_KINDS.map((kind) => (
+            <button
+              key={kind}
+              className={`mn-btn small ${overlay === kind ? "primary" : ""}`}
+              onClick={() => setOverlay((o) => (o === kind ? null : kind))}
+              title={`Show ${NET_LABEL[kind]} coverage`}
+            >
+              {NET_ICON[kind]} {NET_LABEL[kind]}
+            </button>
+          ))}
+        </div>
+        <div className="mn-map-foot">
+          <span>
+            GRID {GRID.width} × {GRID.height} · {fmt(stats.population)} residents · {stats.happiness}% happy
+          </span>
+          {(placing || moving) && (sceneGhost ? (sceneGhostOk ? "Click to confirm" : "Can't place here") : "Hover the map")}
+        </div>
       </div>
-    </div>
-  )
+    )
+  }
 
   const renderInspector = () => {
     if (!selected || !selectedDef) {
       return (
-        <Card title="City hall">
+        <Card title={city.buildings.length === 0 ? "Found your city" : "City hall"}>
           <p className="mn-muted">
-            Click a building on the map to inspect it. Roads connect your city to City Hall — buildings touching the network work, the rest sit idle.
+            {city.buildings.length === 0
+              ? "Blank canvas! Open the Build menu and place your City Hall first — it anchors the road network. Then lay roads and everything else follows."
+              : "Click a building on the map to inspect it. Roads connect your city to City Hall — buildings touching the network work, the rest sit idle."}
           </p>
           <div className="mn-stat-list">
             <div><MapIcon size={15} /><span>Connected</span><b>{stats.connectedBuildings}/{stats.totalBuildings}</b></div>
@@ -497,10 +627,14 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       )
     }
     const working = isWorking(selected)
+    const operational = selectedDef ? isOperational(selected, selectedDef, cov) : false
+    const diag = selectedDef ? diagnose(selected, selectedDef, cov, city) : null
+    const load = cov.load[selected.id]
     const upgradeCost = selectedDef.category === "housing" && selected.level < HOUSING_UPGRADES.maxLevel ? scaledCost(selectedDef, selected.level + 1) : null
     const upgradeSeconds = selectedDef.category === "housing" ? selectedDef.buildSeconds * (HOUSING_UPGRADES.timeScale[selected.level + 1] ?? 1) : 0
     const readyJobs = selected.jobs.filter((j) => j.status === "ready").length
     const runningJobs = selected.jobs.filter((j) => j.status === "running").length
+    const isAutoRun = selected.autoRun ?? selectedDef.autoRun ?? true
 
     return (
       <Card title={selectedDef.name}>
@@ -512,15 +646,23 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         </div>
         <p className="mn-muted">
           {selectedDef.produces && `${fmt(selectedDef.produces.perHour, 1)} ${selectedDef.produces.resource}/h into a buffer of ${fmt(selectedDef.produces.bufferSize)}.`}
+          {selectedDef.sells && `Sells ${selectedDef.sells.resources.join(" & ")} to residents within ${selectedDef.sells.customerRadius} cells — up to ${fmt(selectedDef.sells.maxPerHour, 0)}/h at ${fmt(selectedDef.sells.pricePerUnit)}c each.`}
           {selectedDef.recipe && `Recipe: ${costLabel(selectedDef.recipe.inputs)} → ${Object.entries(selectedDef.recipe.outputs).map(([r, n]) => `${fmt(n ?? 0)} ${r}`).join(", ")} in ${fmtDuration(selectedDef.recipe.durationSeconds * 1000)}.`}
-          {selectedDef.powerSupply && `Supplies ${selectedDef.powerSupply} power.`}
-          {selectedDef.waterSupply && `Supplies ${selectedDef.waterSupply} water.`}
-          {selectedDef.service && `Covers radius ${selectedDef.service.radius} (${selectedDef.service.kind}).`}
-          {selectedDef.housingCapacity && `Houses ${fmt(selectedDef.housingCapacity)} people at level 1.`}
-          {!selectedDef.produces && !selectedDef.recipe && !selectedDef.powerSupply && !selectedDef.waterSupply && !selectedDef.service && !selectedDef.housingCapacity && "A civic building."}
+          {selectedDef.provides && [`Provides ${[selectedDef.provides.power ? `${fmt(selectedDef.provides.power)} power` : "", selectedDef.provides.water ? `${fmt(selectedDef.provides.water)} water` : ""].filter(Boolean).join(" + ")}`, `range ${fmt(selectedDef.provides.range)}`].join(" · ") + "."}
+          {selectedDef.needs && (selectedDef.needs.power || selectedDef.needs.water) && `Needs ${[selectedDef.needs.power ? `${fmt(selectedDef.needs.power)} power` : "", selectedDef.needs.water ? `${fmt(selectedDef.needs.water)} water` : ""].filter(Boolean).join(" + ")}.`}
+          {selectedDef.service && `Service ${selectedDef.service.kind}: radius ${fmt(selectedDef.service.radius)}${selectedDef.service.capacity ? `, covers ${fmt(selectedDef.service.capacity)} households` : ""}.`}
+          {selectedDef.category === "housing" && `Houses ${fmt(HOUSING_CAPACITY[selectedDef.id] ?? 0)} people at level 1.`}
+          {selectedDef.taxBonus ? `Adds +${Math.round(selectedDef.taxBonus * 100)}% to city taxes.` : ""}
+          {!selectedDef.produces && !selectedDef.sells && !selectedDef.recipe && !selectedDef.provides && !selectedDef.needs && !selectedDef.service && selectedDef.category !== "housing" && !selectedDef.taxBonus && "A civic building."}
         </p>
+        {diag && <span className={`mn-chip ${diag === "Under construction" ? "" : "bad"}`}>{diag}</span>}
+        {load && (
+          <div className="mn-stat-list">
+            <div><Gauge size={15} /><span>{NET_LABEL[load.kind]} load</span><b>{fmt(load.used)}/{fmt(load.capacity)} · range {fmt(load.range)}</b></div>
+          </div>
+        )}
         <div className="mn-stat-list">
-          <div><Check size={15} /><span>Status</span><b>{selected.status === "under_construction" ? "Under construction" : working ? "Working" : "Idle (no road)"}</b></div>
+          <div><Check size={15} /><span>Status</span><b>{selected.status === "under_construction" ? "Under construction" : operational ? "Working" : working ? "Idle (no coverage)" : "Idle (no road)"}</b></div>
           {selected.endsAt !== null && (
             <div><Timer size={15} /><span>Finishes in</span><b>{fmtDuration(selected.endsAt - now)}</b></div>
           )}
@@ -533,29 +675,42 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         </div>
         <div className="mn-inspector-actions">
           {selected.type === "city_hall" && (
-            <button className="mn-btn primary" onClick={() => apply((s, t) => collectTaxes(s, t), "Taxes collected.")} disabled={city.pendingTaxes < 1}>
+            <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectTaxes(s, t, k), "Taxes collected.")} disabled={city.pendingTaxes < 1}>
               Collect {fmt(city.pendingTaxes, 0)} pending taxes
             </button>
           )}
-          {selectedDef.produces && (
-            <button className="mn-btn primary" onClick={() => apply((s, t) => collectBuildingOutput(s, selected.id, t))} disabled={Math.floor(selected.buffer) < 1}>
-              Collect output
+          {(selectedDef.produces || selectedDef.sells) && (
+            <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectBuildingOutput(s, selected.id, t, k))} disabled={Math.floor(selected.buffer) < 1}>
+              Collect {selectedDef.sells ? `${fmt(Math.floor(selected.buffer))} coins` : `${fmt(Math.floor(selected.buffer))} ${selectedDef.produces?.resource ?? ""}`}
             </button>
           )}
           {selectedDef.recipe && readyJobs > 0 && (
-            <button className="mn-btn primary" onClick={() => apply((s, t) => collectBuildingOutput(s, selected.id, t))}>
+            <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectBuildingOutput(s, selected.id, t, k))}>
               Collect {readyJobs} job{readyJobs === 1 ? "" : "s"}
             </button>
           )}
+          {selectedDef.recipe && (
+            <button
+              className="mn-btn"
+              onClick={() => apply((s, t, k) => setBuildingAutoRun(s, selected.id, !isAutoRun, t, k), isAutoRun ? "Auto-run off — start jobs manually." : "Auto-run on.")}
+            >
+              {isAutoRun ? "Auto-run: ON" : "Auto-run: OFF"}
+            </button>
+          )}
           {upgradeCost && (
-            <button className="mn-btn" onClick={() => apply((s, t) => upgradeBuilding(s, selected.id, t), "Upgrade started.")} disabled={!canAffordUpgrade(city, upgradeCost)}>
+            <button className="mn-btn" onClick={() => apply((s, t, k) => upgradeBuilding(s, selected.id, t, k), "Upgrade started.")} disabled={!canAffordUpgrade(city, upgradeCost)}>
               <ArrowUp size={14} /> Upgrade to L{selected.level + 1} · {costLabel(upgradeCost)} · {fmtDuration(upgradeSeconds * 1000)}
             </button>
           )}
           {!selectedDef.fixed && (
-            <button className="mn-btn danger" onClick={() => apply((s) => demolishBuilding(s, selected.id), `${selectedDef.name} demolished.`)}>
-              <Trash2 size={14} /> Demolish
-            </button>
+            <>
+              <button className="mn-btn" onClick={() => startMoving(selected.id)} disabled={moving?.id === selected.id}>
+                <Move size={14} /> {moving?.id === selected.id ? "Moving…" : "Move"}
+              </button>
+              <button className="mn-btn danger" onClick={() => apply((s, _t, k) => demolishBuilding(s, selected.id, Date.now(), k), `${selectedDef.name} demolished.`)}>
+                <Trash2 size={14} /> Demolish
+              </button>
+            </>
           )}
         </div>
       </Card>
@@ -608,10 +763,12 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       </Card>
       <Card title="How building works">
         <ul className="mn-tips">
-          <li>Everything sits on a {GRID.width}×{GRID.height} grid. Buildings have footprints up to 2×2.</li>
-          <li>Construction takes time — watch the countdown on the map. Roads are instant.</li>
+          <li>Everything sits on a {GRID.width}×{GRID.height} grid. Houses take 2×2 cells; roads are 2 cells wide and snap together.</li>
+          <li>Construction takes time — watch it rise on the map. Roads are instant.</li>
           <li>Buildings only work when they touch a road connected to City Hall.</li>
-          <li>Houses level up to 3 for more residents.</li>
+          <li>Power, water, fire, police, clinic and school coverage is limited — build enough providers and keep them in range.</li>
+          <li>Farms, mines and factories run automatically when connected and supplied; shops sell stock for coins.</li>
+          <li>Houses level up to 3 for more residents — clinics and schools are needed for levels above 2.</li>
           <li>Spend coins to earn XP and unlock bigger buildings.</li>
         </ul>
       </Card>
@@ -621,11 +778,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const renderProduction = () => {
     const producers = city.buildings
       .map((b) => ({ b, def: BUILDING_BY_ID.get(b.type) }))
-      .filter((e): e is { b: Building; def: BuildingDef } => Boolean(e.def && (e.def.produces || e.def.recipe)))
+      .filter((e): e is { b: Building; def: BuildingDef } => Boolean(e.def && (e.def.produces || e.def.recipe || e.def.sells)))
     if (!producers.length) {
       return (
         <Card title="Production">
-          <p className="mn-muted">No production buildings yet. Build a Farm, Forestry Camp, or Quarry to start producing resources — or a Lumber Mill / Brickworks to process them.</p>
+          <p className="mn-muted">No production buildings yet. Build a Farm, Forestry Camp, or Quarry to start producing resources — factories and shops turn them into goods and coins automatically.</p>
           <button className="mn-btn primary" onClick={() => { setScreen("build"); }}>Open the build catalog</button>
         </Card>
       )
@@ -634,16 +791,30 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       <div className="mn-prod-list">
         {producers.map(({ b, def }) => {
           const working = isWorking(b)
+          const operational = isOperational(b, def, cov)
+          const diag = diagnose(b, def, cov, city)
+          const autoRun = b.autoRun ?? def.autoRun ?? true
           return (
             <Card key={b.id} title={def.name}>
               <div className="mn-prod-meta">
-                <span className={`mn-chip ${working ? "ok" : "bad"}`}>{working ? "Working" : b.status === "under_construction" ? "Building…" : "No road connection"}</span>
-                {b.connected === false && <span className="mn-chip bad">Disconnected</span>}
+                <span className={`mn-chip ${operational ? "ok" : "bad"}`}>{operational ? "Working" : b.status === "under_construction" ? "Building…" : diag ?? "Idle"}</span>
+                {def.recipe && <span className={`mn-chip ${autoRun ? "ok" : ""}`}>{autoRun ? "Auto" : "Manual"}</span>}
               </div>
+              {def.sells && (
+                <>
+                  <p className="mn-muted">
+                    Sells {def.sells.resources.join(" & ")} within {def.sells.customerRadius} cells · up to {fmt(def.sells.maxPerHour, 0)}/h · {fmt(def.sells.pricePerUnit)}c/unit
+                  </p>
+                  <Meter label="Coins earned" value={b.buffer} max={SHOP_BUFFER_PREVIEW} suffix=" in buffer" />
+                  <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectBuildingOutput(s, b.id, t, k))} disabled={Math.floor(b.buffer) < 1}>
+                    Collect {fmt(Math.floor(b.buffer))} coins
+                  </button>
+                </>
+              )}
               {def.produces && (
                 <>
                   <Meter label="Buffer" value={b.buffer} max={def.produces.bufferSize} suffix={` · ${fmt(def.produces.perHour, 1)}/h`} />
-                  <button className="mn-btn primary" onClick={() => apply((s, t) => collectBuildingOutput(s, b.id, t))} disabled={Math.floor(b.buffer) < 1}>
+                  <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectBuildingOutput(s, b.id, t, k))} disabled={Math.floor(b.buffer) < 1}>
                     Collect {fmt(Math.floor(b.buffer))} {def.produces.resource}
                   </button>
                 </>
@@ -661,7 +832,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                           <div className="mn-meter-track slim"><i style={{ width: `${pct}%` }} /></div>
                           <small>{job.status === "ready" ? "Ready" : fmtDuration(job.endsAt - now)}</small>
                           {job.status === "running" && (
-                            <button className="mn-btn small" onClick={() => apply((s, t) => cancelProductionJob(s, job.id, t), "Job cancelled (50% refund).")}>Cancel</button>
+                            <button className="mn-btn small" onClick={() => apply((s, t, k) => cancelProductionJob(s, job.id, t, k), "Job cancelled (50% refund).")}>Cancel</button>
                           )}
                         </div>
                       )
@@ -669,14 +840,20 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                     {!b.jobs.length && <small className="mn-muted">No jobs yet.</small>}
                   </div>
                   <div className="mn-prod-actions">
-                    <button className="mn-btn primary" onClick={() => apply((s, t) => startProductionJob(s, b.id, t), "Job started.")} disabled={!canStartJob(city, b)}>
-                      Start job
+                    {!autoRun && (
+                      <button className="mn-btn primary" onClick={() => apply((s, t, k) => startProductionJob(s, b.id, t, k), "Job started.")} disabled={!canStartJob(city, b, cov)}>
+                        Start job
+                      </button>
+                    )}
+                    {autoRun && <small className="mn-muted">Runs automatically — outputs go straight to the warehouse.</small>}
+                    <button className="mn-btn" onClick={() => apply((s, t, k) => setBuildingAutoRun(s, b.id, !autoRun, t, k))}>
+                      {autoRun ? "Switch to manual" : "Switch to auto"}
                     </button>
                     {b.jobs.some((j) => j.status === "ready") && (
-                      <button className="mn-btn" onClick={() => apply((s, t) => collectBuildingOutput(s, b.id, t))}>Collect outputs</button>
+                      <button className="mn-btn" onClick={() => apply((s, t, k) => collectBuildingOutput(s, b.id, t, k))}>Collect outputs</button>
                     )}
                   </div>
-                  {!canStartJob(city, b) && <small className="mn-muted">Needs inputs in the warehouse and a free slot.</small>}
+                  {!autoRun && !canStartJob(city, b, cov) && <small className="mn-muted">{diag ?? "Needs inputs in the warehouse and a free slot."}</small>}
                 </>
               )}
             </Card>
@@ -685,6 +862,58 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       </div>
     )
   }
+
+  const marketPrices = useMemo<MarketPrice[]>(
+    () =>
+      RESOURCES.map((resource) => {
+        const referenceCoins = MARKET_REFERENCE_PRICES[resource]
+        return {
+          resource,
+          referenceCoins,
+          lowCoins: Math.floor(referenceCoins * (1 - MARKET.priceBandFraction)),
+          highCoins: Math.ceil(referenceCoins * (1 + MARKET.priceBandFraction)),
+          municipalBuyCoins: Math.ceil(referenceCoins * (1 + MARKET.municipalExchangeSpread)),
+          municipalSellCoins: Math.floor(referenceCoins * (1 - MARKET.municipalExchangeSpread)),
+          lastPriceCoins: referenceCoins,
+          volume24h: 0,
+          updatedAt: now,
+        }
+      }),
+    [now],
+  )
+
+  const renderMarketplace = () => (
+    <div className="mn-grid cols-2">
+      <Card title="Municipal exchange">
+        <div className="mn-table-wrap">
+          <table className="mn-table">
+            <thead><tr><th>Resource</th><th>Reference</th><th>Band</th><th>Municipal buy</th><th>Municipal sell</th><th>In warehouse</th></tr></thead>
+            <tbody>
+              {marketPrices.map((price) => (
+                <tr key={price.resource}>
+                  <td>{price.resource}</td>
+                  <td>{fmt(price.referenceCoins)}c</td>
+                  <td>{fmt(price.lowCoins)}–{fmt(price.highCoins)}c</td>
+                  <td>{fmt(price.municipalBuyCoins)}c</td>
+                  <td>{fmt(price.municipalSellCoins)}c</td>
+                  <td>{fmt(city.inventory[price.resource])}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mn-muted">Player listings and contracts are stored server-side in Release 2; this table is the agreed schema.</p>
+      </Card>
+      <Card title="Open market">
+        <div className="mn-table-wrap">
+          <table className="mn-table">
+            <thead><tr><th>Side</th><th>City</th><th>Resource</th><th>Qty</th><th>Price</th><th>Expires</th></tr></thead>
+            <tbody><tr><td colSpan={6} className="mn-empty">No listings yet. The marketplace opens when the network has other cities.</td></tr></tbody>
+          </table>
+        </div>
+      </Card>
+    </div>
+  )
 
   const placeholder = (title: string, body: string) => (
     <Card title={title} className="mn-placeholder">
@@ -729,12 +958,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     </div>
   )
 
-  const screens: Record<ScreenId, () => React.ReactNode> = {
+  const screens: Partial<Record<ScreenId, () => React.ReactNode>> = {
     overview: renderOverview,
-    city: renderCity,
     build: renderBuild,
     production: renderProduction,
-    marketplace: () => placeholder("Marketplace", "Trade resources and goods with mayors in other cities. The exchange opens in Release 2."),
+    marketplace: renderMarketplace,
     region: () => placeholder("Region", "Cooperative regional projects need at least 100 cities — yours will count toward the map once the network grows."),
     rankings: () => placeholder("Rankings", "City leaderboards arrive with the regional release."),
     profile: renderProfile,
@@ -766,12 +994,32 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           <span className="mn-stat-chip taxes" title="Pending taxes"><Wallet size={13} /> {fmt(city.pendingTaxes, 0)}</span>
         </div>
       </header>
-      <main className="mn-main">{screens[screen]()}</main>
+      {/* The city view stays mounted (hidden) so the WebGL canvas isn't torn down and recreated on every screen switch. */}
+      <main className="mn-main">
+        <div style={{ display: screen === "city" ? "contents" : "none" }}>{renderCity()}</div>
+        {screen !== "city" && screens[screen]?.()}
+      </main>
       {toast && (
         <div className="mn-toast" role="status">
           <Check size={15} />
           {toast}
           <button onClick={() => setToast("")} aria-label="Dismiss"><X size={13} /></button>
+        </div>
+      )}
+      {levelUps.length > 0 && (
+        <div className="mn-modal-backdrop" role="dialog" aria-modal="true">
+          <div className="mn-modal">
+            <span className="mn-modal-kicker">LEVEL UP</span>
+            <h2>City level {levelUps[0].level}</h2>
+            {levelUps[0].unlocked.length > 0 && (
+              <p>
+                Unlocked:{" "}
+                {levelUps[0].unlocked.map((id) => BUILDING_BY_ID.get(id)?.name).filter(Boolean).join(", ")}
+              </p>
+            )}
+            {levelUps.length > 1 && <small>{levelUps.length - 1} more level-up{levelUps.length - 1 === 1 ? "" : "s"} queued.</small>}
+            <button className="mn-btn primary" onClick={() => setLevelUps((queue) => queue.slice(1))}>Continue</button>
+          </div>
         </div>
       )}
     </div>
@@ -782,6 +1030,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
 // small helpers used above
 
 const PROGRESSION_FREE_REROLLS = 1
+const SHOP_BUFFER_PREVIEW = 2000
 
 function canAffordCost(city: CityState, cost: Cost): boolean {
   if ((cost.coins ?? 0) > city.coins) return false
@@ -802,9 +1051,10 @@ function canAffordUpgrade(city: CityState, cost: Cost): boolean {
   return canAffordCost(city, cost)
 }
 
-function canStartJob(city: CityState, building: Building): boolean {
+function canStartJob(city: CityState, building: Building, cov: Coverage): boolean {
   const def = BUILDING_BY_ID.get(building.type)
   if (!def?.recipe || !isWorking(building)) return false
+  if (!isOperational(building, def, cov)) return false
   const running = building.jobs.filter((j) => j.status === "running").length
   if (running >= def.recipe.jobSlots) return false
   for (const r of RESOURCES) if ((def.recipe.inputs[r] ?? 0) > city.inventory[r]) return false

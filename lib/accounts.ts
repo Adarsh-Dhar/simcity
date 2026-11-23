@@ -1,4 +1,5 @@
 import { createInitialCity } from "./game/engine"
+import { GRID } from "./game/config"
 import type { CityState } from "./game/types"
 
 // Client-side account store. Accounts and city saves live in localStorage —
@@ -9,8 +10,15 @@ import type { CityState } from "./game/types"
 const ACCOUNTS_KEY = "mayors-network:accounts:v2"
 const SESSION_KEY = "mayors-network:session:v1"
 
+// Save format version. v1 grids were 16x16, v2 was 160x160 tiles; the current
+// grid is GRID-sized cells (one old tile ≈ five cells of map space).
+const SAVE_VERSION = 3
+const GRID_V1 = 16
+const GRID_V2 = 160
+
 export interface SavedCity {
   city: CityState
+  v?: number
 }
 
 export interface AccountRecord {
@@ -23,7 +31,27 @@ export interface AccountRecord {
 type AccountStore = Record<string, AccountRecord>
 
 function defaultCity(username: string): SavedCity {
-  return { city: createInitialCity(`city-${username}`) }
+  return { city: createInitialCity(`city-${username}`), v: SAVE_VERSION }
+}
+
+// Older saves used bigger grids and fewer building types. Rescale positions
+// into the current cell grid, rename retired ids, and fill new inventory keys.
+function migrateCity(saved: SavedCity): SavedCity {
+  if (saved.v === SAVE_VERSION) return saved
+  const v = saved.v ?? 1
+  // v1: 16-grid -> 32 cells is x2. v2: 160-grid -> 32 cells is x0.2.
+  const scale = v < 2 ? GRID.width / GRID_V1 : GRID.width / GRID_V2
+  const buildings = saved.city.buildings.map((b) => {
+    const type = b.type === "road" ? "street" : b.type
+    const x = Math.min(GRID.width - 1, Math.max(0, Math.round(b.x * scale)))
+    const y = Math.min(GRID.height - 1, Math.max(0, Math.round(b.y * scale)))
+    return { ...b, type, x, y }
+  })
+  const inventory = { ...saved.city.inventory, goods: saved.city.inventory.goods ?? 0 }
+  return {
+    city: { ...saved.city, buildings, inventory },
+    v: SAVE_VERSION,
+  }
 }
 
 function isCityState(value: unknown): value is CityState {
@@ -109,7 +137,7 @@ export function login(username: string, password: string): AuthResult {
 
 export function loadCity(username: string): SavedCity {
   const record = getAccounts()[username]
-  if (record?.city && isCityState(record.city.city)) return record.city
+  if (record?.city && isCityState(record.city.city)) return migrateCity(record.city)
   return defaultCity(username)
 }
 
@@ -117,7 +145,7 @@ export function saveCity(username: string, city: SavedCity) {
   const store = getAccounts()
   const record = store[username]
   if (!record) return
-  record.city = city
+  record.city = { ...city, v: SAVE_VERSION }
   writeAccounts(store)
 }
 
