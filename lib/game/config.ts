@@ -1,9 +1,14 @@
 // Mayor's Network — all balance numbers live here. No magic numbers in logic.
 
+import type { ObjectiveKind } from "./types"
+
 export const GRID = {
-  width: 32,
-  height: 32,
+  width: 48,
+  height: 48,
 } as const
+
+/** Cells on each edge reserved as wild terrain — nothing can be built there. */
+export const BUILD_MARGIN = 2
 
 export const STARTING_CITY = {
   level: 1,
@@ -38,7 +43,7 @@ export type BuildingCategory =
   | "road"
 
 /** Utility / service network kinds that coverage is computed for. */
-export type NetKind = "power" | "water" | "fire" | "police" | "clinic" | "school"
+export type NetKind = "power" | "water" | "sewage" | "garbage" | "fire" | "police" | "clinic" | "school" | "transport"
 
 export interface UtilityNeeds {
   /** Units of power demanded (1 unit ≈ 1 household). */
@@ -135,11 +140,21 @@ export const BUILDINGS: readonly BuildingDef[] = [
     id: "avenue",
     name: "Avenue",
     category: "road",
-    width: 4,
-    height: 4,
+    width: 2,
+    height: 2,
     cost: { coins: 30 },
     buildSeconds: 0,
     unlockLevel: 6,
+  },
+  {
+    id: "highway",
+    name: "Highway",
+    category: "road",
+    width: 2,
+    height: 2,
+    cost: { coins: 80 },
+    buildSeconds: 0,
+    unlockLevel: 14,
   },
   // ---- housing ----
   {
@@ -249,6 +264,29 @@ export const BUILDINGS: readonly BuildingDef[] = [
     needs: { power: 1 },
     jobs: 6,
   },
+  // ---- raw factories (selectable recipes, see FACTORY_RECIPES) ----
+  ...(
+    [
+      ["metal_factory", "Metal Factory", 1, 300],
+      ["wood_factory", "Wood Factory", 1, 300],
+      ["plastic_factory", "Plastic Factory", 3, 600],
+      ["seed_factory", "Seed Factory", 4, 800],
+      ["mineral_factory", "Mineral Factory", 6, 1200],
+      ["chemical_factory", "Chemical Factory", 9, 2000],
+    ] as const
+  ).map(
+    ([id, name, unlockLevel, coins]): BuildingDef => ({
+      id,
+      name,
+      category: "industry",
+      width: 4,
+      height: 4,
+      cost: { coins },
+      buildSeconds: 60,
+      unlockLevel,
+      jobs: 4,
+    }),
+  ),
   // ---- industry (auto-run factories) ----
   {
     id: "lumber_mill",
@@ -402,6 +440,49 @@ export const BUILDINGS: readonly BuildingDef[] = [
       consumptionPerHour: { goods: 0.03 },
     },
   },
+  // ---- crafting shops (selectable recipes, see ITEM_RECIPES) ----
+  ...(
+    [
+      ["hardware_store", "Hardware Store", 1, 400, 120],
+      ["farmers_market", "Farmers Market", 4, 700, 180],
+      ["fashion_store", "Fashion Store", 6, 1000, 240],
+    ] as const
+  ).map(
+    ([id, name, unlockLevel, coins, buildSeconds]): BuildingDef => ({
+      id,
+      name,
+      category: "commercial",
+      width: 2,
+      height: 2,
+      cost: { coins },
+      buildSeconds,
+      unlockLevel,
+      jobs: 4,
+    }),
+  ),
+  // ---- trade ----
+  {
+    id: "trade_depot",
+    name: "Trade Depot",
+    category: "commercial",
+    width: 4,
+    height: 2,
+    cost: { coins: 1500 },
+    buildSeconds: 300,
+    unlockLevel: 3,
+    jobs: 6,
+  },
+  {
+    id: "global_trade_hq",
+    name: "Global Trade HQ",
+    category: "commercial",
+    width: 4,
+    height: 4,
+    cost: { coins: 4000 },
+    buildSeconds: 900,
+    unlockLevel: 5,
+    jobs: 10,
+  },
   // ---- utilities ----
   {
     id: "wind_turbine",
@@ -464,7 +545,81 @@ export const BUILDINGS: readonly BuildingDef[] = [
     needs: { power: 1 },
     jobs: 4,
   },
+  {
+    id: "sewage_outlet",
+    name: "Sewage Outlet",
+    category: "utility",
+    width: 2,
+    height: 2,
+    cost: { coins: 600 },
+    buildSeconds: 300,
+    unlockLevel: 3,
+    service: { kind: "sewage", radius: 14, capacity: 40 },
+    pollution: 1,
+    jobs: 2,
+  },
+  {
+    id: "sewage_plant",
+    name: "Sewage Treatment Plant",
+    category: "utility",
+    width: 4,
+    height: 4,
+    cost: { coins: 2000 },
+    buildSeconds: 900,
+    unlockLevel: 9,
+    service: { kind: "sewage", radius: 22, capacity: 160 },
+    jobs: 6,
+  },
+  {
+    id: "garbage_dump",
+    name: "Garbage Dump",
+    category: "utility",
+    width: 2,
+    height: 2,
+    cost: { coins: 700 },
+    buildSeconds: 300,
+    unlockLevel: 3,
+    service: { kind: "garbage", radius: 14, capacity: 40 },
+    pollution: 1,
+    jobs: 2,
+  },
+  {
+    id: "recycling_center",
+    name: "Recycling Center",
+    category: "utility",
+    width: 4,
+    height: 4,
+    cost: { coins: 2200 },
+    buildSeconds: 900,
+    unlockLevel: 10,
+    service: { kind: "garbage", radius: 22, capacity: 160 },
+    jobs: 6,
+  },
   // ---- services ----
+  {
+    id: "bus_stop",
+    name: "Bus Stop",
+    category: "service",
+    width: 2,
+    height: 2,
+    cost: { coins: 500 },
+    buildSeconds: 180,
+    unlockLevel: 4,
+    service: { kind: "transport", radius: 10, capacity: 30 },
+    jobs: 2,
+  },
+  {
+    id: "train_station",
+    name: "Train Station",
+    category: "service",
+    width: 4,
+    height: 2,
+    cost: { coins: 3000 },
+    buildSeconds: 1200,
+    unlockLevel: 12,
+    service: { kind: "transport", radius: 22, capacity: 150 },
+    jobs: 10,
+  },
   {
     id: "fire_station",
     name: "Fire Station",
@@ -593,6 +748,18 @@ export const BUILDINGS: readonly BuildingDef[] = [
     unlockLevel: 3,
     storageCapacity: 100, // +100 storage per resource per Warehouse
   },
+  // ---- specialization buildings (bonuses live in SPECIALIZATIONS) ----
+  { id: "spec_flower_garden", name: "Flower Garden", category: "park", width: 2, height: 2, cost: { coins: 300 }, buildSeconds: 120, unlockLevel: 2 },
+  { id: "spec_fountain_park", name: "Fountain Park", category: "park", width: 2, height: 2, cost: { coins: 1200 }, buildSeconds: 480, unlockLevel: 6 },
+  { id: "spec_library", name: "Library", category: "park", width: 2, height: 2, cost: { coins: 2000 }, buildSeconds: 900, unlockLevel: 8 },
+  { id: "spec_university", name: "University", category: "park", width: 2, height: 2, cost: { coins: 6000 }, buildSeconds: 3600, unlockLevel: 14 },
+  { id: "spec_cinema", name: "Cinema", category: "park", width: 2, height: 2, cost: { coins: 3000 }, buildSeconds: 1200, unlockLevel: 10 },
+  { id: "spec_stadium", name: "Stadium", category: "park", width: 2, height: 2, cost: { coins: 12000 }, buildSeconds: 5400, unlockLevel: 18 },
+  { id: "spec_casino", name: "Casino", category: "park", width: 2, height: 2, cost: { coins: 20000 }, buildSeconds: 7200, unlockLevel: 20 },
+  { id: "spec_statue", name: "Grand Statue", category: "park", width: 2, height: 2, cost: { coins: 8000 }, buildSeconds: 3600, unlockLevel: 12 },
+  { id: "spec_monument", name: "Monument", category: "park", width: 2, height: 2, cost: { coins: 30000 }, buildSeconds: 10800, unlockLevel: 22 },
+  { id: "spec_bus_depot", name: "Bus Depot", category: "park", width: 2, height: 2, cost: { coins: 2500 }, buildSeconds: 900, unlockLevel: 9 },
+  { id: "spec_subway", name: "Subway Station", category: "park", width: 2, height: 2, cost: { coins: 9000 }, buildSeconds: 3600, unlockLevel: 16 },
 ] as const
 
 // Housing capacity lives here (people at level 1) — kept out of the table above
@@ -689,3 +856,854 @@ export const MARKET_REFERENCE_PRICES: Record<Exclude<ResourceId, "coins">, numbe
 
 export const DAY_MS = 24 * 60 * 60 * 1000
 export const HOUR_MS = 60 * 60 * 1000
+
+// =====================================================================
+// SimCity BuildIt parity tables (spec: simcity-buildit-parity)
+// Every entry carries an `unlockLevel` (or a Population threshold for
+// Specializations). Pure data — no logic beyond table generation.
+// =====================================================================
+
+// ---- ids ----
+
+/** Raw materials produced by Raw_Factories. */
+export type MaterialId = "metal" | "wood" | "plastic" | "seeds" | "minerals" | "chemicals"
+export const MATERIAL_IDS: readonly MaterialId[] = ["metal", "wood", "plastic", "seeds", "minerals", "chemicals"] as const
+
+/** Crafted items produced by Commercial_Buildings (construction + consumer goods). */
+export type ItemId =
+  | "planks"
+  | "bricks"
+  | "cement"
+  | "glass"
+  | "tools"
+  | "vegetables"
+  | "flour_bag"
+  | "cap"
+  | "shoes"
+export const ITEM_IDS: readonly ItemId[] = [
+  "planks",
+  "bricks",
+  "cement",
+  "glass",
+  "tools",
+  "vegetables",
+  "flour_bag",
+  "cap",
+  "shoes",
+] as const
+
+export type SpecialItemId = "shovel" | "plot_marker" | "key" | "blueprint"
+export const SPECIAL_ITEM_IDS: readonly SpecialItemId[] = ["shovel", "plot_marker", "key", "blueprint"] as const
+
+export type ServiceNetworkId =
+  | "power"
+  | "water"
+  | "sewage"
+  | "garbage"
+  | "fire"
+  | "police"
+  | "health"
+  | "education"
+  | "transport"
+export const SERVICE_NETWORK_IDS: readonly ServiceNetworkId[] = [
+  "power",
+  "water",
+  "sewage",
+  "garbage",
+  "fire",
+  "police",
+  "health",
+  "education",
+  "transport",
+] as const
+
+export type SpecializationId = "parks" | "education" | "entertainment" | "gambling" | "landmarks" | "transportation"
+export type ResidentialTierId = "low" | "medium" | "high"
+export const RESIDENTIAL_TIER_ORDER: readonly ResidentialTierId[] = ["low", "medium", "high"] as const
+export type RoadTypeId = "dirt" | "street" | "avenue" | "highway"
+export const ROAD_TYPE_ORDER: readonly RoadTypeId[] = ["dirt", "street", "avenue", "highway"] as const
+
+export type ComplaintType =
+  | "no_power"
+  | "no_water"
+  | "no_sewage"
+  | "no_garbage"
+  | "no_fire"
+  | "no_police"
+  | "no_health"
+  | "no_education"
+  | "no_park"
+  | "high_traffic"
+  | "pollution"
+
+// ---- currencies, levels, storage ----
+
+export const CURRENCY = {
+  /** Maximum balance of Simoleons and City_Cash. */
+  cap: 999_999_999,
+  startingSimoleons: STARTING_CITY.coins,
+  startingCityCash: 25,
+} as const
+
+export const MAX_LEVEL = 60
+
+/** XP awards (non-negative integers). */
+export const XP_AWARDS = {
+  buildingComplete: 10,
+  jobCollect: 5,
+  objectiveClaim: 50,
+} as const
+
+/** Rewards granted once per level gained / per claim source. */
+export const LEVEL_REWARD = { simoleons: 100, cityCash: 1 } as const
+export const CITY_CASH_REWARDS = {
+  levelUp: 1,
+  objective: 1,
+  achievementTier: 2,
+  event: 5,
+} as const
+
+/** City_Cash cost to finish a running timer early, per started hour of remaining time. */
+export const SPEEDUP = { cityCashPerHour: 1, minCost: 1 } as const
+
+export const STORAGE = {
+  /** Starting Storage_Capacity (total units of materials + items). */
+  startingCapacity: 200,
+  startingMaterials: { metal: 10, wood: 10 } as Partial<Record<MaterialId | ItemId, number>>,
+  warehouseCapacityByLevel: [100, 150, 220, 320] as const, // index = upgrade level
+} as const
+
+/** Seconds of offline time that count toward settling jobs / abandonment. */
+export const OFFLINE_LIMIT_SECONDS = SIMULATION.settleCapHours * 3600
+
+// ---- plots ----
+
+export const PLOT_SIZE = 8
+export const PLOT_GRID = { width: 6, height: 6 } as const
+
+export interface PlotDef {
+  id: string
+  gx: number
+  gy: number
+  /** Special items needed to unlock; empty for the starting plots. */
+  expansionCost: Partial<Record<SpecialItemId, number>>
+  /** 0 for starting plots; 1.. = rank in the expansion order. */
+  rank: number
+  startsUnlocked: boolean
+  unlockLevel: number
+}
+
+function buildPlots(): PlotDef[] {
+  const cx0 = Math.floor((PLOT_GRID.width - 3) / 2)
+  const cy0 = Math.floor((PLOT_GRID.height - 3) / 2)
+  const raw: { gx: number; gy: number; ring: number }[] = []
+  for (let gy = 0; gy < PLOT_GRID.height; gy++) {
+    for (let gx = 0; gx < PLOT_GRID.width; gx++) {
+      const dx = Math.max(0, cx0 - gx, gx - (cx0 + 2))
+      const dy = Math.max(0, cy0 - gy, gy - (cy0 + 2))
+      raw.push({ gx, gy, ring: Math.max(dx, dy) })
+    }
+  }
+  raw.sort((a, b) => a.ring - b.ring || a.gy - b.gy || a.gx - b.gx)
+  let rank = 0
+  return raw.map(({ gx, gy, ring }) => {
+    const start = ring === 0
+    if (!start) rank++
+    return {
+      id: `plot-${gx}-${gy}`,
+      gx,
+      gy,
+      rank: start ? 0 : rank,
+      startsUnlocked: start,
+      // Cost grows strictly with rank (total units strictly increasing).
+      expansionCost: start ? {} : { shovel: rank, plot_marker: Math.floor(rank / 3) + 1 },
+      unlockLevel: start ? 1 : 1 + Math.ceil(rank / 2),
+    }
+  })
+}
+
+export const PLOTS: readonly PlotDef[] = buildPlots()
+
+// ---- residential tiers (building plans) ----
+
+export interface ResidentialStageDef {
+  materials: Partial<Record<MaterialId | ItemId, number>>
+  durationSeconds: number
+}
+
+export interface ResidentialTierDef {
+  id: ResidentialTierId
+  name: string
+  /** Building definition used for this tier's zones. */
+  buildingId: string
+  unlockLevel: number
+  stages: readonly ResidentialStageDef[]
+  residentCapacity: number
+  taxPerResidentPerHour: number
+  taxMultiplier: number
+}
+
+export const RESIDENTIAL_TIERS: Record<ResidentialTierId, ResidentialTierDef> = {
+  low: {
+    id: "low",
+    name: "Low density",
+    buildingId: "cottage",
+    unlockLevel: 1,
+    stages: [
+      { materials: { planks: 2, tools: 1 }, durationSeconds: 60 },
+      { materials: { bricks: 2, cement: 1 }, durationSeconds: 120 },
+      { materials: { glass: 1, planks: 2 }, durationSeconds: 240 },
+    ],
+    residentCapacity: 8,
+    taxPerResidentPerHour: 1,
+    taxMultiplier: 1,
+  },
+  medium: {
+    id: "medium",
+    name: "Medium density",
+    buildingId: "townhouse",
+    unlockLevel: 8,
+    stages: [
+      { materials: { planks: 4, bricks: 3 }, durationSeconds: 300 },
+      { materials: { cement: 3, tools: 2 }, durationSeconds: 600 },
+      { materials: { glass: 3, bricks: 4 }, durationSeconds: 1200 },
+      { materials: { cement: 4, planks: 4, tools: 2 }, durationSeconds: 1800 },
+      { materials: { glass: 4, tools: 3 }, durationSeconds: 2700 },
+    ],
+    residentCapacity: 24,
+    taxPerResidentPerHour: 1.5,
+    taxMultiplier: 1.25,
+  },
+  high: {
+    id: "high",
+    name: "High density",
+    buildingId: "apartment_block",
+    unlockLevel: 16,
+    stages: [
+      { materials: { cement: 6, bricks: 6 }, durationSeconds: 900 },
+      { materials: { planks: 6, tools: 4 }, durationSeconds: 1800 },
+      { materials: { glass: 6, cement: 6 }, durationSeconds: 3600 },
+      { materials: { bricks: 8, tools: 5 }, durationSeconds: 5400 },
+      { materials: { glass: 8, cement: 8 }, durationSeconds: 7200 },
+      { materials: { planks: 8, glass: 6, tools: 6 }, durationSeconds: 10800 },
+      { materials: { cement: 10, glass: 10, tools: 8 }, durationSeconds: 14400 },
+    ],
+    residentCapacity: 60,
+    taxPerResidentPerHour: 2,
+    taxMultiplier: 1.5,
+  },
+}
+
+// ---- raw factories ----
+
+export interface FactoryRecipe {
+  id: string
+  output: MaterialId
+  outputQty: number
+  durationSeconds: number
+  unlockLevel: number
+}
+
+export interface FactoryUpgradeLevel {
+  level: number
+  /** Fractional production-time reduction (0..1) for jobs started afterwards. */
+  timeReduction: number
+  extraSlots: number
+  unlockLevel: number
+}
+
+export interface FactoryDef {
+  buildingId: string
+  name: string
+  slots: number
+  recipes: readonly FactoryRecipe[]
+  upgrades: readonly FactoryUpgradeLevel[]
+}
+
+function rawFactory(buildingId: string, name: string, output: MaterialId, baseUnlock: number): FactoryDef {
+  return {
+    buildingId,
+    name,
+    slots: 3,
+    recipes: [
+      { id: `${output}_small`, output, outputQty: 1, durationSeconds: 60, unlockLevel: baseUnlock },
+      { id: `${output}_medium`, output, outputQty: 3, durationSeconds: 300, unlockLevel: baseUnlock + 2 },
+      { id: `${output}_large`, output, outputQty: 8, durationSeconds: 1200, unlockLevel: baseUnlock + 5 },
+    ],
+    upgrades: [
+      { level: 1, timeReduction: 0.1, extraSlots: 0, unlockLevel: baseUnlock + 3 },
+      { level: 2, timeReduction: 0.2, extraSlots: 1, unlockLevel: baseUnlock + 8 },
+    ],
+  }
+}
+
+export const FACTORY_RECIPES: Record<string, FactoryDef> = {
+  metal_factory: rawFactory("metal_factory", "Metal Factory", "metal", 1),
+  wood_factory: rawFactory("wood_factory", "Wood Factory", "wood", 1),
+  plastic_factory: rawFactory("plastic_factory", "Plastic Factory", "plastic", 3),
+  seed_factory: rawFactory("seed_factory", "Seed Factory", "seeds", 4),
+  mineral_factory: rawFactory("mineral_factory", "Mineral Factory", "minerals", 6),
+  chemical_factory: rawFactory("chemical_factory", "Chemical Factory", "chemicals", 9),
+}
+
+// ---- commercial crafting ----
+
+export interface ItemRecipe {
+  id: string
+  inputs: Partial<Record<MaterialId, number>>
+  output: ItemId
+  outputQty: number
+  durationSeconds: number
+  unlockLevel: number
+}
+
+export interface CommercialCraftDef {
+  buildingId: string
+  name: string
+  slots: number
+  recipes: readonly ItemRecipe[]
+}
+
+export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
+  hardware_store: {
+    buildingId: "hardware_store",
+    name: "Hardware Store",
+    slots: 4,
+    recipes: [
+      { id: "craft_planks", inputs: { wood: 2 }, output: "planks", outputQty: 1, durationSeconds: 60, unlockLevel: 1 },
+      { id: "craft_tools", inputs: { metal: 1, wood: 1 }, output: "tools", outputQty: 1, durationSeconds: 120, unlockLevel: 1 },
+      { id: "craft_bricks", inputs: { minerals: 2 }, output: "bricks", outputQty: 1, durationSeconds: 180, unlockLevel: 2 },
+      { id: "craft_cement", inputs: { minerals: 1, chemicals: 1 }, output: "cement", outputQty: 1, durationSeconds: 240, unlockLevel: 3 },
+      { id: "craft_glass", inputs: { minerals: 1, plastic: 1 }, output: "glass", outputQty: 1, durationSeconds: 300, unlockLevel: 4 },
+    ],
+  },
+  farmers_market: {
+    buildingId: "farmers_market",
+    name: "Farmers Market",
+    slots: 3,
+    recipes: [
+      { id: "craft_vegetables", inputs: { seeds: 2 }, output: "vegetables", outputQty: 1, durationSeconds: 120, unlockLevel: 4 },
+      { id: "craft_flour_bag", inputs: { seeds: 3 }, output: "flour_bag", outputQty: 1, durationSeconds: 240, unlockLevel: 5 },
+    ],
+  },
+  fashion_store: {
+    buildingId: "fashion_store",
+    name: "Fashion Store",
+    slots: 3,
+    recipes: [
+      { id: "craft_cap", inputs: { plastic: 1, metal: 1 }, output: "cap", outputQty: 1, durationSeconds: 180, unlockLevel: 6 },
+      { id: "craft_shoes", inputs: { plastic: 2, chemicals: 1 }, output: "shoes", outputQty: 1, durationSeconds: 300, unlockLevel: 8 },
+    ],
+  },
+}
+
+/** Simoleons earned per crafted item sold to residents. */
+export const ITEM_SALE_PRICES: Record<ItemId, number> = {
+  planks: 6,
+  bricks: 8,
+  cement: 10,
+  glass: 12,
+  tools: 14,
+  vegetables: 9,
+  flour_bag: 12,
+  cap: 16,
+  shoes: 22,
+}
+
+/** Reference trade prices for materials and items (price band center). */
+export const TRADE_REFERENCE_PRICES: Record<MaterialId | ItemId, number> = {
+  metal: 10,
+  wood: 8,
+  plastic: 12,
+  seeds: 6,
+  minerals: 9,
+  chemicals: 15,
+  ...ITEM_SALE_PRICES,
+}
+
+export const CRAFTING = {
+  /** Sales batch size settled per ledger entry. */
+  saleBatchUnits: 5,
+  /** Sales per hour per resident inside the customer radius. */
+  salesPerResidentPerHour: 0.05,
+  customerRadius: 10,
+} as const
+
+// ---- service networks ----
+
+export interface ServiceBuildingSpec {
+  /** BuildingDef id (existing or planned). */
+  id: string
+  name: string
+  cost: number
+  unlockLevel: number
+  maintenancePerHour: number
+  capacity: number
+  /** Provision range in tiles. */
+  range: number
+  buildSeconds: number
+}
+
+export interface ServiceNetworkDef {
+  id: ServiceNetworkId
+  name: string
+  /** Capacity units demanded per resident (sewage/garbage). */
+  demandPerResident: number
+  buildings: readonly ServiceBuildingSpec[]
+}
+
+export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
+  power: {
+    id: "power",
+    name: "Power",
+    demandPerResident: 0.25,
+    buildings: [
+      { id: "wind_turbine", name: "Wind Turbine", cost: 400, unlockLevel: 2, maintenancePerHour: 4, capacity: 6, range: 12, buildSeconds: 180 },
+      { id: "power_plant", name: "Coal Plant", cost: 1000, unlockLevel: 2, maintenancePerHour: 15, capacity: 40, range: 18, buildSeconds: 600 },
+      { id: "solar_farm", name: "Solar Farm", cost: 1200, unlockLevel: 6, maintenancePerHour: 10, capacity: 16, range: 16, buildSeconds: 600 },
+    ],
+  },
+  water: {
+    id: "water",
+    name: "Water",
+    demandPerResident: 0.25,
+    buildings: [
+      { id: "water_tower", name: "Water Tower", cost: 500, unlockLevel: 2, maintenancePerHour: 5, capacity: 12, range: 12, buildSeconds: 300 },
+      { id: "water_pump", name: "Pump Station", cost: 900, unlockLevel: 5, maintenancePerHour: 12, capacity: 30, range: 20, buildSeconds: 420 },
+    ],
+  },
+  sewage: {
+    id: "sewage",
+    name: "Sewage",
+    demandPerResident: 0.25,
+    buildings: [
+      { id: "sewage_outlet", name: "Sewage Outlet", cost: 600, unlockLevel: 3, maintenancePerHour: 6, capacity: 40, range: 14, buildSeconds: 300 },
+      { id: "sewage_plant", name: "Sewage Treatment Plant", cost: 2000, unlockLevel: 9, maintenancePerHour: 20, capacity: 160, range: 22, buildSeconds: 900 },
+    ],
+  },
+  garbage: {
+    id: "garbage",
+    name: "Garbage",
+    demandPerResident: 0.25,
+    buildings: [
+      { id: "garbage_dump", name: "Garbage Dump", cost: 700, unlockLevel: 3, maintenancePerHour: 6, capacity: 40, range: 14, buildSeconds: 300 },
+      { id: "recycling_center", name: "Recycling Center", cost: 2200, unlockLevel: 10, maintenancePerHour: 22, capacity: 160, range: 22, buildSeconds: 900 },
+    ],
+  },
+  fire: {
+    id: "fire",
+    name: "Fire",
+    demandPerResident: 0,
+    buildings: [
+      { id: "fire_station", name: "Fire Station", cost: 900, unlockLevel: 5, maintenancePerHour: 10, capacity: 30, range: 14, buildSeconds: 600 },
+    ],
+  },
+  police: {
+    id: "police",
+    name: "Police",
+    demandPerResident: 0,
+    buildings: [
+      { id: "police_station", name: "Police Station", cost: 1200, unlockLevel: 6, maintenancePerHour: 12, capacity: 30, range: 14, buildSeconds: 600 },
+    ],
+  },
+  health: {
+    id: "health",
+    name: "Health",
+    demandPerResident: 0,
+    buildings: [
+      { id: "clinic", name: "Clinic", cost: 1000, unlockLevel: 7, maintenancePerHour: 12, capacity: 40, range: 16, buildSeconds: 600 },
+    ],
+  },
+  education: {
+    id: "education",
+    name: "Education",
+    demandPerResident: 0,
+    buildings: [
+      { id: "school", name: "School", cost: 1500, unlockLevel: 8, maintenancePerHour: 15, capacity: 40, range: 16, buildSeconds: 900 },
+    ],
+  },
+  transport: {
+    id: "transport",
+    name: "Transport",
+    demandPerResident: 0,
+    buildings: [
+      { id: "bus_stop", name: "Bus Stop", cost: 500, unlockLevel: 4, maintenancePerHour: 5, capacity: 30, range: 10, buildSeconds: 180 },
+      { id: "train_station", name: "Train Station", cost: 3000, unlockLevel: 12, maintenancePerHour: 25, capacity: 150, range: 22, buildSeconds: 1200 },
+    ],
+  },
+}
+
+/** Penalties while a zone is unserved by a network. */
+export const SERVICE_PENALTIES: Partial<Record<ServiceNetworkId, { taxMultiplier: number; happiness: number }>> = {
+  sewage: { taxMultiplier: 0.8, happiness: 5 },
+  garbage: { taxMultiplier: 0.85, happiness: 4 },
+}
+
+// ---- specializations ----
+
+export type SpecializationBonusType = "happiness" | "taxMultiplier" | "populationCapacity"
+
+export interface SpecializationBuildingDef {
+  id: string
+  name: string
+  unlockLevel: number
+  cost: number
+  buildSeconds: number
+  bonusType: SpecializationBonusType
+  bonusValue: number
+  /** Coverage radius in tiles (0-24). */
+  radius: number
+  /** Transportation only: fraction (0-1) removed from traffic load in radius. */
+  trafficReduction?: number
+}
+
+export interface SpecializationDef {
+  id: SpecializationId
+  name: string
+  /** Population needed to unlock (0 allowed per 14.4, 1+ per 7.1). */
+  unlockPopulation: number
+  buildings: readonly SpecializationBuildingDef[]
+}
+
+export const SPECIALIZATIONS: Record<SpecializationId, SpecializationDef> = {
+  parks: {
+    id: "parks",
+    name: "Parks",
+    unlockPopulation: 1,
+    buildings: [
+      { id: "spec_flower_garden", name: "Flower Garden", unlockLevel: 2, cost: 300, buildSeconds: 120, bonusType: "happiness", bonusValue: 2, radius: 6 },
+      { id: "spec_fountain_park", name: "Fountain Park", unlockLevel: 6, cost: 1200, buildSeconds: 480, bonusType: "happiness", bonusValue: 5, radius: 10 },
+    ],
+  },
+  education: {
+    id: "education",
+    name: "Education",
+    unlockPopulation: 500,
+    buildings: [
+      { id: "spec_library", name: "Library", unlockLevel: 8, cost: 2000, buildSeconds: 900, bonusType: "happiness", bonusValue: 4, radius: 12 },
+      { id: "spec_university", name: "University", unlockLevel: 14, cost: 6000, buildSeconds: 3600, bonusType: "taxMultiplier", bonusValue: 0.05, radius: 16 },
+    ],
+  },
+  entertainment: {
+    id: "entertainment",
+    name: "Entertainment",
+    unlockPopulation: 2000,
+    buildings: [
+      { id: "spec_cinema", name: "Cinema", unlockLevel: 10, cost: 3000, buildSeconds: 1200, bonusType: "happiness", bonusValue: 6, radius: 14 },
+      { id: "spec_stadium", name: "Stadium", unlockLevel: 18, cost: 12000, buildSeconds: 5400, bonusType: "populationCapacity", bonusValue: 200, radius: 0 },
+    ],
+  },
+  gambling: {
+    id: "gambling",
+    name: "Gambling",
+    unlockPopulation: 5000,
+    buildings: [
+      { id: "spec_casino", name: "Casino", unlockLevel: 20, cost: 20000, buildSeconds: 7200, bonusType: "taxMultiplier", bonusValue: 0.1, radius: 20 },
+    ],
+  },
+  landmarks: {
+    id: "landmarks",
+    name: "Landmarks",
+    unlockPopulation: 3000,
+    buildings: [
+      { id: "spec_statue", name: "Grand Statue", unlockLevel: 12, cost: 8000, buildSeconds: 3600, bonusType: "happiness", bonusValue: 8, radius: 18 },
+      { id: "spec_monument", name: "Monument", unlockLevel: 22, cost: 30000, buildSeconds: 10800, bonusType: "populationCapacity", bonusValue: 500, radius: 0 },
+    ],
+  },
+  transportation: {
+    id: "transportation",
+    name: "Transportation",
+    unlockPopulation: 1000,
+    buildings: [
+      { id: "spec_bus_depot", name: "Bus Depot", unlockLevel: 9, cost: 2500, buildSeconds: 900, bonusType: "happiness", bonusValue: 2, radius: 14, trafficReduction: 0.2 },
+      { id: "spec_subway", name: "Subway Station", unlockLevel: 16, cost: 9000, buildSeconds: 3600, bonusType: "happiness", bonusValue: 3, radius: 18, trafficReduction: 0.4 },
+    ],
+  },
+}
+
+/** Maximum total additive bonus per bonus type per zone. */
+export const SPECIALIZATION_CAPS: Record<SpecializationBonusType, number> = {
+  happiness: 20,
+  taxMultiplier: 0.5,
+  populationCapacity: 5000,
+}
+
+// ---- complaints / abandonment ----
+
+export interface ComplaintTypeDef {
+  /** Building category (or specialization) whose buildings fix this need. */
+  fixCategory: BuildingCategory | SpecializationId
+  icon: string
+  message: string
+}
+
+export const COMPLAINT_TYPES: Record<ComplaintType, ComplaintTypeDef> = {
+  no_power: { fixCategory: "utility", icon: "⚡", message: "We have no power." },
+  no_water: { fixCategory: "utility", icon: "💧", message: "We have no water." },
+  no_sewage: { fixCategory: "utility", icon: "🚽", message: "We need sewage service." },
+  no_garbage: { fixCategory: "utility", icon: "🗑️", message: "Garbage is piling up." },
+  no_fire: { fixCategory: "service", icon: "🔥", message: "We need fire coverage." },
+  no_police: { fixCategory: "service", icon: "🚓", message: "We need police coverage." },
+  no_health: { fixCategory: "service", icon: "🏥", message: "We need health coverage." },
+  no_education: { fixCategory: "service", icon: "🎓", message: "We need education coverage." },
+  no_park: { fixCategory: "park", icon: "🌳", message: "We want a park nearby." },
+  high_traffic: { fixCategory: "road", icon: "🚗", message: "Traffic is too heavy." },
+  pollution: { fixCategory: "park", icon: "🏭", message: "The air is polluted." },
+}
+
+export const COMPLAINT_SETTINGS = {
+  /** Max Opinion_Bubbles rendered per zone. */
+  displayCap: 3,
+  /** Tax multiplier for zones with zero complaints. */
+  happyResidentTaxMultiplier: 1.1,
+} as const
+
+export const ABANDONMENT = {
+  /** Seconds a complaint may stay unresolved before abandonment. */
+  gracePeriodSeconds: 6 * 3600,
+  offlineLimitSeconds: OFFLINE_LIMIT_SECONDS,
+} as const
+
+// ---- traffic and roads ----
+
+export const TRAFFIC = {
+  loadPerResident: 0.1,
+  loadPerCommercialActivity: 2,
+} as const
+
+export interface RoadTypeDef {
+  id: RoadTypeId
+  name: string
+  /** BuildingDef id of this road piece. */
+  buildingId: string
+  cost: number
+  /** Cost to upgrade from the previous type to this one. */
+  upgradeCost: number
+  trafficCapacity: number
+  unlockLevel: number
+  /** Fraction (0..1) of cost refunded on bulldoze. */
+  bulldozeRefundFraction: number
+}
+
+export const ROAD_TYPES: Record<RoadTypeId, RoadTypeDef> = {
+  dirt: { id: "dirt", name: "Dirt Road", buildingId: "dirt_road", cost: 5, upgradeCost: 0, trafficCapacity: 10, unlockLevel: 1, bulldozeRefundFraction: 0.5 },
+  street: { id: "street", name: "Street", buildingId: "street", cost: 10, upgradeCost: 10, trafficCapacity: 30, unlockLevel: 1, bulldozeRefundFraction: 0.5 },
+  avenue: { id: "avenue", name: "Avenue", buildingId: "avenue", cost: 30, upgradeCost: 30, trafficCapacity: 80, unlockLevel: 6, bulldozeRefundFraction: 0.5 },
+  highway: { id: "highway", name: "Highway", buildingId: "highway", cost: 80, upgradeCost: 80, trafficCapacity: 200, unlockLevel: 14, bulldozeRefundFraction: 0.5 },
+}
+
+/** Refund fraction when bulldozing a non-road building. */
+export const BULLDOZE_REFUND_FRACTION = 0.5
+
+// ---- special items ----
+
+export interface SpecialItemDef {
+  id: SpecialItemId
+  name: string
+  maxHeld: number
+  /** Where the item can be earned. */
+  sources: readonly ("level_up" | "objective" | "achievement" | "event" | "global_trade")[]
+  /** Global Trade HQ price in Simoleons, if sold there. */
+  tradePrice?: number
+  unlockLevel: number
+}
+
+export const SPECIAL_ITEMS: Record<SpecialItemId, SpecialItemDef> = {
+  shovel: { id: "shovel", name: "Shovel", maxHeld: 99, sources: ["level_up", "achievement", "event", "global_trade"], tradePrice: 800, unlockLevel: 1 },
+  plot_marker: { id: "plot_marker", name: "Plot Marker", maxHeld: 99, sources: ["objective", "achievement", "event", "global_trade"], tradePrice: 600, unlockLevel: 1 },
+  key: { id: "key", name: "Key", maxHeld: 20, sources: ["objective", "event"], unlockLevel: 5 },
+  blueprint: { id: "blueprint", name: "Blueprint", maxHeld: 20, sources: ["achievement", "event"], unlockLevel: 8 },
+}
+
+// ---- achievements ----
+
+export type AchievementMetric =
+  | "population"
+  | "buildings_placed"
+  | "items_crafted"
+  | "trades_completed"
+  | "roads_built"
+  | "plots_unlocked"
+
+export interface AchievementReward {
+  simoleons?: number
+  cityCash?: number
+  xp?: number
+  specialItems?: Partial<Record<SpecialItemId, number>>
+}
+
+export interface AchievementDef {
+  id: string
+  name: string
+  metric: AchievementMetric
+  /** 1-5 strictly increasing integer thresholds. */
+  tiers: readonly number[]
+  /** One reward per tier. */
+  rewards: readonly AchievementReward[]
+  unlockLevel: number
+}
+
+export const ACHIEVEMENTS: readonly AchievementDef[] = [
+  {
+    id: "ach_population",
+    name: "Growing City",
+    metric: "population",
+    tiers: [100, 500, 2000, 10000],
+    rewards: [{ simoleons: 500 }, { simoleons: 1500, cityCash: 2 }, { cityCash: 5, xp: 200 }, { cityCash: 10, specialItems: { shovel: 2 } }],
+    unlockLevel: 1,
+  },
+  {
+    id: "ach_builder",
+    name: "Master Builder",
+    metric: "buildings_placed",
+    tiers: [10, 50, 150],
+    rewards: [{ simoleons: 400 }, { simoleons: 1500, xp: 100 }, { cityCash: 5, specialItems: { plot_marker: 2 } }],
+    unlockLevel: 1,
+  },
+  {
+    id: "ach_crafter",
+    name: "Crafty Mayor",
+    metric: "items_crafted",
+    tiers: [20, 100, 500],
+    rewards: [{ simoleons: 500 }, { simoleons: 1500, cityCash: 2 }, { cityCash: 5, specialItems: { blueprint: 1 } }],
+    unlockLevel: 1,
+  },
+  {
+    id: "ach_trader",
+    name: "Savvy Trader",
+    metric: "trades_completed",
+    tiers: [5, 25, 100],
+    rewards: [{ simoleons: 400 }, { simoleons: 1200, cityCash: 2 }, { cityCash: 4, specialItems: { key: 1 } }],
+    unlockLevel: 1,
+  },
+  {
+    id: "ach_roads",
+    name: "Road Warrior",
+    metric: "roads_built",
+    tiers: [20, 100, 400],
+    rewards: [{ simoleons: 300 }, { simoleons: 1000, xp: 80 }, { cityCash: 4 }],
+    unlockLevel: 1,
+  },
+  {
+    id: "ach_land",
+    name: "Land Baron",
+    metric: "plots_unlocked",
+    tiers: [1, 5, 15],
+    rewards: [{ simoleons: 500 }, { cityCash: 3, specialItems: { shovel: 1 } }, { cityCash: 8, specialItems: { shovel: 3 } }],
+    unlockLevel: 1,
+  },
+]
+
+/** Metric increase per qualifying action. */
+export const ACHIEVEMENT_ACTION_AMOUNTS: Record<AchievementMetric, number> = {
+  population: 1,
+  buildings_placed: 1,
+  items_crafted: 1,
+  trades_completed: 1,
+  roads_built: 1,
+  plots_unlocked: 1,
+}
+
+// ---- events ----
+
+export interface EventTaskTemplate {
+  id: string
+  description: string
+  /** Player action kind that advances this task. */
+  action: "place_building" | "craft_item" | "deliver_material" | "complete_trade" | "collect_job"
+  /** Integer 1..100000. */
+  target: number
+}
+
+export interface EventTemplate {
+  id: string
+  name: string
+  /** 1..336 hours. */
+  durationHours: number
+  /** Window repeats every `periodHours` (UTC), starting at EVENT_EPOCH_MS + offsetHours. */
+  periodHours: number
+  offsetHours: number
+  /** 1..10 tasks. */
+  tasks: readonly EventTaskTemplate[]
+  reward: { simoleons?: number; cityCash?: number; specialItems?: Partial<Record<SpecialItemId, number>> }
+  unlockLevel: number
+}
+
+/** Fixed UTC epoch for deriving event windows (2024-01-01T00:00:00Z). */
+export const EVENT_EPOCH_MS = Date.UTC(2024, 0, 1)
+
+export const EVENT_TEMPLATES: readonly EventTemplate[] = [
+  {
+    id: "weekend_builders",
+    name: "Weekend Builders",
+    durationHours: 48,
+    periodHours: 168,
+    offsetHours: 120, // Saturday 00:00 UTC (epoch is a Monday)
+    tasks: [
+      { id: "place", description: "Place buildings", action: "place_building", target: 10 },
+      { id: "deliver", description: "Deliver materials", action: "deliver_material", target: 15 },
+    ],
+    reward: { simoleons: 2000, cityCash: 5, specialItems: { shovel: 1 } },
+    unlockLevel: 1,
+  },
+  {
+    id: "trade_festival",
+    name: "Trade Festival",
+    durationHours: 72,
+    periodHours: 336,
+    offsetHours: 24,
+    tasks: [
+      { id: "craft", description: "Craft items", action: "craft_item", target: 25 },
+      { id: "trade", description: "Complete trades", action: "complete_trade", target: 10 },
+    ],
+    reward: { simoleons: 3000, cityCash: 8, specialItems: { plot_marker: 2 } },
+    unlockLevel: 3,
+  },
+]
+
+// ---- objectives (extended) ----
+
+export interface ObjectiveTemplate {
+  kind: ObjectiveKind
+  target: string
+  description: string
+  goal: number
+  unlockLevel: number
+}
+
+export const OBJECTIVE_TEMPLATES: readonly ObjectiveTemplate[] = [
+  ...(["timber", "food", "stone", "planks", "bricks", "metal"] as const).map(
+    (r): ObjectiveTemplate => ({ kind: "produce_resource", target: r, description: `Collect 30 ${r}`, goal: 30, unlockLevel: 1 }),
+  ),
+  { kind: "collect_taxes", target: "taxes", description: "Collect 400 coins in taxes", goal: 400, unlockLevel: 1 },
+  { kind: "collect_goods", target: "goods", description: "Collect 40 units of goods", goal: 40, unlockLevel: 1 },
+  { kind: "upgrade_house", target: "house", description: "Upgrade a house", goal: 1, unlockLevel: 1 },
+  { kind: "place_building", target: "building", description: "Place 3 buildings", goal: 3, unlockLevel: 1 },
+  { kind: "reach_population", target: "population", description: "Reach 25 residents", goal: 25, unlockLevel: 1 },
+  { kind: "deliver_material", target: "material", description: "Deliver 10 materials to a building plan", goal: 10, unlockLevel: 1 },
+  { kind: "craft_item", target: "item", description: "Craft 5 items", goal: 5, unlockLevel: 2 },
+  { kind: "complete_trade", target: "trade", description: "Sell 3 items in the Trade Depot", goal: 3, unlockLevel: 4 },
+  { kind: "unlock_plot", target: "plot", description: "Unlock a plot of land", goal: 1, unlockLevel: 3 },
+]
+
+// ---- trade ----
+
+export const TRADE = {
+  /** Trade_Listing slots per Trade_Depot (1..10). */
+  depotSlots: 4,
+  listingDurationHours: 24,
+  /** Fraction of listing price band relative to reference (reuses MARKET.priceBandFraction). */
+  priceBandFraction: MARKET.priceBandFraction,
+  /** Max units a single listing can sell per hour at the reference price. */
+  baseSalesPerHour: 4,
+  /** Global_Trade_HQ */
+  hq: {
+    offerCount: 6,
+    refreshIntervalMinutes: 60,
+    unlockLevel: 5,
+  },
+  depotUnlockLevel: 3,
+} as const
+
+/** Version of the serialized CityState shape (written into every city). */
+export const CITY_SCHEMA_VERSION = 5

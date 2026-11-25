@@ -36,21 +36,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- shell ---------- */
 .mn-shell { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-.mn-topbar { flex: none; display: flex; align-items: center; gap: 18px; padding: 0 18px; height: 60px; background: #fff; border-bottom: 1px solid var(--line); z-index: 10; }
+.mn-city-page { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.mn-city-header { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; padding: 10px 18px; background: #fff; border-bottom: 1px solid var(--line); z-index: 10; }
+.mn-city-body { flex: 1; min-height: 0; padding: 20px; }
+.mn-page { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.mn-page-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 20px 0; }
+.mn-header-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .mn-brand { display: flex; align-items: center; gap: 10px; min-width: 150px; }
 .mn-logo { width: 36px; height: 36px; border-radius: 11px; background: #e8f4ff; color: #398dd5; display: grid; place-items: center; }
 .mn-brand b { display: block; font-family: var(--font-display); font-size: 15px; line-height: 1.05; }
 .mn-brand small { display: block; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .4px; }
-.mn-nav { display: flex; gap: 4px; overflow-x: auto; flex: 1; }
 .mn-nav-btn { border: 0; background: none; border-radius: 10px; padding: 8px 11px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 900; color: #64788c; white-space: nowrap; }
 .mn-nav-btn:hover { background: #f3f8fb; }
 .mn-nav-btn.active { background: #e8f4ff; color: #2379bd; }
+.mn-history { display: flex; gap: 6px; flex: none; margin-left: auto; }
 .mn-topstats { display: flex; gap: 6px; flex: none; }
 .mn-stat-chip { display: flex; align-items: center; gap: 5px; background: #f6f9fb; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 900; color: #547083; }
 .mn-stat-chip.coins { background: #fff8e6; border-color: #f3e3b8; color: #a16f12; }
 .mn-stat-chip.taxes { background: #eefaf1; border-color: #d5eed9; color: #3d7a4c; }
 
-.mn-main { flex: 1; overflow-y: auto; padding: 20px; }
+.mn-main { flex: 1; min-width: 0; overflow-y: auto; padding: 20px; }
 
 /* ---------- cards / grids ---------- */
 .mn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 1200px; }
@@ -145,6 +150,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-map.is-3d > div { height: 100%; }
 .mn-map.is-3d canvas { display: block; }
 .mn-placing-bar.move { background: #e8f4ff; border-color: #c8e3f7; color: #2379bd; }
+.mn-placing-bar.demolish { background: #fdeeee; border-color: #f3c8c8; color: #a03d38; }
 .mn-overlay-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .mn-overlay-label { font-size: 10px; font-weight: 900; letter-spacing: .8px; color: var(--muted); text-transform: uppercase; margin-right: 2px; }
 
@@ -225,15 +231,80 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .mn-side { max-height: 380px; }
 }
 @media (max-width: 720px) {
-  .mn-topbar { flex-wrap: wrap; height: auto; padding: 10px 12px; gap: 8px; }
+  .mn-city-header { padding: 10px 12px; gap: 8px; }
   .mn-brand { min-width: 0; }
   .mn-brand small { display: none; }
-  .mn-nav { order: 3; width: 100%; }
   .mn-topstats { margin-left: auto; }
+  .mn-header-nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
   .mn-grid { grid-template-columns: 1fr; }
   .mn-grid .span-2, .mn-grid .span-3 { grid-column: auto; }
-  .mn-main { padding: 12px; }
+  .mn-main, .mn-city-body { padding: 12px; }
+  .mn-page-bar { padding: 10px 12px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- panels: inventory, trade, achievements, events ---------- */
+.mn-panel { max-width: 560px; }
+.mn-panel-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #64788c; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.mn-panel-row.tier-ready { border-color: #bfe3c8; background: #f4fbf2; }
+.mn-panel-row.tier-claimed { opacity: .55; }
+.mn-panel-name { flex: 1; min-width: 0; text-transform: capitalize; font-weight: 800; color: #38546a; }
+.mn-panel-block { display: flex; flex-direction: column; gap: 6px; }
+.mn-panel-form { display: flex; flex-wrap: wrap; gap: 6px; }
+.mn-panel-input { width: 80px; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font: inherit; font-size: 11px; background: #fafbfd; }
+.mn-panel-btn { border: 0; border-radius: 8px; background: #4c9de9; color: #fff; padding: 5px 10px; font-size: 11px; font-weight: 900; }
+.mn-panel-btn:disabled { background: #d5dde4; cursor: not-allowed; }
+.mn-panel-btn.danger { background: var(--red); }
+.mn-panel-btn.danger:disabled { background: #d5dde4; }
+
+/* 14.3: panel toggles, build menu tools and category highlight */
+.mn-panel-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.mn-build-tools { display: flex; gap: 8px; margin-bottom: 8px; }
+.mn-build-group.is-highlighted { outline: 2px solid #e0a53a; border-radius: 8px; }
+.mn-spec-group h5 { margin: 8px 0 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ---------- building info panel (Req 19.5-19.8, 6.7, 6.8, 8.5, 9.4) ---------- */
+.mn-pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.mn-pill { border-radius: 999px; padding: 4px 9px; font-size: 10px; font-weight: 800; border: 1px solid var(--line); background: #f0f5f8; color: #64788c; white-space: nowrap; }
+.mn-pill.served { background: #eefaf1; border-color: #d5eed9; color: #3d7a4c; }
+.mn-pill.unserved { background: #fdf0ee; border-color: #f3d2cc; color: #b4554a; }
+.mn-pill.not_needed { opacity: .6; }
+.mn-complaints, .mn-plan, .mn-job-panel, .mn-timer-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.mn-complaints h5, .mn-plan h5, .mn-job-panel h5 { margin: 0; font-size: 10px; letter-spacing: .6px; text-transform: uppercase; color: #7a8ea0; }
+.mn-complaint { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border: 1px solid #f3d2cc; background: #fdf6f4; border-radius: 10px; padding: 7px 10px; font-size: 11px; font-weight: 800; color: #8c463d; }
+.mn-complaint small { font-size: 9px; font-weight: 800; color: #a9776f; }
+.mn-plan-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: #54687c; }
+.mn-plan-name { text-transform: capitalize; }
+.mn-timer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11px; font-weight: 800; color: #54687c; }
+.mn-timer span { flex: 1; min-width: 80px; }
+.mn-job-name { text-align: left !important; flex: 1; text-transform: capitalize; }
+.mn-job-panel .mn-job { grid-template-columns: 1fr auto auto; }
+.mn-ok { color: #3d7a4c; }
+.mn-bad { color: #b4554a; }
+
+/* ---------- narrow screens: no horizontal scroll, 44x44 touch targets (Req 19.11) ---------- */
+@media (max-width: 767px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .mn-shell, .mn-city-page, .mn-city-body, .mn-page, .mn-main { max-width: 100vw; min-width: 0; }
+  .mn-shell { overflow-x: hidden; }
+  .mn-city-header, .mn-page-bar { max-width: 100vw; }
+  .mn-header-nav { overflow-x: visible; flex-wrap: wrap; }
+  .mn-city-layout, .mn-build-layout, .mn-grid { grid-template-columns: minmax(0, 1fr); max-width: 100%; }
+  .mn-grid .span-2, .mn-grid .span-3 { grid-column: auto; }
+  .mn-side { max-height: none; overflow-y: visible; }
+  .mn-card, .mn-panel { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+  .mn-map { min-height: 280px; }
+  .mn-map-foot { flex-direction: column; gap: 4px; }
+  .mn-placing-bar, .mn-overlay-bar, .mn-inspector-actions, .mn-build-tools, .mn-timer { flex-wrap: wrap; }
+  .mn-table-wrap { max-width: 100%; }
+  .mn-toast { max-width: calc(100vw - 24px); }
+  .mn-modal-backdrop { padding: 12px; }
+  .mn-shell button, .mn-shell select, .mn-shell input, .mn-shell [role="button"],
+  .mn-modal button, .mn-toast button, .account-screen button, .account-screen input {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .mn-build-item, .mn-complaint, .mn-nav-btn { min-height: 44px; }
 }

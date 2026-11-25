@@ -1,6 +1,19 @@
 import { describe, expect, it } from "vitest"
-import { HOUR_MS } from "./config"
-import { createInitialCity, moveBuilding, placeBuilding, settle, simulate } from "./engine"
+import { CURRENCY, HOUR_MS, SPECIAL_ITEMS, STORAGE } from "./config"
+import {
+  addCurrency,
+  addSpecialItem,
+  createInitialCity,
+  discardItem,
+  moveBuilding,
+  placeBuilding,
+  settle,
+  simulate,
+  spendCityCashSpeedup,
+  storageCapacity,
+  tryAddToInventory,
+  validatePlacement,
+} from "./engine"
 import type { Building, CityState } from "./types"
 
 const T0 = Date.UTC(2026, 0, 1)
@@ -144,9 +157,25 @@ describe("actions", () => {
     expect(second.ok).toBe(true)
     if (!second.ok) return
     expect(second.state.buildings).toHaveLength(first.state.buildings.length)
-    expect(second.state.coins).toBe(first.state.coins)
+    expect(second.state.simoleons).toBe(first.state.simoleons)
     expect(second.state.ledger.at(-1)?.at).toBe(T0)
     expect(second.state.ledger.at(-1)?.idempotencyKey).toBe("road-key")
+  })
+
+  it("connects road segments that only touch at a corner", () => {
+    const city = createInitialCity("corner", T0)
+    const hall = placeBuilding(city, { type: "city_hall", x: 10, y: 10 }, T0)
+    if (!hall.ok) throw new Error("hall placement failed")
+    // Street east of the hall (tiles x14-15, y10-11), then a segment that only
+    // corner-touches it (tiles x16-17, y12-13) — drag-painted diagonal runs
+    // produce this shape and must still count as connected.
+    const first = placeBuilding(hall.state, { type: "street", x: 14, y: 10 }, T0)
+    if (!first.ok) throw new Error("street placement failed")
+    const second = placeBuilding(first.state, { type: "street", x: 16, y: 12 }, T0)
+    if (!second.ok) throw new Error("corner street placement failed")
+    const segment = second.state.buildings.find((b) => b.x === 16 && b.y === 12)
+    expect(segment?.connected).toBe(true)
+    expect(validatePlacement(second.state, { type: "cottage", x: 16, y: 14 })?.code ?? "ok").toBe("ok")
   })
 
   it("snaps roads to even coordinates", () => {
@@ -170,5 +199,100 @@ describe("actions", () => {
     expect(next?.x).toBe(14)
     expect(next?.y).toBe(22)
     expect(next?.connected).toBe(true)
+  })
+})
+
+describe("currency, storage and speed-ups", () => {
+  it("starts with simoleons, city cash and storage covering the starting stock", () => {
+    const city = createInitialCity("start", T0)
+    expect(city.simoleons).toBe(CURRENCY.startingSimoleons)
+    expect(city.cityCash).toBe(CURRENCY.startingCityCash)
+    expect(storageCapacity(city)).toBeGreaterThanOrEqual(Object.values(city.inventory).reduce((a, b) => a + b, 0))
+  })
+
+  it("clamps currency awards at the cap and ledgers the amount actually credited", () => {
+    const city = { ...createInitialCity("cap", T0), simoleons: CURRENCY.cap - 5 }
+    const { state, entry } = addCurrency(city, "simoleons", 100, "test", T0)
+    expect(state.simoleons).toBe(CURRENCY.cap)
+    expect(entry.delta).toBe(5)
+    expect(entry.balance).toBe(CURRENCY.cap)
+    expect(state.ledger.at(-1)).toBe(entry)
+  })
+
+  it("caps special items at their configured maximum", () => {
+    const city = createInitialCity("special", T0)
+    const { state, entry } = addSpecialItem(city, "key", 1000, "test", T0)
+    expect(state.specialItems.key).toBe(SPECIAL_ITEMS.key.maxHeld)
+    expect(entry.delta).toBe(SPECIAL_ITEMS.key.maxHeld)
+  })
+
+  it("rejects additions beyond storage with storage_full and leaves inventory unchanged", () => {
+    const city = createInitialCity("full", T0)
+    const free = STORAGE.startingCapacity - Object.values(city.inventory).reduce((a, b) => a + b, 0)
+    const over = tryAddToInventory(city, "food", free + 1)
+    expect(over.ok).toBe(false)
+    if (!over.ok) expect(over.error.code).toBe("storage_full")
+    const fits = tryAddToInventory(city, "food", free)
+    expect(fits.ok).toBe(true)
+  })
+
+  it("discards a bounded quantity and rejects invalid quantities", () => {
+    const city = createInitialCity("discard", T0)
+    const held = city.inventory.timber
+    for (const bad of [0, -1, 1.5, held + 1]) {
+      const r = discardItem(city, "timber", bad, T0)
+      expect(r.ok).toBe(false)
+      if (!r.ok) expect(r.error.code).toBe("invalid_state")
+    }
+    const ok = discardItem(city, "timber", 10, T0)
+    expect(ok.ok).toBe(true)
+    if (ok.ok) expect(ok.state.inventory.timber).toBe(held - 10)
+  })
+
+  it("spends city cash to finish a construction timer, or rejects as unaffordable", () => {
+    const base = seededCity("speedup")
+    const city: CityState = {
+      ...base,
+      buildings: base.buildings.map((b) =>
+        b.type === "cottage" ? { ...b, status: "under_construction" as const, endsAt: T0 + 90 * 60 * 1000 } : b,
+      ),
+    }
+    const hall = city.buildings.find((b) => b.type === "cottage")!
+
+    const broke = spendCityCashSpeedup({ ...city, cityCash: 0 }, hall.id, T0 + 1000)
+    expect(broke.ok).toBe(false)
+    if (!broke.ok) expect(broke.error.code).toBe("unaffordable")
+
+    const sped = spendCityCashSpeedup(city, hall.id, T0 + 1000)
+    expect(sped.ok).toBe(true)
+    if (!sped.ok) return
+    const done = sped.state.buildings.find((b) => b.id === hall.id)!
+    expect(done.status).toBe("active")
+    expect(done.endsAt).toBeNull()
+    expect(sped.state.cityCash).toBe(city.cityCash - 2)
+    expect(sped.state.ledger.at(-1)?.kind).toBe("speedup")
+  })
+})
+
+describe("spendCityCashSpeedup on plan stages and jobs (Req 12.5)", () => {
+  it("finishes a running plan stage timer and a running job timer for City_Cash", () => {
+    const base = { ...seededCity("speedup-plan"), cityCash: 50 }
+    const hall = base.buildings.find((b) => b.type === "cottage")!
+    const running = {
+      ...hall,
+      plan: {
+        tier: "low",
+        stage: 1,
+        stages: [{ materials: { wood: 1 }, delivered: { wood: 1 }, durationSeconds: 3600, startedAt: T0, endsAt: T0 + 3600_000, remainingMs: null }],
+      },
+    } as typeof hall
+    const withPlan = { ...base, buildings: base.buildings.map((b) => (b.id === hall.id ? running : b)) }
+    const res = spendCityCashSpeedup(withPlan, hall.id, T0 + 1000, undefined, { kind: "plan" })
+    expect(res.ok).toBe(true)
+    if (!res.ok) return
+    expect(res.state.buildings.find((b) => b.id === hall.id)!.plan!.stages[0]!.endsAt).toBe(T0 + 1000)
+    expect(res.state.cityCash).toBeLessThan(50)
+    const none = spendCityCashSpeedup(base, hall.id, T0 + 1000, undefined, { kind: "job", jobId: "nope" })
+    expect(none.ok).toBe(false)
   })
 })

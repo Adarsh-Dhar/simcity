@@ -8,14 +8,60 @@ import {
   HOUSING_CAPACITY,
   HOUSING_UPGRADES,
   PEOPLE_PER_HOUSEHOLD,
+  RESIDENTIAL_TIERS,
+  RESIDENTIAL_TIER_ORDER,
   RESOURCES,
+  SERVICE_NETWORKS,
+  SERVICE_PENALTIES,
   type BuildingDef,
   type NetKind,
 } from "./config"
 import { defFor } from "./engine"
 import type { Building, CityState } from "./types"
 
-export const NET_KINDS: readonly NetKind[] = ["power", "water", "fire", "police", "clinic", "school"]
+export const NET_KINDS: readonly NetKind[] = ["power", "water", "sewage", "garbage", "fire", "police", "clinic", "school", "transport"]
+
+/** Networks whose providers serve whole Residential_Zones by tile range, nearest first. */
+const ZONE_NETS = new Set<NetKind>(["sewage", "garbage", "transport"])
+
+/** Maintenance cost per connected hour, by building type id (from SERVICE_NETWORKS). */
+export function maintenancePerHourFor(type: string): number {
+  for (const net of Object.values(SERVICE_NETWORKS)) {
+    const spec = net.buildings.find((x) => x.id === type)
+    if (spec) return spec.maintenancePerHour
+  }
+  return 0
+}
+
+/** Residents a Residential_Zone (or legacy house) can hold at its current tier/level. */
+export function zoneCapacityPeople(b: Building, def: BuildingDef): number {
+  const tierId =
+    b.tier ?? (b.plan !== undefined || b.residents !== undefined ? RESIDENTIAL_TIER_ORDER.find((t) => RESIDENTIAL_TIERS[t].buildingId === b.type) : undefined)
+  if (tierId) return RESIDENTIAL_TIERS[tierId].residentCapacity
+  const base = HOUSING_CAPACITY[def.id] ?? def.needs?.power ?? 1
+  return base * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, b.level - 1)
+}
+
+/** Capacity units a zone demands from a sewage/garbage/transport network. */
+export function zoneNetDemand(b: Building, def: BuildingDef, kind: NetKind): number {
+  const per = kind === "sewage" || kind === "garbage" ? SERVICE_NETWORKS[kind].demandPerResident : 0
+  if (per > 0) return Math.max(1, Math.ceil(zoneCapacityPeople(b, def) * per))
+  return Math.max(1, Math.ceil(zoneCapacityPeople(b, def) / PEOPLE_PER_HOUSEHOLD))
+}
+
+/** Tax multiplier and happiness reduction a zone suffers from unserved sewage/garbage. */
+export function unservedPenalty(cov: Coverage, id: string): { taxMultiplier: number; happiness: number } {
+  let taxMultiplier = 1
+  let happiness = 0
+  for (const kind of ["sewage", "garbage"] as const) {
+    const p = SERVICE_PENALTIES[kind]
+    if (p && cov.unserved[kind].includes(id)) {
+      taxMultiplier *= p.taxMultiplier
+      happiness += p.happiness
+    }
+  }
+  return { taxMultiplier, happiness }
+}
 
 export interface Coverage {
   /** building id -> set of net kinds it IS served by */
@@ -35,6 +81,13 @@ function emptyCoverage(): Coverage {
 
 function isFinishedConnected(b: Building): boolean {
   return b.status === "active" && b.connected
+}
+
+/** Zones that take part in sewage/garbage/transport allocation. */
+function isAllocatableZone(b: Building, def: BuildingDef): boolean {
+  // Abandoned zones stay in the allocation so their needs can be met and they can be restored.
+  void b
+  return def.category === "housing"
 }
 
 /** Capacity a housing building demands on a utility network, in households. */
@@ -85,7 +138,20 @@ interface Consumer {
   y: number
 }
 
-const SERVICE_KINDS = new Set<NetKind>(["fire", "police", "clinic", "school"])
+const SERVICE_KINDS = new Set<NetKind>(["fire", "police", "clinic", "school", "sewage", "garbage", "transport"])
+
+function footprintOrigin(b: Building, def: BuildingDef): { x: number; y: number; w: number; h: number } {
+  const swap = b.rotation === 1 || b.rotation === 3
+  return { x: b.x, y: b.y, w: swap ? def.height : def.width, h: swap ? def.width : def.height }
+}
+
+/** Distance from a point to the nearest tile of a building's footprint. */
+function distToFootprint(p: { x: number; y: number }, b: Building, def: BuildingDef): number {
+  const f = footprintOrigin(b, def)
+  const dx = Math.max(f.x - p.x, 0, p.x - (f.x + f.w - 1))
+  const dy = Math.max(f.y - p.y, 0, p.y - (f.y + f.h - 1))
+  return Math.hypot(dx, dy)
+}
 
 /**
  * Assign every consumer to the nearest provider with spare capacity.
@@ -101,6 +167,42 @@ export function computeCoverage(buildings: Building[]): Coverage {
     if (d) defs.set(b.id, d)
   }
 
+  // Sewage / garbage / transport: each provider (ascending id) hands capacity to
+  // the zones in range, nearest first (ties by ascending zone id). A zone is in
+  // range when any of its tiles lies within the provider's range.
+  const resolveZoneNet = (kind: NetKind) => {
+    const providers: Provider[] = []
+    const zones: { b: Building; def: BuildingDef; demand: number; c: { x: number; y: number } }[] = []
+    for (const b of finished) {
+      const def = defs.get(b.id)
+      if (!def) continue
+      if (def.service?.kind === kind && def.service.capacity && !b.suspended) {
+        const c = center(b, def)
+        providers.push({ id: b.id, kind, capacity: def.service.capacity, used: 0, range: def.service.radius, x: c.x, y: c.y })
+      }
+      if (isAllocatableZone(b, def)) zones.push({ b, def, demand: zoneNetDemand(b, def, kind), c: center(b, def) })
+    }
+    providers.sort((a, b2) => (a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0))
+    const served = new Set<string>()
+    for (const p of providers) {
+      const inRange = zones
+        .filter((z) => !served.has(z.b.id) && distToFootprint(p, z.b, z.def) <= p.range)
+        .map((z) => ({ z, d: dist(p, z.c) }))
+        .sort((a, b2) => a.d - b2.d || (a.z.b.id < b2.z.b.id ? -1 : a.z.b.id > b2.z.b.id ? 1 : 0))
+      for (const { z } of inRange) {
+        if (p.used + z.demand > p.capacity) continue
+        p.used += z.demand
+        served.add(z.b.id)
+      }
+      cov.load[p.id] = { kind, capacity: p.capacity, used: p.used, range: p.range }
+    }
+    const ordered = [...zones].sort((a, b2) => (a.b.id < b2.b.id ? -1 : a.b.id > b2.b.id ? 1 : 0))
+    for (const z of ordered) {
+      if (served.has(z.b.id)) cov.served[kind].add(z.b.id)
+      else cov.unserved[kind].push(z.b.id)
+    }
+  }
+
   const resolveNet = (kind: NetKind) => {
     const providers: Provider[] = []
     const consumers: Consumer[] = []
@@ -112,13 +214,13 @@ export function computeCoverage(buildings: Building[]): Coverage {
 
       // Providers
       if (kind === "power" || kind === "water") {
-        const amount = def.provides?.[kind] ?? 0
+        const amount = b.suspended ? 0 : (def.provides?.[kind] ?? 0)
         if (amount > 0) {
           // A provider that itself needs this network can't serve it
           // (e.g. nothing — kept for symmetry with service nets below).
           providers.push({ id: b.id, kind, capacity: amount, used: 0, range: def.provides!.range, x: c.x, y: c.y })
         }
-      } else if (def.service?.kind === kind && def.service.capacity) {
+      } else if (def.service?.kind === kind && def.service.capacity && !b.suspended) {
         providers.push({ id: b.id, kind, capacity: def.service.capacity, used: 0, range: def.service.radius, x: c.x, y: c.y })
       }
 
@@ -187,6 +289,7 @@ export function computeCoverage(buildings: Building[]): Coverage {
   resolveNet("police")
   resolveNet("clinic")
   resolveNet("school")
+  for (const k of NET_KINDS) if (ZONE_NETS.has(k)) resolveZoneNet(k)
 
   return cov
 }
@@ -194,6 +297,7 @@ export function computeCoverage(buildings: Building[]): Coverage {
 /** True when the building may actually work this tick. */
 export function isOperational(b: Building, def: BuildingDef, cov: Coverage): boolean {
   if (b.status !== "active" || !b.connected) return false
+  if (b.suspended) return false
   if (def.needs?.power && !cov.served.power.has(b.id)) return false
   if (def.needs?.water && !cov.served.water.has(b.id)) return false
   return true

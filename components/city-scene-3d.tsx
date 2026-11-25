@@ -2,12 +2,26 @@
 
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber"
 import { OrbitControls } from "@react-three/drei"
-import { CanvasTexture, DataTexture, RepeatWrapping, SRGBColorSpace, type Mesh } from "three"
-import { memo, useEffect, useMemo, useRef } from "react"
-import { BUILDING_BY_ID, GRID, type NetKind } from "@/lib/game/config"
+import { CanvasTexture, Color, DataTexture, MOUSE, Matrix4, Object3D, RepeatWrapping, SRGBColorSpace, TOUCH, type InstancedMesh, type Mesh } from "three"
+import { memo, useEffect, useLayoutEffect, useMemo, useRef } from "react"
+import { BUILDING_BY_ID, BUILD_MARGIN, GRID, type NetKind } from "@/lib/game/config"
+import { inBuildable } from "@/lib/game/engine"
 import type { Coverage } from "@/lib/game/coverage"
-import type { Building } from "@/lib/game/types"
+import type { Building, Complaint, TrafficState } from "@/lib/game/types"
+import { AbandonedMarker, LockedPlots, OpinionBubbles, RoadPreviewOverlay, TrafficVehicles, type RoadPreview } from "./city-scene-overlays"
 import type { BuildingDef } from "@/lib/game/config"
+
+const LOT_COLORS: Record<BuildingDef["category"], string> = {
+  housing: "#ecd3ac",
+  resource: "#d8e7bf",
+  commercial: "#efdfb9",
+  industry: "#ecd7ac",
+  utility: "#f0e4c2",
+  service: "#dbe6f3",
+  park: "#8fca67",
+  storage: "#e3d4bc",
+  road: "#9aa8b4",
+}
 
 export interface SceneTile {
   x: number
@@ -19,18 +33,34 @@ interface Props {
   selectedId: string | null
   ghostTiles: SceneTile[] | null
   ghostOk: boolean
+  /** Tiles that could legally hold the current placement — the buildable-zone glow. */
+  placeTiles?: SceneTile[] | null
   now: number
   coverage?: Coverage | null
   overlay?: NetKind | null
   ghostNet?: NetKind | null
   ghostRange?: number
+  /** True while drag-painting roads — pointer drags report painted tiles. */
+  painting?: boolean
+  /** Unlocked plot ids; locked plots are drawn as overlays. Omit to draw none. */
+  unlockedPlots?: readonly string[]
+  traffic?: TrafficState | null
+  showTraffic?: boolean
+  /** Planned road drag path (from planRoadPath) with blocked tiles. */
+  roadPreview?: RoadPreview | null
+  onPlotSelect?: (plotId: string) => void
+  onBubbleTap?: (buildingId: string, complaint: Complaint) => void
   onTileClick: (tile: SceneTile) => void
   onTileHover: (tile: SceneTile | null) => void
+  onTilePaint?: (tile: SceneTile) => void
+  onTilePaintEnd?: () => void
 }
 
 const HALF_W = GRID.width / 2
 const HALF_H = GRID.height / 2
 const SPAN = Math.max(GRID.width, GRID.height)
+const BUILD_W = GRID.width - BUILD_MARGIN * 2
+const BUILD_H = GRID.height - BUILD_MARGIN * 2
 
 function worldX(tile: number) {
   return tile - (GRID.width - 1) / 2
@@ -68,7 +98,7 @@ function makeGroundTexture(): DataTexture {
   }
   const tex = new DataTexture(data, size, size)
   tex.wrapS = tex.wrapT = RepeatWrapping
-  tex.repeat.set(GRID.width / GROUND_CELLS, GRID.height / GROUND_CELLS)
+  tex.repeat.set(BUILD_W / GROUND_CELLS, BUILD_H / GROUND_CELLS)
   tex.colorSpace = SRGBColorSpace
   tex.needsUpdate = true
   return tex
@@ -334,6 +364,24 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
         </>
       )
     }
+    if (id === "sewage_outlet" || id === "sewage_plant") {
+      return (
+        <>
+          {box("#8a7a5f", w * 0.9, 0.3, h * 0.85, 0, 0.15, 0)}
+          {cyl("#6d8a5a", w * 0.22, w * 0.22, 0.12, -w * 0.2, 0.34, 0, 12)}
+          {cyl("#6d8a5a", w * 0.22, w * 0.22, 0.12, w * 0.2, 0.34, 0, 12)}
+        </>
+      )
+    }
+    if (id === "garbage_dump" || id === "recycling_center") {
+      return (
+        <>
+          {box("#7d8a94", w * 0.9, 0.3, h * 0.85, 0, 0.15, 0)}
+          {cone("#6b6256", w * 0.3, 0.5, -w * 0.2, 0.55, 0, 6)}
+          {cone("#7d7566", w * 0.25, 0.4, w * 0.2, 0.5, h * 0.1, 6)}
+        </>
+      )
+    }
     return null
   }
 
@@ -385,6 +433,15 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
           {box("#b8925a", w * 0.94, 0.12, h * 0.88, 0, 0.6, 0)}
           {box("#8a5a2b", 0.3, 0.6, 0.3, 0, 0.85, -h * 0.25)}
           {cone("#8a5a2b", 0.3, 0.3, 0, 1.3, -h * 0.25, 4)}
+        </>
+      )
+    }
+    if (id === "bus_stop" || id === "train_station") {
+      return (
+        <>
+          {box("#6f6f78", w * 0.9, 0.2, h * 0.85, 0, 0.1, 0)}
+          {box("#c58bd6", w * 0.7, 0.4, h * 0.5, 0, 0.4, 0)}
+          {box("#f5f0e0", w * 0.76, 0.08, h * 0.56, 0, 0.64, 0)}
         </>
       )
     }
@@ -511,6 +568,9 @@ const NET_COLORS: Record<NetKind, string> = {
   police: "#5b7fd6",
   clinic: "#e88bb0",
   school: "#8fd06a",
+  sewage: "#8a6d3b",
+  garbage: "#7d8a4a",
+  transport: "#c58bd6",
 }
 
 function isConsumerOf(b: Building, def: BuildingDef, kind: NetKind): boolean {
@@ -534,7 +594,7 @@ function providerRange(def: BuildingDef, kind: NetKind): number {
 
 // Badge sprites (⚡/💧/🔥/👮/✚/🏫) drawn once to canvas textures.
 const badgeCache = new Map<string, CanvasTexture>()
-const BADGE_SYMBOL: Record<NetKind, string> = { power: "⚡", water: "💧", fire: "🔥", police: "👮", clinic: "✚", school: "🏫" }
+const BADGE_SYMBOL: Record<NetKind, string> = { power: "⚡", water: "💧", fire: "🔥", police: "👮", clinic: "✚", school: "🏫", sewage: "🚽", garbage: "🗑️", transport: "🚌" }
 
 function badgeTexture(kind: NetKind): CanvasTexture {
   const hit = badgeCache.get(kind)
@@ -570,12 +630,14 @@ const BuildingMesh = memo(function BuildingMesh({
   coverage,
   overlay,
   now,
+  onBubbleTap,
 }: {
   building: Building
   selected: boolean
   coverage: Coverage | null
   overlay: NetKind | null
   now: number
+  onBubbleTap?: (buildingId: string, complaint: Complaint) => void
 }) {
   const def = BUILDING_BY_ID.get(building.type)
   if (!def) return null
@@ -616,6 +678,11 @@ const BuildingMesh = memo(function BuildingMesh({
 
   return (
     <group position={[worldX(cx), 0, worldZ(cy)]}>
+      {/* Exact footprint pad — building art stays inset, but lot edges meet. */}
+      <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+        <planeGeometry args={[w, h]} />
+        <meshBasicMaterial color={LOT_COLORS[def.category]} transparent opacity={under ? 0.35 : 0.55} depthWrite={false} />
+      </mesh>
       {/* construction: scaffold + rising body */}
       {under && (
         <mesh position={[0, bodyHeight * 0.6, 0]} raycast={() => null}>
@@ -626,6 +693,8 @@ const BuildingMesh = memo(function BuildingMesh({
       <group scale={[1, under ? progress : 1, 1]}>
         <BuildingVisual b={building} def={def} w={w} h={h} />
       </group>
+      {building.abandoned && <AbandonedMarker w={w} h={h} height={bodyHeight} />}
+      {def.category === "housing" && <OpinionBubbles zone={building} height={bodyHeight + 0.9} onTap={onBubbleTap} />}
       {selected && (
         <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
           <ringGeometry args={[Math.max(w, h) * 0.55, Math.max(w, h) * 0.65, 28]} />
@@ -654,6 +723,109 @@ const BuildingMesh = memo(function BuildingMesh({
 })
 
 // ---------------------------------------------------------------------------
+// wild border: scattered trees on the unbuildable margin cells
+
+function hash2(x: number, y: number): number {
+  let h = (x * 374761393 + y * 668265263) >>> 0
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0
+  return (h ^ (h >>> 16)) >>> 0
+}
+
+interface TreeSpot {
+  x: number
+  z: number
+  scale: number
+  rot: number
+  tone: number
+}
+
+function borderTrees(): TreeSpot[] {
+  const spots: TreeSpot[] = []
+  for (let x = 0; x < GRID.width; x++) {
+    for (let y = 0; y < GRID.height; y++) {
+      if (inBuildable(x, y)) continue
+      const h = hash2(x, y)
+      if (h % 3 !== 0) continue
+      spots.push({
+        x: worldX(x) + (((h >>> 8) % 100) / 100 - 0.5) * 0.7,
+        z: worldZ(y) + (((h >>> 18) % 100) / 100 - 0.5) * 0.7,
+        scale: 0.65 + ((h >>> 4) % 60) / 100,
+        rot: ((h >>> 24) % 628) / 100,
+        tone: (h >>> 12) % 3,
+      })
+    }
+  }
+  return spots
+}
+
+const TREE_GREENS = ["#3e7d3c", "#4c8a45", "#35703a"]
+const treeColor = new Color()
+
+function BorderTrees({ spots }: { spots: TreeSpot[] }) {
+  const trunkRef = useRef<InstancedMesh>(null)
+  const canopyRef = useRef<InstancedMesh>(null)
+
+  useLayoutEffect(() => {
+    const m = new Matrix4()
+    const o = new Object3D()
+    const trunkScale = new Matrix4()
+    spots.forEach((t, i) => {
+      o.position.set(t.x, 0.3 * t.scale, t.z)
+      o.rotation.set(0, t.rot, 0)
+      o.scale.setScalar(t.scale)
+      o.updateMatrix()
+      trunkRef.current?.setMatrixAt(i, m.copy(o.matrix).multiply(trunkScale.makeScale(1, 0.55, 1)))
+      canopyRef.current?.setMatrixAt(i, o.matrix)
+      canopyRef.current?.setColorAt(i, treeColor.set(TREE_GREENS[t.tone]))
+    })
+    if (trunkRef.current) trunkRef.current.instanceMatrix.needsUpdate = true
+    if (canopyRef.current) {
+      canopyRef.current.instanceMatrix.needsUpdate = true
+      if (canopyRef.current.instanceColor) canopyRef.current.instanceColor.needsUpdate = true
+    }
+  }, [spots])
+
+  return (
+    <group>
+      <instancedMesh ref={trunkRef} args={[undefined, undefined, spots.length]} castShadow raycast={() => null}>
+        <cylinderGeometry args={[0.07, 0.1, 0.55, 6]} />
+        <meshStandardMaterial color="#6d4c2f" roughness={1} />
+      </instancedMesh>
+      <instancedMesh ref={canopyRef} args={[undefined, undefined, spots.length]} castShadow raycast={() => null}>
+        <coneGeometry args={[0.34, 0.95, 7]} />
+        <meshStandardMaterial color="#ffffff" roughness={1} />
+      </instancedMesh>
+    </group>
+  )
+}
+
+// Translucent quads marking every tile a placement could legally cover.
+function PlacementZone({ tiles }: { tiles: SceneTile[] }) {
+  const ref = useRef<InstancedMesh>(null)
+  useLayoutEffect(() => {
+    const m = new Matrix4()
+    const o = new Object3D()
+    o.rotation.x = -Math.PI / 2
+    tiles.forEach((t, i) => {
+      o.position.set(worldX(t.x), 0.05, worldZ(t.y))
+      o.scale.setScalar(1.02)
+      o.updateMatrix()
+      ref.current?.setMatrixAt(i, m.copy(o.matrix))
+    })
+    if (ref.current) {
+      ref.current.instanceMatrix.needsUpdate = true
+      ref.current.computeBoundingSphere()
+    }
+  }, [tiles])
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, tiles.length]} raycast={() => null} frustumCulled={false}>
+      <planeGeometry args={[1, 1]} />
+      <meshBasicMaterial color="#5fd08a" transparent opacity={0.22} depthWrite={false} />
+    </instancedMesh>
+  )
+}
+
+// ---------------------------------------------------------------------------
 // scene
 
 export default function CityScene3D({
@@ -661,24 +833,63 @@ export default function CityScene3D({
   selectedId,
   ghostTiles,
   ghostOk,
+  placeTiles = null,
   now,
   coverage = null,
   overlay = null,
   ghostNet = null,
   ghostRange = 0,
+  painting = false,
+  unlockedPlots,
+  traffic = null,
+  showTraffic = false,
+  roadPreview = null,
+  onPlotSelect,
+  onBubbleTap,
   onTileClick,
   onTileHover,
+  onTilePaint,
+  onTilePaintEnd,
 }: Props) {
   const groundTexture = useMemo(makeGroundTexture, [])
   useEffect(() => () => groundTexture.dispose(), [groundTexture])
+  const trees = useMemo(borderTrees, [])
+  const pointerDown = useRef<{ x: number; y: number } | null>(null)
+  const paintEndRef = useRef(onTilePaintEnd)
+  paintEndRef.current = onTilePaintEnd
+
+  // A paint stroke ends on any pointer release, even off the canvas.
+  useEffect(() => {
+    if (!painting) return
+    const up = () => paintEndRef.current?.()
+    window.addEventListener("pointerup", up)
+    return () => window.removeEventListener("pointerup", up)
+  }, [painting])
 
   const handleMove = (event: ThreeEvent<PointerEvent>) => {
     const tile = tileFromPoint(event.point)
     onTileHover(tile)
+    if (painting && tile && (event.nativeEvent.buttons & 1) !== 0) onTilePaint?.(tile)
+  }
+
+  const handleDown = (event: ThreeEvent<PointerEvent>) => {
+    pointerDown.current = { x: event.nativeEvent.clientX, y: event.nativeEvent.clientY }
+    if (painting && event.button === 0) {
+      const tile = tileFromPoint(event.point)
+      if (tile) onTilePaint?.(tile)
+    }
   }
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation()
+    // Ignore the click that ends a camera pan/rotate drag.
+    const down = pointerDown.current
+    pointerDown.current = null
+    if (down) {
+      const dx = event.nativeEvent.clientX - down.x
+      const dy = event.nativeEvent.clientY - down.y
+      if (dx * dx + dy * dy > 36) return
+    }
     const tile = tileFromPoint(event.point)
     if (tile) onTileClick(tile)
   }
@@ -698,7 +909,7 @@ export default function CityScene3D({
     <Canvas
       shadows="percentage"
       dpr={[1, 1.75]}
-      camera={{ position: [SPAN * 0.9, SPAN * 0.85, SPAN * 0.9], fov: 40, near: 0.5, far: SPAN * 8 }}
+      camera={{ position: [SPAN * 0.58, SPAN * 0.56, SPAN * 0.58], fov: 40, near: 0.5, far: SPAN * 8 }}
       gl={{ antialias: true }}
       style={{ background: "linear-gradient(180deg,#b8e5f4 0%,#d1edf3 55%,#d1eac9 100%)" }}
     >
@@ -717,19 +928,33 @@ export default function CityScene3D({
         shadow-mapSize-height={2048}
       />
       <directionalLight position={[-SPAN * 0.3, SPAN * 0.4, -SPAN * 0.3]} intensity={0.25} />
-      {/* grassy apron around the playable grid */}
+      {/* wild terrain apron around the grid — the margin ring shows through */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} raycast={() => null}>
-        <planeGeometry args={[GRID.width + 2, GRID.height + 2]} />
-        <meshStandardMaterial color="#79a86e" roughness={1} />
+        <planeGeometry args={[GRID.width + 2 * BUILD_MARGIN, GRID.height + 2 * BUILD_MARGIN]} />
+        <meshStandardMaterial color="#6b9a60" roughness={1} />
       </mesh>
+      {/* darker treeline strip marking the edge of the buildable area */}
+      {[
+        [0, -(BUILD_H / 2) - 0.3, BUILD_W + 0.7, 0.6],
+        [0, BUILD_H / 2 + 0.3, BUILD_W + 0.7, 0.6],
+        [-(BUILD_W / 2) - 0.3, 0, 0.6, BUILD_H + 0.7],
+        [BUILD_W / 2 + 0.3, 0, 0.6, BUILD_H + 0.7],
+      ].map(([x, z, w, d], i) => (
+        <mesh key={i} position={[x, 0.008, z]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+          <planeGeometry args={[w, d]} />
+          <meshBasicMaterial color="#59854c" transparent opacity={0.9} depthWrite={false} />
+        </mesh>
+      ))}
+      <BorderTrees spots={trees} />
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0.012, 0]}
         onClick={handleClick}
+        onPointerDown={handleDown}
         onPointerMove={handleMove}
         onPointerLeave={() => onTileHover(null)}
       >
-        <planeGeometry args={[GRID.width, GRID.height]} />
+        <planeGeometry args={[BUILD_W, BUILD_H]} />
         <meshStandardMaterial map={groundTexture} roughness={1} />
       </mesh>
       {ghostCenter && ghostNet && (
@@ -738,6 +963,7 @@ export default function CityScene3D({
           <meshBasicMaterial color={NET_COLORS[ghostNet]} transparent opacity={0.3} side={2} depthWrite={false} />
         </mesh>
       )}
+      {placeTiles && placeTiles.length > 0 && <PlacementZone tiles={placeTiles} />}
       {ghostTiles?.map((tile) => (
         <mesh key={`footprint-${tile.x}-${tile.y}`} position={[worldX(tile.x), 0.04, worldZ(tile.y)]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
           <planeGeometry args={[1.04, 1.04]} />
@@ -745,9 +971,20 @@ export default function CityScene3D({
         </mesh>
       ))}
       {buildings.map((building) => (
-        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} coverage={coverage} overlay={overlay} now={now} />
+        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} coverage={coverage} overlay={overlay} now={now} onBubbleTap={onBubbleTap} />
       ))}
-      <OrbitControls makeDefault enablePan={false} minDistance={SPAN * 0.04} maxDistance={SPAN * 2} maxPolarAngle={Math.PI / 2.8} />
+      {unlockedPlots && <LockedPlots unlockedPlots={unlockedPlots} onSelect={onPlotSelect} />}
+      {showTraffic && traffic && <TrafficVehicles buildings={buildings} traffic={traffic} />}
+      {roadPreview && roadPreview.tiles.length > 0 && <RoadPreviewOverlay preview={roadPreview} />}
+      <OrbitControls
+        makeDefault
+        enablePan={!painting}
+        mouseButtons={{ LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE }}
+        touches={{ ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE }}
+        minDistance={SPAN * 0.12}
+        maxDistance={SPAN * 2.4}
+        maxPolarAngle={Math.PI / 2.8}
+      />
     </Canvas>
   )
 }
