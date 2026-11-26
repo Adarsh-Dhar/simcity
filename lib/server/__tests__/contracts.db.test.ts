@@ -205,6 +205,18 @@ describe.skipIf(!databaseUrl)("Trade contracts (database)", () => {
     expect((await listContracts(a, { clock: () => T0 })).length).toBe(2)
   })
 
+  it("includes proposer and recipient usernames in listed and returned contracts (Req 3.4)", async () => {
+    const a = await makeAccount()
+    const b = await makeAccount()
+    const names = async (id: string) =>
+      (await query<{ username: string }>("SELECT username FROM accounts WHERE id = $1", [id])).rows[0].username
+    const r = await propose(a, b)
+    if (!r.ok) throw new Error(r.error)
+    const expected = { proposerUsername: await names(a), recipientUsername: await names(b) }
+    expect(r.contract).toMatchObject(expected)
+    const listed = await listContracts(b, { clock: () => T0 })
+    expect(listed[0]).toMatchObject(expected)
+  })
   it("applies exactly one of concurrent accept, cancel and decline", async () => {
     const a = await makeAccount()
     const b = await makeAccount({ inventory: { ...createInitialCity("x", T0).inventory, planks: 20 } as CityState["inventory"] })

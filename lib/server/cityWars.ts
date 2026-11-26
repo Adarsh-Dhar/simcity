@@ -1,18 +1,39 @@
 import type { PoolClient } from "pg"
 import {
+  applyAttackAction,
+  applyMonsterDamage,
+  applyMonsterStrike,
+  monsterDamageOf,
+  monsterStrikesDue,
+  pickMonsterTarget,
+  planMonsterRewards,
+  spawnMonster,
+  type MonsterStatus,
+  applyDisasterCard,
+  ATTACK_ACTIONS,
+  chargeAttackCost,
   CITY_WARS_CONFIG,
+  cooldownRemaining,
   decideOutcome,
+  DISASTER_CARDS,
+  defenceEndsAt,
   matchClubs,
+  matchmakingEligibility,
   nextRetry,
   planRewards,
   pointsFor,
+  repairBuilding,
+  type DisasterEffect,
   type RewardType,
 } from "../game/cityWars"
 import { CURRENCY } from "../game/config"
+import { settle } from "../game/engine"
+import type { CityState } from "../game/types"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
-import { loadCity, updateCity } from "./cities"
+import { loadCity, updateCity, type StoredCity } from "./cities"
 import { query, withTransaction } from "./db"
+import { checkReplay, IdempotencyMismatchError, recordApplied } from "./idempotency"
 import { writeLedger } from "./ledger"
 
 /**
@@ -48,7 +69,7 @@ export async function runMatchmaking(now: number = Date.now()): Promise<string[]
   const windowStart = Math.floor(now / CITY_WARS_CONFIG.matchmakingPeriodMs) * CITY_WARS_CONFIG.matchmakingPeriodMs
   await settleDueRounds(now)
   return withTransaction(async (client) => {
-    await client.query("SELECT pg_advisory_xact_lock(hashtextextended('city-wars-matchmaking', 30))")
+    await client.query(MATCHMAKING_LOCK)
     const run = await client.query(
       `INSERT INTO city_war_runs (window_start) VALUES (${ts("$1")}) ON CONFLICT DO NOTHING RETURNING window_start`,
       [windowStart],
@@ -57,8 +78,11 @@ export async function runMatchmaking(now: number = Date.now()): Promise<string[]
     const eligible = await client.query<{ id: string; name: string; n: number }>(
       `SELECT c.id, c.name, count(m.account_id)::int AS n
          FROM clubs c JOIN club_members m ON m.club_id = c.id
-        WHERE NOT EXISTS (SELECT 1 FROM city_war_round_clubs rc WHERE rc.club_id = c.id AND rc.active)
-        GROUP BY c.id, c.name`,
+        WHERE EXISTS (SELECT 1 FROM city_war_pool p WHERE p.club_id = c.id)
+          AND NOT EXISTS (SELECT 1 FROM city_war_round_clubs rc WHERE rc.club_id = c.id AND rc.active)
+        GROUP BY c.id, c.name
+       HAVING count(m.account_id) >= $1`,
+      [CITY_WARS_CONFIG.minMembers],
     )
     const names = new Map(eligible.rows.map((r) => [r.id, r.name]))
     const { pairs } = matchClubs(eligible.rows.map((r) => ({ id: r.id, memberCount: r.n })))
@@ -76,10 +100,72 @@ export async function runMatchmaking(now: number = Date.now()): Promise<string[]
           names.get(club) ?? "",
         ])
       }
+      await client.query("DELETE FROM city_war_pool WHERE club_id = ANY($1::uuid[])", [[a, b]])
+      await spawnMonsterRow(client, id, now)
       ids.push(id)
     }
     return ids
   })
+}
+
+const MATCHMAKING_LOCK = "SELECT pg_advisory_xact_lock(hashtextextended('city-wars-matchmaking', 30))"
+
+/** The caller's Club when the caller may manage matchmaking (owner or officer), else a failure. */
+async function managedClub(client: Db, accountId: string): Promise<{ ok: true; clubId: string; members: number } | CityWarFailure> {
+  const own = await client.query<{ club_id: string; role: string; n: number }>(
+    `SELECT m.club_id, m.role, (SELECT count(*)::int FROM club_members x WHERE x.club_id = m.club_id) AS n
+       FROM club_members m WHERE m.account_id = $1`,
+    [accountId],
+  )
+  const row = own.rows[0]
+  if (!row) return { ok: false, error: ERROR_CODES.notFound, fields: { club: "no_club" } }
+  if (row.role !== "owner" && row.role !== "officer") return { ok: false, error: ERROR_CODES.forbidden }
+  return { ok: true, clubId: row.club_id, members: row.n }
+}
+
+/**
+ * Puts the caller's Club into the matching pool (6.2-6.6). Rejects a Club below
+ * the member minimum or already in an active round. Joining twice is a no-op.
+ */
+export async function joinMatchmaking(accountId: string): Promise<{ ok: true } | CityWarFailure> {
+  return withTransaction(async (client) => {
+    await client.query(MATCHMAKING_LOCK)
+    const club = await managedClub(client, accountId)
+    if (!club.ok) return club
+    const active = await client.query("SELECT 1 FROM city_war_round_clubs WHERE club_id = $1 AND active", [club.clubId])
+    const gate = matchmakingEligibility(club.members, active.rows.length > 0)
+    if (!gate.ok) {
+      return gate.reason === "already_in_round"
+        ? { ok: false as const, error: ERROR_CODES.alreadyExists, fields: { club: "already_in_round" } }
+        : {
+            ok: false as const,
+            error: ERROR_CODES.invalidRequest,
+            fields: { members: `min_${CITY_WARS_CONFIG.minMembers}` },
+          }
+    }
+    await client.query("INSERT INTO city_war_pool (club_id) VALUES ($1) ON CONFLICT DO NOTHING", [club.clubId])
+    return { ok: true as const }
+  })
+}
+
+/** Removes the caller's Club from the matching pool (6.7). Safe to repeat. */
+export async function cancelMatchmaking(accountId: string): Promise<{ ok: true } | CityWarFailure> {
+  return withTransaction(async (client) => {
+    await client.query(MATCHMAKING_LOCK)
+    const club = await managedClub(client, accountId)
+    if (!club.ok) return club
+    await client.query("DELETE FROM city_war_pool WHERE club_id = $1", [club.clubId])
+    return { ok: true as const }
+  })
+}
+
+/** True when the caller's Club is searching (in the pool). */
+export async function isSearching(accountId: string): Promise<boolean> {
+  const r = await query(
+    "SELECT 1 FROM city_war_pool p JOIN club_members m ON m.club_id = p.club_id WHERE m.account_id = $1",
+    [accountId],
+  )
+  return r.rows.length > 0
 }
 
 // ---------------------------------------------------------------------------
@@ -169,6 +255,7 @@ export async function settleDueRounds(now: number = Date.now()): Promise<number>
         [id, now, outcome.kind === "win" ? outcome.winner : null, outcome.kind === "tie"],
       )
       await client.query("UPDATE city_war_round_clubs SET active = false WHERE round_id = $1", [id])
+      await client.query("UPDATE city_war_monster SET status = $2 WHERE round_id = $1 AND status = 'alive'", [id, "undefeated" satisfies MonsterStatus])
       await writeAudit(client, null, "city_war_settled", {
         roundId: id,
         clubScores,
@@ -271,6 +358,7 @@ export async function processDueRewards(now: number = Date.now()): Promise<numbe
 /** Settles due rounds, grants due rewards and runs matchmaking if its window has not run. */
 export async function sweepCityWars(now: number = Date.now()): Promise<void> {
   await settleDueRounds(now)
+  await processMonsterStrikes(now)
   await processDueRewards(now)
   await runMatchmaking(now)
 }
@@ -297,7 +385,11 @@ export interface CityWarView {
   ownScore: number
   /** Own members' scores, highest first. */
   members: { accountId: string; username: string; clubId: string; points: number }[]
+  /** Members of the rival Club (attack targets), by username. */
+  rivals: { accountId: string; username: string; clubId: string }[]
   rewards: { type: RewardType; simoleons: number; status: "pending" | "granted" | "failed"; attempts: number }[]
+  /** The round's monster, or null when the round has none (rounds created before Monster_Trouble). */
+  monster: MonsterView | null
 }
 export type CityWarResult = { ok: true; war: CityWarView | null; serverTime: number } | CityWarFailure
 
@@ -329,10 +421,19 @@ export async function getCityWar(accountId: string, now: number = Date.now()): P
       WHERE s.round_id = $1 AND s.club_id = $2 ORDER BY s.points DESC, s.account_id`,
     [round.id, clubId],
   )
+  const rivalClub = clubs.rows.find((c) => c.club_id !== clubId)?.club_id
+  const rivalMembers = rivalClub
+    ? await query<{ account_id: string; username: string }>(
+        `SELECT m.account_id, a.username FROM club_members m JOIN accounts a ON a.id = m.account_id
+          WHERE m.club_id = $1 ORDER BY a.username, m.account_id`,
+        [rivalClub],
+      )
+    : { rows: [] as { account_id: string; username: string }[] }
   const rewards = await query<{ reward_type: RewardType; simoleons: number; status: "pending" | "granted" | "failed"; attempts: number }>(
     "SELECT reward_type, simoleons, status, attempts FROM city_war_rewards WHERE round_id = $1 AND account_id = $2 ORDER BY reward_type",
     [round.id, accountId],
   )
+  const monster = await readMonster({ query }, round.id)
   const startsAt = Number(round.starts_ms)
   const endsAt = Number(round.ends_ms)
   return {
@@ -350,7 +451,527 @@ export async function getCityWar(accountId: string, now: number = Date.now()): P
       ownClubId: clubId,
       ownScore: clubs.rows.find((c) => c.club_id === clubId)?.score ?? 0,
       members: members.rows.map((m) => ({ accountId: m.account_id, username: m.username, clubId: m.club_id, points: m.points })),
+      rivals: rivalMembers.rows.map((m) => ({ accountId: m.account_id, username: m.username, clubId: rivalClub as string })),
       rewards: rewards.rows.map((x) => ({ type: x.reward_type, simoleons: x.simoleons, status: x.status, attempts: x.attempts })),
+      monster,
     },
   }
+}
+
+// ---------------------------------------------------------------------------
+// Combat orchestration (Req 7.1, 7.4-7.7, 7.9, 8.2, 8.3, 8.5)
+// ---------------------------------------------------------------------------
+/**
+ * Attack, disaster play and repair each run in one transaction:
+ *
+ *   lock City rows in ascending City id -> replay check -> version check
+ *   (actor City) -> lock the round row -> rival, round and cooldown checks
+ *   -> engine rule -> writes -> idempotency key.
+ *
+ * Every rejection returns before the first write, so a rejected request
+ * changes nothing and does not consume its Idempotency_Key. Lock order matches
+ * the Action pipeline: City rows, then the round row.
+ */
+export interface CombatSuccess {
+  ok: true
+  city: CityState
+  cityVersion: number
+  serverTime: number
+  /** Points added to the actor's Club (0 for repair). */
+  points: number
+  damaged?: string[]
+  effect?: DisasterEffect
+  repaired?: { buildingId: string; cost: number }
+  monster?: MonsterView
+}
+export type CombatOutcome = CombatSuccess | CityWarFailure
+
+interface CombatBase {
+  accountId: string
+  /** Version of the actor's City the client based the request on. */
+  cityVersion: number
+  idempotencyKey: string
+  /** Hash of the normalized request content. */
+  requestHash: string
+  clock?: () => number
+}
+export interface AttackInput extends CombatBase {
+  actionId: string
+  /** Account id of the rival member; ignored for defence actions. */
+  targetAccountId?: string
+}
+export interface DisasterInput extends CombatBase {
+  cardId: string
+  targetAccountId: string
+}
+export interface RepairInput extends CombatBase {
+  buildingId: string
+}
+
+const cwFail = (error: ErrorCode, fields?: Record<string, string>): CityWarFailure => ({ ok: false, error, fields })
+const NOT_ACTIVE = (): CityWarFailure => cwFail(ERROR_CODES.invalidRequest, { round: "not_active" })
+
+interface CombatCtx {
+  client: PoolClient
+  now: number
+  actor: StoredCity
+  /** Actor City settled to `now`. */
+  actorState: CityState
+  target: StoredCity | null
+  targetState: CityState | null
+}
+
+async function lockCities(client: PoolClient, accountIds: string[]): Promise<Map<string, StoredCity> | null> {
+  const found = await client.query<{ id: string; account_id: string }>(
+    "SELECT id, account_id FROM cities WHERE account_id = ANY($1::uuid[]) ORDER BY id",
+    [accountIds],
+  )
+  if (found.rows.length !== accountIds.length) return null
+  const out = new Map<string, StoredCity>()
+  for (const row of found.rows) {
+    const loaded = await loadCity(row.account_id, { db: client, forUpdate: true })
+    if (!loaded.ok) return null
+    out.set(row.account_id, loaded.city)
+  }
+  return out
+}
+
+async function runCombat(
+  base: CombatBase,
+  targetAccountId: string | null,
+  fn: (ctx: CombatCtx) => Promise<CombatOutcome>,
+): Promise<CombatOutcome> {
+  const now = (base.clock ?? Date.now)()
+  return withTransaction(async (client) => {
+    const ids = [...new Set([base.accountId, ...(targetAccountId ? [targetAccountId] : [])])]
+    const cities = await lockCities(client, ids)
+    if (!cities) return cwFail(ERROR_CODES.notFound)
+    const actor = cities.get(base.accountId)!
+    try {
+      const replay = await checkReplay(base.accountId, base.idempotencyKey, base.requestHash, client)
+      if (replay) return replay.result as CombatOutcome
+    } catch (e) {
+      if (e instanceof IdempotencyMismatchError) {
+        return cwFail(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" })
+      }
+      throw e
+    }
+    if (actor.version !== base.cityVersion) return cwFail(ERROR_CODES.versionConflict)
+    const target = targetAccountId ? (cities.get(targetAccountId) ?? null) : null
+    const result = await fn({
+      client,
+      now,
+      actor,
+      actorState: settle(actor.state, now).state,
+      target,
+      targetState: target ? settle(target.state, now).state : null,
+    })
+    if (result.ok) await recordApplied(base.accountId, base.idempotencyKey, base.requestHash, result, client)
+    return result
+  })
+}
+
+/** The actor's active round (row locked), or null. `rivalClubId` is the other Club in the round. */
+async function lockActiveRound(
+  client: PoolClient,
+  accountId: string,
+  now: number,
+): Promise<{ roundId: string; clubId: string; rivalClubId: string } | null> {
+  const found = await client.query<{ round_id: string; club_id: string; rival: string | null }>(
+    `SELECT rc.round_id, rc.club_id,
+            (SELECT o.club_id FROM city_war_round_clubs o WHERE o.round_id = rc.round_id AND o.club_id <> rc.club_id) AS rival
+       FROM club_members m
+       JOIN city_war_round_clubs rc ON rc.club_id = m.club_id AND rc.active
+       JOIN city_war_rounds r ON r.id = rc.round_id
+      WHERE m.account_id = $1 AND r.settled_at IS NULL AND r.starts_at <= ${ts("$2")} AND r.ends_at > ${ts("$2")}`,
+    [accountId, now],
+  )
+  const row = found.rows[0]
+  if (!row || !row.rival) return null
+  const locked = await client.query(
+    `SELECT 1 FROM city_war_rounds WHERE id = $1 AND settled_at IS NULL AND ends_at > ${ts("$2")} FOR UPDATE`,
+    [row.round_id, now],
+  )
+  if (locked.rows.length === 0) return null
+  return { roundId: row.round_id, clubId: row.club_id, rivalClubId: row.rival }
+}
+
+async function isClubMember(client: PoolClient, accountId: string, clubId: string): Promise<boolean> {
+  const r = await client.query("SELECT 1 FROM club_members WHERE account_id = $1 AND club_id = $2", [accountId, clubId])
+  return r.rows.length > 0
+}
+
+async function addRoundPoints(client: PoolClient, roundId: string, accountId: string, clubId: string, pts: number): Promise<void> {
+  if (pts <= 0) return
+  const upsert = await client.query(
+    `INSERT INTO city_war_scores (round_id, account_id, club_id, points) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (round_id, account_id) DO UPDATE SET points = city_war_scores.points + EXCLUDED.points
+       WHERE city_war_scores.club_id = EXCLUDED.club_id`,
+    [roundId, accountId, clubId, pts],
+  )
+  if ((upsert.rowCount ?? 0) === 0) return
+  await client.query("UPDATE city_war_round_clubs SET score = score + $3 WHERE round_id = $1 AND club_id = $2", [roundId, clubId, pts])
+}
+
+/** Writes `next` over a locked City with a ledger entry; returns the stored result. */
+async function saveCity(client: PoolClient, stored: StoredCity, next: CityState, now: number, reason: string) {
+  const updated = await updateCity(stored.accountId, next, stored.version, { db: client, lastSettledAt: new Date(now) })
+  if (!updated.ok) throw new Error(`city update rejected: ${updated.error}`) // cannot happen while the row is locked
+  await writeLedger(client, stored.accountId, stored.id, stored.state, next, reason)
+  return updated.city
+}
+
+function success(city: StoredCity, now: number, extra: Omit<CombatSuccess, "ok" | "city" | "cityVersion" | "serverTime">): CombatSuccess {
+  return { ok: true, city: city.state, cityVersion: city.version, serverTime: now, ...extra }
+}
+
+/** Rival checks shared by attacks and disaster plays (7.6, 7.7). */
+async function resolveRivalTarget(ctx: CombatCtx, targetAccountId: string) {
+  if (targetAccountId === ctx.actor.accountId) return cwFail(ERROR_CODES.invalidRequest, { target: "self" })
+  const round = await lockActiveRound(ctx.client, ctx.actor.accountId, ctx.now)
+  if (!round) return NOT_ACTIVE()
+  if (!ctx.target || !(await isClubMember(ctx.client, targetAccountId, round.rivalClubId))) {
+    return cwFail(ERROR_CODES.forbidden, { target: "not_rival" })
+  }
+  return round
+}
+
+/** Performs an Attack_Action on a rival member, or a defence action on the actor's own City. */
+export async function performAttack(input: AttackInput): Promise<CombatOutcome> {
+  const def = Object.prototype.hasOwnProperty.call(ATTACK_ACTIONS, input.actionId) ? ATTACK_ACTIONS[input.actionId] : undefined
+  if (!def) return cwFail(ERROR_CODES.invalidRequest, { actionId: "unknown" })
+  if (def.kind === "attack" && !input.targetAccountId) return cwFail(ERROR_CODES.invalidRequest, { targetAccountId: "required" })
+  const targetId = def.kind === "attack" ? input.targetAccountId! : null
+  return runCombat(input, targetId, async (ctx) => {
+    const { client, now, actor } = ctx
+    let round: { roundId: string; clubId: string; rivalClubId: string }
+    if (def.kind === "attack") {
+      const r = await resolveRivalTarget(ctx, targetId!)
+      if ("ok" in r) return r
+      round = r
+    } else {
+      const r = await lockActiveRound(client, actor.accountId, now)
+      if (!r) return NOT_ACTIVE()
+      round = r
+    }
+    const cd = await client.query<{ available_ms: string }>(
+      `SELECT round(extract(epoch FROM available_at) * 1000)::text AS available_ms
+         FROM city_war_attack_cooldowns WHERE round_id = $1 AND account_id = $2 AND action_id = $3`,
+      [round.roundId, actor.accountId, def.id],
+    )
+    const lastUsed = cd.rows[0] ? Number(cd.rows[0].available_ms) - def.cooldownMs : undefined
+    if (cooldownRemaining(def.id, lastUsed, now) > 0) return cwFail(ERROR_CODES.invalidRequest, { action: "cooldown" })
+    const charged = chargeAttackCost(ctx.actorState, def.id)
+    if (!charged.ok) return cwFail(ERROR_CODES.insufficientFunds)
+
+    let points = def.points
+    let damaged: string[] | undefined
+    let targetNext: CityState | null = null
+    if (def.kind === "attack") {
+      const defence = await client.query(
+        `SELECT 1 FROM city_war_disaster_effects
+          WHERE round_id = $1 AND city_id = $2 AND ends_at > ${ts("$3")}
+            AND card_id = ANY($4::text[]) LIMIT 1`,
+        [round.roundId, ctx.target!.id, now, Object.values(ATTACK_ACTIONS).filter((a) => a.kind === "defence").map((a) => a.id)],
+      )
+      const seed = `${round.roundId}:${actor.accountId}:${input.idempotencyKey}`
+      const hit = applyAttackAction(ctx.targetState!, def.id, seed, defence.rows.length > 0)
+      if (!hit.ok) return cwFail(ERROR_CODES.invalidRequest, { target: hit.error })
+      points = hit.points
+      damaged = [...hit.damaged]
+      targetNext = hit.state
+    }
+
+    const actorCity = await saveCity(client, actor, charged.state, now, def.id)
+    if (targetNext) {
+      await saveCity(client, ctx.target!, targetNext, now, `${def.id}_damage`)
+      for (const id of damaged!) {
+        await client.query(
+          `INSERT INTO city_war_damage (round_id, city_id, building_id, damage) VALUES ($1, $2, $3, $4)
+           ON CONFLICT (round_id, city_id, building_id) DO UPDATE SET damage = EXCLUDED.damage, applied_at = now()`,
+          [round.roundId, ctx.target!.id, id, targetNext.damagedBuildings?.[id] ?? 0],
+        )
+      }
+    } else {
+      const ends = defenceEndsAt(def.id, now)!
+      await client.query(
+        `INSERT INTO city_war_disaster_effects (round_id, city_id, card_id, started_at, ends_at)
+         VALUES ($1, $2, $3, ${ts("$4")}, ${ts("$5")})`,
+        [round.roundId, actor.id, def.id, now, ends],
+      )
+    }
+    await client.query(
+      `INSERT INTO city_war_attack_cooldowns (round_id, account_id, action_id, available_at)
+       VALUES ($1, $2, $3, ${ts("$4")})
+       ON CONFLICT (round_id, account_id, action_id) DO UPDATE SET available_at = EXCLUDED.available_at`,
+      [round.roundId, actor.accountId, def.id, now + def.cooldownMs],
+    )
+    await addRoundPoints(client, round.roundId, actor.accountId, round.clubId, points)
+    await writeAudit(client, actor.accountId, "city_war_attack", {
+      roundId: round.roundId,
+      actionId: def.id,
+      targetAccountId: targetId,
+      points,
+      damaged: damaged ?? [],
+    })
+    return success(actorCity, now, { points, damaged })
+  })
+}
+
+/** Plays an owned Disaster_Card on a rival member's City (8.2, 8.3). */
+export async function playDisasterCard(input: DisasterInput): Promise<CombatOutcome> {
+  if (!Object.prototype.hasOwnProperty.call(DISASTER_CARDS, input.cardId)) {
+    return cwFail(ERROR_CODES.invalidRequest, { cardId: "unknown" })
+  }
+  return runCombat(input, input.targetAccountId, async (ctx) => {
+    const { client, now, actor } = ctx
+    const round = await resolveRivalTarget(ctx, input.targetAccountId)
+    if ("ok" in round) return round
+    const owned = ctx.actorState.disasterCards?.[input.cardId] ?? 0
+    const played = applyDisasterCard(input.cardId, owned, now)
+    if (!played.ok) return cwFail(ERROR_CODES.invalidRequest, { cardId: played.error })
+    const next: CityState = { ...ctx.actorState, disasterCards: { ...ctx.actorState.disasterCards, [input.cardId]: played.remaining } }
+    const actorCity = await saveCity(client, actor, next, now, `disaster_${input.cardId}`)
+    await client.query(
+      `INSERT INTO city_war_disaster_effects (round_id, city_id, card_id, started_at, ends_at)
+       VALUES ($1, $2, $3, ${ts("$4")}, ${ts("$5")})`,
+      [round.roundId, ctx.target!.id, input.cardId, played.effect.startedAt, played.effect.endsAt],
+    )
+    await addRoundPoints(client, round.roundId, actor.accountId, round.clubId, played.points)
+    await writeAudit(client, actor.accountId, "city_war_disaster", {
+      roundId: round.roundId,
+      cardId: input.cardId,
+      targetAccountId: input.targetAccountId,
+      points: played.points,
+    })
+    return success(actorCity, now, { points: played.points, effect: played.effect })
+  })
+}
+
+/** Repairs one damaged building of the actor's own City for its cost (7.9). Allowed outside rounds. */
+export async function repairWarDamage(input: RepairInput): Promise<CombatOutcome> {
+  return runCombat(input, null, async (ctx) => {
+    const { client, now, actor } = ctx
+    const repaired = repairBuilding(ctx.actorState, input.buildingId)
+    if (!repaired.ok) {
+      return repaired.error === "unaffordable"
+        ? cwFail(ERROR_CODES.insufficientFunds)
+        : cwFail(ERROR_CODES.invalidRequest, { buildingId: repaired.error })
+    }
+    const actorCity = await saveCity(client, actor, repaired.state, now, "city_war_repair")
+    await client.query("DELETE FROM city_war_damage WHERE city_id = $1 AND building_id = $2", [actor.id, input.buildingId])
+    await writeAudit(client, actor.accountId, "city_war_repair", { buildingId: input.buildingId, cost: repaired.cost })
+    return success(actorCity, now, { points: 0, repaired: { buildingId: input.buildingId, cost: repaired.cost } })
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Monster_Trouble (Req 9.1-9.5, 9.7)
+// ---------------------------------------------------------------------------
+/**
+ * One monster per round (`city_war_monster.round_id` is the primary key).
+ * Spawned at matchmaking, or lazily for rounds that predate it. Contributions
+ * and defeat are written in the attack's transaction under the round row lock,
+ * so the victory rewards are queued exactly once: `city_war_rewards` keeps one
+ * row per (round, account, 'monster'). Round close marks an alive monster
+ * undefeated and queues no monster reward (9.5).
+ */
+export interface MonsterView {
+  maxHealth: number
+  health: number
+  status: MonsterStatus
+  /** Damage dealt per Account, highest first. */
+  contributions: { accountId: string; username: string; damage: number }[]
+}
+
+type LooseDb = { query: (text: string, values?: unknown[]) => Promise<{ rows: any[] }> } // eslint-disable-line @typescript-eslint/no-explicit-any
+
+async function spawnMonsterRow(db: Db, roundId: string, now: number): Promise<void> {
+  const m = spawnMonster()
+  await db.query(
+    `INSERT INTO city_war_monster (round_id, max_health, health, last_attack_at)
+     VALUES ($1, $2, $3, ${ts("$4")}) ON CONFLICT (round_id) DO NOTHING`,
+    [roundId, m.maxHealth, m.health, now],
+  )
+}
+
+async function readMonster(db: LooseDb, roundId: string): Promise<MonsterView | null> {
+  const m = await db.query("SELECT max_health, health, status FROM city_war_monster WHERE round_id = $1", [roundId])
+  if (m.rows.length === 0) return null
+  const c = await db.query(
+    `SELECT mc.account_id, a.username, mc.damage_dealt FROM city_war_monster_contributions mc
+       JOIN accounts a ON a.id = mc.account_id WHERE mc.round_id = $1 ORDER BY mc.damage_dealt DESC, mc.account_id`,
+    [roundId],
+  )
+  return {
+    maxHealth: m.rows[0].max_health,
+    health: m.rows[0].health,
+    status: m.rows[0].status,
+    contributions: c.rows.map((r) => ({ accountId: r.account_id, username: r.username, damage: r.damage_dealt })),
+  }
+}
+
+export interface MonsterAttackInput extends CombatBase {
+  /** A defence action id with a monster damage value. */
+  actionId: string
+}
+
+/** A defence action against the monster: reduces its health and credits the Player (9.2, 9.4). */
+export async function attackMonster(input: MonsterAttackInput): Promise<CombatOutcome> {
+  const def = Object.prototype.hasOwnProperty.call(ATTACK_ACTIONS, input.actionId) ? ATTACK_ACTIONS[input.actionId] : undefined
+  if (!def) return cwFail(ERROR_CODES.invalidRequest, { actionId: "unknown" })
+  const damage = monsterDamageOf(def.id)
+  if (damage <= 0) return cwFail(ERROR_CODES.invalidRequest, { actionId: "not_a_monster_action" })
+  return runCombat(input, null, async (ctx) => {
+    const { client, now, actor } = ctx
+    const round = await lockActiveRound(client, actor.accountId, now)
+    if (!round) return NOT_ACTIVE()
+    await spawnMonsterRow(client, round.roundId, now)
+    const row = await client.query<{ max_health: number; health: number; status: MonsterStatus }>(
+      "SELECT max_health, health, status FROM city_war_monster WHERE round_id = $1 FOR UPDATE",
+      [round.roundId],
+    )
+    const stored = row.rows[0]
+    if (stored.status !== "alive") return cwFail(ERROR_CODES.invalidRequest, { monster: "not_alive" })
+
+    const cooldownId = `monster:${def.id}`
+    const cd = await client.query<{ available_ms: string }>(
+      `SELECT round(extract(epoch FROM available_at) * 1000)::text AS available_ms
+         FROM city_war_attack_cooldowns WHERE round_id = $1 AND account_id = $2 AND action_id = $3`,
+      [round.roundId, actor.accountId, cooldownId],
+    )
+    const lastUsed = cd.rows[0] ? Number(cd.rows[0].available_ms) - def.cooldownMs : undefined
+    if (cooldownRemaining(def.id, lastUsed, now) > 0) return cwFail(ERROR_CODES.invalidRequest, { action: "cooldown" })
+    const charged = chargeAttackCost(ctx.actorState, def.id)
+    if (!charged.ok) return cwFail(ERROR_CODES.insufficientFunds)
+
+    const contribRows = await client.query<{ account_id: string; damage_dealt: number }>(
+      "SELECT account_id, damage_dealt FROM city_war_monster_contributions WHERE round_id = $1",
+      [round.roundId],
+    )
+    const before = {
+      maxHealth: stored.max_health,
+      health: stored.health,
+      status: stored.status,
+      contributions: Object.fromEntries(contribRows.rows.map((r) => [r.account_id, r.damage_dealt])),
+    }
+    const after = applyMonsterDamage(before, actor.accountId, damage)
+
+    const actorCity = await saveCity(client, actor, charged.state, now, `monster_${def.id}`)
+    await client.query(
+      `INSERT INTO city_war_monster_contributions (round_id, account_id, damage_dealt) VALUES ($1, $2, $3)
+       ON CONFLICT (round_id, account_id) DO UPDATE SET damage_dealt = city_war_monster_contributions.damage_dealt + EXCLUDED.damage_dealt`,
+      [round.roundId, actor.accountId, damage],
+    )
+    await client.query(
+      `UPDATE city_war_monster SET health = $2, status = $3, defeated_at = CASE WHEN $3 = 'defeated' THEN ${ts("$4")} ELSE NULL END
+        WHERE round_id = $1`,
+      [round.roundId, after.health, after.status, now],
+    )
+    await client.query(
+      `INSERT INTO city_war_attack_cooldowns (round_id, account_id, action_id, available_at)
+       VALUES ($1, $2, $3, ${ts("$4")})
+       ON CONFLICT (round_id, account_id, action_id) DO UPDATE SET available_at = EXCLUDED.available_at`,
+      [round.roundId, actor.accountId, cooldownId, now + def.cooldownMs],
+    )
+    await addRoundPoints(client, round.roundId, actor.accountId, round.clubId, def.points)
+
+    let rewardsQueued = 0
+    if (after.status === "defeated") {
+      for (const g of planMonsterRewards(after)) {
+        const ins = await client.query(
+          `INSERT INTO city_war_rewards (round_id, account_id, reward_type, simoleons, next_attempt_at)
+           VALUES ($1, $2, 'monster', $3, ${ts("$4")}) ON CONFLICT DO NOTHING`,
+          [round.roundId, g.accountId, g.simoleons, now],
+        )
+        rewardsQueued += ins.rowCount ?? 0
+      }
+    }
+    await writeAudit(client, actor.accountId, "city_war_monster_attack", {
+      roundId: round.roundId,
+      actionId: def.id,
+      damage,
+      health: after.health,
+      defeated: after.status === "defeated",
+      rewardsQueued,
+    })
+    return success(actorCity, now, { points: def.points, monster: (await readMonster(client, round.roundId)) ?? undefined })
+  })
+}
+
+/**
+ * Applies due monster strikes (9.3). Per alive monster in a running round, up
+ * to `monsterMaxStrikesPerSweep` strikes per interval elapsed since the last
+ * strike; each hits one random participating City. Returns the strikes applied.
+ * Lock order: City rows, then the round row, then the monster row.
+ */
+export async function processMonsterStrikes(now: number = Date.now()): Promise<number> {
+  const interval = CITY_WARS_CONFIG.monsterAttackIntervalMs
+  const due = await query<{ round_id: string; last_ms: string }>(
+    `SELECT m.round_id, ${ms("m.last_attack_at", "last_ms")}
+       FROM city_war_monster m JOIN city_war_rounds r ON r.id = m.round_id
+      WHERE m.status = 'alive' AND r.settled_at IS NULL AND r.ends_at > ${ts("$1")}
+        AND m.last_attack_at <= ${ts("$2")}
+      ORDER BY m.round_id`,
+    [now, now - interval],
+  )
+  let applied = 0
+  for (const { round_id, last_ms } of due.rows) applied += await strikeOnce(round_id, Number(last_ms), now)
+  return applied
+}
+
+async function strikeOnce(roundId: string, last: number, now: number): Promise<number> {
+  const n = monsterStrikesDue(last, now)
+  if (n === 0) return 0
+  return withTransaction(async (client) => {
+    const members = await client.query<{ account_id: string }>(
+      `SELECT DISTINCT m.account_id FROM city_war_round_clubs rc
+         JOIN club_members m ON m.club_id = rc.club_id
+         JOIN cities c ON c.account_id = m.account_id
+        WHERE rc.round_id = $1 ORDER BY m.account_id`,
+      [roundId],
+    )
+    const ids = members.rows.map((r) => r.account_id)
+    const ticks = Array.from({ length: n }, (_, i) => last + (i + 1) * CITY_WARS_CONFIG.monsterAttackIntervalMs)
+    const picks = ticks.map((t) => pickMonsterTarget(ids, `${roundId}:${t}`))
+    const targets = [...new Set(picks.filter((p): p is string => p !== undefined))]
+    const cities = targets.length > 0 ? await lockCities(client, targets) : new Map<string, StoredCity>()
+    if (!cities) return 0
+    const round = await client.query(
+      `SELECT 1 FROM city_war_rounds WHERE id = $1 AND settled_at IS NULL AND ends_at > ${ts("$2")} FOR UPDATE`,
+      [roundId, now],
+    )
+    if (round.rows.length === 0) return 0
+    const monster = await client.query(
+      `SELECT 1 FROM city_war_monster WHERE round_id = $1 AND status = 'alive' AND last_attack_at = ${ts("$2")} FOR UPDATE`,
+      [roundId, last],
+    )
+    if (monster.rows.length === 0) return 0 // another sweep got there first, or the monster fell
+    const current = new Map(cities)
+    const states = new Map<string, CityState>()
+    let hits = 0
+    for (let i = 0; i < ticks.length; i++) {
+      const target = picks[i]
+      if (!target) continue
+      const stored = current.get(target)!
+      const base = states.get(target) ?? settle(stored.state, now).state
+      const hit = applyMonsterStrike(base, `${roundId}:${ticks[i]}:strike`)
+      if (!hit.ok) continue
+      const saved = await saveCity(client, stored, hit.state, now, "monster_strike")
+      current.set(target, saved)
+      states.set(target, hit.state)
+      await client.query(
+        `INSERT INTO city_war_damage (round_id, city_id, building_id, damage) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (round_id, city_id, building_id) DO UPDATE SET damage = EXCLUDED.damage, applied_at = now()`,
+        [roundId, stored.id, hit.damaged, hit.state.damagedBuildings?.[hit.damaged] ?? 0],
+      )
+      hits++
+    }
+    await client.query(`UPDATE city_war_monster SET last_attack_at = ${ts("$2")} WHERE round_id = $1`, [
+      roundId,
+      last + n * CITY_WARS_CONFIG.monsterAttackIntervalMs,
+    ])
+    await writeAudit(client, null, "city_war_monster_strike", { roundId, strikes: n, hits })
+    return hits
+  })
 }

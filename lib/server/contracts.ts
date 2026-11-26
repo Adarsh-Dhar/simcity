@@ -7,6 +7,7 @@ import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity, updateCity, type StoredCity } from "./cities"
 import { query, withTransaction } from "./db"
+import { checkReplay, hashRequest, IdempotencyMismatchError, recordApplied } from "./idempotency"
 import { writeLedger } from "./ledger"
 
 /**
@@ -42,6 +43,9 @@ export interface TradeContract {
   requested: ContractSide
   status: ContractStatus
   createdAt: number
+  /** Usernames of the two parties (Req 3.4). */
+  proposerUsername: string
+  recipientUsername: string
   expiresAt: number
 }
 
@@ -56,6 +60,33 @@ export interface ContractSuccess {
 export type ContractResult = ContractSuccess | ContractFailure
 
 const fail = (error: ErrorCode, fields?: Record<string, string>): ContractFailure => ({ ok: false, error, fields })
+const KEY_REUSE_FIELDS = { idempotencyKey: "reused_with_different_content" }
+
+/**
+ * Replay check on the transaction client. Returns the stored first result for an
+ * identical replay, a failure when the key was used with different content, or
+ * null for a new (or absent) key.
+ */
+async function replayOf(
+  client: PoolClient,
+  accountId: string,
+  key: string | undefined,
+  requestHash: string,
+): Promise<ContractResult | null> {
+  if (!key) return null
+  try {
+    const found = await checkReplay(accountId, key, requestHash, client)
+    return found ? (found.result as ContractResult) : null
+  } catch (e) {
+    if (e instanceof IdempotencyMismatchError) return fail(ERROR_CODES.invalidRequest, KEY_REUSE_FIELDS)
+    throw e
+  }
+}
+
+async function recordKey(client: PoolClient, accountId: string, key: string | undefined, requestHash: string, result: ContractSuccess) {
+  if (key) await recordApplied(accountId, key, requestHash, result, client)
+}
+
 const ts = (n: string) => `to_timestamp(${n}::float8 / 1000.0)`
 
 // ---------------------------------------------------------------------------
@@ -68,6 +99,8 @@ export interface ProposalInput {
   offered?: { items?: Record<string, number>; simoleons?: number }
   requested?: { items?: Record<string, number>; simoleons?: number }
   expiresAt: number
+  /** Optional Idempotency_Key (Req 2.2, 2.6, 2.7, 3.11). */
+  idempotencyKey?: string
   clock?: () => number
 }
 
@@ -123,7 +156,9 @@ export function validateProposal(
 
 const COLUMNS = `id, proposer_account_id, recipient_account_id, offered, requested, status,
   floor(extract(epoch FROM created_at) * 1000)::text AS created_ms,
-  floor(extract(epoch FROM expires_at) * 1000)::text AS expires_ms`
+  floor(extract(epoch FROM expires_at) * 1000)::text AS expires_ms,
+  (SELECT a.username FROM accounts a WHERE a.id = proposer_account_id) AS proposer_username,
+  (SELECT a.username FROM accounts a WHERE a.id = recipient_account_id) AS recipient_username`
 
 interface Row {
   id: string
@@ -134,6 +169,8 @@ interface Row {
   status: ContractStatus
   created_ms: string
   expires_ms: string
+  proposer_username: string | null
+  recipient_username: string | null
 }
 
 function toContract(r: Row): TradeContract {
@@ -146,6 +183,8 @@ function toContract(r: Row): TradeContract {
     status: r.status,
     createdAt: Number(r.created_ms),
     expiresAt: Number(r.expires_ms),
+    proposerUsername: r.proposer_username ?? "",
+    recipientUsername: r.recipient_username ?? "",
   }
 }
 
@@ -240,6 +279,15 @@ export async function proposeContract(input: ProposalInput): Promise<ContractRes
   return withTransaction(async (client): Promise<ContractResult> => {
     // Own City lock serialises this Account's proposals (limit check, Escrow).
     const own = await lockCity(client, accountId)
+    const requestHash = hashRequest({
+      op: "propose",
+      recipientAccountId,
+      offered: valid.offered,
+      requested: valid.requested,
+      expiresAt: input.expiresAt,
+    })
+    const replay = await replayOf(client, accountId, input.idempotencyKey, requestHash)
+    if (replay) return replay
     const rec = await client.query<{ region_id: string | null }>(
       "SELECT region_id FROM cities WHERE account_id = $1",
       [recipientAccountId],
@@ -272,7 +320,9 @@ export async function proposeContract(input: ProposalInput): Promise<ContractRes
     const contract = toContract(ins.rows[0])
     const written = await saveCity(client, accountId, own, debit(own.state, valid.offered), "contract_propose")
     await audit(client, contract, null, "pending", accountId)
-    return { ok: true, contract, city: written.city, cityVersion: written.version, serverTime: now }
+    const result: ContractSuccess = { ok: true, contract, city: written.city, cityVersion: written.version, serverTime: now }
+    await recordKey(client, accountId, input.idempotencyKey, requestHash, result)
+    return result
   })
 }
 
@@ -329,6 +379,8 @@ export async function actOnContract(input: {
   accountId: string
   contractId: string
   action: ContractAction
+  /** Optional Idempotency_Key (Req 2.2, 2.6, 2.7, 3.11). */
+  idempotencyKey?: string
   clock?: () => number
 }): Promise<ContractResult> {
   const now = (input.clock ?? Date.now)()
@@ -336,6 +388,10 @@ export async function actOnContract(input: {
   return withTransaction(async (client): Promise<ContractResult> => {
     const c = await lockContract(client, contractId)
     if (!c) return fail(ERROR_CODES.notFound)
+    // Before the status check: a replay of a committed accept/cancel/decline sees a non-pending contract.
+    const requestHash = hashRequest({ op: "act", contractId, action })
+    const replay = await replayOf(client, accountId, input.idempotencyKey, requestHash)
+    if (replay) return replay
     const allowed = action === "cancel" ? c.proposerAccountId === accountId : c.recipientAccountId === accountId
     if (c.proposerAccountId !== accountId && c.recipientAccountId !== accountId) return fail(ERROR_CODES.notFound)
     if (!allowed) return fail(ERROR_CODES.forbidden, { contract: action === "cancel" ? "not_proposer" : "not_recipient" })
@@ -350,7 +406,9 @@ export async function actOnContract(input: {
     if (action !== "accept") {
       const to = action === "cancel" ? "cancelled" : "declined"
       const written = await returnEscrowAndClose(client, c, to, accountId, action === "cancel" ? "contract_cancel" : "contract_decline")
-      return { ok: true, contract: { ...c, status: to }, city: written.city, cityVersion: written.version, serverTime: now }
+      const result: ContractSuccess = { ok: true, contract: { ...c, status: to }, city: written.city, cityVersion: written.version, serverTime: now }
+      await recordKey(client, accountId, input.idempotencyKey, requestHash, result)
+      return result
     }
 
     // Accept: lock both Cities in ascending Account id order.
@@ -371,7 +429,9 @@ export async function actOnContract(input: {
     const own = await saveCity(client, c.recipientAccountId, recipient, recipientAfter, "contract_accept")
     await client.query("UPDATE trade_contracts SET status = 'completed' WHERE id = $1 AND status = 'pending'", [c.id])
     await audit(client, c, "pending", "completed", accountId)
-    return { ok: true, contract: { ...c, status: "completed" }, city: own.city, cityVersion: own.version, serverTime: now }
+    const result: ContractSuccess = { ok: true, contract: { ...c, status: "completed" }, city: own.city, cityVersion: own.version, serverTime: now }
+    await recordKey(client, accountId, input.idempotencyKey, requestHash, result)
+    return result
   })
 }
 

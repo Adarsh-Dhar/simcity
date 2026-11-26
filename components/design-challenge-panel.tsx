@@ -1,0 +1,123 @@
+"use client"
+import { useCallback, useEffect, useState } from "react"
+import { api, type DesignChallengeData } from "@/lib/client/api"
+import { RegionSection } from "./region-panel"
+import { phaseEErrorMessage } from "./phase-e-logic"
+import { grantedDesignBuildings } from "./ui-logic"
+
+export interface DesignChallengePanelProps {
+  /** Called with every reward building id granted so far, so the Build_Menu can list them (Req 14.9). */
+  onGranted?: (buildingIds: string[]) => void
+}
+
+/** Text for a rejected Design_Challenge request; names the missing Design_Currency on `insufficient_currency`. */
+export function designChallengeErrorMessage(f: { error: string; message?: string; fields?: Record<string, string> }): string {
+  const missing = f.fields?.designCurrency ?? f.fields?.missing
+  if (f.error === "insufficient_currency" && missing) return `Needs ${missing} more Design Currency.`
+  return phaseEErrorMessage(f)
+}
+
+function formatRemaining(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000))
+  const d = Math.floor(s / 86400)
+  const h = Math.floor((s % 86400) / 3600)
+  return d > 0 ? `${d}d ${h}h` : `${h}h ${Math.floor((s % 3600) / 60)}m`
+}
+
+/** Design_Challenge: objectives with progress, target and reward, the reward track and Leagues (Req 14.3, 14.4, 14.7). */
+export default function DesignChallengePanel({ onGranted }: DesignChallengePanelProps) {
+  const [data, setData] = useState<DesignChallengeData | null>(null)
+  const [message, setMessage] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const apply = useCallback(
+    (d: DesignChallengeData) => {
+      setData(d)
+      onGranted?.(grantedDesignBuildings(d))
+    },
+    [onGranted],
+  )
+
+  const load = useCallback(async () => {
+    const r = await api.getDesignChallenge()
+    if (r.ok) apply(r.challenge)
+    else setMessage(designChallengeErrorMessage(r))
+  }, [apply])
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  const claim = async (rewardId: string) => {
+    setBusy(true)
+    const r = await api.claimChallengeReward(rewardId)
+    setBusy(false)
+    if (r.ok) {
+      apply(r.challenge)
+      setMessage("Reward claimed.")
+    } else {
+      setMessage(designChallengeErrorMessage(r))
+    }
+  }
+
+  return (
+    <div className="mn-grid">
+      {message && <p role="status">{message}</p>}
+      <RegionSection title="Design Challenge">
+        {!data && <p className="mn-muted">Loading…</p>}
+        {data && (
+          <>
+            <p>
+              {formatRemaining(data.challenge.endsAt - data.serverTime)} left · Design Currency <b>{data.designCurrency}</b>
+            </p>
+            {data.challenge.objectives.map((o) => (
+              <div key={o.id} className="mn-row" data-testid="design-objective" data-complete={o.completed}>
+                <span>
+                  {o.name}
+                  <br />
+                  <small className="mn-muted">
+                    {Math.min(o.progress, o.target)} / {o.target} · Reward {o.designCurrencyReward} Design Currency
+                    {o.completed ? " · Done" : ""}
+                  </small>
+                </span>
+                <progress value={Math.min(o.progress, o.target)} max={o.target} style={{ width: 90 }} />
+              </div>
+            ))}
+          </>
+        )}
+      </RegionSection>
+      {data && (
+        <RegionSection title="Reward track">
+          {data.track.map((t) => (
+            <div key={t.id} className="mn-row" data-testid="design-reward">
+              <span>
+                {t.name}
+                <br />
+                <small className="mn-muted">{t.kind === "blueprint" ? "Blueprint design" : "Decorative building"} · {t.cost} Design Currency</small>
+              </span>
+              <button
+                className="mn-btn small primary"
+                disabled={busy || t.claimed || data.designCurrency < t.cost}
+                onClick={() => void claim(t.id)}
+              >
+                {t.claimed ? "Claimed" : `Claim (${t.cost})`}
+              </button>
+            </div>
+          ))}
+        </RegionSection>
+      )}
+      {data && (
+        <RegionSection title="Leagues">
+          <ol className="mn-league-list">
+            {data.leagues.map((l) => (
+              <li key={l.id} data-testid="design-league" data-current={l.id === data.league}>
+                {l.id === data.league ? <b>{l.name} (you)</b> : l.name}
+                <small className="mn-muted"> · {l.rewardDesignCurrency} Design Currency</small>
+              </li>
+            ))}
+          </ol>
+          <small className="mn-muted">The top 20% move up a League and the bottom 20% move down when the challenge ends.</small>
+        </RegionSection>
+      )}
+    </div>
+  )
+}

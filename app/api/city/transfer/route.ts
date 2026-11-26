@@ -13,6 +13,7 @@ const TransferSchema = z
   .object({
     direction: z.enum(["to_satellite", "to_main"]),
     items: z.record(z.string().min(1).max(64), z.number()).refine((r) => Object.keys(r).length <= 64),
+    themeId: z.string().min(1).max(64).optional(),
     cityVersion: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
     idempotencyKey: z.string().regex(/^[A-Za-z0-9._:-]{8,128}$/),
   })
@@ -30,9 +31,10 @@ export const POST = withDatabaseGuard(
           accountId: ctx.accountId,
           direction: body.direction,
           items: body.items,
+          themeId: body.themeId,
           cityVersion: body.cityVersion,
           idempotencyKey: body.idempotencyKey,
-          requestHash: hashRequest({ direction: body.direction, items: body.items }),
+          requestHash: hashRequest({ direction: body.direction, items: body.items, ...(body.themeId ? { themeId: body.themeId } : {}) }),
         })
         if (r.ok) return okResponse(r.body)
         logRejection(ctx.requestId, ctx.accountId, r.error)

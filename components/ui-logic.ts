@@ -14,6 +14,8 @@ import {
   PLOTS,
   SPECIALIZATIONS,
   SPECIAL_ITEMS,
+  WORSHIP_CATEGORIES,
+  type SpecializationBonusType,
   type BuildingCategory,
   type BuildingDef,
   type ComplaintType,
@@ -63,9 +65,24 @@ export function buildMenuCategoryOf(def: Pick<BuildingDef, "id" | "category">): 
 }
 
 /** Buildings the Player can place, grouped by Build_Menu category in menu order. Fixed buildings (City Hall) are not listed. */
-export function buildMenuGroups(defs: readonly BuildingDef[] = BUILDINGS): { id: BuildMenuCategoryId; label: string; items: BuildingDef[] }[] {
-  const placeable = defs.filter((d) => !d.fixed)
+export function buildMenuGroups(
+  defs: readonly BuildingDef[] = BUILDINGS,
+  /** Ids of Design_Challenge reward buildings the Account has been granted (Req 14.9). */
+  grantedDesigns: ReadonlySet<string> | readonly string[] = [],
+): { id: BuildMenuCategoryId; label: string; items: BuildingDef[] }[] {
+  const granted = new Set(grantedDesigns)
+  const placeable = defs.filter((d) => !d.fixed && (!d.designReward || granted.has(d.id)))
   return BUILD_MENU_CATEGORIES.map(({ id, label }) => ({ id, label, items: placeable.filter((d) => buildMenuCategoryOf(d) === id) }))
+}
+
+/** Reward building ids granted so far: Blueprint designs plus claimed decorative buildings (Req 14.9). */
+export function grantedDesignBuildings(body: {
+  unlockedDesigns: readonly string[]
+  track: readonly { claimed: boolean; kind: string; buildingId?: string }[]
+}): string[] {
+  const ids = new Set(body.unlockedDesigns)
+  for (const t of body.track) if (t.claimed && t.kind === "decoration" && t.buildingId) ids.add(t.buildingId)
+  return [...ids]
 }
 
 /** Build_Menu category that fixes a Complaint (Req 8.6). */
@@ -121,16 +138,69 @@ export interface SpecializationGroupState {
   /** Current Population, shown while locked. */
   population: number
   items: BuildingDef[]
+  /** Owned buildings of this Specialization (Req 11.6). */
+  owned: number
+  /** Summed bonus of owned, completed buildings, per bonus type (Req 11.6). */
+  totalBonus: Partial<Record<SpecializationBonusType, number>>
+  /** Worship sub-categories (Req 11.2); empty for other Specializations. */
+  subGroups: { id: string; name: string; icon?: string; items: BuildingDef[] }[]
 }
 
-export function specializationGroups(city: Pick<CityState, "population">): SpecializationGroupState[] {
-  return Object.values(SPECIALIZATIONS).map((spec) => ({
-    spec,
-    locked: !isSpecializationUnlocked(city.population, spec),
-    threshold: spec.unlockPopulation,
-    population: Math.floor(city.population),
-    items: spec.buildings.map((b) => BUILDING_BY_ID.get(b.id)).filter((d): d is BuildingDef => d !== undefined),
-  }))
+const BONUS_LABEL: Record<SpecializationBonusType, string> = {
+  happiness: "happiness",
+  taxMultiplier: "income",
+  populationCapacity: "capacity",
+}
+
+/** Readable total-bonus text, e.g. "+6 happiness, +0.04 income". */
+export function formatTotalBonus(total: Partial<Record<SpecializationBonusType, number>>): string {
+  const parts = (Object.keys(total) as SpecializationBonusType[])
+    .filter((k) => (total[k] ?? 0) !== 0)
+    .map((k) => `+${Math.round((total[k] ?? 0) * 100) / 100} ${BONUS_LABEL[k]}`)
+  return parts.length ? parts.join(", ") : "none yet"
+}
+
+/** One-line bonus and radius text for a Specialization building. */
+export function specializationBuildingInfo(buildingId: string): string | null {
+  const found = specializationFor(buildingId)
+  if (!found) return null
+  const { def } = found
+  const bonus = `+${def.bonusValue} ${BONUS_LABEL[def.bonusType]}`
+  return def.radius > 0 ? `${bonus} · radius ${def.radius}` : bonus
+}
+
+export function specializationGroups(
+  city: Pick<CityState, "population"> & { buildings?: readonly Pick<Building, "type" | "status">[] },
+): SpecializationGroupState[] {
+  return Object.values(SPECIALIZATIONS).map((spec) => {
+    const items = spec.buildings.map((b) => BUILDING_BY_ID.get(b.id)).filter((d): d is BuildingDef => d !== undefined)
+    const ownedBuildings = (city.buildings ?? []).filter((b) => spec.buildings.some((d) => d.id === b.type))
+    const totalBonus: Partial<Record<SpecializationBonusType, number>> = {}
+    for (const b of ownedBuildings) {
+      if (b.status !== "active") continue
+      const def = spec.buildings.find((d) => d.id === b.type)
+      if (def) totalBonus[def.bonusType] = (totalBonus[def.bonusType] ?? 0) + def.bonusValue
+    }
+    const subGroups =
+      spec.id === "worship"
+        ? WORSHIP_CATEGORIES.map((c) => ({
+            id: c.id,
+            name: c.name,
+            icon: c.icon,
+            items: items.filter((d) => spec.buildings.find((s) => s.id === d.id)?.worshipCategory === c.id),
+          }))
+        : []
+    return {
+      spec,
+      locked: !isSpecializationUnlocked(city.population, spec),
+      threshold: spec.unlockPopulation,
+      population: Math.floor(city.population),
+      items,
+      owned: ownedBuildings.length,
+      totalBonus,
+      subGroups,
+    }
+  })
 }
 
 // ---------------------------------------------------------------------------

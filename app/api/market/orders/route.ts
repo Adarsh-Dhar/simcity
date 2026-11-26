@@ -15,6 +15,7 @@ const PlaceSchema = z
     quantity: z.number(),
     unitPrice: z.number(),
     listingId: z.uuid().optional(),
+    idempotencyKey: z.string().min(1).max(64).optional(),
   })
   .strict()
 

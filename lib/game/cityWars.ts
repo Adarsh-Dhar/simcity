@@ -8,32 +8,191 @@
  * database rows; Properties 27 and 28 exercise these functions directly.
  */
 
-export const CITY_WARS_CONFIG = {
-  /** Matched Clubs' member counts differ by at most this many (30.1). */
-  maxMemberDifference: 5,
-  roundDurationMs: 24 * 3_600_000,
-  /** Matchmaking runs once per window of this length (Server_Time aligned). */
-  matchmakingPeriodMs: 3_600_000,
-  participationReward: 200,
-  winnerReward: 500,
-  /** Retries after the first failed grant (30.8). */
-  maxRetries: 3,
-  retryIntervalMs: 10_000,
-} as const
+import type { CityState } from "./types"
 
-/** Points per qualifying Action kind. Kinds not listed do not qualify (30.3). */
-export const CITY_WARS_POINTS: Readonly<Record<string, number>> = {
-  placeBuilding: 10,
-  upgradeBuilding: 15,
-  expandPlot: 25,
-  startProductionJob: 5,
-  startFactoryJob: 8,
-  startCraftJob: 8,
-  collectBuildingOutput: 3,
-}
+export { CITY_WARS_CONFIG, ATTACK_ACTIONS, DISASTER_CARDS } from "./tuning"
+export type { CombatCost, AttackActionDef, DisasterCardDef } from "./tuning"
+import { CITY_WARS_CONFIG, ATTACK_ACTIONS, DISASTER_CARDS } from "./tuning"
+
+const own = (o: object, k: string): boolean => Object.prototype.hasOwnProperty.call(o, k)
+
+/**
+ * Points per combat Action kind (Attack_Action, defence action, Disaster_Card
+ * ids). Every other kind, including building, upgrade and production Actions,
+ * scores 0 (7.2, 7.3).
+ */
+export const CITY_WARS_POINTS: Readonly<Record<string, number>> = Object.freeze({
+  ...Object.fromEntries(Object.values(ATTACK_ACTIONS).map((a) => [a.id, a.points])),
+  ...Object.fromEntries(Object.values(DISASTER_CARDS).map((c) => [c.id, c.points])),
+})
 
 export function pointsFor(actionKind: string): number {
-  return Object.prototype.hasOwnProperty.call(CITY_WARS_POINTS, actionKind) ? CITY_WARS_POINTS[actionKind] : 0
+  return own(CITY_WARS_POINTS, actionKind) ? CITY_WARS_POINTS[actionKind] : 0
+}
+
+// ---------------------------------------------------------------------------
+// Combat rules (7.4, 7.5, 7.8, 7.9, 7.10, 8.2, 8.5). Pure and deterministic.
+// ---------------------------------------------------------------------------
+export type CombatError =
+  | "unknown_action"
+  | "unknown_card"
+  | "cooldown"
+  | "unaffordable"
+  | "no_target"
+  | "not_owned"
+  | "not_damaged"
+  | "invalid_state"
+
+export type CombatResult<T> = ({ readonly ok: true } & T) | { readonly ok: false; readonly error: CombatError }
+
+/** Remaining cooldown in ms (0 when ready). `lastUsedAt` undefined means never used. */
+export function cooldownRemaining(actionId: string, lastUsedAt: number | undefined, now: number): number {
+  const def = own(ATTACK_ACTIONS, actionId) ? ATTACK_ACTIONS[actionId] : undefined
+  if (!def || lastUsedAt === undefined) return 0
+  return Math.max(0, lastUsedAt + def.cooldownMs - now)
+}
+
+/** Deducts an action's cost from the actor City (7.4). Does not check cooldown. */
+export function chargeAttackCost(actor: CityState, actionId: string): CombatResult<{ state: CityState }> {
+  if (!own(ATTACK_ACTIONS, actionId)) return { ok: false, error: "unknown_action" }
+  const { cost } = ATTACK_ACTIONS[actionId]
+  const s = cost.simoleons ?? 0
+  const c = cost.cityCash ?? 0
+  if (actor.simoleons < s || (actor.cityCash ?? 0) < c) return { ok: false, error: "unaffordable" }
+  return { ok: true, state: { ...actor, simoleons: actor.simoleons - s, cityCash: (actor.cityCash ?? 0) - c } }
+}
+
+/** Points an incoming attack is worth after the target's defence (7.8). */
+export function pointsAfterDefence(points: number, defenceActive: boolean): number {
+  if (!defenceActive) return points
+  return Math.floor((points * (100 - CITY_WARS_CONFIG.defenceReductionPercent)) / 100)
+}
+
+function hashSeed(seed: string | number): number {
+  const s = String(seed)
+  let h = 2166136261
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return h >>> 0
+}
+
+function rngFor(seed: string | number): () => number {
+  let a = hashSeed(seed)
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+export interface AttackOutcome {
+  /** Target City after damage. */
+  readonly state: CityState
+  /** Points added to the actor's Club score, after defence reduction. */
+  readonly points: number
+  /** Ids of the damaged buildings, in hit order. */
+  readonly damaged: readonly string[]
+}
+
+/**
+ * Applies an "attack" Attack_Action to the target City. Deterministic in
+ * (target state, action, seed): victims are chosen by a seeded shuffle of the
+ * target's non-road buildings sorted by id. Defence actions are not applied
+ * here (they have no target damage); use `defenceEndsAt`.
+ */
+export function applyAttackAction(
+  target: CityState,
+  actionId: string,
+  seed: string | number,
+  defenceActive = false,
+): CombatResult<AttackOutcome> {
+  if (!own(ATTACK_ACTIONS, actionId)) return { ok: false, error: "unknown_action" }
+  const def = ATTACK_ACTIONS[actionId]
+  if (def.kind !== "attack") return { ok: false, error: "invalid_state" }
+  const pool = target.buildings
+    .filter((b) => b.type !== "road" && b.status === "active")
+    .map((b) => b.id)
+    .sort()
+  if (pool.length === 0) return { ok: false, error: "no_target" }
+  const rand = rngFor(seed)
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  const damaged = pool.slice(0, Math.min(def.hits, pool.length))
+  const map: Record<string, number> = { ...(target.damagedBuildings ?? {}) }
+  for (const id of damaged) map[id] = Math.min(CITY_WARS_CONFIG.maxBuildingDamage, (map[id] ?? 0) + def.damage)
+  return {
+    ok: true,
+    state: { ...target, damagedBuildings: map },
+    points: pointsAfterDefence(def.points, defenceActive),
+    damaged,
+  }
+}
+
+/** When a defence action used at `now` stops protecting; undefined for non-defence ids. */
+export function defenceEndsAt(actionId: string, now: number): number | undefined {
+  if (!own(ATTACK_ACTIONS, actionId)) return undefined
+  const def = ATTACK_ACTIONS[actionId]
+  return def.kind === "defence" ? now + def.durationMs : undefined
+}
+
+export const isDefenceActive = (endsAt: number | undefined, now: number): boolean => endsAt !== undefined && now < endsAt
+
+/** Simoleons to repair `damage` points on one building (7.9). */
+export function repairCost(damage: number): number {
+  return Math.max(0, Math.ceil(damage)) * CITY_WARS_CONFIG.repairCostPerDamagePoint
+}
+
+/** Repairs one damaged building for its cost. */
+export function repairBuilding(city: CityState, buildingId: string): CombatResult<{ state: CityState; cost: number }> {
+  const damage = city.damagedBuildings?.[buildingId]
+  if (!damage || damage <= 0) return { ok: false, error: "not_damaged" }
+  const cost = repairCost(damage)
+  if (city.simoleons < cost) return { ok: false, error: "unaffordable" }
+  const { [buildingId]: _removed, ...rest } = city.damagedBuildings ?? {}
+  return { ok: true, cost, state: { ...city, simoleons: city.simoleons - cost, damagedBuildings: rest } }
+}
+
+export interface DisasterEffect {
+  readonly cardId: string
+  readonly startedAt: number
+  readonly endsAt: number
+  readonly productionMultiplier: number
+  readonly incomeMultiplier: number
+}
+
+/**
+ * Plays a Disaster_Card owned `owned` times: the caller consumes one copy on
+ * success (8.2, 8.3). The effect lasts the card's duration from `now`.
+ */
+export function applyDisasterCard(cardId: string, owned: number, now: number): CombatResult<{ effect: DisasterEffect; points: number; remaining: number }> {
+  if (!own(DISASTER_CARDS, cardId)) return { ok: false, error: "unknown_card" }
+  if (!(owned >= 1)) return { ok: false, error: "not_owned" }
+  const c = DISASTER_CARDS[cardId]
+  return {
+    ok: true,
+    points: c.points,
+    remaining: owned - 1,
+    effect: { cardId, startedAt: now, endsAt: now + c.durationMs, productionMultiplier: c.productionMultiplier, incomeMultiplier: c.incomeMultiplier },
+  }
+}
+
+/** Combined multipliers from effects active at `now`; 1/1 once all have ended (8.5). */
+export function activeDisasterMultipliers(effects: readonly DisasterEffect[], now: number): { production: number; income: number } {
+  let production = 1
+  let income = 1
+  for (const e of effects) {
+    if (now >= e.startedAt && now < e.endsAt) {
+      production *= e.productionMultiplier
+      income *= e.incomeMultiplier
+    }
+  }
+  return { production, income }
 }
 
 // ---------------------------------------------------------------------------
@@ -152,7 +311,7 @@ export function decideOutcome(r: Pick<WarRound, "clubA" | "clubB" | "clubScores"
   return a > b ? { kind: "win", winner: r.clubA, loser: r.clubB } : { kind: "win", winner: r.clubB, loser: r.clubA }
 }
 
-export type RewardType = "participation" | "winner"
+export type RewardType = "participation" | "winner" | "monster"
 export interface RewardGrant {
   readonly accountId: string
   readonly type: RewardType
@@ -209,4 +368,110 @@ export function nextRetry(
   // First attempt plus `maxRetries` retries.
   if (failures > CITY_WARS_CONFIG.maxRetries) return { status: "failed", attempts: failures }
   return { status: "pending", attempts: failures, nextAttemptAt: now + CITY_WARS_CONFIG.retryIntervalMs }
+}
+
+// ---------------------------------------------------------------------------
+// Monster_Trouble (9.1-9.5, 9.7). Pure and deterministic.
+// ---------------------------------------------------------------------------
+export type MonsterStatus = "alive" | "defeated" | "undefeated"
+
+export interface MonsterState {
+  readonly maxHealth: number
+  readonly health: number
+  readonly status: MonsterStatus
+  /** Damage dealt per Account (full action damage, even when it overkills). */
+  readonly contributions: Readonly<Record<string, number>>
+}
+
+/** The one monster of a round, at full configured health (9.1). */
+export function spawnMonster(maxHealth: number = CITY_WARS_CONFIG.monsterHealth): MonsterState {
+  return { maxHealth, health: maxHealth, status: "alive", contributions: {} }
+}
+
+/** Damage a defence action deals to the monster; 0 for attacks and unknown ids. */
+export function monsterDamageOf(actionId: string): number {
+  if (!own(ATTACK_ACTIONS, actionId)) return 0
+  const def = ATTACK_ACTIONS[actionId]
+  return def.kind === "defence" ? (def.monsterDamage ?? 0) : 0
+}
+
+/**
+ * Applies `damage` by `accountId` (9.2). Health drops by `damage` and floors at
+ * 0; the contribution grows by `damage`. Reaching 0 marks the monster defeated.
+ * A monster that is not alive, or non-positive damage, returns the same state.
+ */
+export function applyMonsterDamage(m: MonsterState, accountId: string, damage: number): MonsterState {
+  if (m.status !== "alive" || !(damage > 0)) return m
+  const dealt = Math.floor(damage)
+  if (dealt <= 0) return m
+  const health = Math.max(0, m.health - dealt)
+  return {
+    ...m,
+    health,
+    status: health === 0 ? "defeated" : "alive",
+    contributions: { ...m.contributions, [accountId]: (m.contributions[accountId] ?? 0) + dealt },
+  }
+}
+
+/** Round close: an alive monster becomes undefeated (9.5). Other states are unchanged. */
+export function closeMonsterRound(m: MonsterState): MonsterState {
+  return m.status === "alive" ? { ...m, status: "undefeated" } : m
+}
+
+/**
+ * Victory rewards when the monster is defeated (9.4): each contributor receives
+ * floor(pool * share of total damage). Nothing unless the monster is defeated,
+ * so an undefeated monster yields no victory reward (9.5). Sorted by account id.
+ */
+export function planMonsterRewards(
+  m: Pick<MonsterState, "status" | "contributions">,
+  pool: number = CITY_WARS_CONFIG.monsterVictoryPool,
+): { accountId: string; simoleons: number }[] {
+  if (m.status !== "defeated") return []
+  const ids = Object.keys(m.contributions).sort()
+  const total = ids.reduce((s, id) => s + m.contributions[id], 0)
+  if (!(total > 0)) return []
+  return ids
+    .map((accountId) => ({ accountId, simoleons: Math.floor((pool * m.contributions[accountId]) / total) }))
+    .filter((r) => r.simoleons > 0)
+}
+
+/** Number of strikes due since `lastAttackAt`, capped per sweep (9.3). */
+export function monsterStrikesDue(lastAttackAt: number, now: number): number {
+  const due = Math.floor((now - lastAttackAt) / CITY_WARS_CONFIG.monsterAttackIntervalMs)
+  return Math.max(0, Math.min(due, CITY_WARS_CONFIG.monsterMaxStrikesPerSweep))
+}
+
+/** Picks one participating City uniformly at random, deterministic in (seed, ids). */
+export function pickMonsterTarget<T extends string>(participants: readonly T[], seed: string | number): T | undefined {
+  if (participants.length === 0) return undefined
+  const sorted = [...participants].sort()
+  return sorted[Math.floor(rngFor(seed)() * sorted.length)]
+}
+
+/** The monster's damage effect on one City: one random active non-road building gains damage. */
+export function applyMonsterStrike(target: CityState, seed: string | number): CombatResult<{ state: CityState; damaged: string }> {
+  const pool = target.buildings
+    .filter((b) => b.type !== "road" && b.status === "active")
+    .map((b) => b.id)
+    .sort()
+  if (pool.length === 0) return { ok: false, error: "no_target" }
+  const id = pool[Math.floor(rngFor(seed)() * pool.length)]
+  const map: Record<string, number> = { ...(target.damagedBuildings ?? {}) }
+  map[id] = Math.min(CITY_WARS_CONFIG.maxBuildingDamage, (map[id] ?? 0) + CITY_WARS_CONFIG.monsterStrikeDamage)
+  return { ok: true, state: { ...target, damagedBuildings: map }, damaged: id }
+}
+
+/** Why a Club may not enter matchmaking (6.5, 6.6). */
+export type MatchmakingRejection = "too_few_members" | "already_in_round"
+
+/** Eligibility gate for a matchmaking request: the member minimum and one active round per Club. */
+export function matchmakingEligibility(
+  memberCount: number,
+  inActiveRound: boolean,
+  minMembers: number = CITY_WARS_CONFIG.minMembers,
+): { ok: true } | { ok: false; reason: MatchmakingRejection } {
+  if (inActiveRound) return { ok: false, reason: "already_in_round" }
+  if (memberCount < minMembers) return { ok: false, reason: "too_few_members" }
+  return { ok: true }
 }

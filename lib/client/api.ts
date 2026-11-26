@@ -1,5 +1,9 @@
+import { ATTACK_ACTIONS, type DisasterEffect } from "../game/cityWars"
+import type { CargoShipState, Crate } from "../game/port"
+import type { PassReward } from "../game/config"
 import type { CityState, GameEvent } from "../game/types"
 import type { CityActionSchema } from "../server/cityActions"
+import type { DesignChallengeBody } from "../server/designChallenges"
 import { ERROR_CODES } from "../shared/errorCodes"
 import type { z } from "zod"
 import { CONNECTION_LOST_ACTION_MESSAGE, getConnectionMonitor, type ConnectionMonitor } from "./connection"
@@ -80,6 +84,38 @@ export interface MarketOrderRequest {
   unitPrice: number
   /** Global_Trade_HQ purchase of this Sell_Listing. */
   listingId?: string
+  /** Unique per submit (1 to 64 characters). */
+  idempotencyKey?: string
+}
+
+export interface OrderBookLevelView {
+  unitPrice: number
+  quantity: number
+  orders: number
+  /** Time of the oldest order at this price, when the Server reports it. */
+  oldestCreatedAt?: number
+}
+export interface OrderBookResult {
+  ok: true
+  book: { itemId: string; regionId: string; buys: OrderBookLevelView[]; sells: OrderBookLevelView[] }
+  serverTime?: number
+}
+export interface TradeHistoryEntryView {
+  kind: "execution" | "contract"
+  id: string
+  serverTime: number
+  itemId?: string
+  quantity?: number
+  unitPrice?: number
+  side?: "buy" | "sell"
+  counterpartyAccountId?: string
+  counterpartyName?: string
+  status?: string
+}
+export interface TradeHistoryResult {
+  ok: true
+  entries: TradeHistoryEntryView[]
+  hasMore: boolean
 }
 
 export interface MarketOrderView {
@@ -146,6 +182,43 @@ export interface VisitSnapshotView {
   buildings: VisitBuildingView[]
 }
 // --- end Visits types ---
+// --- Contracts types (Req 2) ---
+export type ContractStatusView = "pending" | "completed" | "cancelled" | "declined" | "expired"
+export interface ContractSideView {
+  items: Record<string, number>
+  simoleons: number
+}
+export interface ContractView {
+  id: string
+  proposerAccountId: string
+  recipientAccountId: string
+  offered: ContractSideView
+  requested: ContractSideView
+  status: ContractStatusView
+  createdAt: number
+  expiresAt: number
+  /** Usernames of the parties (Req 3.4). */
+  proposerUsername: string
+  recipientUsername: string
+}
+export interface ContractProposalInput {
+  recipientAccountId: string
+  offered?: { items?: Record<string, number>; simoleons?: number }
+  requested?: { items?: Record<string, number>; simoleons?: number }
+  expiresAt: number
+}
+export interface ContractMutationSuccess {
+  ok: true
+  contract: ContractView
+  city: CityState
+  cityVersion: number
+  serverTime: number
+}
+/** Success or a failure whose `error` is a Server rejection code, or CLIENT_ERRORS.actionFailed when the Server could not be reached after retries. */
+export type ContractMutationResult = ContractMutationSuccess | ApiFailure
+/** Maximum automatic retries of a Contract mutation (Req 2.5). */
+export const CONTRACT_MAX_RETRIES = 2
+// --- end Contracts types ---
 // --- Region_Map types (Req 19.3) ---
 export interface RegionMapEntryView {
   cityId: string
@@ -217,9 +290,21 @@ export interface SatelliteView {
   version: number
   city: CityState
 }
+/** Unlock state of a Themed_Region: condition, required threshold and current progress (Req 10.6). */
+export interface RegionUnlockView {
+  themeId: string
+  unlocked: boolean
+  condition: "capital_level" | "total_population"
+  required: number
+  progress: number
+}
 export interface SatelliteLoaded {
   ok: true
   satellite: SatelliteView | null
+  /** Every Satellite_City the Account owns (one per Themed_Region). */
+  satellites: SatelliteView[]
+  /** Unlock status of each Themed_Region. */
+  regions: RegionUnlockView[]
   themes: SatelliteThemeView[]
   serverTime: number
 }
@@ -306,12 +391,144 @@ export interface CityWarData {
   ownClubId: string
   ownScore: number
   members: { accountId: string; username: string; clubId: string; points: number }[]
+  /** Members of the rival Club: the attack targets. */
+  rivals: { accountId: string; username: string; clubId: string }[]
   rewards: { type: string; simoleons: number; status: "pending" | "granted" | "failed"; attempts: number }[]
 }
+/** One Attack_Action or defence action from the shared catalogue (Req 7.1). */
+export interface AttackActionView {
+  id: string
+  name: string
+  kind: "attack" | "defence"
+  cost: { simoleons?: number; cityCash?: number }
+  points: number
+  cooldownMs: number
+}
+/** Monster_Trouble state returned with a combat result (Req 9). */
+export interface WarMonsterView {
+  maxHealth: number
+  health: number
+  status: string
+  contributions: { accountId: string; username: string; damage: number }[]
+}
+export interface CombatSuccessView {
+  ok: true
+  city: CityState
+  cityVersion: number
+  serverTime: number
+  /** Points added to the actor's Club (0 for repair). */
+  points: number
+  damaged?: string[]
+  effect?: DisasterEffect
+  repaired?: { buildingId: string; cost: number }
+  monster?: WarMonsterView
+}
+/** Success or a failure whose `error` is a Server rejection code, or CLIENT_ERRORS.actionFailed when the Server could not be reached after retries. */
+export type CombatResultView = CombatSuccessView | ApiFailure
+export type AttackResult = CombatResultView
+export type DisasterPlayResult = CombatResultView
 // --- end Phase E types ---
+// --- Port types (Req 13) ---
+export type CargoCrateView = Crate
+export type CargoShipView = CargoShipState
+export interface PortViewData {
+  ship: CargoShipView | null
+  /** When the next ship arrives; null while a ship is active. */
+  nextArrivalAt: number | null
+  /** City_Cash cost to skip the wait; null while a ship is active. */
+  skipCost: number | null
+}
+export interface PortSuccess {
+  ok: true
+  port: PortViewData
+  city: CityState
+  cityVersion: number
+  serverTime: number
+}
+/** Success or a failure. `fields` carries the missing quantity per item on `insufficient_input` (Req 13.5). */
+export type PortResult = PortSuccess | ApiFailure
+// --- end Port types ---
+// --- Design_Challenge types (Req 14) ---
+export type DesignChallengeData = DesignChallengeBody
+export type DesignChallengeResult = { ok: true; challenge: DesignChallengeData } | ApiFailure
+// --- end Design_Challenge types ---
+// --- Mayor's Pass and Premium_Store types (Req 15, 16, 17) ---
+export type PassTrackKey = "free" | "premium" | "premium_plus"
+export type PassTierState = "locked" | "claimable" | "claimed" | string
+export interface PassTierView {
+  tier: number
+  threshold: number
+  reward: PassReward | null
+  state: PassTierState
+}
+export interface MayorsPassView {
+  simulated: true
+  season: { id: string; startsAt: number; endsAt: number; ended: boolean; tiers: number }
+  points: number
+  currentTier: number
+  premiumUnlocked: boolean
+  premiumPlusUnlocked: boolean
+  price: Record<string, number>
+  tracks: Record<PassTrackKey, { unlocked: boolean; tiers: PassTierView[] }>
+  owned: { seasonalBuildings: string[]; decorations: string[] }
+}
+export interface StoreCatalogueItem {
+  id: string
+  name: string
+  section: string
+  currency: string
+  price: number
+  priceResource: string
+  regionId?: string
+  specialItems?: Record<string, number>
+  passTrack?: "premium" | "premium_plus"
+  simulated: true
+}
+export interface StoreRegionView {
+  regionId: string
+  currency: string
+  balance: number
+  remainingToday: number
+}
+export interface StoreView {
+  simulated: true
+  items: StoreCatalogueItem[]
+  exchange: { simoleonsPerUnit: number; dailyLimit: number; regions: StoreRegionView[] }
+  storage: { used: number; maxUses: number; amountPerUse: number; capacity: number }
+  specialItems: Record<string, number>
+}
+/** Successful store or pass response. The held City is adopted before this is returned. `extra` holds route-specific fields. */
+export type StoreMutationResult =
+  | ({ ok: true; city: CityState; cityVersion: number; serverTime: number } & Record<string, unknown>)
+  | ApiFailure
+export type MayorsPassResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; pass: MayorsPassView } & Record<string, unknown>) | ApiFailure
+export type StoreReadResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number } & StoreView) | ApiFailure
+// --- end Mayor's Pass and Premium_Store types ---
 export interface OkResponse {
   ok: true
   [key: string]: unknown
+}
+
+/** One Account matched by GET /api/friends/search (Req 4.2). */
+export interface AccountSearchResult {
+  accountId: string
+  username: string
+  level: number
+}
+export interface FriendEntryView {
+  accountId: string
+  username: string
+  since: string
+  cityId: string | null
+  level: number
+  population: number
+  lastActiveAt: string | null
+}
+/** GET /api/friends body: Friends plus incoming and outgoing pending requests. */
+export interface FriendListView {
+  friends: FriendEntryView[]
+  incoming: FriendEntryView[]
+  outgoing: FriendEntryView[]
 }
 
 export interface Timers {
@@ -362,6 +579,22 @@ export interface ApiClient {
   listRegionListings(): Promise<{ ok: true; listings: RegionListingView[] } | ApiFailure>
   /** GET /api/market/stats/:itemId: Price_Statistics and the 7-day daily series. */
   getMarketStats(itemId: string): Promise<MarketStatsResult | ApiFailure>
+  /** GET /api/market/orders/:itemId: the Order_Book (price levels) for the item. */
+  getOrderBook(itemId: string): Promise<OrderBookResult | ApiFailure>
+  /** GET /api/market/history?page=: the Account's trades, newest first (server pages of 50). */
+  getTradeHistory(page?: number): Promise<TradeHistoryResult | ApiFailure>
+  // --- Contracts (Req 2) ---
+  /** GET /api/contracts[?status=]: the Account's Contracts. */
+  listContracts(status?: ContractStatusView): Promise<{ ok: true; contracts: ContractView[] } | ApiFailure>
+  /** POST /api/contracts. One key per call, reused on at most 2 retries. Adopts the returned City on success only. */
+  createContract(input: ContractProposalInput, idempotencyKey?: string): Promise<ContractMutationResult>
+  /** POST /api/contracts/:id/accept. */
+  acceptContract(contractId: string, idempotencyKey?: string): Promise<ContractMutationResult>
+  /** POST /api/contracts/:id/decline. */
+  declineContract(contractId: string, idempotencyKey?: string): Promise<ContractMutationResult>
+  /** POST /api/contracts/:id/cancel. */
+  cancelContract(contractId: string, idempotencyKey?: string): Promise<ContractMutationResult>
+  // --- end Contracts ---
   // --- Region_Map (Req 19.3) ---
   /** GET /api/region: the Region_Map of the Player's Region. */
   getRegion(): Promise<{ ok: true; region: RegionMapView; serverTime: number } | ApiFailure>
@@ -372,9 +605,21 @@ export interface ApiClient {
   // --- end Leaderboards ---
   // --- Visits (Req 20) ---
   /** GET /api/visits/:cityId: read-only snapshot of a City. */
-  getVisit(cityId: string): Promise<{ ok: true; snapshot: VisitSnapshotView } | ApiFailure>
+  getVisit(cityId: string): Promise<{ ok: true; snapshot: VisitSnapshotView; listings: RegionListingView[] } | ApiFailure>
   /** POST /api/friends/gift: daily gift to a Friend; replaces the held City on success. */
   giftFriend(accountId: string): Promise<{ ok: true; reward: number } | ApiFailure>
+  /** GET /api/friends/search?q=: up to 20 Accounts by display name (Req 4.1). */
+  searchAccounts(query: string): Promise<{ ok: true; results: AccountSearchResult[] } | ApiFailure>
+  /** GET /api/friends: Friends and pending requests (Req 4.1). */
+  listFriends(): Promise<({ ok: true } & FriendListView) | ApiFailure>
+  /** POST /api/friends {action:"request"}. */
+  sendFriendRequest(target: { accountId?: string; username?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/friends {action:"accept"}. */
+  acceptFriendRequest(accountId: string): Promise<OkResponse | ApiFailure>
+  /** DELETE /api/friends: the server removes a pending request the same way as a link. */
+  rejectFriendRequest(accountId: string): Promise<OkResponse | ApiFailure>
+  /** DELETE /api/friends. */
+  removeFriend(accountId: string): Promise<OkResponse | ApiFailure>
   // --- end Visits ---
   // --- Regional projects and events (Req 22.7, 23.5) ---
   /** GET /api/region/projects: active Regional_Projects of the Region. */
@@ -390,7 +635,7 @@ export interface ApiClient {
   /** POST /api/city/satellite: founds the Satellite_City in a Themed_Region. */
   createSatellite(themeId: string): Promise<{ ok: true; satellite: SatelliteView; serverTime: number } | ApiFailure>
   /** POST /api/city/transfer: moves items between the City and its Satellite_City; replaces the held City on success or version_conflict. */
-  transferItems(direction: TransferDirection, items: Record<string, number>, idempotencyKey?: string): Promise<TransferResult | ApiFailure>
+  transferItems(direction: TransferDirection, items: Record<string, number>, idempotencyKey?: string, themeId?: string): Promise<TransferResult | ApiFailure>
   // --- end Satellite city and transfers ---
   // --- Competitions and Season track (Req 27.1, 27.9) ---
   /** GET /api/competitions: the current Design_Competition with ranked entries. */
@@ -419,7 +664,55 @@ export interface ApiClient {
   // --- City_Wars (Req 30.3) ---
   /** GET /api/city-wars: the Club's current or latest round. */
   getCityWar(): Promise<{ ok: true; war: CityWarData | null; serverTime: number } | ApiFailure>
+  /** POST /api/city-wars/matchmake: joins the matching pool; `war` is null while searching. */
+  matchmakeCityWar(): Promise<{ ok: true; war: CityWarData | null; searching: boolean; serverTime: number } | ApiFailure>
+  /** DELETE /api/city-wars/matchmake: leaves the matching pool. */
+  cancelCityWarMatchmaking(): Promise<OkResponse | ApiFailure>
+  /** The Attack_Action and defence action catalogue (shared game config; no request). */
+  listAttackActions(): Promise<{ ok: true; actions: AttackActionView[] } | ApiFailure>
+  /** POST /api/city-wars/attack. `targetAccountId` is required for attacks and omitted for defence actions. One key per call, reused on at most 2 retries. */
+  performAttack(targetAccountId: string | undefined, actionId: string, idempotencyKey?: string): Promise<AttackResult>
+  /** POST /api/city-wars/disaster: plays an owned Disaster_Card on a rival member. */
+  playDisasterCard(cardId: string, targetAccountId: string, idempotencyKey?: string): Promise<DisasterPlayResult>
+  /** POST /api/city-wars/repair: repairs one damaged building of the own City. */
+  repairDamage(buildingId: string, idempotencyKey?: string): Promise<CombatResultView>
+  /** POST /api/city-wars/monster/attack: defence action against the round's monster. */
+  attackMonster(actionId: string, idempotencyKey?: string): Promise<CombatResultView>
   // --- end City_Wars ---
+  // --- Port (Req 13) ---
+  /** GET /api/port: the Port settled to Server_Time. Adopts the returned City and version, since settling can change them. */
+  getPort(): Promise<PortResult>
+  /** POST /api/port/load: loads one Crate. One key per call, reused on at most 2 retries. On `insufficient_input`, `fields` maps item id to missing quantity. */
+  loadCrate(crateId: string, idempotencyKey?: string): Promise<PortResult>
+  /** POST /api/port/skip: pays City_Cash to skip the wait for the next Cargo_Ship. */
+  skipCargoShipWait(idempotencyKey?: string): Promise<PortResult>
+  // --- end Port ---
+  // --- Design_Challenge (Req 14) ---
+  /** GET /api/design-challenges: the current challenge with objective progress, reward track, Leagues and unlocked Blueprint designs. */
+  getDesignChallenge(): Promise<DesignChallengeResult>
+  /** POST /api/design-challenges/claim: claims one reward-track entry. One key per call, reused on at most 2 retries. */
+  claimChallengeReward(rewardId: string, idempotencyKey?: string): Promise<DesignChallengeResult>
+  // --- end Design_Challenge ---
+  // --- Mayor's Pass and Premium_Store (Req 15, 16, 17). Every mutation uses one key per call, reused on at most 2 retries. ---
+  /** GET /api/mayors-pass. */
+  getMayorsPass(): Promise<MayorsPassResult>
+  /** POST /api/mayors-pass/claim. */
+  claimPassTier(track: PassTrackKey, tier: number, seasonId?: string, idempotencyKey?: string): Promise<MayorsPassResult>
+  /** POST /api/mayors-pass/purchase (Simulated). */
+  purchasePassTrack(track: "premium" | "premium_plus", idempotencyKey?: string): Promise<MayorsPassResult>
+  /** GET /api/store. */
+  getStore(): Promise<StoreReadResult>
+  /** POST /api/store/purchase (Simulated). */
+  purchaseStoreItem(itemId: string, idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/store/exchange. */
+  exchangeRegionalCurrency(regionId: string, amount: number, idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/store/keys: spends one key; the result carries `reward`. */
+  openKey(tier: "golden_key" | "platinum_key", idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/store/storage-expansion. */
+  useStorageExpansion(idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/store/land-expansion. */
+  useLandExpansion(plotId: string, idempotencyKey?: string): Promise<StoreMutationResult>
+  // --- end Mayor's Pass and Premium_Store ---
   getCity(): CityState | null
   getCityVersion(): number | null
   /** Sets the held City (for example after a restore handler loads it). */
@@ -565,6 +858,247 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     return f
   }
 
+  /**
+   * Contract mutation: the key is chosen once and sent unchanged on every attempt.
+   * Network errors and 503 database_unavailable are retried up to CONTRACT_MAX_RETRIES
+   * times; if all attempts fail the result is CLIENT_ERRORS.actionFailed and the held
+   * City is untouched. Every other Server response is final.
+   */
+  async function contractMutation(url: string, extra: Json, idempotencyKey: string | undefined): Promise<ContractMutationResult> {
+    if (!connection.isOnline()) {
+      return { ok: false, error: CLIENT_ERRORS.connectionLost, message: CONNECTION_LOST_ACTION_MESSAGE }
+    }
+    const body = { ...extra, idempotencyKey: idempotencyKey ?? newKey() }
+    let res: { status: number; json: Json | null; retryAfter?: number } | null = null
+    for (let attempt = 0; attempt <= CONTRACT_MAX_RETRIES; attempt++) {
+      if (attempt > 0) await sleep(retryDelay)
+      try {
+        res = await request("POST", url, body)
+      } catch {
+        res = null
+        continue
+      }
+      if (res.status === 503 && res.json?.error === ERROR_CODES.databaseUnavailable) {
+        res = null
+        continue
+      }
+      break
+    }
+    if (!res) {
+      connection.markLost()
+      return { ok: false, error: CLIENT_ERRORS.actionFailed, message: "The contract request failed because the server could not be reached." }
+    }
+    const j = res.json
+    if (j?.ok === true && j.contract && typeof j.contract === "object" && j.city && typeof j.cityVersion === "number") {
+      const serverTime = typeof j.serverTime === "number" ? j.serverTime : 0
+      adopt(j.city as CityState, j.cityVersion, serverTime || undefined)
+      return { ok: true, contract: j.contract as ContractView, city: j.city as CityState, cityVersion: j.cityVersion, serverTime }
+    }
+    const f = failure(res)
+    if (f.serverTime !== undefined) clock.sync(f.serverTime)
+    return f
+  }
+
+  /**
+   * City_Wars combat mutation: one key per call, sent unchanged on every attempt, with the
+   * same retry rules as Contracts. Adopts the returned City on success and on version_conflict.
+   */
+  async function combatMutation(url: string, extra: Json, idempotencyKey: string | undefined): Promise<CombatResultView> {
+    if (!connection.isOnline()) {
+      return { ok: false, error: CLIENT_ERRORS.connectionLost, message: CONNECTION_LOST_ACTION_MESSAGE }
+    }
+    if (cityVersion === null) return { ok: false, error: ERROR_CODES.notFound, message: "City not loaded" }
+    const body = { ...extra, cityVersion, idempotencyKey: idempotencyKey ?? newKey() }
+    let res: { status: number; json: Json | null; retryAfter?: number } | null = null
+    for (let attempt = 0; attempt <= CONTRACT_MAX_RETRIES; attempt++) {
+      if (attempt > 0) await sleep(retryDelay)
+      try {
+        res = await request("POST", url, body)
+      } catch {
+        res = null
+        continue
+      }
+      if (res.status === 503 && res.json?.error === ERROR_CODES.databaseUnavailable) {
+        res = null
+        continue
+      }
+      break
+    }
+    if (!res) {
+      connection.markLost()
+      return { ok: false, error: CLIENT_ERRORS.actionFailed, message: "The City Wars request failed because the server could not be reached." }
+    }
+    const j = res.json
+    if (j?.ok === true && j.city && typeof j.cityVersion === "number") {
+      const serverTime = typeof j.serverTime === "number" ? j.serverTime : 0
+      adopt(j.city as CityState, j.cityVersion, serverTime || undefined)
+      const { ok: _ok, ...rest } = j
+      return { ...rest, ok: true, city: j.city as CityState, cityVersion: j.cityVersion, serverTime, points: typeof j.points === "number" ? j.points : 0 } as CombatSuccessView
+    }
+    const f = failure(res)
+    if (f.error === ERROR_CODES.versionConflict && f.city && typeof f.cityVersion === "number") {
+      adopt(f.city, f.cityVersion, f.serverTime)
+    } else if (f.serverTime !== undefined) {
+      clock.sync(f.serverTime)
+    }
+    return f
+  }
+
+  function portSuccess(j: Json): PortSuccess | null {
+    if (j.ok === true && j.port && typeof j.port === "object" && j.city && typeof j.cityVersion === "number") {
+      const serverTime = typeof j.serverTime === "number" ? j.serverTime : 0
+      adopt(j.city as CityState, j.cityVersion, serverTime || undefined)
+      return { ok: true, port: j.port as PortViewData, city: j.city as CityState, cityVersion: j.cityVersion, serverTime }
+    }
+    return null
+  }
+
+  async function portRead(): Promise<PortResult> {
+    const r = await simple("GET", "/api/port")
+    if (isFailure(r)) return r
+    return (r.json && portSuccess(r.json)) || failure(r)
+  }
+
+  /** Port mutation: one key per call, sent unchanged on every attempt (same retry rules as combat). */
+  async function portMutation(url: string, extra: Json, idempotencyKey: string | undefined): Promise<PortResult> {
+    if (!connection.isOnline()) {
+      return { ok: false, error: CLIENT_ERRORS.connectionLost, message: CONNECTION_LOST_ACTION_MESSAGE }
+    }
+    if (cityVersion === null) return { ok: false, error: ERROR_CODES.notFound, message: "City not loaded" }
+    const body = { ...extra, cityVersion, idempotencyKey: idempotencyKey ?? newKey() }
+    let res: { status: number; json: Json | null; retryAfter?: number } | null = null
+    for (let attempt = 0; attempt <= CONTRACT_MAX_RETRIES; attempt++) {
+      if (attempt > 0) await sleep(retryDelay)
+      try {
+        res = await request("POST", url, body)
+      } catch {
+        res = null
+        continue
+      }
+      if (res.status === 503 && res.json?.error === ERROR_CODES.databaseUnavailable) {
+        res = null
+        continue
+      }
+      break
+    }
+    if (!res) {
+      connection.markLost()
+      return { ok: false, error: CLIENT_ERRORS.actionFailed, message: "The Port request failed because the server could not be reached." }
+    }
+    const ok = res.json && portSuccess(res.json)
+    if (ok) return ok
+    const f = failure(res)
+    if (f.error === ERROR_CODES.versionConflict && f.city && typeof f.cityVersion === "number") {
+      adopt(f.city, f.cityVersion, f.serverTime)
+    } else if (f.serverTime !== undefined) {
+      clock.sync(f.serverTime)
+    }
+    return f
+  }
+
+  function designChallengeOf(j: Json | null): DesignChallengeData | null {
+    if (j?.ok === true && j.challenge && typeof j.challenge === "object" && typeof j.designCurrency === "number") {
+      const { ok: _ok, ...body } = j
+      return body as unknown as DesignChallengeData
+    }
+    return null
+  }
+
+  async function designChallengeRead(): Promise<DesignChallengeResult> {
+    const r = await simple("GET", "/api/design-challenges")
+    if (isFailure(r)) return r
+    const body = designChallengeOf(r.json)
+    if (body) {
+      clock.sync(body.serverTime)
+      return { ok: true, challenge: body }
+    }
+    return failure(r)
+  }
+
+  /** Claim mutation: one key per call, sent unchanged on every attempt (same retry rules as Contracts). */
+  async function designChallengeClaim(rewardId: string, idempotencyKey: string | undefined): Promise<DesignChallengeResult> {
+    if (!connection.isOnline()) {
+      return { ok: false, error: CLIENT_ERRORS.connectionLost, message: CONNECTION_LOST_ACTION_MESSAGE }
+    }
+    const body = { rewardId, idempotencyKey: idempotencyKey ?? newKey() }
+    let res: { status: number; json: Json | null; retryAfter?: number } | null = null
+    for (let attempt = 0; attempt <= CONTRACT_MAX_RETRIES; attempt++) {
+      if (attempt > 0) await sleep(retryDelay)
+      try {
+        res = await request("POST", "/api/design-challenges/claim", body)
+      } catch {
+        res = null
+        continue
+      }
+      if (res.status === 503 && res.json?.error === ERROR_CODES.databaseUnavailable) {
+        res = null
+        continue
+      }
+      break
+    }
+    if (!res) {
+      connection.markLost()
+      return { ok: false, error: CLIENT_ERRORS.actionFailed, message: "The claim failed because the server could not be reached." }
+    }
+    const ok = designChallengeOf(res.json)
+    if (ok) return { ok: true, challenge: ok }
+    return failure(res)
+  }
+
+  /** Store/pass read: adopts the returned City. */
+  async function storeRead<T extends { ok: true; city: CityState; cityVersion: number; serverTime: number }>(url: string, field: "pass" | "items"): Promise<T | ApiFailure> {
+    const r = await simple("GET", url)
+    if (isFailure(r)) return r
+    const j = r.json
+    if (j?.ok === true && j.city && typeof j.cityVersion === "number" && j[field] !== undefined) {
+      const serverTime = typeof j.serverTime === "number" ? j.serverTime : 0
+      adopt(j.city as CityState, j.cityVersion, serverTime || undefined)
+      return j as unknown as T
+    }
+    return failure(r)
+  }
+
+  /** Store/pass mutation: one key per call, sent unchanged on every attempt (same retry rules as Port). Adopts the City on success and version_conflict. */
+  async function storeMutation(url: string, extra: Json, idempotencyKey: string | undefined): Promise<StoreMutationResult> {
+    if (!connection.isOnline()) {
+      return { ok: false, error: CLIENT_ERRORS.connectionLost, message: CONNECTION_LOST_ACTION_MESSAGE }
+    }
+    if (cityVersion === null) return { ok: false, error: ERROR_CODES.notFound, message: "City not loaded" }
+    const body = { ...extra, cityVersion, idempotencyKey: idempotencyKey ?? newKey() }
+    let res: { status: number; json: Json | null; retryAfter?: number } | null = null
+    for (let attempt = 0; attempt <= CONTRACT_MAX_RETRIES; attempt++) {
+      if (attempt > 0) await sleep(retryDelay)
+      try {
+        res = await request("POST", url, body)
+      } catch {
+        res = null
+        continue
+      }
+      if (res.status === 503 && res.json?.error === ERROR_CODES.databaseUnavailable) {
+        res = null
+        continue
+      }
+      break
+    }
+    if (!res) {
+      connection.markLost()
+      return { ok: false, error: CLIENT_ERRORS.actionFailed, message: "The request failed because the server could not be reached." }
+    }
+    const j = res.json
+    if (j?.ok === true && j.city && typeof j.cityVersion === "number") {
+      const serverTime = typeof j.serverTime === "number" ? j.serverTime : 0
+      adopt(j.city as CityState, j.cityVersion, serverTime || undefined)
+      return { ...j, ok: true, city: j.city as CityState, cityVersion: j.cityVersion, serverTime }
+    }
+    const f = failure(res)
+    if (f.error === ERROR_CODES.versionConflict && f.city && typeof f.cityVersion === "number") {
+      adopt(f.city, f.cityVersion, f.serverTime)
+    } else if (f.serverTime !== undefined) {
+      clock.sync(f.serverTime)
+    }
+    return f
+  }
+
   return {
     async loadCity() {
       const r = await simple("GET", "/api/city")
@@ -632,6 +1166,23 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       return failure(r)
     },
 
+    async getOrderBook(itemId) {
+      const r = await simple("GET", `/api/market/orders/${encodeURIComponent(itemId)}`)
+      if (isFailure(r)) return r
+      const b = r.json?.book as { buys?: unknown; sells?: unknown } | undefined
+      if (r.json?.ok === true && b && Array.isArray(b.buys) && Array.isArray(b.sells)) {
+        return { ok: true, book: r.json.book as OrderBookResult["book"], serverTime: typeof r.json.serverTime === "number" ? r.json.serverTime : undefined }
+      }
+      return failure(r)
+    },
+    async getTradeHistory(page = 0) {
+      const r = await simple("GET", `/api/market/history?page=${Math.max(0, Math.floor(page))}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.entries)) {
+        return { ok: true, entries: r.json.entries as TradeHistoryEntryView[], hasMore: r.json.hasMore === true }
+      }
+      return failure(r)
+    },
     async getMarketStats(itemId) {
       const r = await simple("GET", `/api/market/stats/${encodeURIComponent(itemId)}`)
       if (isFailure(r)) return r
@@ -647,6 +1198,18 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       }
       return failure(r)
     },
+    // --- Contracts (Req 2) ---
+    async listContracts(status) {
+      const r = await simple("GET", status ? `/api/contracts?status=${encodeURIComponent(status)}` : "/api/contracts")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.contracts)) return { ok: true, contracts: r.json.contracts as ContractView[] }
+      return failure(r)
+    },
+    createContract: (input, idempotencyKey) => contractMutation("/api/contracts", { ...input }, idempotencyKey),
+    acceptContract: (id, idempotencyKey) => contractMutation(`/api/contracts/${encodeURIComponent(id)}/accept`, {}, idempotencyKey),
+    declineContract: (id, idempotencyKey) => contractMutation(`/api/contracts/${encodeURIComponent(id)}/decline`, {}, idempotencyKey),
+    cancelContract: (id, idempotencyKey) => contractMutation(`/api/contracts/${encodeURIComponent(id)}/cancel`, {}, idempotencyKey),
+    // --- end Contracts ---
     // --- Region_Map (Req 19.3) ---
     async getRegion() {
       const r = await simple("GET", "/api/region")
@@ -681,7 +1244,8 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       const r = await simple("GET", `/api/visits/${encodeURIComponent(cityId)}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && r.json.snapshot && typeof r.json.snapshot === "object") {
-        return { ok: true, snapshot: r.json.snapshot as VisitSnapshotView }
+        const listings = Array.isArray(r.json.listings) ? (r.json.listings as RegionListingView[]) : []
+        return { ok: true, snapshot: r.json.snapshot as VisitSnapshotView, listings }
       }
       return failure(r)
     },
@@ -695,6 +1259,25 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       }
       return failure(r)
     },
+    async searchAccounts(q) {
+      const r = await simple("GET", `/api/friends/search?q=${encodeURIComponent(q)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.results)) return { ok: true, results: r.json.results as AccountSearchResult[] }
+      return failure(r)
+    },
+    async listFriends() {
+      const r = await simple("GET", "/api/friends")
+      if (isFailure(r)) return r
+      const j = r.json
+      if (j?.ok === true && Array.isArray(j.friends) && Array.isArray(j.incoming) && Array.isArray(j.outgoing)) {
+        return { ok: true, friends: j.friends as FriendEntryView[], incoming: j.incoming as FriendEntryView[], outgoing: j.outgoing as FriendEntryView[] }
+      }
+      return failure(r)
+    },
+    sendFriendRequest: (target) => generic("POST", "/api/friends", { action: "request", ...target }),
+    acceptFriendRequest: (accountId) => generic("POST", "/api/friends", { action: "accept", accountId }),
+    rejectFriendRequest: (accountId) => generic("DELETE", "/api/friends", { accountId }),
+    removeFriend: (accountId) => generic("DELETE", "/api/friends", { accountId }),
     // --- end Visits ---
     // --- Regional projects and events (Req 22.7, 23.5) ---
     async getRegionProjects() {
@@ -741,6 +1324,8 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
         return {
           ok: true,
           satellite: j.satellite && typeof j.satellite === "object" ? (j.satellite as SatelliteView) : null,
+          satellites: Array.isArray(j.satellites) ? (j.satellites as SatelliteView[]) : j.satellite && typeof j.satellite === "object" ? [j.satellite as SatelliteView] : [],
+          regions: Array.isArray(j.regions) ? (j.regions as RegionUnlockView[]) : [],
           themes: j.themes as SatelliteThemeView[],
           serverTime: typeof j.serverTime === "number" ? j.serverTime : 0,
         }
@@ -756,10 +1341,10 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       }
       return failure(r)
     },
-    async transferItems(direction, items, idempotencyKey) {
+    async transferItems(direction, items, idempotencyKey, themeId) {
       if (!connection.isOnline()) return { ok: false, error: CLIENT_ERRORS.connectionLost, message: CONNECTION_LOST_ACTION_MESSAGE }
       if (cityVersion === null) return { ok: false, error: ERROR_CODES.notFound, message: "City not loaded" }
-      const r = await simple("POST", "/api/city/transfer", { direction, items, cityVersion, idempotencyKey: idempotencyKey ?? newKey() })
+      const r = await simple("POST", "/api/city/transfer", { direction, items, ...(themeId ? { themeId } : {}), cityVersion, idempotencyKey: idempotencyKey ?? newKey() })
       if (isFailure(r)) return r
       const j = r.json
       if (j?.ok === true && j.city && j.satellite && typeof j.cityVersion === "number" && typeof j.satelliteVersion === "number") {
@@ -843,7 +1428,53 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       }
       return failure(r)
     },
+    async matchmakeCityWar() {
+      const r = await simple("POST", "/api/city-wars/matchmake", {})
+      if (isFailure(r)) return r
+      const j = r.json
+      if (j?.ok === true) {
+        return {
+          ok: true,
+          war: j.war && typeof j.war === "object" ? (j.war as CityWarData) : null,
+          searching: j.searching === true,
+          serverTime: typeof j.serverTime === "number" ? j.serverTime : 0,
+        }
+      }
+      return failure(r)
+    },
+    cancelCityWarMatchmaking: () => generic("DELETE", "/api/city-wars/matchmake"),
+    async listAttackActions() {
+      const actions = Object.values(ATTACK_ACTIONS).map((a) => ({ id: a.id, name: a.name, kind: a.kind, cost: { ...a.cost }, points: a.points, cooldownMs: a.cooldownMs }))
+      return { ok: true as const, actions }
+    },
+    performAttack: (targetAccountId, actionId, idempotencyKey) =>
+      combatMutation("/api/city-wars/attack", targetAccountId ? { actionId, targetAccountId } : { actionId }, idempotencyKey),
+    playDisasterCard: (cardId, targetAccountId, idempotencyKey) =>
+      combatMutation("/api/city-wars/disaster", { cardId, targetAccountId }, idempotencyKey),
+    repairDamage: (buildingId, idempotencyKey) => combatMutation("/api/city-wars/repair", { buildingId }, idempotencyKey),
+    attackMonster: (actionId, idempotencyKey) => combatMutation("/api/city-wars/monster/attack", { actionId }, idempotencyKey),
     // --- end City_Wars ---
+    // --- Port (Req 13) ---
+    getPort: () => portRead(),
+    loadCrate: (crateId, idempotencyKey) => portMutation("/api/port/load", { crateId }, idempotencyKey),
+    skipCargoShipWait: (idempotencyKey) => portMutation("/api/port/skip", {}, idempotencyKey),
+    // --- end Port ---
+    // --- Design_Challenge (Req 14) ---
+    getDesignChallenge: () => designChallengeRead(),
+    claimChallengeReward: (rewardId, idempotencyKey) => designChallengeClaim(rewardId, idempotencyKey),
+    // --- end Design_Challenge ---
+    // --- Mayor's Pass and Premium_Store ---
+    getMayorsPass: () => storeRead("/api/mayors-pass", "pass"),
+    claimPassTier: (track, tier, seasonId, idempotencyKey) =>
+      storeMutation("/api/mayors-pass/claim", seasonId ? { track, tier, seasonId } : { track, tier }, idempotencyKey) as Promise<MayorsPassResult>,
+    purchasePassTrack: (track, idempotencyKey) => storeMutation("/api/mayors-pass/purchase", { track }, idempotencyKey) as Promise<MayorsPassResult>,
+    getStore: () => storeRead("/api/store", "items"),
+    purchaseStoreItem: (itemId, idempotencyKey) => storeMutation("/api/store/purchase", { itemId }, idempotencyKey),
+    exchangeRegionalCurrency: (regionId, amount, idempotencyKey) => storeMutation("/api/store/exchange", { regionId, amount }, idempotencyKey),
+    openKey: (tier, idempotencyKey) => storeMutation("/api/store/keys", { tier }, idempotencyKey),
+    useStorageExpansion: (idempotencyKey) => storeMutation("/api/store/storage-expansion", {}, idempotencyKey),
+    useLandExpansion: (plotId, idempotencyKey) => storeMutation("/api/store/land-expansion", { plotId }, idempotencyKey),
+    // --- end Mayor's Pass and Premium_Store ---
     getCity: () => city,
     getCityVersion: () => cityVersion,
     setCity(c, v) {

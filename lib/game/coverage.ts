@@ -5,6 +5,9 @@
 // order so results never flicker between ticks.
 
 import {
+  ESSENTIAL_SERVICES,
+  UTILITY_ABANDONMENT_DELAY_SECONDS,
+  type EssentialServiceId,
   HOUSING_CAPACITY,
   HOUSING_UPGRADES,
   PEOPLE_PER_HOUSEHOLD,
@@ -53,14 +56,67 @@ export function zoneNetDemand(b: Building, def: BuildingDef, kind: NetKind): num
 export function unservedPenalty(cov: Coverage, id: string): { taxMultiplier: number; happiness: number } {
   let taxMultiplier = 1
   let happiness = 0
-  for (const kind of ["sewage", "garbage"] as const) {
-    const p = SERVICE_PENALTIES[kind]
-    if (p && cov.unserved[kind].includes(id)) {
+  // Police is excluded: the engine applies its penalty separately (SIMULATION.noPoliceHappinessPenalty).
+  for (const svc of ESSENTIAL_SERVICES) {
+    if (svc.id === "power" || svc.id === "water" || svc.id === "police") continue
+    const p = SERVICE_PENALTIES[svc.id]
+    if (p && cov.unserved[svc.net].includes(id)) {
       taxMultiplier *= p.taxMultiplier
       happiness += p.happiness
     }
   }
   return { taxMultiplier, happiness }
+}
+
+/** Happiness penalty for each Essential_Service a zone lacks, including police (Req 12.4). */
+export function serviceHappinessPenalty(cov: Coverage, id: string): number {
+  let total = 0
+  for (const svc of ESSENTIAL_SERVICES) {
+    const p = SERVICE_PENALTIES[svc.id]
+    if (p && cov.unserved[svc.net].includes(id)) total += p.happiness
+  }
+  return total
+}
+
+/**
+ * Service_Coverage for one Essential_Service: percentage (0 to 100) of
+ * Residential_Zones in `buildings` that the service covers. 0 when there are no zones.
+ */
+export function serviceCoveragePercent(cov: Coverage, buildings: readonly Building[], service: EssentialServiceId): number {
+  const net = ESSENTIAL_SERVICES.find((s) => s.id === service)!.net
+  let total = 0
+  let covered = 0
+  for (const b of buildings) {
+    if (b.status !== "active" || defFor(b)?.category !== "housing") continue
+    total++
+    if (cov.served[net].has(b.id)) covered++
+  }
+  if (total === 0) return 0
+  return Math.min(100, Math.max(0, (covered / total) * 100))
+}
+
+/**
+ * Coverage for all eight Essential_Services, computed from exactly the given
+ * building set. Call it with the post-change set after placing, moving or
+ * demolishing a service building so the result is never stale (Req 12.7, 12.8).
+ */
+export function computeServiceCoverage(buildings: Building[]): Record<EssentialServiceId, number> {
+  const cov = computeCoverage(buildings)
+  const out = {} as Record<EssentialServiceId, number>
+  for (const s of ESSENTIAL_SERVICES) out[s.id] = serviceCoveragePercent(cov, buildings, s.id)
+  return out
+}
+
+/** True when a zone has had a no_power or no_water Complaint open longer than the abandonment delay. */
+export function lacksUtilityBeyondDelay(zone: Building, at: number): boolean {
+  const delayMs = UTILITY_ABANDONMENT_DELAY_SECONDS * 1000
+  return (zone.complaints ?? []).some((c) => (c.type === "no_power" || c.type === "no_water") && at - c.createdAt > delayMs)
+}
+
+/** Abandon a zone that has lacked power or water beyond the configured delay (Req 12.5). */
+export function applyUtilityAbandonment(zone: Building, at: number): Building {
+  if (zone.abandoned || zone.status !== "active" || zone.residents === undefined) return zone
+  return lacksUtilityBeyondDelay(zone, at) ? { ...zone, abandoned: true, residents: 0 } : zone
 }
 
 export interface Coverage {

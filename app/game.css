@@ -40,7 +40,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-city-header { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; padding: 10px 18px; background: #fff; border-bottom: 1px solid var(--line); z-index: 10; }
 .mn-city-body { flex: 1; min-height: 0; padding: 20px; }
 .mn-page { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.mn-page-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 20px 0; }
+.mn-page-bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 20px 0; }
 .mn-header-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .mn-brand { display: flex; align-items: center; gap: 10px; min-width: 150px; }
 .mn-logo { width: 36px; height: 36px; border-radius: 11px; background: #e8f4ff; color: #398dd5; display: grid; place-items: center; }
@@ -320,4 +320,59 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
   .mn-panel-input { width: auto; min-width: 64px; flex: 1 1 64px; }
   .mn-panel-row { flex-wrap: wrap; }
+}
+
+/* Port and Cargo_Ship (Req 13.3, 13.4) */
+.mn-ship { padding: 12px 0; overflow: hidden; }
+.mn-ship-hull { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px; border-radius: 4px 4px 28px 28px; background: #35506b; min-height: 44px; }
+.mn-ship-hull.loading { animation: mn-ship-bob .9s ease-in-out; }
+.mn-ship-slot { width: 22px; height: 22px; border: 2px dashed #9fb4c8; border-radius: 3px; }
+.mn-ship-slot.filled { border-style: solid; border-color: #c98f3a; background: #c98f3a; }
+.mn-crate-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mn-crate { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px; border: 1px solid #c8d2dc; border-radius: 6px; }
+.mn-crate.loaded { opacity: .7; border-color: #c98f3a; }
+.mn-crate.moving { animation: mn-crate-load .9s ease-in; }
+@keyframes mn-crate-load { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-24px); opacity: .7; } }
+@keyframes mn-ship-bob { 50% { transform: translateY(3px); } }
+
+/* ---------- Compact_Layout (< 768px): bottom navigation, full-screen panels (Req 21.1, 21.4, 21.8) ---------- */
+@media (max-width: 767px) {
+  .mn-shell { padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
+  .mn-header-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; width: 100%; max-width: 100vw;
+    display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 2px;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    background: var(--panel, #fff); border-top: 1px solid var(--line);
+    order: 0; -webkit-overflow-scrolling: touch;
+  }
+  .mn-header-nav .mn-nav-btn { flex: 0 0 auto; flex-direction: column; justify-content: center; gap: 2px; min-width: 56px; min-height: 44px; font-size: 10px; }
+  .mn-page { min-height: 100dvh; width: 100%; }
+  .mn-main { min-height: calc(100dvh - 60px); }
+  .mn-toast { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  /* the 3D scene owns touch gestures: drag pans, pinch zooms, tap selects */
+  .mn-map.is-3d canvas { touch-action: none; }
+  .mn-map { cursor: default; }
+  .mn-panel-toggles { flex-wrap: wrap; }
+}
+
+/* ---------- desktop (>= 1024px): side panels (Req 21.6) ---------- */
+@media (min-width: 1024px) {
+  .mn-city-layout { grid-template-columns: minmax(0, 1fr) 320px; }
+  .mn-side { max-height: none; overflow-y: auto; }
+}
+
+/* ---------- visual effects (Req 22) ---------- */
+.mn-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.mn-fx { position: absolute; transform: translate(-50%, -50%); font-weight: 900; font-size: 18px; text-shadow: 0 1px 2px rgba(0,0,0,.35); animation-fill-mode: forwards; }
+.mn-fx-production { color: #f5c542; animation: mn-fx-rise 1.2s ease-out; }
+.mn-fx-upgrade { color: #4cc66a; animation: mn-fx-pop 1.5s ease-out; }
+.mn-fx-trade { color: #2379bd; animation: mn-fx-rise 1s ease-out; }
+.mn-fx-construction { font-size: 16px; animation: mn-fx-pulse 2s ease-in-out infinite; }
+.mn-fx.is-static { animation: none; }
+.mn-fx-hud-trade { animation: mn-fx-pulse 1s ease-in-out 1; outline: 2px solid #2379bd; border-radius: 8px; }
+@keyframes mn-fx-rise { from { opacity: 1; transform: translate(-50%, -50%); } to { opacity: 0; transform: translate(-50%, -220%); } }
+@keyframes mn-fx-pop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 40% { opacity: 1; transform: translate(-50%, -80%) scale(1.4); } 100% { opacity: 0; transform: translate(-50%, -120%) scale(1); } }
+@keyframes mn-fx-pulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .mn-fx, .mn-fx-hud-trade { animation: none !important; }
 }

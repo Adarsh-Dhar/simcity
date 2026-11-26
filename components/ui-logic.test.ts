@@ -28,12 +28,19 @@ describe("Build_Menu categories (Req 19.1)", () => {
   })
 
   it("lists every placeable building in exactly one category", () => {
-    const groups = buildMenuGroups()
+    const granted = BUILDINGS.filter((d) => d.designReward).map((d) => d.id)
+    const groups = buildMenuGroups(undefined, granted)
     for (const def of BUILDINGS.filter((d) => !d.fixed)) {
       const holders = groups.filter((g) => g.items.some((i) => i.id === def.id))
       expect(holders, def.id).toHaveLength(1)
       expect(holders[0].id).toBe(buildMenuCategoryOf(def))
     }
+  })
+
+  it("lists Design_Challenge reward buildings only once granted (Req 14.9)", () => {
+    const ids = (g: ReturnType<typeof buildMenuGroups>) => g.flatMap((x) => x.items.map((i) => i.id))
+    expect(ids(buildMenuGroups())).not.toContain("bp_lantern_arch")
+    expect(ids(buildMenuGroups(undefined, ["bp_lantern_arch"]))).toContain("bp_lantern_arch")
   })
 })
 

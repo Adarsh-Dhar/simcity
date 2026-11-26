@@ -1,6 +1,6 @@
 import { withDatabaseGuard } from "@/lib/server/availability"
 import { errorResponse, logRejection, okResponse, withAuth } from "@/lib/server/http"
-import { getVisitSnapshot } from "@/lib/server/visits"
+import { getVisitListings, getVisitSnapshot } from "@/lib/server/visits"
 import { ERROR_CODES } from "@/lib/shared/errorCodes"
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -22,7 +22,8 @@ export const GET = withDatabaseGuard(
       logRejection(ctx.requestId, ctx.accountId, r.error)
       return errorResponse(404, r.error)
     }
-    return okResponse({ snapshot: r.snapshot, serverTime: Date.now() }, { headers: { "Cache-Control": "no-store" } })
+    const listings = await getVisitListings(cityId)
+    return okResponse({ snapshot: r.snapshot, listings, serverTime: Date.now() }, { headers: { "Cache-Control": "no-store" } })
   }),
 )
 

@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
-import { BUILDING_BY_ID, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, MARKET_REFERENCE_PRICES, RESOURCES, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
-import { computeCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
-import { computeTraffic } from "@/lib/game/traffic"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { BUILDING_BY_ID, ESSENTIAL_SERVICES, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, MARKET_REFERENCE_PRICES, RESOURCES, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
+import { computeCoverage, computeServiceCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
+import { simulateVehicles } from "@/lib/game/vehicles"
 import { COMPLAINT_TYPES } from "@/lib/game/config"
 import { nextExpansionCost } from "@/lib/game/plots"
+import { specializationFor } from "@/lib/game/specializations"
 import {
   BUILD_MENU_CATEGORIES,
   PANEL_IDS,
@@ -21,6 +22,8 @@ import {
   menuCategoryForComplaint,
   networkPills,
   planStageView,
+  formatTotalBonus,
+  specializationBuildingInfo,
   specializationGroups,
   speedupButtonState,
   togglePanel,
@@ -46,19 +49,34 @@ import {
   validateMove,
   validatePlacement,
 } from "@/lib/game/engine"
-import type { ActionResult, Building, CityState, Complaint, GameEvent, MarketPrice, Objective, TrafficState } from "@/lib/game/types"
+import type { ActionResult, Building, CityState, Complaint, GameEvent, MarketPrice, Objective } from "@/lib/game/types"
 import type { RoadPathPlan, RoadTile } from "@/lib/game/engine"
 import type { RoadTypeId } from "@/lib/game/config"
 import CityScene3D from "./city-scene-3d"
 import RegionPanel from "./region-panel"
+import { VisitBanner, VisitDepotPanel } from "./visit-banner"
+import { isVisiting, visitBuildingsToScene, visitErrorMessage } from "./visit-logic"
+import { marketErrorMessage } from "./ui-logic"
+import { layoutFeatures, resolveTilePlacementTap } from "./layout-logic"
+import { useLayoutMode } from "./use-layout-mode"
+import { VisualEffectsLayer, hudEffectClass, useVisualEffects } from "./visual-effects"
+import type { RegionListingView, VisitSnapshotView } from "@/lib/client/api"
 import RankingsPanel from "./rankings-panel"
 import ShipmentsPanel from "./shipments-panel"
+import PortPanel from "./port-panel"
 import DisasterPanel from "./disaster-panel"
 import SatellitePanel from "./satellite-panel"
 import CompetitionsPanel from "./competitions-panel"
 import SeasonPanel from "./season-panel"
+import DesignChallengePanel from "./design-challenge-panel"
+import MayorsPassPanel from "./mayors-pass-panel"
+import PremiumStorePanel from "./premium-store-panel"
+import { grantedDesignBuildings } from "./ui-logic"
 import ClubsPanel from "./clubs-panel"
+import FriendsPanel from "./friends-panel"
 import CityWarsPanel from "./city-wars-panel"
+import MarketplacePanel from "./marketplace-panel"
+import ContractsPanel from "./contracts-panel"
 import { api, type ActionKind, type ActionPayload } from "@/lib/client/api"
 import { serverClock } from "@/lib/client/clock"
 import { useConnectionStatus } from "@/lib/client/connection"
@@ -78,6 +96,7 @@ import {
   Lock,
   Map as MapIcon,
   Move,
+  Anchor,
   Package,
   RotateCw,
   Store,
@@ -190,7 +209,7 @@ const NET_ICON: Record<NetKind, string> = {
   transport: "🚌",
 }
 
-type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "shipments" | "disasters" | "satellite" | "contests" | "clubs" | "profile"
+type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "shipments" | "port" | "disasters" | "satellite" | "contests" | "pass" | "store" | "clubs" | "profile"
 
 const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
@@ -201,9 +220,12 @@ const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "region", label: "Region", icon: Globe },
   { id: "rankings", label: "Rankings", icon: Trophy },
   { id: "shipments", label: "Shipments", icon: Package },
+  { id: "port", label: "Port", icon: Anchor },
   { id: "disasters", label: "Disasters", icon: Zap },
   { id: "satellite", label: "Satellite", icon: Building2 },
   { id: "contests", label: "Contests", icon: Trophy },
+  { id: "pass", label: "Mayor's Pass", icon: Trophy },
+  { id: "store", label: "Store", icon: Gem },
   { id: "clubs", label: "Clubs", icon: Users },
   { id: "profile", label: "Profile", icon: User },
 ]
@@ -322,6 +344,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [city, setCity] = useState<CityState>(initialCity)
   const [now, setNow] = useState(() => serverClock.now())
   const [screen, setScreen] = useState<ScreenId>("overview")
+  const layoutMode = useLayoutMode()
+  const { effects: visualEffects } = useVisualEffects(city)
+  const compact = layoutFeatures(layoutMode).bottomNav
   const [placing, setPlacing] = useState<string | null>(null)
   const [placingRotation, setPlacingRotation] = useState<0 | 1 | 2 | 3>(0)
   const [ghost, setGhost] = useState<{ x: number; y: number } | null>(null)
@@ -333,7 +358,22 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [levelUps, setLevelUps] = useState<{ level: number; unlocked: string[] }[]>([])
   const [openPanel, setOpenPanel] = useState<PanelId | null>(null)
   const [showTraffic, setShowTraffic] = useState(false)
-  const [traffic, setTraffic] = useState<TrafficState | null>(null)
+  // Visit_Mode (Req 5): set while another Player's City is shown; every mutating action is refused.
+  const [visit, setVisit] = useState<{ snapshot: VisitSnapshotView; listings: RegionListingView[] } | null>(null)
+  const [depotOpen, setDepotOpen] = useState(false)
+  const [depotBusy, setDepotBusy] = useState(false)
+  const [depotMessage, setDepotMessage] = useState<string | null>(null)
+  const visitedCityId = visit?.snapshot.cityId ?? null
+  const visitScene = useMemo(() => (visit ? visitBuildingsToScene(visit.snapshot.buildings) : null), [visit])
+  // Design_Challenge reward buildings (deco_*, bp_*) granted to the Account; listed in the Build_Menu (Req 14.9).
+  const [grantedDesigns, setGrantedDesigns] = useState<string[]>([])
+  useEffect(() => {
+    let live = true
+    void api.getDesignChallenge().then((r) => {
+      if (live && r.ok) setGrantedDesigns(grantedDesignBuildings(r.challenge))
+    })
+    return () => { live = false }
+  }, [])
   const [bulldozeTarget, setBulldozeTarget] = useState<string | null>(null)
   const [upgradingRoad, setUpgradingRoad] = useState(false)
   const [roadDrag, setRoadDrag] = useState<{ start: RoadTile; end: RoadTile } | null>(null)
@@ -371,7 +411,6 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       const result = settle(cityRef.current, t)
       cityRef.current = result.state
       setCity(result.state)
-      setTraffic(result.traffic)
       notifyEventsRef.current(result.events, result.state)
     }, 1000)
     return () => window.clearInterval(timer)
@@ -384,6 +423,12 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     cityRef.current = held
     setCity(held)
   }
+
+  /** Stable callback for the pass and store panels: shows the City the Server returned. */
+  const adoptStoreCity = useCallback((c: CityState) => {
+    cityRef.current = c
+    setCity(c)
+  }, [])
 
   // Connection-lost banner (Req 11.4). On restore the City is reloaded from the server before the banner clears.
   const connection = useConnectionStatus({
@@ -426,6 +471,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
 
   /** Sends one Action to the server and shows the City it returns. Resolves true when the server applied it. */
   const act = async <K extends ActionKind>(kind: K, payload: ActionPayload<K>, okMessage?: string, opts?: { silent?: boolean }): Promise<boolean> => {
+    // Visit_Mode is read-only: no build, move, upgrade, collect, demolish or spend (Req 5.2).
+    if (isVisiting(visitedCityId)) {
+      if (!opts?.silent) showToast("You are visiting. Return to your city to make changes.")
+      return false
+    }
     const r = await api.sendAction(kind, payload)
     if (r.ok) {
       cityRef.current = r.city
@@ -446,8 +496,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   }
 
   const stats = useMemo(() => simulate(city), [city])
-  const fallbackTraffic = useMemo(() => computeTraffic(city.buildings, city.population), [city])
+  const vehicleSim = useMemo(() => simulateVehicles({ buildings: city.buildings, population: city.population, elapsedMs: 0, seed: 1 }), [city.buildings, city.population])
   const cov = useMemo(() => computeCoverage(city.buildings), [city])
+  const servicePercent = useMemo(() => computeServiceCoverage(city.buildings), [city.buildings])
   const capacity = useMemo(() => storageCapacity(city), [city])
   const selected = city.buildings.find((b) => b.id === selectedId) ?? null
   const selectedDef = selected ? BUILDING_BY_ID.get(selected.type) : undefined
@@ -472,7 +523,65 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   // applied earlier in the same pointer gesture.
   const buildingAt = (x: number, y: number): Building | undefined => buildingAtIn(cityRef.current.buildings, x, y)
 
-  const handleTileClick = (tile: { x: number; y: number }) => {
+  const enterVisit = (snapshot: VisitSnapshotView, listings: RegionListingView[]) => {
+    setPlacing(null)
+    setMoving(null)
+    setMoveGhost(null)
+    setGhost(null)
+    setDemolishing(false)
+    setUpgradingRoad(false)
+    setBulldozeTarget(null)
+    setSelectedId(null)
+    setOpenPanel(null)
+    setDepotOpen(false)
+    setDepotMessage(null)
+    setVisit({ snapshot, listings })
+    setScreen("city")
+  }
+  const leaveVisit = () => {
+    setVisit(null)
+    setDepotOpen(false)
+    setDepotMessage(null)
+  }
+  const refreshVisit = async (cityId: string) => {
+    const r = await api.getVisit(cityId)
+    if (r.ok) setVisit({ snapshot: r.snapshot, listings: r.listings })
+    else {
+      // The visited City is gone or unavailable: say so and go back to the own City (Req 5.7).
+      showToast(visitErrorMessage(r.error, "visit"))
+      leaveVisit()
+    }
+  }
+  const buyFromVisitedDepot = async (l: RegionListingView) => {
+    if (!visit) return
+    setDepotBusy(true)
+    const quantity = Math.min(l.quantity, 50)
+    const r = await api.placeOrder({ side: "buy", itemId: l.itemId, quantity, unitPrice: l.unitPrice, listingId: l.id })
+    setDepotBusy(false)
+    if (r.ok) {
+      cityRef.current = r.city
+      setCity(r.city)
+      setDepotMessage("Purchase completed.")
+    } else {
+      setDepotMessage(marketErrorMessage(r))
+    }
+    await refreshVisit(visit.snapshot.cityId)
+  }
+  const giftVisited = async () => {
+    if (!visit) return
+    const r = await api.giftFriend(visit.snapshot.ownerId)
+    if (r.ok) {
+      adoptHeldCity()
+      showToast(`Gift sent: +${r.reward} Simoleons for you and ${visit.snapshot.ownerName}.`)
+    } else showToast(visitErrorMessage(r.error, "gift"))
+  }
+
+  const handleTileClick = (tile: { x: number; y: number }, forceCommit = false) => {
+    if (visitScene) {
+      const target = buildingAtIn(visitScene, tile.x, tile.y)
+      setDepotOpen(target?.type === "trade_depot")
+      return
+    }
     if (demolishing) {
       // Roads are bulldozed by dragging (see handleTilePaintEnd); other buildings ask for confirmation first.
       const target = buildingAt(tile.x, tile.y)
@@ -488,6 +597,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       return
     }
     if (moving) {
+      // Touch: a tap previews the move; Confirm commits it (Req 21.3).
+      if (!forceCommit && resolveTilePlacementTap(compact, tile).kind === "preview") {
+        setMoveGhost(tile)
+        return
+      }
       void act("moveBuilding", { buildingId: moving.id, x: tile.x, y: tile.y, rotation: moving.rotation }, "Building moved.").then((ok) => {
         if (ok) {
           setMoving(null)
@@ -502,6 +616,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       const isRoad = placingDef.category === "road"
       // Drag-drawn road types are committed on pointer release as one atomic path.
       if (isRoad && roadTypeOfDef(placingDef.id)) return
+      // Touch: a tap previews the placement; Confirm commits it (Req 21.3).
+      if (!forceCommit && resolveTilePlacementTap(compact, tile, isRoad).kind === "preview") {
+        setGhost(tile)
+        return
+      }
       void act("placeBuilding", { type: placing, x: tile.x, y: tile.y, rotation: placingRotation }, isRoad ? undefined : `${placingDef.name} placed.`, { silent: isRoad }).then((ok) => {
         // Roads stay in paint mode so you can lay a run; everything else exits on success.
         if (!isRoad && ok) setPlacing(null)
@@ -517,6 +636,8 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   }
 
   const handleTileHover = (tile: { x: number; y: number } | null) => {
+    // No hover on touch: the preview moves only on tap (Req 21.5).
+    if (compact) return
     if (placing) setGhost(tile)
     if (moving) setMoveGhost(tile)
   }
@@ -856,6 +977,10 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       else if (placingDef.service?.kind && ["fire", "police", "clinic", "school", "sewage", "garbage", "transport"].includes(placingDef.service.kind)) {
         ghostNet = placingDef.service.kind as NetKind
         ghostRange = placingDef.service.radius
+      } else {
+        // Req 11.8: draw the coverage radius of the selected Specialization building.
+        const spec = specializationFor(placingDef.id)
+        if (spec && spec.def.radius > 0) { ghostNet = "transport"; ghostRange = spec.def.radius }
       }
     }
     return (
@@ -870,6 +995,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             <button className="mn-btn small" onClick={() => setPlacingRotation((r) => ((r + 1) % 4) as 0 | 1 | 2 | 3)} title="Rotate footprint">
               <RotateCw size={13} /> Rotate
             </button>
+            {compact && (
+              <button className="mn-btn small primary" disabled={!ghost} onClick={() => ghost && handleTileClick(ghost, true)}>
+                <Check size={13} /> Confirm
+              </button>
+            )}
             <button className="mn-btn small" onClick={() => { setPlacing(null); setGhost(null) }}>
               <X size={13} /> Cancel
             </button>
@@ -904,28 +1034,37 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             <button className="mn-btn small" onClick={() => setMoving((m) => (m ? { ...m, rotation: ((m.rotation + 1) % 4) as 0 | 1 | 2 | 3 } : m))} title="Rotate footprint">
               <RotateCw size={13} /> Rotate
             </button>
+            {compact && (
+              <button className="mn-btn small primary" disabled={!moveGhost} onClick={() => moveGhost && handleTileClick(moveGhost, true)}>
+                <Check size={13} /> Confirm
+              </button>
+            )}
             <button className="mn-btn small" onClick={() => { setMoving(null); setMoveGhost(null) }}>
               <X size={13} /> Cancel
             </button>
           </div>
         )}
+        {visit && <VisitBanner snapshot={visit.snapshot} onReturn={leaveVisit} onGift={() => void giftVisited()} />}
         <div className="mn-map is-3d">
           <CityScene3D
-            buildings={city.buildings}
-            selectedId={selectedId}
-            ghostTiles={sceneGhost}
+            buildings={visitScene ?? city.buildings}
+            visiting={visitScene !== null}
+            publishProjection
+            selectedId={visitScene ? null : selectedId}
+            ghostTiles={visitScene ? null : sceneGhost}
             ghostOk={sceneGhostOk}
-            placeTiles={placeTiles}
+            placeTiles={visitScene ? null : placeTiles}
             now={now}
-            coverage={cov}
-            overlay={overlay ?? (selected ? cov.load[selected.id]?.kind ?? null : null)}
+            coverage={visitScene ? null : cov}
+            overlay={visitScene ? null : overlay ?? (selected ? cov.load[selected.id]?.kind ?? null : null)}
             ghostNet={ghostNet}
             ghostRange={ghostRange}
             painting={placingDef?.category === "road" || demolishing}
-            unlockedPlots={city.unlockedPlots}
-            traffic={traffic ?? fallbackTraffic}
-            showTraffic={showTraffic}
-            roadPreview={roadPreview}
+            unlockedPlots={visitScene ? undefined : city.unlockedPlots}
+            vehicles={vehicleSim.vehicles}
+            congestion={vehicleSim.congestion}
+            showTraffic={showTraffic && !visitScene}
+            roadPreview={visitScene ? null : roadPreview}
             onPlotSelect={handlePlotSelect}
             onBubbleTap={handleBubbleTap}
             onTileClick={handleTileClick}
@@ -933,29 +1072,35 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             onTilePaint={handleTilePaint}
             onTilePaintEnd={handleTilePaintEnd}
           />
+          {!visitScene && <VisualEffectsLayer effects={visualEffects} buildings={city.buildings} />}
         </div>
         <div className="mn-overlay-bar">
           <span className="mn-overlay-label">Coverage</span>
-          {NET_KINDS.map((kind) => (
-            <button
-              key={kind}
-              className={`mn-btn small ${overlay === kind ? "primary" : ""}`}
-              onClick={() => setOverlay((o) => (o === kind ? null : kind))}
-              title={`Show ${NET_LABEL[kind]} coverage`}
-            >
-              {NET_ICON[kind]} {NET_LABEL[kind]}
-            </button>
-          ))}
+          {NET_KINDS.map((kind) => {
+            const svc = ESSENTIAL_SERVICES.find((s) => s.net === kind)
+            const pct = svc ? Math.round(servicePercent[svc.id]) : null
+            return (
+              <button
+                key={kind}
+                className={`mn-btn small ${overlay === kind ? "primary" : ""}`}
+                onClick={() => setOverlay((o) => (o === kind ? null : kind))}
+                title={`Show ${NET_LABEL[kind]} coverage${pct !== null ? ` (${pct}% of zones covered)` : ""}`}
+              >
+                {NET_ICON[kind]} {NET_LABEL[kind]}
+                {pct !== null && <b data-testid={`service-coverage-${svc!.id}`}> {pct}%</b>}
+              </button>
+            )
+          })}
         </div>
         <div className="mn-map-foot">
           <span>
             GRID {GRID.width} × {GRID.height} · {fmt(stats.population)} residents · {stats.happiness}% happy
           </span>
           <span className="mn-muted">
-            {placingDef?.category === "road" ? "Drag to paint roads · " : demolishing ? "Drag to demolish · " : ""}Left-drag pans · right-drag rotates · scroll zooms
+            {placingDef?.category === "road" ? "Drag to paint roads · " : demolishing ? "Drag to demolish · " : ""}{compact ? "Drag pans · pinch zooms · tap selects" : "Left-drag pans · right-drag rotates · scroll zooms"}
           </span>
           {placing && placeTiles && placeTiles.length === 0 && <span className="mn-bad">No valid spots — it must touch a road connected to City Hall.</span>}
-          {(placing || moving) && (sceneGhost ? (sceneGhostOk ? "Click to confirm" : "Can't place here") : "Hover the map")}
+          {(placing || moving) && (sceneGhost ? (sceneGhostOk ? (compact ? "Tap Confirm to place" : "Click to confirm") : "Can't place here") : compact ? "Tap the map" : "Hover the map")}
         </div>
       </div>
     )
@@ -1197,9 +1342,15 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     <div className="mn-city-layout">
       {renderMap()}
       <div className="mn-side">
-        {openPanel && renderOpenPanel()}
-        {renderPlotCard()}
-        {renderInspector()}
+        {visit ? (
+          depotOpen && <VisitDepotPanel listings={visit.listings} city={city} busy={depotBusy} message={depotMessage} onBuy={(l) => void buyFromVisitedDepot(l)} onClose={() => setDepotOpen(false)} />
+        ) : (
+          <>
+            {openPanel && renderOpenPanel()}
+            {renderPlotCard()}
+            {renderInspector()}
+          </>
+        )}
       </div>
     </div>
   )
@@ -1215,7 +1366,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             <Trash2 size={13} /> Bulldoze
           </button>
         </div>
-        {buildMenuGroups().map((group) => {
+        {buildMenuGroups(undefined, grantedDesigns).map((group) => {
           if (!group.items.length) return null
           const renderItem = (def: BuildingDef) => {
             const item = buildItemState(city, def)
@@ -1228,6 +1379,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                     {def.width}×{def.height}
                     {def.buildSeconds > 0 ? ` · ${fmtDuration(def.buildSeconds * 1000)}` : " · instant"}
                   </small>
+                  {specializationBuildingInfo(def.id) && <small className="mn-muted">{specializationBuildingInfo(def.id)}</small>}
                   <small className="mn-cost">{costLabel(def.cost)}</small>
                 </span>
                 {item.locked ? (
@@ -1249,12 +1401,22 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                       <h5>
                         {g.spec.name}{" "}
                         {g.locked ? (
-                          <span className="mn-lock"><Lock size={12} /> Locked · needs Population {fmt(g.threshold)} (now {fmt(g.population)})</span>
+                          <span className="mn-lock"><Lock size={12} /> Locked · unlocks at Population {fmt(g.threshold)} (now {fmt(g.population)})</span>
                         ) : (
                           <span className="mn-chip ok">Unlocked</span>
                         )}
                       </h5>
-                      {g.items.map(renderItem)}
+                      <small className="mn-muted" data-testid={`spec-summary-${g.spec.id}`}>
+                        Unlock Population {fmt(g.threshold)} · Owned {g.owned} · Total bonus {formatTotalBonus(g.totalBonus)}
+                      </small>
+                      {g.subGroups.length
+                        ? g.subGroups.map((sg) => (
+                            <div key={sg.id} className="mn-worship-group" data-worship={sg.id}>
+                              <h6>{sg.icon} {sg.name}</h6>
+                              {sg.items.map(renderItem)}
+                            </div>
+                          ))
+                        : g.items.map(renderItem)}
                     </div>
                   ))
                 : group.items.map(renderItem)}
@@ -1384,6 +1546,21 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   )
 
   const renderMarketplace = () => (
+    <>
+    <MarketplacePanel
+      city={city}
+      onCity={(c) => {
+        cityRef.current = c
+        setCity(c)
+      }}
+    />
+    <ContractsPanel
+      city={city}
+      onCity={(c) => {
+        cityRef.current = c
+        setCity(c)
+      }}
+    />
     <div className="mn-grid cols-2">
       <Card title="Municipal exchange">
         <div className="mn-table-wrap">
@@ -1403,17 +1580,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             </tbody>
           </table>
         </div>
-        <p className="mn-muted">Player listings and contracts are stored server-side in Release 2; this table is the agreed schema.</p>
-      </Card>
-      <Card title="Open market">
-        <div className="mn-table-wrap">
-          <table className="mn-table">
-            <thead><tr><th>Side</th><th>City</th><th>Resource</th><th>Qty</th><th>Price</th><th>Expires</th></tr></thead>
-            <tbody><tr><td colSpan={6} className="mn-empty">No listings yet. The marketplace opens when the network has other cities.</td></tr></tbody>
-          </table>
-        </div>
       </Card>
     </div>
+    </>
   )
 
   const placeholder = (title: string, body: string) => (
@@ -1464,10 +1633,18 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     build: renderBuild,
     production: renderProduction,
     marketplace: renderMarketplace,
-    region: () => <RegionPanel />,
+    region: () => <RegionPanel onVisit={enterVisit} />,
     rankings: () => <RankingsPanel />,
     // Phase E panels
     shipments: () => <ShipmentsPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} now={now} />,
+    port: () => (
+      <PortPanel
+        onCity={(c) => {
+          cityRef.current = c
+          setCity(c)
+        }}
+      />
+    ),
     disasters: () => <DisasterPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
     satellite: () => (
       <SatellitePanel
@@ -1482,17 +1659,33 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       <div className="mn-grid cols-2">
         <CompetitionsPanel />
         <SeasonPanel onClaimed={() => void api.loadCity().then((r) => r.ok && adoptHeldCity())} />
+        <DesignChallengePanel onGranted={setGrantedDesigns} />
       </div>
     ),
+    pass: () => <MayorsPassPanel onCity={adoptStoreCity} />,
+    store: () => <PremiumStorePanel city={city} onCity={adoptStoreCity} />,
     clubs: () => (
       <div className="mn-grid cols-2">
         <ClubsPanel />
+        <FriendsPanel username={username} onVisit={enterVisit} />
         <CityWarsPanel />
       </div>
     ),
     profile: renderProfile,
   }
 
+  // One screen navigation, shown on whichever page is visible (header on My City, page bar elsewhere;
+  // the bottom bar on Compact_Layout, Req 21.1).
+  const screenNav = (
+    <nav className="mn-header-nav">
+      {SCREENS.map(({ id, label, icon: Icon }) => (
+        <button key={id} disabled={isVisiting(visitedCityId) && id !== "city"} className={`mn-nav-btn ${screen === id ? "active" : ""}`} onClick={() => { setScreen(id); if (id !== "city") { setPlacing(null); setDemolishing(false) } }}>
+          <Icon size={15} />
+          {label}
+        </button>
+      ))}
+    </nav>
+  )
   const header = (
     <header className="mn-city-header">
       <div className="mn-brand">
@@ -1502,16 +1695,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           <small>{username}</small>
         </div>
       </div>
-      <nav className="mn-header-nav">
-        {SCREENS.map(({ id, label, icon: Icon }) => (
-          <button key={id} className={`mn-nav-btn ${screen === id ? "active" : ""}`} onClick={() => { setScreen(id); if (id !== "city") { setPlacing(null); setDemolishing(false) } }}>
-            <Icon size={15} />
-            {label}
-          </button>
-        ))}
-      </nav>
+      {screen === "city" && screenNav}
       <div className="mn-topstats">
-        <span className="mn-stat-chip coins" title="Simoleons"><Coins size={13} /> {fmt(Math.floor(city.simoleons))}</span>
+        <span className={`mn-stat-chip coins${hudEffectClass(visualEffects, "currency")}`} title="Simoleons"><Coins size={13} /> {fmt(Math.floor(city.simoleons))}</span>
         <span className="mn-stat-chip" title="City Cash"><Gem size={13} /> {fmt(city.cityCash)}</span>
         <span className="mn-stat-chip" title="City level"><b>L{city.level}</b></span>
         <span className="mn-stat-chip" title="XP toward next level">XP {fmt(xpIntoLevel)} / {fmt(xpForNext)}</span>
@@ -1524,7 +1710,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       </div>
       <div className="mn-panel-toggles">
         {PANEL_IDS.map((id) => (
-          <button key={id} className={`mn-btn small ${openPanel === id ? "primary" : ""}`} aria-pressed={openPanel === id} onClick={() => handlePanelToggle(id)}>
+          <button key={id} disabled={isVisiting(visitedCityId)} className={`mn-btn small ${openPanel === id ? "primary" : ""}`} aria-pressed={openPanel === id} onClick={() => handlePanelToggle(id)}>
             {PANEL_LABEL[id]}
           </button>
         ))}
@@ -1533,7 +1719,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   )
 
   return (
-    <div className="mn-shell">
+    <div className={`mn-shell layout-${layoutMode}`}>
       {!connection.online && (
         <div role="alert" data-testid="connection-lost-banner" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, background: "#7a1f1f", color: "#fff", padding: "8px 12px", textAlign: "center" }}>
           {connection.restoring ? "Connection restored. Reloading your city…" : "Connection lost. Actions are paused until the connection returns."}
@@ -1550,7 +1736,8 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             <button className="mn-btn small" onClick={() => setScreen("city")}>
               <MapIcon size={14} /> My City
             </button>
-                </div>
+            {screenNav}
+          </div>
           <main className="mn-main">{screens[screen]?.()}</main>
         </div>
       )}

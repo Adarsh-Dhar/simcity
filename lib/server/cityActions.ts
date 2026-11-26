@@ -144,14 +144,14 @@ export type CityActionRequest = z.output<typeof CityActionSchema>
 export type CityActionKind = CityActionRequest["kind"]
 
 /** Runs one Engine action against an already settled City at Server_Time `now`. */
-export type EngineCall = (city: CityState, now: number, key: string) => ActionResult
+export type EngineCall = (city: CityState, now: number, key: string, grantedDesignBuildings: ReadonlySet<string>) => ActionResult
 
 /** Maps a validated request to its Engine call. The client never supplies `now`. */
 export function engineCallFor(req: CityActionRequest): EngineCall {
   switch (req.kind) {
     case "placeBuilding": {
       const p = req.payload
-      return (c, now, k) => engine.placeBuilding(c, { type: p.type, x: p.x, y: p.y, rotation: p.rotation }, now, k)
+      return (c, now, k, granted) => engine.placeBuilding(c, { type: p.type, x: p.x, y: p.y, rotation: p.rotation }, now, k, granted)
     }
     case "expandPlot": {
       const p = req.payload

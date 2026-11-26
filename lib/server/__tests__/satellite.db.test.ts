@@ -1,6 +1,6 @@
 // Integration tests for Satellite_City creation and transfers. Requirements: 26.1-26.9
 import { afterAll, beforeAll, beforeEach, describe, expect, inject, it } from "vitest"
-import { SATELLITE_UNLOCK_LEVEL, STORAGE, THEMED_REGIONS } from "../../game/config"
+import { FIRST_REGION_CAPITAL_LEVEL, STORAGE, THEMED_REGIONS } from "../../game/config"
 import { createInitialCity } from "../../game/engine"
 import { createCity, loadCity } from "../cities"
 import { resetConfigCache } from "../config"
@@ -34,7 +34,7 @@ describe.skipIf(!databaseUrl)("Satellite_City (database)", () => {
     const created = await createCity(accountId, { ...base, level, inventory: { ...base.inventory, timber: 20, stone: 5 } })
     if (!created.ok) throw new Error("city not created")
   }
-  beforeEach(() => setup(SATELLITE_UNLOCK_LEVEL))
+  beforeEach(() => setup(FIRST_REGION_CAPITAL_LEVEL))
 
   let k = 0
   const transfer = (over: Record<string, unknown> = {}) =>
@@ -50,15 +50,16 @@ describe.skipIf(!databaseUrl)("Satellite_City (database)", () => {
     } as Parameters<typeof transferBetweenCities>[0])
 
   it("rejects creation below the unlock level and creates nothing", async () => {
-    await setup(SATELLITE_UNLOCK_LEVEL - 1)
+    await setup(FIRST_REGION_CAPITAL_LEVEL - 1)
     expect(await createSatellite(accountId, theme, () => T0)).toMatchObject({ ok: false, error: "forbidden" })
     expect((await getSatellite(accountId)).satellite).toBeNull()
   })
 
-  it("creates one satellite and rejects a second, leaving the first unchanged", async () => {
+  it("creates one satellite per region; a locked second region is rejected, leaving the first unchanged", async () => {
     const first = await createSatellite(accountId, theme, () => T0)
     expect(first).toMatchObject({ ok: true })
-    expect(await createSatellite(accountId, THEMED_REGIONS[1].id, () => T0 + 5)).toMatchObject({ ok: false, error: "limit_exceeded" })
+    expect(await createSatellite(accountId, theme, () => T0 + 5)).toMatchObject({ ok: false, error: "limit_exceeded" })
+    expect(await createSatellite(accountId, THEMED_REGIONS[1].id, () => T0 + 5)).toMatchObject({ ok: false, error: "forbidden", fields: { region: "region_locked" } })
     const got = await getSatellite(accountId, () => T0)
     expect(got.satellite?.theme).toBe(theme)
     expect(await createSatellite(accountId, "bogus", () => T0)).toMatchObject({ ok: false })

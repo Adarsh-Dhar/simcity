@@ -2,17 +2,18 @@
 import { useFrame, type ThreeEvent } from "@react-three/fiber"
 import { CanvasTexture, Color, Matrix4, Object3D, SRGBColorSpace, type InstancedMesh } from "three"
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { BUILDING_BY_ID, COMPLAINT_TYPES, GRID, PLOTS, PLOT_SIZE } from "@/lib/game/config"
+import { BUILDING_BY_ID, COMPLAINT_TYPES, GRID, PLOTS, PLOT_SIZE, VEHICLES } from "@/lib/game/config"
+import type { NetKind } from "@/lib/game/config"
+import type { Coverage } from "@/lib/game/coverage"
 import { isPlotUnlocked } from "@/lib/game/plots"
 import { visibleComplaints } from "@/lib/game/complaints"
-import type { Building, Complaint, ComplaintType, TrafficState } from "@/lib/game/types"
+import type { Building, Complaint, ComplaintType } from "@/lib/game/types"
+import { vehiclePositionAt, type Vehicle } from "@/lib/game/vehicles"
 import {
   FPS_CHECK_INTERVAL_MS,
   INITIAL_GOVERNOR,
-  MAX_VEHICLES_PER_SEGMENT,
   governorStep,
   scaledVehicleCap,
-  vehicleCount,
   type GovernorState,
 } from "@/lib/game/visuals"
 
@@ -177,94 +178,166 @@ export function AbandonedMarker({ w, h, height }: { w: number; h: number; height
 }
 
 // ---------------------------------------------------------------------------
-// traffic vehicles (Req 10.8)
-const MAX_VEHICLES = 600
+// Vehicles on Routes and congestion heat overlay (Req 19.1, 19.5, 19.7)
 const FREE_COLOR = new Color("#4f8fd6")
+const BUSY_COLOR = new Color("#e8b030")
 const CONGESTED_COLOR = new Color("#d6453a")
 
-interface Vehicle {
+/** Heat levels for Congestion (load / capacity): three colour levels (Req 19.7). */
+export const HEAT_LEVELS = [
+  { max: 0.5, color: "#3fae5a" },
+  { max: 1, color: "#e8b030" },
+  { max: Infinity, color: "#d6453a" },
+] as const
+
+/** Pure: heat colour for a Congestion value. */
+export function heatColor(congestion: number): string {
+  const c = Number.isFinite(congestion) ? Math.max(0, congestion) : 0
+  return (HEAT_LEVELS.find((l) => c < l.max) ?? HEAT_LEVELS[HEAT_LEVELS.length - 1]).color
+}
+
+interface RoadCentre {
   cx: number
   cz: number
   alongX: boolean
-  offset: number
-  lane: number
-  speed: number
-  congested: boolean
 }
 
-/** Pure: which vehicles to draw for a traffic snapshot. Congested segments get more, slower, red ones. */
-export function planVehicles(buildings: readonly Building[], traffic: TrafficState, level = 0): Vehicle[] {
-  const out: Vehicle[] = []
-  const cap = scaledVehicleCap(MAX_VEHICLES, level)
-  const perSegment = Math.floor(scaledVehicleCap(MAX_VEHICLES_PER_SEGMENT * 4, level) / 4)
+function roadCentres(buildings: readonly Building[]): Map<string, RoadCentre> {
+  const out = new Map<string, RoadCentre>()
   for (const b of buildings) {
-    if (out.length >= cap) break
-    const load = traffic.load[b.id]
-    if (!load || load <= 0) continue
-    if (BUILDING_BY_ID.get(b.type)?.category !== "road") continue
-    const congested = !!traffic.congested[b.id]
-    const count = vehicleCount(load, perSegment)
-    const def = BUILDING_BY_ID.get(b.type)!
+    const def = BUILDING_BY_ID.get(b.type)
+    if (!def || def.category !== "road") continue
     const swap = b.rotation === 1 || b.rotation === 3
     const w = swap ? def.height : def.width
     const h = swap ? def.width : def.height
-    for (let i = 0; i < count && out.length < cap; i++) {
-      out.push({
-        cx: b.x + (w - 1) / 2,
-        cz: b.y + (h - 1) / 2,
-        alongX: w >= h,
-        offset: i / count + ((b.x * 7 + b.y * 13) % 10) / 10,
-        lane: i % 2 === 0 ? -0.25 : 0.25,
-        speed: congested ? 0.25 : 0.6,
-        congested,
-      })
-    }
+    out.set(b.id, { cx: b.x + (w - 1) / 2, cz: b.y + (h - 1) / 2, alongX: w >= h })
   }
   return out
 }
 
-export function TrafficVehicles({
+/** Pure: world-tile position of a Vehicle between the centres of its current and next segment. */
+export function vehicleTilePosition(
+  route: readonly string[],
+  segmentIndex: number,
+  progress: number,
+  centres: ReadonlyMap<string, RoadCentre>,
+): { x: number; z: number; heading: number } | null {
+  const cur = centres.get(route[segmentIndex])
+  if (!cur) return null
+  const next = centres.get(route[segmentIndex + 1] ?? "") ?? centres.get(route[segmentIndex - 1] ?? "")
+  const forward = !!centres.get(route[segmentIndex + 1] ?? "")
+  const t = Math.min(1, Math.max(0, progress))
+  if (!next) return { x: cur.cx, z: cur.cz, heading: cur.alongX ? 0 : Math.PI / 2 }
+  const dx = forward ? next.cx - cur.cx : cur.cx - next.cx
+  const dz = forward ? next.cz - cur.cz : cur.cz - next.cz
+  return {
+    x: cur.cx + dx * t,
+    z: cur.cz + dz * t,
+    heading: Math.abs(dx) >= Math.abs(dz) ? 0 : Math.PI / 2,
+  }
+}
+
+export function RouteVehicles({
   buildings,
-  traffic,
+  vehicles,
+  congestion,
   level = 0,
   reducedMotion = false,
 }: {
   buildings: readonly Building[]
-  traffic: TrafficState
+  vehicles: readonly Vehicle[]
+  congestion: Record<string, number>
   level?: number
   reducedMotion?: boolean
 }) {
   const ref = useRef<InstancedMesh>(null)
-  const vehicles = useMemo(() => planVehicles(buildings, traffic, level), [buildings, traffic, level])
+  const centres = useMemo(() => roadCentres(buildings), [buildings])
+  const shown = useMemo(() => vehicles.slice(0, scaledVehicleCap(Math.max(1, VEHICLES.maxVehicles), level)), [vehicles, level])
   const dummy = useMemo(() => new Object3D(), [])
+  const color = useMemo(() => new Color(), [])
   const frozen = useRef(false)
   useLayoutEffect(() => {
     frozen.current = false
-    const mesh = ref.current
-    if (!mesh) return
-    vehicles.forEach((v, i) => mesh.setColorAt(i, v.congested ? CONGESTED_COLOR : FREE_COLOR))
-    mesh.count = vehicles.length
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
-  }, [vehicles])
+  }, [shown, centres, congestion])
   useFrame(({ clock }) => {
     const mesh = ref.current
     if (!mesh || (reducedMotion && frozen.current)) return
     frozen.current = reducedMotion
-    const t = reducedMotion ? 0 : clock.elapsedTime
-    vehicles.forEach((v, i) => {
-      const along = (((v.offset + t * v.speed * 0.5) % 1) - 0.5) * 1.6
-      dummy.position.set(worldX(v.cx) + (v.alongX ? along : v.lane), 0.14, worldZ(v.cz) + (v.alongX ? v.lane : along))
-      dummy.rotation.set(0, v.alongX ? 0 : Math.PI / 2, 0)
+    const elapsedMs = reducedMotion ? 0 : clock.elapsedTime * 1000
+    let n = 0
+    for (const v of shown) {
+      const placed = vehiclePositionAt(v.route, v.phase, elapsedMs, congestion)
+      const pos = vehicleTilePosition(v.route, placed.position.segmentIndex, placed.position.progress, centres)
+      if (!pos) continue
+      const c = congestion[placed.position.roadId] ?? 0
+      const lane = n % 2 === 0 ? -0.12 : 0.12
+      const alongX = pos.heading === 0
+      dummy.position.set(worldX(pos.x) + (alongX ? 0 : lane), 0.14, worldZ(pos.z) + (alongX ? lane : 0))
+      dummy.rotation.set(0, pos.heading, 0)
       dummy.updateMatrix()
-      mesh.setMatrixAt(i, dummy.matrix)
-    })
+      mesh.setMatrixAt(n, dummy.matrix)
+      mesh.setColorAt(n, color.copy(c >= 1 ? CONGESTED_COLOR : c >= 0.5 ? BUSY_COLOR : FREE_COLOR))
+      n++
+    }
+    mesh.count = n
     mesh.instanceMatrix.needsUpdate = true
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
   })
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, MAX_VEHICLES]} raycast={() => null} frustumCulled={false}>
+    <instancedMesh ref={ref} args={[undefined, undefined, Math.max(1, VEHICLES.maxVehicles)]} raycast={() => null} frustumCulled={false}>
       <boxGeometry args={[0.36, 0.16, 0.2]} />
       <meshStandardMaterial color="#ffffff" roughness={0.7} />
     </instancedMesh>
+  )
+}
+
+/** Heat overlay: every road segment tinted by its Congestion level. */
+export function CongestionHeatOverlay({ buildings, congestion }: { buildings: readonly Building[]; congestion: Record<string, number> }) {
+  const roads = useMemo(() => [...roadCentres(buildings)].map(([id, c]) => ({ id, ...c })), [buildings])
+  return (
+    <group>
+      {roads.map((r) => (
+        <mesh key={r.id} position={[worldX(r.cx), 0.12, worldZ(r.cz)]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+          <planeGeometry args={[0.95, 0.95]} />
+          <meshBasicMaterial color={heatColor(congestion[r.id] ?? 0)} transparent opacity={0.6} depthWrite={false} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// per-service coverage overlay (Req 12.3)
+/** Pure: Residential_Zones with their covered/uncovered state for one service net. */
+export function planServiceZones(
+  buildings: readonly Building[],
+  coverage: Coverage,
+  net: NetKind,
+): { id: string; cx: number; cz: number; w: number; h: number; covered: boolean }[] {
+  const out: { id: string; cx: number; cz: number; w: number; h: number; covered: boolean }[] = []
+  for (const b of buildings) {
+    const def = BUILDING_BY_ID.get(b.type)
+    if (!def || def.category !== "housing" || b.status !== "active") continue
+    const swap = b.rotation === 1 || b.rotation === 3
+    const w = swap ? def.height : def.width
+    const h = swap ? def.width : def.height
+    out.push({ id: b.id, cx: b.x + (w - 1) / 2, cz: b.y + (h - 1) / 2, w, h, covered: coverage.served[net].has(b.id) })
+  }
+  return out
+}
+
+/** Green tiles under covered zones, red under uncovered ones. Render inside <Canvas>. */
+export function ServiceCoverageOverlay({ buildings, coverage, net }: { buildings: readonly Building[]; coverage: Coverage; net: NetKind }) {
+  const zones = useMemo(() => planServiceZones(buildings, coverage, net), [buildings, coverage, net])
+  return (
+    <group>
+      {zones.map((z) => (
+        <mesh key={z.id} position={[worldX(z.cx), 0.07, worldZ(z.cz)]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+          <planeGeometry args={[z.w * 0.96, z.h * 0.96]} />
+          <meshBasicMaterial color={z.covered ? "#37d67a" : "#e0503a"} transparent opacity={0.45} depthWrite={false} />
+        </mesh>
+      ))}
+    </group>
   )
 }
 

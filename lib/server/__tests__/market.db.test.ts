@@ -97,7 +97,7 @@ describe.skipIf(!databaseUrl)("Marketplace orders (database)", () => {
     expect(ledger.rows.map((r) => Number(r.delta))).toContain(31)
 
     const book = await getOrderBook(regionId, "metal", { clock: () => T0 })
-    expect(book.sells).toEqual([{ unitPrice: 8, quantity: 6, orders: 1 }])
+    expect(book.sells).toEqual([{ unitPrice: 8, quantity: 6, orders: 1, oldestCreatedAt: T0 }])
   })
 
   it("rejects: no depot, out-of-band price, bad quantity, untradable item, self trade", async () => {
@@ -119,6 +119,38 @@ describe.skipIf(!databaseUrl)("Marketplace orders (database)", () => {
     expect(await place(a, "buy", 1, 10)).toMatchObject({ ok: false, error: "self_trade" })
   })
 
+  it("idempotent placeOrder: identical replay returns the first result with no double fill; changed content is rejected (Req 1.8)", async () => {
+    const seller = await makeAccount()
+    const buyer = await makeAccount()
+    expect((await place(seller, "sell", 10, 8)).ok).toBe(true)
+    const args = { accountId: buyer, side: "buy" as const, itemId: "metal", quantity: 4, unitPrice: 12, idempotencyKey: "idem-key-0001", clock: () => T0 }
+    const first = await placeOrder(args)
+    if (!first.ok) throw new Error(first.error)
+    const afterFirst = await state(buyer)
+    const second = await placeOrder({ ...args, clock: () => T0 + 5_000 })
+    expect(second).toEqual(first)
+    expect(await state(buyer)).toEqual(afterFirst)
+    const execs = await query("SELECT 1 FROM trade_executions WHERE buyer_account_id = $1", [buyer])
+    expect(execs.rows).toHaveLength(1)
+    const orders = await query("SELECT 1 FROM market_orders WHERE account_id = $1", [buyer])
+    expect(orders.rows).toHaveLength(1)
+    expect(await placeOrder({ ...args, quantity: 3 })).toMatchObject({
+      ok: false,
+      error: "invalid_request",
+      fields: { idempotencyKey: "reused_with_different_content" },
+    })
+  })
+  it("idempotent placeOrder: concurrent same-key requests apply once", async () => {
+    const seller = await makeAccount()
+    const buyer = await makeAccount()
+    expect((await place(seller, "sell", 10, 8)).ok).toBe(true)
+    const args = { accountId: buyer, side: "buy" as const, itemId: "metal", quantity: 2, unitPrice: 8, idempotencyKey: "idem-key-0002", clock: () => T0 }
+    const rs = await Promise.all([placeOrder(args), placeOrder(args), placeOrder(args)])
+    expect(rs.every((r) => r.ok)).toBe(true)
+    expect(new Set(rs.map((r) => (r.ok ? r.order.id : ""))).size).toBe(1)
+    const execs = await query("SELECT 1 FROM trade_executions WHERE buyer_account_id = $1", [buyer])
+    expect(execs.rows).toHaveLength(1)
+  })
   it("enforces listing slots", async () => {
     const a = await makeAccount()
     for (let i = 0; i < 4; i++) expect((await place(a, "sell", 1, 10 + i)).ok).toBe(true)

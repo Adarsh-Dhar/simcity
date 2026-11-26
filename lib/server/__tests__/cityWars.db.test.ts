@@ -54,6 +54,7 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
       if (!j.ok) throw new Error(j.error)
       members.push(m)
     }
+    await query("INSERT INTO city_war_pool (club_id) VALUES ($1)", [c.club.id]) // searching
     return { id: c.club.id, members }
   }
   const score = (accountId: string, kind: string, now: number) =>
@@ -92,33 +93,36 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
     const a = await makeClub(2)
     const b = await makeClub(2)
     const [round] = await runMatchmaking(NOW)
-    await score(a.members[0], "placeBuilding", NOW + 1000)
-    await score(a.members[1], "upgradeBuilding", NOW + 2000)
+    await score(a.members[0], "graffiti", NOW + 1000)
+    await score(a.members[1], "wrecking_crew", NOW + 2000)
     await score(a.members[0], "collectTaxes", NOW + 2000) // not qualifying
-    await score(b.members[0], "expandPlot", NOW + 3000)
-    await score(a.members[0], "placeBuilding", NOW - 1000) // before start
-    await score(b.members[1], "placeBuilding", NOW + CITY_WARS_CONFIG.roundDurationMs) // at end
+    await score(b.members[0], "wrecking_crew", NOW + 3000)
+    await score(a.members[0], "graffiti", NOW - 1000) // before start
+    await score(b.members[1], "graffiti", NOW + CITY_WARS_CONFIG.roundDurationMs) // at end
     const clubs = await query<{ club_id: string; score: number; sum: number }>(
       `SELECT rc.club_id, rc.score, coalesce((SELECT sum(points) FROM city_war_scores s WHERE s.round_id = rc.round_id AND s.club_id = rc.club_id), 0)::int AS sum
          FROM city_war_round_clubs rc WHERE rc.round_id = $1`,
       [round],
     )
     const byClub = Object.fromEntries(clubs.rows.map((r) => [r.club_id, r]))
-    expect(byClub[a.id]).toMatchObject({ score: 25, sum: 25 })
-    expect(byClub[b.id]).toMatchObject({ score: 25, sum: 25 })
+    expect(byClub[a.id]).toMatchObject({ score: 50, sum: 50 })
+    expect(byClub[b.id]).toMatchObject({ score: 40, sum: 40 })
   })
 
   it("names a winner, grants each reward type once, and ignores repeated processing (30.5, 30.6, 30.9)", async () => {
     const a = await makeClub(2)
     const b = await makeClub(2)
     const [round] = await runMatchmaking(NOW)
-    await score(a.members[0], "placeBuilding", NOW + 1000)
-    await score(b.members[0], "collectBuildingOutput", NOW + 1000)
+    await score(a.members[0], "wrecking_crew", NOW + 1000)
+    await score(b.members[0], "graffiti", NOW + 1000)
     const end = NOW + CITY_WARS_CONFIG.roundDurationMs
     expect(await getCityWar(a.members[0], NOW + 5000)).toMatchObject({
       ok: true,
-      war: { active: true, settled: false, ownScore: 10, result: null },
+      war: { active: true, settled: false, ownScore: 40, result: null },
     })
+    const liveView = await getCityWar(a.members[0], NOW + 5000)
+    expect(liveView.ok && liveView.war?.rivals.map((r) => r.accountId).sort()).toEqual([...b.members].sort())
+    expect(liveView.ok && liveView.war?.members.every((m) => m.clubId === a.id)).toBe(true)
     expect(await settleDueRounds(end - 1)).toBe(0)
     const results = await Promise.all([settleDueRounds(end), settleDueRounds(end)])
     expect(results.reduce((x, y) => x + y, 0)).toBe(1)
@@ -135,17 +139,21 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
     expect(ledger.rows).toHaveLength(2)
     const audit = await query("SELECT 1 FROM audit_log WHERE account_id = $1 AND event_type LIKE 'city_war_%_reward'", [a.members[0]])
     expect(audit.rows).toHaveLength(2)
-    // After the end the Clubs are free again and are re-matched at the next run.
+    // After the end the Clubs are free again but leave the pool when matched, so they are not
+    // re-matched until they search again; the view keeps the settled round.
     const view = await getCityWar(a.members[0], end + 61_000)
-    expect(view).toMatchObject({ ok: true, war: { settled: false, ownScore: 0 } })
+    expect(view).toMatchObject({ ok: true, war: { settled: true, ownScore: 40 } })
+    await query("INSERT INTO city_war_pool (club_id) VALUES ($1), ($2)", [a.id, b.id])
+    const next = await runMatchmaking(end + 16 * 60_000)
+    expect(next).toHaveLength(1)
   })
 
   it("grants only participation on a tie (30.7)", async () => {
-    const a = await makeClub(1)
-    const b = await makeClub(1)
+    const a = await makeClub(2)
+    const b = await makeClub(2)
     await runMatchmaking(NOW)
-    await score(a.members[0], "placeBuilding", NOW + 1)
-    await score(b.members[0], "placeBuilding", NOW + 1)
+    await score(a.members[0], "graffiti", NOW + 1)
+    await score(b.members[0], "graffiti", NOW + 1)
     const end = NOW + CITY_WARS_CONFIG.roundDurationMs
     await settleDueRounds(end)
     await processDueRewards(end)
@@ -154,11 +162,11 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
   })
 
   it("retries a failed grant 3 times at 10 s intervals, then records the failure (30.8)", async () => {
-    const a = await makeClub(1, false) // members without a City: grants fail
-    const b = await makeClub(1, false)
+    const a = await makeClub(2, false) // members without a City: grants fail
+    const b = await makeClub(2, false)
     await runMatchmaking(NOW)
     // Scoring needs no City.
-    await score(a.members[0], "placeBuilding", NOW + 1)
+    await score(a.members[0], "graffiti", NOW + 1)
     const end = NOW + CITY_WARS_CONFIG.roundDurationMs
     await settleDueRounds(end)
     const step = CITY_WARS_CONFIG.retryIntervalMs

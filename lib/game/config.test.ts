@@ -182,7 +182,7 @@ describe("service networks (Req 6.1)", () => {
 describe("specializations (Req 7.1, 7.6)", () => {
   it("defines the six specializations with valid thresholds and 1..20 buildings", () => {
     expect(Object.keys(SPECIALIZATIONS).sort()).toEqual(
-      ["education", "entertainment", "gambling", "landmarks", "parks", "transportation"].sort(),
+      ["education", "entertainment", "gambling", "hot_spots", "landmarks", "parks", "transportation", "worship"].sort(),
     )
     for (const s of Object.values(SPECIALIZATIONS)) {
       expect(Number.isInteger(s.unlockPopulation)).toBe(true)
@@ -191,6 +191,16 @@ describe("specializations (Req 7.1, 7.6)", () => {
       expect(s.buildings.length).toBeGreaterThanOrEqual(1)
       expect(s.buildings.length).toBeLessThanOrEqual(20)
     }
+  })
+
+  it("has 8 specializations with >= 6 buildings, 7 worship categories x >= 2, and >= 6 hot spots (Req 11.1, 11.2, 11.4)", () => {
+    expect(Object.keys(SPECIALIZATIONS)).toHaveLength(8)
+    for (const s of Object.values(SPECIALIZATIONS)) expect(s.buildings.length).toBeGreaterThanOrEqual(6)
+    const cats = new Map<string, number>()
+    for (const b of SPECIALIZATIONS.worship.buildings) cats.set(b.worshipCategory!, (cats.get(b.worshipCategory!) ?? 0) + 1)
+    expect(cats.size).toBe(7)
+    for (const n of cats.values()) expect(n).toBeGreaterThanOrEqual(2)
+    expect(SPECIALIZATIONS.hot_spots.buildings.length).toBeGreaterThanOrEqual(6)
   })
 
   it("each building defines level, cost, time, bonus and radius in range", () => {

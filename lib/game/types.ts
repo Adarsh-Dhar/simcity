@@ -206,6 +206,10 @@ export interface LedgerEntry {
     | "discard"
     | "special_item"
     | "maintenance"
+    | "store_purchase"
+    | "regional_exchange"
+    | "keyed_reward"
+    | "pass_claim"
   resource: LedgerResource
   /** Signed delta (the amount actually credited/debited). */
   delta: number
@@ -305,6 +309,18 @@ export interface CityState {
   satelliteOf?: string
   /** Themed_Region id whose production changes apply to this Satellite_City. */
   satelliteTheme?: string
+  /** Regional_Currency balances keyed by Themed_Region id (Req 10.1, 17.6); absent means none earned. */
+  regionalCurrency?: Record<string, number>
+
+  // ---- Buildit parity completion, Req 7.9 (optional; absent means no City_Wars damage) ----
+  /** City_Wars damage per building id (1..100); removed when repaired. */
+  damagedBuildings?: Record<string, number>
+  /** Owned City_Wars Disaster_Cards by card id (Req 8.2, 8.3); absent means none. */
+  disasterCards?: Record<string, number>
+
+  // ---- Buildit parity completion, Req 16.5-16.6 (optional; absent means 0) ----
+  /** Storage_Expansion_Items used on this City; each adds STORAGE_EXPANSION.amountPerUse capacity. */
+  storageExpansionsUsed?: number
 }
 
 export interface ShipmentReward {

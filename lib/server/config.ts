@@ -33,7 +33,24 @@ export class ConfigError extends Error {
   }
 }
 
+/** Variables that must be set when NODE_ENV is production (Req 28.7). */
+export const REQUIRED_PRODUCTION_VARIABLES = ["DATABASE_URL", "SESSION_SIGNING_KEY", "ALLOWED_ORIGIN"] as const
+
+/**
+ * Production startup check: throws ConfigError naming every required variable
+ * that is missing or empty (never values). No-op outside production.
+ */
+export function assertProductionConfig(env: NodeJS.ProcessEnv = process.env): void {
+  if (env.NODE_ENV !== "production") return
+  const missing: string[] = REQUIRED_PRODUCTION_VARIABLES.filter((k) => !env[k] || env[k]!.trim() === "")
+  if (env.SESSION_SIGNING_KEY && env.SESSION_SIGNING_KEY.length < 32 && !missing.includes("SESSION_SIGNING_KEY")) {
+    missing.push("SESSION_SIGNING_KEY")
+  }
+  if (missing.length > 0) throw new ConfigError(missing)
+}
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
+  assertProductionConfig(env)
   const parsed = envSchema.safeParse(env)
   if (!parsed.success) {
     const names = Array.from(new Set(parsed.error.issues.map((i) => String(i.path[0] ?? "unknown"))))

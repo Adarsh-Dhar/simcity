@@ -1,22 +1,61 @@
-import { ITEM_IDS, MATERIAL_IDS, RESOURCES, SATELLITE_UNLOCK_LEVEL } from "./config"
+import { ITEM_IDS, MATERIAL_IDS, RESOURCES, THEMED_REGIONS, FIRST_REGION_CAPITAL_LEVEL } from "./config"
 import { createInitialCity, storageCapacity, storageUsed } from "./engine"
 import { themedRegionById } from "./themes"
 import type { CityState, InventoryKey } from "./types"
 
 /**
- * Pure Satellite_City and transfer rules (Req 26.1-26.8).
+ * Pure Satellite_City and transfer rules (Req 10, 26.4-26.8).
  * The server (`lib/server/satellite.ts`) applies these functions to rows it has locked.
  */
 
-export type SatelliteCreateRejection = "level_requirement_not_met" | "limit_reached" | "unknown_theme"
+export type SatelliteCreateRejection = "region_locked" | "limit_reached" | "unknown_theme"
 
-export type SatelliteCreateCheck = { ok: true } | { ok: false; error: SatelliteCreateRejection }
+/** What a player must reach to found in a Themed_Region, and how far they are (Req 10.6). */
+export interface RegionUnlockStatus {
+  themeId: string
+  unlocked: boolean
+  /** "capital_level" for the first region, "total_population" for later ones (Req 10.3, 10.4). */
+  condition: "capital_level" | "total_population"
+  required: number
+  progress: number
+}
 
-/** Whether an Account may found a Satellite_City now (Req 26.1, 26.2, 26.3). */
-export function checkSatelliteCreation(input: { level: number; existingSatellites: number; themeId: string }): SatelliteCreateCheck {
-  if (!themedRegionById(input.themeId)) return { ok: false, error: "unknown_theme" }
-  if (input.level < SATELLITE_UNLOCK_LEVEL) return { ok: false, error: "level_requirement_not_met" }
-  if (input.existingSatellites >= 1) return { ok: false, error: "limit_reached" }
+export interface SatelliteCreateInput {
+  /** Capital_City level. */
+  capitalLevel: number
+  /** Total Population across all of the Account's Cities. */
+  totalPopulation: number
+  /** Themed_Region ids that already hold one of the Account's Satellite_Cities. */
+  existingThemes: readonly string[]
+  themeId: string
+}
+
+export type SatelliteCreateCheck =
+  | { ok: true }
+  | { ok: false; error: "unknown_theme" | "limit_reached" }
+  | { ok: false; error: "region_locked"; unlock: RegionUnlockStatus }
+
+/**
+ * Unlock state of a Themed_Region on the ladder (Req 10.3, 10.4, 10.6): the first
+ * region needs Capital_City level `FIRST_REGION_CAPITAL_LEVEL`; later regions need
+ * total Population at their `populationMilestone`. Monotonic in both inputs.
+ */
+export function regionUnlockStatus(themeId: string, capitalLevel: number, totalPopulation: number): RegionUnlockStatus | undefined {
+  const index = THEMED_REGIONS.findIndex((t) => t.id === themeId)
+  if (index < 0) return undefined
+  if (index === 0) {
+    return { themeId, unlocked: capitalLevel >= FIRST_REGION_CAPITAL_LEVEL, condition: "capital_level", required: FIRST_REGION_CAPITAL_LEVEL, progress: capitalLevel }
+  }
+  const required = THEMED_REGIONS[index].populationMilestone
+  return { themeId, unlocked: totalPopulation >= required, condition: "total_population", required, progress: totalPopulation }
+}
+
+/** Whether an Account may found a Satellite_City in a region now (Req 10.2, 10.3, 10.4, 10.6). */
+export function checkSatelliteCreation(input: SatelliteCreateInput): SatelliteCreateCheck {
+  const unlock = regionUnlockStatus(input.themeId, input.capitalLevel, input.totalPopulation)
+  if (!unlock) return { ok: false, error: "unknown_theme" }
+  if (input.existingThemes.includes(input.themeId)) return { ok: false, error: "limit_reached" }
+  if (!unlock.unlocked) return { ok: false, error: "region_locked", unlock }
   return { ok: true }
 }
 

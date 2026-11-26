@@ -9,6 +9,7 @@ import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity, updateCity, type StoredCity } from "./cities"
 import { query, withTransaction } from "./db"
+import { checkReplay, hashRequest, IdempotencyMismatchError, recordApplied } from "./idempotency"
 import { writeLedger } from "./ledger"
 
 /**
@@ -48,6 +49,8 @@ export interface PlaceOrderInput {
    * this price with enough quantity left (Req 15.5, 15.6).
    */
   listingId?: string
+  /** Optional Idempotency_Key (Req 1.8): an identical replay returns the first result without a second fill. */
+  idempotencyKey?: string
   clock?: () => number
 }
 
@@ -76,6 +79,8 @@ export interface BookLevel {
   unitPrice: number
   quantity: number
   orders: number
+  /** Epoch ms of the oldest open order at this price. */
+  oldestCreatedAt: number
 }
 export interface OrderBookView {
   itemId: StorableId
@@ -330,6 +335,18 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     if (own.stored.regionId !== regionId) return fail(ERROR_CODES.versionConflict)
     const city = own.state
 
+    // Replay check under the City lock, before any mutating work (Req 1.8).
+    const requestHash = hashRequest({ side, itemId, quantity, unitPrice, listingId })
+    if (input.idempotencyKey !== undefined) {
+      try {
+        const replay = await checkReplay(accountId, input.idempotencyKey, requestHash, client)
+        if (replay) return { ...(replay.result as Omit<PlaceOrderSuccess, "ok">), ok: true }
+      } catch (e) {
+        if (e instanceof IdempotencyMismatchError) return fail(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" })
+        throw e
+      }
+    }
+
     const waitSecs = await rateLimitRemainingSeconds(client, accountId, now)
     if (waitSecs > 0) return { ...fail(ERROR_CODES.rateLimited), retryAfterSeconds: waitSecs }
 
@@ -477,14 +494,15 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     await recordOperation(client, accountId, "create", now)
     const written = await cache.flush(accountId)
     if (!written) throw new Error("own city was not written")
-    return {
-      ok: true,
+    const body = {
       order: final,
       executions: result.executions,
       city: written.city,
       cityVersion: written.version,
       serverTime: now,
     }
+    if (input.idempotencyKey !== undefined) await recordApplied(accountId, input.idempotencyKey, requestHash, body, client)
+    return { ok: true, ...body }
   })
 }
 
@@ -587,8 +605,9 @@ export async function getOrderBook(
   const depth = opts.depth ?? ORDER_BOOK_DEPTH
   await expireDueOrders(now, { regionId, itemId })
   const side = async (s: "buy" | "sell"): Promise<BookLevel[]> => {
-    const res = await query<{ unit_price: string; qty: string; n: string }>(
-      `SELECT unit_price::text AS unit_price, sum(quantity - filled_quantity)::text AS qty, count(*)::text AS n
+    const res = await query<{ unit_price: string; qty: string; n: string; oldest: string }>(
+      `SELECT unit_price::text AS unit_price, sum(quantity - filled_quantity)::text AS qty, count(*)::text AS n,
+              floor(extract(epoch FROM min(created_at)) * 1000)::text AS oldest
          FROM market_orders
         WHERE region_id = $1 AND item_id = $2 AND side = $3 AND status = 'open'
         GROUP BY unit_price
@@ -596,7 +615,7 @@ export async function getOrderBook(
         LIMIT $4`,
       [regionId, itemId, s, depth],
     )
-    return res.rows.map((r) => ({ unitPrice: Number(r.unit_price), quantity: Number(r.qty), orders: Number(r.n) }))
+    return res.rows.map((r) => ({ unitPrice: Number(r.unit_price), quantity: Number(r.qty), orders: Number(r.n), oldestCreatedAt: Number(r.oldest) }))
   }
   return { itemId, regionId, buys: await side("buy"), sells: await side("sell") }
 }

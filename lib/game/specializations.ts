@@ -100,11 +100,15 @@ export function specializationBonusFor(
 ): number {
   if (zone.status !== "active") return 0
   let sum = 0
+  // Req 11.5: overlapping Hot_Spots of the same bonus type apply only the larger bonus once.
+  let hotSpotMax = 0
   for (const { b, def } of operationalSpecs(buildings)) {
     if (def.bonusType !== type || def.radius <= 0) continue
-    if (inRadius(b, zone, def.radius)) sum += def.bonusValue
+    if (!inRadius(b, zone, def.radius)) continue
+    if (SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots") hotSpotMax = Math.max(hotSpotMax, def.bonusValue)
+    else sum += def.bonusValue
   }
-  return Math.min(sum, SPECIALIZATION_CAPS[type])
+  return Math.min(sum + hotSpotMax, SPECIALIZATION_CAPS[type])
 }
 
 /** Req 7.9: Population capacity bonus, once per operational building, independent of zones in range. */

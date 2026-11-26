@@ -7,6 +7,7 @@
 
 import { BUILDING_BY_ID, ROAD_TYPES, ROAD_TYPE_ORDER, TRAFFIC } from "./config"
 import { trafficReductionMultiplier } from "./specializations"
+import { streetcarDemandMultiplier } from "./streetcars"
 import type { Building, TrafficState } from "./types"
 
 /** Capacity used for road pieces without a ROAD_TYPES entry (e.g. roundabout). */
@@ -34,7 +35,7 @@ export function computeTraffic(buildings: Building[], population: number): Traff
       !b.suspended &&
       BUILDING_BY_ID.get(b.type)?.category === "commercial",
   ).length
-  const demand = Math.max(0, population) * TRAFFIC.loadPerResident + commercial * TRAFFIC.loadPerCommercialActivity
+  const demand = Math.max(0, population) * TRAFFIC.loadPerResident * streetcarDemandMultiplier(buildings) + commercial * TRAFFIC.loadPerCommercialActivity
   const perSegment = demand / roads.length
 
   const load: Record<string, number> = {}

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto"
-import { CITY_SCHEMA_VERSION } from "../game/config"
+import { CITY_SCHEMA_VERSION, THEMED_REGIONS } from "../game/config"
 import { settle } from "../game/engine"
-import { checkSatelliteCreation, createSatelliteCity, transferItems } from "../game/satellite"
+import { checkSatelliteCreation, createSatelliteCity, regionUnlockStatus, transferItems, type RegionUnlockStatus } from "../game/satellite"
 import type { CityState } from "../game/types"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
@@ -51,19 +51,20 @@ function toStored(row: SatelliteRow): StoredSatellite {
   return { id: row.id, accountId: row.account_id, theme: row.theme, version: row.version, state, lastSettledAt: row.last_settled_at }
 }
 
-async function loadSatelliteRow(db: Queryable, accountId: string, forUpdate: boolean): Promise<StoredSatellite | null> {
-  const res = await db.query(`SELECT ${COLUMNS} FROM satellite_cities WHERE account_id = $1${forUpdate ? " FOR UPDATE" : ""}`, [accountId])
-  return res.rows[0] ? toStored(res.rows[0] as SatelliteRow) : null
+/** All of the Account's Satellite_Cities, oldest first. */
+async function loadSatelliteRows(db: Queryable, accountId: string, forUpdate: boolean): Promise<StoredSatellite[]> {
+  const res = await db.query(`SELECT ${COLUMNS} FROM satellite_cities WHERE account_id = $1 ORDER BY created_at, id${forUpdate ? " FOR UPDATE" : ""}`, [accountId])
+  return (res.rows as SatelliteRow[]).map(toStored)
 }
 
-async function writeSatellite(db: Queryable, accountId: string, state: CityState, expectedVersion: number, settledAt: number): Promise<StoredSatellite> {
+async function writeSatellite(db: Queryable, satelliteId: string, state: CityState, expectedVersion: number, settledAt: number): Promise<StoredSatellite> {
   const res = await db.query(
     `UPDATE satellite_cities
         SET state = $1::jsonb, schema_version = $2, version = version + 1,
             last_settled_at = to_timestamp($5::float8 / 1000.0)
-      WHERE account_id = $3 AND version = $4
+      WHERE id = $3 AND version = $4
       RETURNING ${COLUMNS}`,
-    [JSON.stringify(state), state.schemaVersion, accountId, expectedVersion, settledAt],
+    [JSON.stringify(state), state.schemaVersion, satelliteId, expectedVersion, settledAt],
   )
   if (!res.rows[0]) throw new Error("satellite update rejected")
   return toStored(res.rows[0] as SatelliteRow)
@@ -71,7 +72,7 @@ async function writeSatellite(db: Queryable, accountId: string, state: CityState
 
 const fail = (error: ErrorCode, fields?: Record<string, string>): SatelliteFailure => ({ ok: false, error, ...(fields ? { fields } : {}) })
 
-/** Founds the Account's Satellite_City in a Themed_Region (Req 26.1, 26.2, 26.3, 26.4). */
+/** Founds the Account's Satellite_City in a Themed_Region, one per region (Req 10.2-10.4, 10.6). */
 export async function createSatellite(
   accountId: string,
   themeId: string,
@@ -81,11 +82,20 @@ export async function createSatellite(
     const main = await loadCity(accountId, { db: client, forUpdate: true })
     if (!main.ok) return fail(ERROR_CODES.notFound)
     const now = clock()
-    const existing = await loadSatelliteRow(client, accountId, true)
-    const check = checkSatelliteCreation({ level: main.city.state.level, existingSatellites: existing ? 1 : 0, themeId })
+    const existing = await loadSatelliteRows(client, accountId, true)
+    const totalPopulation = main.city.state.population + existing.reduce((sum, e) => sum + (e.state.population ?? 0), 0)
+    const check = checkSatelliteCreation({
+      capitalLevel: main.city.state.level,
+      totalPopulation,
+      existingThemes: existing.map((e) => e.theme),
+      themeId,
+    })
     if (!check.ok) {
       if (check.error === "limit_reached") return fail(ERROR_CODES.limitExceeded, { satellite: "limit_reached" })
-      if (check.error === "level_requirement_not_met") return fail(ERROR_CODES.forbidden, { level: "level_requirement_not_met" })
+      if (check.error === "region_locked") {
+        const { condition, required, progress } = check.unlock
+        return fail(ERROR_CODES.forbidden, { region: "region_locked", condition, required: String(required), progress: String(progress) })
+      }
       return fail(ERROR_CODES.invalidRequest, { themeId: "unknown_theme" })
     }
     const id = randomUUID()
@@ -101,16 +111,27 @@ export async function createSatellite(
   })
 }
 
-/** The Satellite_City settled to Server_Time (not persisted), or null when none exists (Req 26.9). */
-export async function getSatellite(
-  accountId: string,
-  clock: () => number = Date.now,
-): Promise<{ satellite: StoredSatellite | null; city: CityState | null; serverTime: number }> {
-  const res = await query(`SELECT ${COLUMNS} FROM satellite_cities WHERE account_id = $1`, [accountId])
+export interface SatelliteListing {
+  /** The oldest Satellite_City, or null; kept for single-satellite callers. */
+  satellite: StoredSatellite | null
+  city: CityState | null
+  /** Every Satellite_City with its state settled in memory to Server_Time. */
+  satellites: { satellite: StoredSatellite; city: CityState }[]
+  /** Unlock status of each Themed_Region against the Account's current progress (Req 10.6). */
+  regions: RegionUnlockStatus[]
+  serverTime: number
+}
+
+/** The Account's Satellite_Cities settled to Server_Time (not persisted) and the region ladder (Req 10.6, 26.9). */
+export async function getSatellite(accountId: string, clock: () => number = Date.now): Promise<SatelliteListing> {
   const serverTime = clock()
-  if (!res.rows[0]) return { satellite: null, city: null, serverTime }
-  const satellite = toStored(res.rows[0] as SatelliteRow)
-  return { satellite, city: settle(satellite.state, serverTime).state, serverTime }
+  const rows = await loadSatelliteRows({ query }, accountId, false)
+  const mainRes = await query("SELECT state FROM cities WHERE account_id = $1", [accountId])
+  const mainState = mainRes.rows[0] ? ((typeof mainRes.rows[0].state === "string" ? JSON.parse(mainRes.rows[0].state) : mainRes.rows[0].state) as CityState) : null
+  const satellites = rows.map((satellite) => ({ satellite, city: settle(satellite.state, serverTime).state }))
+  const totalPopulation = (mainState?.population ?? 0) + rows.reduce((sum, r) => sum + (r.state.population ?? 0), 0)
+  const regions = THEMED_REGIONS.flatMap((t) => regionUnlockStatus(t.id, mainState?.level ?? 0, totalPopulation) ?? [])
+  return { satellite: satellites[0]?.satellite ?? null, city: satellites[0]?.city ?? null, satellites, regions, serverTime }
 }
 
 export type TransferDirection = "to_satellite" | "to_main"
@@ -119,6 +140,8 @@ export interface TransferInput {
   accountId: string
   direction: TransferDirection
   items: Record<string, number>
+  /** Themed_Region of the Satellite_City to use; defaults to the oldest one. */
+  themeId?: string
   cityVersion: number
   idempotencyKey: string
   requestHash: string
@@ -148,7 +171,8 @@ export async function transferBetweenCities(input: TransferInput): Promise<Trans
     const loaded = await loadCity(input.accountId, { db: client, forUpdate: true })
     if (!loaded.ok) return { ok: false, error: loaded.error }
     const main = loaded.city
-    const sat = await loadSatelliteRow(client, input.accountId, true)
+    const sats = await loadSatelliteRows(client, input.accountId, true)
+    const sat = input.themeId ? sats.find((x) => x.theme === input.themeId) : sats[0]
     if (!sat) return { ok: false, error: ERROR_CODES.notFound, fields: { satellite: "none" } }
     const now = clock()
 
@@ -190,7 +214,7 @@ export async function transferBetweenCities(input: TransferInput): Promise<Trans
       [JSON.stringify(nextMain), nextMain.schemaVersion, input.accountId, now, main.version],
     )
     if (!updatedMain.rows[0]) throw new Error("city update rejected")
-    const updatedSat = await writeSatellite(client, input.accountId, nextSat, sat.version, now)
+    const updatedSat = await writeSatellite(client, sat.id, nextSat, sat.version, now)
 
     await writeLedger(client, input.accountId, main.id, main.state, nextMain, `satellite_transfer_${input.direction}`)
     await writeLedger(client, input.accountId, sat.id, sat.state, nextSat, `satellite_transfer_${input.direction}`)

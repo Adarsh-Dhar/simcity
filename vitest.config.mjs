@@ -16,16 +16,16 @@ export default defineConfig({
         extends: true,
         test: {
           name: "unit",
-          include: ["**/*.test.ts"],
-          exclude: ["**/node_modules/**", "**/.next/**", "**/*.db.test.ts"],
+          include: ["**/*.test.{ts,tsx}"],
+          exclude: ["**/node_modules/**", "**/.next/**", "**/e2e/**", "**/*.db.test.{ts,tsx}"],
         },
       },
       {
         extends: true,
         test: {
           name: "db",
-          include: ["**/*.db.test.ts"],
-          exclude: ["**/node_modules/**", "**/.next/**"],
+          include: ["**/*.db.test.{ts,tsx}"],
+          exclude: ["**/node_modules/**", "**/.next/**", "**/e2e/**"],
           fileParallelism: false,
         },
       },

@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useState, type ReactNode } from "react"
-import { api, type RegionEventView, type RegionProjectView, type VisitSnapshotView } from "@/lib/client/api"
+import { api, type RegionEventView, type RegionListingView, type RegionProjectView, type VisitSnapshotView } from "@/lib/client/api"
 import { useServerNow } from "@/lib/client/clock"
 import {
   REGION_REFRESH_MS,
@@ -74,7 +74,7 @@ function RegionMapSection() {
 
 // --- Visit (Req 20.1-20.4, 20.10, 20.11) ---
 /** Visit view: a read-only City snapshot with every Action control disabled until closed. */
-function VisitSection() {
+function VisitSection({ onVisit }: { onVisit?: (snapshot: VisitSnapshotView, listings: RegionListingView[]) => void }) {
   const [cities, setCities] = useState<{ cityId: string; ownerName: string }[]>([])
   const [visit, setVisit] = useState<VisitSnapshotView | null>(null)
   const [message, setMessage] = useState<string | null>(null)
@@ -90,7 +90,10 @@ function VisitSection() {
   const open = async (cityId: string) => {
     setMessage(null)
     const r = await api.getVisit(cityId)
-    if (r.ok) setVisit(r.snapshot)
+    if (r.ok) {
+      if (onVisit) onVisit(r.snapshot, r.listings)
+      else setVisit(r.snapshot)
+    }
     else setMessage(visitErrorMessage(r.error, "visit"))
   }
   const gift = async () => {
@@ -273,11 +276,11 @@ function EventsSection() {
 }
 // --- end Events ---
 
-export default function RegionPanel() {
+export default function RegionPanel({ onVisit }: { onVisit?: (snapshot: VisitSnapshotView, listings: RegionListingView[]) => void } = {}) {
   return (
     <div className="mn-screen">
       <RegionMapSection />
-      <VisitSection />
+      <VisitSection onVisit={onVisit} />
       <ProjectsSection />
       <EventsSection />
     </div>

@@ -62,6 +62,36 @@ export async function getVisitSnapshot(cityId: string): Promise<VisitResult> {
   return { ok: true, snapshot: toVisitSnapshot(cityId, row.account_id, row.username, deserializeCity(row)) }
 }
 
+/** One open Sell_Listing of the visited Account (Req 5.5). */
+export interface VisitListing {
+  readonly id: string
+  readonly itemId: string
+  readonly quantity: number
+  readonly unitPrice: number
+  readonly expiresAt: number
+}
+
+/** Open Sell_Listings of the visited City's Account: goods, remaining quantity and price only. */
+export async function getVisitListings(cityId: string, now: number = Date.now()): Promise<VisitListing[]> {
+  if (!UUID.test(cityId)) return []
+  const r = await query<{ id: string; item_id: string; remaining: string; unit_price: string; expires_ms: string }>(
+    `SELECT o.id, o.item_id, (o.quantity - o.filled_quantity)::text AS remaining, o.unit_price::text AS unit_price,
+            floor(extract(epoch FROM o.expires_at) * 1000)::text AS expires_ms
+       FROM market_orders o JOIN cities c ON c.account_id = o.account_id
+      WHERE c.id = $1 AND o.side = 'sell' AND o.status = 'open' AND o.quantity > o.filled_quantity
+        AND o.expires_at > to_timestamp($2::double precision / 1000.0)
+      ORDER BY o.unit_price, o.created_at, o.id LIMIT 100`,
+    [cityId, now],
+  )
+  return r.rows.map((row) => ({
+    id: row.id,
+    itemId: row.item_id,
+    quantity: Number(row.remaining),
+    unitPrice: Number(row.unit_price),
+    expiresAt: Number(row.expires_ms),
+  }))
+}
+
 export type GiftResult =
   | { ok: true; reward: number; city: CityState; cityVersion: number; serverTime: number }
   | { ok: false; error: typeof ERROR_CODES.giftUnavailable | typeof ERROR_CODES.invalidRequest }

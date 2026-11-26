@@ -37,6 +37,7 @@ import {
   ROAD_TYPE_ORDER,
   SIMULATION,
   SPECIAL_ITEMS,
+  STORAGE_EXPANSION,
   SPECIAL_ITEM_IDS,
   SPEEDUP,
   STARTING_CITY,
@@ -202,6 +203,23 @@ export function addSpecialItem(
   return { state: withEntry({ ...city, specialItems: { ...city.specialItems, [id]: held + credited } }, entry), entry }
 }
 
+/** Consume Special_Items; rejects without change when fewer than `qty` are held. */
+export function spendSpecialItem(
+  city: CityState,
+  id: SpecialItemId,
+  qty: number,
+  reason: string,
+  now: number,
+  idempotencyKey?: string,
+  kind: LedgerEntry["kind"] = "special_item",
+): { ok: true; state: CityState; entry: LedgerEntry } | { ok: false; error: PlacementError } {
+  if (!Number.isInteger(qty) || qty < 1) return { ok: false, error: err("invalid_state", "Invalid quantity.") }
+  const held = city.specialItems[id] ?? 0
+  if (held < qty) return { ok: false, error: err("unaffordable", `Not enough ${SPECIAL_ITEMS[id].name}.`) }
+  const entry: LedgerEntry = { ...makeEntry(kind, id, -qty, reason, now, idempotencyKey), balance: held - qty }
+  return { ok: true, state: withEntry({ ...city, specialItems: { ...city.specialItems, [id]: held - qty } }, entry), entry }
+}
+
 // ---------------------------------------------------------------------------
 // inventory / storage
 
@@ -213,13 +231,13 @@ export function storageUsed(inventory: Inventory): number {
 }
 
 /** Storage_Capacity: starting capacity plus every connected, finished storage building. */
-export function storageCapacity(city: Pick<CityState, "buildings">): number {
+export function storageCapacity(city: Pick<CityState, "buildings"> & { storageExpansionsUsed?: number }): number {
   const connected = computeConnected(city.buildings)
   const bonus = city.buildings.reduce((sum, b) => {
     if (b.status !== "active" || !connected.has(b.id)) return sum
     return sum + (defFor(b)?.storageCapacity ?? 0)
   }, 0)
-  return STORAGE.startingCapacity + bonus
+  return STORAGE.startingCapacity + bonus + Math.max(0, Math.floor(city.storageExpansionsUsed ?? 0)) * STORAGE_EXPANSION.amountPerUse
 }
 
 /** Whole units that can still be added before hitting Storage_Capacity. */
@@ -1790,11 +1808,19 @@ export function snapRequest(req: PlaceRequest): PlaceRequest {
   return { ...req, x: even(req.x), y: even(req.y) }
 }
 
-export function validatePlacement(city: CityState, req: PlaceRequest): PlacementError | null {
+export function validatePlacement(
+  city: CityState,
+  req: PlaceRequest,
+  /** Design_Challenge buildings granted to the account. When given, ungranted designReward buildings are rejected (Req 14.5, 14.6). */
+  grantedDesignBuildings?: ReadonlySet<string>,
+): PlacementError | null {
   req = snapRequest(req)
   const def = BUILDING_BY_ID.get(req.type)
   if (!def) return err("not_found", "Unknown building type.")
   if (def.fixed) return err("locked", `${def.name} is part of your starting city.`)
+  if (def.designReward && grantedDesignBuildings && !grantedDesignBuildings.has(def.id)) {
+    return err("locked", `${def.name} has not been unlocked from the Design Challenge reward track.`)
+  }
   if (req.type === CITY_HALL_ID && city.buildings.some((b) => b.type === CITY_HALL_ID)) {
     return err("occupied", "Your city already has a City Hall.")
   }
@@ -1830,11 +1856,17 @@ export function validatePlacement(city: CityState, req: PlaceRequest): Placement
   return null
 }
 
-export function placeBuilding(city: CityState, req: PlaceRequest, now = Date.now(), idempotencyKey?: string): ActionResult {
+export function placeBuilding(
+  city: CityState,
+  req: PlaceRequest,
+  now = Date.now(),
+  idempotencyKey?: string,
+  grantedDesignBuildings?: ReadonlySet<string>,
+): ActionResult {
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate) return duplicate
   req = snapRequest(req)
-  const problem = validatePlacement(city, req)
+  const problem = validatePlacement(city, req, grantedDesignBuildings)
   if (problem) return fail(problem)
   const def = BUILDING_BY_ID.get(req.type)!
   const rotation = req.rotation ?? 0

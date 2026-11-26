@@ -22,7 +22,7 @@ const STORABLES: string[] = [...MATERIAL_IDS, ...ITEM_IDS]
 const arbCase = fc.record({
   added: fc.constantFrom(...ADDED_RECIPES),
   // Unrelated stock, kept small so Storage_Capacity is never the limiting factor.
-  extras: fc.array(fc.integer({ min: 0, max: 4 }), { minLength: STORABLES.length, maxLength: STORABLES.length }),
+  extras: fc.array(fc.integer({ min: 0, max: 2 }), { minLength: STORABLES.length, maxLength: STORABLES.length }),
   // Surplus above the recipe's exact input requirement.
   surplus: fc.array(fc.integer({ min: 0, max: 4 }), { minLength: 4, maxLength: 4 }),
 })

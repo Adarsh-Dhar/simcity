@@ -1,6 +1,6 @@
 // Unit tests for Satellite_City rules. Requirements: 26.1-26.8
 import { describe, expect, it } from "vitest"
-import { FACTORY_RECIPES, SATELLITE_UNLOCK_LEVEL, STORAGE, THEMED_REGIONS } from "./config"
+import { FACTORY_RECIPES, FIRST_REGION_CAPITAL_LEVEL, STORAGE, THEMED_REGIONS } from "./config"
 import { collectFactoryJob, settle, startFactoryJob, storageUsed } from "./engine"
 import { checkSatelliteCreation, createSatelliteCity, transferItems } from "./satellite"
 import { BASE_TIME, freshCity } from "./test-utils"
@@ -13,19 +13,30 @@ function withStock(city: CityState, stock: Record<string, number>): CityState {
   return { ...city, inventory: { ...city.inventory, ...stock } }
 }
 
-describe("checkSatelliteCreation", () => {
-  it("allows creation at the unlock level", () => {
-    expect(checkSatelliteCreation({ level: SATELLITE_UNLOCK_LEVEL, existingSatellites: 0, themeId: theme.id })).toEqual({ ok: true })
+describe("checkSatelliteCreation (region ladder)", () => {
+  const base = { totalPopulation: 0, existingThemes: [] as string[] }
+  it("unlocks the first region at Capital level 25", () => {
+    expect(checkSatelliteCreation({ ...base, capitalLevel: FIRST_REGION_CAPITAL_LEVEL, themeId: theme.id })).toEqual({ ok: true })
   })
-  it("rejects below the unlock level", () => {
-    expect(checkSatelliteCreation({ level: SATELLITE_UNLOCK_LEVEL - 1, existingSatellites: 0, themeId: theme.id })).toEqual({
+  it("rejects a locked first region with its condition and progress", () => {
+    expect(checkSatelliteCreation({ ...base, capitalLevel: FIRST_REGION_CAPITAL_LEVEL - 1, themeId: theme.id })).toMatchObject({
       ok: false,
-      error: "level_requirement_not_met",
+      error: "region_locked",
+      unlock: { condition: "capital_level", required: FIRST_REGION_CAPITAL_LEVEL, progress: FIRST_REGION_CAPITAL_LEVEL - 1 },
     })
   })
-  it("rejects a second satellite and unknown themes", () => {
-    expect(checkSatelliteCreation({ level: 60, existingSatellites: 1, themeId: theme.id })).toEqual({ ok: false, error: "limit_reached" })
-    expect(checkSatelliteCreation({ level: 60, existingSatellites: 0, themeId: "nope" })).toEqual({ ok: false, error: "unknown_theme" })
+  it("gates later regions on total Population milestones", () => {
+    const next = THEMED_REGIONS[1]
+    const input = { capitalLevel: 60, existingThemes: [theme.id], themeId: next.id }
+    expect(checkSatelliteCreation({ ...input, totalPopulation: next.populationMilestone - 1 })).toMatchObject({
+      error: "region_locked",
+      unlock: { condition: "total_population", required: next.populationMilestone, progress: next.populationMilestone - 1 },
+    })
+    expect(checkSatelliteCreation({ ...input, totalPopulation: next.populationMilestone })).toEqual({ ok: true })
+  })
+  it("allows one satellite per region and rejects unknown themes", () => {
+    expect(checkSatelliteCreation({ ...base, capitalLevel: 60, existingThemes: [theme.id], themeId: theme.id })).toEqual({ ok: false, error: "limit_reached" })
+    expect(checkSatelliteCreation({ ...base, capitalLevel: 60, themeId: "nope" })).toEqual({ ok: false, error: "unknown_theme" })
   })
 })
 

@@ -105,7 +105,10 @@ export function prepareLocalSave(save: { v?: number; city: Record<string, unknow
     if (!isNum(q) || q < 0) return invalid("inventory")
     inventory[k] = Math.floor(q)
   }
+  // Saves written before the catalogue grew lack the newer ids; treat a missing id as 0.
+  city.specialItems = { ...city.specialItems }
   for (const id of SPECIAL_ITEM_IDS) {
+    if (city.specialItems[id] === undefined) city.specialItems[id] = 0
     const q = city.specialItems[id]
     if (!isNum(q) || q < 0) return invalid("specialItems")
   }

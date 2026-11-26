@@ -15,6 +15,8 @@ export const GET = withDatabaseGuard(
     return okResponse(
       {
         satellite: r.satellite ? { id: r.satellite.id, theme: r.satellite.theme, version: r.satellite.version, city: r.city } : null,
+        satellites: r.satellites.map((x) => ({ id: x.satellite.id, theme: x.satellite.theme, version: x.satellite.version, city: x.city })),
+        regions: r.regions,
         themes: THEMED_REGIONS.map((t) => ({ id: t.id, name: t.name, outputMultipliers: t.outputMultipliers })),
         serverTime: r.serverTime,
       },

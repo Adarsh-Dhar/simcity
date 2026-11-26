@@ -1,6 +1,14 @@
 /** Runs once at server start (Node runtime only): migrate or exit (Req 8.7, 8.8). */
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return
+  // Refuse to start in production when a required variable is missing (Req 28.7).
+  const { assertProductionConfig } = await import("./lib/server/config")
+  try {
+    assertProductionConfig()
+  } catch (err) {
+    console.error(`[config] FATAL: ${err instanceof Error ? err.message : "invalid configuration"}. Exiting.`)
+    process.exit(1)
+  }
   // Skip when no database is configured (e.g. the offline client build/dev flow).
   if (!process.env.DATABASE_URL) return
   const { migrateOrExit } = await import("./lib/server/migrate")
@@ -25,4 +33,10 @@ export async function register(): Promise<void> {
     settleDueEvents().catch((err) => console.warn("event sweep failed", err instanceof Error ? err.message : err))
   }, 5_000)
   eventSweep.unref?.()
+  // Run City_Wars matchmaking, settlement and reward grants on a schedule; each matchmaking window is 15 minutes or less (Req 6.4).
+  const { sweepCityWars } = await import("./lib/server/cityWars")
+  const warSweep = setInterval(() => {
+    sweepCityWars().catch((err) => console.warn("city wars sweep failed", err instanceof Error ? err.message : err))
+  }, 60_000)
+  warSweep.unref?.()
 }

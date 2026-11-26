@@ -2,7 +2,7 @@ import { z } from "zod"
 import { checkCsrf } from "@/lib/server/auth"
 import { isDatabaseUnavailable, withDatabaseGuard } from "@/lib/server/availability"
 import { listContracts, proposeContract } from "@/lib/server/contracts"
-import { contractFailureResponse } from "@/lib/server/contractsHttp"
+import { contractFailureResponse, idempotencyKeyField, resolveIdempotencyKey } from "@/lib/server/contractsHttp"
 import { errorResponse, logRejection, okResponse, withAuth, withValidation } from "@/lib/server/http"
 import { ERROR_CODES } from "@/lib/shared/errorCodes"
 export const runtime = "nodejs"
@@ -17,6 +17,7 @@ const ProposeSchema = z
     offered: SideSchema.optional(),
     requested: SideSchema.optional(),
     expiresAt: z.number(),
+    idempotencyKey: idempotencyKeyField,
   })
   .strict()
 const StatusSchema = z.enum(["pending", "completed", "cancelled", "declined", "expired"])
@@ -40,8 +41,10 @@ export const POST = withDatabaseGuard(
       return errorResponse(403, ERROR_CODES.forbiddenOrigin)
     }
     return withValidation(ProposeSchema, async (_req, body) => {
+      const key = resolveIdempotencyKey(req, body.idempotencyKey)
+      if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields)
       try {
-        const r = await proposeContract({ accountId: ctx.accountId, ...body })
+        const r = await proposeContract({ ...body, accountId: ctx.accountId, idempotencyKey: key.key })
         if (!r.ok) return contractFailureResponse(ctx, r)
         return okResponse({ contract: r.contract, city: r.city, cityVersion: r.cityVersion, serverTime: r.serverTime })
       } catch (err) {

@@ -1,16 +1,23 @@
 "use client"
 
-import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber"
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { OrbitControls } from "@react-three/drei"
-import { CanvasTexture, Color, DataTexture, MOUSE, Matrix4, Object3D, RepeatWrapping, SRGBColorSpace, TOUCH, type Group, type InstancedMesh, type Mesh } from "three"
+import { CanvasTexture, Color, Vector3, DataTexture, MOUSE, Matrix4, Object3D, RepeatWrapping, SRGBColorSpace, TOUCH, type Group, type InstancedMesh, type Mesh } from "three"
+import { isTap } from "./layout-logic"
+import { publishViewProjection } from "./effect-projection"
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { BUILDING_BY_ID, BUILD_MARGIN, GRID, type NetKind } from "@/lib/game/config"
+import { BUILDING_BY_ID, BUILD_MARGIN, GRID, type NetKind, type RegionMapLayout } from "@/lib/game/config"
 import { inBuildable } from "@/lib/game/engine"
 import type { Coverage } from "@/lib/game/coverage"
-import type { Building, Complaint, TrafficState } from "@/lib/game/types"
-import { AbandonedMarker, LockedPlots, OpinionBubbles, QualityGovernor, RoadPreviewOverlay, TrafficVehicles, useReducedMotion, type RoadPreview } from "./city-scene-overlays"
+import type { Building, Complaint } from "@/lib/game/types"
+import type { Vehicle } from "@/lib/game/vehicles"
+import { AbandonedMarker, LockedPlots, OpinionBubbles, QualityGovernor, RoadPreviewOverlay, ServiceCoverageOverlay, RouteVehicles, CongestionHeatOverlay, useReducedMotion, type RoadPreview } from "./city-scene-overlays"
 import { COMPLETION_ANIMATION_MS, constructionVisual, effectsEnabled, variantForBuilding } from "@/lib/game/visuals"
 import type { BuildingDef } from "@/lib/game/config"
+import { RoadVisual, StreetcarLayer, StreetcarPieceVisual } from "./city-scene-transit"
+import { connectedDirections, roadDirections } from "./road-intersections"
+import { isStreetcarStop, isStreetcarTrack } from "@/lib/game/streetcars"
+import { evolutionParts, evolutionStage, modelForBuilding, type ModelPart } from "@/lib/game/models"
 
 const LOT_COLORS: Record<BuildingDef["category"], string> = {
   housing: "#ecd3ac",
@@ -45,7 +52,8 @@ interface Props {
   painting?: boolean
   /** Unlocked plot ids; locked plots are drawn as overlays. Omit to draw none. */
   unlockedPlots?: readonly string[]
-  traffic?: TrafficState | null
+  vehicles?: Vehicle[]
+  congestion?: Record<string, number>
   showTraffic?: boolean
   /** Planned road drag path (from planRoadPath) with blocked tiles. */
   roadPreview?: RoadPreview | null
@@ -55,6 +63,46 @@ interface Props {
   onTileHover: (tile: SceneTile | null) => void
   onTilePaint?: (tile: SceneTile) => void
   onTilePaintEnd?: () => void
+  /** True in Visit_Mode: the own City's camera is saved on entry and restored on exit (Req 5.8). */
+  visiting?: boolean
+  /** Publishes the camera view-projection so the Visual_Effects overlay can align with buildings (Req 22). */
+  publishProjection?: boolean
+  /** Themed_Region terrain, palette and props for a Satellite_City (Req 10.7, 10.8). */
+  region?: SceneRegion | null
+}
+
+/** Saves the camera when Visit_Mode starts and restores it when Visit_Mode ends. */
+function VisitCameraKeeper({ visiting }: { visiting: boolean }) {
+  const camera = useThree((s) => s.camera)
+  const controls = useThree((s) => s.controls) as { target: Vector3; update: () => void } | null
+  const saved = useRef<{ position: Vector3; target: Vector3 } | null>(null)
+  const was = useRef(false)
+  useEffect(() => {
+    if (visiting && !was.current) {
+      saved.current = { position: camera.position.clone(), target: controls?.target.clone() ?? new Vector3() }
+    } else if (!visiting && was.current && saved.current) {
+      camera.position.copy(saved.current.position)
+      if (controls) {
+        controls.target.copy(saved.current.target)
+        controls.update()
+      }
+      saved.current = null
+    }
+    was.current = visiting
+  }, [visiting, camera, controls])
+  return null
+}
+
+/** Publishes camera view-projection each frame for screen-space effect placement. */
+function ProjectionPublisher() {
+  const matrix = useMemo(() => new Matrix4(), [])
+  useFrame(({ camera }) => {
+    camera.updateMatrixWorld()
+    matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+    publishViewProjection(matrix.elements)
+  })
+  useEffect(() => () => publishViewProjection(null), [])
+  return null
 }
 
 const HALF_W = GRID.width / 2
@@ -123,6 +171,44 @@ function houseHeight(b: Building): number {
 
 /** The distinct look for each building type. */
 function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: number; h: number }) {
+  const under = b.status === "under_construction"
+  const opacity = under ? 0.55 : b.connected ? 1 : 0.5
+  const hand = handCraftedVisual({ b, def, w, h })
+  // Req 18.3: every catalogue building without a hand-tuned look gets a Procedural_Model.
+  if (hand === null) return <ModelParts parts={modelForBuilding(def, b)} w={w} h={h} under={under} opacity={opacity} />
+  if (def.category === "housing") {
+    // Req 18.5: the Evolution_Stage follows the upgrade level.
+    const extra = evolutionParts(evolutionStage(b.level), w, h, houseHeight(b), "#b5523b")
+    return (
+      <>
+        {hand}
+        <ModelParts parts={extra} w={w} h={h} under={under} opacity={opacity} />
+      </>
+    )
+  }
+  return <>{hand}</>
+}
+
+/** Renders Procedural_Model parts (code-generated primitives only). */
+function ModelParts({ parts, w, h, under, opacity }: { parts: ModelPart[]; w: number; h: number; under: boolean; opacity: number }) {
+  void w
+  void h
+  return (
+    <>
+      {parts.map((p, i) => (
+        <mesh key={i} position={p.position} castShadow={!under} raycast={() => null}>
+          {p.shape === "box" && <boxGeometry args={[p.size[0], p.size[1], p.size[2]]} />}
+          {p.shape === "cylinder" && <cylinderGeometry args={[p.size[0], p.size[1], p.size[2], 10]} />}
+          {p.shape === "cone" && <coneGeometry args={[p.size[0], p.size[1], p.size[2] ?? 4]} />}
+          {p.shape === "sphere" && <sphereGeometry args={[p.size[0], 12, 8]} />}
+          <meshStandardMaterial color={p.color} roughness={0.9} transparent={opacity < 1} opacity={opacity} />
+        </mesh>
+      ))}
+    </>
+  )
+}
+
+function handCraftedVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: number; h: number }) {
   const legacy = hashId(b.id) % 4
   // Req 31.1/31.2: housing and commercial pick a variant purely from the building id.
   const bv = variantForBuilding(b)
@@ -535,7 +621,7 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
     )
   }
 
-  return box("#8fb7df", w * 0.8, 0.5, h * 0.8, 0, 0.25, 0)
+  return null
 }
 
 function WindTurbine({ under, opacity }: { under: boolean; opacity: number }) {
@@ -645,8 +731,11 @@ const BuildingMesh = memo(function BuildingMesh({
   now,
   reducedMotion,
   onBubbleTap,
+  dirMask,
 }: {
   building: Building
+  /** Connected-direction bitmask for road and streetcar pieces (Intersection shape input). */
+  dirMask: number
   selected: boolean
   coverage: Coverage | null
   overlay: NetKind | null
@@ -739,7 +828,13 @@ const BuildingMesh = memo(function BuildingMesh({
       )}
       <group ref={popRef}>
         <group scale={[1, under ? progress : 1, 1]}>
-          <BuildingVisual b={building} def={def} w={w} h={h} />
+          {def.category === "road" && def.id !== "roundabout" ? (
+            <RoadVisual typeId={def.id} w={w} h={h} mask={dirMask} under={under} opacity={under ? 0.55 : building.connected ? 1 : 0.5} />
+          ) : isStreetcarStop(building) || isStreetcarTrack(building) ? (
+            <StreetcarPieceVisual kind={isStreetcarStop(building) ? "stop" : "track"} w={w} h={h} mask={dirMask} under={under} opacity={under ? 0.55 : building.connected ? 1 : 0.5} />
+          ) : (
+            <BuildingVisual b={building} def={def} w={w} h={h} />
+          )}
         </group>
       </group>
       {building.abandoned && <AbandonedMarker w={w} h={h} height={bodyHeight} />}
@@ -875,6 +970,81 @@ function PlacementZone({ tiles }: { tiles: SceneTile[] }) {
 }
 
 // ---------------------------------------------------------------------------
+// themed region terrain (Req 10.7, 10.8)
+
+/** Terrain, palette and props of a Themed_Region; omit for the Capital_City. */
+export type SceneRegion = Pick<RegionMapLayout, "terrain" | "palette" | "props">
+
+type PropShape = "cone" | "box" | "cylinder" | "sphere"
+const PROP_SHAPES: Record<string, { shape: PropShape; size: [number, number, number]; accent: boolean }> = {
+  crane: { shape: "box", size: [0.3, 2.4, 0.3], accent: true },
+  container_stack: { shape: "box", size: [1.2, 0.8, 0.6], accent: true },
+  smokestack: { shape: "cylinder", size: [0.3, 2.2, 0.3], accent: false },
+  pine_tree: { shape: "cone", size: [0.6, 1.8, 0.6], accent: false },
+  log_pile: { shape: "cylinder", size: [0.5, 0.9, 0.5], accent: true },
+  cabin: { shape: "box", size: [1, 0.8, 1], accent: true },
+  antenna: { shape: "cylinder", size: [0.08, 2.4, 0.08], accent: true },
+  solar_panel: { shape: "box", size: [1.2, 0.1, 0.8], accent: true },
+  glass_tower: { shape: "box", size: [0.7, 2.2, 0.7], accent: true },
+  cactus: { shape: "cylinder", size: [0.2, 1.1, 0.2], accent: false },
+  mesa_rock: { shape: "box", size: [1.4, 1.2, 1.1], accent: true },
+  adobe_wall: { shape: "box", size: [1.6, 0.6, 0.3], accent: true },
+  palm_tree: { shape: "cylinder", size: [0.12, 1.8, 0.12], accent: true },
+  pier: { shape: "box", size: [0.5, 0.1, 2], accent: true },
+  beach_hut: { shape: "cone", size: [0.8, 0.9, 0.8], accent: true },
+  snow_pine: { shape: "cone", size: [0.6, 1.6, 0.6], accent: false },
+  ice_block: { shape: "box", size: [0.9, 0.7, 0.9], accent: false },
+  steam_vent: { shape: "sphere", size: [0.35, 0.35, 0.35], accent: false },
+}
+const PROP_FALLBACK = { shape: "box" as PropShape, size: [0.8, 0.8, 0.8] as [number, number, number], accent: true }
+const PROPS_PER_KIND = 10
+
+/** Deterministic spots on the apron ring outside the buildable area. */
+function regionPropSpots(count: number): { x: number; z: number; rot: number }[] {
+  const out: { x: number; z: number; rot: number }[] = []
+  const hx = BUILD_W / 2 + 1
+  const hz = BUILD_H / 2 + 1
+  const outX = GRID.width / 2 + BUILD_MARGIN - 1
+  const outZ = GRID.height / 2 + BUILD_MARGIN - 1
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + 0.37
+    const k = 0.35 + ((i * 7) % 5) / 8
+    out.push({
+      x: Math.cos(a) * (hx + (outX - hx) * k) * 1.0,
+      z: Math.sin(a) * (hz + (outZ - hz) * k) * 1.0,
+      rot: a * 3,
+    })
+  }
+  return out
+}
+
+function RegionTerrain({ region }: { region: SceneRegion }) {
+  const spots = useMemo(() => regionPropSpots(Math.max(1, region.props.length) * PROPS_PER_KIND), [region.props.length])
+  const waterOnSide = region.terrain === "coast" || region.terrain === "island"
+  return (
+    <group>
+      {waterOnSide && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.015, (GRID.height + 2 * BUILD_MARGIN) / 2 - 0.9]} raycast={() => null}>
+          <planeGeometry args={[GRID.width + 2 * BUILD_MARGIN, 1.8]} />
+          <meshStandardMaterial color={region.palette.water} roughness={0.4} />
+        </mesh>
+      )}
+      {spots.map((s, i) => {
+        const id = region.props[i % region.props.length]
+        const def = PROP_SHAPES[id] ?? PROP_FALLBACK
+        const [w, h, d] = def.size
+        return (
+          <mesh key={i} position={[s.x, h / 2, s.z]} rotation={[0, s.rot, 0]} raycast={() => null} castShadow>
+            {def.shape === "cone" ? <coneGeometry args={[w, h, 6]} /> : def.shape === "cylinder" ? <cylinderGeometry args={[w, w, h, 8]} /> : def.shape === "sphere" ? <sphereGeometry args={[w, 10, 8]} /> : <boxGeometry args={[w, h, d]} />}
+            <meshStandardMaterial color={def.accent ? region.palette.accent : region.palette.ground} roughness={0.9} />
+          </mesh>
+        )
+      })}
+    </group>
+  )
+}
+
+// ---------------------------------------------------------------------------
 // scene
 
 export default function CityScene3D({
@@ -890,7 +1060,8 @@ export default function CityScene3D({
   ghostRange = 0,
   painting = false,
   unlockedPlots,
-  traffic = null,
+  vehicles = [],
+  congestion = {},
   showTraffic = false,
   roadPreview = null,
   onPlotSelect,
@@ -899,6 +1070,9 @@ export default function CityScene3D({
   onTileHover,
   onTilePaint,
   onTilePaintEnd,
+  visiting = false,
+  publishProjection = false,
+  region = null,
 }: Props) {
   const groundTexture = useMemo(makeGroundTexture, [])
   const reducedMotion = useReducedMotion()
@@ -939,7 +1113,7 @@ export default function CityScene3D({
     if (down) {
       const dx = event.nativeEvent.clientX - down.x
       const dy = event.nativeEvent.clientY - down.y
-      if (dx * dx + dy * dy > 36) return
+      if (!isTap(dx, dy)) return
     }
     const tile = tileFromPoint(event.point)
     if (tile) onTileClick(tile)
@@ -956,6 +1130,13 @@ export default function CityScene3D({
     }
   }, [ghostTiles, ghostNet, ghostRange])
 
+  // Recomputed from the full building list, so an upgraded road and its neighbours redraw in the same render (Req 20.7).
+  const dirMasks = useMemo(() => {
+    const masks = roadDirections(buildings)
+    for (const [id, m] of connectedDirections(buildings, (b) => isStreetcarStop(b) || isStreetcarTrack(b))) masks.set(id, m)
+    return masks
+  }, [buildings])
+
   return (
     <Canvas
       shadows={effectsEnabled(quality) ? "percentage" : false}
@@ -965,6 +1146,8 @@ export default function CityScene3D({
       style={{ background: "linear-gradient(180deg,#b8e5f4 0%,#d1edf3 55%,#d1eac9 100%)" }}
     >
       <QualityGovernor onLevel={setQuality} />
+      <VisitCameraKeeper visiting={visiting} />
+      {publishProjection && <ProjectionPublisher />}
       <ambientLight intensity={0.75} />
       <directionalLight
         position={[SPAN * 0.4, SPAN * 0.6, SPAN * 0.3]}
@@ -983,8 +1166,9 @@ export default function CityScene3D({
       {/* wild terrain apron around the grid — the margin ring shows through */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} raycast={() => null}>
         <planeGeometry args={[GRID.width + 2 * BUILD_MARGIN, GRID.height + 2 * BUILD_MARGIN]} />
-        <meshStandardMaterial color="#6b9a60" roughness={1} />
+        <meshStandardMaterial color={region?.palette.ground ?? "#6b9a60"} roughness={1} />
       </mesh>
+      {region && <RegionTerrain region={region} />}
       {/* darker treeline strip marking the edge of the buildable area */}
       {[
         [0, -(BUILD_H / 2) - 0.3, BUILD_W + 0.7, 0.6],
@@ -1023,10 +1207,13 @@ export default function CityScene3D({
         </mesh>
       ))}
       {buildings.map((building) => (
-        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} coverage={coverage} overlay={overlay} now={now} reducedMotion={reducedMotion} onBubbleTap={onBubbleTap} />
+        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} dirMask={dirMasks.get(building.id) ?? 0} coverage={coverage} overlay={overlay} now={now} reducedMotion={reducedMotion} onBubbleTap={onBubbleTap} />
       ))}
+      <StreetcarLayer buildings={buildings} reducedMotion={reducedMotion} />
+      {overlay && coverage && <ServiceCoverageOverlay buildings={buildings} coverage={coverage} net={overlay} />}
       {unlockedPlots && <LockedPlots unlockedPlots={unlockedPlots} onSelect={onPlotSelect} />}
-      {showTraffic && traffic && <TrafficVehicles buildings={buildings} traffic={traffic} level={quality} reducedMotion={reducedMotion} />}
+      {showTraffic && <CongestionHeatOverlay buildings={buildings} congestion={congestion} />}
+      {showTraffic && <RouteVehicles buildings={buildings} vehicles={vehicles} congestion={congestion} level={quality} reducedMotion={reducedMotion} />}
       {roadPreview && roadPreview.tiles.length > 0 && <RoadPreviewOverlay preview={roadPreview} />}
       <OrbitControls
         makeDefault

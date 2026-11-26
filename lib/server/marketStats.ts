@@ -43,6 +43,7 @@ export type HistoryEntry =
       unitPrice: number
       side: "buy" | "sell"
       counterpartyAccountId: string
+      counterpartyName?: string
       serverTime: number
     }
   | {
@@ -129,5 +130,11 @@ export async function getTradeHistory(accountId: string, page = 0): Promise<Hist
     ),
   ].sort((a, b) => b.serverTime - a.serverTime || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0))
   const slice = all.slice(offset, offset + HISTORY_PAGE_SIZE)
+  const ids = [...new Set(slice.flatMap((e) => (e.kind === "execution" ? [e.counterpartyAccountId] : [])))]
+  if (ids.length > 0) {
+    const names = await query<{ id: string; username: string }>("SELECT id, username FROM accounts WHERE id = ANY($1::uuid[])", [ids])
+    const byId = new Map(names.rows.map((r) => [r.id, r.username]))
+    for (const e of slice) if (e.kind === "execution") e.counterpartyName = byId.get(e.counterpartyAccountId)
+  }
   return { entries: slice, hasMore: all.length > offset + HISTORY_PAGE_SIZE }
 }

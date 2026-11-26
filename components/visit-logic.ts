@@ -16,3 +16,38 @@ export function visitErrorMessage(error: string | undefined, kind: "visit" | "gi
   if (error === "not_found") return VISIT_UNAVAILABLE_MESSAGE
   return kind === "gift" ? "The gift could not be sent. Try again." : "The visit could not be loaded. Try again."
 }
+
+// --- Visit_Mode rendering (Req 5.1, 5.2, 5.5) ---
+import type { Building, Rotation } from "@/lib/game/types"
+
+/** Public building fields a visit snapshot carries. */
+export interface VisitBuildingLike {
+  readonly id: string
+  readonly type: string
+  readonly x: number
+  readonly y: number
+  readonly rotation: number
+  readonly level: number
+}
+
+/** Expands public visit fields into complete Buildings so the existing renderer can draw them. Nothing private is invented. */
+export function visitBuildingsToScene(buildings: readonly VisitBuildingLike[]): Building[] {
+  return buildings.map((b) => ({
+    id: b.id,
+    type: b.type,
+    x: b.x,
+    y: b.y,
+    rotation: (((Math.floor(b.rotation) % 4) + 4) % 4) as Rotation,
+    level: b.level,
+    status: "active" as const,
+    endsAt: null,
+    buffer: 0,
+    connected: true,
+    jobs: [],
+  }))
+}
+
+/** True while a visited City is set; every mutating Action is refused then (Req 5.2). */
+export function isVisiting(visitedCityId: string | null | undefined): boolean {
+  return typeof visitedCityId === "string" && visitedCityId.length > 0
+}

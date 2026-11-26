@@ -1,4 +1,5 @@
 import { CURRENCY, SPECIAL_ITEMS, type SpecialItemId } from "../game/config"
+import { grantedRewardBuildings } from "../game/designChallenges"
 import { settle, storageCapacity, storageUsed } from "../game/engine"
 import type { ActionResult, CityState, GameEvent } from "../game/types"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
@@ -54,8 +55,8 @@ export interface ActionInput {
   requestHash: string
   /** Ledger cause, e.g. the Action kind. */
   reason: string
-  /** Engine call. Receives the settled City, Server_Time and the key. */
-  apply: (city: CityState, now: number, key: string) => ActionResult
+  /** Engine call. Receives the settled City, Server_Time, the key and the account's granted Design_Challenge buildings. */
+  apply: (city: CityState, now: number, key: string, grantedDesignBuildings: ReadonlySet<string>) => ActionResult
   /** Server_Time source; tests may inject one. */
   clock?: () => number
 }
@@ -107,7 +108,9 @@ export async function runAction(input: ActionInput): Promise<PipelineResult> {
     }
 
     const settled = settle(stored.state, now).state
-    const result = input.apply(settled, now, input.idempotencyKey)
+    const claims = await client.query("SELECT reward_id FROM design_challenge_track_claims WHERE account_id = $1", [input.accountId])
+    const granted = grantedRewardBuildings(claims.rows.map((r: { reward_id: string }) => r.reward_id))
+    const result = input.apply(settled, now, input.idempotencyKey, granted)
     if (!result.ok) {
       return { kind: "engine_rejected", code: result.error.code, message: result.error.message, serverTime: now }
     }

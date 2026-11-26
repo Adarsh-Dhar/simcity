@@ -1,3 +1,4 @@
+import fs from "node:fs"
 import path from "node:path"
 import { runner } from "node-pg-migrate"
 import { Client } from "pg"
@@ -10,8 +11,10 @@ import { Client } from "pg"
  */
 export class MigrationError extends Error {
   readonly version: string | undefined
+  /** Each migration runs in its own transaction, so the failing step is always rolled back. */
+  readonly rolledBack = true
   constructor(version: string | undefined, cause: unknown) {
-    super(`Migration failed${version ? ` at version ${version}` : ""}`, { cause })
+    super(`Migration failed${version ? ` at version ${version}` : ""}; the step was rolled back`, { cause })
     this.name = "MigrationError"
     this.version = version
   }
@@ -53,6 +56,33 @@ export async function runMigrations(options: MigrateOptions): Promise<string[]> 
     throw new MigrationError(current, err)
   } finally {
     await client.end().catch(() => {})
+  }
+}
+
+/** Names (without extension) of the migration files in `dir`, ascending. */
+export function listMigrationNames(dir: string = path.join(process.cwd(), "migrations")): string[] {
+  return fs
+    .readdirSync(dir)
+    .filter((f) => /\.(sql|js|ts|cjs|mjs)$/.test(f))
+    .map((f) => f.replace(/\.[^.]+$/, ""))
+    .sort()
+}
+
+/**
+ * True when every migration file has been applied (Req 28.4). `runQuery`
+ * reads the `pgmigrations` table; a missing table means not current.
+ */
+export async function isSchemaCurrent(
+  runQuery: (sql: string) => Promise<{ rows: { name: string }[] }>,
+  dir?: string,
+): Promise<boolean> {
+  const expected = listMigrationNames(dir)
+  try {
+    const { rows } = await runQuery("SELECT name FROM pgmigrations")
+    const applied = new Set(rows.map((r) => r.name))
+    return expected.every((n) => applied.has(n))
+  } catch {
+    return false
   }
 }
 

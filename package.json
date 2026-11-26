@@ -7,7 +7,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "node scripts/start.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:manifest": "node scripts/test-manifest.mjs run",
+    "test:manifest:list": "node scripts/test-manifest.mjs list",
+    "test:pure": "node scripts/test-manifest.mjs run --project unit",
+    "test:db": "node scripts/test-manifest.mjs run --project db",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install --with-deps chromium"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -30,6 +36,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@testcontainers/postgresql": "^12.2.2",
     "@types/node": "^24",
