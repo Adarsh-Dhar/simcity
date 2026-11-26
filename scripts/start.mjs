@@ -6,9 +6,10 @@ const port = process.env.PORT || '3000'
 const hasBuild = existsSync('.next/BUILD_ID')
 
 if (!hasBuild) {
-  console.log('[start] No production build found — running `next build` first...')
-  const build = spawnSync('next', ['build'], { stdio: 'inherit', shell: true })
-  if (build.status !== 0) process.exit(build.status ?? 1)
+  console.error(
+    '[start] Error: no production build found (missing .next/BUILD_ID). Run `pnpm build` before `pnpm start`.',
+  )
+  process.exit(1)
 }
 
 console.log(`[start] Starting Next.js production server on port ${port}...`)

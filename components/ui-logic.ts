@@ -224,9 +224,11 @@ const REASON_LABEL: Record<PlacementError["code"], string> = {
   already_settled: "Already done",
   limit_reached: "Limit reached",
   invalid_state: "Not possible right now",
+  expired: "Expired",
+  insufficient_funds: "Not enough Simoleons",
 }
 
-function itemLabel(id: string): string {
+export function itemLabel(id: string): string {
   return id in SPECIAL_ITEMS ? SPECIAL_ITEMS[id as SpecialItemId].name : id.replace(/_/g, " ")
 }
 
@@ -371,3 +373,363 @@ export function complaintRows(b: Pick<Building, "complaints">): ComplaintRow[] {
       }
     })
 }
+
+// ---------------------------------------------------------------------------
+// Marketplace order form (Req 15.2, 15.3)
+
+export const ORDER_FORM_LIMITS = { minQuantity: 1, maxQuantity: 999, minPrice: 1, maxPrice: 999_999 } as const
+
+export type OrderFormCheck = { ok: true } | { ok: false; field: "item" | "quantity" | "price" | "funds"; message: string }
+
+/**
+ * Client-side check of a Trade_Depot order before it is sent. The server
+ * checks the same limits again; this only avoids a round trip and gives the
+ * reason in plain words. `held` is the units in Inventory (sell) and
+ * `simoleons` the balance (buy).
+ */
+export function checkOrderForm(input: { side: "buy" | "sell"; itemId: string; quantity: number; unitPrice: number; held: number; simoleons: number }): OrderFormCheck {
+  const L = ORDER_FORM_LIMITS
+  if (!input.itemId) return { ok: false, field: "item", message: "Choose an item." }
+  if (!Number.isInteger(input.quantity) || input.quantity < L.minQuantity || input.quantity > L.maxQuantity) {
+    return { ok: false, field: "quantity", message: `Quantity must be a whole number from ${L.minQuantity} to ${L.maxQuantity}.` }
+  }
+  if (!Number.isInteger(input.unitPrice) || input.unitPrice < L.minPrice || input.unitPrice > L.maxPrice) {
+    return { ok: false, field: "price", message: `Price must be a whole number from ${L.minPrice} to ${L.maxPrice.toLocaleString("en-US")} per unit.` }
+  }
+  if (input.side === "sell" && input.quantity > input.held) {
+    return { ok: false, field: "funds", message: `You only have ${input.held} of that item.` }
+  }
+  if (input.side === "buy" && input.quantity * input.unitPrice > input.simoleons) {
+    return { ok: false, field: "funds", message: "Not enough Simoleons to cover this order." }
+  }
+  return { ok: true }
+}
+
+const MARKET_ERROR_TEXT: Record<string, string> = {
+  listing_unavailable: "That listing is no longer available.",
+  price_out_of_band: "That price is outside the allowed range for this item.",
+  self_trade: "This order would trade with one of your own orders.",
+  trade_depot_required: "Build a Trade Depot to use the Marketplace.",
+  slots_full: "Every order slot is in use.",
+  open_order_limit_reached: "You have reached the open order limit.",
+  item_not_tradable: "That item cannot be traded.",
+  rate_limited: "Too many order changes. Try again in a few minutes.",
+  not_found: "No Region or order was found.",
+  connection_lost: "Connection lost. Try again when you are back online.",
+  action_failed: "The server could not be reached.",
+  version_conflict: "Your city changed elsewhere and was reloaded. Try again.",
+}
+const MARKET_FIELD_TEXT: Record<string, string> = {
+  insufficient_inventory: "You do not have enough of that item.",
+  insufficient_simoleons: "Not enough Simoleons to cover this order.",
+  out_of_range: "Quantity must be a whole number from 1 to 999.",
+  must_be_positive: "Price must be at least 1.",
+  out_of_band: "That price is outside the allowed range for this item.",
+}
+
+/** Text for a rejected Marketplace request: the field reason when present, else the error code. */
+export function marketErrorMessage(failure: { error: string; message?: string; fields?: Record<string, string> }): string {
+  for (const v of Object.values(failure.fields ?? {})) if (MARKET_FIELD_TEXT[v]) return MARKET_FIELD_TEXT[v]
+  return MARKET_ERROR_TEXT[failure.error] ?? failure.message ?? "The order was rejected."
+}
+
+/** The Game_Client shows an error when Price_Statistics take longer than this (Req 17.7). */
+export const STATS_TIMEOUT_MS = 5000
+export const STATS_UNAVAILABLE_MESSAGE = "Price statistics are unavailable right now."
+
+export type StatsOutcome<T> = { ok: true; data: T } | { ok: false; message: string }
+
+/**
+ * Runs `load`; resolves with an error outcome when it fails, throws, or does
+ * not settle within `timeoutMs` (Req 17.7). A late result is ignored.
+ */
+export function loadWithTimeout<T>(
+  load: () => Promise<{ ok: true } & T | { ok: false }>,
+  timeoutMs: number = STATS_TIMEOUT_MS,
+  timers: { setTimeout: (fn: () => void, ms: number) => unknown; clearTimeout: (h: unknown) => void } = {
+    setTimeout: (fn, ms) => setTimeout(fn, ms),
+    clearTimeout: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
+  },
+): Promise<StatsOutcome<{ ok: true } & T>> {
+  return new Promise((resolve) => {
+    let done = false
+    const finish = (o: StatsOutcome<{ ok: true } & T>) => {
+      if (done) return
+      done = true
+      timers.clearTimeout(handle)
+      resolve(o)
+    }
+    const handle = timers.setTimeout(() => finish({ ok: false, message: STATS_UNAVAILABLE_MESSAGE }), timeoutMs)
+    let p: Promise<{ ok: true } & T | { ok: false }>
+    try {
+      p = load()
+    } catch {
+      finish({ ok: false, message: STATS_UNAVAILABLE_MESSAGE })
+      return
+    }
+    p.then(
+      (r) => finish(r.ok ? { ok: true, data: r as { ok: true } & T } : { ok: false, message: STATS_UNAVAILABLE_MESSAGE }),
+      () => finish({ ok: false, message: STATS_UNAVAILABLE_MESSAGE }),
+    )
+  })
+}
+
+/** Seven chart points for the price history; days without executions have `value: null` (Req 17.6). */
+export function historyChartPoints(history: readonly { averagePrice: number | null }[]): { value: number | null; label: string; height: number }[] {
+  const days = history.slice(-7)
+  const max = Math.max(0, ...days.map((d) => d.averagePrice ?? 0))
+  return days.map((d) => ({
+    value: d.averagePrice,
+    label: d.averagePrice === null ? "–" : (Math.round(d.averagePrice * 100) / 100).toString(),
+    height: d.averagePrice === null || max <= 0 ? 0 : Math.max(4, Math.round((d.averagePrice / max) * 100)),
+  }))
+}
+
+// ---------------------------------------------------------------------------
+// Region_Map panel (Req 19.3, 19.4)
+
+/** The Region_Map must be shown within this time (Req 19.3). */
+export const REGION_LOAD_TIMEOUT_MS = 2000
+export const REGION_UNAVAILABLE_MESSAGE = "The region map could not be loaded."
+
+export interface RegionMapRow {
+  cityId: string
+  ownerName: string
+  level: number
+  /** Always an integer. */
+  population: number
+}
+
+export type RegionLoadOutcome =
+  | { ok: true; rows: RegionMapRow[] }
+  | { ok: false; message: string }
+
+/** Validates every entry; returns null when any entry is malformed so no partial list is ever shown. */
+export function regionRows(region: unknown): RegionMapRow[] | null {
+  const cities = (region as { cities?: unknown } | null)?.cities
+  if (!Array.isArray(cities)) return null
+  const rows: RegionMapRow[] = []
+  for (const c of cities) {
+    const e = c as Partial<RegionMapRow> | null
+    if (!e || typeof e.cityId !== "string" || typeof e.ownerName !== "string") return null
+    if (typeof e.level !== "number" || !Number.isFinite(e.level)) return null
+    if (typeof e.population !== "number" || !Number.isFinite(e.population)) return null
+    rows.push({ cityId: e.cityId, ownerName: e.ownerName, level: Math.floor(e.level), population: Math.floor(e.population) })
+  }
+  return rows
+}
+
+/**
+ * Loads the Region_Map. Resolves with an error outcome (and no rows) when the
+ * request fails, throws, returns malformed data, or takes longer than
+ * `timeoutMs`. A late result is ignored.
+ */
+export function loadRegionMap(
+  load: () => Promise<{ ok: true; region: unknown } | { ok: false }>,
+  timeoutMs: number = REGION_LOAD_TIMEOUT_MS,
+  timers: { setTimeout: (fn: () => void, ms: number) => unknown; clearTimeout: (h: unknown) => void } = {
+    setTimeout: (fn, ms) => setTimeout(fn, ms),
+    clearTimeout: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
+  },
+): Promise<RegionLoadOutcome> {
+  return new Promise((resolve) => {
+    let done = false
+    const fail = (): RegionLoadOutcome => ({ ok: false, message: REGION_UNAVAILABLE_MESSAGE })
+    const finish = (o: RegionLoadOutcome) => {
+      if (done) return
+      done = true
+      timers.clearTimeout(handle)
+      resolve(o)
+    }
+    const handle = timers.setTimeout(() => finish(fail()), timeoutMs)
+    let p: Promise<{ ok: true; region: unknown } | { ok: false }>
+    try {
+      p = load()
+    } catch {
+      finish(fail())
+      return
+    }
+    p.then(
+      (r) => {
+        const rows = r.ok ? regionRows(r.region) : null
+        finish(rows ? { ok: true, rows } : fail())
+      },
+      () => finish(fail()),
+    )
+  })
+}
+
+// --- Rankings panel (Req 21.2, 21.3, 21.4, 21.7) ---
+
+export const RANKINGS_METRICS = [
+  { id: "population", label: "Population" },
+  { id: "level", label: "Level" },
+  { id: "achievements", label: "Achievements" },
+  { id: "trade_volume", label: "Trade volume" },
+] as const
+export type RankingsMetric = (typeof RANKINGS_METRICS)[number]["id"]
+export const RANKINGS_SCOPES = [
+  { id: "region", label: "My region" },
+  { id: "all", label: "All regions" },
+] as const
+export type RankingsScope = (typeof RANKINGS_SCOPES)[number]["id"]
+export const RANKINGS_TOP_N = 100
+export const RANKINGS_UNAVAILABLE_MESSAGE = "The leaderboard could not be loaded."
+
+export interface RankingsRow {
+  accountId: string
+  rank: number
+  value: number
+}
+export interface RankingsData {
+  metric: RankingsMetric
+  scope: RankingsScope
+  top: RankingsRow[]
+  own: RankingsRow | null
+}
+
+function rankingsRow(e: unknown): RankingsRow | null {
+  const r = e as { accountId?: unknown; rank?: unknown; value?: unknown } | null
+  if (!r || typeof r.accountId !== "string" || !Number.isInteger(r.rank) || (r.rank as number) < 1 || typeof r.value !== "number" || !Number.isFinite(r.value)) return null
+  return { accountId: r.accountId, rank: r.rank as number, value: r.value }
+}
+
+/** Validates a leaderboard response; null when malformed. Shows at most the top 100, ordered by rank (Req 21.2, 21.4). */
+export function parseRankings(metric: RankingsMetric, scope: RankingsScope, raw: { top?: unknown; own?: unknown } | null | undefined): RankingsData | null {
+  if (!raw || !Array.isArray(raw.top)) return null
+  const top: RankingsRow[] = []
+  for (const e of raw.top) {
+    const row = rankingsRow(e)
+    if (!row) return null
+    top.push(row)
+  }
+  let own: RankingsRow | null = null
+  if (raw.own != null) {
+    own = rankingsRow(raw.own)
+    if (!own) return null
+  }
+  top.sort((a, b) => a.rank - b.rank)
+  return { metric, scope, top: top.slice(0, RANKINGS_TOP_N), own }
+}
+
+export interface RankingsView {
+  rows: (RankingsRow & { isOwn: boolean })[]
+  /** The Player's own entry, set only when it is not among the listed rows (Req 21.3). */
+  separateOwn: RankingsRow | null
+}
+
+export function rankingsView(data: RankingsData): RankingsView {
+  const ownId = data.own?.accountId
+  const rows = data.top.map((r) => ({ ...r, isOwn: r.accountId === ownId }))
+  const separateOwn = data.own && !rows.some((r) => r.isOwn) ? data.own : null
+  return { rows, separateOwn }
+}
+
+export interface RankingsState {
+  /** Last successfully loaded Leaderboard, kept across failures (Req 21.7). */
+  data: RankingsData | null
+  error: string | null
+}
+
+export function applyRankingsResult(prev: RankingsState, result: { ok: true; data: RankingsData } | { ok: false }): RankingsState {
+  if (result.ok) return { data: result.data, error: null }
+  return { data: prev.data, error: RANKINGS_UNAVAILABLE_MESSAGE }
+}
+
+/** Short display name for a Player known only by Account id. */
+export function rankingsPlayerLabel(accountId: string): string {
+  return `Mayor ${accountId.replace(/-/g, "").slice(0, 6)}`
+}
+
+// --- Region projects and events (Req 22.7, 23.5, 23.8) ---
+
+/** Projects and events refresh at least this often (Req 22.7, 23.5). */
+export const REGION_REFRESH_MS = 5000
+/** The event list shows at most this many ranked participants (Req 23.5). */
+export const EVENT_TOP_SIZE = 10
+
+export interface ProjectItemRow {
+  itemId: string
+  contributed: number
+  required: number
+}
+export interface ProjectContributorRow {
+  accountId: string
+  label: string
+  total: number
+}
+export interface ProjectRowView {
+  id: string
+  items: ProjectItemRow[]
+  contributors: ProjectContributorRow[]
+  /** Whole seconds until the deadline, never negative. */
+  secondsLeft: number
+}
+
+/** Shapes one Regional_Project for display: per-item progress, contributors (largest first) and seconds left (Req 22.7). */
+export function projectRowView(
+  p: { id: string; required: Record<string, number>; contributed: Record<string, number>; contributors: Record<string, Record<string, number>>; deadline: number },
+  serverNow: number,
+): ProjectRowView {
+  const items = Object.keys(p.required)
+    .sort()
+    .map((itemId) => ({ itemId, contributed: p.contributed[itemId] ?? 0, required: p.required[itemId] }))
+  const contributors = Object.entries(p.contributors ?? {})
+    .map(([accountId, byItem]) => ({
+      accountId,
+      label: rankingsPlayerLabel(accountId),
+      total: Object.values(byItem).reduce((s, n) => s + n, 0),
+    }))
+    .sort((a, b) => b.total - a.total || (a.accountId < b.accountId ? -1 : 1))
+  return { id: p.id, items, contributors, secondsLeft: Math.max(0, Math.ceil((p.deadline - serverNow) / 1000)) }
+}
+
+export type ContributeCheck = { ok: true; quantity: number } | { ok: false; message: string }
+
+/** Client-side check of the contribute form; the server stays authoritative (Req 22.3, 22.4). */
+export function checkContributeForm(
+  row: Pick<ProjectRowView, "items">,
+  input: { itemId: string; quantity: number; held: number },
+): ContributeCheck {
+  const item = row.items.find((i) => i.itemId === input.itemId)
+  if (!item) return { ok: false, message: "Choose an item the project needs." }
+  if (!Number.isInteger(input.quantity) || input.quantity < 1) return { ok: false, message: "Enter a whole quantity of 1 or more." }
+  if (input.held < input.quantity) return { ok: false, message: "You do not have enough of that item." }
+  if (item.contributed >= item.required) return { ok: false, message: "That item is already fully supplied." }
+  return { ok: true, quantity: input.quantity }
+}
+
+export const CONTRIBUTE_ERROR_TEXT: Record<string, string> = {
+  insufficient_input: "You do not have enough of that item.",
+  invalid_request: "The contribution is not valid for this project.",
+  not_found: "That project is no longer available.",
+  project_inactive: "That project is no longer active.",
+}
+
+export function contributeErrorMessage(failure: { error: string; message?: string }): string {
+  return CONTRIBUTE_ERROR_TEXT[failure.error] ?? failure.message ?? "The contribution was rejected."
+}
+
+export interface EventRowView {
+  id: string
+  name: string
+  /** Whole seconds until the end time, never negative. */
+  secondsLeft: number
+  ownScore: number
+  /** Up to 10 entries with a score above zero, best first (Req 23.8). */
+  top: { rank: number; accountId: string; label: string; score: number }[]
+}
+
+/** Shapes one Regional_Event for display (Req 23.5, 23.8). */
+export function eventRowView(
+  e: { id: string; name: string; endsAt: number; ownScore: number; top: { rank: number; accountId: string; score: number }[] },
+  serverNow: number,
+): EventRowView {
+  const top = e.top
+    .filter((t) => t.score > 0)
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, EVENT_TOP_SIZE)
+    .map((t) => ({ ...t, label: rankingsPlayerLabel(t.accountId) }))
+  return { id: e.id, name: e.name, secondsLeft: Math.max(0, Math.ceil((e.endsAt - serverNow) / 1000)), ownScore: e.ownScore, top }
+}
+// --- end Region projects and events ---

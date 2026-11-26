@@ -12,16 +12,19 @@ import {
 } from "./game/config"
 import { referencePrice, TRADE_DEPOT_ID } from "./game/trade"
 import type { Building, BuildingPlan, CityState } from "./game/types"
-// Client-side account store. Accounts and city saves live in localStorage —
-// this is a local demo, not a secure backend. Passwords are stored as a
-// salted FNV-1a hash so they aren't plaintext, but treat this as cosmetic.
-// The spec calls for server-side authoritative state; this stands in for it.
+// Local_Save reader (Req 12.1, 12.2, 12.8, 12.9).
+//
+// Before the game went online, accounts and city saves lived in localStorage.
+// That data is now only a source for the one-time upload to the Game_Server.
+// Nothing here is read for live play: the City comes from `lib/client/api.ts`.
+// Reading never writes. The only writes are `archiveLocalSave` (after a
+// successful upload) and `purgeExpiredBackups`.
 export const ACCOUNTS_KEY = "mayors-network:accounts:v2"
-const SESSION_KEY = "mayors-network:session:v1"
-const COIN_GRANT_KEY = "mayors-network:coin-grant:v2"
-const COIN_GRANT_AMOUNT = 10_000_000
-const RESOURCE_GRANT_AMOUNT = 10_000
-const DEMO_USERNAME = "demo_account"
+/** Single key holding the backups of uploaded Local_Saves, by username. */
+export const LOCAL_SAVE_BACKUP_KEY = "mayors-network:local-save-backup:v1"
+/** Backups are kept at least this long (Req 12.9); they are purged after it. */
+export const LOCAL_SAVE_BACKUP_DAYS = 30
+const DAY_MS = 24 * 60 * 60 * 1000
 // Save format version. v1 grids were 16x16, v2 was 160x160 tiles, v3 was the
 // first 32x32 cell grid, v4 the 48x48 cell grid; v5 adds the SimCity BuildIt
 // parity state (plots, building plans, trade, achievements, events).
@@ -29,17 +32,11 @@ export const SAVE_VERSION = 5
 const GRID_V1 = 16
 const GRID_V2 = 160
 const GRID_V3 = 32
-/** Retry a failed write once, well inside the 5 second limit (Req 17.2). */
-export const WRITE_RETRY_DELAY_MS = 1000
-/** Debounce window for change-driven saves; must stay under 2 seconds (Req 17.1). */
-export const SAVE_DEBOUNCE_MS = 1000
 
 export const MESSAGES = {
   coinsReset: "Your saved balance was invalid and has been reset to the starting amount.",
-  corrupt: "Your save was corrupt. A backup was kept and a new city was started.",
   newerVersion: "This save comes from a newer version of the game and was not loaded.",
   migrationFailed: "Migrating your save failed. Your original save was left unchanged and was not loaded.",
-  saveFailed: "Saving your city failed. Your progress is kept in memory; free up browser storage and try again.",
 } as const
 
 export interface SavedCity {
@@ -48,8 +45,8 @@ export interface SavedCity {
 }
 export interface AccountRecord {
   username: string
-  passwordHash: string
-  createdAt: number
+  passwordHash?: string
+  createdAt?: number
   city: SavedCity | null
 }
 type AccountStore = Record<string, AccountRecord>
@@ -57,11 +54,11 @@ type AccountStore = Record<string, AccountRecord>
 export type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">
 
 function defaultStorage(): StorageLike | null {
-  return typeof window === "undefined" ? null : window.localStorage
-}
-
-export function backupKey(now: number = Date.now()): string {
-  return `${ACCOUNTS_KEY}:corrupt:${now}`
+  try {
+    return typeof window === "undefined" ? null : window.localStorage
+  } catch {
+    return null
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -174,24 +171,18 @@ export function seedDemoFixtures(city: CityState, now: number = city.lastSettled
   }
 }
 
-function defaultCity(username: string, now: number = Date.now()): SavedCity {
-  let city = createInitialCity(`city-${username}`, now)
-  if (username === DEMO_USERNAME) city = seedDemoFixtures(city, now)
-  return { city, v: SAVE_VERSION }
-}
-
 // ---------------------------------------------------------------------------
 // validation + migration
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
 
-function isCityState(value: unknown): value is CityState {
+export function isCityState(value: unknown): value is CityState {
   const v = value as CityState | null
   return Boolean(v && typeof v === "object" && Array.isArray(v.buildings) && typeof v.inventory === "object" && v.inventory !== null && typeof v.lastSettledAt === "number")
 }
 
 /** Strict shape check for a current-version (v5) city (Req 17.5). */
-function isCurrentCityState(value: unknown): value is CityState {
+export function isCurrentCityState(value: unknown): value is CityState {
   if (!isCityState(value)) return false
   const c = value as unknown as Record<string, unknown>
   return (
@@ -321,285 +312,112 @@ export function deserializeSavedCity(raw: string): SavedCity | null {
 }
 
 // ---------------------------------------------------------------------------
-// account store
+// reading Local_Saves
 
-function seedStore(): AccountStore {
-  const store: AccountStore = {}
-  store[DEMO_USERNAME] = {
-    username: DEMO_USERNAME,
-    passwordHash: hashPassword(DEMO_USERNAME, "demo"),
-    createdAt: Date.now(),
-    city: defaultCity(DEMO_USERNAME),
-  }
-  return store
-}
-
-export interface StoreLoad {
-  store: AccountStore
-  /** Usernames whose city was copied to a backup key and replaced (corrupt). */
-  corrupt: string[]
+/** A Local_Save found in the browser, exactly as stored (the server migrates it). */
+export interface LocalSaveEntry {
+  username: string
+  /** The stored save: `{ v, city }`. Sent unchanged to `POST /api/city/migrate`. */
+  save: SavedCity
+  /** Schema_Version the save was written with (1 when absent). */
+  version: number
 }
 
 /**
- * Reads the account store. Unparseable stores and invalid per-account cities
- * are copied to a timestamped backup key before being discarded (Req 17.5).
- * Cities newer than SAVE_VERSION and cities that need migration are kept as-is
- * here; `loadCityResult` decides what to do with them.
+ * Reads the legacy account store without modifying storage. An unparseable
+ * store or an entry that is not an object yields no entries.
  */
-export function readAccounts(storage: StorageLike | null = defaultStorage(), now: number = Date.now()): StoreLoad {
-  if (!storage) return { store: {}, corrupt: [] }
-  const corrupt: string[] = []
+export function readAccounts(storage: StorageLike | null = defaultStorage()): AccountStore {
+  if (!storage) return {}
   try {
     const raw = storage.getItem(ACCOUNTS_KEY)
-    if (!raw) {
-      const seeded = seedStore()
-      storage.setItem(ACCOUNTS_KEY, JSON.stringify(seeded))
-      return { store: seeded, corrupt }
-    }
-    let parsed: AccountStore
-    try {
-      parsed = JSON.parse(raw) as AccountStore
-      if (!isRecord(parsed)) throw new Error("not an object")
-    } catch {
-      storage.setItem(backupKey(now), raw)
-      const seeded = seedStore()
-      storage.setItem(ACCOUNTS_KEY, JSON.stringify(seeded))
-      return { store: seeded, corrupt: [DEMO_USERNAME] }
-    }
-    for (const [name, record] of Object.entries(parsed)) {
-      if (!record || !record.city) continue
-      const city = record.city
-      const version = typeof city.v === "number" ? city.v : 1
-      const valid = version > SAVE_VERSION || (version === SAVE_VERSION ? isCurrentCityState(city.city) : isCityState(city.city))
-      if (!valid) {
-        storage.setItem(`${backupKey(now)}:${name}`, JSON.stringify(record))
-        record.city = null
-        corrupt.push(name)
-      }
-    }
-    return { store: parsed, corrupt }
+    if (!raw) return {}
+    const parsed: unknown = JSON.parse(raw)
+    return isRecord(parsed) ? (parsed as AccountStore) : {}
   } catch {
-    return { store: {}, corrupt }
+    return {}
   }
 }
 
-export function getAccounts(): AccountStore {
-  return readAccounts().store
+interface BackupRecord {
+  savedAt: number
+  save: SavedCity
 }
+type BackupStore = Record<string, BackupRecord>
 
-export interface WriteResult {
-  ok: boolean
-  error?: string
+function readBackups(storage: StorageLike | null): BackupStore {
+  if (!storage) return {}
+  try {
+    const raw = storage.getItem(LOCAL_SAVE_BACKUP_KEY)
+    if (!raw) return {}
+    const parsed: unknown = JSON.parse(raw)
+    return isRecord(parsed) ? (parsed as unknown as BackupStore) : {}
+  } catch {
+    return {}
+  }
 }
-type Scheduler = (fn: () => void, ms: number) => unknown
-
-const writeSeq = new Map<string, number>()
 
 /**
- * Writes `value` under `key`. On failure the caller's in-memory state is
- * untouched; the write is retried once after `retryDelayMs` (unless a newer
- * write to the same key has been attempted), and `onFailure` is called with a
- * player-facing message if the retry also fails (Req 17.2).
+ * Local_Saves that can be offered for upload: stored cities with a building list that
+ * have not been uploaded before (no backup under their username). Never writes.
  */
-export function writeWithRetry(
-  storage: StorageLike,
-  key: string,
-  value: string,
-  opts: { retryDelayMs?: number; schedule?: Scheduler; onFailure?: (message: string) => void } = {},
-): WriteResult {
-  const { retryDelayMs = WRITE_RETRY_DELAY_MS, schedule = (fn, ms) => setTimeout(fn, ms), onFailure } = opts
-  const seq = (writeSeq.get(key) ?? 0) + 1
-  writeSeq.set(key, seq)
+export function findLocalSaves(storage: StorageLike | null = defaultStorage()): LocalSaveEntry[] {
+  const backups = readBackups(storage)
+  const entries: LocalSaveEntry[] = []
+  for (const [name, record] of Object.entries(readAccounts(storage))) {
+    const saved = record?.city
+    if (!saved || !isRecord(saved) || !isCityState(saved.city)) continue
+    if (backups[name]) continue
+    entries.push({ username: name, save: saved, version: typeof saved.v === "number" ? saved.v : 1 })
+  }
+  return entries
+}
+
+export type ArchiveResult = { ok: true } | { ok: false; error: string }
+
+/**
+ * After a successful upload: keeps the Local_Save under the backup key (Req 12.9) and
+ * removes it from the legacy store so it can never be loaded as the active City. If the
+ * backup cannot be written, nothing else changes.
+ */
+export function archiveLocalSave(entry: LocalSaveEntry, storage: StorageLike | null = defaultStorage(), now: number = Date.now()): ArchiveResult {
+  if (!storage) return { ok: false, error: "Browser storage is not available." }
   try {
-    storage.setItem(key, value)
-    return { ok: true }
+    const backups = readBackups(storage)
+    backups[entry.username] = { savedAt: now, save: entry.save }
+    storage.setItem(LOCAL_SAVE_BACKUP_KEY, JSON.stringify(backups))
   } catch {
-    schedule(() => {
-      if (writeSeq.get(key) !== seq) return // superseded by a newer write
-      try {
-        storage.setItem(key, value)
-      } catch {
-        onFailure?.(MESSAGES.saveFailed)
-        saveFailureListeners.forEach((l) => l(MESSAGES.saveFailed))
-      }
-    }, retryDelayMs)
-    return { ok: false, error: MESSAGES.saveFailed }
+    return { ok: false, error: "The backup of your local save could not be written." }
   }
-}
-
-const saveFailureListeners = new Set<(message: string) => void>()
-/** Subscribe to "save failed" messages (after the retry also fails). Returns an unsubscribe function. */
-export function onSaveFailure(listener: (message: string) => void): () => void {
-  saveFailureListeners.add(listener)
-  return () => saveFailureListeners.delete(listener)
-}
-
-function writeAccounts(store: AccountStore, storage: StorageLike | null = defaultStorage(), opts?: Parameters<typeof writeWithRetry>[3]): WriteResult {
-  if (!storage) return { ok: false, error: MESSAGES.saveFailed }
-  return writeWithRetry(storage, ACCOUNTS_KEY, JSON.stringify(store), opts)
-}
-
-// FNV-1a 32-bit hash, run twice with different seeds for a slightly stronger digest.
-function fnv1a(input: string, seed: number): string {
-  let hash = seed >>> 0
-  for (let i = 0; i < input.length; i++) {
-    hash ^= input.charCodeAt(i)
-    hash = Math.imul(hash, 0x01000193) >>> 0
-  }
-  return hash.toString(16).padStart(8, "0")
-}
-
-export function hashPassword(username: string, password: string): string {
-  return `${fnv1a(`${username}:${password}:a`, 0x811c9dc5)}${fnv1a(`${username}:${password}:b`, 0x01000193)}`
-}
-
-export function usernameValid(username: string): boolean {
-  return /^[a-zA-Z0-9_]{3,16}$/.test(username)
-}
-
-export type AuthResult = { ok: true } | { ok: false; error: string }
-
-export function signup(username: string, password: string): AuthResult {
-  const name = username.trim()
-  if (!usernameValid(name)) return { ok: false, error: "Username must be 3-16 letters, numbers, or underscores." }
-  if (password.length < 4) return { ok: false, error: "Password must be at least 4 characters." }
-  const store = getAccounts()
-  if (store[name]) return { ok: false, error: "That username is already taken." }
-  store[name] = { username: name, passwordHash: hashPassword(name, password), createdAt: Date.now(), city: defaultCity(name) }
-  const written = writeAccounts(store)
-  return written.ok ? { ok: true } : { ok: false, error: MESSAGES.saveFailed }
-}
-
-export function login(username: string, password: string): AuthResult {
-  const store = getAccounts()
-  const record = store[username.trim()]
-  if (!record || record.passwordHash !== hashPassword(record.username, password)) {
-    return { ok: false, error: "Invalid username or password." }
+  try {
+    const raw = storage.getItem(ACCOUNTS_KEY)
+    const parsed: unknown = raw ? JSON.parse(raw) : null
+    if (isRecord(parsed) && isRecord(parsed[entry.username])) {
+      ;(parsed[entry.username] as Record<string, unknown>).city = null
+      storage.setItem(ACCOUNTS_KEY, JSON.stringify(parsed))
+    }
+  } catch {
+    // The backup exists, so `findLocalSaves` already stops offering this save.
   }
   return { ok: true }
 }
 
-export type LoadStatus = "ok" | "new" | "corrupt" | "newer_version" | "migration_failed"
-export interface LoadResult {
-  status: LoadStatus
-  /** The city to play; null when nothing may be loaded (newer version, failed migration). */
-  saved: SavedCity | null
-  messages: string[]
-}
-
-// Accounts whose stored save must not be overwritten this session.
-const protectedSaves = new Set<string>()
-
-/**
- * Loads an account's city with the Req 17 guards: newer-version saves and failed
- * migrations are left untouched and load nothing; corrupt saves are backed up
- * and replaced by a new city.
- */
-export function loadCityResult(username: string, storage: StorageLike | null = defaultStorage(), now: number = Date.now()): LoadResult {
-  const { store, corrupt } = readAccounts(storage, now)
-  const record = store[username]
-  protectedSaves.delete(username)
-  let saved: SavedCity
-  let status: LoadStatus = "ok"
-  const messages: string[] = []
-  if (record?.city) {
-    const stored = record.city
-    const version = typeof stored.v === "number" ? stored.v : 1
-    if (version > SAVE_VERSION) {
-      protectedSaves.add(username)
-      return { status: "newer_version", saved: null, messages: [MESSAGES.newerVersion] }
+/** Removes backups older than `LOCAL_SAVE_BACKUP_DAYS`. */
+export function purgeExpiredBackups(storage: StorageLike | null = defaultStorage(), now: number = Date.now()): void {
+  if (!storage) return
+  try {
+    const backups = readBackups(storage)
+    let changed = false
+    for (const [name, b] of Object.entries(backups)) {
+      if (!b || typeof b.savedAt !== "number" || now - b.savedAt > LOCAL_SAVE_BACKUP_DAYS * DAY_MS) {
+        delete backups[name]
+        changed = true
+      }
     }
-    try {
-      const migrated = migrateCity(stored)
-      saved = migrated.saved
-      messages.push(...migrated.messages)
-    } catch {
-      protectedSaves.add(username)
-      return { status: "migration_failed", saved: null, messages: [MESSAGES.migrationFailed] }
-    }
-  } else {
-    saved = defaultCity(username, now)
-    if (corrupt.includes(username)) {
-      status = "corrupt"
-      messages.push(MESSAGES.corrupt)
-    } else status = "new"
+    if (!changed) return
+    if (Object.keys(backups).length === 0) storage.removeItem(LOCAL_SAVE_BACKUP_KEY)
+    else storage.setItem(LOCAL_SAVE_BACKUP_KEY, JSON.stringify(backups))
+  } catch {
+    // Best effort; a backup that stays a little longer is harmless.
   }
-  // One-time dev grant: credits coins and stocks resources once, then marks itself done.
-  if (storage && !storage.getItem(COIN_GRANT_KEY)) {
-    storage.setItem(COIN_GRANT_KEY, "1")
-    const inventory = { ...saved.city.inventory }
-    for (const r of RESOURCES) inventory[r] = Math.max(inventory[r], RESOURCE_GRANT_AMOUNT)
-    saved = {
-      ...saved,
-      city: { ...saved.city, simoleons: Math.min(CURRENCY.cap, saved.city.simoleons + COIN_GRANT_AMOUNT), inventory },
-    }
-  }
-  if (record && storage) {
-    record.city = { city: { ...saved.city, schemaVersion: SAVE_VERSION }, v: SAVE_VERSION }
-    writeAccounts(store, storage)
-  }
-  return { status, saved, messages }
-}
-
-/** Loads a city, falling back to an unsaved fresh city when the stored save may not be loaded. */
-export function loadCity(username: string): SavedCity {
-  return loadCityResult(username).saved ?? defaultCity(username)
-}
-
-export function saveCity(
-  username: string,
-  city: SavedCity,
-  storage: StorageLike | null = defaultStorage(),
-  opts?: Parameters<typeof writeWithRetry>[3],
-): WriteResult {
-  if (!storage) return { ok: false, error: MESSAGES.saveFailed }
-  // Never overwrite a save that was refused at load time (newer version / failed migration).
-  if (protectedSaves.has(username)) return { ok: false, error: MESSAGES.newerVersion }
-  const { store } = readAccounts(storage)
-  const record = store[username]
-  if (!record) return { ok: false }
-  if (record.city && typeof record.city.v === "number" && record.city.v > SAVE_VERSION) return { ok: false, error: MESSAGES.newerVersion }
-  record.city = { city: { ...city.city, schemaVersion: SAVE_VERSION }, v: SAVE_VERSION }
-  return writeAccounts(store, storage, opts)
-}
-
-/**
- * Debounced saver: coalesces rapid changes into one write at most
- * `delayMs` (< 2s) after the latest change (Req 17.1).
- */
-export function createDebouncedSaver(
-  username: string,
-  opts: { delayMs?: number; storage?: StorageLike | null; schedule?: Scheduler; cancel?: (handle: unknown) => void } = {},
-) {
-  const { delayMs = SAVE_DEBOUNCE_MS, storage, schedule = (fn, ms) => setTimeout(fn, ms), cancel = (h) => clearTimeout(h as ReturnType<typeof setTimeout>) } = opts
-  let pending: SavedCity | null = null
-  let handle: unknown = null
-  const flush = () => {
-    if (handle !== null) cancel(handle)
-    handle = null
-    if (!pending) return
-    const next = pending
-    pending = null
-    saveCity(username, next, storage === undefined ? defaultStorage() : storage)
-  }
-  return {
-    save(city: SavedCity) {
-      pending = city
-      if (handle === null) handle = schedule(() => { handle = null; flush() }, delayMs)
-    },
-    flush,
-  }
-}
-
-export function getSession(): string | null {
-  if (typeof window === "undefined") return null
-  return window.sessionStorage.getItem(SESSION_KEY)
-}
-
-export function setSession(username: string) {
-  window.sessionStorage.setItem(SESSION_KEY, username)
-}
-
-export function clearSession() {
-  window.sessionStorage.removeItem(SESSION_KEY)
 }

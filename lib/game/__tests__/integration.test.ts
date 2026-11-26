@@ -1,15 +1,16 @@
 // Task 15.9: persistence + offline settle integration tests
-// **Validates: Requirements 3.11, 14.8, 17.2, 17.6, 17.11**
+// **Validates: Requirements 3.11, 14.8, 17.6, 17.11; mayors-network-online 12.8, 12.9**
 import { describe, expect, it } from "vitest"
 import {
   ACCOUNTS_KEY,
-  MESSAGES,
+  LOCAL_SAVE_BACKUP_KEY,
   SAVE_VERSION,
-  WRITE_RETRY_DELAY_MS,
-  loadCityResult,
-  readAccounts,
-  saveCity,
+  archiveLocalSave,
+  findLocalSaves,
+  migrateCity,
+  purgeExpiredBackups,
   seedDemoFixtures,
+  type LocalSaveEntry,
   type SavedCity,
   type StorageLike,
 } from "../../accounts"
@@ -21,12 +22,10 @@ import type { Building, CityState } from "../types"
 class MemoryStorage implements StorageLike {
   data = new Map<string, string>()
   failWrites = false
-  setCalls = 0
   getItem(key: string) {
     return this.data.get(key) ?? null
   }
   setItem(key: string, value: string) {
-    this.setCalls++
     if (this.failWrites) throw new Error("QuotaExceededError")
     this.data.set(key, value)
   }
@@ -35,76 +34,54 @@ class MemoryStorage implements StorageLike {
   }
 }
 
-/** Scheduler stub that records callbacks so a test can fire them on demand. */
-function manualScheduler() {
-  const queue: { fn: () => void; ms: number }[] = []
-  return { queue, schedule: (fn: () => void, ms: number) => void queue.push({ fn, ms }) }
-}
+describe("Local_Save backup (mayors-network-online Req 12.8, 12.9)", () => {
+  const entryFor = (username: string): LocalSaveEntry => ({
+    username,
+    save: { city: createInitialCity("c1", BASE_TIME), v: SAVE_VERSION },
+    version: SAVE_VERSION,
+  })
+  const seed = (storage: MemoryStorage, username: string) =>
+    storage.data.set(ACCOUNTS_KEY, JSON.stringify({ [username]: { username, city: entryFor(username).save } }))
 
-describe("write retry then error (Req 17.2)", () => {
-  it("keeps the caller's city, retries once within 5s, then reports the failure", () => {
+  it("offers a save, archives it after success, and stops offering it", () => {
     const storage = new MemoryStorage()
-    readAccounts(storage) // seeds demo_account
-    const city: SavedCity = { city: createInitialCity("c1", BASE_TIME), v: SAVE_VERSION }
-    const frozen = JSON.stringify(city)
-    storage.failWrites = true
-    const sched = manualScheduler()
-    const failures: string[] = []
-
-    const res = saveCity("demo_account", city, storage, { schedule: sched.schedule, onFailure: (m) => failures.push(m) })
-
-    expect(res.ok).toBe(false)
-    expect(JSON.stringify(city)).toBe(frozen) // in-memory city untouched
-    expect(sched.queue).toHaveLength(1)
-    expect(sched.queue[0].ms).toBe(WRITE_RETRY_DELAY_MS)
-    expect(sched.queue[0].ms).toBeLessThanOrEqual(5000)
-    expect(failures).toEqual([]) // no message until the retry fails
-
-    const before = storage.setCalls
-    sched.queue[0].fn()
-    expect(storage.setCalls).toBe(before + 1) // exactly one retry
-    expect(failures).toEqual([MESSAGES.saveFailed])
+    seed(storage, "alice")
+    const [entry] = findLocalSaves(storage)
+    expect(entry.username).toBe("alice")
+    expect(archiveLocalSave(entry, storage, BASE_TIME)).toEqual({ ok: true })
+    expect(findLocalSaves(storage)).toEqual([])
+    const backups = JSON.parse(storage.getItem(LOCAL_SAVE_BACKUP_KEY)!)
+    expect(backups.alice.savedAt).toBe(BASE_TIME)
   })
 
-  it("shows no error when the retry succeeds", () => {
+  it("keeps the backup for 30 days, then purges it", () => {
     const storage = new MemoryStorage()
-    readAccounts(storage)
-    const city: SavedCity = { city: createInitialCity("c2", BASE_TIME), v: SAVE_VERSION }
-    storage.failWrites = true
-    const sched = manualScheduler()
-    const failures: string[] = []
-    saveCity("demo_account", city, storage, { schedule: sched.schedule, onFailure: (m) => failures.push(m) })
-    storage.failWrites = false
-    sched.queue[0].fn()
-    expect(failures).toEqual([])
-    const stored = JSON.parse(storage.getItem(ACCOUNTS_KEY)!)
-    expect(stored.demo_account.city.city.id).toBe("c2")
+    seed(storage, "alice")
+    archiveLocalSave(findLocalSaves(storage)[0], storage, BASE_TIME)
+    purgeExpiredBackups(storage, BASE_TIME + 30 * 24 * HOUR_MS)
+    expect(storage.getItem(LOCAL_SAVE_BACKUP_KEY)).not.toBeNull()
+    purgeExpiredBackups(storage, BASE_TIME + 30 * 24 * HOUR_MS + 1)
+    expect(storage.getItem(LOCAL_SAVE_BACKUP_KEY)).toBeNull()
   })
-})
 
-describe("migration failure (Req 17.6)", () => {
-  it("leaves the stored save byte-identical and loads nothing", () => {
+  it("leaves the Local_Save intact when the backup cannot be written", () => {
     const storage = new MemoryStorage()
-    // A v3 save passes the shape check but throws during migration (null building).
-    const broken = {
-      username: "alice",
-      passwordHash: "x",
-      createdAt: 1,
-      city: { v: 3, city: { id: "a", buildings: [null], inventory: { goods: 0 }, lastSettledAt: BASE_TIME } },
-    }
-    storage.data.set(ACCOUNTS_KEY, JSON.stringify({ alice: broken }))
+    seed(storage, "alice")
     const before = storage.getItem(ACCOUNTS_KEY)
-
-    const result = loadCityResult("alice", storage, BASE_TIME)
-
-    expect(result.status).toBe("migration_failed")
-    expect(result.saved).toBeNull()
-    expect(result.messages).toEqual([MESSAGES.migrationFailed])
+    const [entry] = findLocalSaves(storage)
+    storage.failWrites = true
+    expect(archiveLocalSave(entry, storage, BASE_TIME).ok).toBe(false)
     expect(storage.getItem(ACCOUNTS_KEY)).toBe(before)
+    expect(findLocalSaves(storage)).toHaveLength(1)
+  })
 
-    // A later autosave must not overwrite the refused save either.
-    const attempt = saveCity("alice", { city: createInitialCity("new", BASE_TIME), v: SAVE_VERSION }, storage)
-    expect(attempt.ok).toBe(false)
+  it("never modifies storage while reading, even for a save that fails migration", () => {
+    const storage = new MemoryStorage()
+    const broken = { username: "bob", city: { v: 3, city: { id: "a", buildings: [null], inventory: { goods: 0 }, lastSettledAt: BASE_TIME } } }
+    storage.data.set(ACCOUNTS_KEY, JSON.stringify({ bob: broken }))
+    const before = storage.getItem(ACCOUNTS_KEY)
+    expect(findLocalSaves(storage)).toHaveLength(1)
+    expect(() => migrateCity(broken.city as unknown as SavedCity)).toThrow()
     expect(storage.getItem(ACCOUNTS_KEY)).toBe(before)
   })
 })

@@ -80,7 +80,7 @@ function emptyCoverage(): Coverage {
 }
 
 function isFinishedConnected(b: Building): boolean {
-  return b.status === "active" && b.connected
+  return b.status === "active" && b.connected && !b.damage
 }
 
 /** Zones that take part in sewage/garbage/transport allocation. */
@@ -297,7 +297,7 @@ export function computeCoverage(buildings: Building[]): Coverage {
 /** True when the building may actually work this tick. */
 export function isOperational(b: Building, def: BuildingDef, cov: Coverage): boolean {
   if (b.status !== "active" || !b.connected) return false
-  if (b.suspended) return false
+  if (b.suspended || b.damage) return false
   if (def.needs?.power && !cov.served.power.has(b.id)) return false
   if (def.needs?.water && !cov.served.water.has(b.id)) return false
   return true

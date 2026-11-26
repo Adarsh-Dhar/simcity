@@ -1,0 +1,303 @@
+import { z } from "zod"
+import {
+  BUILDINGS,
+  FACTORY_RECIPES,
+  ITEM_IDS,
+  ITEM_RECIPES,
+  MATERIAL_IDS,
+  PLOTS,
+  RESOURCES,
+  ROAD_TYPE_ORDER,
+  SPECIAL_ITEM_IDS,
+} from "../game/config"
+import type { ActionResult, CityState } from "../game/types"
+import * as engine from "../game/engine"
+import * as trade from "../game/trade"
+import { claimAchievementTier } from "../game/achievements"
+import { claimEventReward } from "../game/events"
+import { completeCitizenDeal, fulfillCargoShipment, refreshCargoAndDeals } from "../game/shipments"
+import { repairBuilding, setDisastersEnabled } from "../game/disasters"
+
+/**
+ * Zod schemas and Engine dispatch for `POST /api/city/action` (Req 7.1, 9.3,
+ * 10.6). Valid ids are derived from `lib/game/config.ts`, so there is no
+ * second list to maintain. Every object is strict: a request that carries a
+ * balance, quantity override or system price field is rejected, and the only
+ * client-supplied time-like keys (see `TIMESTAMP_KEYS`) are dropped before
+ * validation so the server always uses Server_Time (Req 9.3).
+ */
+
+/** Keys a client might send as a timestamp. They are removed, never used. */
+export const TIMESTAMP_KEYS = ["now", "at", "timestamp", "clientTime", "clientTimestamp", "time"] as const
+
+/** Removes client timestamps from the envelope and its payload. */
+export function stripClientTimestamps(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw
+  const out: Record<string, unknown> = { ...(raw as Record<string, unknown>) }
+  for (const k of TIMESTAMP_KEYS) delete out[k]
+  const payload = out.payload
+  if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+    const p: Record<string, unknown> = { ...(payload as Record<string, unknown>) }
+    for (const k of TIMESTAMP_KEYS) delete p[k]
+    out.payload = p
+  }
+  return out
+}
+
+function ids(values: readonly string[]): [string, ...string[]] {
+  return values as unknown as [string, ...string[]]
+}
+
+const buildingType = z.enum(ids(BUILDINGS.map((b) => b.id)))
+const plotId = z.enum(ids(PLOTS.map((p) => p.id)))
+const storableId = z.enum(ids([...MATERIAL_IDS, ...ITEM_IDS]))
+const discardable = z.enum(ids([...RESOURCES, ...MATERIAL_IDS, ...ITEM_IDS, ...SPECIAL_ITEM_IDS]))
+const itemRecipeId = z.enum(ids(Object.keys(ITEM_RECIPES)))
+const factoryRecipeId = z.enum(ids(Object.keys(FACTORY_RECIPES)))
+const roadType = z.enum(ids(ROAD_TYPE_ORDER))
+
+const entityId = z.string().min(1).max(64)
+const coord = z.number().int().min(-1024).max(1024)
+const quantity = z.number().int().min(1).max(1_000_000)
+const rotation = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
+const tiles = z.array(z.strictObject({ x: coord, y: coord })).min(1).max(512)
+
+const none = z.strictObject({}).default({})
+
+const IDEMPOTENCY_KEY = /^[A-Za-z0-9._:-]{8,128}$/
+
+function action<K extends string, P extends z.ZodType>(kind: K, payload: P) {
+  return z.strictObject({
+    kind: z.literal(kind),
+    payload,
+    cityVersion: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+    idempotencyKey: z.string().regex(IDEMPOTENCY_KEY),
+  })
+}
+
+const building = z.strictObject({ buildingId: entityId })
+const buildingRecipe = z.strictObject({ buildingId: entityId })
+
+export const CityActionSchema = z.discriminatedUnion("kind", [
+  action("placeBuilding", z.strictObject({ type: buildingType, x: coord, y: coord, rotation: rotation.optional() })),
+  action("expandPlot", z.strictObject({ plotId })),
+  action("demolishBuilding", building),
+  action("placeRoadPath", z.strictObject({ tiles, roadType: roadType.default("dirt") })),
+  action("upgradeRoad", z.strictObject({ segmentId: entityId })),
+  action("bulldozeRoadPath", z.strictObject({ tiles })),
+  action("bulldozeBuilding", building),
+  action("moveBuilding", z.strictObject({ buildingId: entityId, x: coord, y: coord, rotation: rotation.optional() })),
+  action("upgradeBuilding", building),
+  action("collectTaxes", none),
+  action("collectBuildingOutput", building),
+  action("startProductionJob", building),
+  action("setBuildingAutoRun", z.strictObject({ buildingId: entityId, autoRun: z.boolean() })),
+  action("cancelProductionJob", z.strictObject({ jobId: entityId })),
+  action("startFactoryJob", buildingRecipe.extend({ recipeId: factoryRecipeId })),
+  action("collectFactoryJob", z.strictObject({ buildingId: entityId, jobId: entityId })),
+  action("cancelFactoryJob", z.strictObject({ buildingId: entityId, jobId: entityId })),
+  action("startCraftJob", buildingRecipe.extend({ recipeId: itemRecipeId })),
+  action("collectCraftJob", z.strictObject({ buildingId: entityId, jobId: entityId })),
+  action("cancelCraftJob", z.strictObject({ buildingId: entityId, jobId: entityId })),
+  action("deliverMaterial", z.strictObject({ buildingId: entityId, material: storableId, qty: quantity })),
+  action("requestResidentialUpgrade", building),
+  action("discardItem", z.strictObject({ itemId: discardable, qty: quantity })),
+  action(
+    "spendCityCashSpeedup",
+    z.strictObject({
+      buildingId: entityId,
+      timer: z
+        .discriminatedUnion("kind", [
+          z.strictObject({ kind: z.literal("building") }),
+          z.strictObject({ kind: z.literal("plan") }),
+          z.strictObject({ kind: z.literal("job"), jobId: entityId }),
+        ])
+        .optional(),
+    }),
+  ),
+  action("claimObjective", z.strictObject({ objectiveId: entityId })),
+  action("rerollObjectives", z.strictObject({ objectiveId: entityId.optional() }).default({})),
+  action("claimAchievementTier", z.strictObject({ achievementId: entityId, tierIndex: z.number().int().min(0).max(50) })),
+  action("claimEventReward", none),
+  action("refreshCargoAndDeals", none),
+  action("fulfillCargoShipment", z.strictObject({ shipmentId: entityId })),
+  action("completeCitizenDeal", z.strictObject({ dealId: entityId })),
+  action("repairBuilding", building),
+  action("setDisastersEnabled", z.strictObject({ enabled: z.boolean() })),
+  action(
+    "createListing",
+    z.strictObject({
+      buildingId: entityId,
+      itemId: storableId,
+      qty: quantity,
+      price: z.number().int().min(1).max(999_999_999),
+    }),
+  ),
+  action("collectListingProceeds", z.strictObject({ listingId: entityId })),
+  action("cancelListing", z.strictObject({ listingId: entityId })),
+  action("collectReturnQueue", z.strictObject({ itemId: storableId })),
+  action("buyGlobalOffer", z.strictObject({ offerId: entityId })),
+  action("buyMunicipalSpecial", z.strictObject({ itemId: z.enum(trade.MUNICIPAL_SPECIAL_IDS as [string, ...string[]]), qty: quantity })),
+])
+
+export type CityActionRequest = z.output<typeof CityActionSchema>
+export type CityActionKind = CityActionRequest["kind"]
+
+/** Runs one Engine action against an already settled City at Server_Time `now`. */
+export type EngineCall = (city: CityState, now: number, key: string) => ActionResult
+
+/** Maps a validated request to its Engine call. The client never supplies `now`. */
+export function engineCallFor(req: CityActionRequest): EngineCall {
+  switch (req.kind) {
+    case "placeBuilding": {
+      const p = req.payload
+      return (c, now, k) => engine.placeBuilding(c, { type: p.type, x: p.x, y: p.y, rotation: p.rotation }, now, k)
+    }
+    case "expandPlot": {
+      const p = req.payload
+      return (c, now, k) => engine.expandPlot(c, p.plotId, now, k)
+    }
+    case "demolishBuilding": {
+      const p = req.payload
+      return (c, now, k) => engine.demolishBuilding(c, p.buildingId, now, k)
+    }
+    case "placeRoadPath": {
+      const p = req.payload
+      return (c, now, k) => engine.placeRoadPath(c, p.tiles, now, k, p.roadType as never)
+    }
+    case "upgradeRoad": {
+      const p = req.payload
+      return (c, now, k) => engine.upgradeRoad(c, p.segmentId, now, k)
+    }
+    case "bulldozeRoadPath": {
+      const p = req.payload
+      return (c, now, k) => engine.bulldozeRoadPath(c, p.tiles, now, k)
+    }
+    case "bulldozeBuilding": {
+      const p = req.payload
+      return (c, now, k) => engine.bulldozeBuilding(c, p.buildingId, now, k)
+    }
+    case "moveBuilding": {
+      const p = req.payload
+      return (c, now, k) => engine.moveBuilding(c, p.buildingId, p.x, p.y, p.rotation, now, k)
+    }
+    case "upgradeBuilding": {
+      const p = req.payload
+      return (c, now, k) => engine.upgradeBuilding(c, p.buildingId, now, k)
+    }
+    case "collectTaxes":
+      return (c, now, k) => engine.collectTaxes(c, now, k)
+    case "collectBuildingOutput": {
+      const p = req.payload
+      return (c, now, k) => engine.collectBuildingOutput(c, p.buildingId, now, k)
+    }
+    case "startProductionJob": {
+      const p = req.payload
+      return (c, now, k) => engine.startProductionJob(c, p.buildingId, now, k)
+    }
+    case "setBuildingAutoRun": {
+      const p = req.payload
+      return (c, now, k) => engine.setBuildingAutoRun(c, p.buildingId, p.autoRun, now, k)
+    }
+    case "cancelProductionJob": {
+      const p = req.payload
+      return (c, now, k) => engine.cancelProductionJob(c, p.jobId, now, k)
+    }
+    case "startFactoryJob": {
+      const p = req.payload
+      return (c, now, k) => engine.startFactoryJob(c, p.buildingId, p.recipeId, now, k)
+    }
+    case "collectFactoryJob": {
+      const p = req.payload
+      return (c, now, k) => engine.collectFactoryJob(c, p.buildingId, p.jobId, now, k)
+    }
+    case "cancelFactoryJob": {
+      const p = req.payload
+      return (c, now, k) => engine.cancelFactoryJob(c, p.buildingId, p.jobId, now, k)
+    }
+    case "startCraftJob": {
+      const p = req.payload
+      return (c, now, k) => engine.startCraftJob(c, p.buildingId, p.recipeId, now, k)
+    }
+    case "collectCraftJob": {
+      const p = req.payload
+      return (c, now, k) => engine.collectCraftJob(c, p.buildingId, p.jobId, now, k)
+    }
+    case "cancelCraftJob": {
+      const p = req.payload
+      return (c, now, k) => engine.cancelCraftJob(c, p.buildingId, p.jobId, now, k)
+    }
+    case "deliverMaterial": {
+      const p = req.payload
+      return (c, now, k) => engine.deliverMaterial(c, p.buildingId, p.material as never, p.qty, now, k)
+    }
+    case "requestResidentialUpgrade": {
+      const p = req.payload
+      return (c, now, k) => engine.requestResidentialUpgrade(c, p.buildingId, now, k)
+    }
+    case "discardItem": {
+      const p = req.payload
+      return (c, now, k) => engine.discardItem(c, p.itemId as never, p.qty, now, k)
+    }
+    case "spendCityCashSpeedup": {
+      const p = req.payload
+      return (c, now, k) => engine.spendCityCashSpeedup(c, p.buildingId, now, k, p.timer ?? { kind: "building" })
+    }
+    case "claimObjective": {
+      const p = req.payload
+      return (c, now, k) => engine.claimObjective(c, p.objectiveId, now, k)
+    }
+    case "rerollObjectives": {
+      const p = req.payload
+      return (c, now, k) => engine.rerollObjectives(c, now, k, p.objectiveId)
+    }
+    case "claimAchievementTier": {
+      const p = req.payload
+      return (c, now, k) => claimAchievementTier(c, p.achievementId, p.tierIndex, now, k)
+    }
+    case "claimEventReward":
+      return (c, now, k) => claimEventReward(c, now, k)
+    case "refreshCargoAndDeals":
+      return (c, now, k) => refreshCargoAndDeals(c, now, k)
+    case "fulfillCargoShipment": {
+      const p = req.payload
+      return (c, now, k) => fulfillCargoShipment(c, p.shipmentId, now, k)
+    }
+    case "completeCitizenDeal": {
+      const p = req.payload
+      return (c, now, k) => completeCitizenDeal(c, p.dealId, now, k)
+    }
+    case "repairBuilding": {
+      const p = req.payload
+      return (c, now, k) => repairBuilding(c, p.buildingId, now, k)
+    }
+    case "setDisastersEnabled": {
+      const p = req.payload
+      return (c, now, k) => setDisastersEnabled(c, p.enabled, now, k)
+    }
+    case "createListing": {
+      const p = req.payload
+      return (c, now, k) => trade.createListing(c, p.buildingId, p.itemId as never, p.qty, p.price, now, k)
+    }
+    case "collectListingProceeds": {
+      const p = req.payload
+      return (c, now, k) => trade.collectListingProceeds(c, p.listingId, now, k)
+    }
+    case "cancelListing": {
+      const p = req.payload
+      return (c, now, k) => trade.cancelListing(c, p.listingId, now, k)
+    }
+    case "collectReturnQueue": {
+      const p = req.payload
+      return (c, now, k) => trade.collectReturnQueue(c, p.itemId as never, now, k)
+    }
+    case "buyGlobalOffer": {
+      const p = req.payload
+      return (c, now, k) => trade.buyGlobalOffer(c, p.offerId, now, k)
+    }
+    case "buyMunicipalSpecial": {
+      const p = req.payload
+      return (c, now, k) => trade.buyMunicipalSpecial(c, p.itemId as never, p.qty, now, k)
+    }
+  }
+}

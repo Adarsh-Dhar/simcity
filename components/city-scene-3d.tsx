@@ -2,13 +2,14 @@
 
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber"
 import { OrbitControls } from "@react-three/drei"
-import { CanvasTexture, Color, DataTexture, MOUSE, Matrix4, Object3D, RepeatWrapping, SRGBColorSpace, TOUCH, type InstancedMesh, type Mesh } from "three"
-import { memo, useEffect, useLayoutEffect, useMemo, useRef } from "react"
+import { CanvasTexture, Color, DataTexture, MOUSE, Matrix4, Object3D, RepeatWrapping, SRGBColorSpace, TOUCH, type Group, type InstancedMesh, type Mesh } from "three"
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { BUILDING_BY_ID, BUILD_MARGIN, GRID, type NetKind } from "@/lib/game/config"
 import { inBuildable } from "@/lib/game/engine"
 import type { Coverage } from "@/lib/game/coverage"
 import type { Building, Complaint, TrafficState } from "@/lib/game/types"
-import { AbandonedMarker, LockedPlots, OpinionBubbles, RoadPreviewOverlay, TrafficVehicles, type RoadPreview } from "./city-scene-overlays"
+import { AbandonedMarker, LockedPlots, OpinionBubbles, QualityGovernor, RoadPreviewOverlay, TrafficVehicles, useReducedMotion, type RoadPreview } from "./city-scene-overlays"
+import { COMPLETION_ANIMATION_MS, constructionVisual, effectsEnabled, variantForBuilding } from "@/lib/game/visuals"
 import type { BuildingDef } from "@/lib/game/config"
 
 const LOT_COLORS: Record<BuildingDef["category"], string> = {
@@ -122,9 +123,13 @@ function houseHeight(b: Building): number {
 
 /** The distinct look for each building type. */
 function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: number; h: number }) {
-  const variant = hashId(b.id) % 4
-  const wall = HOUSE_WALLS[variant]
-  const roof = HOUSE_ROOFS[variant]
+  const legacy = hashId(b.id) % 4
+  // Req 31.1/31.2: housing and commercial pick a variant purely from the building id.
+  const bv = variantForBuilding(b)
+  const wall = bv?.color ?? HOUSE_WALLS[legacy]
+  const roof = bv?.roofColor ?? HOUSE_ROOFS[legacy]
+  const roofStyle = bv?.roofStyle ?? "hip"
+  const heightScale = bv?.heightScale ?? 1
   const under = b.status === "under_construction"
   const opacity = under ? 0.55 : b.connected ? 1 : 0.5
 
@@ -181,7 +186,7 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
 
   // ---- housing ----
   if (cat === "housing") {
-    const hh = id === "highrise" ? 1.9 + b.level * 0.25 : houseHeight(b)
+    const hh = (id === "highrise" ? 1.9 + b.level * 0.25 : houseHeight(b)) * heightScale
     if (id === "highrise") {
       return (
         <>
@@ -211,7 +216,15 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
           return (
             <group key={i} position={[ox, 0, 0]}>
               {box(wall, bw * 0.92, hh * 0.62, h * 0.86, 0, (hh * 0.62) / 2, 0)}
-              {cone(roof, Math.max(bw, h * 0.86) * 0.72, hh * 0.5, 0, hh * 0.62 + hh * 0.25, 0, 4)}
+              {roofStyle === "flat" && box(roof, bw * 0.96, 0.1, h * 0.9, 0, hh * 0.62 + 0.05, 0)}
+              {roofStyle === "dome" && (
+                <mesh position={[0, hh * 0.62, 0]} castShadow={!under} raycast={() => null}>
+                  <sphereGeometry args={[Math.min(bw, h) * 0.42, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                  <meshStandardMaterial color={roof} roughness={0.9} transparent={opacity < 1} opacity={opacity} />
+                </mesh>
+              )}
+              {(roofStyle === "hip" || roofStyle === "gable") &&
+                cone(roof, Math.max(bw, h * 0.86) * (roofStyle === "hip" ? 0.72 : 0.62), hh * (roofStyle === "hip" ? 0.5 : 0.62), 0, hh * 0.62 + hh * 0.25, 0, roofStyle === "hip" ? 4 : 3)}
               {box("#6d4c33", 0.16, 0.3, 0.16, bw * 0.28, hh * 0.75, -h * 0.2)}
             </group>
           )
@@ -288,7 +301,7 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
       bank: ["#c9c2b4", "#6d7683"],
       mall: ["#b9c6d4", "#5d7290"],
     }
-    const [wallC, trimC] = palettes[id] ?? ["#d9c9a8", "#8a7a5f"]
+    const [wallC, trimC] = bv ? [bv.color, bv.roofColor] : (palettes[id] ?? ["#d9c9a8", "#8a7a5f"])
     if (id === "market_square") {
       return (
         <>
@@ -303,7 +316,7 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
         </>
       )
     }
-    const hh = id === "mall" ? 1.1 : 0.55
+    const hh = (id === "mall" ? 1.1 : 0.55) * heightScale
     return (
       <>
         {box(wallC, w * 0.88, hh, h * 0.88, 0, hh / 2, 0)}
@@ -451,7 +464,7 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
   // ---- parks ----
   if (cat === "park") {
     const greens = ["#7fbf6a", "#74b460", "#86c475", "#6fae58"]
-    const g = greens[variant]
+    const g = greens[legacy]
     if (id === "lake_park") {
       return (
         <>
@@ -630,6 +643,7 @@ const BuildingMesh = memo(function BuildingMesh({
   coverage,
   overlay,
   now,
+  reducedMotion,
   onBubbleTap,
 }: {
   building: Building
@@ -637,8 +651,27 @@ const BuildingMesh = memo(function BuildingMesh({
   coverage: Coverage | null
   overlay: NetKind | null
   now: number
+  reducedMotion: boolean
   onBubbleTap?: (buildingId: string, complaint: Complaint) => void
 }) {
+  const completedAt = useRef<number | null>(null)
+  const wasUnder = useRef(building.status === "under_construction")
+  const popRef = useRef<Group>(null)
+  const nowUnder = building.status === "under_construction"
+  if (wasUnder.current && !nowUnder) completedAt.current = performance.now()
+  wasUnder.current = nowUnder
+  // Req 31.4: completion animation, 1.5 s, skipped under reduced motion.
+  useFrame(() => {
+    const g = popRef.current
+    if (!g) return
+    const vis = constructionVisual(false, completedAt.current, performance.now(), reducedMotion)
+    if (vis.completion === null) {
+      if (g.scale.y !== 1) g.scale.set(1, 1, 1)
+      return
+    }
+    const k = 1 + 0.12 * Math.sin(vis.completion * Math.PI)
+    g.scale.set(k, k, k)
+  })
   const def = BUILDING_BY_ID.get(building.type)
   if (!def) return null
   const swap = building.rotation === 1 || building.rotation === 3
@@ -651,8 +684,11 @@ const BuildingMesh = memo(function BuildingMesh({
   // Construction progress drives the rise animation (0 -> fully built).
   const progress =
     under && def.buildSeconds > 0 && building.endsAt !== null
-      ? Math.max(0.06, Math.min(1, 1 - (building.endsAt - now) / (def.buildSeconds * 1000)))
+      ? reducedMotion
+        ? 0.5 // static construction image (Req 31.7)
+        : Math.max(0.06, Math.min(1, 1 - (building.endsAt - now) / (def.buildSeconds * 1000)))
       : 1
+  const scaffold = constructionVisual(under, null, 0, reducedMotion).scaffold
 
   const isRoad = def.category === "road"
   const bodyHeight = isRoad ? 0.1 : building.type === "city_hall" ? 1.4 : 0.9
@@ -684,14 +720,27 @@ const BuildingMesh = memo(function BuildingMesh({
         <meshBasicMaterial color={LOT_COLORS[def.category]} transparent opacity={under ? 0.35 : 0.55} depthWrite={false} />
       </mesh>
       {/* construction: scaffold + rising body */}
-      {under && (
-        <mesh position={[0, bodyHeight * 0.6, 0]} raycast={() => null}>
-          <boxGeometry args={[Math.max(0.9, w * 0.98), bodyHeight * 1.15, Math.max(0.9, h * 0.98)]} />
-          <meshBasicMaterial color="#c9a97e" wireframe transparent opacity={0.5} />
-        </mesh>
+      {scaffold && (
+        <group>
+          <mesh position={[0, bodyHeight * 0.6, 0]} raycast={() => null}>
+            <boxGeometry args={[Math.max(0.9, w * 0.98), bodyHeight * 1.15, Math.max(0.9, h * 0.98)]} />
+            <meshBasicMaterial color="#c9a97e" wireframe transparent opacity={0.5} />
+          </mesh>
+          {/* crane mast + jib */}
+          <mesh position={[w * 0.35, bodyHeight * 0.9, -h * 0.35]} raycast={() => null}>
+            <boxGeometry args={[0.07, bodyHeight * 1.8, 0.07]} />
+            <meshBasicMaterial color="#e0a526" />
+          </mesh>
+          <mesh position={[w * 0.1, bodyHeight * 1.75, -h * 0.35]} raycast={() => null}>
+            <boxGeometry args={[w * 0.6, 0.06, 0.06]} />
+            <meshBasicMaterial color="#e0a526" />
+          </mesh>
+        </group>
       )}
-      <group scale={[1, under ? progress : 1, 1]}>
-        <BuildingVisual b={building} def={def} w={w} h={h} />
+      <group ref={popRef}>
+        <group scale={[1, under ? progress : 1, 1]}>
+          <BuildingVisual b={building} def={def} w={w} h={h} />
+        </group>
       </group>
       {building.abandoned && <AbandonedMarker w={w} h={h} height={bodyHeight} />}
       {def.category === "housing" && <OpinionBubbles zone={building} height={bodyHeight + 0.9} onTap={onBubbleTap} />}
@@ -852,6 +901,8 @@ export default function CityScene3D({
   onTilePaintEnd,
 }: Props) {
   const groundTexture = useMemo(makeGroundTexture, [])
+  const reducedMotion = useReducedMotion()
+  const [quality, setQuality] = useState(0)
   useEffect(() => () => groundTexture.dispose(), [groundTexture])
   const trees = useMemo(borderTrees, [])
   const pointerDown = useRef<{ x: number; y: number } | null>(null)
@@ -907,12 +958,13 @@ export default function CityScene3D({
 
   return (
     <Canvas
-      shadows="percentage"
+      shadows={effectsEnabled(quality) ? "percentage" : false}
       dpr={[1, 1.75]}
       camera={{ position: [SPAN * 0.58, SPAN * 0.56, SPAN * 0.58], fov: 40, near: 0.5, far: SPAN * 8 }}
       gl={{ antialias: true }}
       style={{ background: "linear-gradient(180deg,#b8e5f4 0%,#d1edf3 55%,#d1eac9 100%)" }}
     >
+      <QualityGovernor onLevel={setQuality} />
       <ambientLight intensity={0.75} />
       <directionalLight
         position={[SPAN * 0.4, SPAN * 0.6, SPAN * 0.3]}
@@ -971,10 +1023,10 @@ export default function CityScene3D({
         </mesh>
       ))}
       {buildings.map((building) => (
-        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} coverage={coverage} overlay={overlay} now={now} onBubbleTap={onBubbleTap} />
+        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} coverage={coverage} overlay={overlay} now={now} reducedMotion={reducedMotion} onBubbleTap={onBubbleTap} />
       ))}
       {unlockedPlots && <LockedPlots unlockedPlots={unlockedPlots} onSelect={onPlotSelect} />}
-      {showTraffic && traffic && <TrafficVehicles buildings={buildings} traffic={traffic} />}
+      {showTraffic && traffic && <TrafficVehicles buildings={buildings} traffic={traffic} level={quality} reducedMotion={reducedMotion} />}
       {roadPreview && roadPreview.tiles.length > 0 && <RoadPreviewOverlay preview={roadPreview} />}
       <OrbitControls
         makeDefault

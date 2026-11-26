@@ -23,6 +23,24 @@ export const GLOBAL_TRADE_HQ_ID = "global_trade_hq"
 
 const MINUTE_MS = 60_000
 
+// ---------------------------------------------------------------------------
+// Marketplace switch (Req 15.1)
+
+let marketplaceEnabled = false
+
+/**
+ * While the online Marketplace is enabled (the Game_Server turns it on), no
+ * simulated purchase touches a Listing, Global_Trade_HQ offers are not
+ * generated, and new simulated Trade_Listings cannot be created. The offline
+ * engine keeps the simulated behaviour.
+ */
+export function setMarketplaceEnabled(enabled: boolean): void {
+  marketplaceEnabled = enabled
+}
+export function isMarketplaceEnabled(): boolean {
+  return marketplaceEnabled
+}
+
 function fail(code: PlacementError["code"], message: string): ActionResult {
   return { ok: false, error: { code, message } }
 }
@@ -103,6 +121,7 @@ export function createListing(
   }
   const used = city.tradeListings.filter((l) => l.buildingId === buildingId && isActive(l)).length
   if (used >= TRADE.depotSlots) return fail("slots_full", "Every listing slot is in use.")
+  if (marketplaceEnabled) return fail("invalid_state", "Listings are created on the Marketplace.")
 
   const listing: TradeListing = {
     id: listingId(now),
@@ -212,6 +231,7 @@ export function hasGlobalTradeHQ(city: Pick<CityState, "buildings">): boolean {
  */
 export function refreshGlobalOffers(city: CityState, now: number): CityState {
   if (!hasGlobalTradeHQ(city)) return city
+  if (marketplaceEnabled) return city
   const interval = TRADE.hq.refreshIntervalMinutes * MINUTE_MS
   const last = city.globalOffersRefreshedAt
   if (last <= 0) {
@@ -227,7 +247,7 @@ export function buyGlobalOffer(city: CityState, offerId: string, now = Date.now(
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate) return duplicate
   const offer = city.globalOffers.find((o) => o.id === offerId)
-  if (!offer || offer.sold) return fail("already_settled", "That offer is no longer available.")
+  if (!offer || offer.sold || offer.expired) return fail("already_settled", "That offer is no longer available.")
   if (city.simoleons < offer.price) return fail("unaffordable", "Not enough Simoleons.")
 
   const isSpecial = (SPECIAL_ITEM_IDS as readonly string[]).includes(offer.itemId)
@@ -262,6 +282,8 @@ export function buyGlobalOffer(city: CityState, offerId: string, now = Date.now(
  * the return queue when storage is full), and Global_Trade_HQ offers refresh.
  */
 export function settleTrade(city: CityState, from: number, to: number): CityState {
+  // Req 15.1: with the Marketplace enabled, simulated purchases never change a listing.
+  if (marketplaceEnabled) return city
   let state = city
   if (state.tradeListings.length > 0) {
     let working = state
@@ -310,4 +332,70 @@ export function settleTrade(city: CityState, from: number, to: number): CityStat
     state = { ...working, tradeListings: kept }
   }
   return refreshGlobalOffers(state, to)
+}
+
+// ---------------------------------------------------------------------------
+// Municipal exchange (Req 15.7)
+
+/** Special_Items the municipal exchange sells (those with a reference trade price). */
+export const MUNICIPAL_SPECIAL_IDS: readonly SpecialItemId[] = SPECIAL_ITEM_IDS.filter((id) => SPECIAL_ITEMS[id].tradePrice !== undefined)
+
+/** Price per unit: the reference price adjusted by `MARKET.municipalExchangeSpread`. */
+export function municipalSpecialPrice(id: SpecialItemId): number {
+  const ref = SPECIAL_ITEMS[id].tradePrice
+  if (ref === undefined) throw new Error(`${id} has no reference price`)
+  return Math.max(1, Math.round(ref * (1 + MARKET.municipalExchangeSpread)))
+}
+
+/** Buys `qty` of a Special_Item from the municipal exchange. */
+export function buyMunicipalSpecial(city: CityState, itemId: SpecialItemId, qty: number, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  if (!MUNICIPAL_SPECIAL_IDS.includes(itemId)) return fail("not_found", "The municipal exchange does not sell that item.")
+  if (!Number.isInteger(qty) || qty < 1) return fail("insufficient_input", "Choose a whole quantity of at least 1.")
+  const def = SPECIAL_ITEMS[itemId]
+  if ((city.specialItems[itemId] ?? 0) + qty > def.maxHeld) return fail("limit_reached", `You can hold at most ${def.maxHeld} ${def.name}.`)
+  const price = municipalSpecialPrice(itemId) * qty
+  if (city.simoleons < price) return fail("unaffordable", "Not enough Simoleons.")
+  const spent = spendCurrency(city, "simoleons", price, "market_trade", `Bought ${qty} ${itemId}`, now, idempotencyKey)
+  if (!spent.ok) return { ok: false, error: spent.error }
+  let state = addSpecialItem(spent.state, itemId, qty, `Bought ${itemId}`, now, idempotencyKey).state
+  state = bumpObjective(state, "complete_trade", 1)
+  state = bumpAchievement(state, "trades_completed", 1)
+  state = bumpEventTask(state, "complete_trade", now)
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
+}
+
+// ---------------------------------------------------------------------------
+// Legacy conversion (Req 15.8, 15.9)
+
+export interface LegacySellListing {
+  itemId: StorableId
+  qty: number
+  price: number
+  expiresAt: number
+}
+
+/**
+ * Pure split of a City's simulated trade state. Open Trade_Listings give up
+ * their remaining units (returned as `listings` for the caller to place on the
+ * Marketplace) and keep their accumulated proceeds collectable. Open
+ * `globalOffers` are marked expired with nothing returned.
+ */
+export function splitLegacyTrade(city: CityState): { city: CityState; listings: LegacySellListing[] } {
+  const listings: LegacySellListing[] = []
+  const tradeListings = city.tradeListings.flatMap((l) => {
+    if (l.qty <= 0) return [l]
+    listings.push({ itemId: l.itemId, qty: l.qty, price: l.price, expiresAt: l.expiresAt })
+    return l.proceeds > 0 ? [{ ...l, qty: 0, saleCarry: 0 }] : []
+  })
+  const globalOffers = city.globalOffers.map((o) => (o.sold || o.expired ? o : { ...o, expired: true }))
+  const offersChanged = globalOffers.some((o, i) => o !== city.globalOffers[i])
+  if (listings.length === 0 && !offersChanged) return { city, listings }
+  return { city: { ...city, tradeListings, globalOffers }, listings }
+}
+
+/** True when the City still holds simulated listings with units or live offers. */
+export function hasLegacyTrade(city: CityState): boolean {
+  return city.tradeListings.some((l) => l.qty > 0) || city.globalOffers.some((o) => !o.sold && !o.expired)
 }

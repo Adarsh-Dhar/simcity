@@ -1,17 +1,26 @@
-// Feature: simcity-buildit-parity, Property 59: Corrupt or invalid saves are backed up and replaced with a fresh City
+// Feature: simcity-buildit-parity, Property 59: Corrupt or invalid saves are never offered or altered
+// Reworked for mayors-network-online task 7.2: the Local_Save reader skips invalid saves and never writes.
 // **Validates: Requirements 17.5**
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { ACCOUNTS_KEY, MESSAGES, SAVE_VERSION, backupKey, loadCityResult, type StorageLike } from "../../accounts"
+import { ACCOUNTS_KEY, SAVE_VERSION, findLocalSaves, type StorageLike } from "../../accounts"
 
-function memoryStorage(initial: Record<string, string> = {}): StorageLike & { data: Map<string, string> } {
+function memoryStorage(initial: Record<string, string> = {}): StorageLike & { data: Map<string, string>; writes: number } {
   const data = new Map(Object.entries(initial))
-  return {
+  const s = {
     data,
+    writes: 0,
     getItem: (k: string) => data.get(k) ?? null,
-    setItem: (k: string, v: string) => void data.set(k, v),
-    removeItem: (k: string) => void data.delete(k),
+    setItem: (k: string, v: string) => {
+      s.writes++
+      data.set(k, v)
+    },
+    removeItem: (k: string) => {
+      s.writes++
+      data.delete(k)
+    },
   }
+  return s
 }
 
 const isJsonRecord = (s: string) => {
@@ -23,46 +32,34 @@ const isJsonRecord = (s: string) => {
   }
 }
 
-// Non-empty text that is not a JSON object (unparseable, or parses to a non-object).
 const badStoreText = fc.oneof(fc.string({ minLength: 1 }), fc.constantFrom("null", "123", "[]", "true", '"x"', "{oops")).filter((s) => !isJsonRecord(s))
 
-// City payloads that fail validation for their claimed version.
 const invalidCity = fc.oneof(
-  fc.record({ v: fc.constant(SAVE_VERSION), city: fc.oneof(fc.constant(null), fc.integer(), fc.string(), fc.constant({}), fc.record({ buildings: fc.constant([]) })) }),
+  fc.record({ v: fc.constant(SAVE_VERSION), city: fc.oneof(fc.constant(null), fc.integer(), fc.string(), fc.constant({}), fc.record({ buildings: fc.string() })) }),
   fc.record({ v: fc.integer({ min: 1, max: SAVE_VERSION - 1 }), city: fc.oneof(fc.constant(null), fc.integer(), fc.string(), fc.constant({}), fc.record({ buildings: fc.string() })) }),
 )
 
-describe("Property 59: corrupt or invalid saves are backed up and replaced", () => {
-  it("unparseable account stores are copied to a backup key and replaced", () => {
+describe("Property 59: corrupt or invalid saves are not offered and storage is not modified", () => {
+  it("an unparseable account store yields no saves and no writes", () => {
     fc.assert(
-      fc.property(badStoreText, fc.integer({ min: 0, max: 2_000_000_000_000 }), (raw, now) => {
+      fc.property(badStoreText, (raw) => {
         const storage = memoryStorage({ [ACCOUNTS_KEY]: raw })
-        const result = loadCityResult("demo_account", storage, now)
-        expect(storage.data.get(backupKey(now))).toBe(raw)
-        expect(result.saved).not.toBeNull()
-        expect(result.saved!.v).toBe(SAVE_VERSION)
-        const stored = storage.data.get(ACCOUNTS_KEY)!
-        expect(stored).not.toBe(raw)
-        expect(isJsonRecord(stored)).toBe(true)
+        expect(findLocalSaves(storage)).toEqual([])
+        expect(storage.writes).toBe(0)
+        expect(storage.data.get(ACCOUNTS_KEY)).toBe(raw)
       }),
       { numRuns: 100 },
     )
   })
 
-  it("invalid per-account cities are backed up and replaced with a fresh city", () => {
+  it("invalid per-account cities are skipped and storage is unchanged", () => {
     fc.assert(
-      fc.property(invalidCity, fc.integer({ min: 0, max: 2_000_000_000_000 }), (city, now) => {
-        const record = { username: "alice", passwordHash: "h", createdAt: 1, city }
-        const storage = memoryStorage({ [ACCOUNTS_KEY]: JSON.stringify({ alice: record }) })
-        const result = loadCityResult("alice", storage, now)
-        expect(JSON.parse(storage.data.get(`${backupKey(now)}:alice`)!)).toEqual(record)
-        expect(result.status).toBe("corrupt")
-        expect(result.messages).toContain(MESSAGES.corrupt)
-        expect(result.saved!.city.id).toBe("city-alice")
-        expect(result.saved!.city.buildings.length).toBeGreaterThanOrEqual(0)
-        expect(result.saved!.v).toBe(SAVE_VERSION)
-        const stored = JSON.parse(storage.data.get(ACCOUNTS_KEY)!)
-        expect(stored.alice.city.city.id).toBe("city-alice")
+      fc.property(invalidCity, (city) => {
+        const raw = JSON.stringify({ alice: { username: "alice", city } })
+        const storage = memoryStorage({ [ACCOUNTS_KEY]: raw })
+        expect(findLocalSaves(storage)).toEqual([])
+        expect(storage.writes).toBe(0)
+        expect(storage.data.get(ACCOUNTS_KEY)).toBe(raw)
       }),
       { numRuns: 100 },
     )

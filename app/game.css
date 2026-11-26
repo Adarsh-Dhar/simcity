@@ -308,3 +308,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
   .mn-build-item, .mn-complaint, .mn-nav-btn { min-height: 44px; }
 }
+
+/* ---------- <=480px: 44x44 touch targets for Build_Menu and panel controls (Req 3.8) ---------- */
+@media (max-width: 480px) {
+  .mn-build-item, .mn-build-tools button, .mn-btn, .mn-btn.small,
+  .mn-panel-btn, .mn-panel-input, .mn-panel-toggles button, .mn-nav-btn,
+  .mn-complaint, .mn-spec-group button, .mn-job-panel button, .mn-timer button,
+  .mn-panel button, .mn-panel select, .mn-panel input, .mn-panel [role="button"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .mn-panel-input { width: auto; min-width: 64px; flex: 1 1 64px; }
+  .mn-panel-row { flex-wrap: wrap; }
+}

@@ -6,9 +6,6 @@ import { computeCoverage, diagnose, isOperational, NET_KINDS, type Coverage } fr
 import { computeTraffic } from "@/lib/game/traffic"
 import { COMPLAINT_TYPES } from "@/lib/game/config"
 import { nextExpansionCost } from "@/lib/game/plots"
-import { claimAchievementTier } from "@/lib/game/achievements"
-import { claimEventReward } from "@/lib/game/events"
-import { buyGlobalOffer, cancelListing, collectListingProceeds, collectReturnQueue, createListing } from "@/lib/game/trade"
 import {
   BUILD_MENU_CATEGORIES,
   PANEL_IDS,
@@ -38,39 +35,13 @@ import GlobalTradeHQPanel from "./global-trade-hq-panel"
 import AchievementsPanel from "./achievements-panel"
 import EventsPanel from "./events-panel"
 import {
-  bulldozeBuilding,
-  bulldozeRoadPath,
-  discardItem,
-  expandPlot,
-  placeRoadPath,
   planRoadPath,
-  spendCityCashSpeedup,
-  upgradeRoad,
-  cancelCraftJob,
-  cancelFactoryJob,
-  cancelProductionJob,
-  claimObjective,
-  collectCraftJob,
-  collectFactoryJob,
-  deliverMaterial,
   isTierZone,
-  requestResidentialUpgrade,
-  startCraftJob,
-  startFactoryJob,
-  collectBuildingOutput,
-  collectTaxes,
-  createInitialCity,
   storageCapacity,
   footprintTiles,
   isWorking,
-  moveBuilding,
-  placeBuilding,
-  rerollObjectives,
-  setBuildingAutoRun,
   settle,
   simulate,
-  startProductionJob,
-  upgradeBuilding,
   validPlacementTiles,
   validateMove,
   validatePlacement,
@@ -79,7 +50,18 @@ import type { ActionResult, Building, CityState, Complaint, GameEvent, MarketPri
 import type { RoadPathPlan, RoadTile } from "@/lib/game/engine"
 import type { RoadTypeId } from "@/lib/game/config"
 import CityScene3D from "./city-scene-3d"
-import { saveCity, type SavedCity } from "@/lib/accounts"
+import RegionPanel from "./region-panel"
+import RankingsPanel from "./rankings-panel"
+import ShipmentsPanel from "./shipments-panel"
+import DisasterPanel from "./disaster-panel"
+import SatellitePanel from "./satellite-panel"
+import CompetitionsPanel from "./competitions-panel"
+import SeasonPanel from "./season-panel"
+import ClubsPanel from "./clubs-panel"
+import CityWarsPanel from "./city-wars-panel"
+import { api, type ActionKind, type ActionPayload } from "@/lib/client/api"
+import { serverClock } from "@/lib/client/clock"
+import { useConnectionStatus } from "@/lib/client/connection"
 import {
   ArrowUp,
   Building2,
@@ -97,14 +79,12 @@ import {
   Map as MapIcon,
   Move,
   Package,
-  Redo2,
   RotateCw,
   Store,
   Timer,
   Car,
   Trash2,
   Trophy,
-  Undo2,
   User,
   Users,
   Wallet,
@@ -210,7 +190,7 @@ const NET_ICON: Record<NetKind, string> = {
   transport: "🚌",
 }
 
-type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "profile"
+type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "shipments" | "disasters" | "satellite" | "contests" | "clubs" | "profile"
 
 const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
@@ -220,6 +200,11 @@ const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "marketplace", label: "Marketplace", icon: Store },
   { id: "region", label: "Region", icon: Globe },
   { id: "rankings", label: "Rankings", icon: Trophy },
+  { id: "shipments", label: "Shipments", icon: Package },
+  { id: "disasters", label: "Disasters", icon: Zap },
+  { id: "satellite", label: "Satellite", icon: Building2 },
+  { id: "contests", label: "Contests", icon: Trophy },
+  { id: "clubs", label: "Clubs", icon: Users },
   { id: "profile", label: "Profile", icon: User },
 ]
 
@@ -332,14 +317,10 @@ function BuildingMarker({ building, def, selected, now, onSelect }: { building: 
 // ---------------------------------------------------------------------------
 // main component
 
-export default function GameApp({ username, initialCity, onLogout }: { username: string; initialCity?: SavedCity; onLogout?: () => void }) {
-  const [city, setCity] = useState<CityState>(() => {
-    const saved = initialCity?.city
-    const base = saved && Array.isArray(saved.buildings) ? saved : createInitialCity(`city-${username}`)
-    // Offline progress: settle everything that happened while away (24h cap).
-    return settle(base, Date.now()).state
-  })
-  const [now, setNow] = useState(() => Date.now())
+export default function GameApp({ username, initialCity, onLogout }: { username: string; initialCity: CityState; onLogout?: () => void }) {
+  // The City is owned by the Game_Server. The client only displays it and replaces it from API responses.
+  const [city, setCity] = useState<CityState>(initialCity)
+  const [now, setNow] = useState(() => serverClock.now())
   const [screen, setScreen] = useState<ScreenId>("overview")
   const [placing, setPlacing] = useState<string | null>(null)
   const [placingRotation, setPlacingRotation] = useState<0 | 1 | 2 | 3>(0)
@@ -360,12 +341,8 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [highlightCategory, setHighlightCategory] = useState<BuildMenuCategoryId | null>(null)
   const [toast, setToast] = useState("")
   const toastTimer = useRef<number | null>(null)
-  const lastSave = useRef(0)
   const paintLast = useRef<{ x: number; y: number } | null>(null)
   const paintedTiles = useRef<Set<string>>(new Set())
-  // Snapshot captured at the start of a road-paint gesture; pushed to history
-  // on the first successful placement so the whole drag is one undo step.
-  const paintPending = useRef<CityState | null>(null)
   // Building ids already demolished in the current demolish gesture — a
   // footprint spans many tiles, so tile dedupe alone isn't enough.
   const demolishedIds = useRef<Set<string>>(new Set())
@@ -375,18 +352,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   cityRef.current = city
   // Latest road drag (start/end tiles); the pointer-up commit reads this ref.
   const roadDragRef = useRef<{ start: RoadTile; end: RoadTile } | null>(null)
-  // Snapshot history for undo/redo. `historyVersion` forces a re-render so the
-  // toolbar buttons reflect past/future lengths (refs alone don't).
-  const pastRef = useRef<CityState[]>([])
-  const futureRef = useRef<CityState[]>([])
-  const [, setHistoryVersion] = useState(0)
-  const bumpHistory = () => setHistoryVersion((v) => v + 1)
 
   // Forget paint/demolish progress whenever the tool changes.
   useEffect(() => {
     paintLast.current = null
     paintedTiles.current = new Set()
-    paintPending.current = null
     demolishedIds.current = new Set()
     roadDragRef.current = null
     setRoadDrag(null)
@@ -395,8 +365,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   // Time passes only through settle(). A 1s tick keeps timers/countdowns live.
   useEffect(() => {
     const timer = window.setInterval(() => {
-      const t = Date.now()
+      const t = serverClock.now()
       setNow(t)
+      // Display-only prediction between server responses; the next response replaces it.
       const result = settle(cityRef.current, t)
       cityRef.current = result.state
       setCity(result.state)
@@ -406,13 +377,23 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     return () => window.clearInterval(timer)
   }, [])
 
-  // Persist periodically; actions save immediately.
-  useEffect(() => {
-    const t = Date.now()
-    if (t - lastSave.current < 4000) return
-    lastSave.current = t
-    saveCity(username, { city })
-  }, [city, username])
+  /** Replaces the displayed City with the one the API client holds. */
+  const adoptHeldCity = () => {
+    const held = api.getCity()
+    if (!held) return
+    cityRef.current = held
+    setCity(held)
+  }
+
+  // Connection-lost banner (Req 11.4). On restore the City is reloaded from the server before the banner clears.
+  const connection = useConnectionStatus({
+    onRestore: async () => {
+      const r = await api.loadCity()
+      if (!r.ok) throw new Error(r.error)
+      cityRef.current = r.city
+      setCity(r.city)
+    },
+  })
 
   const notifyEventsRef = useRef<(events: GameEvent[] | undefined, state: CityState) => void>(() => {})
 
@@ -443,75 +424,26 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   /** Show an engine error right away (well inside 300 ms), naming the reason and the missing requirement. */
   const showError = (error: Parameters<typeof errorToastMessage>[0]) => showToast(errorToastMessage(error))
 
-  /** Run an action against a freshly-settled state, then persist. */
-  const apply = (fn: (base: CityState, t: number, key: string) => ActionResult, okMessage?: string, opts?: { silent?: boolean }): boolean => {
-    const t = Date.now()
-    const key = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${t}-${Math.random()}`
-    const { state: base, events: settleEvents, traffic: settledTraffic } = settle(cityRef.current, t)
-    const result = fn(base, t, key)
-    notifyEvents(settleEvents, base)
-    setTraffic(settledTraffic)
-    if (!result.ok) {
-      if (!opts?.silent) showError(result.error)
-      return false
+  /** Sends one Action to the server and shows the City it returns. Resolves true when the server applied it. */
+  const act = async <K extends ActionKind>(kind: K, payload: ActionPayload<K>, okMessage?: string, opts?: { silent?: boolean }): Promise<boolean> => {
+    const r = await api.sendAction(kind, payload)
+    if (r.ok) {
+      cityRef.current = r.city
+      setCity(r.city)
+      notifyEvents(r.events, r.city)
+      if (okMessage) showToast(okMessage)
+      return true
     }
-    pastRef.current.push(base)
-    if (pastRef.current.length > HISTORY_LIMIT) pastRef.current.shift()
-    futureRef.current = []
-    bumpHistory()
-    cityRef.current = result.state
-    setCity(result.state)
-    notifyEvents(result.events, result.state)
-    if (okMessage) showToast(okMessage)
-    lastSave.current = 0
-    saveCity(username, { city: result.state })
-    return true
-  }
-
-  /**
-   * Restore a snapshot, then re-settle to now so passive accrual (production,
-   * taxes, job progress) for the elapsed window is preserved rather than
-   * double-counted or lost.
-   */
-  const restoreSnapshot = (snapshot: CityState, direction: "undo" | "redo") => {
-    const { state } = settle(snapshot, Date.now())
-    cityRef.current = state
-    setCity(state)
-    lastSave.current = 0
-    saveCity(username, { city: state })
-    bumpHistory()
-    showToast(direction === "undo" ? "Undone." : "Redone.")
-  }
-
-  const undo = () => {
-    const prev = pastRef.current.pop()
-    if (!prev) return
-    futureRef.current.push(cityRef.current)
-    restoreSnapshot(prev, "undo")
-  }
-
-  const redo = () => {
-    const next = futureRef.current.pop()
-    if (!next) return
-    pastRef.current.push(cityRef.current)
-    restoreSnapshot(next, "redo")
-  }
-
-  // Cmd/Ctrl+Z undo, Cmd/Ctrl+Shift+Z or Cmd/Ctrl+Y redo.
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const mod = e.metaKey || e.ctrlKey
-      if (!mod || e.key.toLowerCase() !== "z" && e.key.toLowerCase() !== "y") return
-      const target = e.target as HTMLElement | null
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return
-      e.preventDefault()
-      if (e.key.toLowerCase() === "y" || e.shiftKey) redo()
-      else undo()
+    if (r.error === "version_conflict") {
+      adoptHeldCity()
+      showToast("Your city changed elsewhere and was reloaded. Try again.")
+    } else if (r.error === "connection_lost" || r.error === "action_failed") {
+      showToast(r.message ?? connection.rejectionMessage)
+    } else if (!opts?.silent) {
+      showError({ code: r.error, message: r.message ?? "" } as unknown as Parameters<typeof errorToastMessage>[0])
     }
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    return false
+  }
 
   const stats = useMemo(() => simulate(city), [city])
   const fallbackTraffic = useMemo(() => computeTraffic(city.buildings, city.population), [city])
@@ -551,19 +483,17 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     const hit = buildingAt(tile.x, tile.y)
     if (upgradingRoad) {
       if (hit && BUILDING_BY_ID.get(hit.type)?.category === "road") {
-        apply((s, t, k) => upgradeRoad(s, hit.id, t, k), "Road upgraded.")
+        void act("upgradeRoad", { segmentId: hit.id }, "Road upgraded.")
       }
       return
     }
     if (moving) {
-      const ok = apply(
-        (s, t, k) => moveBuilding(s, moving.id, tile.x, tile.y, moving.rotation, t, k),
-        "Building moved.",
-      )
-      if (ok) {
-        setMoving(null)
-        setMoveGhost(null)
-      }
+      void act("moveBuilding", { buildingId: moving.id, x: tile.x, y: tile.y, rotation: moving.rotation }, "Building moved.").then((ok) => {
+        if (ok) {
+          setMoving(null)
+          setMoveGhost(null)
+        }
+      })
       return
     }
     if (placing && placingDef) {
@@ -572,13 +502,10 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       const isRoad = placingDef.category === "road"
       // Drag-drawn road types are committed on pointer release as one atomic path.
       if (isRoad && roadTypeOfDef(placingDef.id)) return
-      const ok = apply(
-        (s, t, k) => placeBuilding(s, { type: placing, x: tile.x, y: tile.y, rotation: placingRotation }, t, k),
-        isRoad ? undefined : `${placingDef.name} placed.`,
-        { silent: isRoad },
-      )
-      // Roads stay in paint mode so you can lay a run; everything else exits on success.
-      if (!isRoad && ok) setPlacing(null)
+      void act("placeBuilding", { type: placing, x: tile.x, y: tile.y, rotation: placingRotation }, isRoad ? undefined : `${placingDef.name} placed.`, { silent: isRoad }).then((ok) => {
+        // Roads stay in paint mode so you can lay a run; everything else exits on success.
+        if (!isRoad && ok) setPlacing(null)
+      })
       return
     }
     if (hit) {
@@ -596,8 +523,8 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
 
   /**
    * Drag-painting: lay roads on every snapped tile along the pointer path.
-   * All tiles are folded into ONE state update — separate apply() calls would
-   * each derive from the same stale city and overwrite each other.
+   * Each new tile is sent as one Action; the API client sends them in order,
+   * so every Action carries the version returned by the previous one.
    */
   const handleTilePaint = (tile: { x: number; y: number }) => {
     if (demolishing) {
@@ -628,41 +555,14 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       }
     }
 
-    const t = Date.now()
-    const { state: base, events: settleEvents } = settle(cityRef.current, t)
-    notifyEvents(settleEvents, base)
-    // First tile of a paint gesture captures the pre-drag snapshot; it becomes
-    // one undo step when the first tile actually places.
-    if (!last && !paintPending.current) {
-      paintPending.current = base
-    }
-    let state = base
-    const events: GameEvent[] = []
+    // One Action per new tile (the API client sends them in order). Failures stay silent: the ghost already shows validity.
     const even = (n: number) => n - (((n % 2) + 2) % 2)
     for (const p of points) {
       const dedupe = `${even(p.x)}:${even(p.y)}`
       if (paintedTiles.current.has(dedupe)) continue
       paintedTiles.current.add(dedupe)
-      const key = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${t}-${Math.random()}`
-      const result = placeBuilding(state, { type: placing, x: p.x, y: p.y, rotation: placingRotation }, t, key)
-      if (result.ok) {
-        state = result.state
-        events.push(...(result.events ?? []))
-      }
+      void act("placeBuilding", { type: placing, x: p.x, y: p.y, rotation: placingRotation }, undefined, { silent: true })
     }
-    if (state === base) return
-    if (paintPending.current) {
-      pastRef.current.push(paintPending.current)
-      if (pastRef.current.length > HISTORY_LIMIT) pastRef.current.shift()
-      futureRef.current = []
-      paintPending.current = null
-      bumpHistory()
-    }
-    cityRef.current = state
-    setCity(state)
-    notifyEvents(events, state)
-    lastSave.current = 0
-    saveCity(username, { city: state })
   }
 
   /** Bulldoze drag: starts on a road piece and removes the path between the first and last tile (Req 11.10-11.12). */
@@ -681,18 +581,17 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     const drag = roadDragRef.current
     paintLast.current = null
     paintedTiles.current = new Set()
-    paintPending.current = null
     demolishedIds.current = new Set()
     roadDragRef.current = null
     setRoadDrag(null)
     if (!drag) return
     if (demolishing) {
-      apply((s, t, k) => bulldozeRoadPath(s, planRoadPath(s, drag.start, drag.end).tiles, t, k), "Road removed.")
+      void act("bulldozeRoadPath", { tiles: planRoadPath(cityRef.current, drag.start, drag.end).tiles }, "Road removed.")
       return
     }
     const roadType = placingDef ? roadTypeOfDef(placingDef.id) : null
     if (placing && roadType) {
-      apply((s, t, k) => placeRoadPath(s, planRoadPath(s, drag.start, drag.end, roadType).tiles, t, k, roadType), "Road built.")
+      void act("placeRoadPath", { tiles: planRoadPath(cityRef.current, drag.start, drag.end, roadType).tiles, roadType }, "Road built.")
     }
   }
 
@@ -803,7 +702,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const renderOpenPanel = () => {
     switch (openPanel) {
       case "inventory":
-        return <InventoryPanel city={city} onDiscard={(id, qty) => apply((s, t, k) => discardItem(s, id, qty, t, k))} />
+        return <InventoryPanel city={city} onDiscard={(id, qty) => act("discardItem", { itemId: id, qty })} />
       case "trade_depot": {
         const depot = findPanelBuilding(city, "trade_depot")
         if (!depot) return null
@@ -812,19 +711,29 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             city={city}
             buildingId={depot.id}
             now={now}
-            onCreateListing={(buildingId, itemId, qty, price) => apply((s, t, k) => createListing(s, buildingId, itemId, qty, price, t, k), "Listing created.")}
-            onCollect={(id) => apply((s, t, k) => collectListingProceeds(s, id, t, k), "Proceeds collected.")}
-            onCancel={(id) => apply((s, t, k) => cancelListing(s, id, t, k), "Listing cancelled.")}
-            onCollectReturn={(itemId) => apply((s, t, k) => collectReturnQueue(s, itemId, t, k))}
+            onCity={(c) => {
+              cityRef.current = c
+              setCity(c)
+            }}
+            onCollect={(id) => act("collectListingProceeds", { listingId: id }, "Proceeds collected.")}
+            onCancel={(id) => act("cancelListing", { listingId: id }, "Listing cancelled.")}
+            onCollectReturn={(itemId) => act("collectReturnQueue", { itemId })}
           />
         )
       }
       case "global_trade_hq":
-        return <GlobalTradeHQPanel city={city} now={now} onBuy={(id) => apply((s, t, k) => buyGlobalOffer(s, id, t, k), "Purchased.")} />
+        return <GlobalTradeHQPanel
+            city={city}
+            onCity={(c) => {
+              cityRef.current = c
+              setCity(c)
+            }}
+            onBuyMunicipal={(itemId) => act("buyMunicipalSpecial", { itemId, qty: 1 }, "Purchased.")}
+          />
       case "achievements":
-        return <AchievementsPanel city={city} onClaim={(id, tier) => apply((s, t, k) => claimAchievementTier(s, id, tier, t, k), "Reward claimed.")} />
+        return <AchievementsPanel city={city} onClaim={(id, tier) => act("claimAchievementTier", { achievementId: id, tierIndex: tier }, "Reward claimed.")} />
       case "events":
-        return <EventsPanel city={city} onClaim={() => apply((s, t, k) => claimEventReward(s, t, k), "Event reward claimed.")} />
+        return <EventsPanel city={city} onClaim={() => act("claimEventReward", {}, "Event reward claimed.")} />
       default:
         return null
     }
@@ -849,7 +758,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           ))}
         </div>
         <div className="mn-inspector-actions">
-          <button className="mn-btn primary" onClick={() => apply((s, t, k) => expandPlot(s, plot.id, t, k), "Plot unlocked.")}>
+          <button className="mn-btn primary" onClick={() => act("expandPlot", { plotId: plot.id }, "Plot unlocked.")}>
             Expand
           </button>
           <button className="mn-btn" onClick={() => setSelectedPlotId(null)}>Close</button>
@@ -892,7 +801,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           <div><Wallet size={15} /><span>Pending taxes</span><b>{fmt(city.pendingTaxes, 1)}</b></div>
           <div><Timer size={15} /><span>Tax income</span><b>{fmt(stats.taxPerHour, 1)}/h</b></div>
         </div>
-        <button className="mn-btn primary block" onClick={() => apply((s, t, k) => collectTaxes(s, t, k), "Taxes collected.")} disabled={city.pendingTaxes < 1}>
+        <button className="mn-btn primary block" onClick={() => act("collectTaxes", {}, "Taxes collected.")} disabled={city.pendingTaxes < 1}>
           Collect taxes
         </button>
       </Card>
@@ -922,12 +831,12 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       <Card title="Daily objectives" className="span-3">
         <div className="mn-objectives">
           {city.objectives.map((o) => (
-            <ObjectiveRow key={o.id} objective={o} onClaim={() => apply((s, t, k) => claimObjective(s, o.id, t, k))} />
+            <ObjectiveRow key={o.id} objective={o} onClaim={() => act("claimObjective", { objectiveId: o.id })} />
           ))}
         </div>
         <div className="mn-objectives-foot">
           <small className="mn-muted">Resets daily (UTC). {PROGRESSION_FREE_REROLLS - city.rerollsUsed} free reroll{PROGRESSION_FREE_REROLLS - city.rerollsUsed === 1 ? "" : "s"} left.</small>
-          <button className="mn-btn" onClick={() => apply((s, t, k) => rerollObjectives(s, t, k), "Objectives rerolled.")} disabled={city.rerollsUsed >= PROGRESSION_FREE_REROLLS}>
+          <button className="mn-btn" onClick={() => act("rerollObjectives", {}, "Objectives rerolled.")} disabled={city.rerollsUsed >= PROGRESSION_FREE_REROLLS}>
             Reroll
           </button>
         </div>
@@ -1086,12 +995,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     const canUpgradeZone = isTierZone(selected) && !selected.abandoned && !selected.plan && selected.status === "active" && selected.residents !== undefined
     // Plan-stage speed-ups settle straight away so the stage advances within the 300 ms budget (Req 19.8).
     const speedUp = (tm: InfoTimer) =>
-      apply((s, t, k) => {
-        const r = spendCityCashSpeedup(s, selected.id, t, k, tm.timer)
-        if (!r.ok || tm.timer.kind !== "plan") return r
-        const after = settle(r.state, t)
-        return { ...r, state: after.state, events: [...(r.events ?? []), ...after.events] }
-      }, "Timer finished.")
+      act("spendCityCashSpeedup", { buildingId: selected.id, timer: tm.timer.kind === "job" ? { kind: "job", jobId: tm.timer.jobId } : { kind: tm.timer.kind } } as never, "Timer finished.")
 
     return (
       <Card title={selectedDef.name}>
@@ -1152,7 +1056,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                     className="mn-btn small"
                     disabled={!canDeliver}
                     title={canDeliver ? `Deliver ${Math.min(remaining, held)} from inventory` : planView.started ? "Stage already running" : remaining <= 0 ? "Fully delivered" : "None in inventory"}
-                    onClick={() => apply((s, t, k) => deliverMaterial(s, selected.id, row.material as Parameters<typeof deliverMaterial>[2], Math.min(remaining, held), t, k), "Delivered.")}
+                    onClick={() => act("deliverMaterial", { buildingId: selected.id, material: row.material as never, qty: Math.min(remaining, held) }, "Delivered.")}
                   >
                     Deliver
                   </button>
@@ -1206,9 +1110,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                 <small className="mn-job-name">{(job.recipeId ?? "job").replace(/_/g, " ")}</small>
                 <small>{job.status === "ready" ? "Ready" : fmtDuration(job.endsAt - now)}</small>
                 {job.status === "ready" ? (
-                  <button className="mn-btn small primary" onClick={() => apply((s, t, k) => (factoryDef ? collectFactoryJob : collectCraftJob)(s, selected.id, job.id, t, k), "Collected.")}>Collect</button>
+                  <button className="mn-btn small primary" onClick={() => act(factoryDef ? "collectFactoryJob" : "collectCraftJob", { buildingId: selected.id, jobId: job.id }, "Collected.")}>Collect</button>
                 ) : (
-                  <button className="mn-btn small" onClick={() => apply((s, t, k) => (factoryDef ? cancelFactoryJob : cancelCraftJob)(s, selected.id, job.id, t, k), "Job cancelled.")}>Cancel</button>
+                  <button className="mn-btn small" onClick={() => act(factoryDef ? "cancelFactoryJob" : "cancelCraftJob", { buildingId: selected.id, jobId: job.id }, "Job cancelled.")}>Cancel</button>
                 )}
               </div>
             ))}
@@ -1220,7 +1124,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                   className="mn-btn small"
                   disabled={city.level < r.unlockLevel}
                   title={city.level < r.unlockLevel ? `Unlocks at level ${r.unlockLevel}` : `${fmtDuration(r.durationSeconds * 1000)}`}
-                  onClick={() => apply((s, t, k) => (factoryDef ? startFactoryJob : startCraftJob)(s, selected.id, r.id, t, k), "Job started.")}
+                  onClick={() => act(factoryDef ? "startFactoryJob" : "startCraftJob", { buildingId: selected.id, recipeId: r.id as never }, "Job started.")}
                 >
                   Start {r.id.replace(/^craft_/, "").replace(/_/g, " ")}
                 </button>
@@ -1230,40 +1134,40 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         )}
         <div className="mn-inspector-actions">
           {selected.type === "city_hall" && (
-            <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectTaxes(s, t, k), "Taxes collected.")} disabled={city.pendingTaxes < 1}>
+            <button className="mn-btn primary" onClick={() => act("collectTaxes", {}, "Taxes collected.")} disabled={city.pendingTaxes < 1}>
               Collect {fmt(city.pendingTaxes, 0)} pending taxes
             </button>
           )}
           {(selectedDef.produces || selectedDef.sells) && (
-            <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectBuildingOutput(s, selected.id, t, k))} disabled={Math.floor(selected.buffer) < 1}>
+            <button className="mn-btn primary" onClick={() => act("collectBuildingOutput", { buildingId: selected.id })} disabled={Math.floor(selected.buffer) < 1}>
               Collect {selectedDef.sells ? `${fmt(Math.floor(selected.buffer))} coins` : `${fmt(Math.floor(selected.buffer))} ${selectedDef.produces?.resource ?? ""}`}
             </button>
           )}
           {selectedDef.recipe && readyJobs > 0 && (
-            <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectBuildingOutput(s, selected.id, t, k))}>
+            <button className="mn-btn primary" onClick={() => act("collectBuildingOutput", { buildingId: selected.id })}>
               Collect {readyJobs} job{readyJobs === 1 ? "" : "s"}
             </button>
           )}
           {selectedDef.recipe && (
             <button
               className="mn-btn"
-              onClick={() => apply((s, t, k) => setBuildingAutoRun(s, selected.id, !isAutoRun, t, k), isAutoRun ? "Auto-run off — start jobs manually." : "Auto-run on.")}
+              onClick={() => act("setBuildingAutoRun", { buildingId: selected.id, autoRun: !isAutoRun }, isAutoRun ? "Auto-run off — start jobs manually." : "Auto-run on.")}
             >
               {isAutoRun ? "Auto-run: ON" : "Auto-run: OFF"}
             </button>
           )}
           {canUpgradeZone && (
-            <button className="mn-btn" onClick={() => apply((s, t, k) => requestResidentialUpgrade(s, selected.id, t, k), "Upgrade plan started.")}>
+            <button className="mn-btn" onClick={() => act("requestResidentialUpgrade", { buildingId: selected.id }, "Upgrade plan started.")}>
               <ArrowUp size={14} /> Request upgrade
             </button>
           )}
           {selectedDef.category === "road" && (
-            <button className="mn-btn" onClick={() => apply((s, t, k) => upgradeRoad(s, selected.id, t, k), "Road upgraded.")}>
+            <button className="mn-btn" onClick={() => act("upgradeRoad", { segmentId: selected.id }, "Road upgraded.")}>
               <ArrowUp size={14} /> Upgrade road
             </button>
           )}
           {upgradeCost && (
-            <button className="mn-btn" onClick={() => apply((s, t, k) => upgradeBuilding(s, selected.id, t, k), "Upgrade started.")} disabled={!canAffordUpgrade(city, upgradeCost)}>
+            <button className="mn-btn" onClick={() => act("upgradeBuilding", { buildingId: selected.id }, "Upgrade started.")} disabled={!canAffordUpgrade(city, upgradeCost)}>
               <ArrowUp size={14} /> Upgrade to L{selected.level + 1} · {costLabel(upgradeCost)} · {fmtDuration(upgradeSeconds * 1000)}
             </button>
           )}
@@ -1276,7 +1180,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                 className="mn-btn danger"
                 onClick={() =>
                   selectedDef.category === "road"
-                    ? apply((s, t, k) => bulldozeRoadPath(s, [{ x: selected.x, y: selected.y }], t, k), "Road removed.")
+                    ? act("bulldozeRoadPath", { tiles: [{ x: selected.x, y: selected.y }] }, "Road removed.")
                     : setBulldozeTarget(selected.id)
                 }
               >
@@ -1403,7 +1307,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                     Sells {def.sells.resources.join(" & ")} within {def.sells.customerRadius} cells · up to {fmt(def.sells.maxPerHour, 0)}/h · {fmt(def.sells.pricePerUnit)}c/unit
                   </p>
                   <Meter label="Coins earned" value={b.buffer} max={SHOP_BUFFER_PREVIEW} suffix=" in buffer" />
-                  <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectBuildingOutput(s, b.id, t, k))} disabled={Math.floor(b.buffer) < 1}>
+                  <button className="mn-btn primary" onClick={() => act("collectBuildingOutput", { buildingId: b.id })} disabled={Math.floor(b.buffer) < 1}>
                     Collect {fmt(Math.floor(b.buffer))} coins
                   </button>
                 </>
@@ -1411,7 +1315,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
               {def.produces && (
                 <>
                   <Meter label="Buffer" value={b.buffer} max={def.produces.bufferSize} suffix={` · ${fmt(def.produces.perHour, 1)}/h`} />
-                  <button className="mn-btn primary" onClick={() => apply((s, t, k) => collectBuildingOutput(s, b.id, t, k))} disabled={Math.floor(b.buffer) < 1}>
+                  <button className="mn-btn primary" onClick={() => act("collectBuildingOutput", { buildingId: b.id })} disabled={Math.floor(b.buffer) < 1}>
                     Collect {fmt(Math.floor(b.buffer))} {def.produces.resource}
                   </button>
                 </>
@@ -1429,7 +1333,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                           <div className="mn-meter-track slim"><i style={{ width: `${pct}%` }} /></div>
                           <small>{job.status === "ready" ? "Ready" : fmtDuration(job.endsAt - now)}</small>
                           {job.status === "running" && (
-                            <button className="mn-btn small" onClick={() => apply((s, t, k) => cancelProductionJob(s, job.id, t, k), "Job cancelled (50% refund).")}>Cancel</button>
+                            <button className="mn-btn small" onClick={() => act("cancelProductionJob", { jobId: job.id }, "Job cancelled (50% refund).")}>Cancel</button>
                           )}
                         </div>
                       )
@@ -1438,16 +1342,16 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                   </div>
                   <div className="mn-prod-actions">
                     {!autoRun && (
-                      <button className="mn-btn primary" onClick={() => apply((s, t, k) => startProductionJob(s, b.id, t, k), "Job started.")} disabled={!canStartJob(city, b, cov)}>
+                      <button className="mn-btn primary" onClick={() => act("startProductionJob", { buildingId: b.id }, "Job started.")} disabled={!canStartJob(city, b, cov)}>
                         Start job
                       </button>
                     )}
                     {autoRun && <small className="mn-muted">Runs automatically — outputs go straight to the warehouse.</small>}
-                    <button className="mn-btn" onClick={() => apply((s, t, k) => setBuildingAutoRun(s, b.id, !autoRun, t, k))}>
+                    <button className="mn-btn" onClick={() => act("setBuildingAutoRun", { buildingId: b.id, autoRun: !autoRun })}>
                       {autoRun ? "Switch to manual" : "Switch to auto"}
                     </button>
                     {b.jobs.some((j) => j.status === "ready") && (
-                      <button className="mn-btn" onClick={() => apply((s, t, k) => collectBuildingOutput(s, b.id, t, k))}>Collect outputs</button>
+                      <button className="mn-btn" onClick={() => act("collectBuildingOutput", { buildingId: b.id })}>Collect outputs</button>
                     )}
                   </div>
                   {!autoRun && !canStartJob(city, b, cov) && <small className="mn-muted">{diag ?? "Needs inputs in the warehouse and a free slot."}</small>}
@@ -1560,21 +1464,34 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     build: renderBuild,
     production: renderProduction,
     marketplace: renderMarketplace,
-    region: () => placeholder("Region", "Cooperative regional projects need at least 100 cities — yours will count toward the map once the network grows."),
-    rankings: () => placeholder("Rankings", "City leaderboards arrive with the regional release."),
+    region: () => <RegionPanel />,
+    rankings: () => <RankingsPanel />,
+    // Phase E panels
+    shipments: () => <ShipmentsPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} now={now} />,
+    disasters: () => <DisasterPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
+    satellite: () => (
+      <SatellitePanel
+        city={city}
+        onCity={(c) => {
+          cityRef.current = c
+          setCity(c)
+        }}
+      />
+    ),
+    contests: () => (
+      <div className="mn-grid cols-2">
+        <CompetitionsPanel />
+        <SeasonPanel onClaimed={() => void api.loadCity().then((r) => r.ok && adoptHeldCity())} />
+      </div>
+    ),
+    clubs: () => (
+      <div className="mn-grid cols-2">
+        <ClubsPanel />
+        <CityWarsPanel />
+      </div>
+    ),
     profile: renderProfile,
   }
-
-  const historyControls = (
-    <div className="mn-history">
-      <button className="mn-btn small" onClick={undo} disabled={pastRef.current.length === 0} title="Undo (⌘Z)">
-        <Undo2 size={14} /> Undo
-      </button>
-      <button className="mn-btn small" onClick={redo} disabled={futureRef.current.length === 0} title="Redo (⌘⇧Z)">
-        <Redo2 size={14} /> Redo
-      </button>
-    </div>
-  )
 
   const header = (
     <header className="mn-city-header">
@@ -1593,7 +1510,6 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           </button>
         ))}
       </nav>
-      {historyControls}
       <div className="mn-topstats">
         <span className="mn-stat-chip coins" title="Simoleons"><Coins size={13} /> {fmt(Math.floor(city.simoleons))}</span>
         <span className="mn-stat-chip" title="City Cash"><Gem size={13} /> {fmt(city.cityCash)}</span>
@@ -1618,6 +1534,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
 
   return (
     <div className="mn-shell">
+      {!connection.online && (
+        <div role="alert" data-testid="connection-lost-banner" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, background: "#7a1f1f", color: "#fff", padding: "8px 12px", textAlign: "center" }}>
+          {connection.restoring ? "Connection restored. Reloading your city…" : "Connection lost. Actions are paused until the connection returns."}
+        </div>
+      )}
       {/* The city view stays mounted (hidden) so the WebGL canvas isn't torn down and recreated on every screen switch. */}
       <div className="mn-city-page" style={{ display: screen === "city" ? "flex" : "none" }}>
         {header}
@@ -1629,8 +1550,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             <button className="mn-btn small" onClick={() => setScreen("city")}>
               <MapIcon size={14} /> My City
             </button>
-            {historyControls}
-          </div>
+                </div>
           <main className="mn-main">{screens[screen]?.()}</main>
         </div>
       )}
@@ -1654,7 +1574,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                 <button
                   className="mn-btn danger"
                   onClick={() => {
-                    apply((s, t, k) => bulldozeBuilding(s, target.id, t, k), `${targetDef.name} bulldozed.`)
+                    act("bulldozeBuilding", { buildingId: target.id }, `${targetDef.name} bulldozed.`)
                     setBulldozeTarget(null)
                     setSelectedId(null)
                   }}
@@ -1694,7 +1614,6 @@ function roadTypeOfDef(id: string): RoadTypeId | null {
 }
 
 const PROGRESSION_FREE_REROLLS = 1
-const HISTORY_LIMIT = 50
 const SHOP_BUFFER_PREVIEW = 2000
 
 function canAffordCost(city: CityState, cost: Cost): boolean {

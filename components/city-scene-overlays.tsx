@@ -1,11 +1,54 @@
 "use client"
 import { useFrame, type ThreeEvent } from "@react-three/fiber"
 import { CanvasTexture, Color, Matrix4, Object3D, SRGBColorSpace, type InstancedMesh } from "three"
-import { memo, useLayoutEffect, useMemo, useRef } from "react"
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { BUILDING_BY_ID, COMPLAINT_TYPES, GRID, PLOTS, PLOT_SIZE } from "@/lib/game/config"
 import { isPlotUnlocked } from "@/lib/game/plots"
 import { visibleComplaints } from "@/lib/game/complaints"
 import type { Building, Complaint, ComplaintType, TrafficState } from "@/lib/game/types"
+import {
+  FPS_CHECK_INTERVAL_MS,
+  INITIAL_GOVERNOR,
+  MAX_VEHICLES_PER_SEGMENT,
+  governorStep,
+  scaledVehicleCap,
+  vehicleCount,
+  type GovernorState,
+} from "@/lib/game/visuals"
+
+/** True when the OS requests reduced motion (Req 31.7). Updates live. */
+export function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReduced(mq.matches)
+    const on = (e: MediaQueryListEvent) => setReduced(e.matches)
+    mq.addEventListener("change", on)
+    return () => mq.removeEventListener("change", on)
+  }, [])
+  return reduced
+}
+
+/** Measures fps, evaluates it every 1 s and reports the quality level (Req 31.6). Render inside <Canvas>. */
+export function QualityGovernor({ onLevel }: { onLevel: (level: number) => void }) {
+  const frames = useRef(0)
+  const last = useRef(0)
+  const state = useRef<GovernorState>(INITIAL_GOVERNOR)
+  useFrame(() => {
+    const t = performance.now()
+    if (last.current === 0) last.current = t
+    frames.current++
+    const dt = t - last.current
+    if (dt < FPS_CHECK_INTERVAL_MS) return
+    const next = governorStep(state.current, (frames.current * 1000) / dt)
+    frames.current = 0
+    last.current = t
+    if (next.level !== state.current.level) onLevel(next.level)
+    state.current = next
+  })
+  return null
+}
 
 export interface RoadPreview {
   tiles: { x: number; y: number }[]
@@ -136,7 +179,6 @@ export function AbandonedMarker({ w, h, height }: { w: number; h: number; height
 // ---------------------------------------------------------------------------
 // traffic vehicles (Req 10.8)
 const MAX_VEHICLES = 600
-const MAX_PER_SEGMENT = 3
 const FREE_COLOR = new Color("#4f8fd6")
 const CONGESTED_COLOR = new Color("#d6453a")
 
@@ -151,20 +193,22 @@ interface Vehicle {
 }
 
 /** Pure: which vehicles to draw for a traffic snapshot. Congested segments get more, slower, red ones. */
-export function planVehicles(buildings: readonly Building[], traffic: TrafficState): Vehicle[] {
+export function planVehicles(buildings: readonly Building[], traffic: TrafficState, level = 0): Vehicle[] {
   const out: Vehicle[] = []
+  const cap = scaledVehicleCap(MAX_VEHICLES, level)
+  const perSegment = Math.floor(scaledVehicleCap(MAX_VEHICLES_PER_SEGMENT * 4, level) / 4)
   for (const b of buildings) {
-    if (out.length >= MAX_VEHICLES) break
+    if (out.length >= cap) break
     const load = traffic.load[b.id]
     if (!load || load <= 0) continue
     if (BUILDING_BY_ID.get(b.type)?.category !== "road") continue
     const congested = !!traffic.congested[b.id]
-    const count = Math.min(MAX_PER_SEGMENT, Math.max(1, Math.ceil(load / 4)))
+    const count = vehicleCount(load, perSegment)
     const def = BUILDING_BY_ID.get(b.type)!
     const swap = b.rotation === 1 || b.rotation === 3
     const w = swap ? def.height : def.width
     const h = swap ? def.width : def.height
-    for (let i = 0; i < count && out.length < MAX_VEHICLES; i++) {
+    for (let i = 0; i < count && out.length < cap; i++) {
       out.push({
         cx: b.x + (w - 1) / 2,
         cz: b.y + (h - 1) / 2,
@@ -179,11 +223,23 @@ export function planVehicles(buildings: readonly Building[], traffic: TrafficSta
   return out
 }
 
-export function TrafficVehicles({ buildings, traffic }: { buildings: readonly Building[]; traffic: TrafficState }) {
+export function TrafficVehicles({
+  buildings,
+  traffic,
+  level = 0,
+  reducedMotion = false,
+}: {
+  buildings: readonly Building[]
+  traffic: TrafficState
+  level?: number
+  reducedMotion?: boolean
+}) {
   const ref = useRef<InstancedMesh>(null)
-  const vehicles = useMemo(() => planVehicles(buildings, traffic), [buildings, traffic])
+  const vehicles = useMemo(() => planVehicles(buildings, traffic, level), [buildings, traffic, level])
   const dummy = useMemo(() => new Object3D(), [])
+  const frozen = useRef(false)
   useLayoutEffect(() => {
+    frozen.current = false
     const mesh = ref.current
     if (!mesh) return
     vehicles.forEach((v, i) => mesh.setColorAt(i, v.congested ? CONGESTED_COLOR : FREE_COLOR))
@@ -192,8 +248,9 @@ export function TrafficVehicles({ buildings, traffic }: { buildings: readonly Bu
   }, [vehicles])
   useFrame(({ clock }) => {
     const mesh = ref.current
-    if (!mesh) return
-    const t = clock.elapsedTime
+    if (!mesh || (reducedMotion && frozen.current)) return
+    frozen.current = reducedMotion
+    const t = reducedMotion ? 0 : clock.elapsedTime
     vehicles.forEach((v, i) => {
       const along = (((v.offset + t * v.speed * 0.5) % 1) - 0.5) * 1.6
       dummy.position.set(worldX(v.cx) + (v.alongX ? along : v.lane), 0.14, worldZ(v.cz) + (v.alongX ? v.lane : along))

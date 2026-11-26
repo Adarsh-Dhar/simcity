@@ -446,6 +446,10 @@ export const BUILDINGS: readonly BuildingDef[] = [
       ["hardware_store", "Hardware Store", 1, 400, 120],
       ["farmers_market", "Farmers Market", 4, 700, 180],
       ["fashion_store", "Fashion Store", 6, 1000, 240],
+      // added content (Req 25)
+      ["bakery", "Bakery", 11, 1800, 300],
+      ["electronics_store", "Electronics Store", 13, 3000, 420],
+      ["furniture_store", "Furniture Store", 15, 4000, 480],
     ] as const
   ).map(
     ([id, name, unlockLevel, coins, buildSeconds]): BuildingDef => ({
@@ -482,6 +486,18 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 900,
     unlockLevel: 5,
     jobs: 10,
+  },
+  // ---- cargo (Req 24.1) ----
+  {
+    id: "cargo_dock",
+    name: "Cargo Dock",
+    category: "commercial",
+    width: 4,
+    height: 2,
+    cost: { coins: 2500 },
+    buildSeconds: 600,
+    unlockLevel: 8,
+    jobs: 6,
   },
   // ---- utilities ----
   {
@@ -880,6 +896,12 @@ export type ItemId =
   | "flour_bag"
   | "cap"
   | "shoes"
+  | "bread"
+  | "circuit"
+  | "phone"
+  | "chair"
+  | "sofa"
+  | "furniture_set"
 export const ITEM_IDS: readonly ItemId[] = [
   "planks",
   "bricks",
@@ -890,6 +912,12 @@ export const ITEM_IDS: readonly ItemId[] = [
   "flour_bag",
   "cap",
   "shoes",
+  "bread",
+  "circuit",
+  "phone",
+  "chair",
+  "sofa",
+  "furniture_set",
 ] as const
 
 export type SpecialItemId = "shovel" | "plot_marker" | "key" | "blueprint"
@@ -1150,9 +1178,11 @@ export const FACTORY_RECIPES: Record<string, FactoryDef> = {
 
 export interface ItemRecipe {
   id: string
-  inputs: Partial<Record<MaterialId, number>>
+  inputs: Partial<Record<MaterialId | ItemId, number>>
   output: ItemId
   outputQty: number
+  /** Full output map for multi-output recipes (Req 25.2); defaults to `{ [output]: outputQty }`. */
+  outputs?: Partial<Record<ItemId, number>>
   durationSeconds: number
   unlockLevel: number
 }
@@ -1195,7 +1225,62 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
       { id: "craft_shoes", inputs: { plastic: 2, chemicals: 1 }, output: "shoes", outputQty: 1, durationSeconds: 300, unlockLevel: 8 },
     ],
   },
+  // ---- added content (Req 25) ----
+  bakery: {
+    buildingId: "bakery",
+    name: "Bakery",
+    slots: 3,
+    recipes: [
+      { id: "craft_bread", inputs: { flour_bag: 1, vegetables: 1 }, output: "bread", outputQty: 2, durationSeconds: 300, unlockLevel: 11 },
+    ],
+  },
+  electronics_store: {
+    buildingId: "electronics_store",
+    name: "Electronics Store",
+    slots: 3,
+    recipes: [
+      { id: "craft_circuit", inputs: { metal: 1, plastic: 1 }, output: "circuit", outputQty: 1, durationSeconds: 300, unlockLevel: 13 },
+      { id: "craft_phone", inputs: { circuit: 1, glass: 1, plastic: 1 }, output: "phone", outputQty: 1, durationSeconds: 900, unlockLevel: 14 },
+    ],
+  },
+  furniture_store: {
+    buildingId: "furniture_store",
+    name: "Furniture Store",
+    slots: 3,
+    recipes: [
+      { id: "craft_chair", inputs: { wood: 2, tools: 1 }, output: "chair", outputQty: 1, durationSeconds: 300, unlockLevel: 15 },
+      { id: "craft_sofa", inputs: { wood: 3, plastic: 1, tools: 1 }, output: "sofa", outputQty: 1, durationSeconds: 600, unlockLevel: 16 },
+      {
+        id: "craft_furniture_set",
+        inputs: { chair: 2, sofa: 1 },
+        output: "furniture_set",
+        outputQty: 1,
+        outputs: { furniture_set: 1, chair: 1 },
+        durationSeconds: 1800,
+        unlockLevel: 17,
+      },
+    ],
+  },
 }
+
+/** Items added by Requirement 25, with their unlock level and whether they can sit in storage. */
+export interface AddedItemDef {
+  id: ItemId
+  unlockLevel: number
+  storable: boolean
+}
+
+export const ADDED_ITEMS: readonly AddedItemDef[] = [
+  { id: "bread", unlockLevel: 11, storable: true },
+  { id: "circuit", unlockLevel: 13, storable: true },
+  { id: "phone", unlockLevel: 14, storable: true },
+  { id: "chair", unlockLevel: 15, storable: true },
+  { id: "sofa", unlockLevel: 16, storable: true },
+  { id: "furniture_set", unlockLevel: 17, storable: true },
+]
+
+/** Buildings added by Requirement 25 (their definitions live in BUILDINGS). */
+export const ADDED_BUILDING_IDS: readonly string[] = ["bakery", "electronics_store", "furniture_store"]
 
 /** Simoleons earned per crafted item sold to residents. */
 export const ITEM_SALE_PRICES: Record<ItemId, number> = {
@@ -1208,6 +1293,12 @@ export const ITEM_SALE_PRICES: Record<ItemId, number> = {
   flour_bag: 12,
   cap: 16,
   shoes: 22,
+  bread: 14,
+  circuit: 20,
+  phone: 60,
+  chair: 30,
+  sofa: 45,
+  furniture_set: 110,
 }
 
 /** Reference trade prices for materials and items (price band center). */
@@ -1428,6 +1519,22 @@ export const SPECIALIZATION_CAPS: Record<SpecializationBonusType, number> = {
   populationCapacity: 5000,
 }
 
+// ---- landmarks (mayors-network-online Req 28.1) ----
+
+/**
+ * A Landmark is a Specialization building in the `landmarks` Specialization, so
+ * its bonus follows the same radius, stacking and SPECIALIZATION_CAPS rules.
+ */
+export interface LandmarkDef extends SpecializationBuildingDef {
+  /** Population needed before the Landmark can be built. */
+  unlockPopulation: number
+}
+
+export const LANDMARKS: readonly LandmarkDef[] = SPECIALIZATIONS.landmarks.buildings.map((b) => ({
+  ...b,
+  unlockPopulation: SPECIALIZATIONS.landmarks.unlockPopulation,
+}))
+
 // ---- complaints / abandonment ----
 
 export interface ComplaintTypeDef {
@@ -1524,6 +1631,7 @@ export type AchievementMetric =
   | "trades_completed"
   | "roads_built"
   | "plots_unlocked"
+  | "citizen_deals"
 
 export interface AchievementReward {
   simoleons?: number
@@ -1592,6 +1700,14 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     rewards: [{ simoleons: 500 }, { cityCash: 3, specialItems: { shovel: 1 } }, { cityCash: 8, specialItems: { shovel: 3 } }],
     unlockLevel: 1,
   },
+  {
+    id: "ach_citizen",
+    name: "Helping Hand",
+    metric: "citizen_deals",
+    tiers: [5, 25, 100],
+    rewards: [{ simoleons: 400 }, { simoleons: 1200, cityCash: 2 }, { cityCash: 5, xp: 150 }],
+    unlockLevel: 1,
+  },
 ]
 
 /** Metric increase per qualifying action. */
@@ -1602,7 +1718,51 @@ export const ACHIEVEMENT_ACTION_AMOUNTS: Record<AchievementMetric, number> = {
   trades_completed: 1,
   roads_built: 1,
   plots_unlocked: 1,
+  citizen_deals: 1,
 }
+
+// ---- cargo shipments and citizen deals (Req 24) ----
+
+export const CARGO_DOCK_ID = "cargo_dock"
+
+export const SHIPMENTS = {
+  /** Active Cargo_Shipments kept while a Cargo dock is built: 1 to maxActive (Req 24.1). */
+  minActive: 1,
+  maxActive: 6,
+  /** Player level per extra shipment slot. */
+  levelsPerSlot: 4,
+  /** Generation time slot length. */
+  slotMs: 30 * 60_000,
+  /** Lifetime of a shipment from creation (Server_Time expiry). */
+  expiryMs: 4 * HOUR_MS,
+  /** Delay before a fulfilled or expired shipment is replaced (Req 24.2, 24.5). */
+  replacementMs: 10 * 60_000,
+  minItems: 1,
+  maxItems: 5,
+  /** Per-item quantity is 1 to `baseMaxQty + floor(level / levelsPerQty)`, at most `maxQtyCap`. */
+  baseMaxQty: 2,
+  levelsPerQty: 3,
+  maxQtyCap: 20,
+  /** Simoleon reward as a multiple of the items' reference trade value. */
+  rewardMultiplier: 1.4,
+  /** Chance of an extra City_Cash reward and its range. */
+  cityCashChance: 0.25,
+  cityCashRange: [1, 3] as readonly [number, number],
+} as const
+
+export const CITIZEN_DEALS = {
+  /** Deals offered per generation slot. */
+  perSlot: 3,
+  slotMs: 24 * HOUR_MS,
+  minItems: 1,
+  maxItems: 3,
+  baseMaxQty: 1,
+  levelsPerQty: 4,
+  maxQtyCap: 10,
+  rewardMultiplier: 1.25,
+  /** XP per reference-value unit. */
+  xpPerValue: 0.2,
+} as const
 
 // ---- events ----
 
@@ -1707,3 +1867,173 @@ export const TRADE = {
 
 /** Version of the serialized CityState shape (written into every city). */
 export const CITY_SCHEMA_VERSION = 5
+
+// ---- Config validation (Req 25.1-25.4) ----
+
+/** Maximum recipe steps allowed between raw materials and any added recipe's output. */
+export const MAX_RECIPE_CHAIN = 10
+
+export interface ConfigContent {
+  buildings: readonly BuildingDef[]
+  addedBuildingIds: readonly string[]
+  addedItems: readonly AddedItemDef[]
+  rawMaterials: readonly string[]
+  /** Items that exist outside ADDED_ITEMS and are always storable. */
+  baseItems: readonly string[]
+  craftDefs: Record<string, CommercialCraftDef>
+  maxLevel: number
+}
+
+export function currentConfigContent(): ConfigContent {
+  return {
+    buildings: BUILDINGS,
+    addedBuildingIds: ADDED_BUILDING_IDS,
+    addedItems: ADDED_ITEMS,
+    rawMaterials: MATERIAL_IDS,
+    baseItems: ITEM_IDS.filter((id) => !ADDED_ITEMS.some((a) => a.id === id)),
+    craftDefs: ITEM_RECIPES,
+    maxLevel: MAX_LEVEL,
+  }
+}
+
+const isInt = (n: unknown): n is number => typeof n === "number" && Number.isInteger(n)
+
+/** Returns a list of human-readable problems; empty means the Config is valid. */
+export function validateConfigContent(c: ConfigContent): string[] {
+  const errors: string[] = []
+  const inLevel = (n: unknown) => isInt(n) && n >= 1 && n <= c.maxLevel
+
+  for (const id of c.addedBuildingIds) {
+    const b = c.buildings.find((x) => x.id === id)
+    if (!b) {
+      errors.push(`building ${id}: not defined`)
+      continue
+    }
+    if (!inLevel(b.unlockLevel)) errors.push(`building ${id}: unlockLevel must be an integer 1..${c.maxLevel}`)
+    const coins = b.cost.coins ?? 0
+    if (!isInt(coins) || coins <= 0) errors.push(`building ${id}: cost must be an integer > 0`)
+    for (const [dim, v] of [["width", b.width], ["height", b.height]] as const) {
+      if (!isInt(v) || v < 1 || v > 6) errors.push(`building ${id}: ${dim} must be an integer 1..6`)
+    }
+    if (typeof b.category !== "string" || !b.category) errors.push(`building ${id}: exactly one category required`)
+  }
+
+  const ids = new Set<string>(c.baseItems)
+  for (const item of c.addedItems) {
+    if (ids.has(item.id)) errors.push(`item ${item.id}: duplicate identifier`)
+    ids.add(item.id)
+    if (!inLevel(item.unlockLevel)) errors.push(`item ${item.id}: unlockLevel must be an integer 1..${c.maxLevel}`)
+  }
+  const storable = new Set<string>([...c.rawMaterials, ...c.baseItems])
+  for (const item of c.addedItems) if (item.storable) storable.add(item.id)
+
+  const recipes: { buildingId: string; recipe: ItemRecipe; outputs: Record<string, number> }[] = []
+  for (const def of Object.values(c.craftDefs)) {
+    for (const recipe of def.recipes) {
+      const outputs = (recipe.outputs ?? { [recipe.output]: recipe.outputQty }) as Record<string, number>
+      recipes.push({ buildingId: def.buildingId, recipe, outputs })
+    }
+  }
+  const added = new Set(c.addedBuildingIds)
+  const addedItemIds = new Set(c.addedItems.map((i) => i.id as string))
+
+  for (const { buildingId, recipe, outputs } of recipes) {
+    const inputs = recipe.inputs as Record<string, number>
+    const touchesAdded =
+      added.has(buildingId) || Object.keys(inputs).some((i) => addedItemIds.has(i)) || Object.keys(outputs).some((o) => addedItemIds.has(o))
+    if (!touchesAdded) continue
+    const inKeys = Object.keys(inputs)
+    const outKeys = Object.keys(outputs)
+    if (inKeys.length < 1 || inKeys.length > 5) errors.push(`recipe ${recipe.id}: needs 1..5 distinct inputs`)
+    if (outKeys.length < 1 || outKeys.length > 3) errors.push(`recipe ${recipe.id}: needs 1..3 distinct outputs`)
+    for (const [k, q] of [...Object.entries(inputs), ...Object.entries(outputs)]) {
+      if (!isInt(q) || q <= 0) errors.push(`recipe ${recipe.id}: quantity of ${k} must be a positive integer`)
+    }
+    if (!isInt(recipe.durationSeconds) || recipe.durationSeconds < 1 || recipe.durationSeconds > 86_400) {
+      errors.push(`recipe ${recipe.id}: duration must be 1..86400 seconds`)
+    }
+    if (!c.buildings.some((b) => b.id === buildingId)) errors.push(`recipe ${recipe.id}: producing building ${buildingId} is not defined`)
+    for (const k of [...inKeys, ...outKeys]) {
+      if (!storable.has(k)) errors.push(`recipe ${recipe.id}: item ${k} is not storable`)
+    }
+  }
+
+  // Reachability: depth[item] = fewest recipe steps from raw materials.
+  const depth = new Map<string, number>(c.rawMaterials.map((m) => [m, 0]))
+  for (let pass = 0; pass <= recipes.length; pass++) {
+    let changed = false
+    for (const { recipe, outputs } of recipes) {
+      const ds = Object.keys(recipe.inputs).map((i) => depth.get(i))
+      if (ds.some((d) => d === undefined)) continue
+      const d = Math.max(0, ...(ds as number[])) + 1
+      for (const o of Object.keys(outputs)) {
+        if (d < (depth.get(o) ?? Infinity)) {
+          depth.set(o, d)
+          changed = true
+        }
+      }
+    }
+    if (!changed) break
+  }
+  for (const { buildingId, recipe, outputs } of recipes) {
+    if (!added.has(buildingId) && !Object.keys(outputs).some((o) => addedItemIds.has(o))) continue
+    for (const o of Object.keys(outputs)) {
+      const d = depth.get(o)
+      if (d === undefined || d > MAX_RECIPE_CHAIN) {
+        errors.push(`recipe ${recipe.id}: output ${o} is unreachable from raw materials within ${MAX_RECIPE_CHAIN} recipe steps`)
+      }
+    }
+  }
+  return errors
+}
+
+/** Throws when the Config is invalid, so an invalid Config can never be loaded. */
+export function assertConfigValid(c: ConfigContent = currentConfigContent()): void {
+  const errors = validateConfigContent(c)
+  if (errors.length > 0) throw new Error(`Invalid Config:\n${errors.join("\n")}`)
+}
+
+assertConfigValid()
+
+// ---- satellite cities and themed regions (Req 26) ----
+
+/** Player level at which an Account may found its one Satellite_City (Req 26.1, 26.2). */
+export const SATELLITE_UNLOCK_LEVEL = 10
+
+export interface ThemedRegionDef {
+  id: string
+  name: string
+  /**
+   * Multiplier on a job's output quantity per item id (Req 26.5). Applied to
+   * production runs of the Satellite_City only; results are rounded down but
+   * never below 1 for an output that was produced.
+   */
+  outputMultipliers: Readonly<Record<string, number>>
+}
+
+export const THEMED_REGIONS: readonly ThemedRegionDef[] = [
+  { id: "industrial", name: "Industrial Coast", outputMultipliers: { metal: 2, minerals: 2, bricks: 2, cement: 2 } },
+  { id: "forest", name: "Forest Valley", outputMultipliers: { wood: 2, planks: 2, seeds: 2, timber: 2 } },
+  { id: "tech", name: "Tech Highlands", outputMultipliers: { plastic: 2, chemicals: 2, circuit: 2, phone: 2, glass: 2 } },
+] as const
+
+// ---- disasters and repair (mayors-network-online Req 28.4-28.12) ----
+
+export const DISASTERS = {
+  /** Schedule time slot length; one Disaster is rolled per slot. */
+  slotMs: 6 * HOUR_MS,
+  /** Chance that a slot holds a Disaster. */
+  chancePerSlot: 0.2,
+  /** Most slots a single settle looks back over. */
+  maxCatchUpSlots: 8,
+  /** Inclusive Disaster radius range in tiles. */
+  radiusRange: [3, 8] as readonly [number, number],
+  /** Repair cost as a fraction of a building's coin cost (min 1 Simoleon) unless overridden. */
+  repairCostFraction: 0.25,
+  /** Per-building repair cost overrides in Simoleons (integer, at least 1). */
+  repairCostOverrides: {} as Readonly<Record<string, number>>,
+  /** Service_Network kinds whose coverage discounts repair. */
+  discountNetworks: ["fire", "police"] as readonly NetKind[],
+  /** Fraction (0 to 1) taken off the repair cost when a discount network covers the building. */
+  serviceRepairDiscount: 0.5,
+} as const

@@ -70,6 +70,8 @@ export interface TradeOffer {
   qty: number
   price: number
   sold: boolean
+  /** Set when a simulated offer was retired by the Marketplace conversion; nothing is refunded. */
+  expired?: boolean
 }
 
 // ---- Achievements / events / traffic ----
@@ -148,6 +150,16 @@ export interface Building {
   salesCarry?: number
   /** Density tier of a residential zone (set when a plan is created or completes). */
   tier?: ResidentialTierId
+  /** Disaster damage (Req 28.6); present while the building is in the repair state. */
+  damage?: BuildingDamage
+}
+
+/** Repair state of a building damaged by a Disaster. */
+export interface BuildingDamage {
+  /** Id of the Disaster event that caused it. */
+  disasterId: string
+  /** Repair cost in Simoleons, before any service-network discount. */
+  repairCost: number
 }
 
 export type JobStatus = "running" | "ready"
@@ -215,6 +227,7 @@ export type ObjectiveKind =
   | "craft_item"
   | "complete_trade"
   | "unlock_plot"
+  | "complete_deal"
 
 export interface Objective {
   id: string
@@ -272,6 +285,56 @@ export interface CityState {
   lastEventEndedAt: number
   /** Cached sum of non-abandoned residents. */
   population: number
+
+  // ---- Mayor's Network Online, Requirement 24 (optional; absent means none) ----
+  cargoShipments?: CargoShipment[]
+  citizenDeals?: CitizenDeal[]
+  /** Generation time slot the current `citizenDeals` belong to. */
+  citizenDealsSlot?: number
+  /** Total Citizen_Deals completed. */
+  citizenDealsCompleted?: number
+
+  // ---- Mayor's Network Online, Requirement 28 (optional; absent means disabled / none) ----
+  /** City setting: Disasters are scheduled only when true. */
+  disastersEnabled?: boolean
+  /** Last Disaster time slot already processed by settle. */
+  lastDisasterSlot?: number
+
+  // ---- Mayor's Network Online, Requirement 26 (set only on a Satellite_City) ----
+  /** Owning Account id; present only on a Satellite_City. */
+  satelliteOf?: string
+  /** Themed_Region id whose production changes apply to this Satellite_City. */
+  satelliteTheme?: string
+}
+
+export interface ShipmentReward {
+  simoleons: number
+  cityCash?: number
+  xp?: number
+}
+
+export interface CargoShipment {
+  id: string
+  /** Position 0..5; one shipment per position. */
+  index: number
+  items: Partial<Record<StorableId, number>>
+  reward: ShipmentReward
+  createdAt: number
+  /** Server_Time after which it can no longer be fulfilled. */
+  expiresAt: number
+  /** Server_Time at which this position is regenerated. */
+  replaceAt: number
+  fulfilledAt?: number
+}
+
+export interface CitizenDeal {
+  id: string
+  index: number
+  slot: number
+  items: Partial<Record<StorableId, number>>
+  reward: ShipmentReward
+  expiresAt: number
+  completed?: boolean
 }
 
 // ---- Placement / validation ----
@@ -294,6 +357,8 @@ export interface PlacementError {
     | "already_settled"
     | "limit_reached"
     | "invalid_state"
+    | "expired"
+    | "insufficient_funds"
   message: string
   /** For `unaffordable` Expansion: each missing Special_Item and its missing quantity. */
   missing?: Partial<Record<SpecialItemId, number>>
@@ -376,18 +441,43 @@ export interface MarketListing {
   idempotencyKey?: string
 }
 
+/** A player-driven Buy_Order or Sell_Listing (mayors-network-online, Req 13-14). */
 export interface MarketOrder {
   id: string
+  accountId: string
   cityId: string
+  regionId: string
+  itemId: StorableId
   side: MarketOrderSide
-  resource: MarketResource
   quantity: number
   filledQuantity: number
-  pricePerUnitCoins: number
-  placedAt: number
-  expiresAt: number
+  /** Limit price per unit in Simoleons. For buys this is also the escrowed unit price. */
+  unitPrice: number
   status: MarketOrderStatus
-  idempotencyKey?: string
+  /** Server time in ms; used for time priority. */
+  createdAt: number
+  expiresAt: number
+}
+
+/** One fill between a buy order and a sell order, executed at the resting order's price. */
+export interface TradeExecution {
+  id: string
+  buyOrderId: string
+  sellOrderId: string
+  buyerAccountId: string
+  sellerAccountId: string
+  regionId: string
+  itemId: StorableId
+  quantity: number
+  /** Execution unit price (the resting order's price). */
+  unitPrice: number
+  /** Sell fee deducted from the seller's proceeds, rounded down. */
+  fee: number
+  /** Simoleons credited to the seller: unitPrice * quantity - fee. */
+  sellerProceeds: number
+  /** Simoleons returned to the buyer: (buy unit price - unitPrice) * quantity. */
+  buyerRefund: number
+  executedAt: number
 }
 
 export interface MarketTrade {

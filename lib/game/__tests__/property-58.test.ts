@@ -1,18 +1,26 @@
 // Feature: simcity-buildit-parity, Property 58: Saves from a newer schema version are never loaded or altered
+// Reworked for mayors-network-online task 7.2: the Local_Save reader never writes during reads.
 // **Validates: Requirements 17.4**
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { ACCOUNTS_KEY, MESSAGES, SAVE_VERSION, loadCityResult, saveCity, type StorageLike } from "../../accounts"
-import { createInitialCity } from "../engine"
+import { ACCOUNTS_KEY, SAVE_VERSION, findLocalSaves, type StorageLike } from "../../accounts"
 
-function memoryStorage(initial: Record<string, string> = {}): StorageLike & { data: Map<string, string> } {
+function memoryStorage(initial: Record<string, string> = {}): StorageLike & { data: Map<string, string>; writes: number } {
   const data = new Map(Object.entries(initial))
-  return {
+  const s = {
     data,
+    writes: 0,
     getItem: (k: string) => data.get(k) ?? null,
-    setItem: (k: string, v: string) => void data.set(k, String(v)),
-    removeItem: (k: string) => void data.delete(k),
+    setItem: (k: string, v: string) => {
+      s.writes++
+      data.set(k, String(v))
+    },
+    removeItem: (k: string) => {
+      s.writes++
+      data.delete(k)
+    },
   }
+  return s
 }
 
 const arbPayload = fc.record({
@@ -22,34 +30,20 @@ const arbPayload = fc.record({
 })
 
 describe("Property 58: Saves from a newer schema version are never loaded or altered", () => {
-  it("refuses to load a newer-version save and leaves storage byte-identical, including after saveCity", () => {
+  it("reading a newer-version save leaves storage byte-identical and reports its version", () => {
     fc.assert(
-      fc.property(
-        fc.integer({ min: SAVE_VERSION + 1, max: SAVE_VERSION + 1000 }),
-        arbPayload,
-        fc.boolean(),
-        fc.nat({ max: 1_000_000 }),
-        (version, payload, loadFirst, n) => {
-          const username = `user_${n}`
-          const store = {
-            [username]: { username, passwordHash: "x", createdAt: 1, city: { v: version, city: payload } },
-          }
-          const raw = JSON.stringify(store)
-          const storage = memoryStorage({ [ACCOUNTS_KEY]: raw })
+      fc.property(fc.integer({ min: SAVE_VERSION + 1, max: SAVE_VERSION + 1000 }), arbPayload, fc.nat({ max: 1_000_000 }), (version, payload, n) => {
+        const username = `user_${n}`
+        const city = { ...payload, buildings: [], inventory: {}, lastSettledAt: 1 }
+        const raw = JSON.stringify({ [username]: { username, city: { v: version, city } } })
+        const storage = memoryStorage({ [ACCOUNTS_KEY]: raw })
 
-          if (loadFirst) {
-            const result = loadCityResult(username, storage, 1_000)
-            expect(result.status).toBe("newer_version")
-            expect(result.saved).toBeNull()
-            expect(result.messages).toEqual([MESSAGES.newerVersion])
-            expect(storage.getItem(ACCOUNTS_KEY)).toBe(raw)
-          }
+        const found = findLocalSaves(storage)
 
-          const write = saveCity(username, { city: createInitialCity(`c-${n}`, 1_000), v: SAVE_VERSION }, storage)
-          expect(write.ok).toBe(false)
-          expect(storage.getItem(ACCOUNTS_KEY)).toBe(raw)
-        },
-      ),
+        expect(found.map((e) => e.version)).toEqual([version])
+        expect(storage.getItem(ACCOUNTS_KEY)).toBe(raw)
+        expect(storage.writes).toBe(0)
+      }),
       { numRuns: 100 },
     )
   })

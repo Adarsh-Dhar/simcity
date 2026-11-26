@@ -56,6 +56,9 @@ import { specializationBonusFor, specializationPopulationCapacity, validateSpeci
 import { applyAbandonment, capOfflineComplaintAge, evaluateNeeds, happyMultiplier, isCompleteZone, reconcileComplaints } from "./complaints"
 import { bumpAchievement, raiseAchievementMetric } from "./achievements"
 import { bumpEventTask, settleEvents } from "./events"
+import { applyScheduledDisasters } from "./disasters"
+import { refreshShipments } from "./shipments"
+import { themedOutputs } from "./themes"
 import { GLOBAL_TRADE_HQ_ID, refreshGlobalOffers, settleTrade } from "./trade"
 import { adjacentUnlockedPlot, isPlotUnlocked, nextExpansionCost, plotById, touchesLockedPlot } from "./plots"
 import type {
@@ -457,7 +460,7 @@ function zoneTier(b: Building): ResidentialTierId | undefined {
 
 /** Simoleons per hour (unrounded) a complete, non-abandoned zone currently yields. */
 export function zoneTaxPerHour(b: Building): number {
-  if (b.abandoned) return 0
+  if (b.abandoned || b.damage) return 0
   const residents = b.residents ?? 0
   const tier = zoneTier(b)
   if (residents <= 0 || !tier) return 0
@@ -653,7 +656,7 @@ function distance(a: { x: number; y: number }, b: { x: number; y: number }): num
 
 /** A building is "working" when finished and connected to the road network. */
 export function isWorking(b: Building): boolean {
-  return b.status === "active" && b.connected
+  return b.status === "active" && b.connected && !b.damage
 }
 
 export { computeCoverage, isOperational }
@@ -873,6 +876,14 @@ export function startCraftJob(city: CityState, buildingId: string, recipeId: str
   }
   if (Object.keys(missingInputs).length > 0) return fail({ ...err("insufficient_input", "Not enough materials for that recipe."), missingInputs })
 
+  const recipeOutputs = themedOutputs(city, recipe.outputs ?? { [recipe.output]: recipe.outputQty })
+  if (recipe.outputs) {
+    // Multi-output (added) recipes must fit once the inputs have been consumed (Req 25.8).
+    const consumed = inputs.reduce((n, [, q]) => n + Math.max(0, q), 0)
+    const produced = Object.values(recipeOutputs).reduce((n, q) => n + Math.max(0, q ?? 0), 0)
+    if (produced > storageFree(city) + consumed) return fail(err("storage_full", "Storage is full — make room first."))
+  }
+
   let state: CityState = city
   const jobInputs: Cost = {}
   for (const [id, qty] of inputs) {
@@ -889,7 +900,7 @@ export function startCraftJob(city: CityState, buildingId: string, recipeId: str
     buildingId,
     recipeId: recipe.id,
     inputs: jobInputs,
-    outputs: { [recipe.output]: recipe.outputQty },
+    outputs: recipeOutputs,
     startedAt: now,
     endsAt: now + recipe.durationSeconds * 1000,
     status: "running",
@@ -1305,6 +1316,7 @@ function advanceBuildingJobs(
   jobWork: Map<string, { work: number; durationMs: number }>,
   jobsByBuilding: Map<string, ProductionJob[]>,
   deliveredTotals: Partial<Record<Exclude<ResourceId, "coins">, number>>,
+  satelliteTheme?: string,
 ): void {
   const recipe = def.recipe
   if (!recipe) return
@@ -1347,7 +1359,7 @@ function advanceBuildingJobs(
         id: uid("job"),
         buildingId: b.id,
         inputs: { ...recipe.inputs },
-        outputs: { ...recipe.outputs },
+        outputs: themedOutputs({ satelliteTheme }, { ...recipe.outputs }),
         startedAt: cursor,
         endsAt: cursor + durationMs,
         status: "running",
@@ -1641,7 +1653,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
             progress.work += Math.min(Math.max(0, progress.durationMs - progress.work), elapsed)
           }
         } else if (def.recipe) {
-          advanceBuildingJobs(b, def, segmentStart, segmentEnd, inventory, warehouseCap, ledgerEntries, jobWork, jobsByBuilding, deliveredTotals)
+          advanceBuildingJobs(b, def, segmentStart, segmentEnd, inventory, warehouseCap, ledgerEntries, jobWork, jobsByBuilding, deliveredTotals, city.satelliteTheme)
         }
       }
     }
@@ -1712,6 +1724,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
   state = settleCraftSales(state, salesUnits, now)
   state = settleMaintenance(state, city, now, windowMs)
   state = settleTrade(state, settleStart, now)
+  state = applyScheduledDisasters(state, now)
 
   if (windowMs > 0) {
     const stats = simulate(state)
@@ -1754,6 +1767,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
     }),
   }
   events.push(...objectiveCompletionEvents(city, state))
+  state = refreshShipments(state, now)
 
   return { state, events, traffic }
 }
@@ -2365,7 +2379,7 @@ export function startProductionJob(city: CityState, buildingId: string, now = Da
     id: uid("job"),
     buildingId,
     inputs,
-    outputs: { ...recipe.outputs },
+    outputs: themedOutputs(city, { ...recipe.outputs }),
     startedAt: now,
     endsAt: now + durationMs,
     status: "running",
@@ -2460,7 +2474,7 @@ export function startFactoryJob(city: CityState, buildingId: string, recipeId: s
     buildingId,
     recipeId: recipe.id,
     inputs: {},
-    outputs: { [recipe.output]: recipe.outputQty },
+    outputs: themedOutputs(city, { [recipe.output]: recipe.outputQty }),
     startedAt: now,
     endsAt: now + durationMs,
     status: "running",

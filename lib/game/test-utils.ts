@@ -27,7 +27,9 @@ import {
   upgradeBuilding,
 } from "./engine"
 import type { PlaceRequest } from "./engine"
-import type { ActionResult, CityState, Inventory, Rotation, StorableId, TradeListing } from "./types"
+import type { ActionResult, CityState, Inventory, MarketOrder, Rotation, StorableId, TradeListing } from "./types"
+import { compareBuys, compareSells } from "./matching"
+import type { OrderBook } from "./matching"
 
 /** Fixed epoch used as the base time for generated cities (2024-01-01 UTC). */
 export const BASE_TIME = Date.UTC(2024, 0, 1)
@@ -177,3 +179,84 @@ export function arbCity(maxActions = 30): fc.Arbitrary<CityState> {
 export function freshCity(id = "fixture-city", now = BASE_TIME): CityState {
   return createInitialCity(id, now)
 }
+
+// ==== BEGIN matching arbitraries (mayors-network-online) ====
+
+/** A valid resting/incoming order for the fixed test book (itemId/regionId must match the book). */
+export function arbMarketOrder(
+  side: "buy" | "sell",
+  idPrefix: string,
+  index: number,
+  itemId: StorableId,
+  regionId: string,
+  opts: { maxQty?: number; maxPrice?: number; allowPartial?: boolean } = {},
+): fc.Arbitrary<MarketOrder> {
+  const { maxQty = 12, maxPrice = 20, allowPartial = true } = opts
+  return fc
+    .record({
+      accountId: fc.constantFrom("acc-a", "acc-b", "acc-c", "acc-d"),
+      quantity: fc.integer({ min: 1, max: maxQty }),
+      fillFrac: fc.double({ min: 0, max: 0.99, noNaN: true }),
+      unitPrice: fc.integer({ min: 1, max: maxPrice }),
+      createdAt: fc.integer({ min: BASE_TIME, max: BASE_TIME + 1000 }),
+    })
+    .map(
+      (r): MarketOrder => ({
+        id: `${idPrefix}-${index}`,
+        accountId: r.accountId,
+        cityId: `city-${r.accountId}`,
+        regionId,
+        itemId,
+        side,
+        quantity: r.quantity,
+        filledQuantity: allowPartial ? Math.floor(r.quantity * r.fillFrac) : 0,
+        unitPrice: r.unitPrice,
+        status: "open",
+        createdAt: r.createdAt,
+        expiresAt: BASE_TIME + 365 * 24 * HOUR_MS,
+      }),
+    )
+}
+
+/** An Order_Book with unique-id resting orders, sorted by priority. */
+export function arbOrderBook(
+  itemId: StorableId = "wood" as StorableId,
+  regionId = "region-1",
+  maxPerSide = 8,
+): fc.Arbitrary<OrderBook> {
+  const side = (s: "buy" | "sell", prefix: string) =>
+    fc
+      .integer({ min: 0, max: maxPerSide })
+      .chain((n) =>
+        n === 0
+          ? fc.constant<MarketOrder[]>([])
+          : fc.tuple(...Array.from({ length: n }, (_, i) => arbMarketOrder(s, prefix, i, itemId, regionId))),
+      )
+  return fc.tuple(side("buy", "rb"), side("sell", "rs")).map(([buys, sells]) => ({
+    itemId,
+    regionId,
+    buys: [...buys].sort(compareBuys),
+    sells: [...sells].sort(compareSells),
+  }))
+}
+
+/** A sequence of fresh incoming orders (unique ids, never partially filled) for the given book. */
+export function arbIncomingOrders(
+  itemId: StorableId = "wood" as StorableId,
+  regionId = "region-1",
+  maxOrders = 10,
+): fc.Arbitrary<MarketOrder[]> {
+  return fc.integer({ min: 0, max: maxOrders }).chain((n) =>
+    n === 0
+      ? fc.constant<MarketOrder[]>([])
+      : fc.tuple(
+          ...Array.from({ length: n }, (_, i) =>
+            fc
+              .constantFrom<"buy" | "sell">("buy", "sell")
+              .chain((s) => arbMarketOrder(s, "in", i, itemId, regionId, { allowPartial: false })),
+          ),
+        ),
+  )
+}
+
+// ==== END matching arbitraries ====
