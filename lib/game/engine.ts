@@ -50,8 +50,10 @@ import {
   type ResidentialTierId,
   type ResourceId,
   type RoadTypeId,
+  CURRENCY_LABELS,
 } from "./config"
 import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty, type Coverage } from "./coverage"
+import { creditFutureDelivery } from "./future"
 import { computeTraffic } from "./traffic"
 import { specializationBonusFor, specializationPopulationCapacity, validateSpecializationPlacement } from "./specializations"
 import { applyAbandonment, capOfflineComplaintAge, evaluateNeeds, happyMultiplier, isCompleteZone, reconcileComplaints } from "./complaints"
@@ -59,6 +61,8 @@ import { bumpAchievement, raiseAchievementMetric } from "./achievements"
 import { bumpEventTask, settleEvents } from "./events"
 import { applyScheduledDisasters } from "./disasters"
 import { refreshShipments } from "./shipments"
+import { settleRail } from "./trains"
+import { VU_TOWER } from "./tuning"
 import { themedOutputs } from "./themes"
 import { GLOBAL_TRADE_HQ_ID, refreshGlobalOffers, settleTrade } from "./trade"
 import { adjacentUnlockedPlot, isPlotUnlocked, nextExpansionCost, plotById, touchesLockedPlot } from "./plots"
@@ -181,7 +185,7 @@ export function spendCurrency(
   idempotencyKey?: string,
 ): { ok: true; state: CityState; entry: LedgerEntry } | { ok: false; error: PlacementError } {
   if (!Number.isInteger(cost) || cost < 0) return { ok: false, error: err("invalid_state", "Invalid cost.") }
-  if (city[currency] < cost) return { ok: false, error: err("unaffordable", `Not enough ${currency === "cityCash" ? "City Cash" : "Simoleons"}.`) }
+  if (city[currency] < cost) return { ok: false, error: err("unaffordable", `Not enough ${currency === "cityCash" ? CURRENCY_LABELS.cityCash : CURRENCY_LABELS.simoleons}.`) }
   const balance = city[currency] - cost
   const entry: LedgerEntry = { ...makeEntry(kind, currency, -cost, reason, now, idempotencyKey), balance }
   return { ok: true, state: withEntry({ ...city, [currency]: balance }, entry), entry }
@@ -231,18 +235,22 @@ export function storageUsed(inventory: Inventory): number {
 }
 
 /** Storage_Capacity: starting capacity plus every connected, finished storage building. */
-export function storageCapacity(city: Pick<CityState, "buildings"> & { storageExpansionsUsed?: number }): number {
+export function storageCapacity(
+  city: Pick<CityState, "buildings"> & { storageExpansionsUsed?: number; tempStorage?: { amount: number; until: number } },
+  now: number = Date.now(),
+): number {
   const connected = computeConnected(city.buildings)
   const bonus = city.buildings.reduce((sum, b) => {
     if (b.status !== "active" || !connected.has(b.id)) return sum
     return sum + (defFor(b)?.storageCapacity ?? 0)
   }, 0)
-  return STORAGE.startingCapacity + bonus + Math.max(0, Math.floor(city.storageExpansionsUsed ?? 0)) * STORAGE_EXPANSION.amountPerUse
+  const boost = city.tempStorage && now < city.tempStorage.until ? city.tempStorage.amount : 0
+  return STORAGE.startingCapacity + bonus + Math.max(0, Math.floor(city.storageExpansionsUsed ?? 0)) * STORAGE_EXPANSION.amountPerUse + boost
 }
 
 /** Whole units that can still be added before hitting Storage_Capacity. */
-export function storageFree(city: CityState): number {
-  return Math.max(0, Math.floor(storageCapacity(city) - storageUsed(city.inventory)))
+export function storageFree(city: CityState, now: number = Date.now()): number {
+  return Math.max(0, Math.floor(storageCapacity(city, now) - storageUsed(city.inventory)))
 }
 
 /**
@@ -687,7 +695,7 @@ export function houseCapacity(b: Building, def: BuildingDef): number {
 }
 
 /** Municipal service kinds are coverage nets, not happiness bonuses. */
-const MUNICIPAL_KINDS = new Set(["fire", "police", "clinic", "school", "sewage", "garbage", "transport"])
+const MUNICIPAL_KINDS = new Set(["fire", "police", "clinic", "school", "sewage", "garbage", "transport", "control"])
 
 function simulateBuildings(buildings: Building[]): CityStats {
   const connected = withConnectivityBuildings(buildings)
@@ -1527,6 +1535,48 @@ function settleMaintenance(state: CityState, prev: CityState, now: number, windo
   return { ...next, buildings: flagged }
 }
 
+/**
+ * Auto-collects finished jobs when at least one finished Courier_Drone is covered
+ * by a powered Control_Grid (Req 8.12). Without such a drone nothing is collected
+ * (Req 8.13). A job that does not fit in storage stays ready. Future_District
+ * deliveries credit Neo Credits (Req 8.8).
+ */
+export function courierDroneCollect(city: CityState, now: number): CityState {
+  if (!city.buildings.some((b) => b.type === "courier_drone" && b.status === "active")) return city
+  const cov = computeCoverage(city.buildings)
+  const covered = city.buildings.some((b) => b.type === "courier_drone" && cov.served.control.has(b.id))
+  if (!covered) return city
+
+  let state = city
+  for (const owner of city.buildings) {
+    const ready = owner.jobs.filter((j) => j.status === "ready")
+    if (!ready.length) continue
+    const collectedIds = new Set<string>()
+    for (const job of ready) {
+      const outputs = (Object.entries(job.outputs) as [StorableId, number][]).filter(([, n]) => n > 0)
+      const total = outputs.reduce((sum, [, n]) => sum + n, 0)
+      if (total > storageFree(state)) continue
+      let working = state
+      let ok = true
+      for (const [id, qty] of outputs) {
+        const added = tryAddToInventory(working, id, qty)
+        if (!added.ok) { ok = false; break }
+        working = withEntry(added.state, makeEntry("production_output", id, qty, `Courier collected ${owner.type} job`, now))
+      }
+      if (!ok) continue
+      state = creditFutureDelivery(working, Object.fromEntries(outputs))
+      collectedIds.add(job.id)
+    }
+    if (collectedIds.size) {
+      state = {
+        ...state,
+        buildings: state.buildings.map((b) => (b.id === owner.id ? { ...b, jobs: b.jobs.filter((j) => !collectedIds.has(j.id)) } : b)),
+      }
+    }
+  }
+  return state
+}
+
 export function settle(city: CityState, now: number): { state: CityState; events: GameEvent[]; traffic: TrafficState } {
   const events: GameEvent[] = []
   const capMs = SIMULATION.settleCapHours * HOUR_MS
@@ -1738,8 +1788,14 @@ export function settle(city: CityState, now: number): { state: CityState; events
     ledger: [...city.ledger, ...ledgerEntries].slice(-LEDGER_LIMIT),
     lastSettledAt: Math.max(city.lastSettledAt, now),
   }
+  // Temp_Storage expires at `until` (gap-closure Req 12.7).
+  if (state.tempStorage && now >= state.tempStorage.until) {
+    const { tempStorage: _expired, ...rest } = state
+    state = rest as CityState
+  }
   state = withConnectivity(state)
   state = settleCraftSales(state, salesUnits, now)
+  state = courierDroneCollect(state, now)
   state = settleMaintenance(state, city, now, windowMs)
   state = settleTrade(state, settleStart, now)
   state = applyScheduledDisasters(state, now)
@@ -1821,8 +1877,22 @@ export function validatePlacement(
   if (def.designReward && grantedDesignBuildings && !grantedDesignBuildings.has(def.id)) {
     return err("locked", `${def.name} has not been unlocked from the Design Challenge reward track.`)
   }
+  // Future-only buildings (gap-closure Req 2.4, 8.5): only inside a Future_District.
+  if (def.futureOnly && city.satelliteTheme !== "future") {
+    return err("locked", `${def.name} can only be built in a Future District.`)
+  }
   if (req.type === CITY_HALL_ID && city.buildings.some((b) => b.type === CITY_HALL_ID)) {
     return err("occupied", "Your city already has a City Hall.")
+  }
+  // Vu Tower (gap-closure Req 7.4, 7.5): population gate, then one per city.
+  if (def.unlockPopulation !== undefined && city.population < def.unlockPopulation) {
+    return err(
+      "locked",
+      `${def.name} unlocks at population ${def.unlockPopulation} (current ${Math.floor(city.population)}).`,
+    )
+  }
+  if (req.type === VU_TOWER.buildingId && city.buildings.some((b) => b.type === VU_TOWER.buildingId)) {
+    return err("occupied", "Your city already has a Vu Tower.")
   }
   const specProblem = validateSpecializationPlacement(city, def.id)
   if (specProblem) return specProblem

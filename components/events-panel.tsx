@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { EVENT_TEMPLATES, SPECIAL_ITEMS } from "@/lib/game/config"
+import { CURRENCY_LABELS, EVENT_TEMPLATES, SPECIAL_ITEMS } from "@/lib/game/config"
 import { nextEventStart } from "@/lib/game/events"
 import type { CityState } from "@/lib/game/types"
 
@@ -37,7 +37,7 @@ export default function EventsPanel({ city, onClaim, now: nowProp }: EventsPanel
   if (template) {
     const r = template.reward
     if (r.simoleons) rewardParts.push(`${r.simoleons} §`)
-    if (r.cityCash) rewardParts.push(`${r.cityCash} City Cash`)
+    if (r.cityCash) rewardParts.push(`${r.cityCash} ${CURRENCY_LABELS.cityCash}`)
     for (const [id, q] of Object.entries(r.specialItems ?? {})) rewardParts.push(`${q} × ${SPECIAL_ITEMS[id as keyof typeof SPECIAL_ITEMS].name}`)
   }
 

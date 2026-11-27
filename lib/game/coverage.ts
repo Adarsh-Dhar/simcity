@@ -22,7 +22,7 @@ import {
 import { defFor } from "./engine"
 import type { Building, CityState } from "./types"
 
-export const NET_KINDS: readonly NetKind[] = ["power", "water", "sewage", "garbage", "fire", "police", "clinic", "school", "transport"]
+export const NET_KINDS: readonly NetKind[] = ["power", "water", "sewage", "garbage", "fire", "police", "clinic", "school", "transport", "control"]
 
 /** Networks whose providers serve whole Residential_Zones by tile range, nearest first. */
 const ZONE_NETS = new Set<NetKind>(["sewage", "garbage", "transport"])
@@ -194,7 +194,7 @@ interface Consumer {
   y: number
 }
 
-const SERVICE_KINDS = new Set<NetKind>(["fire", "police", "clinic", "school", "sewage", "garbage", "transport"])
+const SERVICE_KINDS = new Set<NetKind>(["fire", "police", "clinic", "school", "sewage", "garbage", "transport", "control"])
 
 function footprintOrigin(b: Building, def: BuildingDef): { x: number; y: number; w: number; h: number } {
   const swap = b.rotation === 1 || b.rotation === 3
@@ -287,6 +287,9 @@ export function computeCoverage(buildings: Building[]): Coverage {
           const priority = def.category === "service" || b.type === "city_hall" ? 0 : def.category === "housing" ? 1 : def.category === "commercial" ? 2 : 3
           consumers.push({ id: b.id, kind, demand, priority, x: c.x, y: c.y })
         }
+      } else if (kind === "control") {
+        // Only Courier_Drones consume Control_Grid coverage.
+        if (b.type === "courier_drone") consumers.push({ id: b.id, kind, demand: 1, priority: 0, x: c.x, y: c.y })
       } else if (def.category === "housing") {
         consumers.push({
           id: b.id,
@@ -306,6 +309,8 @@ export function computeCoverage(buildings: Building[]): Coverage {
       if (!b || !def) return false
       if (kind === "water" && def.needs?.power && !cov.served.power.has(b.id)) return false
       if (kind === "power" && def.needs?.water && !cov.served.water.has(b.id)) return false
+      // A Control_Grid provider only works while it is powered (Req 8.12, 8.13).
+      if (kind === "control" && def.needs?.power && !cov.served.power.has(b.id)) return false
       return true
     })
 
@@ -345,6 +350,7 @@ export function computeCoverage(buildings: Building[]): Coverage {
   resolveNet("police")
   resolveNet("clinic")
   resolveNet("school")
+  resolveNet("control")
   for (const k of NET_KINDS) if (ZONE_NETS.has(k)) resolveZoneNet(k)
 
   return cov

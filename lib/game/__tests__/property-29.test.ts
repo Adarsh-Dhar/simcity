@@ -2,7 +2,7 @@
 // **Validates: Requirements 10.1, 10.3, 10.4, 10.10**
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { BUILDINGS, ROAD_TYPES, ROAD_TYPE_ORDER, TRAFFIC } from "../config"
+import { BUILDINGS, ROAD_TYPES, ROAD_TYPE_ORDER } from "../config"
 import { computeTraffic, isCongested, roadCapacity } from "../traffic"
 import type { Building } from "../types"
 
@@ -28,7 +28,7 @@ const arbShops = fc.array(
 )
 
 describe("Property 29: traffic load and congestion", () => {
-  it("load is non-negative, matches config factors, and congestion is load > capacity", () => {
+  it("load is non-negative, covers exactly the connected roads, and congestion is load > capacity", () => {
     fc.assert(
       fc.property(arbRoads, arbShops, fc.integer({ min: -50, max: 100_000 }), (roads, shops, population) => {
         const buildings = [
@@ -42,14 +42,13 @@ describe("Property 29: traffic load and congestion", () => {
           expect(t.congested).toEqual({})
           return
         }
-        const active = shops.filter((s) => s.connected && s.status === "active" && !s.abandoned && !s.suspended).length
-        const demand = Math.max(0, population) * TRAFFIC.loadPerResident + active * TRAFFIC.loadPerCommercialActivity
         expect(Object.keys(t.load).sort()).toEqual(connectedRoads.map((r) => r.id).sort())
         for (const r of connectedRoads) {
           expect(t.load[r.id]).toBeGreaterThanOrEqual(0)
-          expect(t.load[r.id]).toBeCloseTo(demand / connectedRoads.length, 9)
           expect(t.congested[r.id]).toBe(t.load[r.id] > roadCapacity(r))
         }
+        // M10: with no residential zone there is no trip, so no Trip_Load.
+        for (const r of connectedRoads) expect(t.load[r.id]).toBe(0)
       }),
       { numRuns: 100 },
     )

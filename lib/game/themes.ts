@@ -1,9 +1,12 @@
-import { THEMED_REGIONS, type ThemedRegionDef } from "./config"
+import { ALL_REGION_DEFS, type ThemedRegionDef } from "./config"
+import { FUTURE_DISTRICT_THEME } from "./future"
 import type { CityState } from "./types"
 
-/** Themed_Region by id, or undefined when unknown (Req 26.1). */
+/** Themed_Region by id (ladder, retired, or the Future_District), or undefined when unknown (Req 26.1, gap-closure 8.2). */
 export function themedRegionById(id: string | undefined | null): ThemedRegionDef | undefined {
-  return id ? THEMED_REGIONS.find((t) => t.id === id) : undefined
+  if (!id) return undefined
+  if (id === FUTURE_DISTRICT_THEME.id) return FUTURE_DISTRICT_THEME
+  return ALL_REGION_DEFS.find((t) => t.id === id)
 }
 
 /**

@@ -1,4 +1,5 @@
 "use client"
+import { CURRENCY_LABELS } from "@/lib/game/config"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type MayorsPassResult, type MayorsPassView, type PassTrackKey } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
@@ -84,7 +85,7 @@ export default function MayorsPassPanel({ onCity }: MayorsPassPanelProps) {
                     disabled={busy || owned || pass.season.ended}
                     onClick={() => void run(`unlock:${t}`, (k) => api.purchasePassTrack(t, k), `${TRACK_LABEL[t]} unlocked.`)}
                   >
-                    {owned ? `${TRACK_LABEL[t]} unlocked` : `Unlock ${TRACK_LABEL[t]} (${pass.price[t]} City Cash, ${SIMULATED_LABEL})`}
+                    {owned ? `${TRACK_LABEL[t]} unlocked` : `Unlock ${TRACK_LABEL[t]} (${pass.price[t]} ${CURRENCY_LABELS.cityCash}, ${SIMULATED_LABEL})`}
                   </button>
                 )
               })}

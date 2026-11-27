@@ -154,6 +154,48 @@ describe("commercial item recipes (Req 4.1, 4.10)", () => {
   })
 })
 
+describe("omega recipes (gap-closure Req 8.9, 8.16)", () => {
+  const itemRecipes = Object.values(ITEM_RECIPES).flatMap((c) => c.recipes)
+  const factoryRecipes = Object.values(FACTORY_RECIPES).flatMap((f) => f.recipes)
+
+  it("omega_alloy and omega_crystal resolve through FACTORY_RECIPES with valid recipes", () => {
+    for (const id of ["omega_alloy", "omega_crystal"] as const) {
+      expect(MATERIAL_IDS).toContain(id)
+      const matching = factoryRecipes.filter((r) => r.output === id)
+      expect(matching.length, id).toBeGreaterThanOrEqual(1)
+      for (const r of matching) {
+        expect(Number.isInteger(r.outputQty)).toBe(true)
+        expect(r.outputQty).toBeGreaterThanOrEqual(1)
+        expect(r.durationSeconds).toBeGreaterThanOrEqual(1)
+        expect(r.unlockLevel).toBeGreaterThanOrEqual(1)
+      }
+    }
+  })
+
+  it("omega_cell and omega_core resolve through ITEM_RECIPES with valid, craftable inputs", () => {
+    const known = new Set<string>([...MATERIAL_IDS, ...itemRecipes.map((r) => r.output)])
+    for (const id of ["omega_cell", "omega_core"] as const) {
+      const matching = itemRecipes.filter((r) => r.output === id)
+      expect(matching.length, id).toBeGreaterThanOrEqual(1)
+      for (const r of matching) {
+        expect(Object.keys(r.inputs).length).toBeGreaterThan(0)
+        for (const [input, q] of Object.entries(r.inputs)) {
+          expect(Number.isInteger(q)).toBe(true)
+          expect(q as number).toBeGreaterThanOrEqual(1)
+          expect(known.has(input), `unknown input ${input}`).toBe(true)
+        }
+        expect(r.unlockLevel).toBeGreaterThanOrEqual(1)
+      }
+    }
+  })
+
+  it("omega producers are future-only buildings", () => {
+    for (const id of ["omega_alloy_factory", "omega_crystal_factory", "omega_workshop"]) {
+      expect(BUILDINGS.find((b) => b.id === id)?.futureOnly, id).toBe(true)
+    }
+  })
+})
+
 describe("storage (Req 5.9)", () => {
   it("starting capacity covers the starting inventory", () => {
     const city = createInitialCity("c", 0)

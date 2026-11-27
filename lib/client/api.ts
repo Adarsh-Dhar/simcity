@@ -502,6 +502,24 @@ export type StoreMutationResult =
   | ({ ok: true; city: CityState; cityVersion: number; serverTime: number } & Record<string, unknown>)
   | ApiFailure
 export type MayorsPassResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; pass: MayorsPassView } & Record<string, unknown>) | ApiFailure
+/** Weekly Assignments and Contest of Mayors view (GET /api/contest, Req 9.18). */
+export interface ContestView {
+  week: { index: number; startsAt: number; endsAt: number }
+  league: number
+  points: number
+  rewardsGranted: number
+  assignmentPassPointsGrantedThisWeek: number
+  assignments: { templateId: string; name: string; target: number; contestPoints: number; passPoints: number; progress: number; claimed: boolean }[]
+}
+export type ContestResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; contest: ContestView } & Record<string, unknown>) | ApiFailure
+/** VIP Club view (GET /api/vip, Req 14.5 to 14.7). */
+export interface VipClubView {
+  simulated: true
+  rate: number
+  points: number
+  milestones: { id: string; points: number; reward: { simoleons?: number; cityCash?: number }; claimed: boolean; claimable: boolean }[]
+}
+export type VipResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; vip: VipClubView } & Record<string, unknown>) | ApiFailure
 export type StoreReadResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number } & StoreView) | ApiFailure
 // --- end Mayor's Pass and Premium_Store types ---
 export interface OkResponse {
@@ -700,6 +718,14 @@ export interface ApiClient {
   claimPassTier(track: PassTrackKey, tier: number, seasonId?: string, idempotencyKey?: string): Promise<MayorsPassResult>
   /** POST /api/mayors-pass/purchase (Simulated). */
   purchasePassTrack(track: "premium" | "premium_plus", idempotencyKey?: string): Promise<MayorsPassResult>
+  /** GET /api/contest. */
+  getContest(): Promise<ContestResult>
+  /** POST /api/contest/claim. */
+  claimContestAssignment(templateId: string, idempotencyKey?: string): Promise<ContestResult>
+  /** GET /api/vip. */
+  getVipClub(): Promise<VipResult>
+  /** POST /api/vip/claim. */
+  claimVipMilestone(milestoneId: string, idempotencyKey?: string): Promise<VipResult>
   /** GET /api/store. */
   getStore(): Promise<StoreReadResult>
   /** POST /api/store/purchase (Simulated). */
@@ -1046,7 +1072,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
   }
 
   /** Store/pass read: adopts the returned City. */
-  async function storeRead<T extends { ok: true; city: CityState; cityVersion: number; serverTime: number }>(url: string, field: "pass" | "items"): Promise<T | ApiFailure> {
+  async function storeRead<T extends { ok: true; city: CityState; cityVersion: number; serverTime: number }>(url: string, field: "pass" | "items" | "contest" | "vip"): Promise<T | ApiFailure> {
     const r = await simple("GET", url)
     if (isFailure(r)) return r
     const j = r.json
@@ -1465,9 +1491,13 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     // --- end Design_Challenge ---
     // --- Mayor's Pass and Premium_Store ---
     getMayorsPass: () => storeRead("/api/mayors-pass", "pass"),
+    getContest: () => storeRead("/api/contest", "contest"),
+    claimContestAssignment: (templateId, idempotencyKey) => storeMutation("/api/contest/claim", { templateId }, idempotencyKey) as Promise<ContestResult>,
     claimPassTier: (track, tier, seasonId, idempotencyKey) =>
       storeMutation("/api/mayors-pass/claim", seasonId ? { track, tier, seasonId } : { track, tier }, idempotencyKey) as Promise<MayorsPassResult>,
     purchasePassTrack: (track, idempotencyKey) => storeMutation("/api/mayors-pass/purchase", { track }, idempotencyKey) as Promise<MayorsPassResult>,
+    getVipClub: () => storeRead("/api/vip", "vip"),
+    claimVipMilestone: (milestoneId, idempotencyKey) => storeMutation("/api/vip/claim", { milestoneId }, idempotencyKey) as Promise<VipResult>,
     getStore: () => storeRead("/api/store", "items"),
     purchaseStoreItem: (itemId, idempotencyKey) => storeMutation("/api/store/purchase", { itemId }, idempotencyKey),
     exchangeRegionalCurrency: (regionId, amount, idempotencyKey) => storeMutation("/api/store/exchange", { regionId, amount }, idempotencyKey),

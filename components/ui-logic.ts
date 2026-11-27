@@ -23,7 +23,7 @@ import {
   type SpecialItemId,
   type SpecializationDef,
 } from "@/lib/game/config"
-import { COMPLAINT_TYPES } from "@/lib/game/config"
+import { CURRENCY_LABELS, COMPLAINT_TYPES } from "@/lib/game/config"
 import { speedupCost, timerRemainingMs, type SpeedupTimer } from "@/lib/game/engine"
 import { NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import { fixCategoryFor } from "@/lib/game/complaints"
@@ -71,7 +71,7 @@ export function buildMenuGroups(
   grantedDesigns: ReadonlySet<string> | readonly string[] = [],
 ): { id: BuildMenuCategoryId; label: string; items: BuildingDef[] }[] {
   const granted = new Set(grantedDesigns)
-  const placeable = defs.filter((d) => !d.fixed && (!d.designReward || granted.has(d.id)))
+  const placeable = defs.filter((d) => !d.fixed && !d.retired && (!d.designReward || granted.has(d.id)))
   return BUILD_MENU_CATEGORIES.map(({ id, label }) => ({ id, label, items: placeable.filter((d) => buildMenuCategoryOf(d) === id) }))
 }
 
@@ -173,7 +173,7 @@ export function specializationGroups(
   city: Pick<CityState, "population"> & { buildings?: readonly Pick<Building, "type" | "status">[] },
 ): SpecializationGroupState[] {
   return Object.values(SPECIALIZATIONS).map((spec) => {
-    const items = spec.buildings.map((b) => BUILDING_BY_ID.get(b.id)).filter((d): d is BuildingDef => d !== undefined)
+    const items = spec.buildings.filter((b) => !b.retired).map((b) => BUILDING_BY_ID.get(b.id)).filter((d): d is BuildingDef => d !== undefined)
     const ownedBuildings = (city.buildings ?? []).filter((b) => spec.buildings.some((d) => d.id === b.type))
     const totalBonus: Partial<Record<SpecializationBonusType, number>> = {}
     for (const b of ownedBuildings) {
@@ -271,7 +271,7 @@ export interface SpeedupButtonState {
 export function speedupButtonState(cityCash: number, remainingMs: number): SpeedupButtonState {
   const cost = speedupCost(remainingMs)
   const disabled = remainingMs <= 0 || cityCash < cost
-  return { cost, disabled, label: `Speed up · ${cost} City Cash` }
+  return { cost, disabled, label: `Speed up · ${cost} ${CURRENCY_LABELS.cityCash}` }
 }
 
 // ---------------------------------------------------------------------------
@@ -409,7 +409,7 @@ export interface NetworkPill {
   state: NetworkPillState
 }
 
-/** One pill per service network (all nine) for a building (Req 6.7, 6.8). */
+/** One pill per service network (all ten) for a building (Req 6.7, 6.8). */
 export function networkPills(cov: Coverage, buildingId: string): NetworkPill[] {
   return NET_KINDS.map((kind) => ({
     kind,

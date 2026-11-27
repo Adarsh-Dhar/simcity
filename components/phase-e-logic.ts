@@ -1,5 +1,6 @@
 // Pure logic for the Phase E panels (shipments and deals, repair, satellite
 // transfers, competitions, Season track, Clubs chat, City_Wars). No React, no DOM.
+import { CURRENCY_LABELS } from "@/lib/game/config"
 import { repairCostNow } from "@/lib/game/disasters"
 import type { CargoShipment, CitizenDeal, CityState, ShipmentReward } from "@/lib/game/types"
 
@@ -21,7 +22,7 @@ export interface ShipmentRowView {
 
 export function rewardText(r: ShipmentReward): string {
   const parts = [`${r.simoleons} Simoleons`]
-  if (r.cityCash) parts.push(`${r.cityCash} City Cash`)
+  if (r.cityCash) parts.push(`${r.cityCash} ${CURRENCY_LABELS.cityCash}`)
   if (r.xp) parts.push(`${r.xp} XP`)
   return parts.join(", ")
 }

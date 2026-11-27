@@ -17,6 +17,7 @@ import {
   type PassSeason,
 } from "../game/mayorsPass"
 import { purchaseStoreItem, storePrice } from "../game/store"
+import type { CityState } from "../game/types"
 import { ERROR_CODES } from "../shared/errorCodes"
 import { withTransaction } from "./db"
 import { loadCity } from "./cities"
@@ -192,9 +193,14 @@ export function purchaseMayorsPass(input: MutationInput & { track: "premium" | "
       [season.id, input.accountId, next.premiumUnlocked, next.premiumPlusUnlocked],
     )
     const price = storePrice(r.item)
+    // Premium_Plus also grants a temporary storage boost (gap-closure Req 12.5).
+    const boosted: CityState =
+      input.track === "premium_plus"
+        ? { ...r.state, tempStorage: { amount: MAYORS_PASS.premiumPlusStorageBoost.amount, until: now + MAYORS_PASS.premiumPlusStorageBoost.durationMs } }
+        : r.state
     return {
       ok: true,
-      state: r.state,
+      state: boosted,
       reason: `store_purchase:${itemId}`,
       lines: r.lines,
       storeRows: [{ itemId, currency: price.resource, amount: price.amount }],

@@ -340,7 +340,8 @@ export function simulateVehicles(input: VehicleSimInput): VehicleSimulation {
     const loads: Record<string, number> = {}
     for (const d of drafts) for (const s of d.route.segments) loads[s] = (loads[s] ?? 0) + perVehicle
     const next: Record<string, number> = {}
-    for (const id of graph.nodes) next[id] = (loads[id] ?? 0) / (graph.capacity.get(id) || 1)
+    // Keep the routed Trip_Load: it is the floor, so loaded segments cost more and slow vehicles (Req 17.7).
+    for (const id of graph.nodes) next[id] = Math.max(congestion[id] ?? 0, (loads[id] ?? 0) / (graph.capacity.get(id) || 1))
     congestion = next
   }
 

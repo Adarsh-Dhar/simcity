@@ -8,8 +8,6 @@ import {
   DISASTER_CARDS,
   FIRST_REGION_CAPITAL_LEVEL,
   MAYORS_PASS,
-  MAYORS_PASS_THRESHOLD_BASE,
-  MAYORS_PASS_THRESHOLD_STEP,
   PORT,
   REGION_POPULATION_MILESTONES,
   STREETCARS,
@@ -20,7 +18,7 @@ import {
 describe("tuning defaults", () => {
   it("keeps region unlocks", () => {
     expect(FIRST_REGION_CAPITAL_LEVEL).toBe(25)
-    expect(REGION_POPULATION_MILESTONES).toEqual({ industrial: 0, forest: 15000, tech: 40000, desert: 80000, island: 150000, tundra: 300000 })
+    expect(REGION_POPULATION_MILESTONES).toEqual({ forest: 0, desert: 15_000, industrial: 250_000, tundra: 1_000_000, island: 10_000_000 })
   })
   it("keeps Port values", () => {
     expect(PORT).toEqual({
@@ -32,10 +30,10 @@ describe("tuning defaults", () => {
     expect(STREETCARS).toEqual({ stopBuildingId: "streetcar_stop", trackBuildingId: "streetcar_track", demandReductionFactor: 0.7, serviceRadius: 12, speedTilesPerSecond: 1.5 })
   })
   it("keeps Mayor's Pass values", () => {
-    expect(MAYORS_PASS).toEqual({ tiers: 30, seasonMs: 2_592_000_000, price: { premium: 100, premium_plus: 250 } })
-    expect([MAYORS_PASS_THRESHOLD_BASE, MAYORS_PASS_THRESHOLD_STEP]).toEqual([100, 10])
+    expect(MAYORS_PASS).toEqual({ tiers: 30, seasonMs: 2_592_000_000, price: { premium: 100, premium_plus: 250 }, premiumPlusStorageBoost: { amount: 100, durationMs: 604_800_000 } })
+    expect(config.MAYORS_PASS_THRESHOLDS).toHaveLength(30)
     expect(config.MAYORS_PASS_THRESHOLDS.slice(0, 3)).toEqual([100, 220, 360])
-    expect(config.MAYORS_PASS_THRESHOLDS[29]).toBe(100 * 30 + 10 * 30 * 29)
+    expect(config.MAYORS_PASS_THRESHOLDS[29]).toBe(11_700)
   })
   it("keeps City Wars values", () => {
     expect(CITY_WARS_CONFIG).toEqual({

@@ -1,4 +1,5 @@
 "use client"
+import { CURRENCY_LABELS } from "@/lib/game/config"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { api, type AttackActionView, type CityWarData, type CombatResultView, type WarMonsterView } from "@/lib/client/api"
 import { ATTACK_ACTIONS, DISASTER_CARDS, repairCost, type DisasterEffect } from "@/lib/game/cityWars"
@@ -20,7 +21,7 @@ export function formatCountdown(ms: number): string {
 function costText(a: AttackActionView): string {
   const parts: string[] = []
   if (a.cost.simoleons) parts.push(`${a.cost.simoleons} Simoleons`)
-  if (a.cost.cityCash) parts.push(`${a.cost.cityCash} City Cash`)
+  if (a.cost.cityCash) parts.push(`${a.cost.cityCash} ${CURRENCY_LABELS.cityCash}`)
   return parts.join(" + ") || "Free"
 }
 

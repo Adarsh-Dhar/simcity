@@ -355,6 +355,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .mn-panel-toggles { flex-wrap: wrap; }
 }
 
+/* ---------- build menu bottom sheet below 768px (Req 15.9) ---------- */
+@media (max-width: 767px) {
+  .mn-build-list.mn-bottom-sheet {
+    position: fixed; left: 0; right: 0; bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+    max-height: 55dvh; overflow-y: auto; z-index: 40;
+    border-radius: 16px 16px 0 0; box-shadow: 0 -6px 20px rgba(0, 0, 0, .18);
+    touch-action: pan-y; overscroll-behavior: contain;
+  }
+}
+
 /* ---------- desktop (>= 1024px): side panels (Req 21.6) ---------- */
 @media (min-width: 1024px) {
   .mn-city-layout { grid-template-columns: minmax(0, 1fr) 320px; }

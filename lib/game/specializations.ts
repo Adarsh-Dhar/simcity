@@ -23,6 +23,11 @@ for (const spec of Object.values(SPECIALIZATIONS)) {
   for (const def of spec.buildings) SPEC_BY_BUILDING.set(def.id, { spec, def })
 }
 
+/** Hot_Spot bonus multiplier for a building level; strictly increasing (gap-closure Req 10.6). Unsourced placeholder. */
+export function hotSpotBonusFactor(level: number): number {
+  return 1 + (Math.max(1, level) - 1) * 0.15
+}
+
 /** Specialization and bonus definition for a building type, if it is a Specialization building. */
 export function specializationFor(buildingType: string): { spec: SpecializationDef; def: SpecializationBuildingDef } | undefined {
   return SPEC_BY_BUILDING.get(buildingType)
@@ -41,6 +46,9 @@ export function validateSpecializationPlacement(city: CityState, buildingType: s
   const found = SPEC_BY_BUILDING.get(buildingType)
   if (!found) return null
   const { spec, def } = found
+  if (def.retired) {
+    return { code: "locked", message: `${def.name} is retired and can no longer be placed.` }
+  }
   if (!isSpecializationUnlocked(city.population, spec)) {
     return {
       code: "locked",
@@ -105,7 +113,7 @@ export function specializationBonusFor(
   for (const { b, def } of operationalSpecs(buildings)) {
     if (def.bonusType !== type || def.radius <= 0) continue
     if (!inRadius(b, zone, def.radius)) continue
-    if (SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots") hotSpotMax = Math.max(hotSpotMax, def.bonusValue)
+    if (SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots") hotSpotMax = Math.max(hotSpotMax, def.bonusValue * hotSpotBonusFactor(b.level))
     else sum += def.bonusValue
   }
   return Math.min(sum + hotSpotMax, SPECIALIZATION_CAPS[type])

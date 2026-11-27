@@ -6,7 +6,9 @@ import { useFrame } from "@react-three/fiber"
 import { useMemo, useRef } from "react"
 import type { Group } from "three"
 import { GRID } from "@/lib/game/config"
+import { findRailLines, type RailLine } from "@/lib/game/rail"
 import { findStreetcarLines, streetcarAt } from "@/lib/game/streetcars"
+import { TRAINS } from "@/lib/game/tuning"
 import type { Building } from "@/lib/game/types"
 import { DIR_E, DIR_N, DIR_S, DIR_W, intersectionShape, type IntersectionShape } from "./road-intersections"
 
@@ -140,6 +142,69 @@ export function StreetcarLayer({ buildings, reducedMotion }: { buildings: Buildi
     <>
       {lines.map((line) => (
         <StreetcarCar key={line.id} line={line} reducedMotion={reducedMotion} />
+      ))}
+    </>
+  )
+}
+
+/** Position and heading of a train shuttling back and forth along a rail line polyline. */
+function trainPose(line: RailLine, elapsedMs: number) {
+  const path = line.path
+  const legs = path.length - 1
+  const lens = Array.from({ length: legs }, (_, i) => Math.hypot(path[i + 1].x - path[i].x, path[i + 1].y - path[i].y))
+  const total = lens.reduce((a, b) => a + b, 0)
+  if (!(total > 0)) return { x: path[0].x, y: path[0].y, dx: 1, dy: 0 }
+  const s = ((Math.max(0, elapsedMs) / 1000) * TRAINS.speedTilesPerSecond) % (2 * total)
+  const forward = s <= total
+  let rem = forward ? s : 2 * total - s
+  let i = 0
+  while (i < legs - 1 && rem > lens[i]) {
+    rem -= lens[i]
+    i++
+  }
+  const t = lens[i] > 0 ? Math.min(1, Math.max(0, rem / lens[i])) : 0
+  const a = path[i]
+  const b = path[i + 1]
+  const sign = forward ? 1 : -1
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, dx: (b.x - a.x) * sign, dy: (b.y - a.y) * sign }
+}
+
+function TrainCar({ line, reducedMotion }: { line: RailLine; reducedMotion: boolean }) {
+  const ref = useRef<Group>(null)
+  const start = useRef<number | null>(null)
+  useFrame(() => {
+    const g = ref.current
+    if (!g) return
+    const t = performance.now()
+    if (start.current === null) start.current = t
+    // Reduced motion: park the train at the first station.
+    const p = trainPose(line, reducedMotion ? 0 : t - start.current)
+    g.position.set(p.x - GRID.width / 2, 0.14, p.y - GRID.height / 2)
+    if (p.dx !== 0 || p.dy !== 0) g.rotation.y = Math.atan2(-p.dy, p.dx)
+  })
+  return (
+    <group ref={ref} name={`train-${line.id}`} raycast={() => null}>
+      <mesh position={[0.45, 0.22, 0]} castShadow raycast={() => null}>
+        <boxGeometry args={[0.6, 0.4, 0.42]} />
+        <meshStandardMaterial color="#2f4f8f" roughness={0.5} />
+      </mesh>
+      {[-0.1, -0.7].map((x) => (
+        <mesh key={x} position={[x, 0.22, 0]} castShadow raycast={() => null}>
+          <boxGeometry args={[0.55, 0.36, 0.4]} />
+          <meshStandardMaterial color="#e6e9ee" roughness={0.6} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+/** One moving Train per active Rail_Line, travelling the line polyline at TRAINS.speedTilesPerSecond (Req 6.12). */
+export function TrainLayer({ buildings, reducedMotion }: { buildings: Building[]; reducedMotion: boolean }) {
+  const lines = useMemo(() => findRailLines(buildings), [buildings])
+  return (
+    <>
+      {lines.map((line) => (
+        <TrainCar key={line.id} line={line} reducedMotion={reducedMotion} />
       ))}
     </>
   )

@@ -2,7 +2,7 @@
 // **Validates: Requirements 7.11**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { SPECIALIZATIONS, TRAFFIC } from "../config"
+import { BUILDINGS, SPECIALIZATIONS, TRAFFIC } from "../config"
 import { trafficReductionMultiplier } from "../specializations"
 import { computeTraffic } from "../traffic"
 import type { Building } from "../types"
@@ -17,6 +17,7 @@ function mk(id: string, type: string, x: number, y: number): Building {
   return { id, type, x, y, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] }
 }
 
+const SHOP = BUILDINGS.find((b) => b.category === "commercial")!.id
 const arbSpecs = fc.array(fc.tuple(arbDef, arbOffset, arbOffset), { minLength: 1, maxLength: 8 })
 
 function build(specs: [(typeof TRANSPORT_DEFS)[number], number, number][]) {
@@ -43,9 +44,11 @@ describe("Property 22: Transportation traffic reduction is bounded below by zero
   it("computeTraffic load is reduced by the multiplier and never falls below zero", () => {
     fc.assert(
       fc.property(arbSpecs, arbPopulation, (specs, population) => {
-        const { road, buildings } = build(specs)
+        const { road, buildings: base } = build(specs)
+        // M10: load is routed, so one home and one shop touch the single road.
+        const buildings = [...base, mk("home", "cottage", 18, 20), mk("shop", SHOP, 22, 20)]
         const sum = specs.reduce((s, [d]) => s + (d.trafficReduction ?? 0), 0)
-        const baseline = population * TRAFFIC.loadPerResident // single road, no commercial
+        const baseline = population * TRAFFIC.loadPerResident + TRAFFIC.loadPerCommercialActivity
         const load = computeTraffic(buildings, population).load[road.id]
         expect(load).toBeGreaterThanOrEqual(0)
         expect(load).toBeCloseTo(baseline * Math.max(0, 1 - sum), 6)

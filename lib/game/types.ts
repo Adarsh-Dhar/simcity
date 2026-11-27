@@ -321,6 +321,45 @@ export interface CityState {
   // ---- Buildit parity completion, Req 16.5-16.6 (optional; absent means 0) ----
   /** Storage_Expansion_Items used on this City; each adds STORAGE_EXPANSION.amountPerUse capacity. */
   storageExpansionsUsed?: number
+  /** Temporary Premium_Plus storage boost; removed by settle once `until` passes (gap-closure Req 12.4-12.7). */
+  tempStorage?: { amount: number; until: number }
+
+  // ---- Buildit parity gap closure, M8 lighting (optional; absent means cycle, running) ----
+  /** Time-of-day setting of this city (gap-closure Req 13.4). */
+  timeOfDay?: { mode: "cycle" | "sunrise" | "noon" | "sunset" | "midnight"; paused: boolean; pausedAt?: number }
+  /** Architect's Shop items owned, by item id (gap-closure Req 14.9); absent means none. */
+  architectItems?: Record<string, number>
+  // ---- Buildit parity gap closure, M2 Trains (optional; absent means no trains) ----
+  /** Trains and pending Rail_Currency per Rail_Line id. */
+  rail?: RailState
+  /** Collected Rail_Currency balance; absent means 0. */
+  railCurrency?: number
+  /** Total uncollected Rail_Currency across all Rail_Lines; absent means 0. */
+  railPendingCurrency?: number
+
+  // ---- Buildit parity gap closure, M3 Vu Tower (optional; absent means no Vu_Points, level 1) ----
+  /** Vu_Points, tower level and last launch time. */
+  vu?: VuState
+
+  // ---- Buildit parity gap closure, M4 Future District (optional; absent means 0) ----
+  /** Neo Credits: used only inside a Future_District; absent means 0. */
+  neoCredits?: number
+}
+
+export interface TrainState {
+  id: string
+  lineId: string
+  level: number
+}
+
+export interface VuState {
+  points: number
+  level: number
+  lastLaunchAt?: number
+}
+
+export interface RailState {
+  lines: Record<string, { trains: TrainState[]; pendingRailCurrency: number }>
 }
 
 export interface ShipmentReward {

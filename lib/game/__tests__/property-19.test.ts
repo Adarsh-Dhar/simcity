@@ -8,7 +8,7 @@ import { validateSpecializationPlacement } from "../specializations"
 import { BASE_TIME, arbPlaceRequest, freshCity } from "../test-utils"
 import type { CityState } from "../types"
 
-const ALL = Object.values(SPECIALIZATIONS).flatMap((spec) => spec.buildings.map((def) => ({ spec, def })))
+const ALL = Object.values(SPECIALIZATIONS).flatMap((spec) => spec.buildings.filter((d) => !d.retired).map((def) => ({ spec, def })))
 const arbEntry = fc.constantFrom(...ALL)
 const arbPos = arbPlaceRequest.map((r) => ({ x: r.x, y: r.y, rotation: r.rotation }))
 

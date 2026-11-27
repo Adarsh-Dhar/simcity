@@ -9,7 +9,7 @@ import { createSatellite, getSatellite, transferBetweenCities } from "../satelli
 
 const databaseUrl = inject("databaseUrl") || process.env.TEST_DATABASE_URL || ""
 const T0 = 1_700_000_000_000
-const theme = THEMED_REGIONS[0].id
+const theme = THEMED_REGIONS.find((r) => r.id === "forest")!.id
 
 describe.skipIf(!databaseUrl)("Satellite_City (database)", () => {
   let accountId = ""
@@ -59,7 +59,7 @@ describe.skipIf(!databaseUrl)("Satellite_City (database)", () => {
     const first = await createSatellite(accountId, theme, () => T0)
     expect(first).toMatchObject({ ok: true })
     expect(await createSatellite(accountId, theme, () => T0 + 5)).toMatchObject({ ok: false, error: "limit_exceeded" })
-    expect(await createSatellite(accountId, THEMED_REGIONS[1].id, () => T0 + 5)).toMatchObject({ ok: false, error: "forbidden", fields: { region: "region_locked" } })
+    expect(await createSatellite(accountId, THEMED_REGIONS.find((r) => r.id === "desert")!.id, () => T0 + 5)).toMatchObject({ ok: false, error: "forbidden", fields: { region: "region_locked" } })
     const got = await getSatellite(accountId, () => T0)
     expect(got.satellite?.theme).toBe(theme)
     expect(await createSatellite(accountId, "bogus", () => T0)).toMatchObject({ ok: false })

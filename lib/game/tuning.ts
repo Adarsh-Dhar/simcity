@@ -12,12 +12,11 @@ export const FIRST_REGION_CAPITAL_LEVEL = 25
 
 /** Total Population across the Account's Cities needed to found each region (Req 10.4, 10.5). */
 export const REGION_POPULATION_MILESTONES = {
-  industrial: 0,
-  forest: 15000,
-  tech: 40000,
-  desert: 80000,
-  island: 150000,
-  tundra: 300000,
+  forest: 0,
+  desert: 15_000,
+  industrial: 250_000,
+  tundra: 1_000_000,
+  island: 10_000_000,
 } as const
 
 // ---- Port (Req 13) ----
@@ -53,6 +52,74 @@ export const STREETCARS = {
   speedTilesPerSecond: 1.5,
 } as const
 
+/** Regional_Currency cost to raise a Hot_Spot from level n to n + 1 (index n - 1); unsourced placeholder (Req 10.8). */
+export const HOT_SPOT_UPGRADE_COSTS = [100, 250, 600, 1500] as const
+
+// ---- Trains (buildit-parity-gap-closure M2, Req 5-6) ----
+/** Train tuning; every number is an unsourced placeholder (see docs/parity-sources.md). */
+export const TRAINS = {
+  trackBuildingId: "train_track",
+  stationBuildingId: "train_station",
+  /** Tiles travelled per second by a Train. */
+  speedTilesPerSecond: 3,
+  /** Seconds a Train waits at each station. */
+  dwellSeconds: 20,
+  /** Passengers generated per 1,000 residents per hour. */
+  passengersPerThousandResidentsPerHour: 40,
+  /** Max waiting passengers per station. */
+  stationCapacity: 200,
+  /** Passenger capacity per Train level; index 0 = level 1. Level 6 holds the level-5 value. */
+  capacityByLevel: [20, 30, 45, 65, 90] as const,
+  /** Rail_Currency earned per passenger carried. */
+  railCurrencyPerPassenger: 1,
+  /** Simoleons to buy a Train. */
+  buyCost: 5000,
+  /** Rail_Currency cost to reach level 2..5. */
+  upgradeCostByLevel: [200, 600, 1500, 4000] as const,
+  maxLevel: 6,
+  /** Max Trains per Rail_Line. */
+  maxTrains: 6,
+  /** Cap on simulated round trips per settle call. */
+  tripsPerSettle: 500,
+} as const
+
+// ---- Vu Tower (buildit-parity-gap-closure M3, Req 7) ----
+/** Vu Tower tuning; every number except unlockPopulation and cost is an unsourced placeholder (see docs/parity-sources.md). */
+export const VU_TOWER = {
+  buildingId: "vu_tower",
+  /** Population needed before the tower can be placed. */
+  unlockPopulation: 90_000,
+  /** Simoleons to build the tower. */
+  cost: 40_000,
+  maxLevel: 5,
+  /** Minimum time between launches. */
+  cooldownMs: 3_600_000,
+  /** Vu_Points to reach level 2..5; index 0 = level 1 -> 2. */
+  upgradeCostByLevel: [100, 300, 700, 1500] as const,
+  disasters: {
+    vu_blackout: { requiredLevel: 1, items: { vu_circuit: 1 }, radius: 4, basePoints: 20, pointsPerBuilding: 2 },
+    vu_tremor: { requiredLevel: 2, items: { vu_coil: 1, vu_circuit: 1 }, radius: 5, basePoints: 40, pointsPerBuilding: 3 },
+    vu_meltdown: { requiredLevel: 3, items: { vu_lens: 1, vu_coil: 1 }, radius: 6, basePoints: 70, pointsPerBuilding: 4 },
+  },
+} as const
+
+// ---- Contest of Mayors (buildit-parity-gap-closure M5, Req 9) ----
+/** Contest tuning; all values are unsourced placeholders (see docs/parity-sources.md). */
+export const CONTEST = {
+  assignmentsPerWeek: 5,
+  weeklyPassPointCap: 500,
+  leagueCount: 6,
+  promotionFraction: 0.2,
+} as const
+
+// ---- Architect's Shop (buildit-parity-gap-closure M8, Req 14.1 to 14.4) ----
+/** Rotating shop tuning; unsourced placeholders (see docs/parity-sources.md). */
+export const ARCHITECT_SHOP = { slots: 4, rotationMs: 24 * 3_600_000 } as const
+
+// ---- VIP Club (buildit-parity-gap-closure M8, Req 14.5 to 14.7) ----
+/** VIP points earned per City Cash spent; an unsourced placeholder (see docs/parity-sources.md). */
+export const VIP_RATE = 10
+
 // ---- Mayor's Pass (Req 15, 17.2) ----
 export const MAYORS_PASS = {
   /** Tiers on each track (Req 15.1). */
@@ -61,11 +128,10 @@ export const MAYORS_PASS = {
   seasonMs: 30 * 24 * 60 * 60 * 1000,
   /** In-game price of each track in City_Cash; all purchases are simulated (Req 17.2). */
   price: { premium: 100, premium_plus: 250 } as const,
+  /** Temporary storage granted on buying Premium_Plus (unsourced placeholder, gap-closure Req 12.4). */
+  premiumPlusStorageBoost: { amount: 100, durationMs: 7 * 24 * 60 * 60 * 1000 },
 } as const
 
-/** Threshold for tier t is BASE * t + STEP * t * (t - 1). */
-export const MAYORS_PASS_THRESHOLD_BASE = 100
-export const MAYORS_PASS_THRESHOLD_STEP = 10
 
 // ---- City Wars (mayors-network-online Req 6-9, 30) ----
 export const CITY_WARS_CONFIG = {

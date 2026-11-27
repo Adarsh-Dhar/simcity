@@ -11,7 +11,7 @@ import {
   SPECIAL_ITEMS,
   STORAGE_EXPANSION,
   STORE_ITEMS,
-  THEMED_REGIONS,
+  ALL_REGION_DEFS,
   type KeyTierId,
   type KeyedRewardDef,
   type SpecialItemId,
@@ -54,10 +54,20 @@ export function regionalCurrencyBalance(city: Pick<CityState, "regionalCurrency"
 
 /** Credit Regional_Currency to the earning region only; other regions are untouched. */
 export function creditRegionalCurrency(city: CityState, regionId: string, amount: number): StoreResult {
-  if (!THEMED_REGIONS.some((r) => r.id === regionId)) return fail("not_found", "Unknown region.")
+  if (!ALL_REGION_DEFS.some((r) => r.id === regionId)) return fail("not_found", "Unknown region.")
   if (!Number.isInteger(amount) || amount < 1) return fail("invalid_state", "Amount must be a whole number of at least 1.")
   const next = { ...(city.regionalCurrency ?? {}), [regionId]: regionalCurrencyBalance(city, regionId) + amount }
   return { ok: true, state: { ...city, regionalCurrency: next }, lines: [{ resource: `regional:${regionId}`, delta: amount }] }
+}
+
+/** Debit Regional_Currency from one region only; rejects (unchanged) when the balance is below `amount`. A balance equal to `amount` leaves 0. */
+export function debitRegionalCurrency(city: CityState, regionId: string, amount: number): StoreResult {
+  if (!ALL_REGION_DEFS.some((r) => r.id === regionId)) return fail("not_found", "Unknown region.")
+  if (!Number.isInteger(amount) || amount < 1) return fail("invalid_state", "Amount must be a whole number of at least 1.")
+  const balance = regionalCurrencyBalance(city, regionId)
+  if (balance < amount) return fail("unaffordable", "Not enough Regional Currency.")
+  const next = { ...(city.regionalCurrency ?? {}), [regionId]: balance - amount }
+  return { ok: true, state: { ...city, regionalCurrency: next }, lines: [{ resource: `regional:${regionId}`, delta: -amount }] }
 }
 
 /** Units of `regionId` currency that can still be exchanged today, given units already exchanged today. */
@@ -79,7 +89,7 @@ export function exchangeRegionalCurrency(
 ): StoreResult<{ simoleonsGranted: number }> {
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate && duplicate.ok) return { ok: true, state: duplicate.state, lines: [], simoleonsGranted: 0 }
-  if (!THEMED_REGIONS.some((r) => r.id === regionId)) return fail("not_found", "Unknown region.")
+  if (!ALL_REGION_DEFS.some((r) => r.id === regionId)) return fail("not_found", "Unknown region.")
   if (!Number.isInteger(amount) || amount < 1) return fail("invalid_state", "Amount must be a whole number of at least 1.")
   if (amount > exchangeRemainingToday(exchangedToday)) return fail("limit_reached", "That is more than today's exchange limit allows.")
   const balance = regionalCurrencyBalance(city, regionId)

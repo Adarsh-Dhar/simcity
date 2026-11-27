@@ -1,4 +1,4 @@
-import { SPECIAL_ITEMS, SPECIAL_ITEM_IDS, type PassReward, type SpecialItemDef, type SpecialItemId } from "@/lib/game/config"
+import { CURRENCY_LABELS, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, type PassReward, type SpecialItemDef, type SpecialItemId } from "@/lib/game/config"
 import { phaseEErrorMessage } from "./phase-e-logic"
 
 /** Every store and pass price is paid with in-game currency only. This label is shown beside each purchase (Req 17.2). */
@@ -30,7 +30,7 @@ export function describePassReward(r: PassReward | null | undefined): string {
   if (!r) return "No reward"
   const parts: string[] = []
   if (r.simoleons) parts.push(`${r.simoleons.toLocaleString()} §`)
-  if (r.cityCash) parts.push(`${r.cityCash} City Cash`)
+  if (r.cityCash) parts.push(`${r.cityCash} ${CURRENCY_LABELS.cityCash}`)
   for (const [id, q] of Object.entries(r.materials ?? {})) parts.push(`${q} × ${id.replace(/_/g, " ")}`)
   for (const [id, q] of Object.entries(r.specialItems ?? {})) parts.push(`${q} × ${SPECIAL_ITEMS[id as SpecialItemId]?.name ?? id}`)
   if (r.seasonalBuilding) parts.push(`Seasonal building: ${r.seasonalBuilding.replace(/_/g, " ")}`)

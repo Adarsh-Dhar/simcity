@@ -16,7 +16,15 @@ import * as trade from "../game/trade"
 import { claimAchievementTier } from "../game/achievements"
 import { claimEventReward } from "../game/events"
 import { completeCitizenDeal, fulfillCargoShipment, refreshCargoAndDeals } from "../game/shipments"
+import { upgradeHotSpot } from "../game/hotspots"
+import { buyTrain, collectRail, upgradeTrain } from "../game/trains"
 import { repairBuilding, setDisastersEnabled } from "../game/disasters"
+import { buyNeoCredits, sellNeoCredits } from "../game/future"
+import { VU_TOWER } from "../game/tuning"
+import { launchVuDisaster, upgradeVuTower } from "../game/vu"
+import type { VuDisasterType } from "../game/vu"
+import { setTimeOfDay } from "../game/lighting"
+import { ARCHITECT_POOL, buyArchitectOffer } from "../game/architect"
 
 /**
  * Zod schemas and Engine dispatch for `POST /api/city/action` (Req 7.1, 9.3,
@@ -78,6 +86,17 @@ function action<K extends string, P extends z.ZodType>(kind: K, payload: P) {
 const building = z.strictObject({ buildingId: entityId })
 const buildingRecipe = z.strictObject({ buildingId: entityId })
 
+/*
+ * M5 decision (Req 9.19): contest claims are intentionally NOT City Actions. They mutate the
+ * server store (contest progress, Weekly_Pass_Cap) via lib/server/contest.ts through
+ * POST /api/contest/claim, whose zod schema requires `idempotencyKey` and `cityVersion`
+ * (mutationFields in storeHttp.ts). No CityActionSchema entry or dispatch case is added.
+ */
+/*
+ * Gap-closure Req 14.9 decision: VIP milestone claims are NOT City Actions. They already go through
+ * POST /api/vip/claim (mutateStore, idempotent), same as contest claims above.
+ * Architect purchases ARE City Actions (`buyArchitectOffer`), since they only spend City_Cash.
+ */
 export const CityActionSchema = z.discriminatedUnion("kind", [
   action("placeBuilding", z.strictObject({ type: buildingType, x: coord, y: coord, rotation: rotation.optional() })),
   action("expandPlot", z.strictObject({ plotId })),
@@ -138,6 +157,19 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("collectReturnQueue", z.strictObject({ itemId: storableId })),
   action("buyGlobalOffer", z.strictObject({ offerId: entityId })),
   action("buyMunicipalSpecial", z.strictObject({ itemId: z.enum(trade.MUNICIPAL_SPECIAL_IDS as [string, ...string[]]), qty: quantity })),
+  action("buyTrain", z.strictObject({ lineId: entityId })),
+  action("upgradeTrain", z.strictObject({ lineId: entityId, trainId: entityId })),
+  action("collectRail", none),
+  action("upgradeHotSpot", z.strictObject({ buildingId: entityId })),
+  action("launchVuDisaster", z.strictObject({ disasterType: z.enum(ids(Object.keys(VU_TOWER.disasters))), x: coord, y: coord })),
+  action("upgradeVuTower", none),
+  action("buyNeoCredits", z.strictObject({ amount: quantity })),
+  action("sellNeoCredits", z.strictObject({ amount: quantity })),
+  action(
+    "setTimeOfDay",
+    z.strictObject({ mode: z.enum(["cycle", "sunrise", "noon", "sunset", "midnight"]), paused: z.boolean() }),
+  ),
+  action("buyArchitectOffer", z.strictObject({ itemId: z.enum(ids(ARCHITECT_POOL.map((p) => p.itemId))) })),
 ])
 
 export type CityActionRequest = z.output<typeof CityActionSchema>
@@ -298,6 +330,42 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
     case "buyMunicipalSpecial": {
       const p = req.payload
       return (c, now, k) => trade.buyMunicipalSpecial(c, p.itemId as never, p.qty, now, k)
+    }
+    case "buyTrain": {
+      const p = req.payload
+      return (c, now, k) => buyTrain(c, p.lineId, now, k)
+    }
+    case "upgradeTrain": {
+      const p = req.payload
+      return (c, now, k) => upgradeTrain(c, p.lineId, p.trainId, now, k)
+    }
+    case "upgradeHotSpot": {
+      const p = req.payload
+      return (c, now, k) => upgradeHotSpot(c, p.buildingId, now, k)
+    }
+    case "collectRail":
+      return (c, now, k) => collectRail(c, now, k)
+    case "launchVuDisaster": {
+      const p = req.payload
+      return (c, now, k) => launchVuDisaster(c, p.disasterType as VuDisasterType, p.x, p.y, now, k)
+    }
+    case "upgradeVuTower":
+      return (c, now, k) => upgradeVuTower(c, now, k)
+    case "buyNeoCredits": {
+      const p = req.payload
+      return (c, now, k) => buyNeoCredits(c, p.amount, now, k)
+    }
+    case "sellNeoCredits": {
+      const p = req.payload
+      return (c, now, k) => sellNeoCredits(c, p.amount, now, k)
+    }
+    case "setTimeOfDay": {
+      const p = req.payload
+      return (c, now, k) => setTimeOfDay(c, p.mode, p.paused, now, k)
+    }
+    case "buyArchitectOffer": {
+      const p = req.payload
+      return (c, now, k) => buyArchitectOffer(c, p.itemId, now, k)
     }
   }
 }

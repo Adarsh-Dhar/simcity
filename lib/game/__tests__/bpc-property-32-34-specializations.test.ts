@@ -102,7 +102,7 @@ describe("Property 33: Overlapping Hot_Spots of the same type do not stack", () 
 
 // Feature: buildit-parity-completion, Property 34: Specialization placement is population-gated
 describe("Property 34: Specialization placement is population-gated", () => {
-  const all = Object.values(SPECIALIZATIONS).flatMap((spec) => spec.buildings.map((def) => ({ spec, def })))
+  const all = Object.values(SPECIALIZATIONS).flatMap((spec) => spec.buildings.filter((d) => !d.retired).map((def) => ({ spec, def })))
 
   it("rejects below the unlock Population (reporting it) and allows otherwise", () => {
     fc.assert(

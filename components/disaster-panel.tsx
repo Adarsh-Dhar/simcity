@@ -13,9 +13,9 @@ export default function DisasterPanel({ city, act }: DisasterPanelProps) {
   const enabled = city.disastersEnabled === true
   const damaged = damagedBuildings(city)
   return (
-    <RegionSection title="Disasters">
+    <RegionSection title="Disasters (legacy)">
       <div className="mn-row">
-        <span>Disasters are {enabled ? "on" : "off"}</span>
+        <span>Legacy random disasters are {enabled ? "on" : "off"} (off by default; use the Vu Tower to launch disasters)</span>
         <button className="mn-btn small" aria-pressed={enabled} onClick={() => void act("setDisastersEnabled", { enabled: !enabled }, enabled ? "Disasters turned off." : "Disasters turned on.")}>
           Turn {enabled ? "off" : "on"}
         </button>

@@ -6,7 +6,7 @@ All invented design values live in `lib/game/tuning.ts`. It imports nothing, so 
 | Value | Meaning | Default |
 |---|---|---|
 | `FIRST_REGION_CAPITAL_LEVEL` | Capital level that unlocks the first region | 25 |
-| `REGION_POPULATION_MILESTONES` | Total population needed to found a region | industrial 0, forest 15000, tech 40000, desert 80000, island 150000, tundra 300000 |
+| `REGION_POPULATION_MILESTONES` | Total population needed to found a region | forest 0 (first region, unlocked by Capital level), desert 15000, industrial 250000, tundra 1000000, island 10000000. Ladder order: forest, desert, industrial, tundra, island. `tech` is retired from the ladder (no new foundings) but existing `tech` cities still resolve. |
 
 ## Port (`PORT`)
 | Value | Meaning | Default |
@@ -34,7 +34,7 @@ All invented design values live in `lib/game/tuning.ts`. It imports nothing, so 
 | `MAYORS_PASS.tiers` | Tiers per track | 30 |
 | `MAYORS_PASS.seasonMs` | Season length | 30 days |
 | `MAYORS_PASS.price` | City Cash price (simulated) | premium 100, premium_plus 250 |
-| `MAYORS_PASS_THRESHOLD_BASE`, `_STEP` | Points to reach tier t = BASE*t + STEP*t*(t-1) | 100, 10 |
+| `MAYORS_PASS_THRESHOLDS` (`config.ts`) | Explicit cumulative points per tier | 100 at tier 1, 11,700 at tier 30 |
 
 ## City Wars (`CITY_WARS_CONFIG`)
 | Value | Meaning | Default |

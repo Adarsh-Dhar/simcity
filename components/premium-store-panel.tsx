@@ -1,7 +1,7 @@
 "use client"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type StoreCatalogueItem, type StoreMutationResult, type StoreView } from "@/lib/client/api"
-import { SPECIAL_ITEMS, type SpecialItemId } from "@/lib/game/config"
+import { CURRENCY_LABELS, SPECIAL_ITEMS, type SpecialItemId } from "@/lib/game/config"
 import type { CityState } from "@/lib/game/types"
 import { RegionSection } from "./region-panel"
 import SpecialItemsPanel from "./special-items-panel"
@@ -23,7 +23,7 @@ const SECTIONS: { id: string; label: string }[] = [
 ]
 
 function priceText(i: StoreCatalogueItem): string {
-  if (i.currency === "cityCash") return `${i.price} City Cash`
+  if (i.currency === "cityCash") return `${i.price} ${CURRENCY_LABELS.cityCash}`
   if (i.currency === "simoleons") return `${i.price.toLocaleString()} §`
   return `${i.price} ${i.priceResource.replace(/^regional:/, "")} currency`
 }
@@ -73,7 +73,7 @@ export default function PremiumStorePanel({ city, onCity }: PremiumStorePanelPro
     if (!reward) return "Opened."
     const parts: string[] = []
     if (reward.simoleons) parts.push(`${reward.simoleons.toLocaleString()} §`)
-    if (reward.cityCash) parts.push(`${reward.cityCash} City Cash`)
+    if (reward.cityCash) parts.push(`${reward.cityCash} ${CURRENCY_LABELS.cityCash}`)
     for (const [id, q] of Object.entries(reward.specialItems ?? {})) parts.push(`${q} × ${SPECIAL_ITEMS[id as SpecialItemId]?.name ?? id}`)
     return `Reward: ${parts.join(", ") || (reward.id ?? "item")}.`
   }
@@ -83,12 +83,12 @@ export default function PremiumStorePanel({ city, onCity }: PremiumStorePanelPro
       {message && <p role="status">{message}</p>}
       <RegionSection title="Premium Store">
         <p>
-          <b>{SIMULATED_LABEL}</b>: purchases use in-game City Cash only. No real money, card or payment is involved.
+          <b>{SIMULATED_LABEL}</b>: purchases use in-game {CURRENCY_LABELS.cityCash} only. No real money, card or payment is involved.
         </p>
         {!store && <p className="mn-muted">Loading…</p>}
         {store && (
           <p>
-            City Cash <b>{city.cityCash}</b> · Storage {store.storage.capacity} (expanded {store.storage.used}/{store.storage.maxUses} times, +{store.storage.amountPerUse} each)
+            {CURRENCY_LABELS.cityCash} <b>{city.cityCash}</b> · Storage {store.storage.capacity} (expanded {store.storage.used}/{store.storage.maxUses} times, +{store.storage.amountPerUse} each)
           </p>
         )}
       </RegionSection>

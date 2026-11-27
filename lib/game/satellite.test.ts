@@ -4,7 +4,7 @@ import { FACTORY_RECIPES, FIRST_REGION_CAPITAL_LEVEL, STORAGE, THEMED_REGIONS } 
 import { collectFactoryJob, settle, startFactoryJob, storageUsed } from "./engine"
 import { checkSatelliteCreation, createSatelliteCity, transferItems } from "./satellite"
 import { BASE_TIME, freshCity } from "./test-utils"
-import { themedOutputs } from "./themes"
+import { themedOutputs, themedRegionById } from "./themes"
 import type { CityState } from "./types"
 
 const theme = THEMED_REGIONS[0]
@@ -61,9 +61,16 @@ describe("createSatelliteCity", () => {
   })
 })
 
+describe("retired tech region", () => {
+  it("cannot be founded but still resolves for existing cities", () => {
+    expect(checkSatelliteCreation({ capitalLevel: 60, totalPopulation: 99_000_000, existingThemes: [], themeId: "tech" })).toEqual({ ok: false, error: "unknown_theme" })
+    expect(themedRegionById("tech")?.retired).toBe(true)
+    expect(THEMED_REGIONS.map((r) => r.id)).toEqual(["forest", "desert", "industrial", "tundra", "island"])
+  })
+})
 describe("themed production", () => {
   it("multiplies themed outputs on the satellite only", () => {
-    const sat = createSatelliteCity("sat", "a", theme.id, 12, BASE_TIME)
+    const sat = createSatelliteCity("sat", "a", "industrial", 12, BASE_TIME)
     const main = freshCity("main", BASE_TIME)
     expect(themedOutputs(sat, { metal: 3, wood: 3 })).toEqual({ metal: 6, wood: 3 })
     expect(themedOutputs(main, { metal: 3, wood: 3 })).toEqual({ metal: 3, wood: 3 })

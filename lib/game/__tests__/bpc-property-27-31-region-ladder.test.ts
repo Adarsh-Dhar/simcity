@@ -8,6 +8,7 @@ import { BASE_TIME, arbCityAt, arbStorableId, arbStorableStock, freshCity } from
 import type { InventoryKey } from "../types"
 
 const themeIds = THEMED_REGIONS.map((t) => t.id)
+const regionById = (id: string) => THEMED_REGIONS.find((r) => r.id === id)!
 const arbTheme = fc.constantFrom(...themeIds)
 const arbLevel = fc.integer({ min: 0, max: 100 })
 const arbPop = fc.integer({ min: 0, max: 5_000_000 })
@@ -36,16 +37,16 @@ describe("Region ladder properties", () => {
     // **Validates: Requirements 10.3, 10.4, 10.6**
     fc.assert(
       fc.property(arbTheme, arbLevel, arbPop, (themeId, capitalLevel, totalPopulation) => {
-        const index = themeIds.indexOf(themeId)
+        const isFirst = themeId === "forest"
         const res = checkSatelliteCreation({ capitalLevel, totalPopulation, existingThemes: [], themeId })
-        const expected = index === 0 ? capitalLevel >= FIRST_REGION_CAPITAL_LEVEL : totalPopulation >= THEMED_REGIONS[index].populationMilestone
+        const expected = isFirst ? capitalLevel >= FIRST_REGION_CAPITAL_LEVEL : totalPopulation >= regionById(themeId).populationMilestone
         expect(res.ok).toBe(expected)
         if (!res.ok) {
           expect(res).toMatchObject({ error: "region_locked" })
           if (res.error === "region_locked") {
-            expect(res.unlock.condition).toBe(index === 0 ? "capital_level" : "total_population")
-            expect(res.unlock.required).toBe(index === 0 ? FIRST_REGION_CAPITAL_LEVEL : THEMED_REGIONS[index].populationMilestone)
-            expect(res.unlock.progress).toBe(index === 0 ? capitalLevel : totalPopulation)
+            expect(res.unlock.condition).toBe(isFirst ? "capital_level" : "total_population")
+            expect(res.unlock.required).toBe(isFirst ? FIRST_REGION_CAPITAL_LEVEL : regionById(themeId).populationMilestone)
+            expect(res.unlock.progress).toBe(isFirst ? capitalLevel : totalPopulation)
           }
         }
       }),

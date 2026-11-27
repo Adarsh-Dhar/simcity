@@ -30,7 +30,7 @@ describe("Build_Menu categories (Req 19.1)", () => {
   it("lists every placeable building in exactly one category", () => {
     const granted = BUILDINGS.filter((d) => d.designReward).map((d) => d.id)
     const groups = buildMenuGroups(undefined, granted)
-    for (const def of BUILDINGS.filter((d) => !d.fixed)) {
+    for (const def of BUILDINGS.filter((d) => !d.fixed && !d.retired)) {
       const holders = groups.filter((g) => g.items.some((i) => i.id === def.id))
       expect(holders, def.id).toHaveLength(1)
       expect(holders[0].id).toBe(buildMenuCategoryOf(def))
@@ -85,14 +85,14 @@ describe("speedupButtonState (Req 19.7)", () => {
 })
 
 describe("info panel helpers", () => {
-  it("networkPills returns all nine networks with their state", () => {
+  it("networkPills returns all ten networks with their state", () => {
     const served = {} as Coverage["served"]
     const unserved = {} as Coverage["unserved"]
     for (const k of NET_KINDS) { served[k] = new Set(); unserved[k] = [] }
     served.power.add("h")
     unserved.water.push("h")
     const pills = networkPills({ served, unserved, load: {} }, "h")
-    expect(pills).toHaveLength(9)
+    expect(pills).toHaveLength(10)
     expect(pills.find((p) => p.kind === "power")?.state).toBe("served")
     expect(pills.find((p) => p.kind === "water")?.state).toBe("unserved")
     expect(pills.find((p) => p.kind === "sewage")?.state).toBe("not_needed")

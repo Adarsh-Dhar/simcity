@@ -2,7 +2,7 @@
 
 import { REWARD_TRACK } from "./designChallenges"
 import type { ObjectiveKind } from "./types"
-import { FIRST_REGION_CAPITAL_LEVEL, MAYORS_PASS, MAYORS_PASS_THRESHOLD_BASE, MAYORS_PASS_THRESHOLD_STEP, REGION_POPULATION_MILESTONES, STREETCARS } from "./tuning"
+import { FIRST_REGION_CAPITAL_LEVEL, MAYORS_PASS, REGION_POPULATION_MILESTONES, STREETCARS, VU_TOWER } from "./tuning"
 
 export const GRID = {
   width: 48,
@@ -45,7 +45,7 @@ export type BuildingCategory =
   | "road"
 
 /** Utility / service network kinds that coverage is computed for. */
-export type NetKind = "power" | "water" | "sewage" | "garbage" | "fire" | "police" | "clinic" | "school" | "transport"
+export type NetKind = "power" | "water" | "sewage" | "garbage" | "fire" | "police" | "clinic" | "school" | "transport" | "control"
 
 export interface UtilityNeeds {
   /** Units of power demanded (1 unit ≈ 1 household). */
@@ -76,6 +76,10 @@ export interface BuildingDef {
   cost: Cost
   buildSeconds: number // 0 = instant (roads)
   unlockLevel: number
+  /** Population needed before the building can be placed (Vu Tower, gap-closure Req 7.3). */
+  unlockPopulation?: number
+  /** True for a definition kept so saves still load; it is not offered for new placement. */
+  retired?: boolean
   // resource production (resource category)
   produces?: { resource: Exclude<ResourceId, "coins">; perHour: number; bufferSize: number }
   // processing (industry category) — autoRun factories keep working unattended
@@ -106,6 +110,8 @@ export interface BuildingDef {
   fixed?: boolean
   /** Design_Challenge reward (deco_* / bp_*): listed in the Build_Menu only once granted (Req 14.9). */
   designReward?: boolean
+  /** Future District only (gap-closure Req 8.5): placement is rejected outside a Future_District. */
+  futureOnly?: boolean
 }
 
 // ---- Worship categories (buildit-parity-completion Req 11.2) ----
@@ -133,7 +139,14 @@ function sb(
   bonusType: SpecializationBonusType,
   bonusValue: number,
   radius: number,
-  extra: { trafficReduction?: number; worshipCategory?: WorshipCategoryId; icon?: string } = {},
+  extra: {
+    trafficReduction?: number
+    worshipCategory?: WorshipCategoryId
+    icon?: string
+    nativeRegion?: string
+    maxLevel?: number
+    retired?: boolean
+  } = {},
 ): { spec: SpecializationId; def: SpecializationBuildingDef } {
   return { spec, def: { id, name, unlockLevel, cost, buildSeconds, bonusType, bonusValue, radius, ...extra } }
 }
@@ -177,13 +190,19 @@ const EXTRA_SPEC_ROWS = [
     sb("worship", `spec_${c.id}_shrine`, `${c.name} Shrine`, 6 + i, 1500 + i * 200, 600, "happiness", 2 + (i % 3), 8, { worshipCategory: c.id, icon: wc(c.id) }),
     sb("worship", `spec_${c.id}_temple`, `Grand ${c.name}`, 12 + i, 6000 + i * 500, 2400, "happiness", 5 + (i % 3), 13, { worshipCategory: c.id, icon: wc(c.id) }),
   ]),
-  // hot spots: income (taxMultiplier), happiness or population capacity
-  sb("hot_spots", "spec_food_court", "Food Court", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍜" }),
-  sb("hot_spots", "spec_night_market", "Night Market", 14, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏮" }),
-  sb("hot_spots", "spec_beach_club", "Beach Club", 13, 4500, 1800, "happiness", 4, 11, { icon: "🏖️" }),
-  sb("hot_spots", "spec_rooftop_lounge", "Rooftop Lounge", 17, 8000, 3000, "happiness", 6, 13, { icon: "🍸" }),
-  sb("hot_spots", "spec_tech_hub", "Tech Hub", 19, 12000, 4500, "populationCapacity", 300, 0, { icon: "💡" }),
-  sb("hot_spots", "spec_skyline_lofts", "Skyline Lofts", 21, 18000, 6000, "populationCapacity", 450, 0, { icon: "🏙️" }),
+  // hot spots: one per THEMED_REGIONS ladder entry (gap-closure Req 10.4, 10.5). `level` bonus scales via hotSpotBonusFactor.
+  sb("hot_spots", "spec_hot_forest_cafe", "Canopy Cafe", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍃", nativeRegion: "forest", maxLevel: 5 }),
+  sb("hot_spots", "spec_hot_desert_bazaar", "Mesa Bazaar", 13, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏜️", nativeRegion: "desert", maxLevel: 5 }),
+  sb("hot_spots", "spec_hot_industrial_pier", "Harbor Pier Market", 16, 8000, 3000, "happiness", 5, 12, { icon: "⚓", nativeRegion: "industrial", maxLevel: 5 }),
+  sb("hot_spots", "spec_hot_tundra_lodge", "Aurora Lodge", 19, 12000, 4500, "happiness", 7, 13, { icon: "🏔️", nativeRegion: "tundra", maxLevel: 5 }),
+  sb("hot_spots", "spec_hot_island_resort", "Lagoon Resort", 22, 18000, 6000, "populationCapacity", 450, 0, { icon: "🌴", nativeRegion: "island", maxLevel: 5 }),
+  // retired (Req 10.14): kept so saves still load and keep working; not offered for new placement.
+  sb("hot_spots", "spec_food_court", "Food Court", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍜", retired: true }),
+  sb("hot_spots", "spec_night_market", "Night Market", 14, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏮", retired: true }),
+  sb("hot_spots", "spec_beach_club", "Beach Club", 13, 4500, 1800, "happiness", 4, 11, { icon: "🏖️", retired: true }),
+  sb("hot_spots", "spec_rooftop_lounge", "Rooftop Lounge", 17, 8000, 3000, "happiness", 6, 13, { icon: "🍸", retired: true }),
+  sb("hot_spots", "spec_tech_hub", "Tech Hub", 19, 12000, 4500, "populationCapacity", 300, 0, { icon: "💡", retired: true }),
+  sb("hot_spots", "spec_skyline_lofts", "Skyline Lofts", 21, 18000, 6000, "populationCapacity", 450, 0, { icon: "🏙️", retired: true }),
 ] as const
 
 const EXTRA_SPEC_BUILDINGS: readonly BuildingDef[] = EXTRA_SPEC_ROWS.map(({ def }) => ({
@@ -195,6 +214,7 @@ const EXTRA_SPEC_BUILDINGS: readonly BuildingDef[] = EXTRA_SPEC_ROWS.map(({ def 
   cost: { coins: def.cost },
   buildSeconds: def.buildSeconds,
   unlockLevel: def.unlockLevel,
+  ...(def.retired ? { retired: true } : {}),
 }))
 
 /** Footprint, cost and happiness radius for each Design_Challenge reward building. */
@@ -935,6 +955,17 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 0,
     unlockLevel: 8,
   },
+  // Rail line piece (gap-closure Req 5.2): connects Train Stations into a Rail_Line.
+  {
+    id: "train_track",
+    name: "Train Track",
+    category: "service",
+    width: 2,
+    height: 2,
+    cost: { coins: 100 },
+    buildSeconds: 0,
+    unlockLevel: 12,
+  },
   {
     id: "train_station",
     name: "Train Station",
@@ -1103,6 +1134,90 @@ export const BUILDINGS: readonly BuildingDef[] = [
     jobs: 8,
     provides: { power: 8, water: 8, range: 12 },
   },
+  // Vu Tower (gap-closure Req 7.3): one per city, gated by population (see VU_TOWER).
+  {
+    id: "vu_tower",
+    name: "Vu Tower",
+    category: "service",
+    width: 3,
+    height: 3,
+    cost: { coins: VU_TOWER.cost },
+    buildSeconds: 7200,
+    unlockLevel: 1,
+    unlockPopulation: VU_TOWER.unlockPopulation,
+    jobs: 20,
+  },
+  // Meteorology Center (gap-closure Req 13.5): permits changing the time of day (unsourced placeholder numbers).
+  {
+    id: "meteorology_center",
+    name: "Meteorology Center",
+    category: "service",
+    width: 3,
+    height: 3,
+    cost: { coins: 6000 },
+    buildSeconds: 1800,
+    unlockLevel: 12,
+    jobs: 10,
+  },
+  // ---- Future District (gap-closure Req 8): all future-only, unlocked at Capital level 30 ----
+  { id: "neo_exchange", name: "Neo Exchange", category: "service", width: 4, height: 4, cost: { coins: 25000 }, buildSeconds: 3600, unlockLevel: 30, futureOnly: true, jobs: 12 },
+  { id: "neo_vault", name: "Neo Vault", category: "storage", width: 4, height: 4, cost: { coins: 18000 }, buildSeconds: 2400, unlockLevel: 30, futureOnly: true, storageCapacity: 200 },
+  { id: "neo_bank", name: "Neo Bank", category: "service", width: 4, height: 2, cost: { coins: 30000 }, buildSeconds: 3000, unlockLevel: 30, futureOnly: true, taxBonus: 0.05, jobs: 10 },
+  { id: "courier_drone", name: "Courier Drone", category: "service", width: 2, height: 2, cost: { coins: 8000 }, buildSeconds: 900, unlockLevel: 30, futureOnly: true, jobs: 2 },
+  {
+    id: "control_hub",
+    name: "Control Hub",
+    category: "service",
+    width: 4,
+    height: 4,
+    cost: { coins: 20000 },
+    buildSeconds: 2400,
+    unlockLevel: 30,
+    futureOnly: true,
+    service: { kind: "control", radius: 20, capacity: 60 },
+    needs: { power: 2 },
+    jobs: 8,
+  },
+  ...(
+    [
+      ["omega_pod", "Omega Pod", 2, 2, 12000, 600, 6],
+      ["omega_loft", "Omega Loft", 4, 2, 30000, 1800, 14],
+      ["omega_spire", "Omega Spire", 4, 4, 80000, 3600, 30],
+    ] as const
+  ).map(
+    ([id, name, width, height, coins, buildSeconds, need]): BuildingDef => ({
+      id,
+      name,
+      category: "housing",
+      width,
+      height,
+      cost: { coins },
+      buildSeconds,
+      unlockLevel: 30,
+      futureOnly: true,
+      needs: { power: need, water: need },
+    }),
+  ),
+  ...(
+    [
+      ["omega_alloy_factory", "Omega Alloy Factory", 30, 12000],
+      ["omega_crystal_factory", "Omega Crystal Factory", 31, 15000],
+    ] as const
+  ).map(
+    ([id, name, unlockLevel, coins]): BuildingDef => ({
+      id,
+      name,
+      category: "industry",
+      width: 4,
+      height: 4,
+      cost: { coins },
+      buildSeconds: 60 + unlockLevel * 10,
+      unlockLevel,
+      futureOnly: true,
+      jobs: 4,
+    }),
+  ),
+  { id: "omega_workshop", name: "Omega Workshop", category: "commercial", width: 2, height: 2, cost: { coins: 14000 }, buildSeconds: 900, unlockLevel: 30, futureOnly: true, jobs: 4 },
   // ---- parks ----
   {
     id: "park",
@@ -1136,6 +1251,37 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 480,
     unlockLevel: 5,
     service: { kind: "plaza", radius: 10 },
+  },
+  // Water features (gap-closure Req 15.6): decorative, rendered by components/water-models.tsx.
+  {
+    id: "water",
+    name: "Pond",
+    category: "park",
+    width: 4,
+    height: 4,
+    cost: { coins: 600 },
+    buildSeconds: 120,
+    unlockLevel: 3,
+  },
+  {
+    id: "canal",
+    name: "Canal",
+    category: "park",
+    width: 6,
+    height: 2,
+    cost: { coins: 400 },
+    buildSeconds: 90,
+    unlockLevel: 4,
+  },
+  {
+    id: "bridge",
+    name: "Bridge",
+    category: "park",
+    width: 4,
+    height: 2,
+    cost: { coins: 700, planks: 10 },
+    buildSeconds: 150,
+    unlockLevel: 4,
   },
   {
     id: "sports_field",
@@ -1195,6 +1341,10 @@ export const HOUSING_CAPACITY: Record<string, number> = {
   townhouse: 16,
   apartment_block: 40,
   highrise: 90,
+  // Omega residences (gap-closure Req 8.10)
+  omega_pod: 60,
+  omega_loft: 140,
+  omega_spire: 320,
 }
 
 export const BUILDING_BY_ID: ReadonlyMap<string, BuildingDef> = new Map(
@@ -1291,7 +1441,10 @@ export const HOUR_MS = 60 * 60 * 1000
 // ---- ids ----
 
 /** Raw materials produced by Raw_Factories. */
-export type MaterialId = BaseMaterialId | NewMaterialId
+export type MaterialId = BaseMaterialId | NewMaterialId | OmegaMaterialId
+/** Omega raw materials (gap-closure Req 8.9); each has one future-only Raw_Factory. */
+export const OMEGA_MATERIAL_IDS = ["omega_alloy", "omega_crystal"] as const
+type OmegaMaterialId = (typeof OMEGA_MATERIAL_IDS)[number]
 type BaseMaterialId = "metal" | "wood" | "plastic" | "seeds" | "minerals" | "chemicals"
 /** Raw materials added by buildit-parity-completion Req 18 (each has one Raw_Factory). */
 export const NEW_MATERIAL_IDS = [
@@ -1317,10 +1470,14 @@ export const MATERIAL_IDS: readonly MaterialId[] = [
   "minerals",
   "chemicals",
   ...NEW_MATERIAL_IDS,
+  ...OMEGA_MATERIAL_IDS,
 ] as const
 
 /** Crafted items produced by Commercial_Buildings (construction + consumer goods). */
-export type ItemId = BaseItemId | NewItemId
+export type ItemId = BaseItemId | NewItemId | OmegaItemId
+/** Omega crafted items (gap-closure Req 8.9), made at the future-only Omega Workshop. */
+export const OMEGA_ITEM_IDS = ["omega_cell", "omega_core"] as const
+type OmegaItemId = (typeof OMEGA_ITEM_IDS)[number]
 /** Products added by buildit-parity-completion Req 18. */
 export const NEW_ITEM_IDS = [
   "pottery",
@@ -1388,6 +1545,7 @@ export const ITEM_IDS: readonly ItemId[] = [
   "sofa",
   "furniture_set",
   ...NEW_ITEM_IDS,
+  ...OMEGA_ITEM_IDS,
 ] as const
 
 export const SPECIAL_ITEM_ID_LIST = [
@@ -1422,6 +1580,10 @@ export const SPECIAL_ITEM_ID_LIST = [
   "tide_pearl",
   "city_banner",
   "atlas_page",
+  // Vu Tower disaster items (gap-closure Req 7.2)
+  "vu_circuit",
+  "vu_coil",
+  "vu_lens",
 ] as const
 export type SpecialItemId = (typeof SPECIAL_ITEM_ID_LIST)[number]
 export const SPECIAL_ITEM_IDS: readonly SpecialItemId[] = SPECIAL_ITEM_ID_LIST
@@ -1436,6 +1598,7 @@ export type ServiceNetworkId =
   | "health"
   | "education"
   | "transport"
+  | "control"
 export const SERVICE_NETWORK_IDS: readonly ServiceNetworkId[] = [
   "power",
   "water",
@@ -1446,6 +1609,7 @@ export const SERVICE_NETWORK_IDS: readonly ServiceNetworkId[] = [
   "health",
   "education",
   "transport",
+  "control",
 ] as const
 
 export type SpecializationId =
@@ -1484,6 +1648,8 @@ export const CURRENCY = {
   startingCityCash: 25,
 } as const
 
+/** Player-facing currency names. Internal ids (`cityCash`) are unchanged. */
+export const CURRENCY_LABELS = { simoleons: "Simoleons", cityCash: "SimCash" } as const
 export const MAX_LEVEL = 60
 
 /** XP awards (non-negative integers). */
@@ -1684,6 +1850,9 @@ export const FACTORY_RECIPES: Record<string, FactoryDef> = {
   mineral_factory: rawFactory("mineral_factory", "Mineral Factory", "minerals", 6),
   chemical_factory: rawFactory("chemical_factory", "Chemical Factory", "chemicals", 9),
   ...Object.fromEntries(NEW_FACTORY_ROWS.map(([id, name, output, unlock]) => [id, rawFactory(id, name, output, unlock)])),
+  // Omega raw factories (gap-closure Req 8.9), future-only
+  omega_alloy_factory: rawFactory("omega_alloy_factory", "Omega Alloy Factory", "omega_alloy", 30),
+  omega_crystal_factory: rawFactory("omega_crystal_factory", "Omega Crystal Factory", "omega_crystal", 31),
 }
 
 // ---- commercial crafting ----
@@ -1771,6 +1940,16 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
         durationSeconds: 1800,
         unlockLevel: 17,
       },
+    ],
+  },
+  // ---- Omega goods (gap-closure Req 8.9), future-only ----
+  omega_workshop: {
+    buildingId: "omega_workshop",
+    name: "Omega Workshop",
+    slots: 3,
+    recipes: [
+      { id: "craft_omega_cell", inputs: { omega_alloy: 2, circuit: 1 }, output: "omega_cell", outputQty: 1, durationSeconds: 600, unlockLevel: 30 },
+      { id: "craft_omega_core", inputs: { omega_crystal: 2, omega_cell: 1 }, output: "omega_core", outputQty: 1, durationSeconds: 1200, unlockLevel: 31 },
     ],
   },
   // ---- catalogue growth (Req 18) ----
@@ -1870,6 +2049,9 @@ export const ITEM_SALE_PRICES: Record<ItemId, number> = {
   fertilizer: 24,
   flower_pot: 40,
   drill: 120,
+  // Omega goods (gap-closure Req 8.9)
+  omega_cell: 160,
+  omega_core: 320,
 }
 
 /** Reference trade prices for materials and items (price band center). */
@@ -1892,6 +2074,8 @@ export const TRADE_REFERENCE_PRICES: Record<MaterialId | ItemId, number> = {
   silica: 9,
   fiber: 7,
   dye: 13,
+  omega_alloy: 20,
+  omega_crystal: 24,
   ...ITEM_SALE_PRICES,
 }
 
@@ -2016,6 +2200,15 @@ export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
       { id: "train_station", name: "Train Station", cost: 3000, unlockLevel: 12, maintenancePerHour: 25, capacity: 150, range: 22, buildSeconds: 1200 },
     ],
   },
+  // Control Grid (gap-closure Req 8.11): future-only network that powers Courier Drones.
+  control: {
+    id: "control",
+    name: "Control Grid",
+    demandPerResident: 0,
+    buildings: [
+      { id: "control_hub", name: "Control Hub", cost: 20000, unlockLevel: 30, maintenancePerHour: 40, capacity: 60, range: 20, buildSeconds: 2400 },
+    ],
+  },
 }
 
 /** Penalties while a zone is unserved by a network (Req 12.4). Power and water are handled by occupancy and abandonment. */
@@ -2031,15 +2224,24 @@ export const SERVICE_PENALTIES: Partial<Record<ServiceNetworkId, { taxMultiplier
 
 /** The eight Essential_Services (Req 12.1), mapped to the coverage net each is computed on. */
 export const ESSENTIAL_SERVICES = [
-  { id: "power", net: "power" },
-  { id: "water", net: "water" },
-  { id: "sewage", net: "sewage" },
-  { id: "garbage", net: "garbage" },
-  { id: "fire", net: "fire" },
-  { id: "police", net: "police" },
-  { id: "health", net: "clinic" },
-  { id: "education", net: "school" },
-] as const satisfies readonly { id: ServiceNetworkId; net: NetKind }[]
+  { id: "power", net: "power", group: "basic" },
+  { id: "water", net: "water", group: "basic" },
+  { id: "sewage", net: "sewage", group: "basic" },
+  { id: "garbage", net: "garbage", group: "basic" },
+  { id: "fire", net: "fire", group: "emergency" },
+  { id: "police", net: "police", group: "emergency" },
+  { id: "health", net: "clinic", group: "emergency" },
+  { id: "education", net: "school", group: "specialization" },
+] as const satisfies readonly { id: ServiceNetworkId; net: NetKind; group: EssentialServiceGroup }[]
+
+/** Menu grouping for Essential_Services (Req 11.1-11.7). */
+export type EssentialServiceGroup = "basic" | "emergency" | "specialization"
+
+export const ESSENTIAL_SERVICE_GROUPS: readonly { id: EssentialServiceGroup; label: string }[] = [
+  { id: "basic", label: "Basic" },
+  { id: "emergency", label: "Emergency" },
+  { id: "specialization", label: "Specialization" },
+]
 
 export type EssentialServiceId = (typeof ESSENTIAL_SERVICES)[number]["id"]
 
@@ -2063,6 +2265,12 @@ export interface SpecializationBuildingDef {
   worshipCategory?: WorshipCategoryId
   /** Optional original icon (Worship and Hot_Spots). */
   icon?: string
+  /** Hot_Spots only: the Themed_Region whose Regional_Currency upgrades it. */
+  nativeRegion?: string
+  /** Hot_Spots only: highest upgrade level. */
+  maxLevel?: number
+  /** Kept so saves still load; not offered for new placement. */
+  retired?: boolean
 }
 
 export interface SpecializationDef {
@@ -2146,7 +2354,7 @@ export const SPECIALIZATIONS: Record<SpecializationId, SpecializationDef> = {
   hot_spots: {
     id: "hot_spots",
     name: "Hot Spots",
-    unlockPopulation: 4000,
+    unlockPopulation: 1000,
     buildings: extraSpecBuildings("hot_spots"),
   },
 }
@@ -2218,6 +2426,8 @@ export const UTILITY_ABANDONMENT_DELAY_SECONDS = ABANDONMENT.gracePeriodSeconds
 export const TRAFFIC = {
   loadPerResident: 0.1,
   loadPerCommercialActivity: 2,
+  /** Parts each zone's trip is split into when routed; later parts avoid loaded segments (M10). */
+  assignmentChunks: 2,
 } as const
 
 /** Route-based Vehicle simulation tuning (Req 19). */
@@ -2312,6 +2522,9 @@ const SPECIAL_ITEM_LIST: readonly SpecialItemDef[] = [
   { id: "tide_pearl", name: "Tide Pearl", maxHeld: 99, sources: ["keyed_reward", "store"], unlockLevel: 9, category: "collectible", description: "A pearl from the far isles." },
   { id: "city_banner", name: "City Banner", maxHeld: 99, sources: ["mayors_pass", "store"], unlockLevel: 3, category: "collectible", description: "Flies over your city hall." },
   { id: "atlas_page", name: "Atlas Page", maxHeld: 99, sources: ["achievement", "keyed_reward"], unlockLevel: 12, category: "collectible", description: "A page from a travelling atlas." },
+  { id: "vu_circuit", name: "Vu Circuit", maxHeld: 99, sources: ["keyed_reward"], unlockLevel: 1, category: "tool", description: "Powers the Vu Tower's basic disasters." },
+  { id: "vu_coil", name: "Vu Coil", maxHeld: 99, sources: ["keyed_reward"], unlockLevel: 1, category: "tool", description: "Charges the Vu Tower's stronger disasters." },
+  { id: "vu_lens", name: "Vu Lens", maxHeld: 99, sources: ["keyed_reward"], unlockLevel: 1, category: "tool", description: "Focuses the Vu Tower's most severe disasters." },
 ]
 
 export const SPECIAL_ITEMS: Record<SpecialItemId, SpecialItemDef> = Object.fromEntries(
@@ -2346,6 +2559,7 @@ export const KEYED_REWARD_TABLES: Record<KeyTierId, readonly KeyedRewardDef[]> =
     { id: "golden_lucky", weight: 3, specialItems: { lucky_coin: 2 } },
     { id: "golden_hammer", weight: 3, specialItems: { builders_hammer: 1 } },
     { id: "golden_storage", weight: 1, specialItems: { storage_expansion: 1 } },
+    { id: "golden_vu_circuit", weight: 2, specialItems: { vu_circuit: 1 } },
   ],
   platinum_key: [
     { id: "platinum_coins", weight: 4, simoleons: 10_000 },
@@ -2353,6 +2567,8 @@ export const KEYED_REWARD_TABLES: Record<KeyTierId, readonly KeyedRewardDef[]> =
     { id: "platinum_storage", weight: 2, specialItems: { storage_expansion: 2 } },
     { id: "platinum_land", weight: 1, specialItems: { land_expansion: 1 } },
     { id: "platinum_monument", weight: 2, specialItems: { monument_chip: 1 } },
+    { id: "platinum_vu_coil", weight: 2, specialItems: { vu_coil: 1 } },
+    { id: "platinum_vu_lens", weight: 1, specialItems: { vu_lens: 1 } },
   ],
 }
 
@@ -2375,45 +2591,119 @@ export interface PassReward {
 
 export { MAYORS_PASS }
 
-/** Cumulative points needed to reach tier i (1-based); strictly increasing (Req 15.2). */
-export const MAYORS_PASS_THRESHOLDS: readonly number[] = Array.from({ length: MAYORS_PASS.tiers }, (_, i) => {
-  const t = i + 1
-  return MAYORS_PASS_THRESHOLD_BASE * t + MAYORS_PASS_THRESHOLD_STEP * t * (t - 1)
-})
+/** Cumulative points needed to reach tier i (1-based); explicit and strictly increasing (Req 15.2, gap-closure 12.8). */
+export const MAYORS_PASS_THRESHOLDS: readonly number[] = [
+  100, 220, 360, 520, 700,
+  900, 1120, 1360, 1620, 1900,
+  2200, 2520, 2860, 3220, 3600,
+  4000, 4420, 4860, 5320, 5800,
+  6300, 6820, 7360, 7920, 8500,
+  9100, 9720, 10360, 11020, 11700,
+]
 
-function passReward(track: PassTrackId, tier: number): PassReward {
-  const mult = track === "free" ? 1 : track === "premium" ? 2 : 4
-  // Special milestone rewards on fixed tiers.
-  if (tier === 30) {
-    return track === "free"
-      ? { seasonalBuilding: "season_fountain" }
-      : track === "premium"
-        ? { seasonalBuilding: "season_clock_tower", decoration: "season_banner_arch" }
-        : { seasonalBuilding: "season_grand_gazebo", decoration: "season_gilded_statue" }
-  }
-  switch (tier % 5) {
-    case 0:
-      return { specialItems: track === "premium_plus" ? { platinum_key: 1 } : { golden_key: 1 } }
-    case 1:
-      return { simoleons: 500 * mult * tier }
-    case 2:
-      return { materials: { metal: 5 * mult, wood: 5 * mult } }
-    case 3:
-      return { cityCash: track === "free" ? 1 : mult }
-    default:
-      return { specialItems: tier % 2 === 0 ? { storage_expansion: 1 } : { trade_voucher: mult } }
-  }
-}
-
+/** Explicit per-tier, per-track rewards; index 0 is tier 1 (gap-closure 12.9). */
 export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
-  free: Array.from({ length: MAYORS_PASS.tiers }, (_, i) => passReward("free", i + 1)),
-  premium: Array.from({ length: MAYORS_PASS.tiers }, (_, i) => passReward("premium", i + 1)),
-  premium_plus: Array.from({ length: MAYORS_PASS.tiers }, (_, i) => passReward("premium_plus", i + 1)),
+  free: [
+    { simoleons: 500 }, // 1
+    { materials: { metal: 5, wood: 5 } }, // 2
+    { cityCash: 1 }, // 3
+    { specialItems: { storage_expansion: 1 } }, // 4
+    { specialItems: { golden_key: 1 } }, // 5
+    { simoleons: 3000 }, // 6
+    { materials: { metal: 5, wood: 5 } }, // 7
+    { cityCash: 1 }, // 8
+    { specialItems: { trade_voucher: 1 } }, // 9
+    { specialItems: { golden_key: 1 } }, // 10
+    { simoleons: 5500 }, // 11
+    { materials: { metal: 5, wood: 5 } }, // 12
+    { cityCash: 1 }, // 13
+    { specialItems: { storage_expansion: 1 } }, // 14
+    { specialItems: { golden_key: 1 } }, // 15
+    { simoleons: 8000 }, // 16
+    { materials: { metal: 5, wood: 5 } }, // 17
+    { cityCash: 1 }, // 18
+    { specialItems: { trade_voucher: 1 } }, // 19
+    { specialItems: { golden_key: 1 } }, // 20
+    { simoleons: 10500 }, // 21
+    { materials: { metal: 5, wood: 5 } }, // 22
+    { cityCash: 1 }, // 23
+    { specialItems: { storage_expansion: 1 } }, // 24
+    { specialItems: { golden_key: 1 } }, // 25
+    { simoleons: 13000 }, // 26
+    { materials: { metal: 5, wood: 5 } }, // 27
+    { cityCash: 1 }, // 28
+    { specialItems: { trade_voucher: 1 } }, // 29
+    { seasonalBuilding: "season_fountain" }, // 30
+  ],
+  premium: [
+    { simoleons: 1000 }, // 1
+    { materials: { metal: 10, wood: 10 } }, // 2
+    { cityCash: 2 }, // 3
+    { specialItems: { storage_expansion: 1 } }, // 4
+    { specialItems: { golden_key: 1 } }, // 5
+    { simoleons: 6000 }, // 6
+    { materials: { metal: 10, wood: 10 } }, // 7
+    { cityCash: 2 }, // 8
+    { specialItems: { trade_voucher: 2 } }, // 9
+    { specialItems: { golden_key: 1 } }, // 10
+    { simoleons: 11000 }, // 11
+    { materials: { metal: 10, wood: 10 } }, // 12
+    { cityCash: 2 }, // 13
+    { specialItems: { storage_expansion: 1 } }, // 14
+    { specialItems: { golden_key: 1 } }, // 15
+    { simoleons: 16000 }, // 16
+    { materials: { metal: 10, wood: 10 } }, // 17
+    { cityCash: 2 }, // 18
+    { specialItems: { trade_voucher: 2 } }, // 19
+    { specialItems: { golden_key: 1 } }, // 20
+    { simoleons: 21000 }, // 21
+    { materials: { metal: 10, wood: 10 } }, // 22
+    { cityCash: 2 }, // 23
+    { specialItems: { storage_expansion: 1 } }, // 24
+    { specialItems: { golden_key: 1 } }, // 25
+    { simoleons: 26000 }, // 26
+    { materials: { metal: 10, wood: 10 } }, // 27
+    { cityCash: 2 }, // 28
+    { specialItems: { trade_voucher: 2 } }, // 29
+    { seasonalBuilding: "season_clock_tower", decoration: "season_banner_arch" }, // 30
+  ],
+  premium_plus: [
+    { simoleons: 2000 }, // 1
+    { materials: { metal: 20, wood: 20 } }, // 2
+    { cityCash: 4 }, // 3
+    { specialItems: { storage_expansion: 1 } }, // 4
+    { specialItems: { platinum_key: 1 } }, // 5
+    { simoleons: 12000 }, // 6
+    { materials: { metal: 20, wood: 20 } }, // 7
+    { cityCash: 4 }, // 8
+    { specialItems: { trade_voucher: 4 } }, // 9
+    { specialItems: { platinum_key: 1 } }, // 10
+    { simoleons: 22000 }, // 11
+    { materials: { metal: 20, wood: 20 } }, // 12
+    { cityCash: 4 }, // 13
+    { specialItems: { storage_expansion: 1 } }, // 14
+    { specialItems: { platinum_key: 1 } }, // 15
+    { simoleons: 32000 }, // 16
+    { materials: { metal: 20, wood: 20 } }, // 17
+    { cityCash: 4 }, // 18
+    { specialItems: { trade_voucher: 4 } }, // 19
+    { specialItems: { platinum_key: 1 } }, // 20
+    { simoleons: 42000 }, // 21
+    { materials: { metal: 20, wood: 20 } }, // 22
+    { cityCash: 4 }, // 23
+    { specialItems: { storage_expansion: 1 } }, // 24
+    { specialItems: { platinum_key: 1 } }, // 25
+    { simoleons: 52000 }, // 26
+    { materials: { metal: 20, wood: 20 } }, // 27
+    { cityCash: 4 }, // 28
+    { specialItems: { trade_voucher: 4 } }, // 29
+    { seasonalBuilding: "season_grand_gazebo", decoration: "season_gilded_statue" }, // 30
+  ],
 }
 
 // ---- Premium store (Req 17) ----
 
-export type StoreSection = "keys" | "storage" | "land" | "passes" | "bundles" | "regional"
+export type StoreSection = "keys" | "storage" | "land" | "passes" | "bundles" | "regional" | "architect"
 export type StoreCurrency = "cityCash" | "simoleons" | "regional"
 
 export interface StoreItemDef {
@@ -2869,25 +3159,14 @@ export interface ThemedRegionDef {
    * The first region instead unlocks at Capital_City level 25 (Req 10.3) and has milestone 0.
    */
   populationMilestone: number
+  /** True for a region removed from the founding ladder; existing cities in it still work. */
+  retired?: boolean
 }
 
 /** Capital_City level that unlocks founding in the first Themed_Region (Req 10.3). */
 export { FIRST_REGION_CAPITAL_LEVEL }
 
 export const THEMED_REGIONS: readonly ThemedRegionDef[] = [
-  {
-    id: "industrial",
-    name: "Industrial Coast",
-    theme: "Harbors, smokestacks and heavy industry",
-    outputMultipliers: { metal: 2, minerals: 2, bricks: 2, cement: 2 },
-    mapLayout: { width: 40, height: 40, terrain: "coast", palette: { ground: "#8a8f98", accent: "#c0722c", water: "#3b6f9c" }, props: ["crane", "container_stack", "smokestack"] },
-    materials: [{ id: "slag_iron", name: "Slag Iron" }, { id: "harbor_steel", name: "Harbor Steel" }],
-    factories: [{ id: "coast_foundry", name: "Coast Foundry" }, { id: "dockside_mill", name: "Dockside Mill" }],
-    zones: [{ id: "dockworker_flats", name: "Dockworker Flats" }, { id: "foreman_row", name: "Foreman Row" }],
-    craftingShops: [{ id: "anchor_smithy", name: "Anchor Smithy" }, { id: "rivet_works", name: "Rivet Works" }],
-    regionalCurrency: { id: "coast_rivets", name: "Coast Rivets" },
-    populationMilestone: REGION_POPULATION_MILESTONES.industrial,
-  },
   {
     id: "forest",
     name: "Forest Valley",
@@ -2900,19 +3179,6 @@ export const THEMED_REGIONS: readonly ThemedRegionDef[] = [
     craftingShops: [{ id: "carvers_nook", name: "Carver's Nook" }, { id: "joinery_shed", name: "Joinery Shed" }],
     regionalCurrency: { id: "valley_acorns", name: "Valley Acorns" },
     populationMilestone: REGION_POPULATION_MILESTONES.forest,
-  },
-  {
-    id: "tech",
-    name: "Tech Highlands",
-    theme: "Research campuses and glass towers on high ground",
-    outputMultipliers: { plastic: 2, chemicals: 2, circuit: 2, phone: 2, glass: 2 },
-    mapLayout: { width: 40, height: 40, terrain: "highland", palette: { ground: "#9aa7b4", accent: "#3fb6c9", water: "#5a86b8" }, props: ["antenna", "solar_panel", "glass_tower"] },
-    materials: [{ id: "quartz_wafer", name: "Quartz Wafer" }, { id: "neon_gel", name: "Neon Gel" }],
-    factories: [{ id: "chip_fab", name: "Chip Fab" }, { id: "polymer_lab", name: "Polymer Lab" }],
-    zones: [{ id: "campus_lofts", name: "Campus Lofts" }, { id: "skyline_pods", name: "Skyline Pods" }],
-    craftingShops: [{ id: "gadget_bench", name: "Gadget Bench" }, { id: "circuit_studio", name: "Circuit Studio" }],
-    regionalCurrency: { id: "highland_bits", name: "Highland Bits" },
-    populationMilestone: REGION_POPULATION_MILESTONES.tech,
   },
   {
     id: "desert",
@@ -2928,17 +3194,17 @@ export const THEMED_REGIONS: readonly ThemedRegionDef[] = [
     populationMilestone: REGION_POPULATION_MILESTONES.desert,
   },
   {
-    id: "island",
-    name: "Coral Isles",
-    theme: "Tropical lagoons, resorts and fishing piers",
-    outputMultipliers: { seeds: 2, plastic: 2, vegetables: 2 },
-    mapLayout: { width: 40, height: 40, terrain: "island", palette: { ground: "#e6d9a8", accent: "#e0627a", water: "#2fa7c4" }, props: ["palm_tree", "pier", "beach_hut"] },
-    materials: [{ id: "pearl_shell", name: "Pearl Shell" }, { id: "kelp_fiber", name: "Kelp Fiber" }],
-    factories: [{ id: "cannery", name: "Cannery" }, { id: "kelp_weaver", name: "Kelp Weaver" }],
-    zones: [{ id: "stilt_houses", name: "Stilt Houses" }, { id: "lagoon_bungalows", name: "Lagoon Bungalows" }],
-    craftingShops: [{ id: "shell_jeweler", name: "Shell Jeweler" }, { id: "net_loft", name: "Net Loft" }],
-    regionalCurrency: { id: "isle_pearls", name: "Isle Pearls" },
-    populationMilestone: REGION_POPULATION_MILESTONES.island,
+    id: "industrial",
+    name: "Industrial Coast",
+    theme: "Harbors, smokestacks and heavy industry",
+    outputMultipliers: { metal: 2, minerals: 2, bricks: 2, cement: 2 },
+    mapLayout: { width: 40, height: 40, terrain: "coast", palette: { ground: "#8a8f98", accent: "#c0722c", water: "#3b6f9c" }, props: ["crane", "container_stack", "smokestack"] },
+    materials: [{ id: "slag_iron", name: "Slag Iron" }, { id: "harbor_steel", name: "Harbor Steel" }],
+    factories: [{ id: "coast_foundry", name: "Coast Foundry" }, { id: "dockside_mill", name: "Dockside Mill" }],
+    zones: [{ id: "dockworker_flats", name: "Dockworker Flats" }, { id: "foreman_row", name: "Foreman Row" }],
+    craftingShops: [{ id: "anchor_smithy", name: "Anchor Smithy" }, { id: "rivet_works", name: "Rivet Works" }],
+    regionalCurrency: { id: "coast_rivets", name: "Coast Rivets" },
+    populationMilestone: REGION_POPULATION_MILESTONES.industrial,
   },
   {
     id: "tundra",
@@ -2953,7 +3219,41 @@ export const THEMED_REGIONS: readonly ThemedRegionDef[] = [
     regionalCurrency: { id: "frost_shards", name: "Frost Shards" },
     populationMilestone: REGION_POPULATION_MILESTONES.tundra,
   },
+  {
+    id: "island",
+    name: "Coral Isles",
+    theme: "Tropical lagoons, resorts and fishing piers",
+    outputMultipliers: { seeds: 2, plastic: 2, vegetables: 2 },
+    mapLayout: { width: 40, height: 40, terrain: "island", palette: { ground: "#e6d9a8", accent: "#e0627a", water: "#2fa7c4" }, props: ["palm_tree", "pier", "beach_hut"] },
+    materials: [{ id: "pearl_shell", name: "Pearl Shell" }, { id: "kelp_fiber", name: "Kelp Fiber" }],
+    factories: [{ id: "cannery", name: "Cannery" }, { id: "kelp_weaver", name: "Kelp Weaver" }],
+    zones: [{ id: "stilt_houses", name: "Stilt Houses" }, { id: "lagoon_bungalows", name: "Lagoon Bungalows" }],
+    craftingShops: [{ id: "shell_jeweler", name: "Shell Jeweler" }, { id: "net_loft", name: "Net Loft" }],
+    regionalCurrency: { id: "isle_pearls", name: "Isle Pearls" },
+    populationMilestone: REGION_POPULATION_MILESTONES.island,
+  },
 ] as const
+
+/** Regions that can no longer be founded but still resolve for existing cities (Req 4.10-4.12). */
+export const RETIRED_REGIONS: readonly ThemedRegionDef[] = [
+  {
+    id: "tech",
+    name: "Tech Highlands",
+    theme: "Research campuses and glass towers on high ground",
+    outputMultipliers: { plastic: 2, chemicals: 2, circuit: 2, phone: 2, glass: 2 },
+    mapLayout: { width: 40, height: 40, terrain: "highland", palette: { ground: "#9aa7b4", accent: "#3fb6c9", water: "#5a86b8" }, props: ["antenna", "solar_panel", "glass_tower"] },
+    materials: [{ id: "quartz_wafer", name: "Quartz Wafer" }, { id: "neon_gel", name: "Neon Gel" }],
+    factories: [{ id: "chip_fab", name: "Chip Fab" }, { id: "polymer_lab", name: "Polymer Lab" }],
+    zones: [{ id: "campus_lofts", name: "Campus Lofts" }, { id: "skyline_pods", name: "Skyline Pods" }],
+    craftingShops: [{ id: "gadget_bench", name: "Gadget Bench" }, { id: "circuit_studio", name: "Circuit Studio" }],
+    regionalCurrency: { id: "highland_bits", name: "Highland Bits" },
+    populationMilestone: 40_000,
+    retired: true,
+  },
+] as const
+
+/** Every region definition, ladder and retired. Use for lookups of existing cities and currencies. */
+export const ALL_REGION_DEFS: readonly ThemedRegionDef[] = [...THEMED_REGIONS, ...RETIRED_REGIONS]
 
 // ---- disasters and repair (mayors-network-online Req 28.4-28.12) ----
 
@@ -2987,7 +3287,7 @@ const REGIONAL_GOOD_SPECS: readonly { suffix: string; name: string; price: numbe
   { suffix: "atlas", name: "Atlas Leaf", price: 80, item: "atlas_page", qty: 1 },
 ]
 
-export const REGIONAL_STORE_ITEMS: readonly StoreItemDef[] = THEMED_REGIONS.flatMap((r) =>
+export const REGIONAL_STORE_ITEMS: readonly StoreItemDef[] = ALL_REGION_DEFS.flatMap((r) =>
   REGIONAL_GOOD_SPECS.map((g): StoreItemDef => ({
     id: `${r.id}_${g.suffix}`,
     name: `${r.name} ${g.name}`,

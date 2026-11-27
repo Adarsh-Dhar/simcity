@@ -123,19 +123,19 @@ test.describe("P1 workflows", () => {
     await expect(page.getByText("Simulated").first()).toBeVisible()
     await expect(page.getByTestId("store-item").first()).toBeVisible()
 
-    const cash = async () => Number((await page.locator("p", { hasText: /City Cash\s*\d+\s*·\s*Storage/ }).locator("b").first().innerText()).trim())
+    const cash = async () => Number((await page.locator("p", { hasText: /SimCash\s*\d+\s*·\s*Storage/ }).locator("b").first().innerText()).trim())
     const start = await cash()
     expect(start).toBeGreaterThan(0)
 
-    // Pick an item priced in City Cash that the starting balance covers.
+    // Pick an item priced in SimCash that the starting balance covers.
     const buttons = page.getByTestId("store-item").getByRole("button")
     const texts = await buttons.allInnerTexts()
     const index = texts.findIndex((t) => {
-      const m = /Buy · (\d+) City Cash/.exec(t)
+      const m = /Buy · (\d+) SimCash/.exec(t)
       return !!m && Number(m[1]) > 0 && Number(m[1]) <= start
     })
-    test.skip(index < 0, "No City Cash item is affordable at the starting balance.")
-    const price = Number(/Buy · (\d+) City Cash/.exec(texts[index])![1])
+    test.skip(index < 0, "No SimCash item is affordable at the starting balance.")
+    const price = Number(/Buy · (\d+) SimCash/.exec(texts[index])![1])
     await buttons.nth(index).click()
     await expect(page.getByRole("status").filter({ hasText: /^Bought / })).toBeVisible()
     await expect.poll(cash).toBe(start - price)

@@ -24,7 +24,7 @@ function expectInBounds(city: CityState) {
 }
 
 describe("Property 36: currency bounds", () => {
-  it("Simoleons and City Cash stay integers in [0, cap] across action sequences", () => {
+  it("Simoleons and SimCash stay integers in [0, cap] across action sequences", () => {
     fc.assert(
       fc.property(
         arbCityAt(15),

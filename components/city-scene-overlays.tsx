@@ -372,3 +372,50 @@ export function RoadPreviewOverlay({ preview }: { preview: RoadPreview }) {
     </instancedMesh>
   )
 }
+
+// ---------------------------------------------------------------------------
+// Vu Tower launched-disaster effects (gap-closure Req 7.19)
+const VU_EFFECT_COLORS: Record<string, string> = {
+  vu_blackout: "#6c5ce7",
+  vu_tremor: "#c98a3b",
+  vu_meltdown: "#e0503a",
+}
+
+/** Pure: damaged buildings hit by a Vu disaster, with the disaster type for colouring. */
+export function planVuEffects(buildings: readonly Building[]): { id: string; cx: number; cz: number; w: number; h: number; color: string }[] {
+  const out: { id: string; cx: number; cz: number; w: number; h: number; color: string }[] = []
+  for (const b of buildings) {
+    const disasterId = b.damage?.disasterId
+    if (!disasterId?.startsWith("vu_")) continue
+    const def = BUILDING_BY_ID.get(b.type)
+    if (!def) continue
+    const swap = b.rotation === 1 || b.rotation === 3
+    const w = swap ? def.height : def.width
+    const h = swap ? def.width : def.height
+    const type = disasterId.slice(0, disasterId.lastIndexOf("-"))
+    out.push({ id: b.id, cx: b.x + (w - 1) / 2, cz: b.y + (h - 1) / 2, w, h, color: VU_EFFECT_COLORS[type] ?? "#e0503a" })
+  }
+  return out
+}
+
+/** Static tint and beacon over buildings damaged by a Vu disaster (no motion, so reduced-motion safe). */
+export function VuDisasterEffects({ buildings }: { buildings: readonly Building[] }) {
+  const effects = useMemo(() => planVuEffects(buildings), [buildings])
+  if (effects.length === 0) return null
+  return (
+    <group>
+      {effects.map((e) => (
+        <group key={e.id} position={[worldX(e.cx), 0, worldZ(e.cz)]}>
+          <mesh position={[0, 0.1, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+            <planeGeometry args={[e.w * 1.1, e.h * 1.1]} />
+            <meshBasicMaterial color={e.color} transparent opacity={0.4} depthWrite={false} />
+          </mesh>
+          <mesh position={[0, 1.2, 0]} raycast={() => null}>
+            <cylinderGeometry args={[0.06, 0.06, 2.4, 8]} />
+            <meshBasicMaterial color={e.color} transparent opacity={0.5} depthWrite={false} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  )
+}

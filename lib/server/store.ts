@@ -1,5 +1,5 @@
 import type { PoolClient } from "pg"
-import { REGIONAL_EXCHANGE, SPECIAL_ITEMS, STORAGE_EXPANSION, STORE_ITEMS, THEMED_REGIONS, type KeyTierId, type StoreItemDef } from "../game/config"
+import { REGIONAL_EXCHANGE, SPECIAL_ITEMS, STORAGE_EXPANSION, STORE_ITEMS, ALL_REGION_DEFS, type KeyTierId, type StoreItemDef } from "../game/config"
 import { storageCapacity } from "../game/engine"
 import {
   creditRegionalCurrency as creditRegional,
@@ -179,7 +179,7 @@ export async function getStore(accountId: string, clock: () => number = Date.now
     const now = clock()
     const city = loaded.city.state
     const regions = await Promise.all(
-      THEMED_REGIONS.map(async (r) => ({
+      ALL_REGION_DEFS.map(async (r) => ({
         regionId: r.id,
         currency: r.regionalCurrency.name,
         balance: regionalCurrencyBalance(city, r.id),

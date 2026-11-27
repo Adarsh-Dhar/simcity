@@ -1,4 +1,5 @@
 "use client"
+import { CURRENCY_LABELS } from "@/lib/game/config"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api, type CargoCrateView, type PortResult, type PortViewData } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
@@ -16,7 +17,7 @@ export function portErrorMessage(f: { error: string; message?: string; fields?: 
     const parts = Object.entries(f.fields).map(([id, qty]) => `${qty} more ${itemName(id)}`)
     if (parts.length > 0) return `Missing ${parts.join(", ")}.`
   }
-  if (f.error === "insufficient_funds" && f.fields?.cityCash) return `Skipping needs ${f.fields.cityCash} City Cash.`
+  if (f.error === "insufficient_funds" && f.fields?.cityCash) return `Skipping needs ${f.fields.cityCash} ${CURRENCY_LABELS.cityCash}.`
   if (f.error === "version_conflict") return "The Port changed. It has been refreshed."
   return phaseEErrorMessage(f)
 }
@@ -145,7 +146,7 @@ export default function PortPanel({ onCity }: PortPanelProps) {
               {port.nextArrivalAt !== null && ` Next arrival in ${formatWait(port.nextArrivalAt - now)}.`}
             </p>
             <button className="mn-btn primary" disabled={busy} onClick={() => void run(() => api.skipCargoShipWait(), "A Cargo Ship arrived.")}>
-              Skip the wait{port.skipCost !== null ? ` (${port.skipCost} City Cash)` : ""}
+              Skip the wait{port.skipCost !== null ? ` (${port.skipCost} ${CURRENCY_LABELS.cityCash})` : ""}
             </button>
           </>
         )}

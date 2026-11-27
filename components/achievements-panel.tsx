@@ -1,6 +1,6 @@
 "use client"
 
-import { ACHIEVEMENTS, SPECIAL_ITEMS, type AchievementReward } from "@/lib/game/config"
+import { CURRENCY_LABELS, ACHIEVEMENTS, SPECIAL_ITEMS, type AchievementReward } from "@/lib/game/config"
 import type { CityState } from "@/lib/game/types"
 
 export interface AchievementsPanelProps {
@@ -12,7 +12,7 @@ function rewardText(r: AchievementReward | undefined): string {
   if (!r) return ""
   const parts: string[] = []
   if (r.simoleons) parts.push(`${r.simoleons} §`)
-  if (r.cityCash) parts.push(`${r.cityCash} City Cash`)
+  if (r.cityCash) parts.push(`${r.cityCash} ${CURRENCY_LABELS.cityCash}`)
   if (r.xp) parts.push(`${r.xp} XP`)
   for (const [id, q] of Object.entries(r.specialItems ?? {})) parts.push(`${q} × ${SPECIAL_ITEMS[id as keyof typeof SPECIAL_ITEMS].name}`)
   return parts.join(", ")
