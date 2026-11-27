@@ -2,8 +2,8 @@
 import { describe, it, expect } from "vitest"
 import { createInitialCity } from "../engine"
 import { setTimeOfDay, lightingAt, METEOROLOGY_CENTER_ID } from "../lighting"
-import { FESTIVAL_OF_LIGHTS_ASSIGNMENTS, ASSIGNMENT_TEMPLATES } from "../contest"
-import { FESTIVAL_SHORE_BUILDING, FESTIVAL_CANAL_ITEM, FESTIVAL_LIGHT_BUILDINGS } from "../festival"
+import { FESTIVAL_ASSIGNMENTS, STANDARD_ASSIGNMENTS } from "../contest.catalogue"
+import { FESTIVAL_BUILDINGS, FESTIVAL_MAX_LEVEL } from "../festival"
 import type { Building, CityState } from "../types"
 
 const center = (): Building => ({
@@ -42,14 +42,14 @@ describe("per-city timeOfDay (Req 13.5, 13.7)", () => {
 
 describe("Festival of Lights data (Req 14.8)", () => {
   it("assignments have required fields, unique ids, and do not collide with base templates", () => {
-    expect(FESTIVAL_OF_LIGHTS_ASSIGNMENTS.length).toBeGreaterThan(0)
-    const baseIds = new Set(ASSIGNMENT_TEMPLATES.map((t) => t.id))
+    expect(FESTIVAL_ASSIGNMENTS.length).toBeGreaterThan(0)
+    const baseIds = new Set(STANDARD_ASSIGNMENTS.map((t) => t.id))
     const ids = new Set<string>()
-    for (const t of FESTIVAL_OF_LIGHTS_ASSIGNMENTS) {
+    for (const t of FESTIVAL_ASSIGNMENTS) {
       expect(t.id).toBeTruthy()
       expect(t.name).toBeTruthy()
-      expect(t.baseTarget).toBeGreaterThan(0)
-      expect(t.contestPoints).toBeGreaterThan(0)
+      expect(t.target).toBeGreaterThan(0)
+      expect(t.points).toBeGreaterThan(0)
       expect(t.passPoints).toBeGreaterThan(0)
       expect(baseIds.has(t.id)).toBe(false)
       expect(ids.has(t.id)).toBe(false)
@@ -58,7 +58,7 @@ describe("Festival of Lights data (Req 14.8)", () => {
   })
 
   it("buildings have required fields and unique ids", () => {
-    const defs = [FESTIVAL_SHORE_BUILDING, FESTIVAL_CANAL_ITEM, ...FESTIVAL_LIGHT_BUILDINGS]
+    const defs = FESTIVAL_BUILDINGS
     expect(new Set(defs.map((d) => d.id)).size).toBe(defs.length)
     for (const d of defs) {
       expect(d.name).toBeTruthy()
@@ -67,6 +67,6 @@ describe("Festival of Lights data (Req 14.8)", () => {
       expect(d.buildSeconds).toBeGreaterThan(0)
       expect(d.cost.coins).toBeGreaterThan(0)
     }
-    expect(FESTIVAL_SHORE_BUILDING.maxLevel).toBeGreaterThan(1)
+    expect(FESTIVAL_MAX_LEVEL).toBeGreaterThan(1)
   })
 })

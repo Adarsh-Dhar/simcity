@@ -1,5 +1,6 @@
 // Feature: buildit-parity-gap-closure, Property 36: Time-of-day change requires an active Meteorology Center
 // **Validates: Requirements 13.6**
+// Superseded by buildit-mechanics-parity-rebuild Req 15.3: unlock needs a road-connected center, not an active one.
 import { describe, it, expect } from "vitest"
 import fc from "fast-check"
 import { createInitialCity } from "../engine"
@@ -30,7 +31,7 @@ const spec = fc.record({
 })
 
 describe("Feature: buildit-parity-gap-closure, Property 36: Time-of-day change requires an active Meteorology Center", () => {
-  it("succeeds iff an active, connected meteorology_center exists; rejection leaves the city unchanged", () => {
+  it("succeeds iff a road-connected meteorology_center exists; rejection leaves the city unchanged", () => {
     fc.assert(
       fc.property(
         fc.array(spec, { maxLength: 6 }),
@@ -41,7 +42,7 @@ describe("Feature: buildit-parity-gap-closure, Property 36: Time-of-day change r
           const base = createInitialCity("c1", 0)
           const city = { ...base, buildings: specs.map((s, i) => building(i, s.type, s.status, s.connected)) }
           const snapshot = JSON.parse(JSON.stringify(city))
-          const expected = specs.some((s) => s.type === METEOROLOGY_CENTER_ID && s.status === "active" && s.connected)
+          const expected = specs.some((s) => s.type === METEOROLOGY_CENTER_ID && s.connected)
           const result = setTimeOfDay(city, mode, paused, now)
           expect(result.ok).toBe(expected)
           if (result.ok) {

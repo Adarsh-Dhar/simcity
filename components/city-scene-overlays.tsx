@@ -9,6 +9,7 @@ import { isPlotUnlocked } from "@/lib/game/plots"
 import { visibleComplaints } from "@/lib/game/complaints"
 import type { Building, Complaint, ComplaintType } from "@/lib/game/types"
 import { vehiclePositionAt, type Vehicle } from "@/lib/game/vehicles"
+import { DISASTER_BY_ID } from "@/lib/game/vu.catalogue"
 import {
   FPS_CHECK_INTERVAL_MS,
   INITIAL_GOVERNOR,
@@ -196,13 +197,13 @@ export function heatColor(congestion: number): string {
   return (HEAT_LEVELS.find((l) => c < l.max) ?? HEAT_LEVELS[HEAT_LEVELS.length - 1]).color
 }
 
-interface RoadCentre {
+export interface RoadCentre {
   cx: number
   cz: number
   alongX: boolean
 }
 
-function roadCentres(buildings: readonly Building[]): Map<string, RoadCentre> {
+export function roadCentres(buildings: readonly Building[]): Map<string, RoadCentre> {
   const out = new Map<string, RoadCentre>()
   for (const b of buildings) {
     const def = BUILDING_BY_ID.get(b.type)
@@ -376,9 +377,12 @@ export function RoadPreviewOverlay({ preview }: { preview: RoadPreview }) {
 // ---------------------------------------------------------------------------
 // Vu Tower launched-disaster effects (gap-closure Req 7.19)
 const VU_EFFECT_COLORS: Record<string, string> = {
-  vu_blackout: "#6c5ce7",
-  vu_tremor: "#c98a3b",
-  vu_meltdown: "#e0503a",
+  meteor_strike: "#e0503a",
+  earthquake: "#c98a3b",
+  alien_invasion: "#6c5ce7",
+  tornado: "#8aa0b0",
+  lightning_storm: "#f2d13b",
+  robot: "#4a5a6a",
 }
 
 /** Pure: damaged buildings hit by a Vu disaster, with the disaster type for colouring. */
@@ -386,14 +390,16 @@ export function planVuEffects(buildings: readonly Building[]): { id: string; cx:
   const out: { id: string; cx: number; cz: number; w: number; h: number; color: string }[] = []
   for (const b of buildings) {
     const disasterId = b.damage?.disasterId
-    if (!disasterId?.startsWith("vu_")) continue
+    if (!disasterId) continue
+    const type = disasterId.slice(0, disasterId.lastIndexOf("-"))
+    const spec = DISASTER_BY_ID.get(type)
+    if (!spec) continue
     const def = BUILDING_BY_ID.get(b.type)
     if (!def) continue
     const swap = b.rotation === 1 || b.rotation === 3
     const w = swap ? def.height : def.width
     const h = swap ? def.width : def.height
-    const type = disasterId.slice(0, disasterId.lastIndexOf("-"))
-    out.push({ id: b.id, cx: b.x + (w - 1) / 2, cz: b.y + (h - 1) / 2, w, h, color: VU_EFFECT_COLORS[type] ?? "#e0503a" })
+    out.push({ id: b.id, cx: b.x + (w - 1) / 2, cz: b.y + (h - 1) / 2, w, h, color: VU_EFFECT_COLORS[spec.family] ?? "#e0503a" })
   }
   return out
 }

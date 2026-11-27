@@ -14,6 +14,7 @@ import {
   type StoreLedgerLine,
 } from "../game/store"
 import type { CityState, PlacementError } from "../game/types"
+import { addEligiblePurchasePoints } from "../game/vip"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity, updateCity, type StoredCity } from "./cities"
@@ -217,9 +218,11 @@ export function purchaseItem(input: MutationInput & { itemId: string }): Promise
     const r = purchaseStoreItem(stored.state, item.id, now, input.idempotencyKey)
     if (!r.ok) return placementErrorOutcome(r.error)
     const price = storePrice(item)
+    // Eligible_Purchases award VIP points in the purchase transaction (Req 14.1, 14.2).
+    const vip = addEligiblePurchasePoints(r.state, item.id, now)
     return {
       ok: true,
-      state: r.state,
+      state: vip.city,
       reason: `store_purchase:${item.id}`,
       lines: r.lines,
       storeRows: [{ itemId: item.id, currency: price.resource, amount: price.amount }],

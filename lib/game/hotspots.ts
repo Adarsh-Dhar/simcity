@@ -1,9 +1,10 @@
-// Hot_Spot upgrades (buildit-parity-gap-closure Req 10.8 to 10.13).
+// Hot_Spot upgrades and placement (buildit-mechanics-parity-rebuild Req 16.1 to 16.6).
 // A Hot_Spot is raised one level at a time with the Regional_Currency of its nativeRegion.
 import { duplicateAction, withIdempotencyKey } from "./engine"
+import { HOT_SPOT_PLACEMENT_RULE, HOT_SPOT_UPGRADE_COST_BY_LEVEL, type HotSpotPlacementRule } from "./hotspots.catalogue"
+import { RETIRED_REGION_MAP } from "./regions.catalogue"
 import { specializationFor } from "./specializations"
 import { debitRegionalCurrency } from "./store"
-import { HOT_SPOT_UPGRADE_COSTS } from "./tuning"
 import type { ActionResult, CityState, PlacementError } from "./types"
 
 function fail(code: PlacementError["code"], message: string): ActionResult {
@@ -12,10 +13,39 @@ function fail(code: PlacementError["code"], message: string): ActionResult {
 
 /** Regional_Currency cost to raise a Hot_Spot from `level` to `level + 1`; the last entry holds past the table. */
 export function hotSpotUpgradeCost(level: number): number {
-  const i = Math.min(Math.max(1, Math.floor(level)), HOT_SPOT_UPGRADE_COSTS.length) - 1
-  return HOT_SPOT_UPGRADE_COSTS[i]
+  const i = Math.min(Math.max(1, Math.floor(level)), HOT_SPOT_UPGRADE_COST_BY_LEVEL.length) - 1
+  return HOT_SPOT_UPGRADE_COST_BY_LEVEL[i]
 }
 
+/** Maps a legacy region id (`forest`) and an Official_Region id (`green_valley`) to one comparable id. */
+function canonicalRegionId(id: string): string {
+  return RETIRED_REGION_MAP[id] ?? id
+}
+
+/**
+ * Pure placement predicate (Req 16.2). `regionId` is the Region the Hot_Spot is placed in; `undefined` means the
+ * Capital City. Non-Hot_Spot types are always allowed. Under the sourced `any_region` rule every placement is
+ * allowed; under `native_only` only the native region and nothing else is.
+ */
+export function hotSpotPlacementAllowed(
+  buildingType: string,
+  regionId: string | undefined,
+  rule: HotSpotPlacementRule = HOT_SPOT_PLACEMENT_RULE,
+): boolean {
+  const found = specializationFor(buildingType)
+  if (!found || found.spec.id !== "hot_spots") return true
+  if (rule === "any_region") return true
+  const native = found.def.nativeRegion
+  if (!native || regionId === undefined) return false
+  return canonicalRegionId(regionId) === canonicalRegionId(native)
+}
+
+/** Error text for a rejected Hot_Spot placement (Req 16.3). */
+export function hotSpotPlacementError(): PlacementError {
+  return { code: "invalid_state", message: "This Hot Spot is not allowed in this Region." }
+}
+
+/** Debit the native-region currency, raise the level by exactly 1, all or nothing (Req 16.4, 16.5). */
 export function upgradeHotSpot(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
   void now
   const duplicate = duplicateAction(city, idempotencyKey)
@@ -27,7 +57,7 @@ export function upgradeHotSpot(city: CityState, buildingId: string, now = Date.n
   const { nativeRegion, maxLevel } = found.def
   if (!nativeRegion || !maxLevel) return fail("invalid_state", "This Hot Spot cannot be upgraded.")
   const level = Math.max(1, Math.floor(building.level))
-  if (level >= maxLevel) return fail("invalid_state", "That Hot Spot is already at the maximum level.")
+  if (level >= maxLevel) return fail("max_level", "Maximum level reached: that Hot Spot cannot be upgraded further.")
   const debited = debitRegionalCurrency(city, nativeRegion, hotSpotUpgradeCost(level))
   if (!debited.ok) return { ok: false, error: debited.error }
   const state: CityState = {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { FESTIVAL_SEASON } from "@/lib/game/festival"
 import { BUILDINGS } from "@/lib/game/config"
 import { NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import { speedupCost } from "@/lib/game/engine"
@@ -29,7 +30,7 @@ describe("Build_Menu categories (Req 19.1)", () => {
 
   it("lists every placeable building in exactly one category", () => {
     const granted = BUILDINGS.filter((d) => d.designReward).map((d) => d.id)
-    const groups = buildMenuGroups(undefined, granted)
+    const groups = buildMenuGroups(undefined, granted, FESTIVAL_SEASON.startUtc)
     for (const def of BUILDINGS.filter((d) => !d.fixed && !d.retired)) {
       const holders = groups.filter((g) => g.items.some((i) => i.id === def.id))
       expect(holders, def.id).toHaveLength(1)

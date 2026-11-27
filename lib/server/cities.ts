@@ -1,4 +1,5 @@
 import type { CityState } from "../game/types"
+import { SAVE_VERSION } from "../accounts"
 import { CITY_SCHEMA_VERSION } from "../game/config"
 import { ERROR_CODES } from "../shared/errorCodes"
 import { setMarketplaceEnabled } from "../game/trade"
@@ -14,7 +15,7 @@ setMarketplaceEnabled(true)
  */
 
 /** Highest City Schema_Version this server can read (Req 8.9). */
-export const MAX_SUPPORTED_SCHEMA_VERSION = CITY_SCHEMA_VERSION
+export const MAX_SUPPORTED_SCHEMA_VERSION = Math.max(CITY_SCHEMA_VERSION, SAVE_VERSION)
 
 /** Anything with a pg-style `query`, so callers can pass a transaction client. */
 export interface Queryable {

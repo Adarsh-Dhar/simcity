@@ -30,7 +30,7 @@ describe("prepareLocalSave", () => {
 
   it("rejects bad shape and newer versions", () => {
     expect(prepareLocalSave({ v: 5, city: { buildings: [] } }, 0)).toMatchObject({ ok: false, error: "invalid_save" })
-    expect(prepareLocalSave({ v: 6, city: base() }, 0)).toMatchObject({ ok: false, error: "newer_version" })
+    expect(prepareLocalSave({ v: 7, city: base() }, 0)).toMatchObject({ ok: false, error: "newer_version" })
     const bad = base() as any
     bad.buildings = [{ id: "b", type: "nope", x: 1, y: 1 }]
     expect(prepareLocalSave({ v: 5, city: bad }, 0)).toMatchObject({ ok: false, error: "invalid_save" })
@@ -97,7 +97,7 @@ describe.skipIf(!databaseUrl)("POST /api/city/migrate (DB)", () => {
     const city = (await db.query("SELECT version FROM cities WHERE account_id = $1", [accountId])).rows[0]
     expect(city.version).toBe(0)
     expect((await auditRows(accountId))[0].details.outcome).toBe("failure")
-    const newer = await call(cookie, { save: { v: 6, city: {} } })
+    const newer = await call(cookie, { save: { v: 7, city: {} } })
     expect(((await newer.json()) as any).error).toBe("newer_version")
   })
 

@@ -11,6 +11,7 @@ import {
   type SpecializationDef,
 } from "./config"
 import { footprintTiles } from "./engine"
+import { HOT_SPOT_BONUS_BY_LEVEL } from "./hotspots.catalogue"
 import type { Building, CityState, PlacementError } from "./types"
 
 interface Tile {
@@ -23,9 +24,10 @@ for (const spec of Object.values(SPECIALIZATIONS)) {
   for (const def of spec.buildings) SPEC_BY_BUILDING.set(def.id, { spec, def })
 }
 
-/** Hot_Spot bonus multiplier for a building level; strictly increasing (gap-closure Req 10.6). Unsourced placeholder. */
+/** Hot_Spot bonus multiplier for a building level, read from `HOT_SPOT_BONUS_BY_LEVEL`; strictly increasing, held at the max level. */
 export function hotSpotBonusFactor(level: number): number {
-  return 1 + (Math.max(1, level) - 1) * 0.15
+  const i = Math.min(Math.max(1, Math.floor(level)), HOT_SPOT_BONUS_BY_LEVEL.length) - 1
+  return HOT_SPOT_BONUS_BY_LEVEL[i]
 }
 
 /** Specialization and bonus definition for a building type, if it is a Specialization building. */

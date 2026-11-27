@@ -463,7 +463,10 @@ export interface PassTierView {
 }
 export interface MayorsPassView {
   simulated: true
-  season: { id: string; startsAt: number; endsAt: number; ended: boolean; tiers: number }
+  /** Null outside every calendar season (Req 12.3); then accrual is off and `nextSeasonStartsAt` may be null. */
+  season: { id: string; startsAt: number; endsAt: number; ended: boolean; tiers: number } | null
+  accrualEnabled: boolean
+  nextSeasonStartsAt: number | null
   points: number
   currentTier: number
   premiumUnlocked: boolean
@@ -509,14 +512,31 @@ export interface ContestView {
   points: number
   rewardsGranted: number
   assignmentPassPointsGrantedThisWeek: number
+  /** Whether the week offers Festival of Lights choices and doubled rerolls. */
+  festivalActive?: boolean
+  /** Offered choices per slot, each with the progress and claim state the server holds. */
+  slots?: { slotIndex: number; choices: ContestChoiceView[] }[]
   assignments: { templateId: string; name: string; target: number; contestPoints: number; passPoints: number; progress: number; claimed: boolean }[]
+}
+export interface ContestChoiceView {
+  templateId: string
+  name: string
+  target: number
+  contestPoints: number
+  passPoints: number
+  progress: number
+  claimed: boolean
 }
 export type ContestResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; contest: ContestView } & Record<string, unknown>) | ApiFailure
 /** VIP Club view (GET /api/vip, Req 14.5 to 14.7). */
 export interface VipClubView {
   simulated: true
-  rate: number
+  /** Points earned this UTC month. */
   points: number
+  monthKey: string
+  /** The lowest tier above the points; null at the highest tier (Req 14.9). */
+  nextTier: { id: string; threshold: number; reward: { simoleons?: number; cityCash?: number }; pointsNeeded: number } | null
+  timeRemaining: { ms: number; days: number; hours: number; minutes: number }
   milestones: { id: string; points: number; reward: { simoleons?: number; cityCash?: number }; claimed: boolean; claimable: boolean }[]
 }
 export type VipResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; vip: VipClubView } & Record<string, unknown>) | ApiFailure

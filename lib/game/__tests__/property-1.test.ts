@@ -8,8 +8,9 @@ import { plotIdForTile } from "../plots"
 import type { CityState } from "../types"
 import { BASE_TIME, arbRotation, freshCity } from "../test-utils"
 
-// Retired buildings are rejected with `locked` as well. futureOnly buildings are rejected with `locked` outside a Future District, which is a different lock than plots.
-const PLACEABLE = BUILDINGS.filter((b) => !b.fixed && !b.futureOnly && !b.retired && b.id !== "city_hall").map((b) => b.id)
+// Retired buildings are rejected with `locked` as well. Seasonal buildings are also `locked` outside the
+// Festival_Season window (buildit-mechanics-parity-rebuild Req 13.12), which festival tests cover, so they are excluded here.
+const PLACEABLE = BUILDINGS.filter((b) => !b.fixed && !b.retired && !b.seasonal && b.id !== "city_hall").map((b) => b.id)
 const MAX_LEVEL = Math.max(...BUILDINGS.map((b) => b.unlockLevel))
 
 /** Tops up level and funds so the plot lock is the only check that can say "locked". */

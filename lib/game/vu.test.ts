@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest"
 import { createInitialCity } from "./engine"
 import { VU_TOWER } from "./tuning"
 import { launchVuDisaster, upgradeVuTower, vuUpgradeCost, type VuDisasterType } from "./vu"
+import { DISASTER_BY_ID, DISASTER_CATALOGUE, VU_DISASTER_IDS } from "./vu.catalogue"
 import type { Building, CityState, SpecialItemId } from "./types"
 
 const NOW = 5_000_000
-const TYPES = Object.keys(VU_TOWER.disasters) as VuDisasterType[]
+const TYPES = VU_DISASTER_IDS as VuDisasterType[]
 const mk = (id: string, type: string, x: number, y: number): Building => ({
   id, type, x, y, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [],
 })
@@ -13,8 +14,8 @@ const mk = (id: string, type: string, x: number, y: number): Building => ({
 function cityWith(opts: { tower?: boolean; level?: number; points?: number } = {}): CityState {
   const base = createInitialCity("vu-unit", NOW)
   const items: Partial<Record<SpecialItemId, number>> = { ...base.specialItems }
-  for (const spec of Object.values(VU_TOWER.disasters)) {
-    for (const [id, qty] of Object.entries(spec.items)) items[id as SpecialItemId] = (items[id as SpecialItemId] ?? 0) + qty * 2
+  for (const spec of DISASTER_CATALOGUE) {
+    for (const [id, qty] of Object.entries(spec.requiredItems)) items[id as SpecialItemId] = Math.min(99, (items[id as SpecialItemId] ?? 0) + (qty ?? 0) * 2)
   }
   return {
     ...base,
@@ -47,8 +48,43 @@ describe("launchVuDisaster", () => {
     const first = launchVuDisaster(cityWith(), TYPES[0], 1, 1, NOW, "key-launch-1")
     expect(first.ok).toBe(true)
     if (!first.ok) return
-    const again = launchVuDisaster(first.state, TYPES[0], 1, 1, NOW + VU_TOWER.cooldownMs * 2, "key-launch-1")
+    const again = launchVuDisaster(first.state, TYPES[0], 1, 1, NOW + DISASTER_BY_ID.get(TYPES[0])!.cooldownMs * 2, "key-launch-1")
     expect(again.ok && again.state).toEqual(first.state)
+  })
+})
+
+describe("catalogue", () => {
+  it("has no superseded disasters and 18 entries with valid fields", () => {
+    expect(VU_DISASTER_IDS).toHaveLength(18)
+    for (const old of ["vu_blackout", "vu_tremor", "vu_meltdown"]) expect(VU_DISASTER_IDS).not.toContain(old)
+    for (const d of DISASTER_CATALOGUE) {
+      for (const q of Object.values(d.requiredItems)) expect(q).toBeGreaterThanOrEqual(1)
+      expect(d.radius).toBeGreaterThan(0)
+      expect(d.cooldownMs % 1000).toBe(0)
+      expect(d.requiredTowerLevel).toBeLessThanOrEqual(VU_TOWER.maxLevel)
+    }
+  })
+})
+
+describe("launch rejections", () => {
+  it("reports required/current level, missing items and remaining cooldown without changing state", () => {
+    const hard = DISASTER_CATALOGUE.find((d) => d.requiredTowerLevel > 1)!
+    const locked = launchVuDisaster(cityWith({ level: 1 }), hard.id, 1, 1, NOW)
+    expect(!locked.ok && locked.error.details).toEqual({ requiredLevel: hard.requiredTowerLevel, currentLevel: 1 })
+
+    const poor = { ...cityWith(), specialItems: {} as CityState["specialItems"] }
+    const short = launchVuDisaster(poor, TYPES[0], 1, 1, NOW)
+    expect(!short.ok && short.error.missing).toEqual(DISASTER_BY_ID.get(TYPES[0])!.requiredItems)
+
+    const first = launchVuDisaster(cityWith(), TYPES[0], 1, 1, NOW)
+    if (!first.ok) throw new Error("launch failed")
+    const again = launchVuDisaster(first.state, TYPES[0], 1, 1, NOW + 500)
+    expect(!again.ok && again.error.details?.remainingSeconds).toBe(3600)
+  })
+  it("credits Vu_Points and reward items once", () => {
+    const d = DISASTER_BY_ID.get(TYPES[0])!
+    const r = launchVuDisaster(cityWith(), d.id, 1, 1, NOW)
+    expect(r.ok && r.state.vu!.points).toBe(d.rewards.vuPoints)
   })
 })
 

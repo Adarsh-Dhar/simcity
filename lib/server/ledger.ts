@@ -1,6 +1,5 @@
 import type { CityState } from "../game/types"
 import type { Queryable } from "./idempotency"
-import { recordVipSpend } from "./vipClub"
 
 /**
  * Ledger writing (Req 10.1, 9.11, 9.12). `diffCity` compares the City before
@@ -80,8 +79,6 @@ export async function writeLedger(
 ): Promise<LedgerDraft[]> {
   const drafts = diffCity(before, after)
   await insertLedgerEntries(db, accountId, cityId, drafts, reason)
-  // VIP Club: City Cash spent earns VIP points in the same transaction (gap-closure Req 14.6).
-  const cash = drafts.find((d) => d.resource === "cityCash")
-  if (cash && cash.delta < 0) await recordVipSpend(db, accountId, -cash.delta)
+  // VIP points come from Eligible_Purchases only and are awarded in the purchase step (Req 14.1, 14.2).
   return drafts
 }

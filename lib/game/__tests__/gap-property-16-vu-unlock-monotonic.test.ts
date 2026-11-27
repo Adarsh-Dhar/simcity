@@ -5,10 +5,11 @@ import { describe, expect, it } from "vitest"
 import { createInitialCity } from "../engine"
 import { VU_TOWER } from "../tuning"
 import { launchVuDisaster, type VuDisasterType } from "../vu"
+import { DISASTER_BY_ID, DISASTER_CATALOGUE, VU_DISASTER_IDS } from "../vu.catalogue"
 import type { Building, CityState, SpecialItemId } from "../types"
 
 const NOW = 10_000_000_000
-const TYPES = Object.keys(VU_TOWER.disasters) as VuDisasterType[]
+const TYPES = VU_DISASTER_IDS as VuDisasterType[]
 
 const tower: Building = {
   id: "vu-1",
@@ -30,8 +31,8 @@ const tower: Building = {
 function richCity(level: number): CityState {
   const base = createInitialCity("gap-p16", 1_000_000)
   const items: Partial<Record<SpecialItemId, number>> = {}
-  for (const spec of Object.values(VU_TOWER.disasters)) {
-    for (const id of Object.keys(spec.items)) items[id as SpecialItemId] = 99
+  for (const spec of DISASTER_CATALOGUE) {
+    for (const id of Object.keys(spec.requiredItems)) items[id as SpecialItemId] = 99
   }
   return {
     ...base,
@@ -72,7 +73,7 @@ describe("Property 16: Tower level unlocks disaster types monotonically", () => 
     fc.assert(
       fc.property(fc.integer({ min: 1, max: VU_TOWER.maxLevel }), (level) => {
         const set = unlockedAt(level)
-        for (const t of TYPES) expect(set.has(t)).toBe(level >= VU_TOWER.disasters[t].requiredLevel)
+        for (const t of TYPES) expect(set.has(t)).toBe(level >= DISASTER_BY_ID.get(t)!.requiredTowerLevel)
       }),
       { numRuns: 100 },
     )

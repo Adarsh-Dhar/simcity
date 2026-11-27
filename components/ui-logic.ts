@@ -26,6 +26,7 @@ import {
 import { CURRENCY_LABELS, COMPLAINT_TYPES } from "@/lib/game/config"
 import { speedupCost, timerRemainingMs, type SpeedupTimer } from "@/lib/game/engine"
 import { NET_KINDS, type Coverage } from "@/lib/game/coverage"
+import { festivalActive } from "@/lib/game/festival"
 import { fixCategoryFor } from "@/lib/game/complaints"
 import { specializationFor, isSpecializationUnlocked } from "@/lib/game/specializations"
 import { GLOBAL_TRADE_HQ_ID, TRADE_DEPOT_ID } from "@/lib/game/trade"
@@ -69,9 +70,11 @@ export function buildMenuGroups(
   defs: readonly BuildingDef[] = BUILDINGS,
   /** Ids of Design_Challenge reward buildings the Account has been granted (Req 14.9). */
   grantedDesigns: ReadonlySet<string> | readonly string[] = [],
+  /** Clock for the Festival_Season: seasonal buildings are listed only while it is active (Req 13.1, 13.7). */
+  now: number = Date.now(),
 ): { id: BuildMenuCategoryId; label: string; items: BuildingDef[] }[] {
   const granted = new Set(grantedDesigns)
-  const placeable = defs.filter((d) => !d.fixed && !d.retired && (!d.designReward || granted.has(d.id)))
+  const placeable = defs.filter((d) => !d.fixed && !d.retired && (!d.designReward || granted.has(d.id)) && (!d.seasonal || festivalActive(now)))
   return BUILD_MENU_CATEGORIES.map(({ id, label }) => ({ id, label, items: placeable.filter((d) => buildMenuCategoryOf(d) === id) }))
 }
 
@@ -296,6 +299,14 @@ const REASON_LABEL: Record<PlacementError["code"], string> = {
   invalid_state: "Not possible right now",
   expired: "Expired",
   insufficient_funds: "Not enough Simoleons",
+  no_rail: "No rail connection",
+  task_unavailable: "Task unavailable",
+  coverage_required: "Coverage required",
+  season_ended: "Season ended",
+  max_level: "Max level reached",
+  not_reached: "Not reached yet",
+  already_claimed: "Already claimed",
+  rule_violation: "Not allowed",
 }
 
 export function itemLabel(id: string): string {

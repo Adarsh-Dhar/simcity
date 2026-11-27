@@ -5,9 +5,11 @@ import { describe, expect, it } from "vitest"
 import { createInitialCity } from "../engine"
 import { VU_TOWER } from "../tuning"
 import { launchVuDisaster, type VuDisasterType } from "../vu"
+import { DISASTER_BY_ID, DISASTER_CATALOGUE, VU_DISASTER_IDS } from "../vu.catalogue"
 import type { Building, CityState, SpecialItemId } from "../types"
 
-const TYPES = Object.keys(VU_TOWER.disasters) as VuDisasterType[]
+const TYPES = VU_DISASTER_IDS as VuDisasterType[]
+const COOLDOWN_MS = DISASTER_CATALOGUE[0].cooldownMs
 
 const tower: Building = {
   id: "vu-1",
@@ -29,9 +31,9 @@ const tower: Building = {
 function richCity(): CityState {
   const base = createInitialCity("gap-p14", 1_000_000)
   const items: Partial<Record<SpecialItemId, number>> = { ...base.specialItems }
-  for (const spec of Object.values(VU_TOWER.disasters)) {
-    for (const [id, qty] of Object.entries(spec.items)) {
-      items[id as SpecialItemId] = (items[id as SpecialItemId] ?? 0) + qty * 2
+  for (const spec of DISASTER_CATALOGUE) {
+    for (const [id, qty] of Object.entries(spec.requiredItems)) {
+      items[id as SpecialItemId] = Math.min(99, (items[id as SpecialItemId] ?? 0) + (qty ?? 0) * 2)
     }
   }
   return {
@@ -43,14 +45,14 @@ function richCity(): CityState {
 }
 
 describe("Property 14: Vu disaster cooldown gate", () => {
-  it("rejects a second launch before cooldownMs has elapsed since the first succeeded", () => {
+  it("rejects a repeat launch of the same disaster before its cooldown has elapsed", () => {
     fc.assert(
       fc.property(
         fc.constantFrom(...TYPES),
-        fc.constantFrom(...TYPES),
         fc.integer({ min: 1_000_000, max: 2_000_000_000 }),
-        fc.integer({ min: 0, max: VU_TOWER.cooldownMs - 1 }),
-        (t1, t2, t0, delta) => {
+        fc.integer({ min: 0, max: DISASTER_BY_ID.get(TYPES[0])!.cooldownMs - 1 }),
+        (t1, t0, delta) => {
+          const t2 = t1
           const first = launchVuDisaster(richCity(), t1, 1, 1, t0)
           expect(first.ok).toBe(true)
           if (!first.ok) return
@@ -63,18 +65,18 @@ describe("Property 14: Vu disaster cooldown gate", () => {
     )
   })
 
-  it("allows a second launch once cooldownMs has elapsed", () => {
+  it("allows a repeat launch once the cooldown has elapsed", () => {
     fc.assert(
       fc.property(
         fc.constantFrom(...TYPES),
         fc.constantFrom(...TYPES),
         fc.integer({ min: 1_000_000, max: 2_000_000_000 }),
-        fc.integer({ min: 0, max: 10 * VU_TOWER.cooldownMs }),
+        fc.integer({ min: 0, max: 10 * COOLDOWN_MS }),
         (t1, t2, t0, extra) => {
           const first = launchVuDisaster(richCity(), t1, 1, 1, t0)
           expect(first.ok).toBe(true)
           if (!first.ok) return
-          const second = launchVuDisaster(first.state, t2, 2, 2, t0 + VU_TOWER.cooldownMs + extra)
+          const second = launchVuDisaster(first.state, t2, 2, 2, t0 + DISASTER_BY_ID.get(t2)!.cooldownMs + extra)
           expect(second.ok).toBe(true)
         },
       ),

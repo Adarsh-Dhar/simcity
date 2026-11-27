@@ -30,7 +30,7 @@ describe("tuning defaults", () => {
     expect(STREETCARS).toEqual({ stopBuildingId: "streetcar_stop", trackBuildingId: "streetcar_track", demandReductionFactor: 0.7, serviceRadius: 12, speedTilesPerSecond: 1.5 })
   })
   it("keeps Mayor's Pass values", () => {
-    expect(MAYORS_PASS).toEqual({ tiers: 30, seasonMs: 2_592_000_000, price: { premium: 100, premium_plus: 250 }, premiumPlusStorageBoost: { amount: 100, durationMs: 604_800_000 } })
+    expect(MAYORS_PASS).toEqual({ tiers: 30, price: { premium: 100, premium_plus: 250 }, premiumPlusStorageBoost: { amount: 100, durationMs: 604_800_000 } })
     expect(config.MAYORS_PASS_THRESHOLDS).toHaveLength(30)
     expect(config.MAYORS_PASS_THRESHOLDS.slice(0, 3)).toEqual([100, 220, 360])
     expect(config.MAYORS_PASS_THRESHOLDS[29]).toBe(11_700)

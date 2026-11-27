@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest"
 import { createInitialCity } from "../engine"
 import { VU_TOWER } from "../tuning"
 import { upgradeVuTower } from "../vu"
+import { VU_UPGRADE_POINTS } from "../vu.catalogue"
 import type { Building, CityState } from "../types"
 
 const tower = {
@@ -26,7 +27,7 @@ describe("Property 15: Vu Tower upgrade is a currency-and-level gate", () => {
     fc.assert(
       fc.property(
         fc.integer({ min: 1, max: VU_TOWER.maxLevel }),
-        fc.integer({ min: 0, max: 3_000 }),
+        fc.integer({ min: 0, max: 400 }),
         (level, points) => {
           const city: CityState = {
             ...createInitialCity("gap-p15", 1_000_000),
@@ -34,7 +35,7 @@ describe("Property 15: Vu Tower upgrade is a currency-and-level gate", () => {
             vu: { points, level },
           }
           const before = JSON.stringify(city)
-          const cost = level >= VU_TOWER.maxLevel ? null : VU_TOWER.upgradeCostByLevel[level - 1]
+          const cost = level >= VU_TOWER.maxLevel ? null : VU_UPGRADE_POINTS[level - 1]
           const result = upgradeVuTower(city, 1_000)
           if (cost !== null && points >= cost) {
             expect(result.ok).toBe(true)

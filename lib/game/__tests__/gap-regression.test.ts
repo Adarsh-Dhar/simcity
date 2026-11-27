@@ -6,9 +6,8 @@ import { ALL_REGION_DEFS, CITY_SCHEMA_VERSION, RETIRED_REGIONS, THEMED_REGIONS }
 import { createInitialCity, settle } from "../engine"
 import { buyArchitectOffer, architectOffers, architectWindow } from "../architect"
 import { setTimeOfDay, lightingAt } from "../lighting"
-import { collectRail } from "../trains"
+import { purchaseTrainCar } from "../trains"
 import { upgradeVuTower, vuStateOf } from "../vu"
-import { neoCreditsBalance } from "../future"
 import { deserializeCity, serializeCity } from "../../server/cities"
 import { checkSatelliteCreation, createSatelliteCity } from "../satellite"
 import { BASE_TIME } from "../test-utils"
@@ -49,7 +48,7 @@ describe("Save compatibility (Req 1.5-1.7)", () => {
     expect(loaded.railCurrency ?? 0).toBe(0)
     expect(loaded.railPendingCurrency ?? 0).toBe(0)
     expect(vuStateOf(loaded)).toEqual({ points: 0, level: 1 })
-    expect(neoCreditsBalance(loaded)).toBe(0)
+    expect((loaded.neoCredits ?? 0)).toBe(0)
     expect(loaded.tempStorage).toBeUndefined()
     expect(loaded.architectItems ?? {}).toEqual({})
     expect(lightingAt(loaded.timeOfDay, BASE_TIME)).toBeTruthy()
@@ -57,7 +56,7 @@ describe("Save compatibility (Req 1.5-1.7)", () => {
     const settled = settle(loaded, BASE_TIME + 3_600_000).state
     expect(settled.schemaVersion).toBe(CITY_SCHEMA_VERSION)
     expect(settled.railCurrency ?? 0).toBe(0)
-    expect(neoCreditsBalance(settled)).toBe(0)
+    expect((settled.neoCredits ?? 0)).toBe(0)
     expect(vuStateOf(settled).points).toBe(0)
   })
 
@@ -119,14 +118,15 @@ describe("Action idempotency across milestones (Req 1.8)", () => {
     const city: CityState = {
       ...base,
       cityCash: 1000,
+      simoleons: 100_000,
       buildings: [...base.buildings, building("vu1", "vu_tower", 5, 5), building("met1", "meteorology_center", 9, 9)],
       vu: { points: 1_000_000, level: 1 },
       rail: { lines: { l: { trains: [], pendingRailCurrency: 5 } } },
       railPendingCurrency: 5,
     }
 
-    const steps: Array<[string, (c: CityState, key: string) => ReturnType<typeof collectRail>]> = [
-      ["collectRail", (c, k) => collectRail(c, now, k)],
+    const steps: Array<[string, (c: CityState, key: string) => ReturnType<typeof purchaseTrainCar>]> = [
+      ["purchaseTrainCar", (c, k) => purchaseTrainCar(c, "passenger_basic", now, k)],
       ["upgradeVuTower", (c, k) => upgradeVuTower(c, now, k)],
       ["buyArchitectOffer", (c, k) => buyArchitectOffer(c, offer.itemId, now, k)],
       ["setTimeOfDay", (c, k) => setTimeOfDay(c, "noon", false, now, k)],
@@ -145,7 +145,7 @@ describe("Action idempotency across milestones (Req 1.8)", () => {
       state = second.state
     }
     // Each effect happened exactly once.
-    expect(state.railCurrency).toBe(5)
+    expect(state.trainCarInventory?.passenger_basic).toBe(1)
     expect(state.architectItems?.[offer.itemId]).toBe(1)
     expect(state.vu?.level).toBe(2)
   })

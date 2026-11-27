@@ -52,8 +52,7 @@ export const STREETCARS = {
   speedTilesPerSecond: 1.5,
 } as const
 
-/** Regional_Currency cost to raise a Hot_Spot from level n to n + 1 (index n - 1); unsourced placeholder (Req 10.8). */
-export const HOT_SPOT_UPGRADE_COSTS = [100, 250, 600, 1500] as const
+// Hot_Spot upgrade costs, bonus curve, max level and placement rule live in `hotspots.catalogue.ts`.
 
 // ---- Trains (buildit-parity-gap-closure M2, Req 5-6) ----
 /** Train tuning; every number is an unsourced placeholder (see docs/parity-sources.md). */
@@ -64,23 +63,8 @@ export const TRAINS = {
   speedTilesPerSecond: 3,
   /** Seconds a Train waits at each station. */
   dwellSeconds: 20,
-  /** Passengers generated per 1,000 residents per hour. */
-  passengersPerThousandResidentsPerHour: 40,
-  /** Max waiting passengers per station. */
-  stationCapacity: 200,
-  /** Passenger capacity per Train level; index 0 = level 1. Level 6 holds the level-5 value. */
-  capacityByLevel: [20, 30, 45, 65, 90] as const,
-  /** Rail_Currency earned per passenger carried. */
-  railCurrencyPerPassenger: 1,
-  /** Simoleons to buy a Train. */
-  buyCost: 5000,
-  /** Rail_Currency cost to reach level 2..5. */
-  upgradeCostByLevel: [200, 600, 1500, 4000] as const,
-  maxLevel: 6,
   /** Max Trains per Rail_Line. */
   maxTrains: 6,
-  /** Cap on simulated round trips per settle call. */
-  tripsPerSettle: 500,
 } as const
 
 // ---- Vu Tower (buildit-parity-gap-closure M3, Req 7) ----
@@ -91,16 +75,8 @@ export const VU_TOWER = {
   unlockPopulation: 90_000,
   /** Simoleons to build the tower. */
   cost: 40_000,
-  maxLevel: 5,
-  /** Minimum time between launches. */
-  cooldownMs: 3_600_000,
-  /** Vu_Points to reach level 2..5; index 0 = level 1 -> 2. */
-  upgradeCostByLevel: [100, 300, 700, 1500] as const,
-  disasters: {
-    vu_blackout: { requiredLevel: 1, items: { vu_circuit: 1 }, radius: 4, basePoints: 20, pointsPerBuilding: 2 },
-    vu_tremor: { requiredLevel: 2, items: { vu_coil: 1, vu_circuit: 1 }, radius: 5, basePoints: 40, pointsPerBuilding: 3 },
-    vu_meltdown: { requiredLevel: 3, items: { vu_lens: 1, vu_coil: 1 }, radius: 6, basePoints: 70, pointsPerBuilding: 4 },
-  },
+  /** Maximum tower level (sourced). Disasters, cooldowns and upgrade costs live in `vu.catalogue.ts`. */
+  maxLevel: 18,
 } as const
 
 // ---- Contest of Mayors (buildit-parity-gap-closure M5, Req 9) ----
@@ -112,20 +88,12 @@ export const CONTEST = {
   promotionFraction: 0.2,
 } as const
 
-// ---- Architect's Shop (buildit-parity-gap-closure M8, Req 14.1 to 14.4) ----
-/** Rotating shop tuning; unsourced placeholders (see docs/parity-sources.md). */
-export const ARCHITECT_SHOP = { slots: 4, rotationMs: 24 * 3_600_000 } as const
-
-// ---- VIP Club (buildit-parity-gap-closure M8, Req 14.5 to 14.7) ----
-/** VIP points earned per City Cash spent; an unsourced placeholder (see docs/parity-sources.md). */
-export const VIP_RATE = 10
+// Architect_Shop slot count, rotation interval and offer pool live in `architect.catalogue.ts`.
 
 // ---- Mayor's Pass (Req 15, 17.2) ----
 export const MAYORS_PASS = {
   /** Tiers on each track (Req 15.1). */
   tiers: 30,
-  /** Length of one season. */
-  seasonMs: 30 * 24 * 60 * 60 * 1000,
   /** In-game price of each track in City_Cash; all purchases are simulated (Req 17.2). */
   price: { premium: 100, premium_plus: 250 } as const,
   /** Temporary storage granted on buying Premium_Plus (unsourced placeholder, gap-closure Req 12.4). */

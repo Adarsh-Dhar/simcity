@@ -10,8 +10,12 @@ import {
   RESOURCES,
   SPECIAL_ITEM_IDS,
 } from "./game/config"
+import { migrateFutureDistrict } from "./game/omegaMigration"
+import { migrateRegion } from "./game/regions"
 import { referencePrice, TRADE_DEPOT_ID } from "./game/trade"
-import type { Building, BuildingPlan, CityState } from "./game/types"
+import { migrateTrains } from "./game/trainMigration"
+import type { Building, BuildingPlan, CityState, MigrationFailure } from "./game/types"
+import { convertPermanentVipPoints } from "./game/vip"
 // Local_Save reader (Req 12.1, 12.2, 12.8, 12.9).
 //
 // Before the game went online, accounts and city saves lived in localStorage.
@@ -28,7 +32,8 @@ const DAY_MS = 24 * 60 * 60 * 1000
 // Save format version. v1 grids were 16x16, v2 was 160x160 tiles, v3 was the
 // first 32x32 cell grid, v4 the 48x48 cell grid; v5 adds the SimCity BuildIt
 // parity state (plots, building plans, trade, achievements, events).
-export const SAVE_VERSION = 5
+// v6 adds the mechanics-parity-rebuild fields (steps registered in task 13.2).
+export const SAVE_VERSION = 6
 const GRID_V1 = 16
 const GRID_V2 = 160
 const GRID_V3 = 32
@@ -204,6 +209,54 @@ export interface MigrationResult {
   saved: SavedCity
   /** Player-facing notes, e.g. that an invalid balance was reset. */
   messages: string[]
+  /** One entry per conversion the mechanics-parity chain performed (Req 2.4, 3.10, 6.9, 14.10). */
+  changeLog?: MigrationLogEntry[]
+}
+
+/** The mechanics-parity migration steps, in the order they run. */
+export const MIGRATION_CHAIN_ORDER = ["region", "train", "future_district", "vip"] as const
+export type MigrationStepName = (typeof MIGRATION_CHAIN_ORDER)[number]
+
+/** One Change_Log conversion; the server writes one audit row for each. */
+export interface MigrationLogEntry {
+  step: MigrationStepName
+  detail: Record<string, unknown>
+}
+
+export interface MigrationChainOptions {
+  now?: number
+  /** Permanent VIP points (the `vip_points` table, read by the server layer); 0 when unknown. */
+  permanentVipPoints?: number
+}
+
+export type MigrationChainResult = { ok: true; city: CityState; log: MigrationLogEntry[] } | (MigrationFailure & { step: MigrationStepName })
+
+/**
+ * Runs region, train, Future District and VIP migration in that order. Pure: it stops at the first failing
+ * step and returns that step's typed failure, so the caller never sees a partially migrated city and can
+ * leave the stored save untouched (Req 3.11, 6.10). Each step is guarded by its own marker, so re-running is a no-op.
+ */
+export function runMigrationChain(input: CityState, opts: MigrationChainOptions = {}): MigrationChainResult {
+  const now = opts.now ?? Date.now()
+  const log: MigrationLogEntry[] = []
+
+  const region = migrateRegion(input, now)
+  if (region.changeLogEntry) log.push({ step: "region", detail: { ...region.changeLogEntry } })
+
+  const train = migrateTrains(region.city, now)
+  if (!train.ok) return { ...train, step: "train" }
+  for (const r of train.refunds) log.push({ step: "train", detail: { ...r } })
+
+  const omega = migrateFutureDistrict(train.city, now)
+  if (!omega.ok) return { ...omega, step: "future_district" }
+  for (const c of omega.conversions) log.push({ step: "future_district", detail: { ...c } })
+  for (const u of omega.unconvertible) log.push({ step: "future_district", detail: { ...u } })
+
+  const vip = convertPermanentVipPoints(omega.city, opts.permanentVipPoints ?? 0, now)
+  if (omega.city.vipMigratedAt === undefined && vip.permanentPoints > 0) {
+    log.push({ step: "vip", detail: { permanentPoints: vip.permanentPoints, convertedPoints: vip.convertedPoints } })
+  }
+  return { ok: true, city: vip.city, log }
 }
 
 /** Wrap an in-progress legacy housing upgrade in the Building Plan shape (Req 17.3). */
@@ -231,7 +284,7 @@ function upgradeToPlan(b: Building): Building {
  * Upgrade a saved city to SAVE_VERSION. Throws on malformed input; callers
  * must treat a throw as "leave the original save alone and load nothing".
  */
-export function migrateCity(input: SavedCity): MigrationResult {
+export function migrateCity(input: SavedCity, opts: MigrationChainOptions = {}): MigrationResult {
   const messages: string[] = []
   const v = input.v ?? 1
   const legacy = input.city as CityState & { coins?: unknown }
@@ -290,7 +343,9 @@ export function migrateCity(input: SavedCity): MigrationResult {
     ledger: Array.isArray(legacy.ledger) ? legacy.ledger : [],
     objectives: Array.isArray(legacy.objectives) ? legacy.objectives : [],
   }
-  return { saved: { city, v: SAVE_VERSION }, messages }
+  const chain = runMigrationChain(city, opts)
+  if (!chain.ok) throw new Error(`${chain.step} migration failed: ${chain.reason}`)
+  return { saved: { city: chain.city, v: SAVE_VERSION }, messages, changeLog: chain.log }
 }
 
 // ---------------------------------------------------------------------------

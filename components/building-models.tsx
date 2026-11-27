@@ -7,6 +7,7 @@ import type { Mesh } from "three"
 import { BUILDINGS, type BuildingDef } from "@/lib/game/config"
 import type { Building } from "@/lib/game/types"
 import { variantForBuilding } from "@/lib/game/visuals"
+import { ARCHETYPE_IDS, LEVELLED_IDS, archetypeParts, placeholderParts, primSignature, type Prim } from "./building-archetypes"
 
 /** Props every hand-built building model receives. */
 export interface ModelProps {
@@ -112,64 +113,6 @@ const Street: ModelComponent = (p) => {
 // ---------------------------------------------------------------------------
 // housing
 
-const Highrise: ModelComponent = (p) => {
-  const { b, box, heightScale } = makeCtx(p)
-  const { w, h } = p
-  const hh = (1.9 + b.level * 0.25) * heightScale
-  return (
-    <>
-      {box("#9fc3e8", w * 0.8, hh, h * 0.8, 0, hh / 2, 0)}
-      {box("#7aa8d4", w * 0.84, 0.12, h * 0.84, 0, hh, 0)}
-      {[-1, 1].map((sx) => [-1, 1].map((sz) => box("#eaf4ff", 0.18, hh * 0.8, 0.1, sx * w * 0.28, hh / 2, sz * h * 0.28)))}
-    </>
-  )
-}
-
-const ApartmentBlock: ModelComponent = (p) => {
-  const { b, box, cyl, wall, heightScale } = makeCtx(p)
-  const { w, h } = p
-  const hh = houseHeight(b) * heightScale
-  return (
-    <>
-      {box(wall, w * 0.86, hh * 0.8, h * 0.86, 0, (hh * 0.8) / 2, 0)}
-      {box("#8a6f55", w * 0.9, 0.14, h * 0.9, 0, hh * 0.8, 0)}
-      {box("#5b7d99", w * 0.3, 0.5, 0.08, 0, hh * 0.4, h * 0.44)}
-      {cyl("#7d8a94", 0.22, 0.22, 0.35, w * 0.3, hh * 0.8 + 0.17, -h * 0.2, 8)}
-    </>
-  )
-}
-
-/** cottage / small_house / townhouse: pitched roof + chimney. */
-const House: ModelComponent = (p) => {
-  const { b, box, cone, wall, roof, roofStyle, heightScale, under, opacity } = makeCtx(p)
-  const { w, h, def } = p
-  const hh = houseHeight(b) * heightScale
-  const bodies = def.id === "townhouse" ? 3 : 1
-  const bw = (w * 0.8) / bodies
-  return (
-    <>
-      {Array.from({ length: bodies }, (_, i) => {
-        const ox = (i - (bodies - 1) / 2) * bw
-        return (
-          <group key={i} position={[ox, 0, 0]}>
-            {box(wall, bw * 0.92, hh * 0.62, h * 0.86, 0, (hh * 0.62) / 2, 0)}
-            {roofStyle === "flat" && box(roof, bw * 0.96, 0.1, h * 0.9, 0, hh * 0.62 + 0.05, 0)}
-            {roofStyle === "dome" && (
-              <mesh position={[0, hh * 0.62, 0]} castShadow={!under} raycast={() => null}>
-                <sphereGeometry args={[Math.min(bw, h) * 0.42, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-                <meshStandardMaterial color={roof} roughness={0.9} transparent={opacity < 1} opacity={opacity} />
-              </mesh>
-            )}
-            {(roofStyle === "hip" || roofStyle === "gable") &&
-              cone(roof, Math.max(bw, h * 0.86) * (roofStyle === "hip" ? 0.72 : 0.62), hh * (roofStyle === "hip" ? 0.5 : 0.62), 0, hh * 0.62 + hh * 0.25, 0, roofStyle === "hip" ? 4 : 3)}
-            {box("#6d4c33", 0.16, 0.3, 0.16, bw * 0.28, hh * 0.75, -h * 0.2)}
-          </group>
-        )
-      })}
-    </>
-  )
-}
-
 // ---------------------------------------------------------------------------
 // resources
 
@@ -205,7 +148,7 @@ const ForestryCamp: ModelComponent = (p) => {
 
 /** quarry / iron_mine. */
 const RockPit: ModelComponent = (p) => {
-  const { box, under, opacity } = makeCtx(p)
+  const { box, cyl, under, opacity } = makeCtx(p)
   const { w, h, def } = p
   const rock = def.id === "quarry" ? "#9a9a92" : "#5d5a66"
   return (
@@ -218,6 +161,16 @@ const RockPit: ModelComponent = (p) => {
         </mesh>
       ))}
       {box("#c9a06a", 0.4, 0.5, 0.4, w * 0.32, 0.25, -h * 0.3)}
+      {def.id === "quarry"
+        ? [0, 1, 2].map((i) => box("#b3ae9f", w * (0.5 - i * 0.12), 0.1, h * (0.3 - i * 0.07), -w * 0.1, 0.16 + i * 0.1, h * 0.3))
+        : (
+          <>
+            {box("#4a4a52", 0.14, 1.1, 0.14, -w * 0.3, 0.6, h * 0.3)}
+            {box("#4a4a52", 0.14, 1.1, 0.14, -w * 0.18, 0.6, h * 0.3)}
+            {cyl("#8d99a5", 0.2, 0.2, 0.06, -w * 0.24, 1.2, h * 0.3, 12)}
+            {box("#6d4c33", w * 0.3, 0.05, 0.2, 0, 0.14, h * 0.05)}
+          </>
+        )}
     </>
   )
 }
@@ -225,32 +178,8 @@ const RockPit: ModelComponent = (p) => {
 // ---------------------------------------------------------------------------
 // industry
 
-const Industry: ModelComponent = (p) => {
-  const { b, box, cyl } = makeCtx(p)
-  const { w, h, def } = p
-  const hh = 0.7 + b.level * 0.05
-  return (
-    <>
-      {box("#b98d5f", w * 0.9, hh, h * 0.85, 0, hh / 2, 0)}
-      {box("#8a6a45", w * 0.94, 0.12, h * 0.89, 0, hh, 0)}
-      {[-0.25, 0.25].map((x, i) => cyl(i === 0 ? "#c96f4a" : "#8d99a5", 0.16, 0.2, hh + 0.5, x * w, (hh + 0.5) / 2, -h * 0.25, 8))}
-      {box("#5d4a33", w * 0.2, 0.3, 0.08, 0, 0.15, h * 0.43)}
-      {def.id === "factory" && box("#7fae62", w * 0.2, 0.1, h * 0.2, w * 0.3, hh + 0.17, h * 0.2)}
-    </>
-  )
-}
-
 // ---------------------------------------------------------------------------
 // commercial
-
-const COMMERCIAL_PALETTES: Record<string, [string, string]> = {
-  general_store: ["#e8b64c", "#8a5a2b"],
-  grocery: ["#7fbf6a", "#4c7a3d"],
-  cafe: ["#c98d5f", "#6d4c33"],
-  market_square: ["#d9a05b", "#9c6b3d"],
-  bank: ["#c9c2b4", "#6d7683"],
-  mall: ["#b9c6d4", "#5d7290"],
-}
 
 const MarketSquare: ModelComponent = (p) => {
   const { box, cyl, cone } = makeCtx(p)
@@ -265,23 +194,6 @@ const MarketSquare: ModelComponent = (p) => {
         </group>
       ))}
       {cyl("#7fb3d9", 0.3, 0.34, 0.25, 0, 0.2, 0, 10)}
-    </>
-  )
-}
-
-const Shop: ModelComponent = (p) => {
-  const { bv, box, heightScale } = makeCtx(p)
-  const { w, h, def } = p
-  const id = def.id
-  const [wallC, trimC] = bv ? [bv.color, bv.roofColor] : (COMMERCIAL_PALETTES[id] ?? ["#d9c9a8", "#8a7a5f"])
-  const hh = (id === "mall" ? 1.1 : 0.55) * heightScale
-  return (
-    <>
-      {box(wallC, w * 0.88, hh, h * 0.88, 0, hh / 2, 0)}
-      {box(trimC, w * 0.92, 0.14, h * 0.92, 0, hh, 0)}
-      {box("#f5e9c9", w * 0.5, hh * 0.4, 0.06, 0, hh * 0.25, h * 0.45)}
-      {id === "bank" && box("#e8c85a", 0.3, 0.3, 0.3, 0, hh + 0.15, 0)}
-      {id === "mall" && [-0.2, 0, 0.2].map((x, i) => box("#8fb7df", 0.1, 0.7, 0.1, x * w, hh + 0.4, 0))}
     </>
   )
 }
@@ -389,9 +301,20 @@ const WaterPump: ModelComponent = (p) => {
 /** sewage_outlet / sewage_plant. */
 const Sewage: ModelComponent = (p) => {
   const { box, cyl } = makeCtx(p)
-  const { w, h } = p
+  const { w, h, def } = p
+  if (def.id === "sewage_outlet") {
+    return (
+      <>
+        {box("#8a7a5f", w * 0.9, 0.2, h * 0.85, 0, 0.1, 0)}
+        {cyl("#7d8a94", 0.14, 0.14, w * 0.7, 0, 0.3, -h * 0.1, 10)}
+        {cyl("#6d8a5a", w * 0.22, w * 0.22, 0.1, w * 0.2, 0.25, h * 0.25, 12)}
+      </>
+    )
+  }
   return (
     <>
+      {cyl("#cfd6da", 0.3, 0.3, 0.5, 0, 0.55, -h * 0.28, 12)}
+      {box("#7d8a94", w * 0.3, 0.4, h * 0.2, w * 0.3, 0.5, h * 0.3)}
       {box("#8a7a5f", w * 0.9, 0.3, h * 0.85, 0, 0.15, 0)}
       {cyl("#6d8a5a", w * 0.22, w * 0.22, 0.12, -w * 0.2, 0.34, 0, 12)}
       {cyl("#6d8a5a", w * 0.22, w * 0.22, 0.12, w * 0.2, 0.34, 0, 12)}
@@ -402,7 +325,17 @@ const Sewage: ModelComponent = (p) => {
 /** garbage_dump / recycling_center. */
 const Dump: ModelComponent = (p) => {
   const { box, cone } = makeCtx(p)
-  const { w, h } = p
+  const { w, h, def } = p
+  if (def.id === "recycling_center") {
+    return (
+      <>
+        {box("#7d8a94", w * 0.9, 0.2, h * 0.85, 0, 0.1, 0)}
+        {box("#6fae58", w * 0.5, 0.6, h * 0.4, -w * 0.15, 0.5, -h * 0.2)}
+        {box("#4c7a3d", w * 0.54, 0.08, h * 0.44, -w * 0.15, 0.84, -h * 0.2)}
+        {[0, 1, 2].map((i) => box(["#4c9de9", "#f0c24c", "#d95f4b"][i], 0.4, 0.4, 0.4, w * 0.28, 0.4, (i - 1) * h * 0.26))}
+      </>
+    )
+  }
   return (
     <>
       {box("#7d8a94", w * 0.9, 0.3, h * 0.85, 0, 0.15, 0)}
@@ -587,18 +520,6 @@ const PocketPark: ModelComponent = (p) => {
 // ---------------------------------------------------------------------------
 // storage
 
-const Storage: ModelComponent = (p) => {
-  const { box } = makeCtx(p)
-  const { w, h } = p
-  return (
-    <>
-      {box("#c9a97e", w * 0.92, 0.7, h * 0.9, 0, 0.35, 0)}
-      {box("#8a6f4d", w * 0.96, 0.12, h * 0.94, 0, 0.76, 0)}
-      {[-0.25, 0, 0.25].map((x, i) => box("#a8875f", 0.14, 0.5, 0.06, x * w, 0.35, h * 0.46))}
-    </>
-  )
-}
-
 // ---------------------------------------------------------------------------
 // fallback closure: dedicated models for the remaining utility and service ids
 
@@ -657,10 +578,13 @@ const Track: ModelComponent = (p) => {
   const { box } = makeCtx(p)
   const { w, h, def } = p
   const rail = def.id === "train_track" ? "#8d96a0" : "#b0b4ba"
+  const train = def.id === "train_track"
   return (
     <>
-      {box(def.id === "train_track" ? "#7a6f5f" : "#59636d", w * 0.96, 0.08, h * 0.96, 0, 0.04, 0)}
-      {[-0.3, -0.1, 0.1, 0.3].map((z) => box("#6d4c33", w * 0.5, 0.05, 0.1, 0, 0.1, z * h))}
+      {box(train ? "#7a6f5f" : "#59636d", w * 0.96, 0.08, h * 0.96, 0, 0.04, 0)}
+      {(train ? [-0.4, -0.2, 0, 0.2, 0.4] : [-0.3, -0.1, 0.1, 0.3]).map((z) => box("#6d4c33", w * (train ? 0.62 : 0.5), 0.05, 0.1, 0, 0.1, z * h))}
+      {!train && box("#8a8f96", 0.03, 0.5, 0.03, w * 0.4, 0.3, 0)}
+      {!train && box("#3a3a40", w * 0.8, 0.02, 0.02, 0, 0.55, 0)}
       {[-1, 1].map((s) => box(rail, 0.05, 0.07, h * 0.96, s * w * 0.18, 0.12, 0))}
     </>
   )
@@ -770,34 +694,6 @@ const MeteorologyCenter: ModelComponent = (p) => {
   )
 }
 
-/** neo_exchange / neo_bank: stepped glass finance buildings. */
-const NeoFinance: ModelComponent = (p) => {
-  const { box } = makeCtx(p)
-  const { w, h, def } = p
-  const accent = def.id === "neo_bank" ? "#e8c85a" : "#4ad9c5"
-  return (
-    <>
-      {box("#3a4a66", w * 0.9, 0.7, h * 0.85, 0, 0.35, 0)}
-      {box("#4a6b9e", w * 0.6, 0.5, h * 0.55, 0, 0.95, 0)}
-      {box(accent, w * 0.3, 0.2, h * 0.3, 0, 1.3, 0)}
-      {box(accent, w * 0.5, 0.1, 0.06, 0, 0.5, h * 0.44)}
-    </>
-  )
-}
-
-const CourierDrone: ModelComponent = (p) => {
-  const { box, cyl } = makeCtx(p)
-  const { w, h } = p
-  return (
-    <>
-      {box("#5d6068", w * 0.8, 0.1, h * 0.8, 0, 0.05, 0)}
-      {cyl("#f5f0e0", w * 0.3, w * 0.3, 0.04, 0, 0.12, 0, 16)}
-      {box("#d98c3a", 0.3, 0.14, 0.3, 0, 0.5, 0)}
-      {[-1, 1].map((sx) => [-1, 1].map((sz) => cyl("#2e3440", 0.14, 0.14, 0.03, sx * 0.25, 0.62, sz * 0.25, 10)))}
-    </>
-  )
-}
-
 const ControlHub: ModelComponent = (p) => {
   const { box, cyl } = makeCtx(p)
   const { w, h } = p
@@ -812,19 +708,97 @@ const ControlHub: ModelComponent = (p) => {
   )
 }
 
+/** omega_lab / omega_research_center: original stepped lab with a glowing dome and tanks. */
+const OmegaLab: ModelComponent = (p) => {
+  const { box, cyl } = makeCtx(p)
+  const { w, h, def } = p
+  const accent = def.id === "omega_lab" ? "#7a5cff" : def.id === "neomall" ? "#ffb347" : def.id === "neobank" ? "#59d96a" : "#4ad9c5"
+  if (def.id === "neobank") {
+    return (
+      <>
+        {box("#3d4458", w * 0.9, 0.2, h * 0.9, 0, 0.1, 0)}
+        {box("#d9d2c2", w * 0.7, 0.5, h * 0.5, 0, 0.45, -h * 0.1)}
+        {[-0.3, -0.1, 0.1, 0.3].map((x) => cyl("#f5f0e0", 0.07, 0.08, 0.5, x * w, 0.45, h * 0.22, 8))}
+        {box("#8a8f96", w * 0.8, 0.1, h * 0.6, 0, 0.75, -h * 0.05)}
+        {cyl(accent, 0.22, 0.22, 0.06, 0, 0.88, -h * 0.1, 16)}
+      </>
+    )
+  }
+  if (def.id === "omega_research_center") {
+    return (
+      <>
+        {box("#3d4458", w * 0.9, 0.4, h * 0.85, 0, 0.2, 0)}
+        {box("#566079", w * 0.4, 0.8, h * 0.4, -w * 0.2, 0.7, -h * 0.15)}
+        {cyl("#cfd6da", 0.04, 0.04, 0.6, -w * 0.2, 1.4, -h * 0.15, 6)}
+        {box(accent, 0.5, 0.05, 0.5, w * 0.22, 0.75, h * 0.1, { rotation: [-0.7, 0, 0] })}
+        {cyl("#cfd6da", 0.04, 0.05, 0.4, w * 0.22, 0.6, h * 0.1, 6)}
+        {box(accent, w * 0.5, 0.1, 0.06, 0, 0.3, h * 0.44)}
+      </>
+    )
+  }
+  return (
+    <>
+      {box("#3d4458", w * 0.9, 0.5, h * 0.85, 0, 0.25, 0)}
+      {box("#566079", w * 0.6, 0.4, h * 0.55, 0, 0.7, 0)}
+      {cyl(accent, 0.28, 0.28, 0.25, 0, 1.0, 0, 14)}
+      {cyl("#cfd6da", 0.12, 0.12, 0.45, w * 0.32, 0.72, h * 0.28, 10)}
+      {cyl("#cfd6da", 0.12, 0.12, 0.45, -w * 0.32, 0.72, h * 0.28, 10)}
+      {box(accent, w * 0.5, 0.1, 0.06, 0, 0.35, h * 0.44)}
+    </>
+  )
+}
 // ---------------------------------------------------------------------------
-// registry
+// archetype-backed models (components/building-archetypes.ts)
 
-/** Fallback model: renders nothing by hand so the caller draws the Procedural_Model instead. */
-export const GenericBox: ModelComponent = () => null
+/** Renders a primitive list. Keyed by level so a level-up never shows the previous level's meshes. */
+function Prims({ parts, level, under, opacity }: { parts: readonly Prim[]; level: number; under: boolean; opacity: number }) {
+  return (
+    <group key={`level-${level}`}>
+      {parts.map((q, i) => (
+        <mesh key={i} position={q.p} rotation={q.r} castShadow={!under} raycast={() => null}>
+          {q.s === "box" && <boxGeometry args={[q.a[0], q.a[1], q.a[2]]} />}
+          {q.s === "cyl" && <cylinderGeometry args={[q.a[0], q.a[1], q.a[2], q.seg ?? 10]} />}
+          {q.s === "cone" && <coneGeometry args={[q.a[0], q.a[1], q.seg ?? 4]} />}
+          {q.s === "sphere" && <sphereGeometry args={[q.a[0], 12, 8]} />}
+          {q.s === "dome" && <sphereGeometry args={[q.a[0], 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />}
+          {q.s === "torus" && <torusGeometry args={[q.a[0], q.a[1], 8, 24]} />}
+          <meshStandardMaterial
+            color={q.c}
+            roughness={0.9}
+            emissive={q.glow ? q.c : "#000000"}
+            emissiveIntensity={q.glow ? 0.6 : 0}
+            transparent={opacity < 1}
+            opacity={opacity}
+          />
+        </mesh>
+      ))}
+    </group>
+  )
+}
 
-/** Models for ids with a dedicated look. */
+function archetypeModel(id: string): ModelComponent {
+  return (p) => {
+    const bv = variantForBuilding(p.b)
+    const level = LEVELLED_IDS[id] ? Math.max(1, Math.min(LEVELLED_IDS[id], Math.floor(p.b.level || 1))) : 1
+    const parts = archetypeParts(id, p.w, p.h, level, { wall: bv?.color, roof: bv?.roofColor, heightScale: bv?.heightScale })
+    if (!parts) return null
+    const under = p.b.status === "under_construction"
+    return <Prims parts={parts} level={level} under={under} opacity={under ? 0.55 : p.b.connected ? 1 : 0.5} />
+  }
+}
+
+/** Visible stand-in for an id with no registered model (Req 19.7). Never the Procedural_Model. */
+export const GenericBox: ModelComponent = (p) => {
+  const parts = placeholderParts(p.w, p.h)
+  return <Prims parts={parts} level={1} under={false} opacity={1} />
+}
+
+/** Hand-written JSX models, one per id. */
 const DEDICATED: Record<string, ModelComponent> = {
   dirt_road: DirtRoad,
+  street: Street,
   avenue: Avenue,
   roundabout: Roundabout,
-  highrise: Highrise,
-  apartment_block: ApartmentBlock,
   farm: Farm,
   forestry_camp: ForestryCamp,
   quarry: RockPit,
@@ -846,6 +820,8 @@ const DEDICATED: Record<string, ModelComponent> = {
   school: School,
   train_station: TrainStation,
   bus_stop: BusStop,
+  park: PocketPark,
+  playground: PocketPark,
   lake_park: LakePark,
   sports_field: SportsField,
   plaza: Plaza,
@@ -865,36 +841,70 @@ const DEDICATED: Record<string, ModelComponent> = {
   college: College,
   vu_tower: VuTower,
   meteorology_center: MeteorologyCenter,
-  neo_exchange: NeoFinance,
-  neo_bank: NeoFinance,
-  courier_drone: CourierDrone,
   control_hub: ControlHub,
+  omega_lab: OmegaLab,
+  omega_research_center: OmegaLab,
+  neomall: OmegaLab,
+  neobank: OmegaLab,
 }
 
-/** Look used by every id of a category that has no dedicated model. */
-const CATEGORY_DEFAULT: Partial<Record<BuildingDef["category"], ModelComponent>> = {
-  road: Street,
-  housing: House,
-  industry: Industry,
-  commercial: Shop,
-  park: PocketPark,
-  storage: Storage,
-}
-
-/** Building id -> model, one entry for every id that renders with a hand-built model. */
+/** Building id -> model. Every id of BUILDINGS has an entry; there is no category default. */
 export const BUILDING_MODEL_REGISTRY: Record<string, ModelComponent> = (() => {
   const reg: Record<string, ModelComponent> = {}
   for (const def of BUILDINGS) {
-    const m = DEDICATED[def.id] ?? CATEGORY_DEFAULT[def.category]
+    const m = DEDICATED[def.id] ?? (ARCHETYPE_IDS.includes(def.id) ? archetypeModel(def.id) : undefined)
     if (m) reg[def.id] = m
   }
   return reg
 })()
 
-/** Building ids without a dedicated model; they render the Procedural_Model through GenericBox. */
+/** Building ids without a model; they render the visible placeholder. Must be empty (Req 19.1). */
 export const KNOWN_FALLBACKS: ReadonlySet<string> = new Set(BUILDINGS.filter((d) => !(d.id in BUILDING_MODEL_REGISTRY)).map((d) => d.id))
 
-/** The model for a building id, or GenericBox when the id has none. */
+/** The model for a building id, or the visible placeholder (GenericBox) when the id has none. */
 export function modelFor(id: string): ModelComponent {
   return BUILDING_MODEL_REGISTRY[id] ?? GenericBox
+}
+
+// ---------------------------------------------------------------------------
+// structural signature, used by the model-variety test (Req 19.2, 19.5, 19.6)
+
+type El = { type?: unknown; props?: Record<string, unknown> } | null | undefined | boolean | string | number
+
+function collect(node: unknown, out: string[]): void {
+  if (node === null || node === undefined || typeof node === "boolean") return
+  if (Array.isArray(node)) {
+    for (const n of node) collect(n, out)
+    return
+  }
+  if (typeof node !== "object") return
+  const el = node as Exclude<El, string | number | boolean | null | undefined>
+  const props = el.props ?? {}
+  if (el.type === Prims) {
+    out.push(primSignature(props.parts as Prim[]))
+    return
+  }
+  const type = typeof el.type === "string" ? el.type : typeof el.type === "function" ? (el.type as { name?: string }).name ?? "component" : "frag"
+  const own = Object.entries(props)
+    .filter(([k]) => k !== "children" && k !== "castShadow" && k !== "raycast" && k !== "key")
+    .map(([k, v]) => `${k}=${JSON.stringify(v)}`)
+    .join(",")
+  out.push(`${type}(${own})`)
+  collect(props.children, out)
+}
+
+/**
+ * Structural signature of the model for `id` at `level`: shapes, sizes, positions, rotations and colours of every primitive.
+ * Two ids with the same signature draw the same geometry. The footprint comes from the catalogue.
+ */
+export function geometrySignature(id: string, level = 1): string | null {
+  const def = BUILDINGS.find((d) => d.id === id)
+  if (!def) return null
+  const b = { id: `sig-${id}`, type: id, x: 0, y: 0, rotation: 0, level, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] } as unknown as Building
+  const out: string[] = []
+  collect(modelFor(id)({ b, def, w: def.width, h: def.height }), out)
+  let h = 2166136261
+  const src = out.join(";")
+  for (let i = 0; i < src.length; i++) h = Math.imul(h ^ src.charCodeAt(i), 16777619) >>> 0
+  return `${h.toString(16).padStart(8, "0")}:${out.length}`
 }

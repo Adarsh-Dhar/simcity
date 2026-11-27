@@ -4,22 +4,47 @@ import { lightingAt, type TimeOfDaySetting } from "@/lib/game/lighting"
 import { NightBloom } from "./night-bloom"
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { OrbitControls } from "@react-three/drei"
-import { CanvasTexture, Color, Vector3, DataTexture, MOUSE, Matrix4, Object3D, RepeatWrapping, SRGBColorSpace, TOUCH, type Group, type InstancedMesh, type Mesh } from "three"
+import { CanvasTexture, Color, Vector3, DataTexture, MOUSE, Matrix4, Object3D, RepeatWrapping, SRGBColorSpace, TOUCH, type Group, type InstancedMesh, type Mesh, type PerspectiveCamera } from "three"
 import { isTap } from "./layout-logic"
 import { publishViewProjection } from "./effect-projection"
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { BUILDING_BY_ID, BUILD_MARGIN, GRID, type NetKind, type RegionMapLayout } from "@/lib/game/config"
 import { inBuildable } from "@/lib/game/engine"
 import type { Coverage } from "@/lib/game/coverage"
-import type { Building, Complaint } from "@/lib/game/types"
+import type { Building, CityState, Complaint } from "@/lib/game/types"
+import { OmegaServicesLayer } from "./city-scene-omega"
 import type { Vehicle } from "@/lib/game/vehicles"
-import { AbandonedMarker, LockedPlots, OpinionBubbles, QualityGovernor, RoadPreviewOverlay, ServiceCoverageOverlay, RouteVehicles, CongestionHeatOverlay, VuDisasterEffects, useReducedMotion, type RoadPreview } from "./city-scene-overlays"
-import { COMPLETION_ANIMATION_MS, constructionVisual, effectsEnabled, variantForBuilding } from "@/lib/game/visuals"
+import { AbandonedMarker, LockedPlots, OpinionBubbles, QualityGovernor, RoadPreviewOverlay, ServiceCoverageOverlay, CongestionHeatOverlay, VuDisasterEffects, useReducedMotion, type RoadPreview } from "./city-scene-overlays"
+import { constructionVisual, effectsEnabled, variantForBuilding } from "@/lib/game/visuals"
 import type { BuildingDef } from "@/lib/game/config"
-import { RoadVisual, StreetcarLayer, StreetcarPieceVisual, TrainLayer } from "./city-scene-transit"
+import { RoadVisual, StreetcarLayer, StreetcarPieceVisual } from "./city-scene-transit"
 import { connectedDirections, roadDirections } from "./road-intersections"
 import { isStreetcarStop, isStreetcarTrack } from "@/lib/game/streetcars"
 import { houseHeight, modelFor } from "./building-models"
+import { festivalActive } from "@/lib/game/festival"
+import { CAPITAL_REGION_ID } from "@/lib/game/lighting"
+import { ConstructionScaffold, FinalStateBoundary, upgradeState } from "./construction-fx"
+import { LANDSCAPE_REGION_IDS, profileForQuality, terrainForProfile, treeSpeciesForRegion, visibleTrees } from "./landscaping"
+import {
+  CameraRig,
+  FestivalDecor,
+  LandscapeTrees,
+  MAX_ORBIT_DISTANCE,
+  MAX_POLAR,
+  MIN_ORBIT_DISTANCE,
+  MIN_POLAR,
+  ModelTrains,
+  ModelVehicles,
+  ParkDecor,
+  PartInstances,
+  ShoreBlend,
+  RegionStyleParts,
+  buildingAtTile,
+  detectDoubleTap,
+  treePlacementsFor,
+  type CentreRequest,
+} from "./city-scene-visuals"
+import type { Tap } from "./camera-controller"
 import { WATER_FEATURE_IDS, WaterFeature } from "./water-models"
 import { RegionTerrain, type SceneRegion } from "./regional-props"
 export type { SceneRegion }
@@ -77,8 +102,47 @@ interface Props {
   publishProjection?: boolean
   /** Themed_Region terrain, palette and props for a Satellite_City (Req 10.7, 10.8). */
   region?: SceneRegion | null
+  /** OMEGA state: Sky_Bridges and dispatched Emergency_Drones are drawn from it (Req 8.7). */
+  omega?: CityState["omega"]
+  /** Official_Region id of this city; drives tree species and terrain material (Req 21.1, 21.4). Defaults to the Capital_City. */
+  regionId?: string
+  /** Rail state: owned trains and their Train_Config (Req 20.5). */
+  rail?: CityState["rail"]
 }
 
+/**
+ * Test-only hook (Req 25): active only when a Playwright init script sets `window.__SIMCITY_E2E__`.
+ * Exposes a camera setter and a rendered-frame counter; does nothing in normal play.
+ */
+function E2eHook() {
+  const camera = useThree((s) => s.camera) as PerspectiveCamera
+  const controls = useThree((s) => s.controls) as { target: Vector3; update: () => void } | null
+  const frames = useRef(0)
+  const enabled = typeof window !== "undefined" && !!(window as unknown as { __SIMCITY_E2E__?: boolean }).__SIMCITY_E2E__
+  useFrame(() => {
+    if (enabled) frames.current += 1
+  })
+  useEffect(() => {
+    if (!enabled) return
+    const api = {
+      setCamera(position: [number, number, number], target: [number, number, number], fov: number) {
+        camera.fov = fov
+        camera.updateProjectionMatrix()
+        camera.position.set(...position)
+        if (controls) {
+          controls.target.set(...target)
+          controls.update()
+        } else camera.lookAt(...target)
+      },
+      frames: () => frames.current,
+    }
+    ;(window as unknown as { __simcityE2E?: typeof api }).__simcityE2E = api
+    return () => {
+      delete (window as unknown as { __simcityE2E?: typeof api }).__simcityE2E
+    }
+  }, [enabled, camera, controls])
+  return null
+}
 /** Saves the camera when Visit_Mode starts and restores it when Visit_Mode ends. */
 function VisitCameraKeeper({ visiting }: { visiting: boolean }) {
   const camera = useThree((s) => s.camera)
@@ -164,14 +228,35 @@ function makeGroundTexture(): DataTexture {
 // ---------------------------------------------------------------------------
 // per-type visuals
 
-/** The distinct look for each building type. */
-function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: number; h: number }) {
+/** Roof height used to place region parts, matching the body heights used elsewhere in the scene. */
+function visualHeight(b: Building, def: BuildingDef): number {
+  if (def.category === "housing") return houseHeight(b)
+  return def.id === "city_hall" ? 1.4 : 0.9
+}
+
+/** The distinct look for each building type, plus region style, park and festival detail. */
+function BuildingVisual({ b, def, w, h, now, reducedMotion }: { b: Building; def: BuildingDef; w: number; h: number; now: number; reducedMotion: boolean }) {
   const under = b.status === "under_construction"
   const opacity = under ? 0.55 : b.connected ? 1 : 0.5
-  if (WATER_FEATURE_IDS.has(def.id)) return <WaterFeature id={def.id} w={w} h={h} />
+  if (WATER_FEATURE_IDS.has(def.id)) return <WaterFeature id={def.id} w={w} h={h} reducedMotion={reducedMotion} />
   const hand = modelFor(def.id)({ b, def, w, h })
+  const height = visualHeight(b, def)
+  const decor = (
+    <>
+      {!under && <RegionStyleParts buildingType={def.id} w={w} h={h} height={height} />}
+      {(def.id === "park" || def.id === "plaza") && <ParkDecor kind={def.id === "plaza" ? "plaza" : "park"} buildingId={b.id} w={w} h={h} />}
+      {def.seasonal && festivalActive(now) && <FestivalDecor w={w} h={h} />}
+    </>
+  )
   // Req 18.3: every catalogue building without a hand-tuned look gets a Procedural_Model.
-  if (hand === null) return <ModelParts parts={modelForBuilding(def, b)} w={w} h={h} under={under} opacity={opacity} />
+  if (hand === null) {
+    return (
+      <>
+        <ModelParts parts={modelForBuilding(def, b)} w={w} h={h} under={under} opacity={opacity} />
+        {decor}
+      </>
+    )
+  }
   if (def.category === "housing") {
     // Req 18.5: the Evolution_Stage follows the upgrade level.
     const extra = evolutionParts(evolutionStage(b.level), w, h, houseHeight(b), "#b5523b")
@@ -179,10 +264,16 @@ function BuildingVisual({ b, def, w, h }: { b: Building; def: BuildingDef; w: nu
       <>
         {hand}
         <ModelParts parts={extra} w={w} h={h} under={under} opacity={opacity} />
+        {decor}
       </>
     )
   }
-  return <>{hand}</>
+  return (
+    <>
+      {hand}
+      {decor}
+    </>
+  )
 }
 
 /** Renders Procedural_Model parts (code-generated primitives only). */
@@ -297,16 +388,26 @@ const BuildingMesh = memo(function BuildingMesh({
   const nowUnder = building.status === "under_construction"
   if (wasUnder.current && !nowUnder) completedAt.current = performance.now()
   wasUnder.current = nowUnder
+  // Upgrade animation (Req 22.3): the new level's model shows at once; the pulse lasts UPGRADE_ANIM_MS.
+  const levelRef = useRef(building.level)
+  const upgradedAt = useRef<number | null>(null)
+  if (building.level > levelRef.current) upgradedAt.current = performance.now()
+  levelRef.current = building.level
   // Req 31.4: completion animation, 1.5 s, skipped under reduced motion.
   useFrame(() => {
     const g = popRef.current
     if (!g) return
     const vis = constructionVisual(false, completedAt.current, performance.now(), reducedMotion)
-    if (vis.completion === null) {
+    let k = vis.completion === null ? 1 : 1 + 0.12 * Math.sin(vis.completion * Math.PI)
+    if (upgradedAt.current !== null) {
+      const u = upgradeState(performance.now() - upgradedAt.current, building.level - 1, building.level, reducedMotion)
+      if (u.done) upgradedAt.current = null
+      else k *= u.scale
+    }
+    if (k === 1) {
       if (g.scale.y !== 1) g.scale.set(1, 1, 1)
       return
     }
-    const k = 1 + 0.12 * Math.sin(vis.completion * Math.PI)
     g.scale.set(k, k, k)
   })
   const def = BUILDING_BY_ID.get(building.type)
@@ -318,13 +419,9 @@ const BuildingMesh = memo(function BuildingMesh({
   const cy = building.y + (h - 1) / 2
   const under = building.status === "under_construction"
 
-  // Construction progress drives the rise animation (0 -> fully built).
-  const progress =
-    under && def.buildSeconds > 0 && building.endsAt !== null
-      ? reducedMotion
-        ? 0.5 // static construction image (Req 31.7)
-        : Math.max(0.06, Math.min(1, 1 - (building.endsAt - now) / (def.buildSeconds * 1000)))
-      : 1
+  // Construction progress drives the staged scaffold (Req 22.2); the final stage shows when the build time elapses.
+  const durationMs = def.buildSeconds * 1000
+  const elapsedMs = under && durationMs > 0 && building.endsAt !== null ? Math.max(0, durationMs - (building.endsAt - now)) : 0
   const scaffold = constructionVisual(under, null, 0, reducedMotion).scaffold
 
   const isRoad = def.category === "road"
@@ -356,14 +453,9 @@ const BuildingMesh = memo(function BuildingMesh({
         <planeGeometry args={[w, h]} />
         <meshBasicMaterial color={LOT_COLORS[def.category]} transparent opacity={under ? 0.35 : 0.55} depthWrite={false} />
       </mesh>
-      {/* construction: scaffold + rising body */}
-      {scaffold && (
+      {/* construction: crane over the staged scaffold */}
+      {scaffold && !isRoad && (
         <group>
-          <mesh position={[0, bodyHeight * 0.6, 0]} raycast={() => null}>
-            <boxGeometry args={[Math.max(0.9, w * 0.98), bodyHeight * 1.15, Math.max(0.9, h * 0.98)]} />
-            <meshBasicMaterial color="#c9a97e" wireframe transparent opacity={0.5} />
-          </mesh>
-          {/* crane mast + jib */}
           <mesh position={[w * 0.35, bodyHeight * 0.9, -h * 0.35]} raycast={() => null}>
             <boxGeometry args={[0.07, bodyHeight * 1.8, 0.07]} />
             <meshBasicMaterial color="#e0a526" />
@@ -375,15 +467,20 @@ const BuildingMesh = memo(function BuildingMesh({
         </group>
       )}
       <group ref={popRef}>
-        <group scale={[1, under ? progress : 1, 1]}>
-          {def.category === "road" && def.id !== "roundabout" ? (
-            <RoadVisual typeId={def.id} w={w} h={h} mask={dirMask} under={under} opacity={under ? 0.55 : building.connected ? 1 : 0.5} />
-          ) : isStreetcarStop(building) || isStreetcarTrack(building) ? (
-            <StreetcarPieceVisual kind={isStreetcarStop(building) ? "stop" : "track"} w={w} h={h} mask={dirMask} under={under} opacity={under ? 0.55 : building.connected ? 1 : 0.5} />
-          ) : (
-            <BuildingVisual b={building} def={def} w={w} h={h} />
-          )}
-        </group>
+        {def.category === "road" && def.id !== "roundabout" ? (
+          <RoadVisual typeId={def.id} w={w} h={h} mask={dirMask} under={under} opacity={under ? 0.55 : building.connected ? 1 : 0.5} />
+        ) : isStreetcarStop(building) || isStreetcarTrack(building) ? (
+          <StreetcarPieceVisual kind={isStreetcarStop(building) ? "stop" : "track"} w={w} h={h} mask={dirMask} under={under} opacity={under ? 0.55 : building.connected ? 1 : 0.5} />
+        ) : under ? (
+          // Req 22.9: if the construction visual cannot render, show the final state; game state is untouched.
+          <FinalStateBoundary fallback={<BuildingVisual b={building} def={def} w={w} h={h} now={now} reducedMotion={reducedMotion} />}>
+            <ConstructionScaffold width={w} depth={h} height={bodyHeight} elapsedMs={elapsedMs} durationMs={durationMs} reducedMotion={reducedMotion} />
+          </FinalStateBoundary>
+        ) : (
+          <FinalStateBoundary fallback={null}>
+            <BuildingVisual b={building} def={def} w={w} h={h} now={now} reducedMotion={reducedMotion} />
+          </FinalStateBoundary>
+        )}
       </group>
       {building.abandoned && <AbandonedMarker w={w} h={h} height={bodyHeight} />}
       {def.category === "housing" && <OpinionBubbles zone={building} height={bodyHeight + 0.9} onTap={onBubbleTap} />}
@@ -429,6 +526,8 @@ interface TreeSpot {
   scale: number
   rot: number
   tone: number
+  /** Deterministic hash, used to pick a species and size variant. */
+  h: number
 }
 
 function borderTrees(): TreeSpot[] {
@@ -444,6 +543,7 @@ function borderTrees(): TreeSpot[] {
         scale: 0.65 + ((h >>> 4) % 60) / 100,
         rot: ((h >>> 24) % 628) / 100,
         tone: (h >>> 12) % 3,
+        h,
       })
     }
   }
@@ -548,6 +648,9 @@ export default function CityScene3D({
   visiting = false,
   publishProjection = false,
   region = null,
+  omega,
+  regionId,
+  rail,
 }: Props) {
   const groundTexture = useMemo(makeGroundTexture, [])
   const light = lightingAt(timeOfDay, now)
@@ -557,6 +660,23 @@ export default function CityScene3D({
   const [quality, setQuality] = useState(0)
   useEffect(() => () => groundTexture.dispose(), [groundTexture])
   const trees = useMemo(borderTrees, [])
+  const effectiveRegionId = regionId ?? CAPITAL_REGION_ID
+  const profile = profileForQuality(quality)
+  const officialRegion = LANDSCAPE_REGION_IDS.includes(effectiveRegionId)
+  // Req 21.1: region species and 3 size variants; the Capital_City and themed regions keep the generic border trees.
+  const speciesIds = useMemo(() => (region || !officialRegion ? [] : treeSpeciesForRegion(effectiveRegionId).map((sp) => sp.id)), [region, officialRegion, effectiveRegionId])
+  const treePlacements = useMemo(() => treePlacementsFor(trees, speciesIds), [trees, speciesIds])
+  const drawnTrees = useMemo(() => visibleTrees(treePlacements, profile), [treePlacements, profile])
+  const treeRot = useCallback((id: string) => trees[Number(id.slice(5))]?.rot ?? 0, [trees])
+  // Req 21.4: regional terrain material; an unavailable one falls back to the placeholder material (Req 21.7).
+  const terrain = terrainForProfile(effectiveRegionId, profile)
+  const wantsRegionTerrain = officialRegion || (effectiveRegionId !== CAPITAL_REGION_ID && !region)
+  const apronColor = region?.palette.ground ?? (wantsRegionTerrain ? terrain.material.ground : "#6b9a60")
+  const patches = useMemo(() => (wantsRegionTerrain && terrain.material.detailLayer ? trees.map((t) => ({ x: t.x + 0.4, y: -0.005, z: t.z - 0.3, rot: t.rot, scale: 0.8 + t.scale })) : []), [wantsRegionTerrain, terrain.material.detailLayer, trees])
+  const patchParts = useMemo(() => [{ shape: "box" as const, size: [1.6, 0.01, 1.1] as [number, number, number], position: [0, 0, 0] as [number, number, number], color: terrain.material.patch }], [terrain.material.patch])
+  const [centreRequest, setCentreRequest] = useState<CentreRequest | null>(null)
+  const lastTap = useRef<Tap | null>(null)
+  const centreSeq = useRef(0)
   const pointerDown = useRef<{ x: number; y: number } | null>(null)
   const paintEndRef = useRef(onTilePaintEnd)
   paintEndRef.current = onTilePaintEnd
@@ -594,7 +714,14 @@ export default function CityScene3D({
       if (!isTap(dx, dy)) return
     }
     const tile = tileFromPoint(event.point)
-    if (tile) onTileClick(tile)
+    if (tile) {
+      onTileClick(tile)
+      // Req 24.5: two taps on the same building within 300 ms and 24 px centre the camera on it.
+      const tap: Tap = { point: { x: event.nativeEvent.clientX, y: event.nativeEvent.clientY }, timeMs: performance.now(), buildingId: buildingAtTile(buildings, tile)?.id ?? null }
+      const centre = detectDoubleTap(lastTap.current, tap, buildings)
+      lastTap.current = centre ? null : tap
+      if (centre) setCentreRequest({ x: centre.x, z: centre.z, seq: ++centreSeq.current })
+    }
   }
 
   // ghost provider range preview
@@ -625,6 +752,7 @@ export default function CityScene3D({
     >
       <QualityGovernor onLevel={setQuality} />
       <VisitCameraKeeper visiting={visiting} />
+      <E2eHook />
       {publishProjection && <ProjectionPublisher />}
       <ambientLight intensity={light.ambientIntensity} color={light.ambientColor} />
       <directionalLight
@@ -645,7 +773,7 @@ export default function CityScene3D({
       {/* wild terrain apron around the grid — the margin ring shows through */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} raycast={() => null}>
         <planeGeometry args={[GRID.width + 2 * BUILD_MARGIN, GRID.height + 2 * BUILD_MARGIN]} />
-        <meshStandardMaterial color={region?.palette.ground ?? "#6b9a60"} roughness={1} />
+        <meshStandardMaterial color={apronColor} roughness={terrain.material.roughness} />
       </mesh>
       {region && <RegionTerrain region={region} reducedMotion={reducedMotion} />}
       {/* darker treeline strip marking the edge of the buildable area */}
@@ -660,7 +788,9 @@ export default function CityScene3D({
           <meshBasicMaterial color="#59854c" transparent opacity={0.9} depthWrite={false} />
         </mesh>
       ))}
-      <BorderTrees spots={trees} />
+      {patches.length > 0 && <PartInstances parts={patchParts} placements={patches} />}
+      {speciesIds.length > 0 ? <LandscapeTrees placements={drawnTrees} rotOf={treeRot} /> : <BorderTrees spots={trees} />}
+      <ShoreBlend buildings={buildings} />
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0.012, 0]}
@@ -690,22 +820,25 @@ export default function CityScene3D({
       ))}
       <NightBloom buildings={buildings} timeOfDay={timeOfDay} now={now} reducedMotion={reducedMotion} />
       <StreetcarLayer buildings={buildings} reducedMotion={reducedMotion} />
-      <TrainLayer buildings={buildings} reducedMotion={reducedMotion} />
+      <ModelTrains buildings={buildings} rail={rail} now={now} reducedMotion={reducedMotion} isNight={light.nightLights} />
+      {omega && <OmegaServicesLayer buildings={buildings} omega={omega} now={now} />}
       {overlay && coverage && <ServiceCoverageOverlay buildings={buildings} coverage={coverage} net={overlay} />}
       <VuDisasterEffects buildings={buildings} />
       {unlockedPlots && <LockedPlots unlockedPlots={unlockedPlots} onSelect={onPlotSelect} />}
       {showTraffic && <CongestionHeatOverlay buildings={buildings} congestion={congestion} />}
-      {showTraffic && <RouteVehicles buildings={buildings} vehicles={vehicles} congestion={congestion} level={quality} reducedMotion={reducedMotion} />}
+      {showTraffic && <ModelVehicles buildings={buildings} vehicles={vehicles} congestion={congestion} level={quality} reducedMotion={reducedMotion} isNight={light.nightLights} />}
       {roadPreview && roadPreview.tiles.length > 0 && <RoadPreviewOverlay preview={roadPreview} />}
       <OrbitControls
         makeDefault
         enablePan={!painting}
         mouseButtons={{ LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE }}
         touches={{ ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE }}
-        minDistance={SPAN * 0.12}
-        maxDistance={SPAN * 2.4}
-        maxPolarAngle={Math.PI / 2.8}
+        minDistance={MIN_ORBIT_DISTANCE}
+        maxDistance={MAX_ORBIT_DISTANCE}
+        minPolarAngle={MIN_POLAR}
+        maxPolarAngle={MAX_POLAR}
       />
+      <CameraRig centreRequest={centreRequest} reducedMotion={reducedMotion} />
     </Canvas>
   )
 }

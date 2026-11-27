@@ -3,12 +3,13 @@ import { CURRENCY_LABELS } from "@/lib/game/config"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type MayorsPassResult, type MayorsPassView, type PassTrackKey } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
-import { RegionSection } from "./region-panel"
+import PanelLayout, { PanelSection } from "./panel-layout"
 import { createKeyBook, describePassReward, SIMULATED_LABEL, storeErrorMessage } from "./store-logic"
 
 export interface MayorsPassPanelProps {
   /** Called with the City returned by the Server after a claim or purchase. */
   onCity: (city: CityState) => void
+  onClose: () => void
 }
 
 const TRACK_LABEL: Record<PassTrackKey, string> = { free: "Free", premium: "Premium", premium_plus: "Premium Plus" }
@@ -21,7 +22,7 @@ function formatRemaining(ms: number): string {
 }
 
 /** Mayor's Pass: three parallel tracks whose tiers are claimed, claimable or locked (Req 15.8). */
-export default function MayorsPassPanel({ onCity }: MayorsPassPanelProps) {
+export default function MayorsPassPanel({ onCity, onClose }: MayorsPassPanelProps) {
   const [pass, setPass] = useState<MayorsPassView | null>(null)
   const [serverTime, setServerTime] = useState(0)
   const [message, setMessage] = useState<string | null>(null)
@@ -64,16 +65,22 @@ export default function MayorsPassPanel({ onCity }: MayorsPassPanelProps) {
     }
   }
 
+  const season = pass?.season ?? null
   return (
-    <div className="mn-grid">
+    <PanelLayout title="Mayor's Pass" panelId="mayors-pass" onClose={onClose}>
       {message && <p role="status">{message}</p>}
-      <RegionSection title="Mayor's Pass">
+      <PanelSection title="Season">
         {!pass && <p className="mn-muted">Loading…</p>}
-        {pass && (
+        {pass && !pass.season && (
+          <p data-testid="pass-no-season">
+            Point accrual is paused. {pass.nextSeasonStartsAt !== null ? `Next season starts ${new Date(pass.nextSeasonStartsAt).toUTCString()}.` : "No upcoming season."}
+          </p>
+        )}
+        {pass && season && (
           <>
             <p>
-              Points <b>{pass.points}</b> · Tier <b>{pass.currentTier}</b> / {pass.season.tiers} ·{" "}
-              {pass.season.ended ? "Season ended, new claims are closed" : `${formatRemaining(pass.season.endsAt - serverTime)} left`}
+              Points <b>{pass.points}</b> · Tier <b>{pass.currentTier}</b> / {season.tiers} ·{" "}
+              {season.ended ? "Season ended, new claims are closed" : `${formatRemaining(season.endsAt - serverTime)} left`}
             </p>
             <div className="mn-row">
               {(["premium", "premium_plus"] as const).map((t) => {
@@ -82,8 +89,8 @@ export default function MayorsPassPanel({ onCity }: MayorsPassPanelProps) {
                   <button
                     key={t}
                     className="mn-btn small primary"
-                    disabled={busy || owned || pass.season.ended}
-                    onClick={() => void run(`unlock:${t}`, (k) => api.purchasePassTrack(t, k), `${TRACK_LABEL[t]} unlocked.`)}
+                    disabled={busy || owned || season.ended}
+                    onClick={() => void run(`unlock:${t}`, (k) => api.purchasePassTrack(t, k), `${TRACK_LABEL[t]} unlocked (${SIMULATED_LABEL}).`)}
                   >
                     {owned ? `${TRACK_LABEL[t]} unlocked` : `Unlock ${TRACK_LABEL[t]} (${pass.price[t]} ${CURRENCY_LABELS.cityCash}, ${SIMULATED_LABEL})`}
                   </button>
@@ -93,11 +100,11 @@ export default function MayorsPassPanel({ onCity }: MayorsPassPanelProps) {
             <small className="mn-muted">The Free track needs no purchase. Purchases are {SIMULATED_LABEL}: no real money is used.</small>
           </>
         )}
-      </RegionSection>
-      {pass && (
-        <div className="mn-grid cols-3" data-testid="pass-tracks">
+      </PanelSection>
+      {pass && season && (
+        <div className="mn-grid cols-3" data-testid="pass-tracks" style={{ gridColumn: "1 / -1" }}>
           {(["free", "premium", "premium_plus"] as const).map((track) => (
-            <RegionSection key={track} title={`${TRACK_LABEL[track]} track`}>
+            <PanelSection key={track} title={`${TRACK_LABEL[track]} track`}>
               {pass.tracks[track].tiers.map((t) => (
                 <div key={t.tier} className="mn-row" data-testid="pass-tier" data-track={track} data-state={t.state}>
                   <span>
@@ -110,21 +117,21 @@ export default function MayorsPassPanel({ onCity }: MayorsPassPanelProps) {
                   <button
                     className="mn-btn small primary"
                     disabled={busy || t.state !== "claimable"}
-                    onClick={() => void run(`claim:${track}:${t.tier}`, (k) => api.claimPassTier(track, t.tier, pass.season.id, k), "Reward claimed.")}
+                    onClick={() => void run(`claim:${track}:${t.tier}`, (k) => api.claimPassTier(track, t.tier, season.id, k), "Reward claimed.")}
                   >
                     {t.state === "claimed" ? "Claimed" : t.state === "claimable" ? "Claim" : "Locked"}
                   </button>
                 </div>
               ))}
-            </RegionSection>
+            </PanelSection>
           ))}
         </div>
       )}
       {pass && (pass.owned.seasonalBuildings.length > 0 || pass.owned.decorations.length > 0) && (
-        <RegionSection title="Owned from the pass">
+        <PanelSection title="Owned from the pass">
           <p>{[...pass.owned.seasonalBuildings, ...pass.owned.decorations].map((s) => s.replace(/_/g, " ")).join(", ")}</p>
-        </RegionSection>
+        </PanelSection>
       )}
-    </div>
+    </PanelLayout>
   )
 }

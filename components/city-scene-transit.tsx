@@ -10,9 +10,15 @@ import { findRailLines, type RailLine } from "@/lib/game/rail"
 import { findStreetcarLines, streetcarAt } from "@/lib/game/streetcars"
 import { TRAINS } from "@/lib/game/tuning"
 import type { Building } from "@/lib/game/types"
-import { DIR_E, DIR_N, DIR_S, DIR_W, intersectionShape, type IntersectionShape } from "./road-intersections"
+import { DIR_E, DIR_N, DIR_S, DIR_W, ROAD_PIECE_BASE_MASK, intersectionShape, type IntersectionShape } from "./road-intersections"
+import { roadTypeForBuilding, selectRoadModel } from "./road-models"
 
 type Box = (color: string, sx: number, sy: number, sz: number, x?: number, y?: number, z?: number) => React.ReactNode
+
+function roadPieceKind(modelId: string): keyof typeof ROAD_PIECE_BASE_MASK {
+  const kind = modelId.slice(modelId.lastIndexOf("_") + 1)
+  return kind in ROAD_PIECE_BASE_MASK ? (kind as keyof typeof ROAD_PIECE_BASE_MASK) : "straight"
+}
 
 const SHAPE_PAD: Record<IntersectionShape, string | null> = {
   none: null,
@@ -37,7 +43,13 @@ const ROAD_STYLE: Record<string, { slab: string; height: number; line: string; l
  */
 export function RoadVisual({ typeId, w, h, mask, under, opacity }: { typeId: string; w: number; h: number; mask: number; under: boolean; opacity: number }) {
   const style = ROAD_STYLE[typeId] ?? ROAD_STYLE.street
-  const shape = intersectionShape(mask)
+  // Req 20.2: the model and its 90-degree rotation come from the 4-neighbour connection pattern.
+  const level = roadTypeForBuilding(typeId)
+  const selection = level ? selectRoadModel(level, mask) : undefined
+  const piece = selection ? roadPieceKind(selection.modelId) : "straight"
+  // Drawn in the model's own frame (rotation 0); the rotation is applied to the group below.
+  const modelMask = selection ? ROAD_PIECE_BASE_MASK[piece] : mask
+  const shape = intersectionShape(modelMask)
   const box: Box = (color, sx, sy, sz, x = 0, y = 0, z = 0) => (
     <mesh key={`${color}${sx}${sy}${sz}${x}${y}${z}`} position={[x, y, z]} castShadow={!under} raycast={() => null}>
       <boxGeometry args={[sx, sy, sz]} />
@@ -47,12 +59,11 @@ export function RoadVisual({ typeId, w, h, mask, under, opacity }: { typeId: str
   const sh = style.height
   const lineY = sh + 0.005
   const lw = style.lineWidth
-  // With no neighbours, draw a single lane marking along x so a lone piece still reads as a road.
-  const dirs = shape === "none" ? DIR_E | DIR_W : mask
+  const dirs = modelMask
   const armX = w * 0.48
   const armZ = h * 0.48
   return (
-    <>
+    <group name={selection?.modelId} rotation={[0, selection?.rotationY ?? 0, 0]}>
       {box(style.slab, w * 0.96, sh, h * 0.96, 0, sh / 2, 0)}
       {style.edge &&
         // Edge strips along the road's long axis (median/barrier look for avenue and highway).
@@ -68,7 +79,7 @@ export function RoadVisual({ typeId, w, h, mask, under, opacity }: { typeId: str
       {SHAPE_PAD[shape] && typeId !== "dirt_road" && box(SHAPE_PAD[shape] as string, w * 0.46, 0.012, h * 0.46, 0, sh + 0.012, 0)}
       {shape === "cross" && box(style.line, w * 0.2, 0.014, h * 0.2, 0, sh + 0.02, 0)}
       {shape === "t" && box(style.line, w * 0.14, 0.014, h * 0.14, 0, sh + 0.02, 0)}
-    </>
+    </group>
   )
 }
 
@@ -148,7 +159,7 @@ export function StreetcarLayer({ buildings, reducedMotion }: { buildings: Buildi
 }
 
 /** Position and heading of a train shuttling back and forth along a rail line polyline. */
-function trainPose(line: RailLine, elapsedMs: number) {
+export function trainPose(line: RailLine, elapsedMs: number) {
   const path = line.path
   const legs = path.length - 1
   const lens = Array.from({ length: legs }, (_, i) => Math.hypot(path[i + 1].x - path[i].x, path[i + 1].y - path[i].y))

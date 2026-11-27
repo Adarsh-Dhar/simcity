@@ -7,16 +7,22 @@ import {
   checkPassClaim,
   claimPassTier,
   claimableTiers,
+  awardSeasonPoints,
+  emptyPassState,
+  enterSeason,
+  nextSeasonAfter,
   passSeasonAt,
+  seasonWindow,
   tierForPoints,
   unlockTrack,
   type PassClaims,
   type PassProgress,
 } from "./mayorsPass"
+import { PASS_WEEKLY_POINT_CAP, PASS_WEEK_MS, SEASON_CALENDAR } from "./mayorsPass.catalogue"
 import { freshCity } from "./test-utils"
 
-const NOW = 1_700_000_000_000
-const SEASON = passSeasonAt(NOW)
+const SEASON = seasonWindow(SEASON_CALENDAR[1])
+const NOW = SEASON.startsAt + 3 * 24 * 3600 * 1000
 const IN_SEASON = SEASON.startsAt + 1
 const maxPoints = MAYORS_PASS_THRESHOLDS[MAYORS_PASS_THRESHOLDS.length - 1] * 2
 
@@ -105,5 +111,59 @@ describe("Mayor's Pass properties", () => {
       }),
       { numRuns: 100 },
     )
+  })
+})
+
+describe("Mayor's Pass season calendar", () => {
+  it("includes the start instant, excludes the end instant and is undefined in gaps", () => {
+    for (const def of SEASON_CALENDAR) {
+      const w = seasonWindow(def)
+      expect(passSeasonAt(w.startsAt)?.id).toBe(def.id)
+      expect(passSeasonAt(w.endsAt - 1)?.id).toBe(def.id)
+      expect(passSeasonAt(w.endsAt)?.id).not.toBe(def.id)
+    }
+    const last = seasonWindow(SEASON_CALENDAR[SEASON_CALENDAR.length - 1])
+    const first = seasonWindow(SEASON_CALENDAR[0])
+    expect(passSeasonAt(first.startsAt - 1)).toBeUndefined()
+    expect(passSeasonAt(last.endsAt)).toBeUndefined()
+    expect(passSeasonAt(Date.UTC(2026, 11, 20))).toBeUndefined()
+  })
+
+  it("finds the next season, or none after the last", () => {
+    expect(nextSeasonAfter(Date.UTC(2026, 11, 20))?.id).toBe("season_2027_01")
+    expect(nextSeasonAfter(SEASON.startsAt)?.id).toBe("season_2027_01")
+    expect(nextSeasonAfter(Date.UTC(2030, 0, 1))).toBeUndefined()
+  })
+
+  it("rejects claims outside every season and for an ended season", () => {
+    const full = progress(maxPoints, true, true)
+    const gap = Date.UTC(2026, 11, 20)
+    const outside = checkPassClaim(full, EMPTY_PASS_CLAIMS, "free", 1, gap)
+    expect(outside.ok).toBe(false)
+    const ended = checkPassClaim(full, EMPTY_PASS_CLAIMS, "free", 1, SEASON.endsAt, SEASON)
+    expect(ended.ok || ended.code).toBe("season_ended")
+  })
+
+  it("starts a new season at zero points and zero claims", () => {
+    const old = { ...emptyPassState("season_2026_10"), claims: { free: [1, 2], premium: [], premium_plus: [] }, progress: progress(900, true, true) }
+    const next = enterSeason(old, SEASON_CALENDAR[1])
+    expect(next.progress.points).toBe(0)
+    expect(next.claims).toEqual(EMPTY_PASS_CLAIMS)
+    expect(enterSeason(next, SEASON_CALENDAR[1])).toBe(next)
+  })
+
+  it("clamps weekly points to the cap, resets by week and disables accrual outside a season", () => {
+    let p = emptyPassState("season_2026_11").progress
+    const a = awardSeasonPoints(p, PASS_WEEKLY_POINT_CAP - 10, NOW)
+    const b = awardSeasonPoints(a.progress, 25, NOW)
+    expect(b.credited).toBe(10)
+    expect(b.discarded).toBe(15)
+    expect(b.progress.points).toBe(PASS_WEEKLY_POINT_CAP)
+    const nextWeek = awardSeasonPoints(b.progress, 30, NOW + PASS_WEEK_MS)
+    expect(nextWeek.credited).toBe(30)
+    p = progress(77)
+    const off = awardSeasonPoints(p, 50, Date.UTC(2026, 11, 20))
+    expect(off.accrual).toBe(false)
+    expect(off.progress).toBe(p)
   })
 })

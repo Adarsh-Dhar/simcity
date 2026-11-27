@@ -6,11 +6,12 @@ import { createInitialCity } from "../engine"
 import { withinDisaster } from "../disasters"
 import { VU_TOWER } from "../tuning"
 import { launchVuDisaster, type VuDisasterType } from "../vu"
+import { DISASTER_BY_ID, VU_DISASTER_IDS } from "../vu.catalogue"
 import type { Building, CityState, SpecialItemId } from "../types"
 
 const T0 = 1_000_000
 const TYPES = ["dirt_road", "street", "roundabout", "avenue", "highway", "cottage", "farm", "vu_tower"] as const
-const DISASTERS = Object.keys(VU_TOWER.disasters) as VuDisasterType[]
+const DISASTERS = VU_DISASTER_IDS as VuDisasterType[]
 
 function mk(i: number, type: string, x: number, y: number): Building {
   return { id: `b${i}`, type, x, y, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] }
@@ -41,7 +42,7 @@ describe("Property 12: Vu disaster damage excludes roads and the tower", () => {
           const result = launchVuDisaster(city, disaster, tx, ty, T0)
           expect(result.ok).toBe(true)
           if (!result.ok) return
-          const radius = VU_TOWER.disasters[disaster].radius
+          const radius = DISASTER_BY_ID.get(disaster)!.radius
           const roadTypes = new Set(["dirt_road", "street", "roundabout", "avenue", "highway"])
           for (const b of result.state.buildings) {
             const before = city.buildings.find((o) => o.id === b.id)!

@@ -2,13 +2,16 @@ import { randomUUID } from "node:crypto"
 import type { PoolClient } from "pg"
 import { MAYORS_PASS, MAYORS_PASS_THRESHOLDS, PASS_TRACKS, type PassTrackId } from "../game/config"
 import {
-  addPassPoints,
+  awardSeasonPoints,
+  nextSeasonAfter,
+  applyPassPurchase,
   applyPassReward,
   checkPassClaim,
   EMPTY_PASS_CLAIMS,
   isTrackUnlocked,
   passReward,
   passSeasonAt,
+  seasonWindow,
   passTierState,
   tierForPoints,
   unlockTrack,
@@ -17,6 +20,7 @@ import {
   type PassSeason,
 } from "../game/mayorsPass"
 import { purchaseStoreItem, storePrice } from "../game/store"
+import { addEligiblePurchasePoints } from "../game/vip"
 import type { CityState } from "../game/types"
 import { ERROR_CODES } from "../shared/errorCodes"
 import { withTransaction } from "./db"
@@ -37,8 +41,11 @@ interface SeasonRow extends PassSeason {
   id: string
 }
 
-async function ensureSeason(db: Db, now: number): Promise<SeasonRow> {
-  const window = passSeasonAt(now)
+/** The row of the calendar season containing `now`, created on first use; null outside every season (Req 12.3). */
+async function ensureSeason(db: Db, now: number): Promise<SeasonRow | null> {
+  const def = passSeasonAt(now)
+  if (!def) return null
+  const window = seasonWindow(def)
   await db.query("SELECT pg_advisory_xact_lock(hashtext('mayors_pass_seasons'))")
   const found = await db.query("SELECT id FROM mayors_pass_seasons WHERE starts_at = to_timestamp($1::float8 / 1000.0)", [window.startsAt])
   let id = found.rows[0]?.id as string | undefined
@@ -58,18 +65,18 @@ async function loadSeason(db: Db, seasonId: string): Promise<SeasonRow | null> {
     [seasonId],
   )
   const row = res.rows[0] as { id: string; s: number; e: number } | undefined
-  return row ? { id: row.id, index: Math.floor(Math.round(row.s) / MAYORS_PASS.seasonMs), startsAt: Math.round(row.s), endsAt: Math.round(row.e) } : null
+  return row ? { id: row.id, startsAt: Math.round(row.s), endsAt: Math.round(row.e) } : null
 }
 
 /** Reads (creating on first use) and locks the Account's progress row for the season. */
 async function lockProgress(db: Db, seasonId: string, accountId: string): Promise<PassProgress> {
   await db.query("INSERT INTO mayors_pass_progress (season_id, account_id) VALUES ($1, $2) ON CONFLICT DO NOTHING", [seasonId, accountId])
   const res = await db.query(
-    "SELECT points, premium_unlocked, premium_plus_unlocked FROM mayors_pass_progress WHERE season_id = $1 AND account_id = $2 FOR UPDATE",
+    "SELECT points, premium_unlocked, premium_plus_unlocked, week_index, weekly_points FROM mayors_pass_progress WHERE season_id = $1 AND account_id = $2 FOR UPDATE",
     [seasonId, accountId],
   )
-  const r = res.rows[0] as { points: number; premium_unlocked: boolean; premium_plus_unlocked: boolean }
-  return { points: r.points, premiumUnlocked: r.premium_unlocked, premiumPlusUnlocked: r.premium_plus_unlocked }
+  const r = res.rows[0] as { points: number; premium_unlocked: boolean; premium_plus_unlocked: boolean; week_index: number; weekly_points: number }
+  return { points: r.points, premiumUnlocked: r.premium_unlocked, premiumPlusUnlocked: r.premium_plus_unlocked, weekIndex: r.week_index, weeklyPoints: r.weekly_points }
 }
 
 async function loadClaims(db: Db, seasonId: string, accountId: string): Promise<PassClaims> {
@@ -109,6 +116,8 @@ function passView(season: SeasonRow, progress: PassProgress, claims: PassClaims,
   }
   return {
     simulated: true,
+    accrualEnabled: true,
+    nextSeasonStartsAt: null as number | null,
     season: { id: season.id, startsAt: season.startsAt, endsAt: season.endsAt, ended: now >= season.endsAt, tiers: MAYORS_PASS.tiers },
     points: progress.points,
     currentTier: tierForPoints(progress.points),
@@ -120,6 +129,24 @@ function passView(season: SeasonRow, progress: PassProgress, claims: PassClaims,
   }
 }
 
+/** The view outside every season: no accrual, no claims, the next season's start or null (Req 12.3). */
+function noSeasonView(now: number) {
+  const next = nextSeasonAfter(now)
+  return {
+    simulated: true,
+    accrualEnabled: false,
+    nextSeasonStartsAt: next ? seasonWindow(next).startsAt : null,
+    season: null,
+    points: 0,
+    currentTier: 0,
+    premiumUnlocked: false,
+    premiumPlusUnlocked: false,
+    price: MAYORS_PASS.price,
+    tracks: Object.fromEntries(PASS_TRACKS.map((track) => [track, { unlocked: false, tiers: [] as PassTierView[] }])),
+    owned: { seasonalBuildings: [] as string[], decorations: [] as string[] },
+  }
+}
+
 /** The current season with the Account's points, tiers and claim states (Req 15.1, 15.2, 15.8). */
 export async function getMayorsPass(accountId: string, clock: () => number = Date.now): Promise<StoreOutcome> {
   return withTransaction(async (client): Promise<StoreOutcome> => {
@@ -127,6 +154,7 @@ export async function getMayorsPass(accountId: string, clock: () => number = Dat
     if (!loaded.ok) return storeFail(loaded.error)
     const now = clock()
     const season = await ensureSeason(client, now)
+    if (!season) return { ok: true, replayed: false, body: { city: loaded.city.state, cityVersion: loaded.city.version, serverTime: now, pass: noSeasonView(now) } }
     const progress = await lockProgress(client, season.id, accountId)
     const claims = await loadClaims(client, season.id, accountId)
     return { ok: true, replayed: false, body: { city: loaded.city.state, cityVersion: loaded.city.version, serverTime: now, pass: passView(season, progress, claims, now) } }
@@ -136,8 +164,15 @@ export async function getMayorsPass(accountId: string, clock: () => number = Dat
 /** Adds Pass points to the Account's current season. Runs in the caller's transaction. */
 export async function awardPassPoints(db: Db, accountId: string, points: number, now: number): Promise<PassProgress> {
   const season = await ensureSeason(db, now)
-  const progress = addPassPoints(await lockProgress(db, season.id, accountId), points)
-  await db.query("UPDATE mayors_pass_progress SET points = $3 WHERE season_id = $1 AND account_id = $2", [season.id, accountId, progress.points])
+  // Outside every season no points accrue (Req 12.3).
+  if (!season) return { points: 0, premiumUnlocked: false, premiumPlusUnlocked: false }
+  // The weekly cap clamps the award; the rest is discarded (Req 12.7, 12.8).
+  const award = awardSeasonPoints(await lockProgress(db, season.id, accountId), points, now)
+  const progress = award.progress
+  await db.query(
+    "UPDATE mayors_pass_progress SET points = $3, week_index = $4, weekly_points = $5 WHERE season_id = $1 AND account_id = $2",
+    [season.id, accountId, progress.points, progress.weekIndex ?? 0, progress.weeklyPoints ?? 0],
+  )
   return progress
 }
 
@@ -180,27 +215,21 @@ export function claimMayorsPass(input: MutationInput & { track: PassTrackId; tie
 export function purchaseMayorsPass(input: MutationInput & { track: "premium" | "premium_plus" }): Promise<StoreOutcome> {
   return mutateStore(input, async (db, stored, now) => {
     const season = await ensureSeason(db, now)
+    if (!season) return storeFail(ERROR_CODES.invalidRequest, { season: "no_active_season" })
     const progress = await lockProgress(db, season.id, input.accountId)
-    if (input.track === "premium" ? progress.premiumUnlocked || progress.premiumPlusUnlocked : progress.premiumPlusUnlocked) {
-      return storeFail(ERROR_CODES.invalidRequest, { track: "already_unlocked" })
+    const r = applyPassPurchase(stored.state, progress, input.track, now, input.idempotencyKey)
+    if (!r.ok) {
+      return r.error.code === "already_unlocked" ? storeFail(ERROR_CODES.invalidRequest, { track: "already_unlocked" }) : placementErrorOutcome(r.error)
     }
-    const itemId = `pass_${input.track}`
-    const r = purchaseStoreItem(stored.state, itemId, now, input.idempotencyKey)
-    if (!r.ok) return placementErrorOutcome(r.error)
-    const next = unlockTrack(progress, input.track)
+    const next = r.progress
+    const { itemId, price } = r
     await db.query(
       "UPDATE mayors_pass_progress SET premium_unlocked = $3, premium_plus_unlocked = $4 WHERE season_id = $1 AND account_id = $2",
       [season.id, input.accountId, next.premiumUnlocked, next.premiumPlusUnlocked],
     )
-    const price = storePrice(r.item)
-    // Premium_Plus also grants a temporary storage boost (gap-closure Req 12.5).
-    const boosted: CityState =
-      input.track === "premium_plus"
-        ? { ...r.state, tempStorage: { amount: MAYORS_PASS.premiumPlusStorageBoost.amount, until: now + MAYORS_PASS.premiumPlusStorageBoost.durationMs } }
-        : r.state
     return {
       ok: true,
-      state: boosted,
+      state: r.city,
       reason: `store_purchase:${itemId}`,
       lines: r.lines,
       storeRows: [{ itemId, currency: price.resource, amount: price.amount }],

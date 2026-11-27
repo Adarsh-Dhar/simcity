@@ -3,12 +3,13 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type VipClubView, type VipResult } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
 import { CURRENCY_LABELS } from "@/lib/game/config"
-import { RegionSection } from "./region-panel"
+import PanelLayout, { PanelSection } from "./panel-layout"
 import { createKeyBook, SIMULATED_LABEL, storeErrorMessage } from "./store-logic"
 
 export interface VipClubPanelProps {
   /** Called with the City returned by the Server after a read or claim. */
   onCity: (city: CityState) => void
+  onClose: () => void
 }
 
 function rewardText(r: { simoleons?: number; cityCash?: number }): string {
@@ -18,8 +19,8 @@ function rewardText(r: { simoleons?: number; cityCash?: number }): string {
   return parts.join(" + ")
 }
 
-/** VIP Club: points and milestone claims (Req 14.5). */
-export default function VipClubPanel({ onCity }: VipClubPanelProps) {
+/** VIP Club: monthly points, tier claims, next tier and time remaining (Req 14.1, 14.9). */
+export default function VipClubPanel({ onCity, onClose }: VipClubPanelProps) {
   const [vip, setVip] = useState<VipClubView | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -58,13 +59,22 @@ export default function VipClubPanel({ onCity }: VipClubPanelProps) {
     }
   }
   return (
-    <RegionSection title="VIP Club">
+    <PanelLayout title="VIP Club" panelId="vip-club" onClose={onClose}>
+    <PanelSection title="Monthly points">
       {message && <p role="status">{message}</p>}
       {!vip && <p className="mn-muted">Loading…</p>}
       {vip && (
         <>
           <p>
-            VIP points <b>{vip.points}</b> <small className="mn-muted">({SIMULATED_LABEL})</small>
+            Monthly VIP points <b>{vip.points}</b> <small className="mn-muted">({SIMULATED_LABEL})</small>
+          </p>
+          <p data-testid="vip-next-tier">
+            {vip.nextTier
+              ? `Next tier: ${vip.nextTier.threshold} points (${vip.nextTier.pointsNeeded} more), ${rewardText(vip.nextTier.reward)}`
+              : "No next tier"}
+          </p>
+          <p data-testid="vip-time-remaining" className="mn-muted">
+            Month ends in {vip.timeRemaining.days}d {vip.timeRemaining.hours}h {vip.timeRemaining.minutes}m
           </p>
           {vip.milestones.map((m) => (
             <div key={m.id} className="mn-row" data-testid="vip-milestone" data-claimed={m.claimed}>
@@ -80,6 +90,7 @@ export default function VipClubPanel({ onCity }: VipClubPanelProps) {
           ))}
         </>
       )}
-    </RegionSection>
+    </PanelSection>
+    </PanelLayout>
   )
 }

@@ -1,13 +1,19 @@
 import type { PoolClient } from "pg"
 import {
-  assignmentsForWeek,
+  assignmentDefById,
   claimAssignment,
+  festivalActiveForWeek,
+  initialSlotState,
   settleContestWeek,
+  toAssignment,
   weekIndexAt,
   weekWindow,
   type Assignment,
+  type ContestSlotState,
   type ContestStanding,
 } from "../game/contest"
+import { creditFestivalAssignmentTokens } from "../game/festival"
+import { CONTEST } from "../game/tuning"
 import { ERROR_CODES } from "../shared/errorCodes"
 import { withTransaction } from "./db"
 import { loadCity } from "./cities"
@@ -86,12 +92,23 @@ async function contestView(db: Db, accountId: string, standing: ContestStanding,
     points: standing.points,
     rewardsGranted: standing.rewardsGranted,
     assignmentPassPointsGrantedThisWeek: await loadGranted(db, week, accountId),
-    assignments: assignmentsForWeek(week, standing.league).map((a) => ({
-      ...a,
-      progress: progress[a.templateId] ?? 0,
-      claimed: claimed.includes(a.templateId),
+    festivalActive: festivalActiveForWeek(week),
+    slots: weekSlots(week, standing.league).map((slot) => ({
+      slotIndex: slot.slotIndex,
+      choices: slot.offered.map((id) => {
+        const a = toAssignment(assignmentDefById(id)!)
+        return { ...a, progress: progress[id] ?? 0, claimed: claimed.includes(id) }
+      }),
     })),
+    assignments: weekSlots(week, standing.league).flatMap((slot) =>
+      slot.offered.map((id) => ({ ...toAssignment(assignmentDefById(id)!), slotIndex: slot.slotIndex, progress: progress[id] ?? 0, claimed: claimed.includes(id) })),
+    ),
   }
+}
+/** Slot states for a week: festival choices apply while the week overlaps the Festival_Season (Req 11.2, 11.5). */
+function weekSlots(week: number, league: number): ContestSlotState[] {
+  const festival = festivalActiveForWeek(week)
+  return Array.from({ length: CONTEST.assignmentsPerWeek }, (_, i) => initialSlotState(week, league, i, festival))
 }
 /** The Account's current Assignments, progress, claim states and League (Req 9.18). */
 export async function getContest(accountId: string, clock: () => number = Date.now): Promise<StoreOutcome> {
@@ -122,10 +139,16 @@ export function claimContestAssignment(input: MutationInput & { templateId: stri
   return mutateStore(input, async (db, stored, now) => {
     const standing = await lockStanding(db, input.accountId, now)
     const week = weekIndexAt(now)
-    const assignment: Assignment | undefined = assignmentsForWeek(week, standing.league).find((a) => a.templateId === input.templateId)
-    if (!assignment) return storeFail(ERROR_CODES.notFound, { templateId: "unknown_assignment" })
+    const slot = weekSlots(week, standing.league).find((s) => s.offered.includes(input.templateId))
+    const def = slot ? assignmentDefById(input.templateId) : undefined
+    if (!slot || !def) return storeFail(ERROR_CODES.notFound, { templateId: "unknown_assignment" })
+    const assignment: Assignment = toAssignment(def)
     const progress = (await loadProgress(db, week, input.accountId))[assignment.templateId] ?? 0
     const claimedIds = await loadClaimed(db, week, input.accountId)
+    // One completed Assignment per slot per week (the slot is spent once a choice is claimed).
+    if (!claimedIds.includes(assignment.templateId) && slot.offered.some((id) => claimedIds.includes(id))) {
+      return storeFail(ERROR_CODES.invalidRequest, { claim: "slot_already_claimed" })
+    }
     const granted = await loadGranted(db, week, input.accountId)
     const result = claimAssignment(
       {
@@ -133,6 +156,8 @@ export function claimContestAssignment(input: MutationInput & { templateId: stri
         weekIndex: week,
         claimedAssignmentIds: claimedIds,
         assignmentPassPointsGrantedThisWeek: granted,
+        // Standing points reset at settlement, so they are this week's earned total (weekly cap, Req 10.8).
+        contestPointsGrantedThisWeek: standing.points,
       },
       assignment,
       progress,
@@ -155,7 +180,7 @@ export function claimContestAssignment(input: MutationInput & { templateId: stri
     const next: ContestStanding = { ...standing, points: standing.points + result.contestPointsGranted }
     return {
       ok: true,
-      state: stored.state,
+      state: creditFestivalAssignmentTokens(stored.state, assignment.templateId),
       reason: `contest_claim:${assignment.templateId}`,
       lines: [],
       audit: {

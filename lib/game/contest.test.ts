@@ -2,13 +2,26 @@
 import { describe, expect, it } from "vitest"
 import { disasterForSlot } from "./disasters"
 import {
-  assignmentsForWeek,
+  ASSIGNMENT_CATALOGUE,
+  WEEKLY_CONTEST_POINT_CAP,
+  advanceSlotProgress,
+  assignmentChoicesForSlot,
+  assignmentDefById,
+  choicesPerSlot,
   claimAssignment,
+  claimLeagueReward,
+  creditContestPoints,
+  initialSlotState,
+  leagueReward,
+  pickAssignmentChoice,
+  reroll,
+  rerollsPerWeek,
   CONTEST_EPOCH_MS,
   CONTEST_WEEK_MS,
   MAX_LEAGUE,
   nextLeague,
   settleContestWeek,
+  toAssignment,
   weekIndexAt,
   weekWindow,
   type ContestStanding,
@@ -72,16 +85,60 @@ describe("contest functions", () => {
     expect(weekWindow(4).endsAt).toBe(weekWindow(5).startsAt)
   })
 
-  it("assignmentsForWeek is deterministic, distinct, and league-monotonic", () => {
-    const a = assignmentsForWeek(10, 2)
-    expect(assignmentsForWeek(10, 2)).toEqual(a)
-    expect(a).toHaveLength(CONTEST.assignmentsPerWeek)
-    expect(new Set(a.map((x) => x.templateId)).size).toBe(a.length)
-    const hi = assignmentsForWeek(10, 3)
-    a.forEach((x, i) => {
-      expect(hi[i].templateId).toBe(x.templateId)
-      expect(hi[i].target).toBeGreaterThan(x.target)
-    })
+  it("toAssignment flattens a catalogue entry", () => {
+    const def = assignmentChoicesForSlot(10, 2, 0, false)[0]
+    expect(toAssignment(def)).toEqual({ templateId: def.id, name: def.name, target: def.target, contestPoints: def.points, passPoints: def.passPoints })
+    expect(assignmentDefById(def.id)).toBe(def)
+  })
+
+  it("the old fixed assignments are gone", () => {
+    const ids = new Set(ASSIGNMENT_CATALOGUE.map((d) => d.id))
+    expect(ids.has("build_buildings")).toBe(false)
+    expect(ids.has("serve_citizens")).toBe(false)
+    expect(ids.has("complete_contracts")).toBe(false)
+  })
+
+  it("choices are seeded and sized; festival adds a festival choice; rerolls differ and count down", () => {
+    expect(assignmentChoicesForSlot(3, 1, 0, false)).toEqual(assignmentChoicesForSlot(3, 1, 0, false))
+    expect(assignmentChoicesForSlot(3, 1, 0, false)).toHaveLength(choicesPerSlot(false))
+    expect(assignmentChoicesForSlot(3, 1, 0, false).some((d) => d.festival)).toBe(false)
+    const fest = assignmentChoicesForSlot(3, 1, 0, true)
+    expect(fest).toHaveLength(choicesPerSlot(true))
+    expect(fest.some((d) => d.festival)).toBe(true)
+    expect(choicesPerSlot(true)).toBeGreaterThan(choicesPerSlot(false))
+    expect(rerollsPerWeek(true)).toBe(2 * rerollsPerWeek(false))
+    const s0 = initialSlotState(3, 1, 0, false)
+    const r = reroll(s0, 2)
+    if ("error" in r) throw new Error(r.error)
+    expect(r.remainingRerolls).toBe(1)
+    expect(r.state.offered.some((id) => s0.offered.includes(id))).toBe(false)
+    expect(reroll(s0, 0)).toEqual({ error: "no_rerolls_remaining", remainingRerolls: 0 })
+  })
+
+  it("pick starts the timer, rejects repeats and unoffered ids, and the timer can fail the slot", () => {
+    const s0 = initialSlotState(3, 1, 0, false)
+    expect(pickAssignmentChoice(s0, "not_offered", 0)).toEqual({ error: "choice_not_offered" })
+    const p = pickAssignmentChoice(s0, s0.offered[0], 1000)
+    if ("error" in p) throw new Error(p.error)
+    const def = assignmentDefById(s0.offered[0])!
+    expect(p).toMatchObject({ status: "active", progress: 0, endsAt: 1000 + def.durationMs })
+    expect(pickAssignmentChoice(p, s0.offered[1], 2000)).toEqual({ error: "slot_already_picked" })
+    const half = advanceSlotProgress(p, def.target - 1, 2000)
+    expect(half.progress).toBe(def.target - 1)
+    const failed = advanceSlotProgress(half, 5, p.endsAt!)
+    expect(failed).toMatchObject({ status: "failed", progress: def.target - 1 })
+    expect(advanceSlotProgress(half, 1, p.endsAt! - 1).status).toBe("completed")
+  })
+
+  it("creditContestPoints never passes the weekly cap", () => {
+    expect(creditContestPoints(WEEKLY_CONTEST_POINT_CAP - 3, 10)).toBe(3)
+    expect(creditContestPoints(WEEKLY_CONTEST_POINT_CAP, 10)).toBe(0)
+  })
+
+  it("claimLeagueReward pays once", () => {
+    const a = claimLeagueReward([], 4, 1)
+    expect(a).toMatchObject({ ok: true, amount: leagueReward(1) })
+    expect(claimLeagueReward([4], 4, 1)).toEqual({ ok: false, code: "already_claimed", amount: 0 })
   })
 
   it("nextLeague promotes the top, demotes the bottom and respects bounds", () => {
@@ -111,7 +168,7 @@ describe("contest functions", () => {
 
   it("claimAssignment requires completion, grants once and honors the weekly cap", () => {
     const pass = { points: 0, premiumUnlocked: false, premiumPlusUnlocked: false }
-    const [first] = assignmentsForWeek(7, 0)
+    const first = toAssignment(assignmentChoicesForSlot(7, 0, 0, false)[0])
     const base = { pass }
     const early = claimAssignment(base, first, first.target - 1, 7)
     expect(early.ok).toBe(false)
@@ -124,5 +181,18 @@ describe("contest functions", () => {
     expect(capped.ok && capped.passPointsGranted).toBe(0)
     // A new week resets the claimed set.
     expect(claimAssignment(done.state, first, first.target, 8).ok).toBe(true)
+  })
+})
+
+describe("festival season end (Req 11.5, 11.7)", () => {
+  it("clamps remaining rerolls to max(0, min(remaining, standard - used))", async () => {
+    const { clampRerollsAtSeasonEnd, festivalActiveForWeek, rerollsPerWeek, weekIndexAt } = await import("./contest")
+    const std = rerollsPerWeek(false)
+    expect(clampRerollsAtSeasonEnd(std * 2, 0)).toBe(std)
+    expect(clampRerollsAtSeasonEnd(1, 0)).toBe(1)
+    expect(clampRerollsAtSeasonEnd(5, std + 3)).toBe(0)
+    const { FESTIVAL_SEASON } = await import("./festival.catalogue")
+    expect(festivalActiveForWeek(weekIndexAt(FESTIVAL_SEASON.startUtc + 1))).toBe(true)
+    expect(festivalActiveForWeek(weekIndexAt(FESTIVAL_SEASON.endUtc) + 1)).toBe(false)
   })
 })

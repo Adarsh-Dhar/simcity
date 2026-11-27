@@ -27,7 +27,7 @@ function cityWith(b: Building, regionalCurrency: Record<string, number>): CitySt
 describe("Feature: buildit-parity-gap-closure, Property 30: Hot Spot upgrade is a target-currency-level gate", () => {
   it("rejects a non-Hot_Spot building unchanged", () => {
     fc.assert(
-      fc.property(fc.constantFrom(...otherTypes), fc.integer({ min: 1, max: 5 }), fc.integer({ min: 0, max: 100000 }), (type, level, bal) => {
+      fc.property(fc.constantFrom(...otherTypes), fc.integer({ min: 1, max: 10 }), fc.integer({ min: 0, max: 100000 }), (type, level, bal) => {
         const city = cityWith(mk(type, level), { forest: bal, desert: bal, industrial: bal, tundra: bal, island: bal })
         const r = upgradeHotSpot(city, "b1", 0)
         expect(r.ok).toBe(false)
@@ -39,7 +39,7 @@ describe("Feature: buildit-parity-gap-closure, Property 30: Hot Spot upgrade is 
 
   it("rejects when balance < cost, leaving state unchanged", () => {
     fc.assert(
-      fc.property(fc.constantFrom(...upgradable), fc.integer({ min: 1, max: 4 }), fc.nat(), (def, level, n) => {
+      fc.property(fc.constantFrom(...upgradable), fc.integer({ min: 1, max: 9 }), fc.nat(), (def, level, n) => {
         const cost = hotSpotUpgradeCost(level)
         const bal = n % cost
         const city = cityWith(mk(def.id, level), { [def.nativeRegion!]: bal })
@@ -66,7 +66,7 @@ describe("Feature: buildit-parity-gap-closure, Property 30: Hot Spot upgrade is 
     fc.assert(
       fc.property(
         fc.constantFrom(...upgradable),
-        fc.integer({ min: 1, max: 4 }),
+        fc.integer({ min: 1, max: 9 }),
         fc.oneof(fc.constant(0), fc.integer({ min: 0, max: 5000 })),
         (def, level, surplus) => {
           const cost = hotSpotUpgradeCost(level)

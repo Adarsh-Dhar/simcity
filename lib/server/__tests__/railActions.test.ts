@@ -21,29 +21,21 @@ function run(raw: unknown, c: CityState) {
 }
 
 describe("rail action schemas", () => {
-  it("parses the three rail actions", () => {
+  it("parses the buyTrain action", () => {
     expect(CityActionSchema.safeParse({ ...base, kind: "buyTrain", payload: { lineId: "rail-a" } }).success).toBe(true)
-    expect(CityActionSchema.safeParse({ ...base, kind: "upgradeTrain", payload: { lineId: "rail-a", trainId: "t1" } }).success).toBe(true)
-    expect(CityActionSchema.safeParse({ ...base, kind: "collectRail" }).success).toBe(true)
   })
   it("rejects missing ids and extra fields", () => {
     expect(CityActionSchema.safeParse({ ...base, kind: "buyTrain", payload: {} }).success).toBe(false)
-    expect(CityActionSchema.safeParse({ ...base, kind: "upgradeTrain", payload: { lineId: "x" } }).success).toBe(false)
-    expect(CityActionSchema.safeParse({ ...base, kind: "collectRail", payload: { railCurrency: 9 } }).success).toBe(false)
     expect(CityActionSchema.safeParse({ ...base, kind: "buyTrain", payload: { lineId: "x", cost: 0 } }).success).toBe(false)
   })
 })
 
 describe("rail action dispatch", () => {
-  it("dispatches buyTrain, upgradeTrain and collectRail to the engine", () => {
+  it("dispatches buyTrain to the engine and no longer accepts the removed upgrade and collect actions", () => {
     const bought = run({ ...base, kind: "buyTrain", payload: { lineId: "rail-a" } }, city())
     expect(bought.ok && bought.state.rail?.lines["rail-a"].trains).toHaveLength(1)
-    if (!bought.ok) return
-    const funded = { ...bought.state, railCurrency: 1000 }
-    const up = run({ ...base, idempotencyKey: "key-upgrade1", kind: "upgradeTrain", payload: { lineId: "rail-a", trainId: "rail-a-train-1" } }, funded)
-    expect(up.ok && up.state.rail?.lines["rail-a"].trains[0].level).toBe(2)
-    const col = run({ ...base, idempotencyKey: "key-collect1", kind: "collectRail" }, funded)
-    expect(col.ok).toBe(true)
+    expect(CityActionSchema.safeParse({ ...base, kind: "upgradeTrain", payload: { lineId: "rail-a", trainId: "t1" } }).success).toBe(false)
+    expect(CityActionSchema.safeParse({ ...base, kind: "collectRail" }).success).toBe(false)
   })
   it("a repeated idempotency key does not apply buyTrain twice", () => {
     const raw = { ...base, kind: "buyTrain", payload: { lineId: "rail-a" } }

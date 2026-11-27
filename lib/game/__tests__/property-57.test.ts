@@ -7,6 +7,14 @@ import { SAVE_VERSION, migrateCity } from "../../accounts"
 import type { CityState } from "../types"
 import { arbCity } from "../test-utils"
 
+// Fields the mechanics-parity migration chain adds (task 13.2); every other field must survive unchanged.
+const CHAIN_ADDED = ["railMigratedAt", "omegaMigratedAt", "vipMigratedAt", "regionMigratedAt", "massTransit", "omega", "vip"] as const
+const withoutChain = (c: CityState): Record<string, unknown> => {
+  const copy: Record<string, unknown> = { ...c }
+  for (const k of CHAIN_ADDED) delete copy[k]
+  return copy
+}
+
 describe("Property 57: migration preserves all City data while upgrading the version", () => {
   it("keeps every field of an older-version city and stamps the current version", () => {
     fc.assert(
@@ -15,7 +23,7 @@ describe("Property 57: migration preserves all City data while upgrading the ver
         const { saved } = migrateCity(stored)
         expect(saved.v).toBe(SAVE_VERSION)
         expect(saved.city.schemaVersion).toBe(SAVE_VERSION)
-        expect({ ...saved.city, schemaVersion: 0 }).toEqual({ ...city, schemaVersion: 0 })
+        expect({ ...withoutChain(saved.city), schemaVersion: 0 }).toEqual({ ...withoutChain(city), schemaVersion: 0 })
       }),
       { numRuns: 100 },
     )
@@ -30,7 +38,7 @@ describe("Property 57: migration preserves all City data while upgrading the ver
         expect(saved.v).toBe(SAVE_VERSION)
         expect(saved.city.simoleons).toBe(coins)
         expect(messages).toEqual([])
-        expect({ ...saved.city, schemaVersion: 0, simoleons: 0 }).toEqual({ ...city, schemaVersion: 0, simoleons: 0 })
+        expect({ ...withoutChain(saved.city), schemaVersion: 0, simoleons: 0 }).toEqual({ ...withoutChain(city), schemaVersion: 0, simoleons: 0 })
       }),
       { numRuns: 100 },
     )

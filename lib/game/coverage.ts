@@ -4,6 +4,8 @@
 // with spare capacity. Deterministic — consumers are processed in a stable
 // order so results never flicker between ticks.
 
+import { OMEGA_BUILDING_TYPES } from "./omega.catalogue"
+
 import {
   ESSENTIAL_SERVICES,
   UTILITY_ABANDONMENT_DELAY_SECONDS,
@@ -288,8 +290,8 @@ export function computeCoverage(buildings: Building[]): Coverage {
           consumers.push({ id: b.id, kind, demand, priority, x: c.x, y: c.y })
         }
       } else if (kind === "control") {
-        // Only Courier_Drones consume Control_Grid coverage.
-        if (b.type === "courier_drone") consumers.push({ id: b.id, kind, demand: 1, priority: 0, x: c.x, y: c.y })
+        // Every OMEGA building consumes ControlNet coverage (Req 7.6, 7.7).
+        if (OMEGA_BUILDING_TYPES.includes(b.type)) consumers.push({ id: b.id, kind, demand: 1, priority: 0, x: c.x, y: c.y })
       } else if (def.category === "housing") {
         consumers.push({
           id: b.id,

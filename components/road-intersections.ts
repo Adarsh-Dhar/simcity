@@ -84,3 +84,37 @@ export function isRoadPiece(b: Building): boolean {
 export function roadDirections(buildings: readonly Building[]): Map<string, number> {
   return connectedDirections(buildings, isRoadPiece)
 }
+
+export type RoadPieceKind = "straight" | "curve" | "t" | "cross" | "end"
+export interface RoadPiecePlacement {
+  piece: RoadPieceKind
+  /** Clockwise quarter turns (0-3); the model is rotated by rotation * 90 degrees. */
+  rotation: 0 | 1 | 2 | 3
+}
+/** Rotate a direction mask clockwise by `turns` quarter turns (N -> E -> S -> W -> N). */
+export function rotateMask(mask: number, turns: number): number {
+  let m = mask & 15
+  for (let i = 0; i < (((turns % 4) + 4) % 4); i++) m = ((m << 1) | (m >> 3)) & 15
+  return m
+}
+/** Open sides of each piece at rotation 0: straight N+S, curve N+E, T N+E+S, cross all, end N. */
+export const ROAD_PIECE_BASE_MASK: Record<RoadPieceKind, number> = {
+  straight: DIR_N | DIR_S,
+  curve: DIR_N | DIR_E,
+  t: DIR_N | DIR_E | DIR_S,
+  cross: 15,
+  end: DIR_N,
+}
+/**
+ * Piece kind and rotation for a connection mask, so every open edge faces a connected neighbour.
+ * An isolated road (mask 0) renders as a straight piece.
+ */
+export function roadPieceForMask(mask: number): RoadPiecePlacement {
+  const m = mask & 15
+  const shape = intersectionShape(m)
+  const piece: RoadPieceKind = shape === "none" ? "straight" : shape === "corner" ? "curve" : shape
+  const base = ROAD_PIECE_BASE_MASK[piece]
+  if (shape === "none") return { piece, rotation: 0 }
+  for (const rotation of [0, 1, 2, 3] as const) if (rotateMask(base, rotation) === m) return { piece, rotation }
+  return { piece, rotation: 0 }
+}

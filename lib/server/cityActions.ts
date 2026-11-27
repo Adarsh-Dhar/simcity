@@ -17,13 +17,18 @@ import { claimAchievementTier } from "../game/achievements"
 import { claimEventReward } from "../game/events"
 import { completeCitizenDeal, fulfillCargoShipment, refreshCargoAndDeals } from "../game/shipments"
 import { upgradeHotSpot } from "../game/hotspots"
-import { buyTrain, collectRail, upgradeTrain } from "../game/trains"
+import { buyTrain, purchaseTrainCar, setTrainConfig } from "../game/trains"
+import { dispatchTrain } from "../game/railDispatch"
+import { claimTrainPassTier } from "../game/massTransit"
+import { collectNeoBank, placeOmegaBuilding, sellToNeoMall, startLabProduction, startResearch, upgradeOmegaBuilding } from "../game/omega"
+import { OMEGA_BUILDING_TYPES } from "../game/omega.catalogue"
+import { requestSkyBridge } from "../game/omegaServices"
+import { claimFestivalTier, upgradeFestivalBuilding } from "../game/festival"
 import { repairBuilding, setDisastersEnabled } from "../game/disasters"
-import { buyNeoCredits, sellNeoCredits } from "../game/future"
-import { VU_TOWER } from "../game/tuning"
-import { launchVuDisaster, upgradeVuTower } from "../game/vu"
+import { VU_DISASTER_IDS } from "../game/vu.catalogue"
+import { completeRecoveryAction, launchVuDisaster, upgradeVuTower } from "../game/vu"
 import type { VuDisasterType } from "../game/vu"
-import { setTimeOfDay } from "../game/lighting"
+import { CAPITAL_REGION_ID, TIME_SETTING_MAX, setRegionTimeOfDay, setTimeOfDay } from "../game/lighting"
 import { ARCHITECT_POOL, buyArchitectOffer } from "../game/architect"
 
 /**
@@ -69,6 +74,18 @@ const coord = z.number().int().min(-1024).max(1024)
 const quantity = z.number().int().min(1).max(1_000_000)
 const rotation = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
 const tiles = z.array(z.strictObject({ x: coord, y: coord })).min(1).max(512)
+
+const omegaBuildingType = z.enum(ids(OMEGA_BUILDING_TYPES))
+const hour = z.number().min(0).max(TIME_SETTING_MAX)
+
+/**
+ * Regions whose Time_Setting the city may change (Req 15.1). The city state has no region list, so the
+ * owned set is the Capital plus every Region the city holds a Regional_Currency balance or a stored
+ * Time_Setting for. Purchased Regions always hold one of those once the player has used them.
+ */
+export function ownedRegionIdsFor(city: CityState): string[] {
+  return [...new Set([CAPITAL_REGION_ID, ...Object.keys(city.regionalCurrency ?? {}), ...Object.keys(city.regionTimeSettings ?? {})])]
+}
 
 const none = z.strictObject({}).default({})
 
@@ -158,13 +175,24 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("buyGlobalOffer", z.strictObject({ offerId: entityId })),
   action("buyMunicipalSpecial", z.strictObject({ itemId: z.enum(trade.MUNICIPAL_SPECIAL_IDS as [string, ...string[]]), qty: quantity })),
   action("buyTrain", z.strictObject({ lineId: entityId })),
-  action("upgradeTrain", z.strictObject({ lineId: entityId, trainId: entityId })),
-  action("collectRail", none),
+  action("purchaseTrainCar", z.strictObject({ carId: entityId })),
+  action("setTrainConfig", z.strictObject({ lineId: entityId, trainId: entityId, carIds: z.array(entityId).max(32) })),
+  action("dispatchTrain", z.strictObject({ lineId: entityId, trainId: entityId, slotIndex: z.number().int().min(0).max(64) })),
+  action("claimTrainPassTier", z.strictObject({ tier: z.number().int().min(1).max(100) })),
+  action("placeOmegaBuilding", z.strictObject({ type: omegaBuildingType, x: coord, y: coord })),
+  action("upgradeOmegaBuilding", building),
+  action("collectNeoBank", none),
+  action("startLabProduction", z.strictObject({ buildingId: entityId, componentId: entityId })),
+  action("startResearch", z.strictObject({ buildingId: entityId, componentId: entityId })),
+  action("sellToNeoMall", z.strictObject({ buildingId: entityId, goodId: entityId, qty: quantity })),
+  action("requestSkyBridge", z.strictObject({ anchorA: entityId, anchorB: entityId })),
+  action("completeRecoveryAction", z.strictObject({ buildingId: entityId, actionId: entityId })),
+  action("setRegionTimeOfDay", z.strictObject({ regionId: entityId, hour })),
+  action("upgradeFestivalBuilding", building),
+  action("claimFestivalTier", z.strictObject({ tier: z.number().int().min(1).max(100) })),
   action("upgradeHotSpot", z.strictObject({ buildingId: entityId })),
-  action("launchVuDisaster", z.strictObject({ disasterType: z.enum(ids(Object.keys(VU_TOWER.disasters))), x: coord, y: coord })),
+  action("launchVuDisaster", z.strictObject({ disasterType: z.enum(ids(VU_DISASTER_IDS)), x: coord, y: coord })),
   action("upgradeVuTower", none),
-  action("buyNeoCredits", z.strictObject({ amount: quantity })),
-  action("sellNeoCredits", z.strictObject({ amount: quantity })),
   action(
     "setTimeOfDay",
     z.strictObject({ mode: z.enum(["cycle", "sunrise", "noon", "sunset", "midnight"]), paused: z.boolean() }),
@@ -335,30 +363,74 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
       const p = req.payload
       return (c, now, k) => buyTrain(c, p.lineId, now, k)
     }
-    case "upgradeTrain": {
+    case "purchaseTrainCar": {
       const p = req.payload
-      return (c, now, k) => upgradeTrain(c, p.lineId, p.trainId, now, k)
+      return (c, now, k) => purchaseTrainCar(c, p.carId, now, k)
+    }
+    case "setTrainConfig": {
+      const p = req.payload
+      return (c, now, k) => setTrainConfig(c, p.lineId, p.trainId, p.carIds, now, k)
+    }
+    case "dispatchTrain": {
+      const p = req.payload
+      return (c, now, k) => dispatchTrain(c, p.lineId, p.trainId, p.slotIndex, now, k)
+    }
+    case "claimTrainPassTier": {
+      const p = req.payload
+      return (c, now, k) => claimTrainPassTier(c, p.tier, now, k)
+    }
+    case "placeOmegaBuilding": {
+      const p = req.payload
+      return (c, now, k) => placeOmegaBuilding(c, p.type, p.x, p.y, now, k)
+    }
+    case "upgradeOmegaBuilding": {
+      const p = req.payload
+      return (c, now, k) => upgradeOmegaBuilding(c, p.buildingId, now, k)
+    }
+    case "collectNeoBank":
+      return (c, now, k) => collectNeoBank(c, now, k)
+    case "startLabProduction": {
+      const p = req.payload
+      return (c, now, k) => startLabProduction(c, p.buildingId, p.componentId, now, k)
+    }
+    case "startResearch": {
+      const p = req.payload
+      return (c, now, k) => startResearch(c, p.buildingId, p.componentId, now, k)
+    }
+    case "sellToNeoMall": {
+      const p = req.payload
+      return (c, now, k) => sellToNeoMall(c, p.buildingId, p.goodId, p.qty, now, k)
+    }
+    case "requestSkyBridge": {
+      const p = req.payload
+      return (c, now, k) => requestSkyBridge(c, p.anchorA, p.anchorB, now, k)
+    }
+    case "completeRecoveryAction": {
+      const p = req.payload
+      return (c, now, k) => completeRecoveryAction(c, p.buildingId, p.actionId, now, k)
+    }
+    case "setRegionTimeOfDay": {
+      const p = req.payload
+      return (c, _now, k) => setRegionTimeOfDay(c, p.regionId, p.hour, ownedRegionIdsFor(c), k)
+    }
+    case "upgradeFestivalBuilding": {
+      const p = req.payload
+      return (c, now) => upgradeFestivalBuilding(c, p.buildingId, now)
+    }
+    case "claimFestivalTier": {
+      const p = req.payload
+      return (c) => claimFestivalTier(c, p.tier)
     }
     case "upgradeHotSpot": {
       const p = req.payload
       return (c, now, k) => upgradeHotSpot(c, p.buildingId, now, k)
     }
-    case "collectRail":
-      return (c, now, k) => collectRail(c, now, k)
     case "launchVuDisaster": {
       const p = req.payload
       return (c, now, k) => launchVuDisaster(c, p.disasterType as VuDisasterType, p.x, p.y, now, k)
     }
     case "upgradeVuTower":
       return (c, now, k) => upgradeVuTower(c, now, k)
-    case "buyNeoCredits": {
-      const p = req.payload
-      return (c, now, k) => buyNeoCredits(c, p.amount, now, k)
-    }
-    case "sellNeoCredits": {
-      const p = req.payload
-      return (c, now, k) => sellNeoCredits(c, p.amount, now, k)
-    }
     case "setTimeOfDay": {
       const p = req.payload
       return (c, now, k) => setTimeOfDay(c, p.mode, p.paused, now, k)

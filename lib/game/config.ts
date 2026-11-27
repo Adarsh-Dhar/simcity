@@ -1,6 +1,9 @@
 // Mayor's Network — all balance numbers live here. No magic numbers in logic.
 
 import { REWARD_TRACK } from "./designChallenges"
+import { FESTIVAL_SEASONAL_BUILDINGS } from "./festival.catalogue"
+import { HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS } from "./hotspots.catalogue"
+import { NEO_STORAGE_CAPACITY } from "./omega.catalogue"
 import type { ObjectiveKind } from "./types"
 import { FIRST_REGION_CAPITAL_LEVEL, MAYORS_PASS, REGION_POPULATION_MILESTONES, STREETCARS, VU_TOWER } from "./tuning"
 
@@ -110,8 +113,8 @@ export interface BuildingDef {
   fixed?: boolean
   /** Design_Challenge reward (deco_* / bp_*): listed in the Build_Menu only once granted (Req 14.9). */
   designReward?: boolean
-  /** Future District only (gap-closure Req 8.5): placement is rejected outside a Future_District. */
-  futureOnly?: boolean
+  /** Festival of Lights building: listed and placeable only while the Festival_Season is active (Req 13.1, 13.7). */
+  seasonal?: boolean
 }
 
 // ---- Worship categories (buildit-parity-completion Req 11.2) ----
@@ -191,11 +194,11 @@ const EXTRA_SPEC_ROWS = [
     sb("worship", `spec_${c.id}_temple`, `Grand ${c.name}`, 12 + i, 6000 + i * 500, 2400, "happiness", 5 + (i % 3), 13, { worshipCategory: c.id, icon: wc(c.id) }),
   ]),
   // hot spots: one per THEMED_REGIONS ladder entry (gap-closure Req 10.4, 10.5). `level` bonus scales via hotSpotBonusFactor.
-  sb("hot_spots", "spec_hot_forest_cafe", "Canopy Cafe", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍃", nativeRegion: "forest", maxLevel: 5 }),
-  sb("hot_spots", "spec_hot_desert_bazaar", "Mesa Bazaar", 13, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏜️", nativeRegion: "desert", maxLevel: 5 }),
-  sb("hot_spots", "spec_hot_industrial_pier", "Harbor Pier Market", 16, 8000, 3000, "happiness", 5, 12, { icon: "⚓", nativeRegion: "industrial", maxLevel: 5 }),
-  sb("hot_spots", "spec_hot_tundra_lodge", "Aurora Lodge", 19, 12000, 4500, "happiness", 7, 13, { icon: "🏔️", nativeRegion: "tundra", maxLevel: 5 }),
-  sb("hot_spots", "spec_hot_island_resort", "Lagoon Resort", 22, 18000, 6000, "populationCapacity", 450, 0, { icon: "🌴", nativeRegion: "island", maxLevel: 5 }),
+  sb("hot_spots", "spec_hot_forest_cafe", "Canopy Cafe", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍃", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_forest_cafe, maxLevel: HOT_SPOT_MAX_LEVEL }),
+  sb("hot_spots", "spec_hot_desert_bazaar", "Mesa Bazaar", 13, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏜️", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_desert_bazaar, maxLevel: HOT_SPOT_MAX_LEVEL }),
+  sb("hot_spots", "spec_hot_industrial_pier", "Harbor Pier Market", 16, 8000, 3000, "happiness", 5, 12, { icon: "⚓", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_industrial_pier, maxLevel: HOT_SPOT_MAX_LEVEL }),
+  sb("hot_spots", "spec_hot_tundra_lodge", "Aurora Lodge", 19, 12000, 4500, "happiness", 7, 13, { icon: "🏔️", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_tundra_lodge, maxLevel: HOT_SPOT_MAX_LEVEL }),
+  sb("hot_spots", "spec_hot_island_resort", "Lagoon Resort", 22, 18000, 6000, "populationCapacity", 450, 0, { icon: "🌴", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_island_resort, maxLevel: HOT_SPOT_MAX_LEVEL }),
   // retired (Req 10.14): kept so saves still load and keep working; not offered for new placement.
   sb("hot_spots", "spec_food_court", "Food Court", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍜", retired: true }),
   sb("hot_spots", "spec_night_market", "Night Market", 14, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏮", retired: true }),
@@ -1142,7 +1145,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     width: 3,
     height: 3,
     cost: { coins: VU_TOWER.cost },
-    buildSeconds: 7200,
+    buildSeconds: 43_200,
     unlockLevel: 1,
     unlockPopulation: VU_TOWER.unlockPopulation,
     jobs: 20,
@@ -1159,11 +1162,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     unlockLevel: 12,
     jobs: 10,
   },
-  // ---- Future District (gap-closure Req 8): all future-only, unlocked at Capital level 30 ----
-  { id: "neo_exchange", name: "Neo Exchange", category: "service", width: 4, height: 4, cost: { coins: 25000 }, buildSeconds: 3600, unlockLevel: 30, futureOnly: true, jobs: 12 },
-  { id: "neo_vault", name: "Neo Vault", category: "storage", width: 4, height: 4, cost: { coins: 18000 }, buildSeconds: 2400, unlockLevel: 30, futureOnly: true, storageCapacity: 200 },
-  { id: "neo_bank", name: "Neo Bank", category: "service", width: 4, height: 2, cost: { coins: 30000 }, buildSeconds: 3000, unlockLevel: 30, futureOnly: true, taxBonus: 0.05, jobs: 10 },
-  { id: "courier_drone", name: "Courier Drone", category: "service", width: 2, height: 2, cost: { coins: 8000 }, buildSeconds: 900, unlockLevel: 30, futureOnly: true, jobs: 2 },
+  // ---- OMEGA line (buildit-mechanics-parity-rebuild Req 6): main-city buildings, unlocked at Capital level 30 ----
   {
     id: "control_hub",
     name: "Control Hub",
@@ -1173,7 +1172,6 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 20000 },
     buildSeconds: 2400,
     unlockLevel: 30,
-    futureOnly: true,
     service: { kind: "control", radius: 20, capacity: 60 },
     needs: { power: 2 },
     jobs: 8,
@@ -1194,30 +1192,15 @@ export const BUILDINGS: readonly BuildingDef[] = [
       cost: { coins },
       buildSeconds,
       unlockLevel: 30,
-      futureOnly: true,
       needs: { power: need, water: need },
     }),
   ),
-  ...(
-    [
-      ["omega_alloy_factory", "Omega Alloy Factory", 30, 12000],
-      ["omega_crystal_factory", "Omega Crystal Factory", 31, 15000],
-    ] as const
-  ).map(
-    ([id, name, unlockLevel, coins]): BuildingDef => ({
-      id,
-      name,
-      category: "industry",
-      width: 4,
-      height: 4,
-      cost: { coins },
-      buildSeconds: 60 + unlockLevel * 10,
-      unlockLevel,
-      futureOnly: true,
-      jobs: 4,
-    }),
-  ),
-  { id: "omega_workshop", name: "Omega Workshop", category: "commercial", width: 2, height: 2, cost: { coins: 14000 }, buildSeconds: 900, unlockLevel: 30, futureOnly: true, jobs: 4 },
+  { id: "omega_lab", name: "OMEGA Lab", category: "service", width: 3, height: 3, cost: { coins: 50000 }, buildSeconds: 3600, unlockLevel: 30, jobs: 8, needs: { power: 4 } },
+  { id: "omega_research_center", name: "OMEGA Research Center", category: "service", width: 3, height: 3, cost: { coins: 60000 }, buildSeconds: 3600, unlockLevel: 30, jobs: 8, needs: { power: 4 } },
+  // ---- NeoMall, NeoBank, NeoStorage (buildit-mechanics-parity-rebuild Req 7) ----
+  { id: "neomall", name: "NeoMall", category: "service", width: 4, height: 3, cost: { coins: 80000 }, buildSeconds: 3600, unlockLevel: 30, jobs: 12, needs: { power: 6 } },
+  { id: "neobank", name: "NeoBank", category: "service", width: 3, height: 3, cost: { coins: 70000 }, buildSeconds: 3600, unlockLevel: 30, jobs: 8, needs: { power: 4 } },
+  { id: "neostorage", name: "NeoStorage", category: "storage", width: 4, height: 4, cost: { coins: 60000 }, buildSeconds: 3600, unlockLevel: 30, storageCapacity: NEO_STORAGE_CAPACITY },
   // ---- parks ----
   {
     id: "park",
@@ -1331,6 +1314,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
   { id: "spec_subway", name: "Subway Station", category: "park", width: 2, height: 2, cost: { coins: 9000 }, buildSeconds: 3600, unlockLevel: 16 },
   ...EXTRA_SPEC_BUILDINGS,
   ...DESIGN_REWARD_BUILDINGS,
+  ...FESTIVAL_SEASONAL_BUILDINGS,
 ] as const
 
 // Housing capacity lives here (people at level 1) — kept out of the table above
@@ -1441,10 +1425,7 @@ export const HOUR_MS = 60 * 60 * 1000
 // ---- ids ----
 
 /** Raw materials produced by Raw_Factories. */
-export type MaterialId = BaseMaterialId | NewMaterialId | OmegaMaterialId
-/** Omega raw materials (gap-closure Req 8.9); each has one future-only Raw_Factory. */
-export const OMEGA_MATERIAL_IDS = ["omega_alloy", "omega_crystal"] as const
-type OmegaMaterialId = (typeof OMEGA_MATERIAL_IDS)[number]
+export type MaterialId = BaseMaterialId | NewMaterialId
 type BaseMaterialId = "metal" | "wood" | "plastic" | "seeds" | "minerals" | "chemicals"
 /** Raw materials added by buildit-parity-completion Req 18 (each has one Raw_Factory). */
 export const NEW_MATERIAL_IDS = [
@@ -1470,14 +1451,10 @@ export const MATERIAL_IDS: readonly MaterialId[] = [
   "minerals",
   "chemicals",
   ...NEW_MATERIAL_IDS,
-  ...OMEGA_MATERIAL_IDS,
 ] as const
 
 /** Crafted items produced by Commercial_Buildings (construction + consumer goods). */
-export type ItemId = BaseItemId | NewItemId | OmegaItemId
-/** Omega crafted items (gap-closure Req 8.9), made at the future-only Omega Workshop. */
-export const OMEGA_ITEM_IDS = ["omega_cell", "omega_core"] as const
-type OmegaItemId = (typeof OMEGA_ITEM_IDS)[number]
+export type ItemId = BaseItemId | NewItemId
 /** Products added by buildit-parity-completion Req 18. */
 export const NEW_ITEM_IDS = [
   "pottery",
@@ -1545,7 +1522,6 @@ export const ITEM_IDS: readonly ItemId[] = [
   "sofa",
   "furniture_set",
   ...NEW_ITEM_IDS,
-  ...OMEGA_ITEM_IDS,
 ] as const
 
 export const SPECIAL_ITEM_ID_LIST = [
@@ -1850,9 +1826,6 @@ export const FACTORY_RECIPES: Record<string, FactoryDef> = {
   mineral_factory: rawFactory("mineral_factory", "Mineral Factory", "minerals", 6),
   chemical_factory: rawFactory("chemical_factory", "Chemical Factory", "chemicals", 9),
   ...Object.fromEntries(NEW_FACTORY_ROWS.map(([id, name, output, unlock]) => [id, rawFactory(id, name, output, unlock)])),
-  // Omega raw factories (gap-closure Req 8.9), future-only
-  omega_alloy_factory: rawFactory("omega_alloy_factory", "Omega Alloy Factory", "omega_alloy", 30),
-  omega_crystal_factory: rawFactory("omega_crystal_factory", "Omega Crystal Factory", "omega_crystal", 31),
 }
 
 // ---- commercial crafting ----
@@ -1940,16 +1913,6 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
         durationSeconds: 1800,
         unlockLevel: 17,
       },
-    ],
-  },
-  // ---- Omega goods (gap-closure Req 8.9), future-only ----
-  omega_workshop: {
-    buildingId: "omega_workshop",
-    name: "Omega Workshop",
-    slots: 3,
-    recipes: [
-      { id: "craft_omega_cell", inputs: { omega_alloy: 2, circuit: 1 }, output: "omega_cell", outputQty: 1, durationSeconds: 600, unlockLevel: 30 },
-      { id: "craft_omega_core", inputs: { omega_crystal: 2, omega_cell: 1 }, output: "omega_core", outputQty: 1, durationSeconds: 1200, unlockLevel: 31 },
     ],
   },
   // ---- catalogue growth (Req 18) ----
@@ -2049,9 +2012,6 @@ export const ITEM_SALE_PRICES: Record<ItemId, number> = {
   fertilizer: 24,
   flower_pot: 40,
   drill: 120,
-  // Omega goods (gap-closure Req 8.9)
-  omega_cell: 160,
-  omega_core: 320,
 }
 
 /** Reference trade prices for materials and items (price band center). */
@@ -2074,8 +2034,6 @@ export const TRADE_REFERENCE_PRICES: Record<MaterialId | ItemId, number> = {
   silica: 9,
   fiber: 7,
   dye: 13,
-  omega_alloy: 20,
-  omega_crystal: 24,
   ...ITEM_SALE_PRICES,
 }
 

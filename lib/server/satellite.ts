@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto"
 import { CITY_SCHEMA_VERSION, THEMED_REGIONS } from "../game/config"
 import { settle } from "../game/engine"
 import { checkSatelliteCreation, createSatelliteCity, regionUnlockStatus, transferItems, type RegionUnlockStatus } from "../game/satellite"
-import { checkFutureDistrictCreation, FUTURE_DISTRICT_CAPITAL_LEVEL, FUTURE_DISTRICT_ID } from "../game/future"
 import type { CityState } from "../game/types"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
@@ -85,18 +84,13 @@ export async function createSatellite(
     const now = clock()
     const existing = await loadSatelliteRows(client, accountId, true)
     const totalPopulation = main.city.state.population + existing.reduce((sum, e) => sum + (e.state.population ?? 0), 0)
-    // The Future_District is outside the region ladder: it has its own gate (gap-closure Req 8.2-8.4).
-    const check =
-      themeId === FUTURE_DISTRICT_ID
-        ? checkFutureDistrictCreation(main.city.state.level, existing.some((e) => e.theme === FUTURE_DISTRICT_ID))
-        : checkSatelliteCreation({
-            capitalLevel: main.city.state.level,
-            totalPopulation,
-            existingThemes: existing.map((e) => e.theme),
-            themeId,
-          })
+    const check = checkSatelliteCreation({
+      capitalLevel: main.city.state.level,
+      totalPopulation,
+      existingThemes: existing.map((e) => e.theme),
+      themeId,
+    })
     if (!check.ok) {
-      if (check.error === "locked") return fail(ERROR_CODES.forbidden, { region: "region_locked", condition: "capital_level", required: String(FUTURE_DISTRICT_CAPITAL_LEVEL), progress: String(main.city.state.level) })
       if (check.error === "limit_reached") return fail(ERROR_CODES.limitExceeded, { satellite: "limit_reached" })
       if (check.error === "region_locked") {
         const { condition, required, progress } = check.unlock

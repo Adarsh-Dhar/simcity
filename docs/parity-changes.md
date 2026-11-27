@@ -53,3 +53,127 @@ Each change to shipped behavior or to an existing test made by `buildit-parity-g
 | `computeTraffic` body | Total demand (`population * loadPerResident` plus shop activity) was divided evenly over every connected road segment | Each active residential zone routes its share of the population to the nearest reachable shop or job through `findRoute`; load lands only on the segments of that route. Trips split into `TRAFFIC.assignmentChunks` parts so equal parallel roads share load. Zones with no reachable destination add none. Signature and return type unchanged | `simcity-buildit-parity` (Req 10) |
 | `lib/game/__tests__/property-22.test.ts` | Single road with no buildings carried `population * loadPerResident` | The city adds one home and one shop beside the road, so a trip exists; expected load is `population * loadPerResident + loadPerCommercialActivity`, still scaled by the reduction multiplier | `simcity-buildit-parity` (Property 22) |
 | `lib/game/__tests__/property-29.test.ts` | Asserted load equals total demand divided by connected road count | Asserts load keys, non-negativity, congestion iff load > capacity, and zero load when there is no residential zone | `simcity-buildit-parity` (Property 29) |
+
+# buildit-mechanics-parity-rebuild
+
+Entries below are planned supersessions known at the end of task 1.1. Each entry states the old behavior, the new behavior and the affected tests. The status column is `planned` until the rewriting task completes. Tests are named by their current file; the rewriting task confirms the exact list and updates the entry.
+
+## Regions
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Official regions | Five custom regions (`forest`, `desert`, `industrial`, `tundra`, `island`) plus retired `tech` | Green Valley, Cactus Canyon, Limestone Cliffs, Frosty Fjords and Sunny Isles, gated by Capital level 25 and population 15,000 / 250,000 / 1,000,000 / 10,000,000 | `lib/game/tuning.test.ts`, `lib/game/satellite.test.ts`, `lib/server/__tests__/satellite.db.test.ts`, `lib/game/__tests__/mn-property-22.test.ts`, `lib/game/__tests__/bpc-property-27-31-region-ladder.test.ts` | planned |
+
+## Trains
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Passive passengers and Rail Currency | Stations create passengers from population and accrue Rail Currency with no player action | Passengers and tokens come only from completed Delivery_Tasks | tests of `lib/game/trains.ts` (`lib/game/trains.test.ts` and the train property tests) | planned |
+| Level-based trains | A train has a level (1 to 6) with a capacity and an upgrade cost | A train has a Train_Config of Train_Cars bought in the Train_Shop | tests of `lib/game/trains.ts` | planned |
+| Rail Currency migration | Saved trains hold levels and Rail Currency | Each train converts to a default Train_Config, and consumed upgrades are refunded as Rail_Tokens | `lib/server/saveMigration` tests | planned |
+
+## OMEGA
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Future District removed | A separate Future District holds OMEGA buildings | OMEGA buildings are placed in the main city | `lib/game/__tests__/future-district.test.ts` (deleted), `gap-property-17-future-founding.test.ts` (deleted), `gap-property-18-future-only-placement.test.ts` (deleted), `property-1.test.ts`, `config.test.ts`, `components/regional-props.test.ts`; replaced by `lib/game/omega.test.ts` | done (task 4.1) |
+| Neo Credits and Neo Exchange removed | Neo Credits are bought and sold in the Neo Exchange | NeoSimoleons come from NeoMall sales and the NeoBank (task 4.2) | `lib/game/__tests__/gap-property-19-neo-credits.test.ts` (deleted), `lib/server/__tests__/neoActions.test.ts` (deleted), `lib/server/__tests__/neoExchange.db.test.ts` (deleted), `gap-property-20-courier-drone.test.ts` (deleted), `gap-regression.test.ts`; replaced by `lib/game/omega.test.ts` | done (task 4.1) |
+| Generic OMEGA products removed | Two generic materials (`omega_alloy`, `omega_crystal`) and two items (`omega_cell`, `omega_core`) | OMEGA components and research items are made in the OMEGA_Lab and OMEGA_Research_Center | `lib/game/config.test.ts` (omega recipe tests rewritten as removal checks); replaced by `lib/game/omega.test.ts` | done (task 4.1) |
+| OMEGA upgrade levels without sourced data | n/a | Levels 2 to 6 of `OMEGA_UPGRADE_LEVELS` have no sourced Simoleon, component or research quantities (placeholders) | `lib/game/omega.test.ts` | done (task 4.1) |
+| Future District migration | Saves hold Future District data and Neo Credits | The OMEGA model, with each conversion logged | `lib/server/saveMigration` tests | planned |
+
+## Dr. Vu
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Invented disasters removed | `vu_blackout`, `vu_tremor` and `vu_meltdown` | A sourced Disaster_Catalogue with item requirements, radius, cooldown, rewards and a Recovery_Loop | `lib/game/vu.test.ts`, `lib/game/__tests__/gap-property-11..16-vu-*.test.ts`, `lib/server/__tests__/vuActions.test.ts` | done (task 5.1) |
+| Vu_Tower build time | `vu_tower` builds in 7,200 s | 43,200 s, from the wiki | `lib/game/vu.ts` tests that read the building | done (task 5.1) |
+| Vu cooldown is per disaster | One tower-wide cooldown (`lastLaunchAt`, 1 h) | Each disaster id has its own cooldown (`VuState.cooldowns`); `lastLaunchAt` is kept as the last launch time | `gap-property-14-vu-cooldown.test.ts`, `vu.test.ts` | done (task 5.1) |
+| Vu_Points awarded per disaster | `basePoints + pointsPerBuilding * buildings hit` | The sourced Vu_Points of the disaster (1 to 6), credited with `golden_key` rewards at launch, once per idempotency key | `gap-property-13-vu-points.test.ts`, `gap-property-11-vu-launch-gate.test.ts` | done (task 5.1) |
+| Vu tower levels | 5 levels, upgrade costs 100 to 1500 Vu_Points | 18 levels, 17 placeholder Vu_Points costs (`VU_UPGRADE_POINTS`, unsourced) | `gap-property-15-vu-upgrade.test.ts` | done (task 5.1) |
+| Vu launch request id | `disasterType` is `vu_blackout`, `vu_tremor` or `vu_meltdown` | `disasterType` is a `DISASTER_CATALOGUE` id such as `meteor_strike_1` | `lib/server/__tests__/vuActions.test.ts` | done (task 5.1) |
+
+## Contest
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Fixed weekly assignments | Five fixed `ASSIGNMENT_TEMPLATES`, no choice, no reroll | Assignment_Choices per slot and a Reroll limit | tests of `lib/game/contest.ts`, `lib/server/contest` tests | done in `lib/game/contest.ts` and `contest.catalogue.ts` (task 6.1) |
+| Assignment catalogue | Eight `ASSIGNMENT_TEMPLATES` with league-scaled targets, plus `FESTIVAL_OF_LIGHTS_ASSIGNMENTS` | `ASSIGNMENT_CATALOGUE` with fixed targets and timers. `gap-property-23` no longer asserts league-monotonic targets | `lib/game/__tests__/gap-property-23-assignment-targets.test.ts`, `m8-units.test.ts`, `contest.test.ts` | done |
+| League reward | `100 * (league + 1)` | `LEAGUE_REWARD_TABLE` (same values), `claimLeagueReward` pays once | `lib/game/contest.test.ts` | done |
+
+## Mayor's Pass
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Fixed 30 day season | `passSeasonAt` always returns a season from a fixed epoch | `passSeasonAt` reads a Season_Calendar and returns `undefined` outside every season | tests of `lib/game/mayorsPass.ts`, `lib/server/mayorsPass` tests | `lib/game/mayorsPass.property.test.ts`, `lib/game/tuning.test.ts` | done (task 7.1) |
+| Season state, weekly cap, claims | One 30 day epoch window; no per-season reset or weekly cap in the Pass module; `MAYORS_PASS.seasonMs` | `SEASON_CALENDAR` in `lib/game/mayorsPass.catalogue.ts`; `nextSeasonAfter`, `enterSeason` (zero points and claims per season), `awardSeasonPoints` (weekly cap `PASS_WEEKLY_POINT_CAP`, clamps and discards the rest, no accrual outside a season); claims outside a season or after its end are rejected with `season_ended`. `MAYORS_PASS.seasonMs` removed | `lib/game/mayorsPass.property.test.ts`, `lib/game/tuning.test.ts` | done (task 7.1); server and panel wiring in 7.2 |
+
+## Festival of Lights
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Festival tokens and building levels | Festival buildings exist without per-level upgrades or tokens | Festival_Token balance, Serenity_Shore and Small_Canal upgrade levels | tests of `lib/game/festival.ts` | planned |
+
+## VIP Club
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Permanent VIP points | Points accrue at `VIP_RATE` per City_Cash spent and never reset | Points accrue per Eligible_Purchase and reset each UTC month | tests of `lib/game/vip.ts`, `lib/server/vipClub` tests | `lib/game/vip.ts` rewritten and `VIP_RATE` and `VIP_MILESTONES` removed (task 9.1); `gap-property-38-vip-points.test.ts` rewritten for tiers; server rollover, purchase points and panel done (task 9.2; the City Cash spend hook in `lib/server/ledger.ts` was removed) |
+
+## Meteorology
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Time of day | One setting per city with five presets | One setting per Region, unlocked by the Meteorology_Center | tests of `lib/game/lighting.ts` | `lib/game/lighting.region.test.ts`; `regionTimeSettings`, `timeControlUnlocked`, `setRegionTimeOfDay` added (task 10.1); server action and UI pending |
+
+## Hot Spots, Architect_Shop, Port
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Hot Spot values | `HOT_SPOT_UPGRADE_COSTS` (4 levels, max level 5) and a 15% bonus growth per level | Max level 10 and native-region currency are sourced; per-level costs and bonus are tables in `hotspots.catalogue.ts` recorded as unsourced; `hotSpotPlacementAllowed` applies the sourced any-region rule; `upgradeHotSpot` rejects at max level with code `max_level` | `lib/game/__tests__/gap-property-28-hotspot-factor.test.ts`, `lib/game/__tests__/gap-property-30-hotspot-upgrade.test.ts`, `lib/game/__tests__/hotspots.test.ts` | done (task 11.1) |
+| Architect_Shop | 4 slots and a 24 h rotation from `ARCHITECT_SHOP`; unlimited repeat purchases; offers derived from the window index | Slot count, interval and pool moved to `architect.catalogue.ts` and recorded as unsourced (no source found); offers derive only from the rotation index; each offer can be bought once per player per rotation (`architectPurchases`); rejections name the cause (`not_found`, `already_claimed`, `unaffordable`) | `lib/game/architect.test.ts`, `lib/game/__tests__/gap-property-37-architect-offers.test.ts` | done (task 11.2) |
+| Port | Invented crate counts and durations | Sourced values, or `unsourced` rows | tests of `lib/game/port.ts` | done (task 11.3): no source matches, values kept and recorded as Unsourced_Value rows; City Wars differences recorded as intentional deviations, no code change |
+
+## Trains (task 3.1)
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Passive passengers and Rail Currency removed | `settleRail` accrued Rail Currency from population | `settleRail` is a no-op export; `collectRail` and `upgradeTrain` always reject | `lib/game/trains.test.ts`; removed `gap-property-6/7/8/9` rail tests | done |
+| Train_Shop | `buyTrain` charged `TRAINS.buyCost`; levels 1 to 6 | `buyTrain` creates a train with an empty Train_Config; `purchaseTrainCar` buys 1 of 11 `TRAIN_CARS` by Simoleons, City Cash or Rail_Tokens; `setTrainConfig` validates with `validateTrainConfig` | `lib/game/trains.test.ts`, `lib/game/__tests__/gap-property-5-train-purchase.test.ts` | done |
+| Official_Regions | Five custom regions (`forest`, `desert`, `industrial`, `tundra`, `island`) plus retired `tech`, with invented names, goods and unsourced gates | `lib/game/regions.catalogue.ts` defines `OFFICIAL_REGIONS` (Green Valley, Cactus Canyon, Limestone Cliffs, Frosty Fjords, Sunny Isles) with sourced buildings, resources and goods. Gates are Capital level 25, then population 15,000, 250,000, 1,000,000, 10,000,000 (`>=`). The `THEMED_REGIONS` ladder in `config.ts` stays in place for existing cities and tests until the later UI and save steps | `lib/game/regions-migration.property.test.ts`, `lib/game/regions-purchase.property.test.ts` (planned, tasks 2.2 and 2.3) | done |
+| Region gate rows | `FIRST_REGION_CAPITAL_LEVEL` and `REGION_POPULATION_MILESTONES` were `unsourced` placeholders | Both rows are `sourced` with URLs and the retrieval date 2026-11-27 | `lib/game/parity-sources.test.ts` | done |
+| Region migration (`migrateRegion`) | A city kept its previous custom region id | A city with `satelliteTheme` `forest`, `desert`, `industrial`, `tundra` or `island` is remapped once to `green_valley`, `cactus_canyon`, `limestone_cliffs`, `frosty_fjords` or `sunny_isles` and gets `regionMigratedAt`. Each remap returns one entry `{ previousRegionId, mappedRegionId }` for this log. `tech` maps to none: it stays resolvable by its id, is not on the ladder, and its city data is unchanged | `lib/game/regions-migration.property.test.ts` (planned, task 2.2) | done |
+| Regional_Good purchase | Regional goods were `REGIONAL_STORE_ITEMS` granting special items | `purchaseRegionalGood` debits the region currency through `debitRegionalCurrency` and adds the good to the inventory in one state change, or changes nothing. `creditRegionalCurrency`, `debitRegionalCurrency` and `exchangeRegionalCurrency` in `lib/game/store.ts` now also accept Official_Region ids | `lib/game/regions-purchase.property.test.ts` (planned, task 2.3) | done |
+
+## Festival of Lights buildings (task 8.1)
+
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Lantern Pier renamed | `FESTIVAL_SHORE_BUILDING` (`lantern_pier`, "Lantern Pier") was defined but not in `BUILDINGS` | Renamed to Serenity_Shore (`serenity_shore`, "Serenity Shore"); registered in `BUILDINGS` through `FESTIVAL_SEASONAL_BUILDINGS`. `FESTIVAL_SHORE_BUILDING` removed | `lib/game/festival.test.ts`, `lib/game/__tests__/m8-units.test.ts` | done |
+| Glimmer Canal renamed | `FESTIVAL_CANAL_ITEM` (`glimmer_canal`, "Glimmer Canal") was defined but not in `BUILDINGS` | Renamed to Small_Canal (`small_canal`, "Small Canal"); registered in `BUILDINGS`. `FESTIVAL_CANAL_ITEM` removed | `lib/game/festival.test.ts`, `lib/game/__tests__/m8-units.test.ts` | done |
+| Light buildings registered | `FESTIVAL_LIGHT_BUILDINGS` (`lantern_garden`, `aurora_pavilion`, `beacon_arch`) were not in `BUILDINGS` | Part of `FESTIVAL_BUILDINGS`, in `BUILDINGS` with `seasonal: true`. `FESTIVAL_LIGHT_BUILDINGS` removed | `lib/game/festival.test.ts` | done |
+| Seasonal Build_Menu and placement | No seasonal buildings in the menu | `buildMenuGroups(defs, granted, now)` lists seasonal buildings only while `festivalActive(now)`; `validatePlacement(..., now)` rejects them with `season_ended` after the season (`locked` before it) | `components/ui-logic.test.ts` (menu test now passes a season time), `lib/game/festival.test.ts` | done |
+| Upgrades, tiers, expiry | None | `upgradeFestivalBuilding`, `claimFestivalTier`, `expireFestivalTokens` in `lib/game/festival.ts`; `CityState.festival.earned` added (optional). Action routes are wired in task 13.1; token credit on assignment completion is task 6.2 | `lib/game/festival.test.ts` | done (pure functions) |
+
+## Task 13.4: Vu, Contest, Pass, VIP, Meteorology and Architect panels
+
+- All six panels use the shared `PanelLayout` (sheet below 768 px). New `components/meteorology-panel.tsx` (hour slider and presets through `setRegionTimeOfDay`) and `components/mechanics-panels-logic.ts`.
+- Vu panel lists the catalogue with rewards and the Recovery_Loop actions (`completeRecoveryAction`).
+- Known gap: the server has no contest pick or reroll endpoint. The Contest panel holds the picked choice, its timer and the reroll count on the device (localStorage per week and League). Claims and progress stay server-side. A server endpoint with persisted slot state is still needed for Req 10.3 to 10.7 to be authoritative.
+## Task 16.1: Test audit for superseded behavior
+Audit of `lib/`, `components/`, `app/`, `scripts/` and `e2e/` for tests that assert the superseded behavior. Tests were rewritten (not deleted) when their file is listed. The `planned` rows above are now `done` as listed here.
+| Change | Previous behavior | New behavior | Affected test files | Status |
+|---|---|---|---|---|
+| Train auto-income, Rail Currency, passengers | Stations accrued passengers and Rail Currency passively | Income only from Delivery_Tasks; `settleRail` is a no-op, `collectRail` and `upgradeTrain` reject | `lib/game/trains.test.ts`, `lib/game/rail.test.ts`, `lib/game/railDispatch.test.ts`, `lib/game/trains-*.property.test.ts`, `lib/game/__tests__/gap-property-5-train-purchase.test.ts` | done |
+| Future District, Neo Credits, Neo Exchange | Separate district, Neo Credits bought and sold at an exchange | OMEGA in the main city, NeoSimoleons from NeoMall and NeoBank; the old terms remain only in migration code and migration tests | `lib/game/omega.test.ts`, `lib/game/omega-neo.test.ts`, `lib/game/omega*.property.test.ts`, `lib/game/config.test.ts`, `lib/server/__tests__/migrationChain.db.test.ts` | done |
+| `vu_blackout`, `vu_tremor`, `vu_meltdown` | Three invented disasters | 18 catalogue ids; `vu.test.ts` asserts the old ids are absent | `lib/game/vu.test.ts`, `lib/game/vu-*.property.test.ts`, `lib/game/__tests__/gap-property-11..15-vu-*.test.ts` | done |
+| Fixed contest assignments | Five fixed assignments, no choice | Assignment choices, reroll limit, clamped targets | `lib/game/contest.test.ts`, `lib/game/contest-*.property.test.ts`, `lib/server/__tests__/contest.db.test.ts` | done |
+| 30-day Pass epoch | Fixed 30-day epoch | Season calendar, weekly cap, `season_ended` | `lib/game/mayorsPass.property.test.ts`, `lib/game/pass-*.property.test.ts`, `lib/game/tuning.test.ts` | done |
+| Custom region names | `forest`, `desert`, `industrial`, `tundra`, `island` | Official regions in `regions.catalogue.ts` plus a one-time migration. The legacy `THEMED_REGIONS` ladder stays in `config.ts` for existing saves, so these tests still assert it on purpose and the official ladder is asserted by the region tests | `lib/game/regions.official.test.ts`, `lib/game/regions.catalogue.test.ts`, `lib/game/regions-migration.property.test.ts`, `lib/game/regions-purchase.property.test.ts`; legacy ladder: `lib/game/satellite.test.ts`, `lib/game/__tests__/gap-region-ladder.test.ts` | done, legacy ladder retained |
+| `VIP_MILESTONES`, `VIP_RATE` | Permanent points per City_Cash spent | Monthly points per Eligible_Purchase, tiers | `lib/game/vip.test.ts`, `lib/game/vip-*.property.test.ts`, `lib/game/__tests__/gap-property-38-vip-points.test.ts` | done |
+| `HOT_SPOT_UPGRADE_COSTS` | 4 level costs, 15% growth | Catalogue tables, max level 10 | `lib/game/hotspots.property.test.ts`, `lib/game/__tests__/hotspots.test.ts`, `lib/game/__tests__/gap-property-30-hotspot-upgrade.test.ts` | done |
+| `ARCHITECT_SHOP` | Constant with repeat purchases | `architect.catalogue.ts`, one purchase per rotation | `lib/game/architect.test.ts`, `lib/game/architect-*.property.test.ts` | done |
+| Lantern Pier, Glimmer Canal | Placeholder festival buildings | Serenity Shore, Small Canal | `lib/game/festival.test.ts` | done |
+| e2e specs | n/a | Audited `e2e/*.spec.ts`: screens (Satellite, Contests, Mayor's Pass, Port, Store), `data-region`, `pass-tier` and `design-reward` test ids all still exist, so no spec changed. Playwright was not run | `e2e/p1-workflows.spec.ts`, `e2e/visual.spec.ts` | no change needed |
+| Payment audit false positive | `components/building-archetypes.ts` comment said "hazard-striped", which matches the forbidden `stripe` pattern | Comment says "hazard-banded". No behavior change | `components/store-logic.test.ts` | done |
+| CAMERA_CONFIG audit rows | The eight `CAMERA_CONFIG` unsourced rows were missing from `docs/parity-audit.md` area D | Listed under area D | `lib/game/parity-audit.test.ts` | done |

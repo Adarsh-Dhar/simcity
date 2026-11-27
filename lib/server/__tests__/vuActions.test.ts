@@ -3,17 +3,18 @@ import { engineCallFor, CityActionSchema } from "../cityActions"
 import { createInitialCity } from "../../game/engine"
 import { VU_TOWER } from "../../game/tuning"
 import { vuUpgradeCost } from "../../game/vu"
+import { DISASTER_CATALOGUE } from "../../game/vu.catalogue"
 import type { Building, CityState, SpecialItemId } from "../../game/types"
 
 const base = { cityVersion: 0, idempotencyKey: "key-12345678" }
 const NOW = 5_000_000
-const TYPE = Object.keys(VU_TOWER.disasters)[0]
+const TYPE = DISASTER_CATALOGUE[0].id
 
 function city(level = 1, points = 0): CityState {
   const c = createInitialCity("vu-actions", NOW)
   const items: Partial<Record<SpecialItemId, number>> = { ...c.specialItems }
-  for (const spec of Object.values(VU_TOWER.disasters)) {
-    for (const [id, qty] of Object.entries(spec.items)) items[id as SpecialItemId] = (items[id as SpecialItemId] ?? 0) + qty * 2
+  for (const spec of DISASTER_CATALOGUE) {
+    for (const [id, qty] of Object.entries(spec.requiredItems)) items[id as SpecialItemId] = Math.min(99, (items[id as SpecialItemId] ?? 0) + (qty ?? 0) * 2)
   }
   const tower: Building = {
     id: "vu", type: VU_TOWER.buildingId, x: 20, y: 20, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [],

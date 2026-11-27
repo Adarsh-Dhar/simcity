@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { CURRENCY_LABELS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, MARKET_REFERENCE_PRICES, RESOURCES, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
 import { computeCoverage, computeServiceCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import { simulateVehicles } from "@/lib/game/vehicles"
+import { ownsOmegaBuilding } from "@/lib/game/omega"
 import { COMPLAINT_TYPES } from "@/lib/game/config"
 import { nextExpansionCost } from "@/lib/game/plots"
 import { specializationFor } from "@/lib/game/specializations"
@@ -65,9 +66,12 @@ import RankingsPanel from "./rankings-panel"
 import ShipmentsPanel from "./shipments-panel"
 import PortPanel from "./port-panel"
 import RailPanel from "./rail-panel"
+import TrainShopPanel from "./train-shop-panel"
+import DeliveryTasksPanel from "./delivery-tasks-panel"
+import OmegaPanel from "./omega-panel"
+import { NeoBankPanel, NeoMallPanel, SkyBridgePanel } from "./neo-panels"
 import DisasterPanel from "./disaster-panel"
 import VuTowerPanel from "./vu-tower-panel"
-import NeoExchangePanel from "./neo-exchange-panel"
 import SatellitePanel from "./satellite-panel"
 import CompetitionsPanel from "./competitions-panel"
 import SeasonPanel from "./season-panel"
@@ -75,7 +79,10 @@ import DesignChallengePanel from "./design-challenge-panel"
 import MayorsPassPanel from "./mayors-pass-panel"
 import ContestPanel from "./contest-panel"
 import TimeOfDayControl from "./time-of-day-control"
+import { CAPITAL_REGION_ID, regionTimeOfDay } from "@/lib/game/lighting"
+import { Icon, iconId } from "./icon-set"
 import ArchitectShopPanel from "./architect-shop-panel"
+import MeteorologyPanel from "./meteorology-panel"
 import VipClubPanel from "./vip-club-panel"
 import PremiumStorePanel from "./premium-store-panel"
 import { grantedDesignBuildings } from "./ui-logic"
@@ -218,7 +225,7 @@ const NET_ICON: Record<NetKind, string> = {
   control: "🛰",
 }
 
-type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "shipments" | "port" | "rail" | "disasters" | "vu" | "neo" | "satellite" | "contests" | "pass" | "store" | "clubs" | "profile"
+type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "contests" | "pass" | "store" | "clubs" | "profile"
 
 const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
@@ -231,9 +238,12 @@ const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "shipments", label: "Shipments", icon: Package },
   { id: "port", label: "Port", icon: Anchor },
   { id: "rail", label: "Rail", icon: MapIcon },
+  { id: "trainShop", label: "Train Shop", icon: MapIcon },
+  { id: "deliveries", label: "Deliveries", icon: Package },
+  { id: "omega", label: "OMEGA", icon: Building2 },
   { id: "disasters", label: "Disasters (legacy)", icon: Zap },
   { id: "vu", label: "Vu Tower", icon: Zap },
-  { id: "neo", label: "Neo Exchange", icon: Building2 },
+  { id: "meteorology", label: "Meteorology", icon: Globe },
   { id: "satellite", label: "Satellite", icon: Building2 },
   { id: "contests", label: "Contests", icon: Trophy },
   { id: "pass", label: "Mayor's Pass", icon: Trophy },
@@ -1067,7 +1077,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             ghostOk={sceneGhostOk}
             placeTiles={visitScene ? null : placeTiles}
             now={now}
-            timeOfDay={city.timeOfDay}
+            timeOfDay={regionTimeOfDay(city, city.satelliteTheme ?? CAPITAL_REGION_ID)}
             coverage={visitScene ? null : cov}
             overlay={visitScene ? null : overlay ?? (selected ? cov.load[selected.id]?.kind ?? null : null)}
             ghostNet={ghostNet}
@@ -1076,6 +1086,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             unlockedPlots={visitScene ? undefined : city.unlockedPlots}
             vehicles={vehicleSim.vehicles}
             congestion={vehicleSim.congestion}
+            omega={visitScene ? undefined : city.omega}
+            regionId={city.satelliteTheme ?? CAPITAL_REGION_ID}
+            rail={visitScene ? undefined : city.rail}
             showTraffic={showTraffic && !visitScene}
             roadPreview={visitScene ? null : roadPreview}
             onPlotSelect={handlePlotSelect}
@@ -1668,8 +1681,14 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       />
     ),
     rail: () => <RailPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
-    neo: () => <NeoExchangePanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
-    vu: () => <VuTowerPanel city={city} now={now} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
+    trainShop: () => <TrainShopPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} />,
+    deliveries: () => <DeliveryTasksPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} />,
+    omega: () => <OmegaPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} onOpen={setScreen} />,
+    neomall: () => <NeoMallPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("omega")} />,
+    neobank: () => <NeoBankPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("omega")} />,
+    skybridge: () => <SkyBridgePanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("omega")} />,
+    vu: () => <VuTowerPanel city={city} now={now} onClose={() => setScreen("city")} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
+    meteorology: () => <MeteorologyPanel city={city} onClose={() => setScreen("city")} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
     disasters: () => <DisasterPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
     satellite: () => (
       <SatellitePanel
@@ -1685,15 +1704,15 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         <CompetitionsPanel />
         <SeasonPanel onClaimed={() => void api.loadCity().then((r) => r.ok && adoptHeldCity())} />
         <DesignChallengePanel onGranted={setGrantedDesigns} />
-        <ContestPanel onCity={adoptStoreCity} />
+        <ContestPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />
       </div>
     ),
-    pass: () => <MayorsPassPanel onCity={adoptStoreCity} />,
+    pass: () => <MayorsPassPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />,
     store: () => (
       <div className="mn-grid cols-2">
         <PremiumStorePanel city={city} onCity={adoptStoreCity} />
-        <ArchitectShopPanel city={city} now={now} act={(kind, payload, msg) => act(kind, payload as never, msg)} />
-        <VipClubPanel onCity={adoptStoreCity} />
+        <ArchitectShopPanel city={city} now={now} onClose={() => setScreen("city")} act={(kind, payload, msg) => act(kind, payload as never, msg)} />
+        <VipClubPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />
       </div>
     ),
     clubs: () => (
@@ -1709,7 +1728,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   // One screen navigation, shown on whichever page is visible (header on My City, page bar elsewhere;
   // the bottom bar on Compact_Layout, Req 21.1).
   const screenNav = (
-    <nav className="mn-header-nav">
+    <nav className="mn-header-nav" data-hud="build-bar">
       {SCREENS.map(({ id, label, icon: Icon }) => (
         <button key={id} disabled={isVisiting(visitedCityId) && id !== "city"} className={`mn-nav-btn ${screen === id ? "active" : ""}`} onClick={() => { setScreen(id); if (id !== "city") { setPlacing(null); setDemolishing(false) } }}>
           <Icon size={15} />
@@ -1719,7 +1738,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     </nav>
   )
   const header = (
-    <header className="mn-city-header">
+    <header className="mn-city-header" data-hud="currency-bar">
       <div className="mn-brand">
         <span className="mn-logo"><Home size={20} /></span>
         <div>
@@ -1729,8 +1748,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       </div>
       {screen === "city" && screenNav}
       <div className="mn-topstats">
-        <span className={`mn-stat-chip coins${hudEffectClass(visualEffects, "currency")}`} title="Simoleons"><Coins size={13} /> {fmt(Math.floor(city.simoleons))}</span>
-        <span className="mn-stat-chip" title={CURRENCY_LABELS.cityCash}><Gem size={13} /> {fmt(city.cityCash)}</span>
+        <span className={`mn-stat-chip coins${hudEffectClass(visualEffects, "currency")}`} title="Simoleons"><Icon id={iconId.currency("simoleons")} size={32} className="mn-chip-icon" /> {fmt(Math.floor(city.simoleons))}</span>
+        <span className="mn-stat-chip" title={CURRENCY_LABELS.cityCash}><Icon id={iconId.currency("cityCash")} size={32} className="mn-chip-icon" /> {fmt(city.cityCash)}</span>
+        {ownsOmegaBuilding(city) && (
+          <span className="mn-stat-chip" title="NeoSimoleons" data-testid="neo-simoleons"><Icon id={iconId.currency("neoSimoleons")} size={32} className="mn-chip-icon" /> N {fmt(Math.floor(city.omega?.neoSimoleons ?? 0))}</span>
+        )}
         <span className="mn-stat-chip" title="City level"><b>L{city.level}</b></span>
         <span className="mn-stat-chip" title="XP toward next level">XP {fmt(xpIntoLevel)} / {fmt(xpForNext)}</span>
         <span className="mn-stat-chip" title="Population"><Users size={13} /> {fmt(stats.population)}</span>
@@ -1774,7 +1796,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         </div>
       )}
       {toast && (
-        <div className="mn-toast" role="status">
+        <div className="mn-toast" role="status" data-hud="notification-area">
           <Check size={15} />
           {toast}
           <button onClick={() => setToast("")} aria-label="Dismiss"><X size={13} /></button>

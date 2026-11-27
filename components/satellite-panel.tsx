@@ -3,7 +3,6 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import { api, type RegionUnlockView, type SatelliteLoaded, type SatelliteView, type TransferDirection } from "@/lib/client/api"
 import { THEMED_REGIONS } from "@/lib/game/config"
 import { sceneRegionForTheme } from "./regional-props"
-import { FUTURE_DISTRICT_CAPITAL_LEVEL, FUTURE_DISTRICT_ID, FUTURE_DISTRICT_THEME } from "@/lib/game/future"
 import type { CityState } from "@/lib/game/types"
 import { RegionSection } from "./region-panel"
 import CityScene3D from "./city-scene-3d"
@@ -114,32 +113,6 @@ export default function SatellitePanel({ city, onCity }: SatellitePanelProps) {
               </div>
             )
           })}
-        {data && (() => {
-          const founded = satellites.some((s) => s.theme === FUTURE_DISTRICT_ID)
-          const unlocked = city.level >= FUTURE_DISTRICT_CAPITAL_LEVEL
-          return (
-            <div className="mn-row" data-region={FUTURE_DISTRICT_ID} data-locked={!unlocked && !founded}>
-              <span>
-                <b>{FUTURE_DISTRICT_THEME.name}</b>
-                <br />
-                <small className="mn-muted">{FUTURE_DISTRICT_THEME.theme}</small>
-                <br />
-                <small>
-                  {founded
-                    ? "Founded"
-                    : unlocked
-                      ? `Unlocked (Capital City level ${FUTURE_DISTRICT_CAPITAL_LEVEL})`
-                      : `Locked: reach Capital City level ${FUTURE_DISTRICT_CAPITAL_LEVEL} (now ${city.level})`}
-                </small>
-              </span>
-              {!founded && (
-                <button className="mn-btn small primary" disabled={busy || !unlocked} onClick={() => void create(FUTURE_DISTRICT_ID)}>
-                  {unlocked ? "Found here" : "Locked"}
-                </button>
-              )}
-            </div>
-          )
-        })()}
       </RegionSection>
       {satellites.length > 0 && (
         <RegionSection title="Cities">

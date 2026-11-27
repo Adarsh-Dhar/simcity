@@ -13,6 +13,7 @@ import { AdditiveBlending, Color, DoubleSide, Object3D, type InstancedMesh } fro
 import { BUILDING_BY_ID, GRID } from "@/lib/game/config"
 import { lightingAt, type TimeOfDaySetting } from "@/lib/game/lighting"
 import type { Building } from "@/lib/game/types"
+import { lampsLit, litWindows } from "./night-lighting"
 
 export interface GlowPoint {
   x: number
@@ -22,6 +23,8 @@ export interface GlowPoint {
   kind: "window" | "lamp"
 }
 
+/** Window slots per building: 3 columns by 2 rows. */
+export const WINDOWS_PER_BUILDING = 6
 const WINDOW_COLOR = "#ffd98a"
 const LAMP_COLOR = "#fff2c0"
 
@@ -44,13 +47,17 @@ export function glowPoints(buildings: readonly Building[]): GlowPoint[] {
     const cz = b.y + (h - 1) / 2 - (GRID.height - 1) / 2
     if (def.category === "road") {
       // One lamp per road tile that sits on an even checkerboard cell keeps lamps sparse.
-      if ((b.x + b.y) % 2 === 0) out.push({ x: cx + 0.35, y: 0.32, z: cz + 0.35, size: 0.22, kind: "lamp" })
+      if (lampsLit(true) && (b.x + b.y) % 2 === 0) out.push({ x: cx + 0.35, y: 0.32, z: cz + 0.35, size: 0.22, kind: "lamp" })
       continue
     }
+    // Req 22.4: 30-70% of the windows are lit, chosen deterministically from the building id.
     const half = Math.min(w, h) * 0.3
-    for (let i = 0; i < 4; i++) {
-      const sx = i % 2 === 0 ? -1 : 1
-      const sy = i < 2 ? 0.35 : 0.6
+    const lit = litWindows(b.id, WINDOWS_PER_BUILDING)
+    for (let i = 0; i < WINDOWS_PER_BUILDING; i++) {
+      if (!lit[i]) continue
+      const col = i % 3
+      const sx = (col - 1) * 0.8
+      const sy = i < 3 ? 0.35 : 0.6
       out.push({ x: cx + sx * half, y: sy, z: cz + half + 0.02, size: 0.14, kind: "window" })
     }
   }

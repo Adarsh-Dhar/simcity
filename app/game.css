@@ -386,3 +386,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .mn-fx, .mn-fx-hud-trade { animation: none !important; }
 }
+.mn-chip-icon { width: 16px; height: 16px; flex: none; vertical-align: middle; }

@@ -9,6 +9,9 @@ export default defineConfig({
     // Starts one PostgreSQL container only when a *.db.test.ts file exists (Req 32.2).
     globalSetup: ["./lib/server/__tests__/setup.ts"],
     hookTimeout: 120_000,
+    // Heavy fast-check property tests (e.g. idempotency, Vu launch, Pass season,
+    // Premium+ boost) exceed the 5s default when the whole suite runs in parallel.
+    testTimeout: 30_000,
     // DB-backed files share one database, so they run one at a time.
     // Non-DB files stay parallel via the separate project below.
     projects: [

@@ -1,6 +1,6 @@
 // Database tests for lib/server/contest.ts. Requirements: 9.10-9.12, 9.17, 9.18
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest"
-import { assignmentsForWeek, CONTEST_EPOCH_MS, CONTEST_WEEK_MS, weekIndexAt } from "../../game/contest"
+import { assignmentChoicesForSlot, festivalActiveForWeek, toAssignment, CONTEST_EPOCH_MS, CONTEST_WEEK_MS, weekIndexAt } from "../../game/contest"
 import { createInitialCity } from "../../game/engine"
 import { CONTEST } from "../../game/tuning"
 import { createCity } from "../cities"
@@ -10,6 +10,19 @@ import { closePool, query, withTransaction } from "../db"
 
 const databaseUrl = inject("databaseUrl") || process.env.TEST_DATABASE_URL || ""
 const NOW = CONTEST_EPOCH_MS + 40 * CONTEST_WEEK_MS + 60_000
+/** First choice of each slot, skipping ids already used by an earlier slot. */
+function firstChoices(week: number, league: number) {
+  const fest = festivalActiveForWeek(week)
+  const used = new Set<string>()
+  const out = []
+  for (let slot = 0; slot < CONTEST.assignmentsPerWeek; slot++) {
+    const def = assignmentChoicesForSlot(week, league, slot, fest).find((d) => !used.has(d.id))
+    if (!def) continue
+    used.add(def.id)
+    out.push(toAssignment(def))
+  }
+  return out
+}
 
 describe.skipIf(!databaseUrl)("Contest (database)", () => {
   let seq = 0
@@ -41,13 +54,15 @@ describe.skipIf(!databaseUrl)("Contest (database)", () => {
     if (!r.ok) return
     const c = (r.body as unknown as { contest: { league: number; assignments: { templateId: string; claimed: boolean }[] } }).contest
     expect(c.league).toBe(0)
-    expect(c.assignments.map((a) => a.templateId)).toEqual(assignmentsForWeek(weekIndexAt(NOW), 0).map((a) => a.templateId))
+    const week = weekIndexAt(NOW)
+    const expected = Array.from({ length: CONTEST.assignmentsPerWeek }, (_, s) => assignmentChoicesForSlot(week, 0, s, festivalActiveForWeek(week)).map((d) => d.id)).flat()
+    expect(c.assignments.map((a) => a.templateId)).toEqual(expected)
     expect(c.assignments.every((a) => !a.claimed)).toBe(true)
   })
 
   it("rejects an incomplete claim, then grants a completed claim once", async () => {
     const id = await account()
-    const [a] = assignmentsForWeek(weekIndexAt(NOW), 0)
+    const [a] = firstChoices(weekIndexAt(NOW), 0)
     await getContest(id, () => NOW)
     const early = await claim(id, a.templateId, "ct-key-early-xxxx")
     expect(early.ok).toBe(false)
@@ -67,7 +82,7 @@ describe.skipIf(!databaseUrl)("Contest (database)", () => {
     const week = weekIndexAt(NOW)
     await getContest(id, () => NOW)
     let version = 0
-    for (const [i, a] of assignmentsForWeek(week, 0).entries()) {
+    for (const [i, a] of firstChoices(week, 0).entries()) {
       await withTransaction((db) => recordAssignmentProgress(db, id, a.templateId, a.target, NOW))
       const r = await claim(id, a.templateId, `ct-key-cap-${i}-xxxxxx`, version)
       if (r.ok) version = r.body.cityVersion

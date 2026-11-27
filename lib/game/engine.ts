@@ -3,6 +3,8 @@
 // place where time passes. Actions are validated, applied atomically, and
 // recorded in the ledger.
 
+import { seasonalPlacementError } from "./festival"
+import { hotSpotPlacementAllowed, hotSpotPlacementError } from "./hotspots"
 import {
   BUILDING_BY_ID,
   BUILDINGS,
@@ -53,7 +55,8 @@ import {
   CURRENCY_LABELS,
 } from "./config"
 import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty, type Coverage } from "./coverage"
-import { creditFutureDelivery } from "./future"
+import { settleOmegaSlots } from "./omega"
+import { removeSkyBridgesAnchoredTo } from "./omegaServices"
 import { computeTraffic } from "./traffic"
 import { specializationBonusFor, specializationPopulationCapacity, validateSpecializationPlacement } from "./specializations"
 import { applyAbandonment, capOfflineComplaintAge, evaluateNeeds, happyMultiplier, isCompleteZone, reconcileComplaints } from "./complaints"
@@ -61,7 +64,7 @@ import { bumpAchievement, raiseAchievementMetric } from "./achievements"
 import { bumpEventTask, settleEvents } from "./events"
 import { applyScheduledDisasters } from "./disasters"
 import { refreshShipments } from "./shipments"
-import { settleRail } from "./trains"
+import { settleTrains } from "./railDispatch"
 import { VU_TOWER } from "./tuning"
 import { themedOutputs } from "./themes"
 import { GLOBAL_TRADE_HQ_ID, refreshGlobalOffers, settleTrade } from "./trade"
@@ -234,6 +237,14 @@ export function storageUsed(inventory: Inventory): number {
   return total
 }
 
+/** OMEGA components and research items held; they count against Storage_Capacity (Req 6.11, 6.12). */
+export function omegaUnitsHeld(city: Pick<CityState, "omega">): number {
+  let total = 0
+  for (const qty of Object.values(city.omega?.components ?? {})) total += qty ?? 0
+  for (const qty of Object.values(city.omega?.research ?? {})) total += qty ?? 0
+  return total
+}
+
 /** Storage_Capacity: starting capacity plus every connected, finished storage building. */
 export function storageCapacity(
   city: Pick<CityState, "buildings"> & { storageExpansionsUsed?: number; tempStorage?: { amount: number; until: number } },
@@ -250,7 +261,7 @@ export function storageCapacity(
 
 /** Whole units that can still be added before hitting Storage_Capacity. */
 export function storageFree(city: CityState, now: number = Date.now()): number {
-  return Math.max(0, Math.floor(storageCapacity(city, now) - storageUsed(city.inventory)))
+  return Math.max(0, Math.floor(storageCapacity(city, now) - storageUsed(city.inventory) - omegaUnitsHeld(city)))
 }
 
 /**
@@ -1535,48 +1546,6 @@ function settleMaintenance(state: CityState, prev: CityState, now: number, windo
   return { ...next, buildings: flagged }
 }
 
-/**
- * Auto-collects finished jobs when at least one finished Courier_Drone is covered
- * by a powered Control_Grid (Req 8.12). Without such a drone nothing is collected
- * (Req 8.13). A job that does not fit in storage stays ready. Future_District
- * deliveries credit Neo Credits (Req 8.8).
- */
-export function courierDroneCollect(city: CityState, now: number): CityState {
-  if (!city.buildings.some((b) => b.type === "courier_drone" && b.status === "active")) return city
-  const cov = computeCoverage(city.buildings)
-  const covered = city.buildings.some((b) => b.type === "courier_drone" && cov.served.control.has(b.id))
-  if (!covered) return city
-
-  let state = city
-  for (const owner of city.buildings) {
-    const ready = owner.jobs.filter((j) => j.status === "ready")
-    if (!ready.length) continue
-    const collectedIds = new Set<string>()
-    for (const job of ready) {
-      const outputs = (Object.entries(job.outputs) as [StorableId, number][]).filter(([, n]) => n > 0)
-      const total = outputs.reduce((sum, [, n]) => sum + n, 0)
-      if (total > storageFree(state)) continue
-      let working = state
-      let ok = true
-      for (const [id, qty] of outputs) {
-        const added = tryAddToInventory(working, id, qty)
-        if (!added.ok) { ok = false; break }
-        working = withEntry(added.state, makeEntry("production_output", id, qty, `Courier collected ${owner.type} job`, now))
-      }
-      if (!ok) continue
-      state = creditFutureDelivery(working, Object.fromEntries(outputs))
-      collectedIds.add(job.id)
-    }
-    if (collectedIds.size) {
-      state = {
-        ...state,
-        buildings: state.buildings.map((b) => (b.id === owner.id ? { ...b, jobs: b.jobs.filter((j) => !collectedIds.has(j.id)) } : b)),
-      }
-    }
-  }
-  return state
-}
-
 export function settle(city: CityState, now: number): { state: CityState; events: GameEvent[]; traffic: TrafficState } {
   const events: GameEvent[] = []
   const capMs = SIMULATION.settleCapHours * HOUR_MS
@@ -1691,7 +1660,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
       traffic = computeTraffic(segmentBuildings, stats.population)
       taxAccrual += stats.taxPerHour * hours
       stepZones(segmentBuildings, segmentStart, segmentEnd, cov, traffic)
-      const warehouseCap = warehouseCapFor(segmentBuildings)
+      const warehouseCap = Math.max(0, warehouseCapFor(segmentBuildings) - omegaUnitsHeld(city))
 
       for (const b of segmentBuildings) {
         const def = defFor(b)
@@ -1795,7 +1764,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
   }
   state = withConnectivity(state)
   state = settleCraftSales(state, salesUnits, now)
-  state = courierDroneCollect(state, now)
+  state = settleOmegaSlots(state, now)
   state = settleMaintenance(state, city, now, windowMs)
   state = settleTrade(state, settleStart, now)
   state = applyScheduledDisasters(state, now)
@@ -1869,17 +1838,19 @@ export function validatePlacement(
   req: PlaceRequest,
   /** Design_Challenge buildings granted to the account. When given, ungranted designReward buildings are rejected (Req 14.5, 14.6). */
   grantedDesignBuildings?: ReadonlySet<string>,
+  /** Clock used for the Festival_Season window of seasonal buildings (Req 13.12). */
+  now: number = Date.now(),
 ): PlacementError | null {
   req = snapRequest(req)
   const def = BUILDING_BY_ID.get(req.type)
   if (!def) return err("not_found", "Unknown building type.")
   if (def.fixed) return err("locked", `${def.name} is part of your starting city.`)
+  if (def.seasonal) {
+    const seasonProblem = seasonalPlacementError(def, now)
+    if (seasonProblem) return seasonProblem
+  }
   if (def.designReward && grantedDesignBuildings && !grantedDesignBuildings.has(def.id)) {
     return err("locked", `${def.name} has not been unlocked from the Design Challenge reward track.`)
-  }
-  // Future-only buildings (gap-closure Req 2.4, 8.5): only inside a Future_District.
-  if (def.futureOnly && city.satelliteTheme !== "future") {
-    return err("locked", `${def.name} can only be built in a Future District.`)
   }
   if (req.type === CITY_HALL_ID && city.buildings.some((b) => b.type === CITY_HALL_ID)) {
     return err("occupied", "Your city already has a City Hall.")
@@ -1936,8 +1907,10 @@ export function placeBuilding(
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate) return duplicate
   req = snapRequest(req)
-  const problem = validatePlacement(city, req, grantedDesignBuildings)
+  const problem = validatePlacement(city, req, grantedDesignBuildings, now)
   if (problem) return fail(problem)
+  // Req 16.2: Hot_Spot placement rule. The main city is the Capital City, so no Region id is passed.
+  if (!hotSpotPlacementAllowed(req.type, undefined)) return fail(hotSpotPlacementError())
   const def = BUILDING_BY_ID.get(req.type)!
   const rotation = req.rotation ?? 0
 
@@ -1980,6 +1953,10 @@ export function placeBuilding(
   state = { ...state, buildings: [...state.buildings, building] }
   state = withConnectivity(state)
   if (def.id === GLOBAL_TRADE_HQ_ID) state = refreshGlobalOffers(state, now)
+  // Mechanics parity Req 15.3: a road-connected Meteorology_Center unlocks time control for good.
+  if (def.id === "meteorology_center" && state.buildings.some((b) => b.id === building.id && b.connected)) {
+    state = { ...state, timeControlUnlocked: true }
+  }
 
   const xpGain = (def.cost.coins ?? 0) * PROGRESSION.xpPerCoinSpentOnConstruction
   const { state: xpState, events } = gainXp(state, xpGain, now)
@@ -2035,6 +2012,7 @@ export function demolishBuilding(city: CityState, buildingId: string, now = Date
   if (!target) return fail(err("not_found", "Building not found."))
   if (target.type === CITY_HALL_ID) return fail(err("invalid_state", "The City Hall cannot be demolished."))
   let state: CityState = { ...city, buildings: city.buildings.filter((b) => b.id !== buildingId) }
+  state = removeSkyBridgesAnchoredTo(state, buildingId, now).city
   state = withConnectivity(state)
   return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }
@@ -2217,6 +2195,7 @@ export function bulldozeBuilding(city: CityState, buildingId: string, now = Date
   const refund = Math.floor(BULLDOZE_REFUND_FRACTION * (def.cost.coins ?? 0))
   let state: CityState = { ...city, buildings: city.buildings.filter((b) => b.id !== buildingId) }
   state = addCurrency(state, "simoleons", refund, `Bulldozed ${def.name}`, now, idempotencyKey, "adjustment").state
+  state = removeSkyBridgesAnchoredTo(state, buildingId, now).city
   state = withConnectivity(state)
   return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }

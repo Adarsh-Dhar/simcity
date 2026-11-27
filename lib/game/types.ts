@@ -160,6 +160,14 @@ export interface BuildingDamage {
   disasterId: string
   /** Repair cost in Simoleons, before any service-network discount. */
   repairCost: number
+  /** Vu_Disaster only: the building exactly as it was before the disaster (Req 9.11). */
+  snapshot?: Building
+  /** Vu_Disaster only: Recovery_Loop actions listed for this building (Req 9.10). */
+  recoveryActions?: { id: string; materialId: string; quantity: number }[]
+  /** Vu_Disaster only: ids of Recovery_Loop actions already completed. */
+  completedActionIds?: string[]
+  /** Vu_Disaster only: Simoleons credited once when the loop completes. */
+  recoveryRewardSimoleons?: number
 }
 
 export type JobStatus = "running" | "ready"
@@ -329,6 +337,8 @@ export interface CityState {
   timeOfDay?: { mode: "cycle" | "sunrise" | "noon" | "sunset" | "midnight"; paused: boolean; pausedAt?: number }
   /** Architect's Shop items owned, by item id (gap-closure Req 14.9); absent means none. */
   architectItems?: Record<string, number>
+  /** Architect_Shop offers bought in rotation `rotation`; cleared in effect when the rotation index changes (rebuild Req 16.9). */
+  architectPurchases?: { rotation: number; itemIds: string[] }
   // ---- Buildit parity gap closure, M2 Trains (optional; absent means no trains) ----
   /** Trains and pending Rail_Currency per Rail_Line id. */
   rail?: RailState
@@ -344,18 +354,120 @@ export interface CityState {
   // ---- Buildit parity gap closure, M4 Future District (optional; absent means 0) ----
   /** Neo Credits: used only inside a Future_District; absent means 0. */
   neoCredits?: number
+
+  // ---- Mechanics parity rebuild (all optional; absent means defaults) ----
+  /** Set once the region-rename migration has run (Req 2.4). */
+  regionMigratedAt?: number
+  /** Delivery_Tasks per Rail_Line id. */
+  deliverySlots?: Readonly<Record<string, DeliveryTask[]>>
+  massTransit?: {
+    rankProgress: number
+    rank: number
+    railTokens: number
+    passProgress: number
+    passClaims: readonly number[]
+  }
+  /** Set once the train migration has run (Req 3.10). */
+  railMigratedAt?: number
+  /** Owned Train_Cars by car id (Train_Shop inventory); absent means none. */
+  trainCarInventory?: Readonly<Record<string, number>>
+  omega?: {
+    buildings: Readonly<Record<string, { level: number }>>
+    neoSimoleons: number
+    neoBankAccrual: number
+    skyBridges: readonly SkyBridge[]
+    drones: readonly EmergencyDroneState[]
+    /** OMEGA components held (count against Storage_Capacity); absent means none. */
+    components?: Readonly<Record<string, number>>
+    /** OMEGA research items held (count against Storage_Capacity); absent means none. */
+    research?: Readonly<Record<string, number>>
+    /** Timed OMEGA_Lab and OMEGA_Research_Center production slots in use. */
+    slots?: readonly OmegaSlot[]
+    /** Amount collected per NeoBank idempotency key, so a replay returns the original amount (Req 7.9). */
+    neoBankCollections?: Readonly<Record<string, number>>
+  }
+  /** Set once the OMEGA/Future District migration has run (Req 6.9). */
+  omegaMigratedAt?: number
+  festival?: {
+    tokens: number
+    /** Cumulative Festival_Tokens earned this season; reward tiers compare against it (Req 13.5). Absent means 0. */
+    earned?: number
+    /** Level of each placed seasonal building, by building id. */
+    buildingLevels: Readonly<Record<string, number>>
+    claimedTiers: readonly number[]
+  }
+  vip?: { monthlyPoints: number; monthKey: string; claimedThisMonth: readonly number[]; lastRolloverMonth?: string }
+  /** Set once the VIP monthly migration has run (Req 14.10). */
+  vipMigratedAt?: number
+  timeControlUnlocked?: boolean
+  /** Region id -> hour 0.00-23.99. */
+  regionTimeSettings?: Readonly<Record<string, number>>
+}
+
+/** Ordered front-to-rear car assembly of one train. */
+export interface TrainConfig {
+  trainId: string
+  carIds: readonly string[]
+}
+
+export interface DeliveryRequirement {
+  itemId: string
+  quantity: number
+}
+
+export interface DeliveryTask {
+  slotIndex: number
+  requirements: readonly DeliveryRequirement[]
+  timeLimitMs: number
+  reward: number
+  expiresAt: number
+  seed: string
+}
+
+export interface SkyBridge {
+  id: string
+  fromBuildingId: string
+  toBuildingId: string
+  /** Server_Time at which the bridge was built. */
+  createdAt?: number
+}
+
+export interface EmergencyDroneState {
+  id: string
+  /** Idle when absent or not after the current time (Req 8.1). */
+  busyUntil?: number
+  /** Event the drone is serving while dispatched (rendered until it resolves, Req 8.7). */
+  targetEventId?: string
+  /** Tile of that event, for rendering. */
+  targetTile?: { x: number; y: number }
+  dispatchedAt?: number
 }
 
 export interface TrainState {
   id: string
   lineId: string
   level: number
+  /** Car assembly; absent on trains created before the rebuild (migrated later). */
+  config?: TrainConfig
+  /** Server_Time at which a dispatched train returns. */
+  awayUntil?: number
+}
+
+/** A pure save-migration step; returns the migrated city or a typed failure. */
+export type MigrationStep = (city: CityState) => CityState | MigrationFailure
+
+export interface MigrationFailure {
+  ok: false
+  error: string
+  reason: string
 }
 
 export interface VuState {
   points: number
   level: number
   lastLaunchAt?: number
+  /** Last launch time per Vu disaster id (Req 9.3 per-disaster cooldown). */
+  cooldowns?: Record<string, number>
 }
 
 export interface RailState {
@@ -414,11 +526,36 @@ export interface PlacementError {
     | "invalid_state"
     | "expired"
     | "insufficient_funds"
+    | "no_rail"
+    | "task_unavailable"
+    | "coverage_required"
+    | "season_ended"
+    | "max_level"
+    | "not_reached"
+    | "already_claimed"
+    | "rule_violation"
   message: string
   /** For `unaffordable` Expansion: each missing Special_Item and its missing quantity. */
   missing?: Partial<Record<SpecialItemId, number>>
   /** For `insufficient_input` craft starts: each missing Material and its missing quantity. */
   missingInputs?: Partial<Record<string, number>>
+  /** Numeric error details, e.g. Vu `requiredLevel`/`currentLevel`, `remainingSeconds`, `shortfall`. */
+  details?: Record<string, number>
+}
+
+/** One running (or blocked) production slot of an OMEGA_Lab or OMEGA_Research_Center. */
+export interface OmegaSlot {
+  id: string
+  buildingId: string
+  kind: "lab" | "research"
+  /** Slot index within its building. */
+  index: number
+  /** Component id (lab) or research item id (research center) the slot yields. */
+  outputId: string
+  startedAt: number
+  endsAt: number
+  /** True when finished but storage was full; the item waits in the slot (Req 6.12). */
+  blocked?: boolean
 }
 
 export type ActionResult =

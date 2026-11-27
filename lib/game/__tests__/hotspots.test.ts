@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest"
 import { CityActionSchema, engineCallFor } from "../../server/cityActions"
 import { ESSENTIAL_SERVICE_GROUPS, ESSENTIAL_SERVICES, SPECIALIZATIONS, THEMED_REGIONS } from "../config"
 import { createInitialCity } from "../engine"
-import { hotSpotUpgradeCost } from "../hotspots"
+import { hotSpotPlacementAllowed, hotSpotUpgradeCost, upgradeHotSpot } from "../hotspots"
+import { HOT_SPOT_BONUS_BY_LEVEL, HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_UPGRADE_COST_BY_LEVEL } from "../hotspots.catalogue"
 import { specializationBonusFor } from "../specializations"
 import type { Building, CityState } from "../types"
 
@@ -111,5 +112,46 @@ describe("upgradeHotSpot City_Action contract (Req 1.4)", () => {
     if (!second.ok) return
     expect(second.state.buildings[0].level).toBe(2)
     expect(second.state.regionalCurrency?.forest).toBe(first.state.regionalCurrency?.forest)
+  })
+})
+
+describe("sourced Hot_Spot values (buildit-mechanics-parity-rebuild Req 16)", () => {
+  it("every Hot_Spot has max level 10 and a native region from the catalogue", () => {
+    for (const d of active) {
+      expect(d.maxLevel).toBe(HOT_SPOT_MAX_LEVEL)
+      expect(d.nativeRegion).toBe(HOT_SPOT_NATIVE_REGIONS[d.id])
+    }
+  })
+
+  it("upgrade costs and bonus factors strictly increase", () => {
+    for (let i = 1; i < HOT_SPOT_UPGRADE_COST_BY_LEVEL.length; i++) expect(HOT_SPOT_UPGRADE_COST_BY_LEVEL[i]).toBeGreaterThan(HOT_SPOT_UPGRADE_COST_BY_LEVEL[i - 1])
+    expect(HOT_SPOT_UPGRADE_COST_BY_LEVEL).toHaveLength(HOT_SPOT_MAX_LEVEL - 1)
+    for (let i = 1; i < HOT_SPOT_BONUS_BY_LEVEL.length; i++) expect(HOT_SPOT_BONUS_BY_LEVEL[i]).toBeGreaterThan(HOT_SPOT_BONUS_BY_LEVEL[i - 1])
+    expect(HOT_SPOT_BONUS_BY_LEVEL).toHaveLength(HOT_SPOT_MAX_LEVEL)
+  })
+
+  it("rejects the upgrade at max level with a max_level error and leaves state unchanged", () => {
+    const c: CityState = { ...createInitialCity("hs-max", 0), buildings: [mk("hs1", active[0].id, 0, HOT_SPOT_MAX_LEVEL)], regionalCurrency: { forest: 1e6 } }
+    const r = upgradeHotSpot(c, "hs1", 0)
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.error.code).toBe("max_level")
+    expect(c.buildings[0].level).toBe(HOT_SPOT_MAX_LEVEL)
+  })
+})
+
+describe("hotSpotPlacementAllowed", () => {
+  const forest = active.find((d) => d.nativeRegion === "forest")!.id
+  it("allows any region under the sourced any_region rule", () => {
+    expect(hotSpotPlacementAllowed(forest, "cactus_canyon")).toBe(true)
+    expect(hotSpotPlacementAllowed(forest, undefined)).toBe(true)
+  })
+  it("under native_only allows only the native region, matching legacy and official ids", () => {
+    expect(hotSpotPlacementAllowed(forest, "forest", "native_only")).toBe(true)
+    expect(hotSpotPlacementAllowed(forest, "green_valley", "native_only")).toBe(true)
+    expect(hotSpotPlacementAllowed(forest, "cactus_canyon", "native_only")).toBe(false)
+    expect(hotSpotPlacementAllowed(forest, undefined, "native_only")).toBe(false)
+  })
+  it("always allows non-Hot_Spot types", () => {
+    expect(hotSpotPlacementAllowed("cottage", "cactus_canyon", "native_only")).toBe(true)
   })
 })

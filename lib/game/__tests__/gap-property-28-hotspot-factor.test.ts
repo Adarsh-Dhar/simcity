@@ -7,7 +7,7 @@ import { hotSpotBonusFactor } from "../specializations"
 describe("Feature: buildit-parity-gap-closure, Property 28: Hot Spot bonus factor is increasing in level", () => {
   it("is strictly increasing across levels", () => {
     fc.assert(
-      fc.property(fc.integer({ min: 1, max: 50 }), fc.integer({ min: 1, max: 50 }), (a, b) => {
+      fc.property(fc.integer({ min: 1, max: 10 }), fc.integer({ min: 1, max: 10 }), (a, b) => {
         const [lo, hi] = a < b ? [a, b] : [b, a]
         fc.pre(lo < hi)
         expect(hotSpotBonusFactor(hi)).toBeGreaterThan(hotSpotBonusFactor(lo))
@@ -16,7 +16,7 @@ describe("Feature: buildit-parity-gap-closure, Property 28: Hot Spot bonus facto
     )
   })
 
-  it("level 5 exceeds level 1", () => {
-    expect(hotSpotBonusFactor(5)).toBeGreaterThan(hotSpotBonusFactor(1))
+  it("level 10 exceeds level 1", () => {
+    expect(hotSpotBonusFactor(10)).toBeGreaterThan(hotSpotBonusFactor(1))
   })
 })

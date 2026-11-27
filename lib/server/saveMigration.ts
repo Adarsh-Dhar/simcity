@@ -1,4 +1,12 @@
-import { isCityState, isCurrentCityState, migrateCity, SAVE_VERSION, type SavedCity } from "../accounts"
+import {
+  isCityState,
+  isCurrentCityState,
+  migrateCity,
+  runMigrationChain,
+  SAVE_VERSION,
+  type MigrationLogEntry,
+  type SavedCity,
+} from "../accounts"
 import { BUILDING_BY_ID, CURRENCY, GRID, MAX_LEVEL, PLOTS, SPECIAL_ITEMS, SPECIAL_ITEM_IDS } from "../game/config"
 import { createInitialCity, settle, storageCapacity } from "../game/engine"
 import type { Building, CityState } from "../game/types"
@@ -22,7 +30,7 @@ const DEV_GRANT_COINS = 10_000_000
 const DEV_GRANT_RESOURCE = 10_000
 
 export type PrepareResult =
-  | { ok: true; city: CityState; messages: string[] }
+  | { ok: true; city: CityState; messages: string[]; changeLog: MigrationLogEntry[] }
   | { ok: false; error: typeof ERROR_CODES.invalidSave | typeof ERROR_CODES.newerVersion; reason: string }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
@@ -66,17 +74,31 @@ export function prepareLocalSave(save: { v?: number; city: Record<string, unknow
 
   let migrated: CityState
   let messages: string[]
+  let changeLog: MigrationLogEntry[]
   try {
-    const r = migrateCity({ city: save.city as unknown as CityState, v })
+    // A Local_Save has no server-side permanent VIP points, so the VIP step converts 0.
+    const r = migrateCity({ city: save.city as unknown as CityState, v }, { now })
     migrated = r.saved.city
     messages = r.messages
+    changeLog = r.changeLog ?? []
   } catch {
     return invalid("migration_failed")
   }
 
   // Keep only known City fields: unknown keys, including any grant flags, are dropped (Req 12.6).
   const defaults = createInitialCity(typeof migrated.id === "string" && migrated.id ? migrated.id : "city", now)
-  const allowed = new Set([...Object.keys(defaults), "taxCarry", "maintenanceCarryMs"])
+  // The migration markers (and the VIP state the chain wrote) are the only chain outputs kept; client-supplied
+  // rail, OMEGA and mass-transit data stays dropped like every other unknown key.
+  const allowed = new Set([
+    ...Object.keys(defaults),
+    "taxCarry",
+    "maintenanceCarryMs",
+    "regionMigratedAt",
+    "railMigratedAt",
+    "omegaMigratedAt",
+    "vipMigratedAt",
+    "vip",
+  ])
   const picked: Record<string, unknown> = {}
   for (const [k, val] of Object.entries(migrated)) if (allowed.has(k)) picked[k] = val
   const city = { ...defaults, ...picked, idempotencyKeys: [] } as CityState
@@ -132,7 +154,16 @@ export function prepareLocalSave(save: { v?: number; city: Record<string, unknow
   }
   city.inventory = inventory as CityState["inventory"]
   city.schemaVersion = SAVE_VERSION
-  return { ok: true, city, messages }
+  return { ok: true, city, messages, changeLog }
+}
+
+/** One `save_migration_conversion` audit row per Change_Log conversion, in the caller's transaction (Req 3.10, 6.9, 14.10). */
+export async function writeConversionAudits(
+  client: Parameters<typeof writeAudit>[0],
+  accountId: string,
+  log: readonly MigrationLogEntry[],
+): Promise<void> {
+  for (const entry of log) await writeAudit(client, accountId, "save_migration_conversion", { step: entry.step, ...entry.detail })
 }
 
 export type MigrateOutcome =
@@ -183,11 +214,47 @@ export async function migrateLocalSave(
     const updated = await updateCity(accountId, prepared.city, stored.version, { db: client, lastSettledAt: new Date(prepared.city.lastSettledAt) })
     if (!updated.ok) throw new Error(`city update rejected: ${updated.error}`)
     await audit("success", "ok", { buildings: prepared.city.buildings.length, level: prepared.city.level })
+    await writeConversionAudits(client, accountId, prepared.changeLog)
     // Open simulated trade becomes Marketplace state (Req 15.8, 15.9).
     await convertLegacyTradeIn(client, accountId, now)
     const converted = await loadCity(accountId, { db: client })
     const final = converted.ok ? converted.city : updated.city
     return { kind: "migrated", city: final.state, cityVersion: final.version, serverTime: now, messages: prepared.messages }
+  })
+}
+
+export type ChainOutcome =
+  | { kind: "migrated"; city: CityState; cityVersion: number; conversions: number }
+  | { kind: "already_migrated"; city: CityState; cityVersion: number }
+  | { kind: "failed"; step: string; reason: string }
+  | { kind: "not_found" }
+  | { kind: "newer_version" }
+
+/**
+ * Runs the region, train, Future District and VIP chain on an Account's stored City. Permanent VIP points are
+ * read from `vip_points` in the same transaction. The City is written only when every step returned ok, with one
+ * `save_migration_conversion` audit row per conversion; any step failure or database error leaves the City
+ * unchanged (a thrown error rolls the whole transaction back, audit rows included) (Req 3.11, 6.10).
+ */
+export async function migrateStoredCity(accountId: string, clock: () => number = Date.now): Promise<ChainOutcome> {
+  const now = clock()
+  return withTransaction(async (client): Promise<ChainOutcome> => {
+    const loaded = await loadCity(accountId, { db: client, forUpdate: true })
+    if (!loaded.ok) return loaded.error === ERROR_CODES.newerVersion ? { kind: "newer_version" } : { kind: "not_found" }
+    const stored = loaded.city
+    const vipRow = await client.query("SELECT points FROM vip_points WHERE account_id = $1", [accountId])
+    const permanentVipPoints = Number(vipRow.rows[0]?.points ?? 0)
+
+    const chain = runMigrationChain(stored.state, { now, permanentVipPoints })
+    if (!chain.ok) {
+      await writeAudit(client, accountId, "save_migration", { outcome: "failure", code: chain.error, step: chain.step, reason: chain.reason })
+      return { kind: "failed", step: chain.step, reason: chain.reason }
+    }
+    if (chain.city === stored.state) return { kind: "already_migrated", city: stored.state, cityVersion: stored.version }
+    const updated = await updateCity(accountId, chain.city, stored.version, { db: client })
+    if (!updated.ok) throw new Error(`city update rejected: ${updated.error}`)
+    await writeConversionAudits(client, accountId, chain.log)
+    return { kind: "migrated", city: updated.city.state, cityVersion: updated.city.version, conversions: chain.log.length }
   })
 }
 
