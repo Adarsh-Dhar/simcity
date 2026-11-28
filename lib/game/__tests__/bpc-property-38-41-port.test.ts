@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest"
 import fc from "fast-check"
-import { arriveShip, generateCargoShip, isActive, loadCrate, loadedReward, PORT, settleTimeout, skipCost, type CargoShipState, type Inventory } from "../port"
+import { arriveShip, canRequestNewShip, generateCargoShip, isActive, loadCrate, loadedReward, PORT, settleTimeout, skipCost, type CargoShipState, type Inventory } from "../port"
 import { ITEM_IDS, MATERIAL_IDS } from "../config"
 
 const RUNS = { numRuns: 100 }
 const KNOWN_IDS = new Set<string>([...MATERIAL_IDS, ...ITEM_IDS])
+const COMMERCIAL_IDS = new Set<string>(ITEM_IDS)
 
 const arbShip = fc
   .record({
@@ -48,6 +49,9 @@ describe("Port properties", () => {
         expect(ship.crates.length).toBe(PORT.maxCrates)
         for (const c of ship.crates) {
           expect(KNOWN_IDS.has(c.itemId)).toBe(true)
+          // Cargo requests commercial goods only; raw factory materials are never shipment items.
+          expect(COMMERCIAL_IDS.has(c.itemId)).toBe(true)
+          expect(MATERIAL_IDS.includes(c.itemId as (typeof MATERIAL_IDS)[number])).toBe(false)
           expect(Number.isInteger(c.quantity) && c.quantity > 0).toBe(true)
           expect(c.rewardSimoleons).toBeGreaterThanOrEqual(0)
           expect(c.loaded).toBe(false)
@@ -115,6 +119,18 @@ describe("Port properties", () => {
         else expect(settled.reward).toBe(loadedSum)
         expect(loadedReward(partial)).toBe(loadedSum)
         expect(PORT.minCrates).toBe(3)
+      }),
+      RUNS,
+    )
+  })
+  it("allows a replacement request only before any Crate is loaded", () => {
+    fc.assert(
+      fc.property(arbShip, fc.array(fc.boolean(), { minLength: 3, maxLength: 3 }), (ship, flags) => {
+        const crates = ship.crates.map((c, i) => ({ ...c, loaded: flags[i] }))
+        const s = { ...ship, crates }
+        expect(canRequestNewShip(s)).toBe(crates.every((c) => !c.loaded))
+        expect(canRequestNewShip({ ...s, status: "departed" })).toBe(false)
+        expect(canRequestNewShip(null)).toBe(false)
       }),
       RUNS,
     )

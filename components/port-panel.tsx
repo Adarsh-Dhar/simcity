@@ -127,6 +127,11 @@ export default function PortPanel({ onCity }: PortPanelProps) {
                 Full load bonus: {ship.bonusGoldenKeys} Golden Key{ship.bonusGoldenKeys === 1 ? "" : "s"}
               </small>
             </p>
+            {loadedCount === 0 && (
+              <button className="mn-btn" disabled={busy} onClick={() => void run(() => api.requestCargoShip(), "A new Cargo Ship was requested.")}>
+                Request New Ship
+              </button>
+            )}
             <ul className="mn-crate-list">
               {ship.crates.map((c) => (
                 <CrateTile

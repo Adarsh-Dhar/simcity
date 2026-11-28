@@ -4,6 +4,7 @@ import { errorResponse, okResponse, withAuth } from "@/lib/server/http"
 import { convertLegacyTrade } from "@/lib/server/legacyTrade"
 import { loadSettledCity } from "@/lib/server/pipeline"
 import { ensureRegion } from "@/lib/server/regions"
+import { migrateStoredCity } from "@/lib/server/saveMigration"
 import { ERROR_CODES } from "@/lib/shared/errorCodes"
 
 export const runtime = "nodejs"
@@ -14,6 +15,7 @@ export const GET = withDatabaseGuard(
   withAuth(async (_req, ctx) => {
     await ensureRegion(ctx.accountId) // Cities that predate Regions get one (Req 19.1)
     await convertLegacyTrade(ctx.accountId)
+    await migrateStoredCity(ctx.accountId) // Applies pending save-migration steps once per City (markers guard re-runs)
     const r = await loadSettledCity(ctx.accountId)
     if (!r.ok) {
       return r.error === ERROR_CODES.newerVersion

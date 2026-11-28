@@ -771,6 +771,8 @@ export interface ApiClient {
   loadCrate(crateId: string, idempotencyKey?: string): Promise<PortResult>
   /** POST /api/port/skip: pays City_Cash to skip the wait for the next Cargo_Ship. */
   skipCargoShipWait(idempotencyKey?: string): Promise<PortResult>
+  /** POST /api/port/request: departs the waiting Cargo_Ship and requests a replacement. Rejected once loading has started. */
+  requestCargoShip(idempotencyKey?: string): Promise<PortResult>
   // --- end Port ---
   // --- Design_Challenge (Req 14) ---
   /** GET /api/design-challenges: the current challenge with objective progress, reward track, Leagues and unlocked Blueprint designs. */
@@ -1584,6 +1586,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     getPort: () => portRead(),
     loadCrate: (crateId, idempotencyKey) => portMutation("/api/port/load", { crateId }, idempotencyKey),
     skipCargoShipWait: (idempotencyKey) => portMutation("/api/port/skip", {}, idempotencyKey),
+    requestCargoShip: (idempotencyKey) => portMutation("/api/port/request", {}, idempotencyKey),
     // --- end Port ---
     // --- Design_Challenge (Req 14) ---
     getDesignChallenge: () => designChallengeRead(),

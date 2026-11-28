@@ -8,7 +8,18 @@ import type { CityState } from "../types"
 import { arbCity } from "../test-utils"
 
 // Fields the mechanics-parity migration chain adds (task 13.2); every other field must survive unchanged.
-const CHAIN_ADDED = ["railMigratedAt", "omegaMigratedAt", "vipMigratedAt", "regionMigratedAt", "massTransit", "omega", "vip"] as const
+const CHAIN_ADDED = [
+  "railMigratedAt",
+  "omegaMigratedAt",
+  "vipMigratedAt",
+  "regionMigratedAt",
+  "massTransit",
+  "omega",
+  "vip",
+  "manualProductionMigratedAt",
+  "omegaResearchMigratedAt",
+  "timeOfDayMigratedAt",
+] as const
 const withoutChain = (c: CityState): Record<string, unknown> => {
   const copy: Record<string, unknown> = { ...c }
   for (const k of CHAIN_ADDED) delete copy[k]

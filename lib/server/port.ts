@@ -1,5 +1,6 @@
 import { addCurrency, addSpecialItem, spendCurrency } from "../game/engine"
 import {
+  canRequestNewShip,
   departureGoldenKeys,
   generateCargoShip,
   isExpired,
@@ -286,6 +287,25 @@ export async function loadCargoCrate(input: LoadCrateInput): Promise<PortOutcome
       ship: result.departed ? null : result.ship,
       nextArrivalAt: result.departed ? now + PORT.arrivalWaitMs : null,
     }
+  })
+}
+
+/**
+ * Requests a replacement Cargo_Ship: the waiting ship departs immediately (no
+ * Crate was loaded, so nothing is owed) and the next ship arrives one arrival
+ * wait later. Rejected once any Crate has been loaded or while no ship waits.
+ */
+export async function requestCargoShip(input: MutationInput): Promise<PortOutcome> {
+  return mutate(input, async (client, synced, now) => {
+    if (!synced.ship) return fail(ERROR_CODES.invalidRequest, { ship: "no_ship_waiting" })
+    if (!canRequestNewShip(synced.ship)) return fail(ERROR_CODES.invalidRequest, { ship: "loading_started" })
+    // departs_at = now makes the replacement arrive one PORT.arrivalWaitMs later via syncPort.
+    await client.query(
+      "UPDATE cargo_ships SET status = 'departed', departs_at = to_timestamp($2::float8 / 1000.0) WHERE id = $1 AND status = 'loading'",
+      [synced.ship.id, now],
+    )
+    await writeAudit(client, input.accountId, "cargo_ship_replaced", { shipId: synced.ship.id })
+    return { ok: true as const, stored: synced.stored, ship: null, nextArrivalAt: now + PORT.arrivalWaitMs }
   })
 }
 

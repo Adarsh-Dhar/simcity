@@ -99,6 +99,8 @@ export function prepareLocalSave(save: { v?: number; city: Record<string, unknow
     "vipMigratedAt",
     "vip",
     "manualProductionMigratedAt",
+    "omegaResearchMigratedAt",
+    "timeOfDayMigratedAt",
   ])
   const picked: Record<string, unknown> = {}
   for (const [k, val] of Object.entries(migrated)) if (allowed.has(k)) picked[k] = val

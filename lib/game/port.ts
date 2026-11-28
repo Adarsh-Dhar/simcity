@@ -3,7 +3,7 @@
 // carries 3 shipment slots, and loading a Crate is an all-or-nothing inventory
 // transition that happens at most once per Crate.
 
-import { ADDED_ITEMS, ITEM_IDS, MATERIAL_IDS, TRADE_REFERENCE_PRICES } from "./config"
+import { ADDED_ITEMS, ITEM_IDS, TRADE_REFERENCE_PRICES } from "./config"
 import type { StorableId } from "./types"
 
 export type Inventory = Partial<Record<StorableId, number>>
@@ -62,9 +62,13 @@ function randInt(rng: () => number, min: number, max: number): number {
   return min + Math.floor(rng() * (max - min + 1))
 }
 
+/**
+ * Items a Cargo_Ship may request: crafted commercial goods only. Raw factory
+ * materials (MATERIAL_IDS) are inputs to production, not shipment cargo.
+ */
 function itemPool(level: number): StorableId[] {
   const locked = new Set(ADDED_ITEMS.filter((i) => i.unlockLevel > level).map((i) => i.id as string))
-  return [...MATERIAL_IDS, ...ITEM_IDS].filter((id) => !locked.has(id)) as StorableId[]
+  return ITEM_IDS.filter((id) => !locked.has(id)) as StorableId[]
 }
 
 function unitPrice(itemId: StorableId): number {
@@ -170,6 +174,18 @@ export function loadCrate(ship: CargoShipState | null | undefined, inventory: In
   const reward = departed ? departureReward(nextShip) : 0
   if (departed) nextShip = { ...nextShip, status: "departed" }
   return { ok: true, ship: nextShip, inventory: nextInventory, reward, departed }
+}
+
+// ---------------------------------------------------------------------------
+// requesting a replacement ship
+// ---------------------------------------------------------------------------
+
+/**
+ * A replacement may be requested only while a ship is at the Port and the player
+ * has not started loading: once any Crate is loaded the shipment is committed.
+ */
+export function canRequestNewShip(ship: CargoShipState | null | undefined): ship is CargoShipState {
+  return isActive(ship) && ship.crates.every((c) => !c.loaded)
 }
 
 // ---------------------------------------------------------------------------

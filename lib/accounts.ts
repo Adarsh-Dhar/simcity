@@ -302,7 +302,15 @@ export function migrateCity(input: SavedCity, opts: MigrationChainOptions = {}):
   const messages: string[] = []
   const v = input.v ?? 1
   const legacy = input.city as CityState & { coins?: unknown }
-  if (v === SAVE_VERSION) return { saved: { ...input, city: { ...input.city, schemaVersion: SAVE_VERSION }, v: SAVE_VERSION }, messages }
+  if (v === SAVE_VERSION) {
+    // Current-version saves still run the guarded migration chain: audit steps added after v6
+    // (manual production, OMEGA research timing, Time_Setting) have their own markers, so this
+    // is a no-op for cities that already migrated and applies them exactly once otherwise.
+    const current = { ...input.city, schemaVersion: SAVE_VERSION } as CityState
+    const chain = runMigrationChain(current, opts)
+    if (!chain.ok) throw new Error(`${chain.step} migration failed: ${chain.reason}`)
+    return { saved: { city: chain.city, v: SAVE_VERSION }, messages, changeLog: chain.log }
+  }
 
   // coins -> simoleons (Req 12.11 / 12.12)
   const { coins, ...rest } = legacy

@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest"
 import { runMigrationChain } from "../../accounts"
 import {
+  migrateManualProduction,
   migrateOmegaResearch,
   migrateTimeOfDay,
   nearestPresetHour,
@@ -112,6 +113,38 @@ describe("migrateOmegaResearch", () => {
     const snapshot = JSON.stringify(city)
     migrateOmegaResearch(city, NOW)
     expect(JSON.stringify(city)).toBe(snapshot)
+  })
+})
+
+describe("migrateManualProduction", () => {
+  const autoBuilding = { id: "b1", type: "brickworks", x: 1, y: 1, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: false, jobs: [], autoRun: true }
+  const manualBuilding = { ...autoBuilding, id: "b2", autoRun: false }
+  const plainBuilding = { id: "b3", type: "brickworks", x: 2, y: 2, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: false, jobs: [] }
+
+  it("switches autoRun recipe buildings to manual and sets the marker", () => {
+    const city = { ...createInitialCity("c", 1000), buildings: [autoBuilding, manualBuilding, plainBuilding] } as unknown as CityState
+    const r = migrateManualProduction(city, NOW)
+    expect(r.city.buildings.map((b) => b.autoRun)).toEqual([false, false, undefined])
+    expect(r.city.manualProductionMigratedAt).toBe(NOW)
+    expect(r.entries).toEqual([{ buildingId: "b1", buildingType: "brickworks" }])
+  })
+
+  it("sets the marker even when no building needs switching, so a later auto-run choice survives", () => {
+    const city = createInitialCity("c", 1000)
+    const r = migrateManualProduction(city, NOW)
+    expect(r.city.manualProductionMigratedAt).toBe(NOW)
+    expect(r.entries).toEqual([])
+    const second = migrateManualProduction(r.city, NOW + 1)
+    expect(second.city).toBe(r.city)
+    const optedIn = { ...r.city, buildings: [autoBuilding] } as unknown as CityState
+    expect(migrateManualProduction(optedIn, NOW + 2).city.buildings[0].autoRun).toBe(true)
+  })
+
+  it("is a no-op once the marker is set", () => {
+    const city = { ...createInitialCity("c", 1000), buildings: [autoBuilding], manualProductionMigratedAt: 1 } as unknown as CityState
+    const r = migrateManualProduction(city, NOW)
+    expect(r.city).toBe(city)
+    expect(r.entries).toEqual([])
   })
 })
 
