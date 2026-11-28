@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { CURRENCY_LABELS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, MARKET_REFERENCE_PRICES, RESOURCES, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
+import { CURRENCY_LABELS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, MARKET_REFERENCE_PRICES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
 import { computeCoverage, computeServiceCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import { simulateVehicles } from "@/lib/game/vehicles"
 import { ownsOmegaBuilding } from "@/lib/game/omega"
@@ -1002,13 +1002,16 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     if (placingDef) {
       if (placingDef.provides?.power) { ghostNet = "power"; ghostRange = placingDef.provides.range }
       else if (placingDef.provides?.water) { ghostNet = "water"; ghostRange = placingDef.provides.range }
-      else if (placingDef.service?.kind && ["fire", "police", "clinic", "school", "sewage", "garbage", "transport"].includes(placingDef.service.kind)) {
-        ghostNet = placingDef.service.kind as NetKind
-        ghostRange = placingDef.service.radius
-      } else {
-        // Req 11.8: draw the coverage radius of the selected Specialization building.
-        const spec = specializationFor(placingDef.id)
-        if (spec && spec.def.radius > 0) { ghostNet = "transport"; ghostRange = spec.def.radius }
+      else {
+        const svc = serviceEntries(placingDef).find((s) => ["fire", "police", "clinic", "school", "sewage", "garbage", "transport"].includes(s.kind))
+        if (svc) {
+          ghostNet = svc.kind as NetKind
+          ghostRange = svc.radius
+        } else {
+          // Req 11.8: draw the coverage radius of the selected Specialization building.
+          const spec = specializationFor(placingDef.id)
+          if (spec && spec.def.radius > 0) { ghostNet = "transport"; ghostRange = spec.def.radius }
+        }
       }
     }
     return (
@@ -1171,7 +1174,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     const upgradeSeconds = selectedDef.category === "housing" ? selectedDef.buildSeconds * (HOUSING_UPGRADES.timeScale[selected.level + 1] ?? 1) : 0
     const readyJobs = selected.jobs.filter((j) => j.status === "ready").length
     const runningJobs = selected.jobs.filter((j) => j.status === "running").length
-    const isAutoRun = selected.autoRun ?? selectedDef.autoRun ?? true
+    const isAutoRun = selected.autoRun ?? selectedDef.autoRun ?? false
     const stateInfo = buildingStateInfo(selected)
     const timers = activeTimers(selected, now)
     const planView = planStageView(selected)
@@ -1197,10 +1200,10 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           {selectedDef.recipe && `Recipe: ${costLabel(selectedDef.recipe.inputs)} → ${Object.entries(selectedDef.recipe.outputs).map(([r, n]) => `${fmt(n ?? 0)} ${r}`).join(", ")} in ${fmtDuration(selectedDef.recipe.durationSeconds * 1000)}.`}
           {selectedDef.provides && [`Provides ${[selectedDef.provides.power ? `${fmt(selectedDef.provides.power)} power` : "", selectedDef.provides.water ? `${fmt(selectedDef.provides.water)} water` : ""].filter(Boolean).join(" + ")}`, `range ${fmt(selectedDef.provides.range)}`].join(" · ") + "."}
           {selectedDef.needs && (selectedDef.needs.power || selectedDef.needs.water) && `Needs ${[selectedDef.needs.power ? `${fmt(selectedDef.needs.power)} power` : "", selectedDef.needs.water ? `${fmt(selectedDef.needs.water)} water` : ""].filter(Boolean).join(" + ")}.`}
-          {selectedDef.service && `Service ${selectedDef.service.kind}: radius ${fmt(selectedDef.service.radius)}${selectedDef.service.capacity ? `, covers ${fmt(selectedDef.service.capacity)} households` : ""}.`}
+          {serviceEntries(selectedDef).map((s) => `Service ${s.kind}: radius ${fmt(s.radius)}${s.capacity ? `, covers ${fmt(s.capacity)} households` : ""}.`).join(" ")}
           {selectedDef.category === "housing" && `Houses ${fmt(HOUSING_CAPACITY[selectedDef.id] ?? 0)} people at level 1.`}
           {selectedDef.taxBonus ? `Adds +${Math.round(selectedDef.taxBonus * 100)}% to city taxes.` : ""}
-          {!selectedDef.produces && !selectedDef.sells && !selectedDef.recipe && !selectedDef.provides && !selectedDef.needs && !selectedDef.service && selectedDef.category !== "housing" && !selectedDef.taxBonus && "A civic building."}
+          {!selectedDef.produces && !selectedDef.sells && !selectedDef.recipe && !selectedDef.provides && !selectedDef.needs && serviceEntries(selectedDef).length === 0 && selectedDef.category !== "housing" && !selectedDef.taxBonus && "A civic building."}
         </p>
         <div className="mn-inspector-meta" data-testid="building-state">
           <span className={`mn-chip ${stateInfo.kind === "abandoned" ? "bad" : stateInfo.kind === "complete" ? "ok" : ""}`}>{stateInfo.label}</span>
@@ -1497,7 +1500,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           const working = isWorking(b)
           const operational = isOperational(b, def, cov)
           const diag = diagnose(b, def, cov, city)
-          const autoRun = b.autoRun ?? def.autoRun ?? true
+          const autoRun = b.autoRun ?? def.autoRun ?? false
           return (
             <Card key={b.id} title={def.name}>
               <div className="mn-prod-meta">

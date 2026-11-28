@@ -694,6 +694,23 @@ const MeteorologyCenter: ModelComponent = (p) => {
   )
 }
 
+/** maxis_manor: original manor house — pediment, columns and a hipped roof. */
+const MaxisManor: ModelComponent = (p) => {
+  const { box, cyl, cone } = makeCtx(p)
+  const { w, h } = p
+  return (
+    <>
+      {box("#8a8f96", w * 0.94, 0.12, h * 0.9, 0, 0.06, 0)}
+      {box("#f2e4cc", w * 0.8, 0.6, h * 0.66, 0, 0.42, -h * 0.08)}
+      {box("#e8d9bd", w * 0.86, 0.12, h * 0.72, 0, 0.78, -h * 0.08)}
+      {[-0.3, -0.1, 0.1, 0.3].map((x) => cyl("#f5f0e0", 0.05, 0.05, 0.5, x * w, 0.5, h * 0.26, 8))}
+      {box("#5d4a6d", w * 0.5, 0.08, h * 0.4, 0, 0.9, -h * 0.08)}
+      {cone("#7a5cff", 0.16, 0.35, 0, 1.05, -h * 0.08, 4)}
+      {box("#3d4458", w * 0.7, 0.06, h * 0.08, 0, 0.62, h * 0.26)}
+    </>
+  )
+}
+
 const ControlHub: ModelComponent = (p) => {
   const { box, cyl } = makeCtx(p)
   const { w, h } = p
@@ -841,6 +858,7 @@ const DEDICATED: Record<string, ModelComponent> = {
   college: College,
   vu_tower: VuTower,
   meteorology_center: MeteorologyCenter,
+  maxis_manor: MaxisManor,
   control_hub: ControlHub,
   omega_lab: OmegaLab,
   omega_research_center: OmegaLab,

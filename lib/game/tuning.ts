@@ -21,17 +21,20 @@ export const REGION_POPULATION_MILESTONES = {
 
 // ---- Port (Req 13) ----
 export const PORT = {
-  minCrates: 6,
-  maxCrates: 12,
+  /** Shipment slots per ship. Source: Cargo Ship Dock guide, 3 slots (see docs/parity-sources.md). */
+  minCrates: 3,
+  maxCrates: 3,
   /** How long a ship waits at the Port before departing. Sourced: the Cargo Ship Dock ship stays 18 hours (https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock, retrieved 2026-11-28). */
   shipDurationMs: 18 * 60 * 60 * 1000,
-  baseMaxQty: 3,
-  levelsPerQty: 10,
-  maxQtyCap: 12,
+  /** Quantity per slot is 1 to 4. Source: same guide. */
+  baseMaxQty: 4,
+  levelsPerQty: 1_000_000,
+  maxQtyCap: 4,
   /** Crate reward = reference value of its items times this multiplier. */
-  rewardMultiplier: 1.5,
-  /** Ship bonus = sum of crate rewards times this fraction (full load only). */
-  bonusFraction: 0.25,
+  rewardMultiplier: 1.5, // UNSOURCED
+  bonusFraction: 0,
+  /** Golden Keys granted for a full shipment. UNSOURCED amount. */
+  goldenKeyBonus: 1,
   /** Wait between a ship departing and the next one arriving. Sourced: a new ship arrives 6 hours later (Cargo_Ship_Dock, retrieved 2026-11-28). */
   arrivalWaitMs: 6 * 60 * 60 * 1000,
   /**

@@ -18,6 +18,7 @@ import {
   RESOURCES,
   SERVICE_NETWORKS,
   SERVICE_PENALTIES,
+  serviceOf,
   type BuildingDef,
   type NetKind,
 } from "./config"
@@ -234,9 +235,10 @@ export function computeCoverage(buildings: Building[]): Coverage {
     for (const b of finished) {
       const def = defs.get(b.id)
       if (!def) continue
-      if (def.service?.kind === kind && def.service.capacity && !b.suspended) {
+      const svc = serviceOf(def, kind)
+      if (svc?.capacity && !b.suspended) {
         const c = center(b, def)
-        providers.push({ id: b.id, kind, capacity: def.service.capacity, used: 0, range: def.service.radius, x: c.x, y: c.y })
+        providers.push({ id: b.id, kind, capacity: svc.capacity, used: 0, range: svc.radius, x: c.x, y: c.y })
       }
       if (isAllocatableZone(b, def)) zones.push({ b, def, demand: zoneNetDemand(b, def, kind), c: center(b, def) })
     }
@@ -278,8 +280,11 @@ export function computeCoverage(buildings: Building[]): Coverage {
           // (e.g. nothing — kept for symmetry with service nets below).
           providers.push({ id: b.id, kind, capacity: amount, used: 0, range: def.provides!.range, x: c.x, y: c.y })
         }
-      } else if (def.service?.kind === kind && def.service.capacity && !b.suspended) {
-        providers.push({ id: b.id, kind, capacity: def.service.capacity, used: 0, range: def.service.radius, x: c.x, y: c.y })
+      } else {
+        const svc = serviceOf(def, kind)
+        if (svc?.capacity && !b.suspended) {
+          providers.push({ id: b.id, kind, capacity: svc.capacity, used: 0, range: svc.radius, x: c.x, y: c.y })
+        }
       }
 
       // Consumers

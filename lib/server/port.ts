@@ -1,5 +1,6 @@
-import { addCurrency, spendCurrency } from "../game/engine"
+import { addCurrency, addSpecialItem, spendCurrency } from "../game/engine"
 import {
+  departureGoldenKeys,
   generateCargoShip,
   isExpired,
   loadCrate,
@@ -52,6 +53,7 @@ interface ShipRow {
   arrived_at: Date
   departs_at: Date
   bonus_simoleons: number
+  bonus_golden_keys: number
 }
 
 interface CrateRow {
@@ -63,7 +65,7 @@ interface CrateRow {
   loaded_at: Date | null
 }
 
-const SHIP_COLUMNS = "id, status, arrived_at, departs_at, bonus_simoleons"
+const SHIP_COLUMNS = "id, status, arrived_at, departs_at, bonus_simoleons, bonus_golden_keys"
 
 async function loadActiveShip(db: Db, accountId: string): Promise<CargoShipState | null> {
   const ships = await db.query(`SELECT ${SHIP_COLUMNS} FROM cargo_ships WHERE account_id = $1 AND status = 'loading' FOR UPDATE`, [accountId])
@@ -79,6 +81,7 @@ async function loadActiveShip(db: Db, accountId: string): Promise<CargoShipState
     arrivedAt: ship.arrived_at.getTime(),
     departsAt: ship.departs_at.getTime(),
     bonusSimoleons: ship.bonus_simoleons,
+    bonusGoldenKeys: ship.bonus_golden_keys,
     crates: (crates.rows as CrateRow[]).map(
       (c): Crate => ({
         id: c.id,
@@ -110,10 +113,10 @@ async function insertArrival(db: Db, stored: StoredCity, now: number): Promise<C
   const count = await db.query("SELECT count(*)::int AS n FROM cargo_ships WHERE account_id = $1", [stored.accountId])
   const draft = generateCargoShip(stored.accountId, stored.state.level, count.rows[0].n as number, now)
   const shipRes = await db.query(
-    `INSERT INTO cargo_ships (account_id, city_id, status, arrived_at, departs_at, bonus_simoleons)
-     VALUES ($1, $2, 'loading', to_timestamp($3::float8 / 1000.0), to_timestamp($4::float8 / 1000.0), $5)
+    `INSERT INTO cargo_ships (account_id, city_id, status, arrived_at, departs_at, bonus_simoleons, bonus_golden_keys)
+     VALUES ($1, $2, 'loading', to_timestamp($3::float8 / 1000.0), to_timestamp($4::float8 / 1000.0), $5, $6)
      RETURNING id`,
-    [stored.accountId, stored.id, draft.arrivedAt, draft.departsAt, draft.bonusSimoleons],
+    [stored.accountId, stored.id, draft.arrivedAt, draft.departsAt, draft.bonusSimoleons, draft.bonusGoldenKeys],
   )
   const shipId = shipRes.rows[0].id as string
   const crates: Crate[] = []
@@ -150,8 +153,13 @@ async function syncPort(db: Db, stored: StoredCity, now: number): Promise<Synced
   if (ship && isExpired(ship, now)) {
     const settled = settleTimeout(ship, now)
     await db.query("UPDATE cargo_ships SET status = 'departed' WHERE id = $1 AND status = 'loading'", [ship.id])
-    if (settled.reward > 0) {
-      const credited = addCurrency(stored.state, "simoleons", settled.reward, "Cargo_Ship departed", now, undefined, "currency_award").state
+    if (settled.reward > 0 || departureGoldenKeys(settled.ship) > 0) {
+      let credited = stored.state
+      if (settled.reward > 0) {
+        credited = addCurrency(credited, "simoleons", settled.reward, "Cargo_Ship departed", now, undefined, "currency_award").state
+      }
+      const keys = departureGoldenKeys(settled.ship)
+      if (keys > 0) credited = addSpecialItem(credited, "golden_key", keys, "Cargo_Ship departed", now).state
       stored = await persistCity(db, stored, credited, "cargo_ship_timeout")
     }
     await writeAudit(db, stored.accountId, "cargo_ship_departed", { shipId: ship.id, reason: "timeout", reward: settled.reward })
@@ -267,7 +275,9 @@ export async function loadCargoCrate(input: LoadCrateInput): Promise<PortOutcome
     if (result.departed) {
       await client.query("UPDATE cargo_ships SET status = 'departed' WHERE id = $1 AND status = 'loading'", [result.ship.id])
       next = addCurrency(next, "simoleons", result.reward, "Cargo_Ship fully loaded", now, input.idempotencyKey, "currency_award").state
-      await writeAudit(client, input.accountId, "cargo_ship_departed", { shipId: result.ship.id, reason: "full", reward: result.reward })
+      const keys = departureGoldenKeys(result.ship)
+      if (keys > 0) next = addSpecialItem(next, "golden_key", keys, "Cargo_Ship fully loaded", now, input.idempotencyKey).state
+      await writeAudit(client, input.accountId, "cargo_ship_departed", { shipId: result.ship.id, reason: "full", reward: result.reward, goldenKeys: keys })
     }
     const stored = await persistCity(client, synced.stored, next, "cargo_crate_loaded")
     return {

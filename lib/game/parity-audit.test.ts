@@ -217,3 +217,14 @@ describe("docs/parity-audit.md status table", () => {
     expect(validateStatusTable(audit)).toEqual([])
   })
 })
+
+// Update this number downward as values get sourced. It must never go up.
+const MAX_UNSOURCED = 1004
+
+describe("unsourced parity values", () => {
+  it("unsourced parity values never increase", () => {
+    const m = audit.join("\n").match(/^\s*-\s*Unsourced after:\s*([\d,]+)\s*$/im)
+    expect(m).not.toBeNull()
+    expect(Number(m![1].replace(/,/g, ""))).toBeLessThanOrEqual(MAX_UNSOURCED)
+  })
+})

@@ -123,7 +123,9 @@ export default function PortPanel({ onCity }: PortPanelProps) {
             <p>
               {loadedCount} of {ship.crates.length} Crates loaded · departs in {formatWait(ship.departsAt - now)}
               <br />
-              <small className="mn-muted">Full load bonus: {ship.bonusSimoleons.toLocaleString()} §</small>
+              <small className="mn-muted">
+                Full load bonus: {ship.bonusGoldenKeys} Golden Key{ship.bonusGoldenKeys === 1 ? "" : "s"}
+              </small>
             </p>
             <ul className="mn-crate-list">
               {ship.crates.map((c) => (

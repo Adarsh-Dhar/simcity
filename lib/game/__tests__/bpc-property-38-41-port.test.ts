@@ -41,11 +41,11 @@ describe("Port properties", () => {
 
   // Feature: buildit-parity-completion, Property 39: Generated Cargo_Ships have well-formed Crates
   // **Validates: Requirements 13.2**
-  it("Property 39: 6 to 12 Crates with valid item, positive integer quantity, non-negative reward", () => {
+  it("Property 39: 3 Crates with valid item, positive integer quantity, non-negative reward", () => {
     fc.assert(
       fc.property(arbShip, (ship) => {
-        expect(ship.crates.length).toBeGreaterThanOrEqual(6)
-        expect(ship.crates.length).toBeLessThanOrEqual(12)
+        expect(ship.crates.length).toBe(PORT.minCrates)
+        expect(ship.crates.length).toBe(PORT.maxCrates)
         for (const c of ship.crates) {
           expect(KNOWN_IDS.has(c.itemId)).toBe(true)
           expect(Number.isInteger(c.quantity) && c.quantity > 0).toBe(true)
@@ -114,7 +114,7 @@ describe("Port properties", () => {
         if (crates.every((c) => c.loaded)) expect(settled.reward).toBe(loadedSum + ship.bonusSimoleons)
         else expect(settled.reward).toBe(loadedSum)
         expect(loadedReward(partial)).toBe(loadedSum)
-        expect(PORT.minCrates).toBe(6)
+        expect(PORT.minCrates).toBe(3)
       }),
       RUNS,
     )

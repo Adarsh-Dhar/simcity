@@ -88,7 +88,7 @@ function seeds(): Seed[] {
   add("currency", "neoCredits", "Neo Credits")
   add("currency", "vuPoints", "Vu Points")
   add("token", "railToken", "Rail Token")
-  add("token", "festivalToken", "Festival Token")
+  add("token", "festivalToken", "Light Token")
   add("token", "contestToken", "Contest Token")
   add("token", "passToken", "Mayor's Pass Token")
   add("token", "vipPoints", "VIP Points")

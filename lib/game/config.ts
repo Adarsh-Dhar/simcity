@@ -82,6 +82,8 @@ export interface BuildingDef {
   unlockLevel: number
   /** Population needed before the building can be placed (Vu Tower, gap-closure Req 7.3). */
   unlockPopulation?: number
+  /** Maximum number of this building a single city may hold. */
+  maxPerCity?: number
   /** True for a definition kept so saves still load; it is not offered for new placement. */
   retired?: boolean
   // resource production (resource category)
@@ -93,7 +95,7 @@ export interface BuildingDef {
     durationSeconds: number
     jobSlots: number
   }
-  /** When false the building only runs jobs started manually from the UI. */
+  /** When false (the default) the building only runs jobs started manually and finished jobs wait to be collected. */
   autoRun?: boolean
   // jobs contributed to the city
   jobs?: number
@@ -104,6 +106,8 @@ export interface BuildingDef {
   needs?: UtilityNeeds
   // service coverage for happiness / municipal services
   service?: { kind: string; radius: number; capacity?: number }
+  /** Extra services a single building provides at once (Manor: fire, police, clinic). */
+  services?: { kind: string; radius: number; capacity?: number }[]
   // pollution emitted (penalizes nearby houses)
   pollution?: number
   // extra warehouse capacity granted per building (storage category)
@@ -116,6 +120,23 @@ export interface BuildingDef {
   designReward?: boolean
   /** Festival of Lights building: listed and placeable only while the Festival_Season is active (Req 13.1, 13.7). */
   seasonal?: boolean
+}
+
+export interface ServiceEntry {
+  kind: string
+  radius: number
+  capacity?: number
+}
+
+/** All service entries a definition provides: `service` plus every `services` entry. */
+export function serviceEntries(def: BuildingDef): ServiceEntry[] {
+  return [...(def.service ? [def.service] : []), ...(def.services ?? [])]
+}
+
+/** The service entry of a definition for a given kind, from `service` or `services`. */
+export function serviceOf(def: BuildingDef, kind: string): ServiceEntry | undefined {
+  if (def.service?.kind === kind) return def.service
+  return def.services?.find((s) => s.kind === kind)
 }
 
 // ---- Worship categories (buildit-parity-completion Req 11.2) ----
@@ -553,7 +574,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
       durationSeconds: 1200,
       jobSlots: 2,
     },
-    autoRun: true,
+    autoRun: false,
     jobs: 6,
   },
   {
@@ -571,7 +592,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
       durationSeconds: 1800,
       jobSlots: 2,
     },
-    autoRun: true,
+    autoRun: false,
     jobs: 8,
   },
   {
@@ -589,7 +610,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
       durationSeconds: 1200,
       jobSlots: 2,
     },
-    autoRun: true,
+    autoRun: false,
     jobs: 10,
   },
   // ---- commercial ----
@@ -1151,17 +1172,35 @@ export const BUILDINGS: readonly BuildingDef[] = [
     unlockPopulation: VU_TOWER.unlockPopulation,
     jobs: 20,
   },
-  // Meteorology Center (gap-closure Req 13.5): permits changing the time of day (unsourced placeholder numbers).
+  // Meteorology Center: unlocks at level 7, free, one per city. Build time is UNSOURCED.
   {
     id: "meteorology_center",
     name: "Meteorology Center",
     category: "service",
     width: 3,
     height: 3,
-    cost: { coins: 6000 },
-    buildSeconds: 1800,
-    unlockLevel: 12,
+    cost: {},
+    buildSeconds: 1800, // UNSOURCED
+    unlockLevel: 7,
+    maxPerCity: 1,
     jobs: 10,
+  },
+  // Manor: placeable once purchased with SimCash (see maxisManor.catalogue.ts); provides three services at once.
+  {
+    id: "maxis_manor",
+    name: "Manor",
+    category: "service",
+    width: 2,
+    height: 2,
+    cost: {}, // paid in SimCash through performMaxisManorAction, not at placement
+    buildSeconds: 0, // UNSOURCED
+    unlockLevel: 22,
+    services: [
+      { kind: "fire", radius: 11, capacity: 100 }, // capacity UNSOURCED
+      { kind: "police", radius: 11, capacity: 100 }, // capacity UNSOURCED
+      { kind: "clinic", radius: 11, capacity: 100 }, // capacity UNSOURCED
+    ],
+    jobs: 0,
   },
   // ---- OMEGA line (buildit-mechanics-parity-rebuild Req 6): main-city buildings, unlocked at Capital level 30 ----
   {

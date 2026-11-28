@@ -8,7 +8,7 @@ import { CanvasTexture, Color, Vector3, DataTexture, MOUSE, Matrix4, Object3D, R
 import { isTap } from "./layout-logic"
 import { publishViewProjection } from "./effect-projection"
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { BUILDING_BY_ID, BUILD_MARGIN, GRID, type NetKind, type RegionMapLayout } from "@/lib/game/config"
+import { BUILDING_BY_ID, BUILD_MARGIN, GRID, serviceOf, type NetKind, type RegionMapLayout } from "@/lib/game/config"
 import { inBuildable } from "@/lib/game/engine"
 import type { Coverage } from "@/lib/game/coverage"
 import type { Building, CityState, Complaint } from "@/lib/game/types"
@@ -322,12 +322,12 @@ function isConsumerOf(b: Building, def: BuildingDef, kind: NetKind): boolean {
 
 function isProviderOf(b: Building, def: BuildingDef, kind: NetKind): boolean {
   if (kind === "power" || kind === "water") return (def.provides?.[kind] ?? 0) > 0
-  return def.service?.kind === kind && (def.service.capacity ?? 0) > 0
+  return (serviceOf(def, kind)?.capacity ?? 0) > 0
 }
 
 function providerRange(def: BuildingDef, kind: NetKind): number {
   if (kind === "power" || kind === "water") return def.provides?.range ?? 0
-  return def.service?.kind === kind ? def.service.radius : 0
+  return serviceOf(def, kind)?.radius ?? 0
 }
 
 // Badge sprites (⚡/💧/🔥/👮/✚/🏫) drawn once to canvas textures.

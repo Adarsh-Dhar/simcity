@@ -403,6 +403,8 @@ export interface CityState {
   omegaResearchMigratedAt?: number
   /** Set once invalid Time_Settings were clamped to the nearest preset hour (audit-remediation Req 12.3). */
   timeOfDayMigratedAt?: number
+  /** Set once recipe buildings stored with autoRun were switched to manual production. */
+  manualProductionMigratedAt?: number
   timeControlUnlocked?: boolean
   /** Region id -> hour 0.00-23.99. */
   regionTimeSettings?: Readonly<Record<string, number>>

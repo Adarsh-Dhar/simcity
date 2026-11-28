@@ -74,7 +74,7 @@ export function upgradeFestivalBuilding(city: CityState, buildingId: string, now
   const building = city.buildings.find((b) => b.id === buildingId)
   if (!building) return err("not_found", "Building not found.")
   const steps = FESTIVAL_UPGRADES[building.type]
-  if (!steps) return err("invalid_state", "That building cannot be upgraded with Festival_Tokens.")
+  if (!steps) return err("invalid_state", "That building cannot be upgraded with Light Tokens.")
   if (!festivalActive(now)) return err("season_ended", "The Festival of Lights is not active, so this building cannot be upgraded.")
   const level = building.level ?? 1
   if (level >= FESTIVAL_MAX_LEVEL) return err("max_level", "That building is already at its maximum level.")
@@ -119,7 +119,7 @@ export function claimFestivalTier(city: CityState, tier: number): ActionResult {
   const fest = festivalState(city)
   if (fest.claimedTiers.includes(tier)) return err("already_claimed", "That reward tier is already claimed.")
   const earned = fest.earned ?? 0
-  if (earned < def.threshold) return err("not_reached", `Earn ${def.threshold - earned} more Festival_Tokens to claim this tier.`, { shortfall: def.threshold - earned })
+  if (earned < def.threshold) return err("not_reached", `Earn ${def.threshold - earned} more Light Tokens to claim this tier.`, { shortfall: def.threshold - earned })
   return {
     ok: true,
     state: {

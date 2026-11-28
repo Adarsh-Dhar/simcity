@@ -1,6 +1,6 @@
 // Port, Cargo_Ship and Crate rules (buildit-parity-completion Req 13).
 // Pure functions only: a Port hosts at most one active Cargo_Ship, each arrival
-// carries 6 to 12 Crates, and loading a Crate is an all-or-nothing inventory
+// carries 3 shipment slots, and loading a Crate is an all-or-nothing inventory
 // transition that happens at most once per Crate.
 
 import { ADDED_ITEMS, ITEM_IDS, MATERIAL_IDS, TRADE_REFERENCE_PRICES } from "./config"
@@ -26,6 +26,7 @@ export interface CargoShipState {
   arrivedAt: number
   departsAt: number
   bonusSimoleons: number
+  bonusGoldenKeys: number
   crates: Crate[]
 }
 
@@ -93,6 +94,7 @@ export function generateCargoShip(accountId: string, level: number, arrivalIndex
     arrivedAt,
     departsAt: arrivedAt + PORT.shipDurationMs,
     bonusSimoleons: Math.floor(total * PORT.bonusFraction),
+    bonusGoldenKeys: PORT.goldenKeyBonus,
     crates,
   }
 }
@@ -126,6 +128,11 @@ export function isFullyLoaded(ship: CargoShipState): boolean {
 /** Reward owed on departure: full load adds the ship bonus, otherwise loaded Crates only. */
 export function departureReward(ship: CargoShipState): number {
   return isFullyLoaded(ship) ? loadedReward(ship) + ship.bonusSimoleons : loadedReward(ship)
+}
+
+/** Golden Keys owed on departure: only a fully loaded ship pays the bonus. */
+export function departureGoldenKeys(ship: CargoShipState): number {
+  return isFullyLoaded(ship) ? ship.bonusGoldenKeys : 0
 }
 
 // ---------------------------------------------------------------------------

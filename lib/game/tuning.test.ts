@@ -26,8 +26,8 @@ describe("tuning defaults", () => {
   })
   it("keeps Port values", () => {
     expect(PORT).toEqual({
-      minCrates: 6, maxCrates: 12, shipDurationMs: 64_800_000, baseMaxQty: 3, levelsPerQty: 10, maxQtyCap: 12,
-      rewardMultiplier: 1.5, bonusFraction: 0.25, arrivalWaitMs: 21_600_000, skipBaseCost: 10, skipCostPerHour: 0,
+      minCrates: 3, maxCrates: 3, shipDurationMs: 64_800_000, baseMaxQty: 4, levelsPerQty: 1_000_000, maxQtyCap: 4,
+      rewardMultiplier: 1.5, bonusFraction: 0, goldenKeyBonus: 1, arrivalWaitMs: 21_600_000, skipBaseCost: 10, skipCostPerHour: 0,
     })
   })
   it("keeps Streetcar values", () => {

@@ -121,7 +121,7 @@ describe("settle", () => {
   it("auto-runs factory jobs and delivers outputs to the warehouse", () => {
     const city = seededCity("autorun")
     city.inventory.timber = 100
-    city.buildings.push(building("lumber_mill", 14, 22))
+    city.buildings.push(building("lumber_mill", 14, 22, { autoRun: true }))
     const { state } = settle(city, T0 + 3 * HOUR_MS)
     const mill = state.buildings.find((b) => b.type === "lumber_mill")
     // 3h / 20min per job = 9 jobs attempted; timber allows 16 jobs (100/6).

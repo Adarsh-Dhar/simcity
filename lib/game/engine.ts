@@ -44,6 +44,7 @@ import {
   SPEEDUP,
   STARTING_CITY,
   STORAGE,
+  serviceEntries,
   xpNeededForLevel,
   type BuildingDef,
   type Cost,
@@ -67,6 +68,7 @@ import { settleServiceEvents } from "./serviceEvents"
 import { refreshShipments } from "./shipments"
 import { settleTrains } from "./railDispatch"
 import { VU_TOWER } from "./tuning"
+import { MAXIS_MANOR_BUILDING_ID, MAXIS_MANOR_REQUIRED_BUILDING, MAXIS_MANOR_UNLOCK_LEVEL } from "./maxisManor.catalogue"
 import { themedOutputs } from "./themes"
 import { GLOBAL_TRADE_HQ_ID, refreshGlobalOffers, settleTrade } from "./trade"
 import { adjacentUnlockedPlot, isPlotUnlocked, nextExpansionCost, plotById, touchesLockedPlot } from "./plots"
@@ -718,16 +720,20 @@ function simulateBuildings(buildings: Building[]): CityStats {
   const houses = defs.filter((e) => e.def.category === "housing" && !isTierZone(e.b))
   const zoneResidents = defs.reduce((sum, e) => (e.def.category === "housing" && isTierZone(e.b) && !e.b.abandoned ? sum + (e.b.residents ?? 0) : sum), 0)
   // Parks / cafés / plazas give happiness; fire/police/clinic/school are coverage nets.
-  const services = defs.filter((e) => e.def.service && !MUNICIPAL_KINDS.has(e.def.service.kind))
+  const services = defs.flatMap((e) =>
+    serviceEntries(e.def)
+      .filter((svc) => !MUNICIPAL_KINDS.has(svc.kind))
+      .map((svc) => ({ b: e.b, def: e.def, svc })),
+  )
 
   const serviceBonusFor = (b: Building, def: BuildingDef): number => {
     const c = buildingCenter(b, def)
     let bonus = 0
     const kinds = new Set<string>()
     for (const s of services) {
-      if (!s.def.service || kinds.has(s.def.service.kind)) continue
-      if (distance(c, buildingCenter(s.b, s.def)) <= s.def.service.radius) {
-        kinds.add(s.def.service.kind)
+      if (kinds.has(s.svc.kind)) continue
+      if (distance(c, buildingCenter(s.b, s.def)) <= s.svc.radius) {
+        kinds.add(s.svc.kind)
         bonus += SIMULATION.serviceHappinessPerType
       }
     }
@@ -1358,7 +1364,7 @@ function advanceBuildingJobs(
 ): void {
   const recipe = def.recipe
   if (!recipe) return
-  const autoRun = b.autoRun ?? def.autoRun ?? true
+  const autoRun = b.autoRun ?? def.autoRun ?? false
   const jobs = jobsByBuilding.get(b.id)
   if (!jobs) return
   const durationMs = recipe.durationSeconds * 1000
@@ -1866,6 +1872,27 @@ export function validatePlacement(
   }
   if (req.type === VU_TOWER.buildingId && city.buildings.some((b) => b.type === VU_TOWER.buildingId)) {
     return err("occupied", "Your city already has a Vu Tower.")
+  }
+  if (
+    def.maxPerCity !== undefined &&
+    city.buildings.filter((b) => b.type === def.id).length >= def.maxPerCity
+  ) {
+    return err("occupied", `Your city already has the maximum number of ${def.name} (${def.maxPerCity}).`)
+  }
+  // Manor: one placeable building per Manor bought with SimCash, and only once the Manor is
+  // unlocked (level + completed Vu Tower — the same gate performMaxisManorAction applies).
+  if (req.type === MAXIS_MANOR_BUILDING_ID) {
+    const owned = city.maxisManor?.level ?? 0
+    const placed = city.buildings.filter((b) => b.type === MAXIS_MANOR_BUILDING_ID).length
+    if (placed >= owned) {
+      return err("locked", "Buy a Manor with SimCash before placing it.")
+    }
+    const manorUnlocked =
+      city.level >= MAXIS_MANOR_UNLOCK_LEVEL &&
+      city.buildings.some((b) => b.type === MAXIS_MANOR_REQUIRED_BUILDING && b.status === "active")
+    if (!manorUnlocked) {
+      return err("locked", `Manor is locked. Requires level ${MAXIS_MANOR_UNLOCK_LEVEL} and a completed Vu Tower.`)
+    }
   }
   const specProblem = validateSpecializationPlacement(city, def.id)
   if (specProblem) return specProblem

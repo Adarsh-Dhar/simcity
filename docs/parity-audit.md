@@ -314,8 +314,8 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 - `HOT_SPOT_NATIVE_REGIONS`
 - `HOT_SPOT_BONUS_BY_LEVEL`
 - `Hot_Spot per-level population goal`
-- `PORT.minCrates, PORT.maxCrates`
 - `PORT.rewardMultiplier, bonusFraction`
+- `PORT.goldenKeyBonus`
 - `Crate item and quantity choice (itemPool, generateCargoShip)`
 
 - `HOT_SPOT_UPGRADE_COSTS#perLevel`
@@ -326,9 +326,8 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 - `ARCHITECT_SLOT_COUNT`
 - `ARCHITECT_ROTATION_MS`
 - `ARCHITECT_POOL`
-- `PORT.minCrates and PORT.maxCrates`
-- `PORT.baseMaxQty, levelsPerQty, maxQtyCap`
 - `PORT.rewardMultiplier and bonusFraction`
+- `PORT.goldenKeyBonus`
 - `CITY_WARS_CONFIG.roundDurationMs`
 - `CITY_WARS_CONFIG.*`
 - `ATTACK_ACTIONS.*`
@@ -493,6 +492,7 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `city_hall` | service | not_sourced | 0/4 | none |
 | `vu_tower` | service | changed | 3/4 | buildTime (was 7,200 s, now 43,200 s) |
 | `meteorology_center` | service | not_sourced | 0/4 | none |
+| `maxis_manor` | service | not_sourced | 0/4 | none |
 | `control_hub` | service | not_sourced | 0/5 | none |
 | `omega_pod` | housing | not_sourced | 0/5 | none |
 | `omega_loft` | housing | not_sourced | 0/5 | none |
@@ -626,7 +626,7 @@ Test names below are test files under `lib/game/` unless a path is given. Run wi
 | Hot Spots | complete | complete | none | `lib/game/hotspots.catalogue.ts`, `lib/game/hotspots.ts` | `hotspots.property.test.ts`, `__tests__/hotspots.test.ts`, `__tests__/gap-property-27-hotspot-unlock.test.ts`, `__tests__/gap-property-30-hotspot-upgrade.test.ts` | `HOT_SPOT_UPGRADE_COST_BY_LEVEL` is sourced (task 11.4). Bonus table, native regions and population goals are unsourced. |
 | Architect's Shop | complete | complete | none | `lib/game/architect.catalogue.ts`, `lib/game/architect.ts`, `components/architect-shop-panel.tsx` | `architect.test.ts`, `architect-generator.property.test.ts`, `architect-purchase.property.test.ts` | Slot count, rotation and the item pool are unsourced. |
 | City Wars and Port | partial | not audited | Four values differ from sourced rules and are kept as recorded deviations; Port ship times and skip cost were updated to sourced values (task 11.4). | `lib/game/cityWars.ts`, `lib/game/port.ts`, `lib/server/port.ts`, `components/city-wars-panel.tsx`, `components/port-panel.tsx` | `cityWars.test.ts`, `__tests__/bpc-property-38-41-port.test.ts`, `__tests__/bpc-property-16-23-combat.test.ts`, `lib/game/tuning.test.ts` | `CITY_WARS_CONFIG.*` (24 h round against the sourced 12 h, 36 h and 46 h phases), `ATTACK_ACTIONS.*`, `DISASTER_CARDS.*` and the Port crate counts and rewards are unsourced. |
-| Base building catalogue | partial | partial | none | `lib/game/config.ts`, `docs/parity-sources.md` "Base building catalogue" | `building-sources.test.ts`, `config.test.ts`, `parity-sources.test.ts` | 796 of 799 per-building attributes are unsourced; only `vu_tower` is sourced. |
+| Base building catalogue | partial | partial | none | `lib/game/config.ts`, `docs/parity-sources.md` "Base building catalogue" | `building-sources.test.ts`, `config.test.ts`, `parity-sources.test.ts` | 800 of 803 per-building attributes are unsourced; only `vu_tower` is sourced. |
 | Airport and cargo planes | complete | missing | Implemented in this feature (tasks 6.1 to 6.4) with server persistence and tests. | `lib/game/airport.catalogue.ts`, `lib/game/airport.ts`, `lib/server/airport.ts`, `app/api/airport/route.ts`, `components/airport-panel.tsx` | `airport.test.ts`, `airport.property.test.ts`, `airport-dispatch.property.test.ts`, `airport.claim.property.test.ts`, `airport-roundtrip.property.test.ts`, `app/api/airport/airport.db.test.ts` | Cost and build time are sourced. Skip price, unlock population, footprint, jobs and the airline requirements, durations and rewards are unsourced placeholders. |
 | Epic Projects | complete | missing | Implemented in this feature (tasks 7.1 to 7.4). | `lib/game/epicProjects.catalogue.ts`, `lib/game/epicProjects.ts`, `lib/server/epicProjects.ts`, `app/api/epic-projects/route.ts`, `components/epic-projects-panel.tsx` | `epicProjects.contribute.property.test.ts`, `epicProjects.stage.property.test.ts`, `epicProjects.shortfall.property.test.ts`, `epicProjects.conservation.property.test.ts`, `epicProjects.idempotency.property.test.ts` | Unlock levels 16 and 24 are sourced. Stages, material quantities and rewards are unsourced placeholders. No route test. |
 | Maxis Manor | complete | missing | Implemented in this feature (tasks 8.1 to 8.4). | `lib/game/maxisManor.catalogue.ts`, `lib/game/maxisManor.ts`, `lib/server/maxisManor.ts`, `app/api/maxis-manor/route.ts`, `components/manor-panel.tsx` | `maxisManor.locked.property.test.ts`, `maxisManor.validation.property.test.ts`, `maxisManor.idempotency.property.test.ts`, `manor-roundtrip.property.test.ts` | Every value comes from one community page and is unsourced. The satellite-city count rule for units 5 to 7 is not modelled. No route test. |

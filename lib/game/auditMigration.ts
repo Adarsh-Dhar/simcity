@@ -3,6 +3,7 @@
 // Both steps are pure, guarded by their own marker (set only when the step changed something, like
 // `migrateRegion`) and never touch currency balances, buildings, items or stored quantities (Req 2.7, 2.8).
 // A failure in one item leaves that item as it was and the step continues (Req 5.5).
+import { BUILDING_BY_ID } from "./config"
 import { OMEGA_RESEARCH_RECIPES } from "./omega.catalogue"
 import { PRESET_HOURS, TIME_SETTING_MAX } from "./lighting"
 import type { CityState, OmegaSlot } from "./types"
@@ -90,6 +91,36 @@ export function migrateTimeOfDay(
   }
   if (entries.length === 0) return { city, entries }
   return { city: { ...city, regionTimeSettings: next, timeOfDayMigratedAt: now }, entries }
+}
+
+// ---- Manual production default ------------------------------------------------------------------------------
+
+export interface ManualProductionMigrationEntry {
+  buildingId: string
+  buildingType: string
+}
+
+/**
+ * Switches every recipe building stored with `autoRun: true` to manual production. Buildings placed while
+ * factories defaulted to auto-run carry the flag explicitly, so the new manual-by-default rule is applied to
+ * existing saves exactly once. Guarded by `manualProductionMigratedAt`, set only when a building changed; a
+ * player who re-enables auto-run afterwards keeps it.
+ */
+export function migrateManualProduction(
+  city: CityState,
+  now: number = Date.now(),
+): { city: CityState; entries: ManualProductionMigrationEntry[] } {
+  if (city.manualProductionMigratedAt !== undefined) return { city, entries: [] }
+  const entries: ManualProductionMigrationEntry[] = []
+  let changed = false
+  const buildings = city.buildings.map((b) => {
+    if (b.autoRun !== true || !BUILDING_BY_ID.get(b.type)?.recipe) return b
+    changed = true
+    entries.push({ buildingId: b.id, buildingType: b.type })
+    return { ...b, autoRun: false }
+  })
+  if (!changed) return { city, entries }
+  return { city: { ...city, buildings, manualProductionMigratedAt: now }, entries }
 }
 
 // ---- Mayor's Pass point rescale (task 15.2) -------------------------------------------------------------

@@ -1,7 +1,8 @@
 // Airport and cargo plane catalogue (buildit-parity-audit-remediation Req 15.1, 15.17, 15.18).
 //
-// Sourced: cost and build time, from https://simcity-buildit.fandom.com/wiki/Airport.
-// Unsourced placeholders (no cited BuildIt source): SimCash skip price, unlock population, footprint,
+// Sourced: cost and build time, from https://simcity-buildit.fandom.com/wiki/Airport;
+// unlock population, from the Airport guide (120,000). See docs/parity-sources.md.
+// Unsourced placeholders (no cited BuildIt source): SimCash skip price, footprint,
 // jobs, and every airline requirement, duration and reward. Each status is in docs/parity-sources.md.
 
 /** One cargo airline destination a plane can be dispatched to. */
@@ -26,8 +27,8 @@ export const AIRPORT_BUILD_SECONDS = 111_600
 /** SimCash price to skip the Airport build timer. Unsourced placeholder (TUNE). */
 export const AIRPORT_SKIP_PRICE_SIMCASH = 100
 
-/** Population needed before the Airport can be built. Unsourced placeholder (TUNE). */
-export const AIRPORT_UNLOCK_POPULATION = 100_000
+/** Population needed before the Airport can be built. Source: Airport guide, 120,000. */
+export const AIRPORT_UNLOCK_POPULATION = 120_000
 
 /** Airport footprint in tiles. Unsourced placeholder (TUNE). */
 export const AIRPORT_FOOTPRINT = { w: 4, h: 4 } as const

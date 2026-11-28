@@ -2,6 +2,9 @@
 // Every value comes from one community page, https://simcitybuildit.wiki.fc2.com/wiki/%4Daxis%E9%82%B8 ,
 // which has not been cross-checked. All values are therefore recorded `unsourced` in docs/parity-sources.md.
 
+/** Building id of the placeable Manor. */
+export const MAXIS_MANOR_BUILDING_ID = "maxis_manor"
+
 /** Player level required to unlock Manor (single community source). */
 export const MAXIS_MANOR_UNLOCK_LEVEL = 22
 
