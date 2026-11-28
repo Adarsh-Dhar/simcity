@@ -16,6 +16,9 @@ import {
   FESTIVAL_ASSIGNMENTS,
   WEEKLY_CONTEST_POINT_CAP,
   assignmentDefById,
+  LEAGUE_DEMOTION_POSITIONS,
+  LEAGUE_GROUP_SIZE,
+  LEAGUE_PROMOTION_POSITIONS,
   type AssignmentDef,
 } from "./contest.catalogue"
 
@@ -244,14 +247,17 @@ export function toAssignment(def: AssignmentDef): Assignment {
 
 /**
  * League after a Contest_Week. `rank` is 1-based (1 = best) within the league of `totalInLeague` players.
- * Top ceil(total * promotionFraction) are promoted (max league 5); the same number of lowest ranks, never
- * overlapping the promoted group, are demoted (min league 0); the rest stay.
+ * The published zones are positions out of 100 per League (`LEAGUE_PROMOTION_POSITIONS`,
+ * `LEAGUE_DEMOTION_POSITIONS`). For a group of `total` players the top ceil(total * promotion / 100) are
+ * promoted and the bottom ceil(total * demotion / 100) are demoted, never overlapping the promoted group;
+ * the rest stay. Exactly 100 players gives the published positions.
  */
 export function nextLeague(currentLeague: number, rank: number, totalInLeague: number): number {
   const lg = clampLeague(currentLeague)
   if (totalInLeague <= 0 || rank < 1 || rank > totalInLeague) return lg
-  const promoteCount = Math.ceil(totalInLeague * CONTEST.promotionFraction)
-  const demoteCount = Math.min(promoteCount, totalInLeague - promoteCount)
+  const promoteCount = Math.ceil((totalInLeague * (LEAGUE_PROMOTION_POSITIONS[lg] ?? 0)) / LEAGUE_GROUP_SIZE)
+  const demoteWanted = Math.ceil((totalInLeague * (LEAGUE_DEMOTION_POSITIONS[lg] ?? 0)) / LEAGUE_GROUP_SIZE)
+  const demoteCount = Math.min(demoteWanted, totalInLeague - promoteCount)
   if (rank <= promoteCount) return Math.min(MAX_LEAGUE, lg + 1)
   if (rank > totalInLeague - demoteCount) return Math.max(MIN_LEAGUE, lg - 1)
   return lg

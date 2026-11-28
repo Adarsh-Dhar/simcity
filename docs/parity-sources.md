@@ -15,16 +15,16 @@ One row per exported constant. Type-only exports (`CombatCost`, `AttackActionDef
 | --- | --- | --- | --- |
 | `FIRST_REGION_CAPITAL_LEVEL` | `25` | sourced | Capital_City level that gates the first Official_Region (Green Valley). Source: https://forums.ea.com/discussions/simcity-buildit-en/re-simcity-buildit---all-about-regions/10467984 (retrieved 2026-11-27). |
 | `REGION_POPULATION_MILESTONES` | `forest: 0, desert: 15_000, industrial: 250_000, tundra: 1_000_000, island: 10_000_000` | sourced | Total-population gates for the 2nd to 5th Official_Region (keys keep the previous ids: desert = Cactus Canyon, industrial = Limestone Cliffs, tundra = Frosty Fjords, island = Sunny Isles); `forest: 0` means Green Valley has no population gate. Source: https://wikiwiki.jp/simcitybuild/%E5%9C%B0%E5%9F%9F (retrieved 2026-11-27). |
-| `PORT` | `minCrates: 6, maxCrates: 12, shipDurationMs: 14_400_000 (4 h), baseMaxQty: 3, levelsPerQty: 10, maxQtyCap: 12, rewardMultiplier: 1.5, bonusFraction: 0.25, arrivalWaitMs: 3_600_000 (1 h), skipBaseCost: 1, skipCostPerHour: 1` | unsourced | Invented design choices for the Port. |
+| `PORT` | `minCrates: 6, maxCrates: 12, shipDurationMs: 64_800_000 (18 h), baseMaxQty: 3, levelsPerQty: 10, maxQtyCap: 12, rewardMultiplier: 1.5, bonusFraction: 0.25, arrivalWaitMs: 21_600_000 (6 h), skipBaseCost: 10, skipCostPerHour: 0` | unsourced | Invented design choices for the Port, except `shipDurationMs`, `arrivalWaitMs`, `skipBaseCost` and `skipCostPerHour`, which are sourced since task 11.4 (see their rows). |
 | `STREETCARS` | `stopBuildingId: "streetcar_stop", trackBuildingId: "streetcar_track", demandReductionFactor: 0.7, serviceRadius: 12, speedTilesPerSecond: 1.5` | unsourced | Invented design choices; ids are internal names, the numbers are not published. |
 | `HOT_SPOT_UPGRADE_COSTS` | removed | unsourced | Removed by buildit-mechanics-parity-rebuild task 11.1; replaced by `HOT_SPOT_UPGRADE_COST_BY_LEVEL` in `lib/game/hotspots.catalogue.ts` (see the Hot_Spot catalogue section). |
 | `hotSpotBonusFactor` growth | removed (was `1 + (level - 1) * 0.15`) | unsourced | Removed by task 11.1; `hotSpotBonusFactor` now reads `HOT_SPOT_BONUS_BY_LEVEL` (see the Hot_Spot catalogue section). |
 | `TRAINS` | `trackBuildingId: "train_track", stationBuildingId: "train_station", speedTilesPerSecond: 3, dwellSeconds: 20, maxTrains: 6` | unsourced | Invented design choices; EA does not publish these. The passive-loop and level fields (`passengersPerThousandResidentsPerHour`, `stationCapacity`, `capacityByLevel`, `railCurrencyPerPassenger`, `buyCost`, `upgradeCostByLevel`, `maxLevel`, `tripsPerSettle`) were removed by the Train rewrite (task 3.1). `maxTrains` applies per Rail_Line. |
-| `VU_TOWER` | `buildingId: "vu_tower", unlockPopulation: 90_000, cost: 40_000, maxLevel: 18` | sourced | https://simcity-buildit.fandom.com/wiki/Vu_Tower and https://tradenotwarclub.wordpress.com/2020/12/08/vu-tower/ | `cooldownMs`, `upgradeCostByLevel` and `disasters` were removed by the Vu rewrite; they now live in `lib/game/vu.catalogue.ts` (see the Dr. Vu catalogue section). |
+| `VU_TOWER` | `buildingId: "vu_tower", unlockPopulation: 90_000, cost: 40_000, maxLevel: 18` | sourced | https://simcity-buildit.fandom.com/wiki/Vu_Tower and https://tradenotwarclub.wordpress.com/2020/12/08/vu-tower/ (retrieved 2026-11-28) | `cooldownMs`, `upgradeCostByLevel` and `disasters` were removed by the Vu rewrite; they now live in `lib/game/vu.catalogue.ts` (see the Dr. Vu catalogue section). |
 | `vu_circuit`, `vu_coil`, `vu_lens` (Special_Items) and their keyed reward rows (`golden_vu_circuit`, `platinum_vu_coil`, `platinum_vu_lens`) | `maxHeld: 99`; weights 2, 2, 1 | unsourced | Invented names, caps and drop weights. |
 | `vu_tower` (building) | `3x3, cost 40_000 Simoleons, buildSeconds: 43_200, jobs: 20, unlockPopulation: 90_000` | unsourced | Cost, unlock population and build time (12 h) are sourced (https://simcity-buildit.fandom.com/wiki/Vu_Tower). The 3x3 footprint and `jobs: 20` are invented. |
-| `MAYORS_PASS` | `tiers: 30, price: { premium: 100, premium_plus: 250 } City_Cash, premiumPlusStorageBoost: { amount: 100, durationMs: 604_800_000 (7 days) }` | unsourced | Invented design choices; `premiumPlusStorageBoost` is an unsourced placeholder. Purchases are simulated, so the prices are not real prices. |
-| `CONTEST` | `assignmentsPerWeek: 5, weeklyPassPointCap: 500, leagueCount: 6, promotionFraction: 0.2` | unsourced | Placeholder tuning for weekly Assignments and Contest of Mayors leagues; EA does not publish these numbers. |
+| `MAYORS_PASS` | `tiers: 48, price: { premium: 100, premium_plus: 250 } City_Cash, premiumPlusStorageBoost: { amount: 40, durationMs: 604_800_000 (7 days) }` | unsourced | `tiers: 48` is sourced since task 15.1 (see the `MAYORS_PASS.tiers` row); the prices are invented design choices; `premiumPlusStorageBoost.amount` is sourced since task 11.3 (see the `#amount` row), its `durationMs` is an unsourced placeholder. Purchases are simulated, so the prices are not real prices. |
+| `CONTEST` | `assignmentsPerWeek: 5, weeklyPassPointCap: 1_000_000, leagueCount: 6` | unsourced | `leagueCount` is sourced (6 Leagues, https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors, retrieved 2026-11-28); `promotionFraction` was removed by task 11.2 (see the Contest rows). `assignmentsPerWeek` and `weeklyPassPointCap` remain unsourced placeholders; `weeklyPassPointCap` was scaled from 500 to 1,000,000 by task 15.1 (see its row). |
 | `CITY_WARS_CONFIG` | `maxMemberDifference: 5, roundDurationMs: 86_400_000 (24 h), matchmakingPeriodMs: 900_000 (15 min), minMembers: 2, participationReward: 200, winnerReward: 500, maxRetries: 3, retryIntervalMs: 10_000, defenceReductionPercent: 50, repairCostPerDamagePoint: 10, maxBuildingDamage: 100, monsterHealth: 1_000, monsterAttackIntervalMs: 600_000, monsterMaxStrikesPerSweep: 3, monsterStrikeDamage: 15, monsterVictoryPool: 1_000` | unsourced | Invented design choices for City Wars and Monster_Trouble. |
 | `ATTACK_ACTIONS` | `graffiti` (200 Simoleons, 10 pts, 60 s cooldown, 1 hit, 10 dmg); `wrecking_crew` (1_000 Simoleons, 40 pts, 300 s, 2 hits, 25 dmg); `air_strike` (3 City_Cash, 120 pts, 900 s, 3 hits, 40 dmg); `shield_wall` (500 Simoleons, 15 pts, 600 s, defence for 3_600_000 ms, 100 monster dmg) | unsourced | Invented costs, points, cooldowns and damage. |
 | `ARCHITECT_SHOP` | removed | unsourced | Removed by buildit-mechanics-parity-rebuild task 11.2; replaced by `ARCHITECT_SLOT_COUNT` and `ARCHITECT_ROTATION_MS` in `lib/game/architect.catalogue.ts` (see the Architect_Shop catalogue section). |
@@ -34,11 +34,12 @@ One row per exported constant. Type-only exports (`CombatCost`, `AttackActionDef
 
 | Constant | Change | Value | Status | Source note |
 | --- | --- | --- | --- | --- |
-| `THEMED_REGIONS` | Reordered to the M1 ladder and `tech` removed from it | Order: `forest`, `desert`, `industrial`, `tundra`, `island` | unsourced | Order comes from the M1 plan; each region's population milestone is read from `REGION_POPULATION_MILESTONES` and is unsourced. |
-| `RETIRED_REGIONS` | New | `tech` (Tech Highlands), `retired: true`, `populationMilestone: 40_000` | unsourced | `tech` is no longer foundable but still resolves for existing cities. The 40_000 milestone is a placeholder kept from the old ladder. |
-| `ALL_REGION_DEFS` | New | `[...THEMED_REGIONS, ...RETIRED_REGIONS]` | unsourced | Derived list for lookups of existing cities and currencies; holds no new number. |
+| `THEMED_REGIONS` | Removed (audit-remediation task 10.1) | The Region_Ladder (list, order, Capital level gate, population gates) is read from `OFFICIAL_REGIONS` in `lib/game/regions.catalogue.ts` only | unsourced | Legacy structure; the sourced gates live in the `OFFICIAL_REGIONS.gates` row. Holds no value now. |
+| `RETIRED_REGIONS` | New | `tech` (Tech Highlands), `retired: true`, no `populationMilestone` | unsourced | `tech` has no Official_Region (`RETIRED_REGION_MAP.tech` is none). It cannot be founded. Existing `tech` currency and store goods still resolve; a `tech` Satellite_City is not loaded and is reported (audit-remediation Req 3.5). The old 40_000 placeholder milestone is deleted. |
+| `ALL_REGION_DEFS` | Rebuilt from `OFFICIAL_REGIONS` plus `RETIRED_REGIONS` | `[...OFFICIAL_REGIONS (id, name, theme, currency) + OFFICIAL_REGION_PRESENTATION, ...RETIRED_REGIONS]` | unsourced | Derived list for lookups of existing cities and currencies; holds no new number. |
+| `OFFICIAL_REGION_PRESENTATION` | New (task 10.1) | Output multipliers (x2 on selected goods) and scene layout per Official_Region id, carried over from the previous custom regions | unsourced | No published source for per-region production multipliers or scene palettes; these are original values kept so existing Satellite_Cities keep producing and rendering. |
 | `ThemedRegionDef.retired` | New optional field | `true` only for retired regions | unsourced | Marks regions removed from the founding ladder. |
-| `REGIONAL_STORE_ITEMS` | Now built from `ALL_REGION_DEFS` instead of `THEMED_REGIONS` | Regional goods for all six regions, including `tech` | unsourced | Keeps regional goods of retired regions purchasable and resolvable. Prices are the existing invented values. |
+| `REGIONAL_STORE_ITEMS` | Built from `ALL_REGION_DEFS`; item ids and `regionId` now use official ids (`green_valley_keys`, ...) | Regional goods for the five official regions, including `tech` | unsourced | Keeps regional goods of retired regions purchasable and resolvable. Prices are the existing invented values. |
 
 ## Constants added in `lib/game/config.ts` and `lib/game/types.ts` by M4 (task 7.1)
 
@@ -55,7 +56,7 @@ One row per exported constant. Type-only exports (`CombatCost`, `AttackActionDef
 ## Constants added in `lib/game/tuning.ts` by M5 (task 9.2)
 | Constant | Change | Value | Status | Source note |
 | --- | --- | --- | --- | --- |
-| `CONTEST` | New block | `assignmentsPerWeek` 5, `weeklyPassPointCap` 500, `leagueCount` 6, `promotionFraction` 0.2 | unsourced | Placeholder tuning for weekly Assignments and Contest of Mayors leagues; EA does not publish these numbers. |
+| `CONTEST` | New block (`promotionFraction` removed by task 11.2) | `assignmentsPerWeek` 5, `weeklyPassPointCap` 1_000_000 (500 before task 15.1), `leagueCount` 6 | unsourced | `leagueCount` is sourced (task 11.2); the other two are placeholders. |
 
 ## M8 placeholders (unsourced)
 
@@ -94,18 +95,22 @@ One row per invented or checked value, split out of the grouped rows above so ea
 | `VU_TOWER.disasters` | removed (`vu_blackout`, `vu_tremor`, `vu_meltdown` and their radii, base points, per-building points, items) | unsourced | none found | 2026-11-27 | The three disasters are not in the published catalogue. | Invented. Removed by the Vu rewrite (task 5.1). | G |
 | `VU_TOWER.maxLevel` | `18` | sourced | https://tradenotwarclub.wordpress.com/2020/12/08/vu-tower/ | 2026-11-27 | — | — | G |
 | `MAYORS_PASS.seasonMs` | removed | unsourced | none found (https://simcity-buildit.fandom.com/wiki/Mayor's_Pass lists season lengths of 3 to 6 weeks, which contradicts a fixed 30 days) | 2026-11-27 | The published lengths vary per season. | Deleted from `lib/game/tuning.ts` by task 7.1; `SEASON_CALENDAR` replaces it. | I |
-| `MAYORS_PASS.tiers` | `30` | unsourced | none found (season 27 had 52 tiers, https://simcity-buildit.fandom.com/wiki/Mayors_Pass_Season_27:_European_Classics) | 2026-11-27 | The published tier count differs. | Kept until the Pass rewrite. | I |
+| `MAYORS_PASS.tiers` | `48` (was `30`, changed by task 15.1) | sourced | https://simcity-buildit.fandom.com/wiki/Mayor's_Pass states 48 tiers per season since Season 34 (Wayback Machine snapshot of the same URL; season 27 had 52, https://simcity-buildit.fandom.com/wiki/Mayors_Pass_Season_27:_European_Classics) | 2026-11-28 | — | — | I |
 | `MAYORS_PASS.price` | `premium: 100, premium_plus: 250` City_Cash | unsourced | none found | 2026-11-27 | Purchases are simulated, so real prices do not apply. | Intentional simulated price. | I |
-| `MAYORS_PASS.premiumPlusStorageBoost` | `amount: 100, durationMs: 604_800_000` | unsourced | none found | 2026-11-27 | No source found. | Invented placeholder. | I |
-| `MAYORS_PASS_THRESHOLDS` | 30 values, 100 to 11,700 | unsourced | none found | 2026-11-27 | No per-tier threshold source found. | Invented curve. | I |
-| `MAYORS_PASS_REWARDS` | per-tier table for three tracks | unsourced | none found | 2026-11-27 | No per-tier reward source found in this audit. | Invented. | I |
+| `MAYORS_PASS.premiumPlusStorageBoost` | `durationMs: 604_800_000` (7 days; the `amount` has its own `#amount` row) | unsourced | https://simcity-buildit.fandom.com/wiki/Mayor's_Pass says the Premium+ storage boost lasts for the duration of the season (4 weeks in current seasons), not a fixed 7 days | 2026-11-28 | The Game stores a fixed duration in ms from the purchase time, and the season length per window is itself unsourced, so no exact value can be stored. | Placeholder kept (TUNE). | I |
+| `MAYORS_PASS.premiumPlusStorageBoost#amount` | `40` (was `100`, changed by task 11.3) | sourced | https://simcity-buildit.fandom.com/wiki/Mayor's_Pass (Wayback Machine snapshot of the same URL) | 2026-11-28 | — | — | I |
+| `MAYORS_PASS_THRESHOLDS` | 48 cumulative values, 5,000 (tier 1) to 799,870 (tier 48); per-tier increments 5,000 (tier 1), 8,920 (tiers 2-15), 16,250 (16-27), 28,500 (28-35), 32,330 (36-38), 15,000 (39-48); cumulative 649,870 at tier 38 | sourced | https://simcity-buildit.fandom.com/wiki/Mayor%E2%80%99s_Pass_Season_56:_Vibrant_Chicago (Wayback Machine snapshot) | 2026-11-28 | — | Applied by task 15.1 (was 30 invented values, 100 to 11,700). The table is one season's (the page says a new tier point set began in Season 56); the Game reuses it for every season. The Game's point earning was scaled to match (see the `PASS_WEEKLY_POINT_CAP`, `CONTEST.weeklyPassPointCap` and `STANDARD_ASSIGNMENTS` rows). | I |
+| `MAYORS_PASS_REWARDS` | per-tier table for three tracks, 48 entries each | unsourced | https://simcity-buildit.fandom.com/wiki/Mayor%E2%80%99s_Pass_Season_56:_Vibrant_Chicago (season-specific rewards such as Popsicles, Snowflake Coins and a themed building per season) | 2026-11-28 | Published rewards are season-themed items and currencies that the Game does not have, so they cannot be stored as Game rewards. Tiers 1-30 are the existing invented values; tiers 31-48 (added by task 15.1) are placeholders that continue the same 5-tier cycle (Simoleons, materials, City_Cash, storage expansion or trade voucher, key) with the same per-track step sizes. | Invented. | I |
 | `CONTEST.assignmentsPerWeek` | `5` | unsourced | none found | 2026-11-27 | No source found. | Invented. | H |
-| `CONTEST.weeklyPassPointCap` | `500` | unsourced | none found | 2026-11-27 | No source found. | Invented. | H |
-| `CONTEST.leagueCount` | `6` | unsourced | none found | 2026-11-27 | No source found. | Invented. | H |
-| `CONTEST.promotionFraction` | `0.2` | unsourced | none found | 2026-11-27 | No source found. | Invented. | H |
+| `CONTEST.weeklyPassPointCap` | `1_000_000` (was `500`, scaled 2,000 times by task 15.1) | unsourced | none found (the Season 56 page says the cap depends on the League, values in images only) | 2026-11-28 | No source found. Scaled with the sourced 48 thresholds: assignment Pass points are 2,000 times their former values, so a 5 slot week earns at most 250,000, and a 4 week season at the 1,000,000 weekly cap or less can reach tier 48 (799,870). | Invented; the ratio of cap to best weekly earning (4 to 1) is unchanged. | H |
+| `CONTEST.leagueCount` | `6` | sourced | https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors | 2026-11-28 | — | — | H |
+| `CONTEST.promotionFraction` | removed by task 11.2 (was `0.2`); replaced by `LEAGUE_PROMOTION_POSITIONS` and `LEAGUE_DEMOTION_POSITIONS` | sourced | https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors | 2026-11-28 | — | — | H |
+| `LEAGUE_GROUP_SIZE` | `100` mayors per League group | sourced | https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors | 2026-11-28 | — | — | H |
+| `LEAGUE_PROMOTION_POSITIONS` | `[30, 30, 20, 20, 10, 0]` top positions promoted, Neighborhood to Megalopolis | sourced | https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors | 2026-11-28 | — | — | H |
+| `LEAGUE_DEMOTION_POSITIONS` | `[0, 20, 20, 20, 20, 20]` bottom positions demoted, Neighborhood to Megalopolis | sourced | https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors | 2026-11-28 | — | — | H |
 | `ASSIGNMENT_CATALOGUE#categories` | 10 task categories (produce and collect, upgrade, war, Vu Tower, delivery, expand, earn, export and trade, design challenge, train) | sourced | https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors_Task_list | 2026-11-27 | The wiki lists these task categories for Contest of Mayors. | Used as `ContestTaskCategory` in `lib/game/contest.catalogue.ts`. | H |
 | `ASSIGNMENT_CATALOGUE#groupAndLength` | 5 day contest, 100 mayors per group | sourced | https://help.ea.com/en-gb/help/simcity/simcity-buildit/simcity-buildit-contest-of-mayors/ | 2026-11-27 | EA Help states both. | Not used by the Game: it keeps a 7 day Contest_Week. | H |
-| `STANDARD_ASSIGNMENTS` | 15 definitions: duration 24 to 72 h, targets, Contest points 10 to 15, Pass points 15 to 25 | unsourced | none found (per-assignment values are not published in the pages reached) | 2026-11-27 | Only the category list is sourced. Names, durations, targets and points are not. | Invented. Replaces the eight `ASSIGNMENT_TEMPLATES`. | H |
+| `STANDARD_ASSIGNMENTS` | 15 definitions: duration 24 to 72 h, targets, Contest points 10 to 15, Pass points 30,000 to 50,000 (were 15 to 25, scaled 2,000 times by task 15.1) | unsourced | none found for Game values (the Contest_of_Mayors page gives Mayor's Pass points of 895 to 2,905 per assignment, a different scale) | 2026-11-28 | Only the category list is sourced. Names, durations, targets and points are not. Pass points are scaled 2,000 times so tier 1 (5,000 points) takes one assignment and tier 48 (799,870) is reachable in a 4 week season with the best five assignments each week (5 x 50,000 x 4 = 1,000,000). | Invented. Replaces the eight `ASSIGNMENT_TEMPLATES`. | H |
 | `FESTIVAL_ASSIGNMENTS` | 4 definitions (`light_lanterns`, `host_glow_parade`, `decorate_canals`, `visit_harbor_lights`) | unsourced | none found | 2026-11-27 | The Festival of Lights assignments are original content. | Invented. Carried over from the gap-closure Festival data. | H |
 | `FESTIVAL_ASSIGNMENT_TOKENS` | `5` Festival_Tokens per festival assignment | unsourced | none found | 2026-11-27 | No source found. | Invented. | H |
 | `ASSIGNMENT_CATALOGUE` | `STANDARD_ASSIGNMENTS` plus `FESTIVAL_ASSIGNMENTS` | unsourced | none found | 2026-11-27 | Composed from the two rows above. | Invented. | H |
@@ -114,11 +119,12 @@ One row per invented or checked value, split out of the grouped rows above so ea
 | `STANDARD_CHOICES_PER_SLOT` | `3` | unsourced | none found | 2026-11-27 | No source found. | Invented. | H |
 | `FESTIVAL_CHOICES_PER_SLOT` | `4` | unsourced | none found | 2026-11-27 | The 24 November 2026 update count is not found. | Invented. Must exceed the standard count. | H |
 | `STANDARD_REROLLS_PER_WEEK` | `2` | unsourced | none found | 2026-11-27 | No source found. | Invented. | H |
+| `REROLL_COST_SIMOLEONS` | `500` Simoleons per Reroll | unsourced | none found | 2026-11-27 | No source found. | Invented placeholder for server-side Reroll charging (Req 8.2). | H |
 | `FESTIVAL_REROLL_MULTIPLIER` | `2` | unsourced | none found | 2026-11-27 | No web source found. | Fixed by Requirement 11.4 of this spec, not by a published source. | H |
 | `WEEKLY_CONTEST_POINT_CAP` | `1000` Contest points per week from assignments | unsourced | none found | 2026-11-27 | No source found. | Invented. | H |
 | `LEAGUE_REWARD_TABLE` | `[100, 200, 300, 400, 500, 600]` | unsourced | none found | 2026-11-27 | No source found. | Invented. Same values as the previous `100 * (league + 1)`. | H |
 | `contest#failedSlotRule` | a failed slot accepts a new pick from its offered set | unsourced | none found | 2026-11-27 | No source found for what happens to a slot after its timer ends. | Invented rule. | H |
-| `contest#promotionDemotion` | top `ceil(n * CONTEST.promotionFraction)` promoted, the same count of lowest ranks demoted | unsourced | none found (the wiki says promotion and demotion zones exist, https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors, without sizes) | 2026-11-27 | Zone sizes are not found. | Invented. | H |
+| `contest#promotionDemotion` | per League: top `ceil(n * LEAGUE_PROMOTION_POSITIONS[league] / 100)` promoted and bottom `ceil(n * LEAGUE_DEMOTION_POSITIONS[league] / 100)` demoted, never overlapping | unsourced | https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors | 2026-11-28 | The positions out of 100 are sourced (see the two `LEAGUE_*_POSITIONS` rows). Scaling them to a group that is not 100 players, and rounding up, is not published. | Invented scaling; equals the published positions for exactly 100 players. | H |
 | `HOT_SPOT_UPGRADE_COSTS#perLevel` | `[100, 250, 600, 1500]` | unsourced | none found | 2026-11-27 | No source found. | Invented. Removed by task 11.1. | M |
 | `hotSpotBonusFactor#growth` | `0.15` per level | unsourced | none found | 2026-11-27 | No source found. | Invented. Removed by task 11.1. | M |
 | `HOT_SPOTS.unlockPopulation` | `1_000` | unsourced | none found (https://simcity-buildit.fandom.com/wiki/Hot_Spots says hot spots unlock at regional population thresholds but this audit found no numbers) | 2026-11-27 | No threshold source found. | Invented. | M |
@@ -130,11 +136,11 @@ One row per invented or checked value, split out of the grouped rows above so ea
 | `VIP_PURCHASE_POINTS` | 4 store items, 30 to 250 points | unsourced | none found (same page; offers show their points in the Webstore only) | 2026-11-27 | No per-offer values published. | Invented. | K |
 | `VIP_PERMANENT_CONVERSION_DIVISOR` | `10` | unsourced | none found | 2026-11-27 | No conversion rule exists in any source. | Invented. | K |
 | `PORT.minCrates` and `PORT.maxCrates` | `6`, `12` | unsourced | none found | 2026-11-27 | No source found. | Invented. | M |
-| `PORT.shipDurationMs` | `14_400_000` (4 h) | unsourced | none found | 2026-11-27 | No source found. | Invented. | M |
-| `PORT.arrivalWaitMs` | `3_600_000` (1 h) | unsourced | none found | 2026-11-27 | No source found. | Invented. | M |
+| `PORT.shipDurationMs` | `64_800_000` (18 h; was `14_400_000`, changed by task 11.4) | sourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (Wayback Machine snapshot of the same URL) | 2026-11-28 | — | — | M |
+| `PORT.arrivalWaitMs` | `21_600_000` (6 h; was `3_600_000`, changed by task 11.4) | sourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (Wayback Machine snapshot of the same URL) | 2026-11-28 | — | — | M |
 | `PORT.baseMaxQty`, `levelsPerQty`, `maxQtyCap` | `3`, `10`, `12` | unsourced | none found | 2026-11-27 | No source found. | Invented. | M |
 | `PORT.rewardMultiplier` and `bonusFraction` | `1.5`, `0.25` | unsourced | none found | 2026-11-27 | No source found. | Invented. | M |
-| `PORT.skipBaseCost` and `skipCostPerHour` | `1`, `1` | unsourced | none found | 2026-11-27 | No source found. | Invented. | M |
+| `PORT.skipBaseCost` and `skipCostPerHour` | `10`, `0` (was `1`, `1`, changed by task 11.4) | sourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (Wayback Machine snapshot of the same URL) | 2026-11-28 | — | — | M |
 | `CITY_WARS_CONFIG.roundDurationMs` | `86_400_000` (24 h) | unsourced | none found (the Club Wars wiki page, https://simcity-buildit.fandom.com/wiki/Club_Wars, lists a 12 hour cooldown, which is a different quantity) | 2026-11-27 | No source for round length found. | Invented. | M |
 | `FIRST_REGION_CAPITAL_LEVEL#published` | `25` | sourced | https://forums.ea.com/discussions/simcity-buildit-en/re-simcity-buildit---all-about-regions/10467984 | 2026-11-27 | — | — | A |
 | `REGION_POPULATION_MILESTONES#published` | `15_000, 250_000, 1_000_000, 10_000_000` | sourced | https://wikiwiki.jp/simcitybuild/%E5%9C%B0%E5%9F%9F | 2026-11-27 | — | — | A |
@@ -201,7 +207,7 @@ Rows for `lib/game/regions.catalogue.ts`. Columns as in the audit table above.
 | `OFFICIAL_REGIONS.sunny_isles` | buildings `coconut_farm`, `tropical_products_store`; resource and good `coconut`; currency Wave Simoleons | sourced | https://simcity-buildit.fandom.com/wiki/Coconut | 2026-11-27 | — | — | A |
 | `OFFICIAL_REGIONS.currencies` | Leaf, Cactus, Lime, Fish and Wave Simoleons | sourced | https://simcity-buildit.fandom.com/wiki/Regional_Simoleons | 2026-11-27 | — | — | A |
 | `REGIONAL_GOOD_PRICE` | `10` regional currency per unit | unsourced | none found | 2026-11-27 | No source found for a regional-currency price of a regional raw item. | Invented price so `purchaseRegionalGood` has a cost. | A |
-| `RETIRED_REGION_MAP` | `forest` -> `green_valley`, `desert` -> `cactus_canyon`, `industrial` -> `limestone_cliffs`, `tundra` -> `frosty_fjords`, `island` -> `sunny_isles`, `tech` -> none | unsourced | none found | 2026-11-27 | The mapping is the Game's own migration rule, matched by ladder position; no published source applies. | Internal mapping so saves load; holds no game number. | A |
+| `RETIRED_REGION_MAP` | `forest` -> `green_valley`, `desert` -> `cactus_canyon`, `industrial` -> `limestone_cliffs`, `tundra` -> `frosty_fjords`, `island` -> `sunny_isles`, `tech` -> none | unsourced | none found | 2026-11-27 | The mapping is the Game's own migration rule, matched by ladder position; no published source applies. | Internal mapping so saves load: `migrateRegion` remaps `satelliteTheme`, `regionalCurrency` keys and `regionTimeSettings` keys; `tech` has no target and is reported, not changed; holds no game number. | A |
 
 
 ## Dr. Vu catalogue (`lib/game/vu.catalogue.ts`, buildit-mechanics-parity-rebuild task 5.1)
@@ -244,8 +250,8 @@ Retrieval attempt 2026-11-27: the EA page https://www.ea.com/games/simcity/simci
 ## Mayor's Pass catalogue (`lib/game/mayorsPass.catalogue.ts`, buildit-mechanics-parity-rebuild task 7.1)
 | Constant | Value | Status | Source | Retrieved | Reason | Placeholder rationale | Area |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `SEASON_CALENDAR` | 3 seasons, UTC, start inclusive and end exclusive: `season_2026_10` 2026-10-05 to 2026-11-02, `season_2026_11` 2026-11-02 to 2026-12-14, `season_2027_01` 2027-01-04 to 2027-02-01; each has 30 tiers whose thresholds and rewards are `MAYORS_PASS_THRESHOLDS` and `MAYORS_PASS_REWARDS` | unsourced | none found (the Mayor's Pass wiki pages list lengths of 3 to 6 weeks but no dates in the pages reached, https://simcity-buildit.fandom.com/wiki/Mayor's_Pass) | 2026-11-27 | No published start and end dates, tier thresholds or per-tier rewards. | Invented windows with lengths of 4 to 6 weeks and a gap before the last season (TUNE). | I |
-| `PASS_WEEKLY_POINT_CAP` | `500` points per pass week | unsourced | none found | 2026-11-27 | No published weekly cap. | Invented; equals `CONTEST.weeklyPassPointCap`. Per-source point values come from the assignment definitions (`passPoints`), which are unsourced too. | I |
+| `SEASON_CALENDAR` | 3 seasons, UTC, start inclusive and end exclusive: `season_2026_10` 2026-10-05 to 2026-11-02, `season_2026_11` 2026-11-02 to 2026-12-14, `season_2027_01` 2027-01-04 to 2027-02-01; each has 48 tiers whose thresholds and rewards are `MAYORS_PASS_THRESHOLDS` and `MAYORS_PASS_REWARDS` | unsourced | none found (the Mayor's Pass wiki pages list lengths of 3 to 6 weeks but no dates in the pages reached, https://simcity-buildit.fandom.com/wiki/Mayor's_Pass) | 2026-11-27 | No published start and end dates, tier thresholds or per-tier rewards. | Invented windows with lengths of 4 to 6 weeks and a gap before the last season (TUNE). | I |
+| `PASS_WEEKLY_POINT_CAP` | `1_000_000` points per pass week (was `500`, scaled 2,000 times by task 15.1) | unsourced | none found (the Season 56 page says the cap depends on the League and shows the values only in images) | 2026-11-28 | No published weekly cap. Scaled with the sourced thresholds (see `CONTEST.weeklyPassPointCap`). | Invented; equals `CONTEST.weeklyPassPointCap`. Per-source point values come from the assignment definitions (`passPoints`), which are unsourced too. | I |
 | `PASS_WEEK_MS` | `604_800_000` (7 days), counted from the season start | unsourced | none found | 2026-11-27 | The week boundary used by the cap is not published. | Invented. | I |
 
 ## Hot_Spot catalogue (`lib/game/hotspots.catalogue.ts`, buildit-mechanics-parity-rebuild task 11.1)
@@ -255,8 +261,8 @@ Retrieval attempt 2026-11-27: the EA page https://www.ea.com/games/simcity/simci
 | `HOT_SPOT_MAX_LEVEL` | `10` | sourced | https://simcity-buildit.fandom.com/wiki/Hot_Spots | 2026-11-27 | — | — | M |
 | `HOT_SPOT_PLACEMENT_RULE` | `any_region` (every Hot_Spot may be placed in any Region or the Capital City) | sourced | https://www.help.ea.com/en-za/help/simcity/simcity-buildit/hot-spots-in-simcity-buildit | 2026-11-27 | — | The `native_only` rejection path stays implemented in `hotSpotPlacementAllowed` but is not the active rule. | M |
 | `HOT_SPOT_UPGRADE_CURRENCY` | `native_region` (the Regional_Currency of the Hot_Spot's native region, whichever Region it is placed in) | sourced | https://forums.ea.com/discussions/simcity-buildit-en/re-hotspot-upgrades/10462737 and https://simcity-buildit.fandom.com/wiki/Regional_Simoleons | 2026-11-27 | — | — | M |
-| `HOT_SPOT_NATIVE_REGIONS` | 5 Hot_Spots, one per ladder region (`forest`, `desert`, `industrial`, `tundra`, `island`) | unsourced | https://simcity-buildit.fandom.com/wiki/Hot_Spots (regional tie is sourced; the wiki lists 4 specialization Hot_Spots per Region, plus event ones, and this Game has 1 per region) | 2026-11-27 | The building names and the one-per-region count are original. | Original buildings tied to the sourced region-currency rule. | M |
-| `HOT_SPOT_UPGRADE_COST_BY_LEVEL` | `[50, 120, 240, 420, 700, 1100, 1700, 2500, 3600]` | unsourced | none found (the wiki says the cost rises per level, https://simcity-buildit.fandom.com/wiki/Hot_Spots, but gives no numbers in the pages reached) | 2026-11-27 | No per-level cost source found. | Invented, strictly increasing. | M |
+| `HOT_SPOT_NATIVE_REGIONS` | 5 Hot_Spots, one per Official_Region (`green_valley`, `cactus_canyon`, `limestone_cliffs`, `frosty_fjords`, `sunny_isles`; previously `forest`, `desert`, `industrial`, `tundra`, `island`) | unsourced | https://simcity-buildit.fandom.com/wiki/Hot_Spots (regional tie is sourced; the wiki lists 4 specialization Hot_Spots per Region, plus event ones, and this Game has 1 per region) | 2026-11-27 | The building names and the one-per-region count are original. | Original buildings tied to the sourced region-currency rule. | M |
+| `HOT_SPOT_UPGRADE_COST_BY_LEVEL` | `[2300, 3400, 5000, 7400, 11000, 16500, 24500, 36600, 54600]` (was `[50, 120, 240, 420, 700, 1100, 1700, 2500, 3600]`, changed by task 11.4) | sourced | https://simcity-buildit.fandom.com/wiki/Hot_Spots (the 2x2 Hot Spot table, Wayback Machine snapshot of the same URL) | 2026-11-28 | — | — | M |
 | `HOT_SPOT_BONUS_BY_LEVEL` | `[1, 1.1, 1.22, 1.36, 1.52, 1.7, 1.9, 2.12, 2.36, 2.62]` | unsourced | none found (the wiki says each level raises area and boost, no numbers) | 2026-11-27 | No per-level bonus source found. | Invented, strictly increasing; replaces the 15% linear growth. | M |
 | `Hot_Spot per-level population goal` | not implemented | unsourced | none found (the wiki says each new level needs a population goal, no numbers) | 2026-11-27 | No threshold source found. | Not modelled. | M |
 
@@ -265,7 +271,7 @@ Retrieval attempt 2026-11-27: the EA page https://www.ea.com/games/simcity/simci
 | Constant | Value | Status | Source note |
 | --- | --- | --- | --- |
 | `TIME_SETTING_STEP` | `0.01` hours | unsourced | none found; EA does not publish the time-step size. Placeholder implied by the 0.00-23.99 range in Requirement 15.1. |
-| `TIME_SETTING_MAX` | `23.99` hours | sourced | Requirement 15.1 (range 0.00 to 23.99). |
+| `TIME_SETTING_MAX` | `23.99` hours | unsourced | none found; no citable page states the maximum. The value comes from the 0.00-23.99 range in Requirement 15.1. |
 | `CAPITAL_REGION_ID` | `"capital"` | unsourced | Internal key for the Capital in `regionTimeSettings`; holds no game number. |
 | `PRESET_HOURS` | `cycle: 9, sunrise: 6, noon: 12, sunset: 18, midnight: 0` | unsourced | Invented fixed hours for the five modes (Requirement 15.8); EA publishes none. |
 | `HOUR_ANCHORS` | `midnight 0, sunrise 6, noon 12, sunset 18, midnight 24` | unsourced | Invented hours at which the existing presets apply; lighting between them is a linear blend. |
@@ -286,8 +292,9 @@ Removed by this task: `futureOnly` placement (`BuildingDef.futureOnly`), the `ne
 | `OMEGA_LAB_PRODUCTION_COST` | `7_000` Simoleons per production | sourced | https://simcity-buildit.fandom.com/wiki/OMEGA_Lab | 2026-11-27 | — | — | D |
 | `OMEGA_LAB_SLOTS` | `1` slot per OMEGA_Lab | unsourced | none found | 2026-11-27 | The wiki describes producing one OMEGA Material in an open Lab; it gives no slot count. | One slot per Lab matches the described flow. | D |
 | `OMEGA_RESEARCH_SLOTS` | `4` slots per OMEGA_Research_Center | sourced | https://simcity-buildit.fandom.com/wiki/OMEGA_Research_Center | 2026-11-27 | — | — | D |
-| `OMEGA_LAB_DURATION_SECONDS` | `omega_material_1` 3_600, `omega_material_2` 14_400, `omega_material_3` 28_800 | unsourced | https://simcity-buildit.fandom.com/wiki/OMEGA_Items | 2026-11-27 | The wiki gives only a range of 30 minutes to 8 hours; the per-size durations are not published. | Invented points inside the sourced range. | D |
-| `OMEGA_RESEARCH_RECIPES` | component to research item (I to I, II to II, III to III); durations 3_600, 14_400, 28_800 s | unsourced | none found | 2026-11-27 | Forum posts describe 1 to 8 hour processing but no table exists. | Invented; durations mirror the Lab. | D |
+| `OMEGA_LAB_DURATION_SECONDS` | `omega_material_1` 3_600, `omega_material_2` 14_400, `omega_material_3` 28_800 | unsourced | https://simcity-buildit.fandom.com/wiki/OMEGA_Items | 2026-11-28 | The wiki gives ranges per size: OMEGA I 30 minutes to 2 hours, II 2 to 5 hours, III 5 to 8 hours. No single duration is published. 3_600, 14_400 and 28_800 each lie inside their range and are kept. | Invented points inside the sourced range. | D |
+| `OMEGA_RESEARCH_RECIPES#durationSeconds` | `omega_material_1` 3_600, `omega_material_2` 10_800, `omega_material_3` 28_800 (OMEGA I 1 hour, II 3 hours, III 8 hours). Changed from `omega_material_2` 14_400 by task 11.2 | sourced | https://simcity-buildit.fandom.com/wiki/OMEGA_Items and https://simcity-buildit.fandom.com/wiki/OMEGA_Research_Center | 2026-11-28 | — | — | D |
+| `OMEGA_RESEARCH_RECIPES` | component to research item (I to I, II to II, III to III); the durations are in the `#durationSeconds` row above | unsourced | https://simcity-buildit.fandom.com/wiki/OMEGA_Items (each OMEGA Material yields 1, 2 or 3 OMEGA Items plus 2, 4 or 8 regular items) | 2026-11-28 | The pages give the yield per material size but no item names, so the output ids and the one-item-per-component mapping are not published. | Invented; one research item per component. | D |
 | `OMEGA_MAX_LEVEL` | `6` | sourced | https://simcity-buildit.fandom.com/wiki/OMEGA_Zone | 2026-11-27 | — | — | D |
 | `OMEGA_UPGRADE_LEVELS` | levels 2 to 6: Simoleons 10_000, 20_000, 40_000, 80_000, 160_000; components and research quantities per level as in `lib/game/omega.catalogue.ts` | unsourced | https://simcity-buildit.fandom.com/wiki/OMEGA_Zone | 2026-11-27 | The wiki says each upgrade needs OMEGA items plus other items, with no per-level quantities or Simoleon costs found. | Invented escalating values; levels without sourced data are listed in the Change_Log. | D |
 | `omega_lab` and `omega_research_center` | buildings: costs 50_000 and 60_000 Simoleons; 3x3; unlock level 30; build time 3_600 s; power need 4 | unsourced | none found | 2026-11-27 | No published cost, footprint or build time was found. | Invented; unlock level 30 follows the OMEGA Zone page. | D |
@@ -298,7 +305,7 @@ Removed by this task: `futureOnly` placement (`BuildingDef.futureOnly`), the `ne
 | `NEO_STORAGE_TYPE` | `neostorage` | unsourced | none found | 2026-11-27 | Original id; the wiki names the building NeoStorage. | Game-original identifier. | E |
 | `NEO_MALL_PRICE_FACTOR` | `1` (NeoSimoleons per unit equals the unit's reference price, whole units, minimum 1) | unsourced | none found | 2026-11-27 | No published NeoMall sale prices were found. | Invented 1:1 conversion from `TRADE_REFERENCE_PRICES`. | E |
 | `NEO_BANK_CAPACITY` | `50_000` NeoSimoleons | unsourced | none found | 2026-11-27 | No published NeoBank capacity was found. | Invented placeholder. | E |
-| `NEO_STORAGE_CAPACITY` | `500` storage units per NeoStorage | unsourced | none found | 2026-11-27 | No published NeoStorage capacity was found. | Invented placeholder, larger than the 100 of a Warehouse. | E |
+| `NEO_STORAGE_CAPACITY` | `500` storage units per NeoStorage | unsourced | none found | 2026-11-27 | The wiki (https://simcity-buildit.fandom.com/wiki/OMEGA_Items) says the OMEGA Storage building adds 5 to the separate OMEGA item storage (10, then 15, up to 245). The Game adds city Storage_Capacity, so the 5 is not the same quantity and 500 is kept. | Invented placeholder, larger than the 100 of a Warehouse. | E |
 | `NEO_BANK_KEY_LIMIT` | `50` remembered collection keys | unsourced | none found | 2026-11-27 | Engine setting, not a published value. | Bounds saved state; matches the style of `IDEMPOTENCY_LIMIT`. | E |
 | `neomall`, `neobank`, `neostorage` | buildings: costs 80_000, 70_000, 60_000 Simoleons; footprints 4x3, 3x3, 4x4; unlock level 30; build time 3_600 s; power need 6, 4, none; `neostorage` adds `NEO_STORAGE_CAPACITY` | unsourced | none found | 2026-11-27 | No published cost, footprint or build time was found. | Invented; unlock level 30 follows the OMEGA Zone page. | E |
 | `ControlNet range` | `control_hub` radius 20, capacity 60, demand 1 per OMEGA building; every OMEGA building (residences, Lab, Research Center, NeoMall, NeoBank, NeoStorage) consumes it | unsourced | none found | 2026-11-27 | No published ControlNet range or capacity was found; `control_hub` values are unchanged. | Kept; only the consumer list widened to all OMEGA buildings (`coverage.ts`). | E |
@@ -333,10 +340,10 @@ No published value exists for the Game's Port. The wiki describes a Cargo Ship D
 | Constant | Value | Status | Source | Retrieved | Reason | Placeholder rationale | Area |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `PORT.minCrates`, `PORT.maxCrates` | `6`, `12` | unsourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (3 slots, not crates) | 2026-11-27 | No published crate count matches the Game's model. | Invented; kept. | M |
-| `PORT.shipDurationMs`, `PORT.arrivalWaitMs` | `14_400_000`, `3_600_000` | unsourced | none found | 2026-11-27 | No published ship duration or wait. | Invented; kept. | M |
+| `PORT.shipDurationMs`, `PORT.arrivalWaitMs` | `64_800_000`, `21_600_000` (were `14_400_000`, `3_600_000`, changed by task 11.4) | sourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (Wayback Machine snapshot of the same URL) | 2026-11-28 | — | — | M |
 | `PORT.baseMaxQty`, `levelsPerQty`, `maxQtyCap` | `3`, `10`, `12` | unsourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (1 to 4 items per slot, not per crate) | 2026-11-27 | No published quantity rule matches. | Invented; kept. | M |
 | `PORT.rewardMultiplier`, `bonusFraction` | `1.5`, `0.25` | unsourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (reward is small, below the sale price) | 2026-11-27 | The source says the reward is below the Trade Depot price; the Game pays 1.5 times the reference price, which differs. | Invented; kept as a deviation for playability. | M |
-| `PORT.skipBaseCost`, `skipCostPerHour` | `1`, `1` | unsourced | none found | 2026-11-27 | No published skip cost. | Invented; kept. | M |
+| `PORT.skipBaseCost`, `skipCostPerHour` | `10`, `0` (were `1`, `1`, changed by task 11.4) | sourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (Wayback Machine snapshot of the same URL) | 2026-11-28 | — | — | M |
 | Crate item and quantity choice (`itemPool`, `generateCargoShip`) | any unlocked material or item, seeded by account, level and arrival | unsourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (commercial items by difficulty) | 2026-11-27 | The source asks for commercial items only. | Invented; kept. | M |
 ## Architect_Shop catalogue (`lib/game/architect.catalogue.ts`, buildit-mechanics-parity-rebuild task 11.2)
 | Constant | Value | Status | Source | Retrieved | Reason | Placeholder rationale | Area |
@@ -367,21 +374,813 @@ Constants of `DELIVERY`. No published Delivery_Task, slot or trip-time data was 
 | `DELIVERY.minTripSeconds` | `1` | unsourced | none found | 2026-11-27 | No published trip times. | Lower bound from Requirement 4.2. | C |
 | `DELIVERY.maxTripSeconds` | `86_400` | unsourced | none found | 2026-11-27 | No published trip times. | Upper bound from Requirement 4.2. | C |
 
-## Base building catalogue (buildit-mechanics-parity-rebuild, task 12.1)
+## Base building catalogue (buildit-parity-audit-remediation, task 11.5)
 
-One row per `BUILDINGS` category, listing every `BUILDINGS` key of that category in backticks. `lib/game/building-sources.test.ts` fails and names each key that is not listed in this section. No published per-building table (footprint, unlock level, cost, production time, output, service range) was retrieved in this audit, so every field of every building below is an Unsourced_Value (Requirement 17.3). The Game values stay as in `lib/game/config.ts` `BUILDINGS`; EA does not publish most costs, so they can change freely. Columns: category, building keys, fields, status, reason, placeholder rationale.
+One row per `BUILDINGS` key and attribute (Requirement 14.2), replacing the earlier rows that grouped buildings by category. Attributes: `cost`, `buildTime` (seconds), `footprint` (width x height in tiles), `unlockLevel` and `capacity`. `capacity` has a row only for a building that defines one (`HOUSING_CAPACITY`, `storageCapacity` or `service.capacity`); a building with no capacity has no `capacity` row. `lib/game/building-sources.test.ts` fails and names each `BUILDINGS` key, or key and attribute, that has no row here.
 
-| Category | Building keys | Fields | Status | Reason | Placeholder rationale |
-| --- | --- | --- | --- | --- | --- |
-| `road` (5) | `dirt_road`, `street`, `roundabout`, `avenue`, `highway` | footprint, unlock level, cost, production time | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
-| `housing` (8) | `cottage`, `small_house`, `townhouse`, `apartment_block`, `highrise`, `omega_pod`, `omega_loft`, `omega_spire` | footprint, unlock level, cost, production time, output (population capacity) | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
-| `resource` (4) | `farm`, `forestry_camp`, `quarry`, `iron_mine` | footprint, unlock level, cost, production time, output | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
-| `industry` (21) | `metal_factory`, `wood_factory`, `plastic_factory`, `seed_factory`, `mineral_factory`, `chemical_factory`, `lumber_mill`, `brickworks`, `factory`, `clay_factory`, `sand_factory`, `cotton_factory`, `copper_factory`, `rubber_factory`, `grain_factory`, `sugar_factory`, `salt_factory`, `resin_factory`, `silica_factory`, `fiber_factory`, `dye_factory` | footprint, unlock level, cost, production time, output | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
-| `commercial` (35) | `general_store`, `grocery`, `cafe`, `market_square`, `bank`, `mall`, `hardware_store`, `farmers_market`, `fashion_store`, `bakery`, `electronics_store`, `furniture_store`, `pottery_studio`, `glassworks`, `textile_shop`, `wire_shop`, `tire_shop`, `tailor`, `pasta_house`, `garden_center`, `candy_shop`, `soap_shop`, `deli`, `sports_store`, `appliance_store`, `lighting_store`, `pharmacy`, `bookshop`, `paint_shop`, `toy_store`, `jewelry_store`, `tool_depot`, `trade_depot`, `global_trade_hq`, `cargo_dock` | footprint, unlock level, cost, production time, output, service range | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
-| `utility` (12) | `wind_turbine`, `power_plant`, `solar_farm`, `water_tower`, `water_pump`, `sewage_outlet`, `sewage_plant`, `garbage_dump`, `recycling_center`, `septic_tank`, `compost_site`, `water_works` | footprint, unlock level, cost, production time, output, service range | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
-| `service` (25) | `bus_stop`, `streetcar_stop`, `streetcar_track`, `train_track`, `train_station`, `fire_station`, `police_station`, `clinic`, `school`, `fire_post`, `fire_hq`, `police_kiosk`, `police_hq`, `first_aid_post`, `hospital`, `kindergarten`, `college`, `city_hall`, `vu_tower`, `meteorology_center`, `control_hub`, `omega_lab`, `omega_research_center`, `neomall`, `neobank` | footprint, unlock level, cost, production time, service range | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
-| `storage` (2) | `neostorage`, `warehouse` | footprint, unlock level, cost, production time, output (capacity) | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
-| `park` (80) | `park`, `playground`, `plaza`, `water`, `canal`, `bridge`, `sports_field`, `lake_park`, `spec_flower_garden`, `spec_fountain_park`, `spec_library`, `spec_university`, `spec_cinema`, `spec_stadium`, `spec_casino`, `spec_statue`, `spec_monument`, `spec_bus_depot`, `spec_subway`, `spec_playground`, `spec_city_square`, `spec_botanic_garden`, `spec_zen_park`, `spec_primary_academy`, `spec_art_school`, `spec_science_museum`, `spec_research_lab`, `spec_arcade`, `spec_theater`, `spec_amusement_park`, `spec_concert_hall`, `spec_lottery_kiosk`, `spec_card_club`, `spec_racetrack`, `spec_slot_hall`, `spec_grand_casino`, `spec_clock_tower`, `spec_obelisk`, `spec_grand_arch`, `spec_sky_tower`, `spec_taxi_stand`, `spec_tram_stop`, `spec_rail_station`, `spec_air_terminal`, `spec_dawn_shrine`, `spec_dawn_temple`, `spec_lotus_shrine`, `spec_lotus_temple`, `spec_star_shrine`, `spec_star_temple`, `spec_stone_shrine`, `spec_stone_temple`, `spec_tide_shrine`, `spec_tide_temple`, `spec_grove_shrine`, `spec_grove_temple`, `spec_ember_shrine`, `spec_ember_temple`, `spec_hot_forest_cafe`, `spec_hot_desert_bazaar`, `spec_hot_industrial_pier`, `spec_hot_tundra_lodge`, `spec_hot_island_resort`, `spec_food_court`, `spec_night_market`, `spec_beach_club`, `spec_rooftop_lounge`, `spec_tech_hub`, `spec_skyline_lofts`, `bp_lantern_arch`, `deco_mosaic_bench`, `bp_terrace_garden`, `deco_wind_chimes`, `bp_glass_pavilion`, `deco_koi_pond`, `serenity_shore`, `small_canal`, `lantern_garden`, `aurora_pavilion`, `beacon_arch` | footprint, unlock level, cost, production time, service range | unsourced | No per-building source found in this audit. | Invented or unchecked value kept from the original design (TUNE). |
+Totals: 192 buildings, 799 rows (192 `cost`, 192 `buildTime`, 192 `footprint`, 192 `unlockLevel`, 31 `capacity`); 3 `sourced` and 796 `unsourced`. Only `vu_tower` has sourced values: `cost`, `buildTime` and the population gate of `unlockLevel` (the `unlockLevel` row is sourced for the population gate; the level 1 value is not stated by the source). No page retrieved in this audit states any other per-building value, so those values stay as in `lib/game/config.ts` and appear in the Residual_Gap_List. The per-building status (`matched`, `changed`, `not_sourced`) is in `docs/parity-audit.md`, "Base catalogue diff". The Game values in `config.ts` are unchanged by this task.
+
+| Building attribute | Value | Status | Source URL | Retrieved on | Reason | Placeholder rationale |
+| --- | --- | --- | --- | --- | --- | --- |
+| `dirt_road.cost` | 5 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `dirt_road.buildTime` | 0 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `dirt_road.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `dirt_road.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `street.cost` | 10 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `street.buildTime` | 0 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `street.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `street.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `roundabout.cost` | 80 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `roundabout.buildTime` | 0 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `roundabout.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `roundabout.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `avenue.cost` | 30 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `avenue.buildTime` | 0 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `avenue.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `avenue.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highway.cost` | 80 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highway.buildTime` | 0 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highway.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highway.unlockLevel` | level 14 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cottage.cost` | 100 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cottage.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cottage.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cottage.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cottage.capacity` | 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_house.cost` | 250 coins, 10 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_house.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_house.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_house.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_house.capacity` | 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `townhouse.cost` | 600 coins, 20 planks, 10 bricks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `townhouse.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `townhouse.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `townhouse.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `townhouse.capacity` | 16 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `apartment_block.cost` | 1_500 coins, 30 bricks, 20 metal | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `apartment_block.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `apartment_block.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `apartment_block.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `apartment_block.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highrise.cost` | 3_500 coins, 60 bricks, 40 metal | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highrise.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highrise.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highrise.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `highrise.capacity` | 90 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `farm.cost` | 150 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `farm.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `farm.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `farm.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `forestry_camp.cost` | 200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `forestry_camp.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `forestry_camp.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `forestry_camp.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `quarry.cost` | 400 coins, 20 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `quarry.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `quarry.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `quarry.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `iron_mine.cost` | 800 coins, 30 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `iron_mine.buildTime` | 420 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `iron_mine.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `iron_mine.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `metal_factory.cost` | 300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `metal_factory.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `metal_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `metal_factory.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wood_factory.cost` | 300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wood_factory.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wood_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wood_factory.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `plastic_factory.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `plastic_factory.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `plastic_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `plastic_factory.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `seed_factory.cost` | 800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `seed_factory.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `seed_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `seed_factory.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `mineral_factory.cost` | 1_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `mineral_factory.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `mineral_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `mineral_factory.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `chemical_factory.cost` | 2_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `chemical_factory.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `chemical_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `chemical_factory.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lumber_mill.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lumber_mill.buildTime` | 480 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lumber_mill.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lumber_mill.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `brickworks.cost` | 800 coins, 20 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `brickworks.buildTime` | 720 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `brickworks.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `brickworks.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `factory.cost` | 1_500 coins, 40 planks, 20 metal | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `factory.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `factory.footprint` | 6x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `factory.unlockLevel` | level 7 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `general_store.cost` | 300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `general_store.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `general_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `general_store.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `grocery.cost` | 500 coins, 10 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `grocery.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `grocery.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `grocery.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cafe.cost` | 400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cafe.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cafe.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cafe.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `market_square.cost` | 1_100 coins, 20 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `market_square.buildTime` | 480 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `market_square.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `market_square.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bank.cost` | 1_200 coins, 20 bricks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bank.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bank.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bank.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `mall.cost` | 3_000 coins, 50 bricks, 30 metal | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `mall.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `mall.footprint` | 6x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `mall.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hardware_store.cost` | 400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hardware_store.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hardware_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hardware_store.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `farmers_market.cost` | 700 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `farmers_market.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `farmers_market.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `farmers_market.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fashion_store.cost` | 1_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fashion_store.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fashion_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fashion_store.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bakery.cost` | 1_800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bakery.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bakery.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bakery.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `electronics_store.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `electronics_store.buildTime` | 420 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `electronics_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `electronics_store.unlockLevel` | level 13 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `furniture_store.cost` | 4_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `furniture_store.buildTime` | 480 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `furniture_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `furniture_store.unlockLevel` | level 15 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clay_factory.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clay_factory.buildTime` | 90 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clay_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clay_factory.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sand_factory.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sand_factory.buildTime` | 110 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sand_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sand_factory.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cotton_factory.cost` | 800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cotton_factory.buildTime` | 130 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cotton_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cotton_factory.unlockLevel` | level 7 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `copper_factory.cost` | 1_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `copper_factory.buildTime` | 140 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `copper_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `copper_factory.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `rubber_factory.cost` | 1_300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `rubber_factory.buildTime` | 160 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `rubber_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `rubber_factory.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `grain_factory.cost` | 1_600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `grain_factory.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `grain_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `grain_factory.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sugar_factory.cost` | 1_900 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sugar_factory.buildTime` | 200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sugar_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sugar_factory.unlockLevel` | level 14 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `salt_factory.cost` | 2_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `salt_factory.buildTime` | 220 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `salt_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `salt_factory.unlockLevel` | level 16 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `resin_factory.cost` | 2_600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `resin_factory.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `resin_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `resin_factory.unlockLevel` | level 18 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `silica_factory.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `silica_factory.buildTime` | 260 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `silica_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `silica_factory.unlockLevel` | level 20 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fiber_factory.cost` | 3_400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fiber_factory.buildTime` | 280 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fiber_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fiber_factory.unlockLevel` | level 22 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `dye_factory.cost` | 3_800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `dye_factory.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `dye_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `dye_factory.unlockLevel` | level 24 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pottery_studio.cost` | 1_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pottery_studio.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pottery_studio.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pottery_studio.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `glassworks.cost` | 1_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `glassworks.buildTime` | 270 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `glassworks.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `glassworks.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `textile_shop.cost` | 1_800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `textile_shop.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `textile_shop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `textile_shop.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wire_shop.cost` | 2_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wire_shop.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wire_shop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wire_shop.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tire_shop.cost` | 2_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tire_shop.buildTime` | 330 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tire_shop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tire_shop.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tailor.cost` | 2_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tailor.buildTime` | 360 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tailor.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tailor.unlockLevel` | level 13 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pasta_house.cost` | 2_600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pasta_house.buildTime` | 360 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pasta_house.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pasta_house.unlockLevel` | level 14 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garden_center.cost` | 2_800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garden_center.buildTime` | 390 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garden_center.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garden_center.unlockLevel` | level 15 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `candy_shop.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `candy_shop.buildTime` | 390 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `candy_shop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `candy_shop.unlockLevel` | level 16 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `soap_shop.cost` | 3_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `soap_shop.buildTime` | 420 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `soap_shop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `soap_shop.unlockLevel` | level 17 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deli.cost` | 3_400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deli.buildTime` | 420 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deli.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deli.unlockLevel` | level 18 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sports_store.cost` | 3_600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sports_store.buildTime` | 450 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sports_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sports_store.unlockLevel` | level 19 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `appliance_store.cost` | 4_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `appliance_store.buildTime` | 480 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `appliance_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `appliance_store.unlockLevel` | level 21 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lighting_store.cost` | 4_300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lighting_store.buildTime` | 510 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lighting_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lighting_store.unlockLevel` | level 22 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pharmacy.cost` | 4_600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pharmacy.buildTime` | 540 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pharmacy.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `pharmacy.unlockLevel` | level 23 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bookshop.cost` | 5_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bookshop.buildTime` | 540 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bookshop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bookshop.unlockLevel` | level 24 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `paint_shop.cost` | 5_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `paint_shop.buildTime` | 570 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `paint_shop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `paint_shop.unlockLevel` | level 26 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `toy_store.cost` | 6_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `toy_store.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `toy_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `toy_store.unlockLevel` | level 27 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `jewelry_store.cost` | 6_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `jewelry_store.buildTime` | 630 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `jewelry_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `jewelry_store.unlockLevel` | level 28 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tool_depot.cost` | 7_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tool_depot.buildTime` | 660 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tool_depot.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `tool_depot.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `trade_depot.cost` | 1_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `trade_depot.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `trade_depot.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `trade_depot.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `global_trade_hq.cost` | 4_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `global_trade_hq.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `global_trade_hq.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `global_trade_hq.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cargo_dock.cost` | 2_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cargo_dock.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cargo_dock.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `cargo_dock.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wind_turbine.cost` | 400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wind_turbine.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wind_turbine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `wind_turbine.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `power_plant.cost` | 1_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `power_plant.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `power_plant.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `power_plant.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `solar_farm.cost` | 1_200 coins, 20 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `solar_farm.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `solar_farm.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `solar_farm.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_tower.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_tower.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_tower.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_tower.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_pump.cost` | 900 coins, 20 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_pump.buildTime` | 420 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_pump.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_pump.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_outlet.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_outlet.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_outlet.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_outlet.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_outlet.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_plant.cost` | 2_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_plant.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_plant.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_plant.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sewage_plant.capacity` | 160 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garbage_dump.cost` | 700 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garbage_dump.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garbage_dump.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garbage_dump.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `garbage_dump.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `recycling_center.cost` | 2_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `recycling_center.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `recycling_center.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `recycling_center.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `recycling_center.capacity` | 160 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `septic_tank.cost` | 300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `septic_tank.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `septic_tank.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `septic_tank.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `septic_tank.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `compost_site.cost` | 350 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `compost_site.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `compost_site.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `compost_site.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `compost_site.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_works.cost` | 2_400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_works.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_works.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water_works.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bus_stop.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bus_stop.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bus_stop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bus_stop.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bus_stop.capacity` | 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `streetcar_stop.cost` | 800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `streetcar_stop.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `streetcar_stop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `streetcar_stop.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `streetcar_track.cost` | 60 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `streetcar_track.buildTime` | 0 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `streetcar_track.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `streetcar_track.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_track.cost` | 100 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_track.buildTime` | 0 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_track.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_track.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_station.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_station.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_station.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_station.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `train_station.capacity` | 150 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_station.cost` | 900 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_station.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_station.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_station.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_station.capacity` | 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_station.cost` | 1_200 coins, 10 bricks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_station.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_station.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_station.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_station.capacity` | 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clinic.cost` | 1_000 coins, 20 bricks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clinic.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clinic.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clinic.unlockLevel` | level 7 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `clinic.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `school.cost` | 1_500 coins, 30 bricks, 10 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `school.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `school.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `school.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `school.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_post.cost` | 450 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_post.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_post.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_post.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_post.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_hq.cost` | 2_600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_hq.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_hq.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_hq.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `fire_hq.capacity` | 120 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_kiosk.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_kiosk.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_kiosk.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_kiosk.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_kiosk.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_hq.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_hq.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_hq.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_hq.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `police_hq.capacity` | 120 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `first_aid_post.cost` | 450 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `first_aid_post.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `first_aid_post.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `first_aid_post.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `first_aid_post.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hospital.cost` | 3_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hospital.buildTime` | 1_500 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hospital.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hospital.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `hospital.capacity` | 140 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `kindergarten.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `kindergarten.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `kindergarten.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `kindergarten.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `kindergarten.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `college.cost` | 3_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `college.buildTime` | 1_500 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `college.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `college.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `college.capacity` | 140 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `city_hall.cost` | free | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `city_hall.buildTime` | 0 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `city_hall.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `city_hall.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `vu_tower.cost` | 40_000 coins | sourced | https://simcity-buildit.fandom.com/wiki/Vu_Tower (Cost 40,000 Simoleons) | 2026-11-28 | — | — |
+| `vu_tower.buildTime` | 43_200 s | sourced | https://simcity-buildit.fandom.com/wiki/Vu_Tower (Build time 12 hours (43,200 s)) | 2026-11-28 | — | — |
+| `vu_tower.footprint` | 3x3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `vu_tower.unlockLevel` | level 1, population 90_000 | sourced | https://simcity-buildit.fandom.com/wiki/Vu_Tower (Unlock at population 90,000) | 2026-11-28 | — | — |
+| `meteorology_center.cost` | 6_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `meteorology_center.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `meteorology_center.footprint` | 3x3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `meteorology_center.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `control_hub.cost` | 20_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `control_hub.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `control_hub.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `control_hub.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `control_hub.capacity` | 60 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_pod.cost` | 12_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_pod.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_pod.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_pod.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_pod.capacity` | 60 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_loft.cost` | 30_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_loft.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_loft.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_loft.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_loft.capacity` | 140 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_spire.cost` | 80_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_spire.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_spire.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_spire.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_spire.capacity` | 320 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_lab.cost` | 50_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_lab.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_lab.footprint` | 3x3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_lab.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_research_center.cost` | 60_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_research_center.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_research_center.footprint` | 3x3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `omega_research_center.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neomall.cost` | 80_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neomall.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neomall.footprint` | 4x3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neomall.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neobank.cost` | 70_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neobank.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neobank.footprint` | 3x3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neobank.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neostorage.cost` | 60_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neostorage.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neostorage.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neostorage.unlockLevel` | level 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `neostorage.capacity` | 500 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `park.cost` | 200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `park.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `park.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `park.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `playground.cost` | 350 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `playground.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `playground.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `playground.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `plaza.cost` | 1_100 coins, 20 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `plaza.buildTime` | 480 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `plaza.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `plaza.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `water.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `canal.cost` | 400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `canal.buildTime` | 90 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `canal.footprint` | 6x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `canal.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bridge.cost` | 700 coins, 10 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bridge.buildTime` | 150 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bridge.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bridge.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sports_field.cost` | 1_400 coins, 30 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sports_field.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sports_field.footprint` | 6x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `sports_field.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lake_park.cost` | 2_500 coins, 40 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lake_park.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lake_park.footprint` | 6x6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lake_park.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `warehouse.cost` | 600 coins, 30 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `warehouse.buildTime` | 480 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `warehouse.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `warehouse.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `warehouse.capacity` | 100 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_flower_garden.cost` | 300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_flower_garden.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_flower_garden.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_flower_garden.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_fountain_park.cost` | 1_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_fountain_park.buildTime` | 480 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_fountain_park.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_fountain_park.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_library.cost` | 2_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_library.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_library.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_library.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_university.cost` | 6_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_university.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_university.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_university.unlockLevel` | level 14 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_cinema.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_cinema.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_cinema.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_cinema.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stadium.cost` | 12_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stadium.buildTime` | 5_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stadium.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stadium.unlockLevel` | level 18 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_casino.cost` | 20_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_casino.buildTime` | 7_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_casino.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_casino.unlockLevel` | level 20 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_statue.cost` | 8_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_statue.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_statue.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_statue.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_monument.cost` | 30_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_monument.buildTime` | 10_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_monument.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_monument.unlockLevel` | level 22 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_bus_depot.cost` | 2_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_bus_depot.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_bus_depot.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_bus_depot.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_subway.cost` | 9_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_subway.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_subway.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_subway.unlockLevel` | level 16 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_playground.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_playground.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_playground.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_playground.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_city_square.cost` | 1_800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_city_square.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_city_square.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_city_square.unlockLevel` | level 7 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_botanic_garden.cost` | 3_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_botanic_garden.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_botanic_garden.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_botanic_garden.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_zen_park.cost` | 6_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_zen_park.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_zen_park.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_zen_park.unlockLevel` | level 15 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_primary_academy.cost` | 2_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_primary_academy.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_primary_academy.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_primary_academy.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_art_school.cost` | 3_800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_art_school.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_art_school.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_art_school.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_science_museum.cost` | 5_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_science_museum.buildTime` | 2_700 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_science_museum.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_science_museum.unlockLevel` | level 15 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_research_lab.cost` | 9_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_research_lab.buildTime` | 4_500 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_research_lab.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_research_lab.unlockLevel` | level 19 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_arcade.cost` | 2_600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_arcade.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_arcade.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_arcade.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_theater.cost` | 4_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_theater.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_theater.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_theater.unlockLevel` | level 13 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_amusement_park.cost` | 9_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_amusement_park.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_amusement_park.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_amusement_park.unlockLevel` | level 17 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_concert_hall.cost` | 15_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_concert_hall.buildTime` | 6_000 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_concert_hall.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_concert_hall.unlockLevel` | level 20 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lottery_kiosk.cost` | 6_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lottery_kiosk.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lottery_kiosk.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lottery_kiosk.unlockLevel` | level 18 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_card_club.cost` | 10_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_card_club.buildTime` | 3_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_card_club.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_card_club.unlockLevel` | level 19 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_racetrack.cost` | 18_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_racetrack.buildTime` | 5_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_racetrack.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_racetrack.unlockLevel` | level 21 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_slot_hall.cost` | 24_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_slot_hall.buildTime` | 7_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_slot_hall.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_slot_hall.unlockLevel` | level 22 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grand_casino.cost` | 40_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grand_casino.buildTime` | 10_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grand_casino.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grand_casino.unlockLevel` | level 24 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_clock_tower.cost` | 5_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_clock_tower.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_clock_tower.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_clock_tower.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_obelisk.cost` | 12_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_obelisk.buildTime` | 5_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_obelisk.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_obelisk.unlockLevel` | level 15 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grand_arch.cost` | 22_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grand_arch.buildTime` | 8_100 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grand_arch.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grand_arch.unlockLevel` | level 20 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_sky_tower.cost` | 40_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_sky_tower.buildTime` | 12_600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_sky_tower.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_sky_tower.unlockLevel` | level 24 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_taxi_stand.cost` | 1_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_taxi_stand.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_taxi_stand.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_taxi_stand.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tram_stop.cost` | 4_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tram_stop.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tram_stop.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tram_stop.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_rail_station.cost` | 14_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_rail_station.buildTime` | 5_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_rail_station.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_rail_station.unlockLevel` | level 18 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_air_terminal.cost` | 28_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_air_terminal.buildTime` | 9_000 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_air_terminal.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_air_terminal.unlockLevel` | level 23 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_dawn_shrine.cost` | 1_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_dawn_shrine.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_dawn_shrine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_dawn_shrine.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_dawn_temple.cost` | 6_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_dawn_temple.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_dawn_temple.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_dawn_temple.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lotus_shrine.cost` | 1_700 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lotus_shrine.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lotus_shrine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lotus_shrine.unlockLevel` | level 7 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lotus_temple.cost` | 6_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lotus_temple.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lotus_temple.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_lotus_temple.unlockLevel` | level 13 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_star_shrine.cost` | 1_900 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_star_shrine.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_star_shrine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_star_shrine.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_star_temple.cost` | 7_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_star_temple.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_star_temple.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_star_temple.unlockLevel` | level 14 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stone_shrine.cost` | 2_100 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stone_shrine.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stone_shrine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stone_shrine.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stone_temple.cost` | 7_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stone_temple.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stone_temple.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_stone_temple.unlockLevel` | level 15 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tide_shrine.cost` | 2_300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tide_shrine.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tide_shrine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tide_shrine.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tide_temple.cost` | 8_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tide_temple.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tide_temple.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tide_temple.unlockLevel` | level 16 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grove_shrine.cost` | 2_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grove_shrine.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grove_shrine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grove_shrine.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grove_temple.cost` | 8_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grove_temple.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grove_temple.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_grove_temple.unlockLevel` | level 17 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_ember_shrine.cost` | 2_700 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_ember_shrine.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_ember_shrine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_ember_shrine.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_ember_temple.cost` | 9_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_ember_temple.buildTime` | 2_400 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_ember_temple.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_ember_temple.unlockLevel` | level 18 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_forest_cafe.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_forest_cafe.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_forest_cafe.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_forest_cafe.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_desert_bazaar.cost` | 5_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_desert_bazaar.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_desert_bazaar.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_desert_bazaar.unlockLevel` | level 13 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_industrial_pier.cost` | 8_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_industrial_pier.buildTime` | 3_000 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_industrial_pier.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_industrial_pier.unlockLevel` | level 16 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_tundra_lodge.cost` | 12_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_tundra_lodge.buildTime` | 4_500 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_tundra_lodge.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_tundra_lodge.unlockLevel` | level 19 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_island_resort.cost` | 18_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_island_resort.buildTime` | 6_000 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_island_resort.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_hot_island_resort.unlockLevel` | level 22 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_food_court.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_food_court.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_food_court.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_food_court.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_night_market.cost` | 5_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_night_market.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_night_market.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_night_market.unlockLevel` | level 14 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_beach_club.cost` | 4_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_beach_club.buildTime` | 1_800 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_beach_club.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_beach_club.unlockLevel` | level 13 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_rooftop_lounge.cost` | 8_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_rooftop_lounge.buildTime` | 3_000 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_rooftop_lounge.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_rooftop_lounge.unlockLevel` | level 17 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tech_hub.cost` | 12_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tech_hub.buildTime` | 4_500 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tech_hub.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_tech_hub.unlockLevel` | level 19 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_skyline_lofts.cost` | 18_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_skyline_lofts.buildTime` | 6_000 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_skyline_lofts.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `spec_skyline_lofts.unlockLevel` | level 21 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_lantern_arch.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_lantern_arch.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_lantern_arch.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_lantern_arch.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_mosaic_bench.cost` | 200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_mosaic_bench.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_mosaic_bench.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_mosaic_bench.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_terrace_garden.cost` | 1_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_terrace_garden.buildTime` | 360 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_terrace_garden.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_terrace_garden.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_wind_chimes.cost` | 350 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_wind_chimes.buildTime` | 90 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_wind_chimes.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_wind_chimes.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_glass_pavilion.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_glass_pavilion.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_glass_pavilion.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `bp_glass_pavilion.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_koi_pond.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_koi_pond.buildTime` | 150 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_koi_pond.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `deco_koi_pond.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `serenity_shore.cost` | 4_000 coins, 30 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `serenity_shore.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `serenity_shore.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `serenity_shore.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_canal.cost` | 500 coins, 10 stone | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_canal.buildTime` | 60 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_canal.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `small_canal.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lantern_garden.cost` | 1_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lantern_garden.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lantern_garden.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `lantern_garden.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `aurora_pavilion.cost` | 5_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `aurora_pavilion.buildTime` | 1_500 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `aurora_pavilion.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `aurora_pavilion.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `beacon_arch.cost` | 2_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `beacon_arch.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `beacon_arch.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
+| `beacon_arch.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). |
 
 ### Residential upgrades, service coverage, specialization bonuses and level progression (Requirements 17.4, 17.5)
 
@@ -426,3 +1225,120 @@ Each comparison in `e2e/visual-fullcity.spec.ts` fails when more than the thresh
 | `REFERENCE_ANGLES[street-level].thresholdPercent` | `3` % | unsourced | none found | 2026-11-27 | No published tolerance. | Invented (TUNE). | N |
 | `REFERENCE_ANGLES[skyline].thresholdPercent` | `3` % | unsourced | none found | 2026-11-27 | No published tolerance. | Invented (TUNE). | N |
 | `PERFORMANCE_BUDGET` | warm-up `60` frames, measured `300` frames, max average `33` ms | unsourced | Requirement 25.10 | 2026-11-27 | Set by this spec. | Taken from Requirement 25.10 (TUNE). | N |
+
+## Maxis Manor catalogue (`lib/game/maxisManor.catalogue.ts`, buildit-parity-audit-remediation task 8.1)
+Every value comes from one community page, https://simcitybuildit.wiki.fc2.com/wiki/%4Daxis%E9%82%B8 , not cross-checked against a second source, so each is recorded `unsourced` (Requirements 17.1, 17.2).
+
+| Constant | Value | Status | Source | Retrieved | Reason | Placeholder rationale | Area |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `MAXIS_MANOR_UNLOCK_LEVEL` | `22` | unsourced | https://simcitybuildit.wiki.fc2.com/wiki/%4Daxis%E9%82%B8 (single community source) | 2026-11-28 | Single source only, not cross-checked. | Value taken from that page. | P |
+| `MAXIS_MANOR_REQUIRED_BUILDING` | `vu_tower` | unsourced | https://simcitybuildit.wiki.fc2.com/wiki/%4Daxis%E9%82%B8 (single community source) | 2026-11-28 | Single source only, not cross-checked. | Value taken from that page. | P |
+| `MAXIS_MANOR_SIMCASH_COSTS` | `[1000, 2000, 4000, 8000]` SimCash for the first four | unsourced | https://simcitybuildit.wiki.fc2.com/wiki/%4Daxis%E9%82%B8 (single community source) | 2026-11-28 | Single source only, not cross-checked. | Value taken from that page. | P |
+| `MAXIS_MANOR_MAX_COUNT` | `7` | unsourced | https://simcitybuildit.wiki.fc2.com/wiki/%4Daxis%E9%82%B8 (single community source) | 2026-11-28 | Single source only, not cross-checked. | Value taken from that page. | P |
+| `MAXIS_MANOR_RANGE` | `22` x `22` tiles | unsourced | https://simcitybuildit.wiki.fc2.com/wiki/%4Daxis%E9%82%B8 (single community source) | 2026-11-28 | Single source only, not cross-checked. | Value taken from that page. | P |
+| `MAXIS_MANOR_FOOTPRINT` | `2` x `2` tiles | unsourced | https://simcitybuildit.wiki.fc2.com/wiki/%4Daxis%E9%82%B8 (single community source) | 2026-11-28 | Single source only, not cross-checked. | Value taken from that page. | P |
+## Epic Projects catalogue (`lib/game/epicProjects.catalogue.ts`, buildit-parity-audit-remediation task 7.1)
+Source for the unlock levels: https://simcity-buildit.fandom.com/wiki/Epic_Projects (retrieved 2026-11-28). No reviewed page lists project stages, material quantities or rewards, so those are unsourced placeholders.
+| Constant | Value | Status | Source | Retrieved | Reason | Placeholder rationale | Area |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `EPIC_DEPARTMENT_UNLOCK_LEVEL` | `16` | sourced | https://simcity-buildit.fandom.com/wiki/Epic_Projects | 2026-11-28 | — | — | O |
+| `EPIC_PROJECT_UNLOCK_LEVEL` | `24` | sourced | https://simcity-buildit.fandom.com/wiki/Epic_Projects | 2026-11-28 | — | — | O |
+| `EPIC_MATERIAL_QTY_MIN` | `1` | unsourced | none found | 2026-11-28 | Bound set by Requirement 16.14, not by a published source. | Requirement bound. | O |
+| `EPIC_MATERIAL_QTY_MAX` | `999_999` | unsourced | none found | 2026-11-28 | Bound set by Requirement 16.14, not by a published source. | Requirement bound. | O |
+| `EPIC_PROJECTS` | 2 projects (`epic_landmark_a` 3 stages, `epic_landmark_b` 2 stages), `unlockLevel` 24, quantities 20 to 60, rewards 50_000 simoleons and 20 cityCash | unsourced | none found | 2026-11-28 | Ids, stage counts, material quantities and rewards are not published in any reviewed page. The unlock level 24 field is sourced via `EPIC_PROJECT_UNLOCK_LEVEL`. | Invented placeholders (TUNE). | O |
+## Airport catalogue (`lib/game/airport.catalogue.ts`, buildit-parity-audit-remediation task 6.1)
+Cost and build time are sourced from https://simcity-buildit.fandom.com/wiki/Airport (retrieved 2026-11-28). No reviewed BuildIt page gives the SimCash skip price, population requirement, footprint, jobs or any cargo airline requirement, duration or reward, so those are unsourced placeholders (Requirement 15.18). Airline names come from https://simcity.fandom.com/wiki/Airport_shipments, a general SimCity wiki.
+| Constant | Value | Status | Source | Retrieved | Reason | Placeholder rationale | Area |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `AIRPORT_BUILDING_ID` | `airport` | unsourced | none found | 2026-11-28 | Internal id, not a published value. | Internal name. | Q |
+| `AIRPORT_COST` | `80_000` Simoleons | sourced | https://simcity-buildit.fandom.com/wiki/Airport | 2026-11-28 | — | — | Q |
+| `AIRPORT_BUILD_SECONDS` | `111_600` s (31 h) | sourced | https://simcity-buildit.fandom.com/wiki/Airport | 2026-11-28 | — | — | Q |
+| `AIRPORT_SKIP_PRICE_SIMCASH` | `100` SimCash | unsourced | none found | 2026-11-28 | The wiki says the build can be skipped with SimCash but gives no price. | Invented (TUNE). | Q |
+| `AIRPORT_UNLOCK_POPULATION` | `100_000` | unsourced | none found | 2026-11-28 | No cited BuildIt source for the population requirement. | Invented (TUNE). | Q |
+| `AIRPORT_FOOTPRINT` | `4` x `4` tiles | unsourced | none found | 2026-11-28 | No cited BuildIt source for the footprint. | Invented (TUNE). | Q |
+| `AIRPORT_JOBS` | `40` | unsourced | none found | 2026-11-28 | No cited BuildIt source for jobs. | Invented (TUNE). | Q |
+| `AIRLINE_DESTINATIONS` | `paris`, `london`, `tokyo`; requirements, durations 14_400 / 21_600 / 28_800 s, rewards 20_000 / 30_000 / 40_000 simoleons | unsourced | none found | 2026-11-28 | Only the three airline names are cited (a general SimCity wiki); no BuildIt requirements, durations or rewards found. | Invented (TUNE). | Q |
+
+## Sourced value pass: regions, Train_Shop, deliveries and Mass Transit (buildit-parity-audit-remediation, task 11.1)
+
+Retrieval 2026-11-28. Direct fetches of https://simcity-buildit.fandom.com/wiki/Mass_Transit, https://simcity-buildit.fandom.com/wiki/Trains, https://forums.ea.com/discussions/simcity-buildit-en/new-train-gameplay-train-deliveries/13373572 and https://forums.ea.com/discussions/simcity-buildit-en/trains---faq/13365430 failed with a network error (ECONNRESET), so only search snippets were reached. A snippet cannot be checked against its page and none gives a complete value set for a catalogue entry. No code value was changed, and every row above for `regions.catalogue.ts`, `trains.catalogue.ts`, `massTransit.catalogue.ts` and `railDispatch.ts` keeps its status.
+
+Residual_Gap_List entries for this pass (sources searched, and the information missing):
+
+- **Regions, Regional_Good price** (`REGIONAL_GOOD_PRICE`, all five regions): sources searched were https://simcity-buildit.fandom.com/wiki/Recycled_Fabric, https://simcity-buildit.fandom.com/wiki/Regional_Simoleons and https://simcity-buildit.fandom.com/wiki/Green_Valley. The Recycled_Fabric snippet gives a sale price of 30 Simoleons, which is a Simoleon sale price and not a price in Leaf Simoleons. No page reached states a price of a regional raw item in regional currency, so the 10 stays unsourced.
+- **Regions, buildings, resources and goods**: the existing sourced rows (`OFFICIAL_REGIONS.*`) are unchanged. The `regions.catalogue.ts` `sources` records for `eco_shop`, `car_parts`, `silk_store`, `fish_marketplace`, `tropical_products_store` and `crude_oil` cite pages other than the ones in the `OFFICIAL_REGIONS.*` ledger rows. They were not re-verified in this pass.
+- **Train_Cars** (`TRAIN_CARS.*`, capacity, price, currency, unlock rank; `MAX_CARS_PER_TRAIN`; `TRAIN_SHOP_TRAIN`): sources searched were the Mass Transit and Trains wiki pages, the EA forum "Train Deliveries" and "Trains - FAQ" posts (snippets only) and the per-train wiki pages. Missing: the names, kinds, capacities, prices and currencies of the 11 cars, and the maximum cars per train. One snippet of the forum post says cargo cars unlock at Mass Transit levels 2, 5, 15, 25, 35 and 45. It was not applied: it could not be verified on the page, it maps no capacity or price, and rank 45 conflicts with the Game's `MAX_RANK` of 10, which is itself unsourced. Passenger-car unlock ranks were not found.
+- **Delivery_Tasks** (`DELIVERY.*`): missing are task quantity, reward, experience, timer and rank threshold. The forum snippet says only that requirements scale with Mass Transit rank and unlocked cars.
+- **Rail_Tokens and Train_Pass** (`DELIVERY_AWARDS.railTokens`, `TRAIN_PASS_TIERS`, `RANK_THRESHOLDS`, `MAX_RANK`): missing are Rail_Token amounts, Train_Pass tier thresholds and rewards, and rank thresholds. A snippet of https://simcity-buildit.fandom.com/wiki/Train_Pass_Season_1:_Electric_Train_Season says tiers 1 to 25 take 70,200 points, which describes the passenger-dispatch Train Pass, not the Delivery-based pass modelled here, so it was not applied.
+
+Requirements 4.4 to 4.7 hold with the current values and are covered by existing tests: `lib/game/railDispatch.test.ts` (generated tasks fit three cars of each kind within `MAX_CARS_PER_TRAIN`), `lib/game/trains.test.ts` (insufficient funds and `max_cars` reject with state unchanged), `lib/game/massTransit.test.ts` and `lib/game/trains-idempotency.property.test.ts` (idempotent replay).
+## Sourced value pass: OMEGA, Dr. Vu and Contest (buildit-parity-audit-remediation, task 11.2)
+Retrieval 2026-11-28. The live fandom pages failed with ECONNRESET on retry (https://simcity-buildit.fandom.com/wiki/OMEGA_Zone, `OMEGA_Lab`, `Vu_Tower`, `Contest_of_Mayors`), as did the EA pages. The page text was read from Wayback Machine snapshots of the same URLs (web.archive.org, snapshots from 2024-2026; the snapshots of `OMEGA_Items`, `OMEGA_Research_Center` and `OMEGA_Lab` are 2025-01-26, `OMEGA_Zone` 2026-01-28, `Vu_Tower` 2026-01-31, `Contest_of_Mayors` 2026-03-01, and an earlier 2024 snapshot of each). https://tradenotwarclub.wordpress.com/2020/12/08/vu-tower/ was fetched directly. Search snippets were used only to locate pages. Rows marked sourced cite the original wiki URL.
+Values changed by this pass:
+- `OMEGA_RESEARCH_RECIPES.omega_material_2.durationSeconds`: 14_400 to 10_800 (Research Center processing time, OMEGA II 3 hours).
+- `CONTEST.promotionFraction` (0.2, one fraction for all Leagues) removed. `LEAGUE_PROMOTION_POSITIONS` `[30, 30, 20, 20, 10, 0]`, `LEAGUE_DEMOTION_POSITIONS` `[0, 20, 20, 20, 20, 20]` and `LEAGUE_GROUP_SIZE` `100` replace it, read by `nextLeague` in `lib/game/contest.ts`.
+Values checked and unchanged because they already equal the source: the 18 disasters of `DISASTER_CATALOGUE` (items consumed, zones destroyed, Golden Keys, Vu Points, tower level), `VU_MAX_LEVEL` 18, the 500 Simoleon repair reward, `OMEGA_LAB_PRODUCTION_COST` 7_000, `OMEGA_RESEARCH_SLOTS` 4, `OMEGA_MAX_LEVEL` 6, `CONTEST.leagueCount` 6 (the status changed to sourced). Two sources (the wiki and the reddit-based summary) agree for the Vu catalogue; no conflict was found.
+Residual_Gap_List entries for this pass (sources searched, and the information missing):
+- **OMEGA, Lab durations** (`OMEGA_LAB_DURATION_SECONDS`): `OMEGA_Items` and `OMEGA_Lab` give ranges only (30 minutes to 2 hours, 2 to 5 hours, 5 to 8 hours). The current values lie inside the ranges and stay unsourced.
+- **OMEGA, upgrade levels** (`OMEGA_UPGRADE_LEVELS`): `OMEGA_Zone` gives OMEGA Items per tier as ranges (tier 1: 1-2, 2: 2-3, 4: 3-4, 5: 5-6, 6: 7-8; the tier 3 row is missing) and no Simoleon costs, so no per-level value can be stored exactly (Requirement 5.1).
+- **OMEGA, NeoSimoleon income and population**: `OMEGA_Zone` gives a maximum population of 2,550 and NeoSimoleons per tier 100, 130, 155, 175, 190, 200. The Game's three residence buildings (`omega_pod`, `omega_loft`, `omega_spire`) do not map onto 6 tiers, so these are not applied. They belong to `config.ts`, outside this task.
+- **OMEGA, buildings**: `OMEGA_Lab` and `OMEGA_Research_Center` are 2x2 (the Game uses 3x3) and the Lab is capped at 10 per city with an NeoSimoleon price ladder (2,500 to 40,000). They are `BUILDINGS` entries in `config.ts`, outside the files this task covers, so they stay unsourced rows.
+- **OMEGA, `NEO_STORAGE_CAPACITY`**: the source quantity (+5 OMEGA item storage) is a different quantity from the Game's city Storage_Capacity (500), so it was not applied.
+- **OMEGA, NeoMall, NeoBank, ControlNet, Sky_Bridge, Emergency_Drone values**: no page reached states a capacity, price, range or count for them (`OMEGA_Zone` only says they need ControlNet and Drone services).
+- **Dr. Vu, cooldown, radius, item kinds, Vu_Points to upgrade, caps and weights** (`DISASTER_CATALOGUE.cooldownMs`, `.radius`, `.requiredItems (item kind)`, `VU_UPGRADE_POINTS`, `vu_circuit`/`vu_coil`/`vu_lens` caps and weights): the sources give zones destroyed, three Vu item names (Gloves, Batteries, Remotes) without the per-disaster kind, and Simoleon upgrade costs, with no cooldown, radius in tiles, Vu_Points threshold, cap or drop weight. Medium repair quantity (6) is not published (Easy 2 and Hard 12 are).
+- **Dr. Vu, Simoleon upgrade cost**: `Vu_Tower` lists the cost to reach levels 2 to 18 as 20,000, 25,000, 30,000, 40,000, 50,000, 60,000, 80,000, 100,000, 120,000, 140,000, 160,000, 180,000, 200,000, 220,000, 240,000, 260,000, 280,000 Simoleons. The Game upgrades with Vu_Points only and has no Simoleon upgrade cost, so adding it would be a mechanic change and it was not applied.
+- **Contest, assignment structure** (`STANDARD_ASSIGNMENTS`, `ASSIGNMENT_SLOTS`, `CONTEST.assignmentsPerWeek`, `STANDARD_CHOICES_PER_SLOT`, `FESTIVAL_CHOICES_PER_SLOT`, `STANDARD_REROLLS_PER_WEEK`, `FESTIVAL_REROLL_MULTIPLIER`): the 2026 `Contest_of_Mayors` page describes 3 Daily Assignments (dispatch 5 trains, earn 10,000 Simoleons, upgrade 2 residential buildings), 15 Weekly Milestone Assignments of which 10 can be completed, and 75 Bonus Assignments activated with 10 to 40 Golden Tickets. That is a different structure from the Game's choose-one-of-N slots. The 2024 snapshot describes a different structure again (30 to 60 tasks by League, 5 day contest), so the two versions of the source conflict. The current values stay.
+- **Contest, assignment points and durations**: the wiki gives plumbob ranges of 560 to 5,040 and Mayor's Pass points of 895 to 2,905 per assignment. The Game's Contest points 10 to 15 are a different scale and are not replaced. The Pass points were scaled 2,000 times to 30,000 to 50,000 by task 15.1 to fit the sourced 48 thresholds; they stay unsourced.
+- **Contest, reroll** (`REROLL_COST_SIMOLEONS`): the wiki says a Milestone Assignment can be replaced for 5 SimCash. The Game charges 500 Simoleons per Reroll of a choice, in the server, ledger and tests. The two mechanisms are not the same, so the value stays.
+- **Contest, weekly caps** (`WEEKLY_CONTEST_POINT_CAP`, `CONTEST.weeklyPassPointCap`): the wiki says plumbob points have no cap and Mayor's Pass points have a weekly cap by League with no values stated. An EA forum snippet says the cap was raised without a number. Both stay.
+- **Contest, League rewards** (`LEAGUE_REWARD_TABLE`): the wiki gives prizes per League and position as Simoleons, keys, SimCash and Speed-Up Tokens, not a single number. The Game's table of 100 to 600 stays.
+- **Contest, week length**: the 2026 page says a contest lasts 7 days and the 2024 page says 5 days with a 2 day break. The Game keeps 7 days; the existing `ASSIGNMENT_CATALOGUE#groupAndLength` row is unchanged.
+## Sourced value pass: Mayor's Pass, Festival of Lights and VIP (buildit-parity-audit-remediation, task 11.3)
+Retrieval 2026-11-28. The live fandom pages failed with ECONNRESET, as did https://www.ea.com/games/simcity/simcity-buildit/news/festival-of-lights and https://www.ea.com/games/simcity/simcity-buildit/news/mayors-vip-club. `Mayor's_Pass`, `Seasonal_Currency` and `Mayor's_Pass_Season_56:_Vibrant_Chicago` were read from Wayback Machine snapshots of the same URLs. The Wayback Machine holds no snapshot of the two EA pages, of any Festival of Lights wiki page or of any VIP wiki page (availability API and fetch returned nothing), so those were reached only as search snippets. Rows marked sourced cite the original URL.
+Values changed by this pass:
+- `MAYORS_PASS.premiumPlusStorageBoost.amount`: 100 to 40 (the `Mayor's_Pass` page: Premium+ gives a 40 temporary storage boost for the season). Saves keep their current `tempStorage` until it expires (at most 7 days), so no migration is needed.
+Values checked and unchanged:
+- `FESTIVAL_TOKEN_EXPIRY` (`keepFraction: 0`) still agrees with `Seasonal_Currency` (seasonal currency expires when its season ends). The expiry, token-balance and insufficient-token rules are covered by `lib/game/festival.test.ts`, `festival-expiry.property.test.ts` and `festival-upgrade.property.test.ts`.
+Residual_Gap_List entries for this pass (sources searched, and the information missing):
+- **Mayor's Pass, tier count and thresholds** (`MAYORS_PASS.tiers`, `MAYORS_PASS_THRESHOLDS`): `Mayor's_Pass` states 48 tiers since Season 34 (85 in Seasons 1 and 2, 42 in 3 to 20, 52 in 21 to 33). The Season 56 page lists 48 per-tier points: tier 1 5,000; tiers 2 to 15 8,920 each; 16 to 27 16,250; 28 to 35 28,500; 36 to 38 32,330; 39 to 48 15,000; 649,870 cumulative for tier 38 and 799,870 for tier 48. Applied by task 15.1 (decision: use the sourced thresholds and scale the unsourced inputs). They are one season's table (the page says a new tier point set began in Season 56), and the Game earned Pass points from assignments worth 15 to 25 with a weekly cap of 500, so tier 1 was unreachable. Task 15.1 scaled the unsourced assignment Pass points and both weekly caps by 2,000 (`passPoints` 30,000 to 50,000, `PASS_WEEKLY_POINT_CAP` and `CONTEST.weeklyPassPointCap` 1,000,000), each still unsourced. Rewards for tiers 31 to 48 are unsourced placeholders. Saved progress is migrated by task 15.2.
+- **Mayor's Pass, rewards** (`MAYORS_PASS_REWARDS`): published rewards are season-themed (Popsicles, Snowflake Coins, Golden Tickets, SimCash, a building per season) and do not map to the Game's reward kinds. Free and Premium have 38 reward tiers and Premium+ has 10 more (tiers 39 to 48).
+- **Mayor's Pass, prices** (`MAYORS_PASS.price`): Premium costs 4.99 USD and Premium+ 8.99 USD. The Game sells them for City_Cash in a simulated store, so real prices do not apply.
+- **Mayor's Pass, Premium+ tier advance**: the pages say Premium+ advances 5 tiers on purchase. The Game does not implement this and it has no ledger row. It is not a value change.
+- **Mayor's Pass, calendar and length** (`SEASON_CALENDAR`, `PASS_WEEK_MS`): current seasons last 4 weeks (Season 34 onward) and the wiki lists real dates up to Season 63 (2026-01-07 to 2026-01-28). The Game's windows (`season_2026_11` lasts 6 weeks) are placeholders for dates after the wiki list, and no source gives later dates, so they stay.
+- **Mayor's Pass, weekly cap** (`PASS_WEEKLY_POINT_CAP`, `CONTEST.weeklyPassPointCap`): the cap depends on the League. The Season 56 page shows the values only in images.
+- **Mayor's Pass, saved points** (task 15.2): points saved in the old unit (`mayors_pass_progress`, `contest_weekly_pass_points`) are rescaled 2,000 times by `migrations/0127_pass_point_scale.sql`, never below the threshold of the tier already reached. Claims are untouched. Details in `docs/parity-changes.md`, "Task 15.2".
+- **Mayor's Pass, storage boost duration** (`MAYORS_PASS.premiumPlusStorageBoost.durationMs`): the wiki says the boost lasts for the season, which differs from the fixed 7 days. Season windows are unsourced, so the value stays.
+- **Festival of Lights, all values** (`FESTIVAL_SEASON` end, `FESTIVAL_UPGRADES`, `FESTIVAL_REWARD_TIERS`, `FESTIVAL_SEASONAL_BUILDINGS`, `FESTIVAL_MAX_LEVEL`, `FESTIVAL_ASSIGNMENT_TOKENS`): sources searched were the two EA pages above, `Festival_of_Lights`, `Festival_of_Light`, `Festival_of_Lights_Offer` and `Serenity_Shore` on the wiki, and `Seasonal_Currency`. The EA snippets say that Festival of Lights brings new buildings, that Serenity Shore gets an upgrade with floating lanterns, and that a booster is easier to buy in shops. No page that could be read states a season start or end date, a token amount, an upgrade cost or a reward tier. The wiki pages named `Festival_of_Light(s)` describe the earlier Diwali offer, not the November 2026 season. All rows stay unsourced.
+- **VIP Club, tiers, per-purchase points, conversion divisor** (`VIP_MONTHLY_TIERS`, `VIP_PURCHASE_POINTS`, `VIP_PERMANENT_CONVERSION_DIVISOR`): sources searched were the EA page `mayors-vip-club` (snippet: each eligible Webstore offer displays its VIP points, which are added to the Webstore balance) and the wiki (no VIP page exists in the Wayback Machine or the search index). No tier, point value or conversion rule is published in anything reached, so all three rows stay unsourced.
+## Sourced value pass: Meteorology, Hot Spots, Architect, City Wars and Port (buildit-parity-audit-remediation, task 11.4)
+Retrieval 2026-11-28. The live fandom pages failed with ECONNRESET. `Hot_Spots`, `Cargo_Ship_Dock` and `Club_Wars` were read from Wayback Machine snapshots of the same URLs (a 2025 capture, fetched through `web.archive.org/web/2025/<url>`). Rows marked sourced cite the original URL. The wiki has no page named `Meteorology_Center`, `Meteorology`, `Architect`, `Architect's_Shop` or `The_Architect's_Shop` (the archive returned a not-found page), and the EA page https://www.ea.com/games/simcity/simcity-buildit/news/metorology-center has no snapshot, so those were reached only as search snippets.
+Values changed by this pass:
+- `HOT_SPOT_UPGRADE_COST_BY_LEVEL`: `[50, 120, 240, 420, 700, 1100, 1700, 2500, 3600]` to `[2300, 3400, 5000, 7400, 11000, 16500, 24500, 36600, 54600]`. The `Hot_Spots` page lists Regional Simoleons per level for a "2x2 Hot Spot" (1,500, 2,300, 3,400, 5,000, 7,400, 11,000, 16,500, 24,500, 36,600, 54,600 for levels 1 to 10). Level 1 is the purchase price, so the cost to go from level n to n + 1 is the level n + 1 entry. Every Game Hot_Spot is 2x2 (`lib/game/config.ts`). The unit is the same (Regional Simoleons).
+- `PORT.shipDurationMs`: 4 h to 18 h. `Cargo_Ship_Dock`: the ship that arrives stays for 18 hours.
+- `PORT.arrivalWaitMs`: 1 h to 6 h. `Cargo_Ship_Dock`: a new ship arrives 6 hours later (also after "Request New Ship").
+- `PORT.skipBaseCost`, `PORT.skipCostPerHour`: 1 and 1 to 10 and 0. `Cargo_Ship_Dock`: speeding up the next ship costs 10 SimCash, and the cost does not change with the time left. The Game's City_Cash is the SimCash equivalent.
+Residual_Gap_List entries for this pass (sources searched, and the information missing):
+- **Hot Spots, boost per level** (`HOT_SPOT_BONUS_BY_LEVEL`): the page gives Boost 15%, 20%, 25%, 30%, 35%, 40%, 50%, 60%, 70%, 80% and Area 12x12 to 26x26 for levels 1 to 10, with Epic Points 1 to 5. The Game stores a multiplier on each building's own `bonusValue` (level 1 is 1), and those base values are unsourced, so a percentage of an area effect is a different scale. Not applied. A plan would need the Game's Hot_Spot effect model to be re-expressed as an area boost first.
+- **Hot Spots, upgrade population goals** (not modelled): the page lists regional population needed per level and specialization (Education 1,000 to 280,000; Transportation 1,500 to 440,000; Entertainment 3,000 to 860,000; Gambling 3,500 to 1,000,000). The Game has no per-region population, so the row `Hot_Spot per-level population goal` stays unsourced and unimplemented.
+- **Hot Spots, other facts**: the 2x3 cost table (1,200 at level 1 to 43,700 at level 10) does not apply to the 2x2 Game buildings. The Game's five original Hot_Spots do not match the wiki's four per region (Green Valley has two Transportation and no Gambling), so `HOT_SPOT_NATIVE_REGIONS` stays unsourced.
+- **Meteorology** (`TIME_SETTING_STEP`, `TIME_SETTING_MAX`, `PRESET_HOURS`, `HOUR_ANCHORS`, `lightingAtHour` night lights): the EA news post says the Meteorology Center offers sunrise, high noon, sunset and midnight presets, finer time adjustment and a pause of the day-night cycle (snippet only). No page states preset hours, a step or a maximum, so every row stays unsourced and `lib/game/lighting.ts` is unchanged.
+- **Architect** (`ARCHITECT_SLOT_COUNT`, `ARCHITECT_ROTATION_MS`, `ARCHITECT_POOL`): no wiki page for an Architect's Shop exists in the Wayback Machine, and searches returned only unrelated results. An EA forum post says the architect gives new building plans 30 minutes after a refresh, which is a different mechanic (building upgrade plans), so it was not applied. All rows stay unsourced and `architect.catalogue.ts` is unchanged.
+- **City Wars, phase lengths** (`CITY_WARS_CONFIG.roundDurationMs`): `Club_Wars` states a 12 h preparation phase, a 36 h attack phase and a 12 h cooldown. The earlier EA FAQ snippets recorded in the City Wars audit section give a 46 h cool-down, so the sources conflict on the cooldown. The Game has one scoring window and no phases, so the 24 h value is kept as an intentional deviation.
+- **City Wars, other values** (`minMembers`, `ATTACK_ACTIONS.*`, `defenceReductionPercent`, `maxBuildingDamage`, rewards): `Club_Wars` states at least 10 members per Club, 24 Disaster Cards each costing War Items and energy, a shield after 10 to 15 damage depending on the arena, a 1 h knock-down timer, 7 arenas (earlier snippets said 6) and rewards of Platinum Keys, SimCash and War Simoleons per arena. The Game's `minMembers` 2 exists so a small server can match Clubs, its Actions are paid in Simoleons or City_Cash with no energy or War Items, and its shield is a points reduction. None of these map to a Game value without a new War Items, energy and arena model, so they stay unsourced.
+- **Port, crates and rewards** (`minCrates`, `maxCrates`, `baseMaxQty`, `levelsPerQty`, `maxQtyCap`, `rewardMultiplier`, `bonusFraction`, `itemPool`): the page states 3 slots of 1 to 4 commercial items and a small Simoleon reward, and does not say whether 1 to 4 is the item types or the quantity per slot. The Game generates 6 to 12 crates scaled by level, so no value is replaced.
+
+## Visual_Baseline thresholds (buildit-parity-audit-remediation 12.1)
+
+| Scene | Baseline path stem (`e2e/visual-fullcity.spec.ts-snapshots/`, suffixed `-desktop-darwin.png` / `-mobile-darwin.png`) | Threshold (max differing pixels) | Source |
+|---|---|---|---|
+| Airport panel | `fullcity-airport` | 2% (`PANEL_THRESHOLD_PERCENT`) | unsourced, chosen for anti-aliasing and font rasterization variance |
+| Epic Project cards | `fullcity-epic-epic-landmark-a`, `fullcity-epic-epic-landmark-b` | 2% | unsourced, same reason |
+| Maxis Manor panel | `fullcity-manor` | 2% | unsourced, same reason |
+
+## Ledger totals and Maxis Manor description (buildit-parity-audit-remediation, task 12.2)
+
+Totals, counting every ledger row whose Status cell (third column) is `sourced` or `unsourced` (retrieved 2026-11-28): before this feature (commit `0186f9b`) 37 `sourced` and 199 `unsourced`; after it 56 `sourced` and 1,004 `unsourced`. The after figure includes 799 per-building base catalogue rows (3 `sourced`, 796 `unsourced`). Excluding those, 53 `sourced` and 208 `unsourced`. The status table in `docs/parity-audit.md` repeats these counts.
+
+Maxis Manor (Requirement 17.1, 17.2): a utility building that gives fire, police and health coverage. It is one of the four year-round buildings in each of the Police, Fire and Health tabs (https://simcity-buildit.fandom.com/wiki/Police, https://simcity-buildit.fandom.com/wiki/Fire, https://simcity-buildit.fandom.com/wiki/Health). The range (22x22), footprint (2x2), SimCash costs (1,000, 2,000, 4,000 and 8,000 for the first four), maximum count (7) and unlock (level 22 with the Vu Tower built) come from one community page, https://simcitybuildit.wiki.fc2.com/wiki/Maxis%E9%82%B8, so every Maxis Manor row above is `unsourced`.
+
+Visual areas (Requirement 18.5): the Airport panel, each Epic Project (`epic_landmark_a`, `epic_landmark_b`) and the Maxis Manor panel are `demonstrated`, with baselines under `e2e/visual-fullcity.spec.ts-snapshots/` (see "Visual_Baseline thresholds" above). The city-fixture angles are `not_demonstrated`: no baseline is committed.

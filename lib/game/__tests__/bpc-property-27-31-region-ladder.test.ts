@@ -1,14 +1,19 @@
 // Task 11.3: region ladder properties (Requirements 10.2, 10.3, 10.4, 10.6, 10.10, 10.11, 10.12, 10.13)
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { FIRST_REGION_CAPITAL_LEVEL, THEMED_REGIONS } from "../config"
+import { FIRST_REGION_CAPITAL_LEVEL } from "../config"
+import { OFFICIAL_REGIONS } from "../regions.catalogue"
 import { settle, storageCapacity, storageUsed } from "../engine"
 import { checkSatelliteCreation, createSatelliteCity, regionUnlockStatus, transferItems } from "../satellite"
 import { BASE_TIME, arbCityAt, arbStorableId, arbStorableStock, freshCity } from "../test-utils"
 import type { InventoryKey } from "../types"
 
-const themeIds = THEMED_REGIONS.map((t) => t.id)
-const regionById = (id: string) => THEMED_REGIONS.find((r) => r.id === id)!
+const themeIds = OFFICIAL_REGIONS.map((t) => t.id)
+const regionById = (id: string) => OFFICIAL_REGIONS.find((r) => r.id === id)!
+const milestone = (id: string) => {
+  const gate = regionById(id).gate
+  return gate.kind === "population" ? gate.threshold : gate.level
+}
 const arbTheme = fc.constantFrom(...themeIds)
 const arbLevel = fc.integer({ min: 0, max: 100 })
 const arbPop = fc.integer({ min: 0, max: 5_000_000 })
@@ -37,15 +42,15 @@ describe("Region ladder properties", () => {
     // **Validates: Requirements 10.3, 10.4, 10.6**
     fc.assert(
       fc.property(arbTheme, arbLevel, arbPop, (themeId, capitalLevel, totalPopulation) => {
-        const isFirst = themeId === "forest"
+        const isFirst = themeId === "green_valley"
         const res = checkSatelliteCreation({ capitalLevel, totalPopulation, existingThemes: [], themeId })
-        const expected = isFirst ? capitalLevel >= FIRST_REGION_CAPITAL_LEVEL : totalPopulation >= regionById(themeId).populationMilestone
+        const expected = isFirst ? capitalLevel >= FIRST_REGION_CAPITAL_LEVEL : totalPopulation >= milestone(themeId)
         expect(res.ok).toBe(expected)
         if (!res.ok) {
           expect(res).toMatchObject({ error: "region_locked" })
           if (res.error === "region_locked") {
             expect(res.unlock.condition).toBe(isFirst ? "capital_level" : "total_population")
-            expect(res.unlock.required).toBe(isFirst ? FIRST_REGION_CAPITAL_LEVEL : regionById(themeId).populationMilestone)
+            expect(res.unlock.required).toBe(isFirst ? FIRST_REGION_CAPITAL_LEVEL : milestone(themeId))
             expect(res.unlock.progress).toBe(isFirst ? capitalLevel : totalPopulation)
           }
         }

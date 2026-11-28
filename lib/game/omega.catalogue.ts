@@ -2,7 +2,7 @@
 // OMEGA_Lab and OMEGA_Research_Center production data.
 //
 // Sourced: the 7,000 Simoleon Lab production cost, the 30 minute to 8 hour Lab range,
-// the 4 Research Center slots and the 6 tiers. Everything else is an unsourced placeholder;
+// the 4 Research Center slots, the 1 h / 3 h / 8 h Research Center processing times and the 6 tiers. Everything else is an unsourced placeholder;
 // see docs/parity-sources.md ("OMEGA catalogue").
 
 /** OMEGA residential building ids (the main-city OMEGA line). */
@@ -65,10 +65,14 @@ export const OMEGA_LAB_DURATION_SECONDS: Readonly<Record<string, number>> = {
   omega_material_3: 28_800,
 }
 
-/** Research Center: component consumed -> research item produced, with duration in seconds. */
+/**
+ * Research Center: component consumed -> research item produced, with duration in seconds.
+ * Durations are sourced: OMEGA I 1 hour, OMEGA II 3 hours, OMEGA III 8 hours
+ * (https://simcity-buildit.fandom.com/wiki/OMEGA_Items and .../OMEGA_Research_Center). The output ids are unsourced.
+ */
 export const OMEGA_RESEARCH_RECIPES: Readonly<Record<string, { outputId: string; durationSeconds: number }>> = {
   omega_material_1: { outputId: "omega_item_1", durationSeconds: 3_600 },
-  omega_material_2: { outputId: "omega_item_2", durationSeconds: 14_400 },
+  omega_material_2: { outputId: "omega_item_2", durationSeconds: 10_800 },
   omega_material_3: { outputId: "omega_item_3", durationSeconds: 28_800 },
 }
 

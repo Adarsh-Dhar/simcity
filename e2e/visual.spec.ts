@@ -3,7 +3,8 @@ import { test, expect } from "./fixtures"
 import { api } from "./helpers"
 import { openScreen, waitForGame } from "./layout-helpers"
 import { withE2eDb, e2eDatabaseUrl } from "./db"
-import { THEMED_REGIONS } from "../lib/game/config"
+import { ALL_REGION_DEFS } from "../lib/game/config"
+import { OFFICIAL_REGIONS, RETIRED_REGION_MAP } from "../lib/game/regions.catalogue"
 
 // Visual regression baselines (gap-closure Req 16.2-16.5): one fixed scene per Themed_Region and
 // one night scene of the Capital City. Baselines live in e2e/visual.spec.ts-snapshots/ per project
@@ -52,8 +53,10 @@ test.describe("Visual baselines", () => {
     test.skip(!e2eDatabaseUrl(), NEEDS_DB)
   })
 
-  for (const region of THEMED_REGIONS) {
-    test(`region scene: ${region.id}`, async ({ accounts }) => {
+  for (const region of ALL_REGION_DEFS.filter((d) => OFFICIAL_REGIONS.some((o) => o.id === d.id))) {
+    // Baseline files keep the previous region id, so the captured images stay valid.
+    const baseline = Object.entries(RETIRED_REGION_MAP).find(([, v]) => v === region.id)?.[0] ?? region.id
+    test(`region scene: ${baseline}`, async ({ accounts }) => {
       const { page, account } = accounts.a
       await page.clock.install({ time: FROZEN_TIME })
       await seedFixedCapital(account.username)
@@ -66,7 +69,7 @@ test.describe("Visual baselines", () => {
       const preview = page.getByLabel("City preview")
       await expect(preview.locator("canvas")).toBeVisible()
       await page.clock.runFor(2000)
-      await expect(preview).toHaveScreenshot(`region-${region.id}.png`, SHOT)
+      await expect(preview).toHaveScreenshot(`region-${baseline}.png`, SHOT)
     })
   }
 

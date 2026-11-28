@@ -1,5 +1,5 @@
 ---
-last updated: 2026-11-27
+last updated: 2026-11-28
 ---
 # Source audit report
 
@@ -34,7 +34,7 @@ Area letters are assigned by this report, in the order of the mechanics requirem
   - The official region names are Green Valley, Cactus Canyon, Limestone Cliffs, Frosty Fjords and Sunny Isles (https://simcity-buildit.fandom.com/wiki/Regions). The custom names are not official.
   - Each region's buildings, resources and goods are not yet sourced (see the unsourced list).
 - **After:** `lib/game/regions.catalogue.ts` defines the five Official_Regions (Green Valley, Cactus Canyon, Limestone Cliffs, Frosty Fjords, Sunny Isles) with Capital level 25 and population 15,000 / 250,000 / 1,000,000 / 10,000,000 as `sourced` rows, plus Regional_Good purchase and a region migration (`lib/game/regions-migration.property.test.ts`, `regions-purchase.property.test.ts`).
-- **Open items:** (1) The region ladder still reads legacy `THEMED_REGIONS` in `lib/game/config.ts` (used by `lib/game/satellite.ts`, `lib/server/satellite.ts` and the Hot_Spot comments); the Official_Regions catalogue and the ladder are not yet one source. (2) The regional good price and region buildings, resources and goods are unsourced.
+- **Open items:** (1) Closed in `buildit-parity-audit-remediation` task 10.1: the ladder reads the Official_Regions catalogue and `THEMED_REGIONS` is removed. (2) The regional good price and region buildings, resources and goods are unsourced.
 
 ## B. Train Shop and Train_Cars
 
@@ -71,7 +71,7 @@ Area letters are assigned by this report, in the order of the mechanics requirem
 - **Before:** `courier_drone` is a generic drone building. There are no Emergency_Drones and no Sky_Bridge.
 - **Findings:** Qualifying level, maximum span, cost and refund for Sky Bridges, and drone response durations, have no source yet.
 - **After:** `lib/game/omegaServices.ts` implements Sky_Bridges (build, refund, demolition) and Emergency_Drone dispatch (`omega-skybridge-demolish.property.test.ts`, `omega-drones.property.test.ts`).
-- **Open items:** (1) `dispatchDroneIfAvailable` has no caller outside tests. No fire, crime or health event hook calls it, so drones are never dispatched in play. (2) Sky_Bridge level, span, cost, refund and drone response values are `unsourced`.
+- **Open items:** (1) Closed in `buildit-parity-audit-remediation` tasks 2.1 and 2.2: `settle()` raises Service_Events and calls `dispatchDroneIfAvailable` through `lib/game/serviceEvents.ts` (one production call site). (2) Sky_Bridge level, span, cost, refund and drone response values are `unsourced`.
 
 ## G. Dr. Vu Tower and disasters
 
@@ -89,18 +89,18 @@ Area letters are assigned by this report, in the order of the mechanics requirem
 - **Before:** `CONTEST` has `assignmentsPerWeek` 5, `weeklyPassPointCap` 500, `leagueCount` 6, `promotionFraction` 0.2. `lib/game/contest.ts` has five fixed `ASSIGNMENT_TEMPLATES`.
 - **Findings:** All four values are invented. The five fixed assignments, with no choice and no reroll, are superseded (see Change_Log, "Contest").
 - **After:** `lib/game/contest.catalogue.ts` and `contest.ts` provide the assignment catalogue with choice and reroll counts, the weekly cap, League ranking and Festival slots (`contest-*.property.test.ts`). `lib/server/contest.ts` handles week rollover and reward claims.
-- **Open items:** (1) Pick and reroll are not server-persisted. `components/contest-panel.tsx` keeps the picked choice, its timer and the reroll count in `localStorage` per week and League, because no pick or reroll endpoint exists. They are lost on another device and cannot be validated by the server. (2) Every assignment, count, cap and league value is `unsourced`.
+- **Open items:** (1) Closed in `buildit-parity-audit-remediation` tasks 4.1 to 4.4: pick and reroll are stored on the server (`contest_slots`, `app/api/contest/pick`, `app/api/contest/reroll`). (2) Every assignment, count, cap and league value is `unsourced`.
 
 ## I. Mayor's Pass
 
 - **Before:** `MAYORS_PASS` has a fixed 30 day season (`seasonMs`), 30 tiers, premium and premium+ prices of 100 and 250 City Cash and a Premium+ storage boost of 100 for 7 days. `MAYORS_PASS_THRESHOLDS` (100 to 11,700) and `MAYORS_PASS_REWARDS` are literal tables of invented values.
 - **Findings:**
   - Real season lengths vary: seasons 3 to 29 lasted 6 weeks, seasons 34 to 62 lasted 4 weeks, and seasons since 67 last 4 weeks (https://simcity-buildit.fandom.com/wiki/Mayor's_Pass). A fixed 30 day epoch matches none of these.
-  - Season 27 had 52 tiers (https://simcity-buildit.fandom.com/wiki/Mayors_Pass_Season_27:_European_Classics). The Game has 30.
+  - Season 27 had 52 tiers (https://simcity-buildit.fandom.com/wiki/Mayors_Pass_Season_27:_European_Classics). The Game had 30 and now has 48 (task 15.1).
   - Season dates are published per season, for example Season 64 from 2026-01-28 to 2026-02-18 (https://simcity-buildit.fandom.com/wiki/Mayor%E2%80%99s_Pass_Season_64:_Cyberpunk). The Mayor's Pass rewrite builds `SEASON_CALENDAR` from these.
-  - Pass thresholds and rewards have no published per-tier source found.
+  - The 48 per-tier thresholds are published for Season 56 (https://simcity-buildit.fandom.com/wiki/Mayor%E2%80%99s_Pass_Season_56:_Vibrant_Chicago). Per-tier rewards have no Game-compatible source (they are season-themed).
 - **After:** `lib/game/mayorsPass.catalogue.ts` defines `SEASON_CALENDAR` from published season dates in place of the fixed 30 day epoch, with Premium+ purchase and the storage boost (`pass-*.property.test.ts`). Claims after a season ends and an undefined season are handled.
-- **Open items:** Thresholds, per-tier rewards, the weekly point cap, prices and the Premium+ boost are `unsourced`. The 30-tier table is not the published tier count.
+- **Open items:** Per-tier rewards (tiers 31 to 48 are placeholders added by task 15.1), the weekly point caps (scaled 2,000 times to 1,000,000 by task 15.1), assignment Pass points (30,000 to 50,000 after the same scaling), prices and the Premium+ boost duration are `unsourced`. The tier count (48) and the 48 thresholds are `sourced` since task 15.1; the Premium+ boost amount is `sourced` (40, task 11.3). Saved progress is migrated by `migrations/0127_pass_point_scale.sql` (task 15.2): points are scaled 2,000 times and never below the threshold of the tier already reached; claims are untouched.
 
 ## J. Festival of Lights
 
@@ -254,8 +254,6 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 
 - `CONTEST.assignmentsPerWeek`
 - `CONTEST.weeklyPassPointCap`
-- `CONTEST.leagueCount`
-- `CONTEST.promotionFraction`
 - `STANDARD_ASSIGNMENTS`
 - `FESTIVAL_ASSIGNMENTS`
 - `FESTIVAL_ASSIGNMENT_TOKENS`
@@ -265,6 +263,7 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 - `STANDARD_CHOICES_PER_SLOT`
 - `FESTIVAL_CHOICES_PER_SLOT`
 - `STANDARD_REROLLS_PER_WEEK`
+- `REROLL_COST_SIMOLEONS`
 - `FESTIVAL_REROLL_MULTIPLIER`
 - `WEEKLY_CONTEST_POINT_CAP`
 - `LEAGUE_REWARD_TABLE`
@@ -277,10 +276,8 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 - `PASS_WEEK_MS`
 
 - `MAYORS_PASS.seasonMs` (contradicted by source)
-- `MAYORS_PASS.tiers` (contradicted by source for season 27)
 - `MAYORS_PASS.price`
-- `MAYORS_PASS.premiumPlusStorageBoost`
-- `MAYORS_PASS_THRESHOLDS`
+- `MAYORS_PASS.premiumPlusStorageBoost` (`durationMs` only; `amount` became sourced in task 11.3)
 - `MAYORS_PASS_REWARDS`
 
 ### J. Festival of Lights
@@ -307,6 +304,7 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 
 - Meteorology Center building values and forecast tuning
 - `TIME_SETTING_STEP`
+- `TIME_SETTING_MAX`
 - `CAPITAL_REGION_ID`
 - `PRESET_HOURS`
 - `HOUR_ANCHORS`
@@ -314,13 +312,10 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 
 ### M. Hot Spots, Architect_Shop, City Wars and Port
 - `HOT_SPOT_NATIVE_REGIONS`
-- `HOT_SPOT_UPGRADE_COST_BY_LEVEL`
 - `HOT_SPOT_BONUS_BY_LEVEL`
 - `Hot_Spot per-level population goal`
 - `PORT.minCrates, PORT.maxCrates`
-- `PORT.shipDurationMs, PORT.arrivalWaitMs`
 - `PORT.rewardMultiplier, bonusFraction`
-- `PORT.skipBaseCost, skipCostPerHour`
 - `Crate item and quantity choice (itemPool, generateCargoShip)`
 
 - `HOT_SPOT_UPGRADE_COSTS#perLevel`
@@ -332,11 +327,8 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 - `ARCHITECT_ROTATION_MS`
 - `ARCHITECT_POOL`
 - `PORT.minCrates and PORT.maxCrates`
-- `PORT.shipDurationMs`
-- `PORT.arrivalWaitMs`
 - `PORT.baseMaxQty, levelsPerQty, maxQtyCap`
 - `PORT.rewardMultiplier and bonusFraction`
-- `PORT.skipBaseCost and skipCostPerHour`
 - `CITY_WARS_CONFIG.roundDurationMs`
 - `CITY_WARS_CONFIG.*`
 - `ATTACK_ACTIONS.*`
@@ -350,13 +342,13 @@ These rows have no area letter in `docs/parity-sources.md` or use area N (visual
 - `STREETCARS`
 - `TRAFFIC.assignmentChunks`
 - `BUILD_MARGIN`, `PEOPLE_PER_HOUSEHOLD`, `DAY_MS`, `HOUR_MS`, `OFFLINE_LIMIT_SECONDS`, `PLOT_SIZE`, `UTILITY_ABANDONMENT_DELAY_SECONDS`, `BULLDOZE_REFUND_FRACTION`, `EVENT_EPOCH_MS`, `CITY_SCHEMA_VERSION`, `MAX_RECIPE_CHAIN` (engine and unit constants of `config.ts`)
-- Base building catalogue groups: `road (5)`, `housing (8)`, `resource (4)`, `industry (21)`, `commercial (35)`, `utility (12)`, `service (25)`, `storage (2)`, `park (80)`
+- Base building catalogue: 796 unsourced per-building attribute rows (192 buildings; cost, build time, footprint, unlock level, capacity), listed one per building and attribute in `docs/parity-sources.md` "Base building catalogue"
 - Residential upgrade requirement, service coverage rule, specialization bonus and the level progression table (Requirements 17.4, 17.5)
 - Area N: `REFERENCE_ANGLES[top-down].thresholdPercent`, `REFERENCE_ANGLES[isometric].thresholdPercent`, `REFERENCE_ANGLES[street-level].thresholdPercent`, `REFERENCE_ANGLES[skyline].thresholdPercent`, `PERFORMANCE_BUDGET`
 
 ## Omitted systems (Requirement 18)
 
-Each subsection covers one Omitted_System. All five are absent from the Game today. A search of `app/`, `components/`, `hooks/` and `lib/` (task 12.2, 2026-11-27) finds no Airport, cargo plane, city destination, Epic Project or Maxis Manor code. The only matches are the word "destination" as a parameter name in `lib/game/satellite.ts` and `lib/game/traffic.ts`, and `app/api/visits/[cityId]`, which visits a friend's city and is not a city destination.
+Each subsection covers one Omitted_System. This section is the audit as of 2026-11-27, kept for the record. `buildit-parity-audit-remediation` later implemented the Airport and cargo planes, Epic Projects and Maxis Manor (see the status table above); each "Decision: defer" below is superseded. City destinations stay excluded. At 2026-11-27 a search of `app/`, `components/`, `hooks/` and `lib/` found no Airport, cargo plane, city destination, Epic Project or Maxis Manor code. The only matches are the word "destination" as a parameter name in `lib/game/satellite.ts` and `lib/game/traffic.ts`, and `app/api/visits/[cityId]`, which visits a friend's city and is not a city destination.
 
 ### Airport
 
@@ -393,37 +385,281 @@ Each subsection covers one Omitted_System. All five are absent from the Game tod
 - **Reason:** The values come from a single community wiki and are not cross-checked. The count limit tied to satellite cities and the occasional Boo item sales are not modelled.
 - **Open item:** Missing sources: a second source for the costs, range and unlock condition, and the satellite city rule for units 5 to 7. Missing dependency: the Vu Tower unlock (done in task 5.1) and the satellite unlock count.
 
-## Base catalogue diff (Requirement 17)
+## Base catalogue diff (Requirement 17, Requirement 14.5)
 
-Each entry has exactly one status. This diff is at the grouped level, because no per-building original table was retrieved (see `docs/parity-sources.md`, "Base building catalogue"). `changed` entries name the differing fields as the fields recorded as Unsourced_Value, because the Game values could not be checked against a source.
+One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 192 buildings, 1 `changed`, 0 `matched`, 191 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (796 in total: 192 footprint, 191 each for cost, build time and unlock level, and 31 capacity); the existing catalogue value is kept for each.
+
+| Building | Category | Status | Sourced attributes | Changed fields |
+| --- | --- | --- | --- | --- |
+| `dirt_road` | road | not_sourced | 0/4 | none |
+| `street` | road | not_sourced | 0/4 | none |
+| `roundabout` | road | not_sourced | 0/4 | none |
+| `avenue` | road | not_sourced | 0/4 | none |
+| `highway` | road | not_sourced | 0/4 | none |
+| `cottage` | housing | not_sourced | 0/5 | none |
+| `small_house` | housing | not_sourced | 0/5 | none |
+| `townhouse` | housing | not_sourced | 0/5 | none |
+| `apartment_block` | housing | not_sourced | 0/5 | none |
+| `highrise` | housing | not_sourced | 0/5 | none |
+| `farm` | resource | not_sourced | 0/4 | none |
+| `forestry_camp` | resource | not_sourced | 0/4 | none |
+| `quarry` | resource | not_sourced | 0/4 | none |
+| `iron_mine` | resource | not_sourced | 0/4 | none |
+| `metal_factory` | industry | not_sourced | 0/4 | none |
+| `wood_factory` | industry | not_sourced | 0/4 | none |
+| `plastic_factory` | industry | not_sourced | 0/4 | none |
+| `seed_factory` | industry | not_sourced | 0/4 | none |
+| `mineral_factory` | industry | not_sourced | 0/4 | none |
+| `chemical_factory` | industry | not_sourced | 0/4 | none |
+| `lumber_mill` | industry | not_sourced | 0/4 | none |
+| `brickworks` | industry | not_sourced | 0/4 | none |
+| `factory` | industry | not_sourced | 0/4 | none |
+| `general_store` | commercial | not_sourced | 0/4 | none |
+| `grocery` | commercial | not_sourced | 0/4 | none |
+| `cafe` | commercial | not_sourced | 0/4 | none |
+| `market_square` | commercial | not_sourced | 0/4 | none |
+| `bank` | commercial | not_sourced | 0/4 | none |
+| `mall` | commercial | not_sourced | 0/4 | none |
+| `hardware_store` | commercial | not_sourced | 0/4 | none |
+| `farmers_market` | commercial | not_sourced | 0/4 | none |
+| `fashion_store` | commercial | not_sourced | 0/4 | none |
+| `bakery` | commercial | not_sourced | 0/4 | none |
+| `electronics_store` | commercial | not_sourced | 0/4 | none |
+| `furniture_store` | commercial | not_sourced | 0/4 | none |
+| `clay_factory` | industry | not_sourced | 0/4 | none |
+| `sand_factory` | industry | not_sourced | 0/4 | none |
+| `cotton_factory` | industry | not_sourced | 0/4 | none |
+| `copper_factory` | industry | not_sourced | 0/4 | none |
+| `rubber_factory` | industry | not_sourced | 0/4 | none |
+| `grain_factory` | industry | not_sourced | 0/4 | none |
+| `sugar_factory` | industry | not_sourced | 0/4 | none |
+| `salt_factory` | industry | not_sourced | 0/4 | none |
+| `resin_factory` | industry | not_sourced | 0/4 | none |
+| `silica_factory` | industry | not_sourced | 0/4 | none |
+| `fiber_factory` | industry | not_sourced | 0/4 | none |
+| `dye_factory` | industry | not_sourced | 0/4 | none |
+| `pottery_studio` | commercial | not_sourced | 0/4 | none |
+| `glassworks` | commercial | not_sourced | 0/4 | none |
+| `textile_shop` | commercial | not_sourced | 0/4 | none |
+| `wire_shop` | commercial | not_sourced | 0/4 | none |
+| `tire_shop` | commercial | not_sourced | 0/4 | none |
+| `tailor` | commercial | not_sourced | 0/4 | none |
+| `pasta_house` | commercial | not_sourced | 0/4 | none |
+| `garden_center` | commercial | not_sourced | 0/4 | none |
+| `candy_shop` | commercial | not_sourced | 0/4 | none |
+| `soap_shop` | commercial | not_sourced | 0/4 | none |
+| `deli` | commercial | not_sourced | 0/4 | none |
+| `sports_store` | commercial | not_sourced | 0/4 | none |
+| `appliance_store` | commercial | not_sourced | 0/4 | none |
+| `lighting_store` | commercial | not_sourced | 0/4 | none |
+| `pharmacy` | commercial | not_sourced | 0/4 | none |
+| `bookshop` | commercial | not_sourced | 0/4 | none |
+| `paint_shop` | commercial | not_sourced | 0/4 | none |
+| `toy_store` | commercial | not_sourced | 0/4 | none |
+| `jewelry_store` | commercial | not_sourced | 0/4 | none |
+| `tool_depot` | commercial | not_sourced | 0/4 | none |
+| `trade_depot` | commercial | not_sourced | 0/4 | none |
+| `global_trade_hq` | commercial | not_sourced | 0/4 | none |
+| `cargo_dock` | commercial | not_sourced | 0/4 | none |
+| `wind_turbine` | utility | not_sourced | 0/4 | none |
+| `power_plant` | utility | not_sourced | 0/4 | none |
+| `solar_farm` | utility | not_sourced | 0/4 | none |
+| `water_tower` | utility | not_sourced | 0/4 | none |
+| `water_pump` | utility | not_sourced | 0/4 | none |
+| `sewage_outlet` | utility | not_sourced | 0/5 | none |
+| `sewage_plant` | utility | not_sourced | 0/5 | none |
+| `garbage_dump` | utility | not_sourced | 0/5 | none |
+| `recycling_center` | utility | not_sourced | 0/5 | none |
+| `septic_tank` | utility | not_sourced | 0/5 | none |
+| `compost_site` | utility | not_sourced | 0/5 | none |
+| `water_works` | utility | not_sourced | 0/4 | none |
+| `bus_stop` | service | not_sourced | 0/5 | none |
+| `streetcar_stop` | service | not_sourced | 0/4 | none |
+| `streetcar_track` | service | not_sourced | 0/4 | none |
+| `train_track` | service | not_sourced | 0/4 | none |
+| `train_station` | service | not_sourced | 0/5 | none |
+| `fire_station` | service | not_sourced | 0/5 | none |
+| `police_station` | service | not_sourced | 0/5 | none |
+| `clinic` | service | not_sourced | 0/5 | none |
+| `school` | service | not_sourced | 0/5 | none |
+| `fire_post` | service | not_sourced | 0/5 | none |
+| `fire_hq` | service | not_sourced | 0/5 | none |
+| `police_kiosk` | service | not_sourced | 0/5 | none |
+| `police_hq` | service | not_sourced | 0/5 | none |
+| `first_aid_post` | service | not_sourced | 0/5 | none |
+| `hospital` | service | not_sourced | 0/5 | none |
+| `kindergarten` | service | not_sourced | 0/5 | none |
+| `college` | service | not_sourced | 0/5 | none |
+| `city_hall` | service | not_sourced | 0/4 | none |
+| `vu_tower` | service | changed | 3/4 | buildTime (was 7,200 s, now 43,200 s) |
+| `meteorology_center` | service | not_sourced | 0/4 | none |
+| `control_hub` | service | not_sourced | 0/5 | none |
+| `omega_pod` | housing | not_sourced | 0/5 | none |
+| `omega_loft` | housing | not_sourced | 0/5 | none |
+| `omega_spire` | housing | not_sourced | 0/5 | none |
+| `omega_lab` | service | not_sourced | 0/4 | none |
+| `omega_research_center` | service | not_sourced | 0/4 | none |
+| `neomall` | service | not_sourced | 0/4 | none |
+| `neobank` | service | not_sourced | 0/4 | none |
+| `neostorage` | storage | not_sourced | 0/5 | none |
+| `park` | park | not_sourced | 0/4 | none |
+| `playground` | park | not_sourced | 0/4 | none |
+| `plaza` | park | not_sourced | 0/4 | none |
+| `water` | park | not_sourced | 0/4 | none |
+| `canal` | park | not_sourced | 0/4 | none |
+| `bridge` | park | not_sourced | 0/4 | none |
+| `sports_field` | park | not_sourced | 0/4 | none |
+| `lake_park` | park | not_sourced | 0/4 | none |
+| `warehouse` | storage | not_sourced | 0/5 | none |
+| `spec_flower_garden` | park | not_sourced | 0/4 | none |
+| `spec_fountain_park` | park | not_sourced | 0/4 | none |
+| `spec_library` | park | not_sourced | 0/4 | none |
+| `spec_university` | park | not_sourced | 0/4 | none |
+| `spec_cinema` | park | not_sourced | 0/4 | none |
+| `spec_stadium` | park | not_sourced | 0/4 | none |
+| `spec_casino` | park | not_sourced | 0/4 | none |
+| `spec_statue` | park | not_sourced | 0/4 | none |
+| `spec_monument` | park | not_sourced | 0/4 | none |
+| `spec_bus_depot` | park | not_sourced | 0/4 | none |
+| `spec_subway` | park | not_sourced | 0/4 | none |
+| `spec_playground` | park | not_sourced | 0/4 | none |
+| `spec_city_square` | park | not_sourced | 0/4 | none |
+| `spec_botanic_garden` | park | not_sourced | 0/4 | none |
+| `spec_zen_park` | park | not_sourced | 0/4 | none |
+| `spec_primary_academy` | park | not_sourced | 0/4 | none |
+| `spec_art_school` | park | not_sourced | 0/4 | none |
+| `spec_science_museum` | park | not_sourced | 0/4 | none |
+| `spec_research_lab` | park | not_sourced | 0/4 | none |
+| `spec_arcade` | park | not_sourced | 0/4 | none |
+| `spec_theater` | park | not_sourced | 0/4 | none |
+| `spec_amusement_park` | park | not_sourced | 0/4 | none |
+| `spec_concert_hall` | park | not_sourced | 0/4 | none |
+| `spec_lottery_kiosk` | park | not_sourced | 0/4 | none |
+| `spec_card_club` | park | not_sourced | 0/4 | none |
+| `spec_racetrack` | park | not_sourced | 0/4 | none |
+| `spec_slot_hall` | park | not_sourced | 0/4 | none |
+| `spec_grand_casino` | park | not_sourced | 0/4 | none |
+| `spec_clock_tower` | park | not_sourced | 0/4 | none |
+| `spec_obelisk` | park | not_sourced | 0/4 | none |
+| `spec_grand_arch` | park | not_sourced | 0/4 | none |
+| `spec_sky_tower` | park | not_sourced | 0/4 | none |
+| `spec_taxi_stand` | park | not_sourced | 0/4 | none |
+| `spec_tram_stop` | park | not_sourced | 0/4 | none |
+| `spec_rail_station` | park | not_sourced | 0/4 | none |
+| `spec_air_terminal` | park | not_sourced | 0/4 | none |
+| `spec_dawn_shrine` | park | not_sourced | 0/4 | none |
+| `spec_dawn_temple` | park | not_sourced | 0/4 | none |
+| `spec_lotus_shrine` | park | not_sourced | 0/4 | none |
+| `spec_lotus_temple` | park | not_sourced | 0/4 | none |
+| `spec_star_shrine` | park | not_sourced | 0/4 | none |
+| `spec_star_temple` | park | not_sourced | 0/4 | none |
+| `spec_stone_shrine` | park | not_sourced | 0/4 | none |
+| `spec_stone_temple` | park | not_sourced | 0/4 | none |
+| `spec_tide_shrine` | park | not_sourced | 0/4 | none |
+| `spec_tide_temple` | park | not_sourced | 0/4 | none |
+| `spec_grove_shrine` | park | not_sourced | 0/4 | none |
+| `spec_grove_temple` | park | not_sourced | 0/4 | none |
+| `spec_ember_shrine` | park | not_sourced | 0/4 | none |
+| `spec_ember_temple` | park | not_sourced | 0/4 | none |
+| `spec_hot_forest_cafe` | park | not_sourced | 0/4 | none |
+| `spec_hot_desert_bazaar` | park | not_sourced | 0/4 | none |
+| `spec_hot_industrial_pier` | park | not_sourced | 0/4 | none |
+| `spec_hot_tundra_lodge` | park | not_sourced | 0/4 | none |
+| `spec_hot_island_resort` | park | not_sourced | 0/4 | none |
+| `spec_food_court` | park | not_sourced | 0/4 | none |
+| `spec_night_market` | park | not_sourced | 0/4 | none |
+| `spec_beach_club` | park | not_sourced | 0/4 | none |
+| `spec_rooftop_lounge` | park | not_sourced | 0/4 | none |
+| `spec_tech_hub` | park | not_sourced | 0/4 | none |
+| `spec_skyline_lofts` | park | not_sourced | 0/4 | none |
+| `bp_lantern_arch` | park | not_sourced | 0/4 | none |
+| `deco_mosaic_bench` | park | not_sourced | 0/4 | none |
+| `bp_terrace_garden` | park | not_sourced | 0/4 | none |
+| `deco_wind_chimes` | park | not_sourced | 0/4 | none |
+| `bp_glass_pavilion` | park | not_sourced | 0/4 | none |
+| `deco_koi_pond` | park | not_sourced | 0/4 | none |
+| `serenity_shore` | park | not_sourced | 0/4 | none |
+| `small_canal` | park | not_sourced | 0/4 | none |
+| `lantern_garden` | park | not_sourced | 0/4 | none |
+| `aurora_pavilion` | park | not_sourced | 0/4 | none |
+| `beacon_arch` | park | not_sourced | 0/4 | none |
+
+Other entries of the base catalogue (not buildings in `BUILDINGS`):
 
 | Entry group | Status | Differing fields or reason |
 | --- | --- | --- |
-| Roads (`dirt_road`, `street`, `avenue`, `highway`, `roundabout`) | changed | footprint, unlock level, cost, production time (unsourced) |
-| Residential (`cottage` to `highrise`) | changed | footprint, unlock level, cost, capacity, upgrade requirement (unsourced) |
-| Raw resource, factory and shop buildings | changed | footprint, unlock level, cost, production time, output (unsourced) |
-| Utilities (power, water, sewage, garbage) | changed | footprint, unlock level, cost, output, service range (unsourced) |
-| Services (fire, police, health, education, city hall) | changed | footprint, unlock level, cost, service range, coverage rule (unsourced) |
-| Specializations (parks, education, entertainment, gambling, landmarks, transportation) | changed | unlock population, bonus type, bonus value, radius (unsourced) |
-| Level progression table | changed | XP requirement per level (formula stand-in, unsourced) |
-| Storage (`warehouse`) | present | none beyond unsourced values |
+| Specializations (parks, education, entertainment, gambling, landmarks, transportation) | not_sourced | unlock population, bonus type, bonus value, radius (unsourced) |
+| Level progression table | not_sourced | XP requirement per level (formula stand-in, unsourced) |
 | Airport and cargo planes, city destinations, Epic Projects, Maxis Manor | missing | Excluded or deferred from the base catalogue; see the Omitted systems section (Requirement 17.2, 18). |
 
-## Acceptance checklist (Requirement 25.13)
+## Parity status table
 
-Status is `done` when the mechanic is implemented and tested with the open items listed in its area section, `partial` when part of the requirement is missing, and `open` when it is not started. A `done` row can still hold unsourced values; those are listed above.
+This table replaces the 12-item acceptance checklist. It is the status of the 21 audited systems at the end of `buildit-parity-audit-remediation`. `complete` means every listed behavior has a passing automated test, so a value that is `unsourced` does not make a system `partial` on its own; it is listed in the open items and in the Residual_Gap_List. `partial` means a listed behavior has a known gap. Previous status is the status in the 2026-11-27 checklist (the 12 checklist items were split into these rows); `not audited` means the system had no row. `lib/game/parity-audit.test.ts` checks this table.
 
-| # | Checklist item | Status | Evidence | Open items |
-| --- | --- | --- | --- | --- |
-| 1 | Train system | done | Areas B and C; `lib/game/trains.catalogue.ts`, `lib/game/railDispatch.ts`, `lib/game/massTransit.ts`, `lib/game/trains-*.property.test.ts`; `docs/parity-sources.md` "Train_Shop catalogue", "Delivery dispatch", "Mass Transit catalogue" | Car, task and rank values unsourced |
-| 2 | OMEGA | partial | Areas D, E and F; `lib/game/omega.ts`, `lib/game/omegaServices.ts`, `lib/game/omega-*.property.test.ts` | Drone dispatch has no event hook (`dispatchDroneIfAvailable` is called only by tests); all values unsourced |
-| 3 | Dr. Vu | done | Area G; `lib/game/vu.catalogue.ts`, `lib/game/vu-*.property.test.ts` | Disaster values unsourced |
-| 4 | Contest of Mayors | partial | Area H; `lib/game/contest.catalogue.ts`, `lib/server/contest.ts`, `lib/game/contest-*.property.test.ts` | Pick and reroll are held in `localStorage` in `components/contest-panel.tsx`, not on the server |
-| 5 | Mayor's Pass | done | Area I; `lib/game/mayorsPass.catalogue.ts`, `lib/game/pass-*.property.test.ts` | Thresholds, rewards and tier count unsourced |
-| 6 | Hot Spots | done | Area M; `lib/game/hotspots.catalogue.ts`, `lib/game/hotspots.property.test.ts` | Cost and bonus tables unsourced |
-| 7 | Meteorology Center | done | Area L; `lib/game/lighting.ts`, `lib/game/lighting-*.property.test.ts` | Time step and building values unsourced |
-| 8 | Architect's Shop and VIP | done | Areas M and K; `lib/game/architect.catalogue.ts`, `lib/game/vip.catalogue.ts`, `lib/game/architect-*.property.test.ts`, `lib/game/vip-*.property.test.ts` | Slots, pool, tiers and points unsourced |
-| 9 | Seasonal events | done | Area J; `lib/game/festival.catalogue.ts`, `lib/game/festival-*.property.test.ts` | Season dates, tokens and costs unsourced |
-| 10 | Base game catalogue | partial | "Base catalogue diff (Requirement 17)" above; `docs/parity-sources.md` "Base building catalogue" | No per-building original table was retrieved; every group is `changed` at group level |
-| 11 | Other major systems audit | partial | "Omitted systems (Requirement 18)" above | Airport, cargo planes, Epic Projects and Maxis Manor are deferred, city destinations excluded; the region ladder still uses legacy `THEMED_REGIONS` (area A) |
-| 12 | Visual recreation | partial | `docs/asset-ledger.md`, `docs/camera-reference-sheet.md`, `lib/game/city-fixture.ts`, `e2e/visual-fullcity.spec.ts`, `e2e/camera-gestures.spec.ts`; `docs/parity-sources.md` "Camera controller", "Full-city visual thresholds" | Full-city Playwright baselines are not captured, so `e2e/visual-fullcity.spec.ts` fails on a missing baseline by design (Req 25.7). The camera is tested through the test-only `window.__SIMCITY_E2E__` hook in `components/city-scene-3d.tsx`, which sets the camera and counts frames and is inactive in normal play |
+- Last updated: 2026-11-28
+- Retrieval date: 2026-11-28
+- Sourced before: 37
+- Unsourced before: 199
+- Sourced after: 56
+- Unsourced after: 1004
+- Drone_Dispatcher call sites: 1 (outside tests: `lib/game/serviceEvents.ts:109`, called from `settleServiceEvents`, which `lib/game/engine.ts:1772` calls from `settle()`)
+
+Counting method for the sourced and unsourced counts: rows of `docs/parity-sources.md` whose Status cell (third column) is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began): 37 sourced and 199 unsourced. "After" is the ledger at the end of this feature: 56 sourced and 1,004 unsourced. Of the "after" rows, 799 are the per-building base catalogue rows (3 sourced, 796 unsourced); without them the count is 53 sourced and 208 unsourced.
+
+Test names below are test files under `lib/game/` unless a path is given. Run with `pnpm vitest run <file>`. Tests named `*.db.test.ts` and Playwright specs need the test database (`DATABASE_URL` / the e2e database) and are skipped without it.
+
+| System | Status | Previous status | Justification | Evidence | Tests | Open items |
+| --- | --- | --- | --- | --- | --- | --- |
+| Regions | complete | partial | The ladder reads `OFFICIAL_REGIONS` and `RETIRED_REGION_MAP`; `THEMED_REGIONS` has no remaining reference in `lib`, `app` or `components` (task 10.1). | `lib/game/regions.catalogue.ts`, `lib/game/regions.ts`, `lib/game/satellite.ts`, `lib/server/satellite.ts`, `lib/server/regions.ts`, `app/api/city/satellite/route.ts` | `regions.catalogue.test.ts`, `regions.official.test.ts`, `regions-legacy-roundtrip.property.test.ts`, `regions-migration.property.test.ts`, `regions-purchase.property.test.ts`, `__tests__/gap-region-ladder.test.ts`, `__tests__/bpc-property-27-31-region-ladder.test.ts` | Region buildings, resources, goods and `REGIONAL_GOOD_PRICE` are unsourced. |
+| Train Shop and Train_Cars | complete | complete | none | `lib/game/trains.catalogue.ts`, `lib/game/trains.ts`, `components/train-shop-panel.tsx` | `trains-shop.property.test.ts`, `trains-rejection.property.test.ts`, `trains-satisfiability.property.test.ts`, `trains-replacement.property.test.ts`, `trains.test.ts` | Every Train_Car id, capacity, price, currency and rank, and `MAX_CARS_PER_TRAIN`, are unsourced. No pages could be read (task 11.1). |
+| Dispatch, Delivery_Tasks and Mass Transit | complete | complete | none | `lib/game/railDispatch.ts`, `lib/game/massTransit.ts`, `lib/game/massTransit.catalogue.ts` | `trains-dispatch.property.test.ts`, `trains-generator.property.test.ts`, `trains-idempotency.property.test.ts`, `trains-rewards.property.test.ts`, `trains-migration.property.test.ts`, `massTransit.test.ts`, `massTransit-rank.property.test.ts`, `railDispatch.test.ts` | `DELIVERY.*`, `DELIVERY_AWARDS.*`, `RANK_THRESHOLDS` and `TRAIN_PASS_TIERS` are unsourced. |
+| OMEGA residential, OMEGA_Lab and OMEGA_Research_Center | complete | partial | The only open item in the checklist was the drone hook, which is now a separate row. | `lib/game/omega.ts`, `lib/game/omega.catalogue.ts`, `lib/game/omegaMigration.ts`, `components/omega-panel.tsx` | `omega.test.ts`, `omega-actions.property.test.ts`, `omega-idempotency.property.test.ts`, `omega-migration.property.test.ts`, `omegaMigration.test.ts` | Costs, capacities, component and research quantities, durations and upgrade levels are unsourced. `OMEGA_RESEARCH_RECIPES` durations were corrected to the sourced 1 h, 3 h and 8 h (task 11.2). |
+| NeoMall, NeoBank, NeoStorage and ControlNet | complete | partial | Same as the OMEGA row. | `lib/game/omega.ts`, `lib/game/omega.catalogue.ts` | `omega-neo.test.ts`, `omega-neobank.property.test.ts`, `omega-controlnet.property.test.ts` | NeoMall, NeoBank, NeoStorage and ControlNet values are unsourced. |
+| Emergency Drones and Sky Bridges | complete | partial | `settle()` raises Service_Events and calls the Drone_Dispatcher; the dispatcher has one production call site (tasks 2.1, 2.2). | `lib/game/serviceEvents.ts`, `lib/game/omegaServices.ts`, `lib/game/engine.ts`, `lib/game/omega.catalogue.ts` | `serviceEvents.test.ts`, `serviceEvents.dispatch-exclusive.property.test.ts`, `serviceEvents.drone-roundtrip.property.test.ts`, `serviceEvents.no-dispatch.property.test.ts`, `serviceEvents.idempotent.property.test.ts`, `omega-drones.property.test.ts`, `omega-skybridge-demolish.property.test.ts`, `e2e/emergency-drones.spec.ts` | `SKY_BRIDGE_*` and `DRONE_RESPONSE_SECONDS` are unsourced placeholders. The e2e spec needs the e2e database. |
+| Dr. Vu Tower and disasters | complete | complete | none | `lib/game/vu.ts`, `lib/game/vu.catalogue.ts`, `components/vu-tower-panel.tsx` | `vu.test.ts`, `vu-launch.property.test.ts`, `vu-recovery.property.test.ts`, `vu-radius.property.test.ts`, `vu-rewards.property.test.ts`, `vu-idempotency.property.test.ts` | Radius, required item, cooldown, recovery loop, `VU_UPGRADE_POINTS` and Special_Item caps and weights are unsourced. |
+| Contest of Mayors catalogue | complete | partial | The catalogue behavior was complete; the open item in the checklist was persistence, now its own row. | `lib/game/contest.catalogue.ts`, `lib/game/contest.ts` | `contest.test.ts`, `contest-generator.property.test.ts`, `contest-cap.property.test.ts`, `contest-ranking.property.test.ts`, `contest-rewards.property.test.ts`, `contest-festival.property.test.ts` | Assignments, counts, caps and the reward table are unsourced. League count and promotion and demotion positions are sourced (task 11.2). |
+| Contest of Mayors server persistence | complete | partial | Pick and reroll are server routes backed by `contest_slots`; `contest-panel.tsx` has no `localStorage` pick state (tasks 4.1 to 4.4). | `lib/server/contest.ts`, `migrations/0126_contest_slots.sql`, `app/api/contest/pick/route.ts`, `app/api/contest/reroll/route.ts`, `components/contest-panel.tsx` | `lib/server/__tests__/contestPick.property.db.test.ts`, `lib/server/__tests__/contest-reroll.property.db.test.ts`, `lib/server/__tests__/contest-reroll-concurrency.property.db.test.ts`, `app/api/contest/contest.db.test.ts` | The DB tests need the test database. The client keeps a one-time upload of legacy `localStorage` data until it is confirmed. |
+| Mayor's Pass | partial | complete | The wiki states 48 tiers and the Game had 30; the Game now has 48 tiers with the 48 published thresholds, and its unsourced point inputs are scaled to match (task 15.1). | `lib/game/mayorsPass.catalogue.ts`, `lib/game/mayorsPass.ts`, `lib/server/mayorsPass.ts`, `components/mayors-pass-panel.tsx` | `mayorsPass.property.test.ts`, `pass-season.property.test.ts`, `pass-claims.property.test.ts`, `pass-premium.property.test.ts`, `pass-boost.property.test.ts`, `pass-cap.property.test.ts`, `pass-ended.property.test.ts` | Tier count (48) and thresholds are sourced (task 15.1). Saved points are rescaled by `0127_pass_point_scale.sql` (task 15.2, `lib/server/__tests__/passPointScale.db.test.ts`). Per-tier rewards (tiers 31 to 48 are placeholders), price, weekly cap and assignment Pass points are unsourced. The Premium+ storage boost amount 40 is sourced. |
+| Festival of Lights | complete | complete | none | `lib/game/festival.catalogue.ts`, `lib/game/festival.ts` | `festival.test.ts`, `festival-expiry.property.test.ts`, `festival-upgrade.property.test.ts`, `festival-rewards.property.test.ts` | Season dates, token amounts, upgrade costs and reward tiers are unsourced. |
+| VIP Club | complete | complete | none | `lib/game/vip.catalogue.ts`, `lib/game/vip.ts`, `lib/server/vipClub.ts`, `components/vip-club-panel.tsx` | `vip.test.ts`, `vip-rollover.property.test.ts`, `vip-rewards.property.test.ts`, `vip-migration.property.test.ts` | Tiers, per-purchase points and the conversion divisor are unsourced. |
+| Meteorology Center and time of day | complete | complete | none | `lib/game/lighting.ts`, `components/meteorology-panel.tsx` | `lighting.region.test.ts`, `lighting-validation.property.test.ts`, `lighting-roundtrip.property.test.ts`, `lighting-removal.property.test.ts`, `lighting-rejection.property.test.ts` | Time step, preset hours, hour anchors, the night-light window and Meteorology Center values are unsourced. |
+| Hot Spots | complete | complete | none | `lib/game/hotspots.catalogue.ts`, `lib/game/hotspots.ts` | `hotspots.property.test.ts`, `__tests__/hotspots.test.ts`, `__tests__/gap-property-27-hotspot-unlock.test.ts`, `__tests__/gap-property-30-hotspot-upgrade.test.ts` | `HOT_SPOT_UPGRADE_COST_BY_LEVEL` is sourced (task 11.4). Bonus table, native regions and population goals are unsourced. |
+| Architect's Shop | complete | complete | none | `lib/game/architect.catalogue.ts`, `lib/game/architect.ts`, `components/architect-shop-panel.tsx` | `architect.test.ts`, `architect-generator.property.test.ts`, `architect-purchase.property.test.ts` | Slot count, rotation and the item pool are unsourced. |
+| City Wars and Port | partial | not audited | Four values differ from sourced rules and are kept as recorded deviations; Port ship times and skip cost were updated to sourced values (task 11.4). | `lib/game/cityWars.ts`, `lib/game/port.ts`, `lib/server/port.ts`, `components/city-wars-panel.tsx`, `components/port-panel.tsx` | `cityWars.test.ts`, `__tests__/bpc-property-38-41-port.test.ts`, `__tests__/bpc-property-16-23-combat.test.ts`, `lib/game/tuning.test.ts` | `CITY_WARS_CONFIG.*` (24 h round against the sourced 12 h, 36 h and 46 h phases), `ATTACK_ACTIONS.*`, `DISASTER_CARDS.*` and the Port crate counts and rewards are unsourced. |
+| Base building catalogue | partial | partial | none | `lib/game/config.ts`, `docs/parity-sources.md` "Base building catalogue" | `building-sources.test.ts`, `config.test.ts`, `parity-sources.test.ts` | 796 of 799 per-building attributes are unsourced; only `vu_tower` is sourced. |
+| Airport and cargo planes | complete | missing | Implemented in this feature (tasks 6.1 to 6.4) with server persistence and tests. | `lib/game/airport.catalogue.ts`, `lib/game/airport.ts`, `lib/server/airport.ts`, `app/api/airport/route.ts`, `components/airport-panel.tsx` | `airport.test.ts`, `airport.property.test.ts`, `airport-dispatch.property.test.ts`, `airport.claim.property.test.ts`, `airport-roundtrip.property.test.ts`, `app/api/airport/airport.db.test.ts` | Cost and build time are sourced. Skip price, unlock population, footprint, jobs and the airline requirements, durations and rewards are unsourced placeholders. |
+| Epic Projects | complete | missing | Implemented in this feature (tasks 7.1 to 7.4). | `lib/game/epicProjects.catalogue.ts`, `lib/game/epicProjects.ts`, `lib/server/epicProjects.ts`, `app/api/epic-projects/route.ts`, `components/epic-projects-panel.tsx` | `epicProjects.contribute.property.test.ts`, `epicProjects.stage.property.test.ts`, `epicProjects.shortfall.property.test.ts`, `epicProjects.conservation.property.test.ts`, `epicProjects.idempotency.property.test.ts` | Unlock levels 16 and 24 are sourced. Stages, material quantities and rewards are unsourced placeholders. No route test. |
+| Maxis Manor | complete | missing | Implemented in this feature (tasks 8.1 to 8.4). | `lib/game/maxisManor.catalogue.ts`, `lib/game/maxisManor.ts`, `lib/server/maxisManor.ts`, `app/api/maxis-manor/route.ts`, `components/manor-panel.tsx` | `maxisManor.locked.property.test.ts`, `maxisManor.validation.property.test.ts`, `maxisManor.idempotency.property.test.ts`, `manor-roundtrip.property.test.ts` | Every value comes from one community page and is unsourced. The satellite-city count rule for units 5 to 7 is not modelled. No route test. |
+| Full visual recreation evidence | partial | partial | none | `e2e/visual-fullcity.spec.ts`, `e2e/visual-fullcity.spec.ts-snapshots/`, `lib/game/city-fixture.ts`, `docs/asset-ledger.md`, `docs/camera-reference-sheet.md` | `city-fixture.test.ts`, `visuals.test.ts`, `e2e/visual-fullcity.spec.ts`, `e2e/camera-gestures.spec.ts` | Baselines exist for the Airport, both Epic Projects and Maxis Manor. The four city-fixture angles have no committed baseline. See "Visual areas" below. |
+
+## Visual areas (Requirement 18.5)
+
+Baselines are in `e2e/visual-fullcity.spec.ts-snapshots/`, with a `-desktop-darwin.png` and a `-mobile-darwin.png` file for each stem. The panel threshold is 2% (`PANEL_THRESHOLD_PERCENT`, recorded in `docs/parity-sources.md`, "Visual_Baseline thresholds").
+
+| Area | State | Baseline path stem |
+| --- | --- | --- |
+| Airport panel | demonstrated | `fullcity-airport` |
+| Epic Project `epic_landmark_a` | demonstrated | `fullcity-epic-epic-landmark-a` |
+| Epic Project `epic_landmark_b` | demonstrated | `fullcity-epic-epic-landmark-b` |
+| Maxis Manor panel | demonstrated | `fullcity-manor` |
+| City fixture, top-down, isometric, street-level and skyline, day and night | not_demonstrated | none committed |
+
+Linux baselines (`-linux.png`, used by CI) are regenerated with `pnpm e2e:visual:linux` (`scripts/e2e-visual-linux.sh`). The script runs the spec in `mcr.microsoft.com/playwright:v<@playwright/test version>-jammy` with the repo mounted. Dependencies and `.next` live in container-only Docker volumes, so the host's darwin `node_modules` are untouched. The spec needs PostgreSQL, so the script starts a `postgres:16-alpine` container on a private Docker network and passes it to `scripts/e2e-server.mjs` as `E2E_DATABASE_URL`. This needs a running Docker daemon and network access for the image pull and `pnpm install`. With no arguments it runs `--grep "new screen"` (the Airport, two Epic Projects and Maxis Manor, desktop and mobile). Extra arguments replace that filter, for example `pnpm e2e:visual:linux --grep "city fixture"` for the city-fixture baselines.
+
+## Residual_Gap_List
+
+The full list of `unsourced` rows is "Unsourced values, grouped by area" above, plus the base building rows in `docs/parity-sources.md`. Gaps that remain after this feature, each with the missing source:
+
+- Rewards, price, weekly cap and assignment Pass points of the Mayor's Pass: no Game-compatible source (task 15.1 applied the sourced 48 tiers and thresholds and scaled the point inputs by 2,000).
+- Train_Car catalogue, delivery tasks, rank thresholds, Rail_Token amounts and Train_Pass tiers: no readable page states them (task 11.1).
+- OMEGA upgrade levels, lab durations, NeoStorage capacity, NeoMall, NeoBank and ControlNet values, Sky_Bridge and drone response values: sources give ranges only or nothing (task 11.2).
+- Dr. Vu cooldowns, radii, item kinds, recovery loop and `VU_UPGRADE_POINTS`: sources agree on the 18 disasters but not on these values.
+- Contest assignments, counts, caps, reroll costs and the reward table: no published values.
+- Festival of Lights season dates, tokens, upgrade costs and reward tiers; VIP tiers, points and the conversion divisor: EA pages could not be read (task 11.3).
+- Meteorology, time-of-day and Architect's Shop values: no wiki page exists for either building (task 11.4).
+- Hot_Spot bonus table, native regions and population goals; `CITY_WARS_CONFIG`, `ATTACK_ACTIONS`, `DISASTER_CARDS` and the Port crate and reward values (task 11.4).
+- Airport skip price, unlock population, footprint, jobs and airline requirements, durations and rewards. Searched: the Airport wiki page and a general SimCity wiki. Missing: BuildIt values for each.
+- Epic Project stages, material quantities and rewards, and the per-building Epic points. Searched: the Epic Projects wiki page and its talk page.
+- Maxis Manor values: a single community page, https://simcitybuildit.wiki.fc2.com/wiki/Maxis%E9%82%B8. Missing: a second source and the satellite-city rule for units 5 to 7.
+- Base building catalogue: 796 attributes with no source (`docs/parity-sources.md`).
+- Region buildings, resources, goods and `REGIONAL_GOOD_PRICE`; the city-fixture visual baselines and tolerances.

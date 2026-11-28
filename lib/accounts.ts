@@ -10,6 +10,7 @@ import {
   RESOURCES,
   SPECIAL_ITEM_IDS,
 } from "./game/config"
+import { migrateOmegaResearch, migrateTimeOfDay } from "./game/auditMigration"
 import { migrateFutureDistrict } from "./game/omegaMigration"
 import { migrateRegion } from "./game/regions"
 import { referencePrice, TRADE_DEPOT_ID } from "./game/trade"
@@ -215,7 +216,10 @@ export interface MigrationResult {
 
 /** The mechanics-parity migration steps, in the order they run. */
 export const MIGRATION_CHAIN_ORDER = ["region", "train", "future_district", "vip"] as const
-export type MigrationStepName = (typeof MIGRATION_CHAIN_ORDER)[number]
+/** Audit-remediation steps (task 11.6); they run after the steps above and log only when they change something. */
+export const AUDIT_MIGRATION_STEPS = ["omega_research", "time_of_day"] as const
+export type MigrationStepName = (typeof MIGRATION_CHAIN_ORDER)[number] | (typeof AUDIT_MIGRATION_STEPS)[number]
+export const ALL_MIGRATION_STEPS: readonly MigrationStepName[] = [...MIGRATION_CHAIN_ORDER, ...AUDIT_MIGRATION_STEPS]
 
 /** One Change_Log conversion; the server writes one audit row for each. */
 export interface MigrationLogEntry {
@@ -256,7 +260,14 @@ export function runMigrationChain(input: CityState, opts: MigrationChainOptions 
   if (omega.city.vipMigratedAt === undefined && vip.permanentPoints > 0) {
     log.push({ step: "vip", detail: { permanentPoints: vip.permanentPoints, convertedPoints: vip.convertedPoints } })
   }
-  return { ok: true, city: vip.city, log }
+
+  // Audit remediation (task 11.6). Pure and non-throwing per item: a bad item stays as it was.
+  const research = migrateOmegaResearch(vip.city, now)
+  for (const e of research.entries) log.push({ step: "omega_research", detail: { ...e } })
+
+  const time = migrateTimeOfDay(research.city, now)
+  for (const e of time.entries) log.push({ step: "time_of_day", detail: { ...e } })
+  return { ok: true, city: time.city, log }
 }
 
 /** Wrap an in-progress legacy housing upgrade in the Building Plan shape (Req 17.3). */

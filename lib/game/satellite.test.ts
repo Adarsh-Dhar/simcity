@@ -1,13 +1,14 @@
 // Unit tests for Satellite_City rules. Requirements: 26.1-26.8
 import { describe, expect, it } from "vitest"
-import { FACTORY_RECIPES, FIRST_REGION_CAPITAL_LEVEL, STORAGE, THEMED_REGIONS } from "./config"
+import { FACTORY_RECIPES, FIRST_REGION_CAPITAL_LEVEL, STORAGE } from "./config"
+import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import { collectFactoryJob, settle, startFactoryJob, storageUsed } from "./engine"
 import { checkSatelliteCreation, createSatelliteCity, transferItems } from "./satellite"
 import { BASE_TIME, freshCity } from "./test-utils"
 import { themedOutputs, themedRegionById } from "./themes"
 import type { CityState } from "./types"
 
-const theme = THEMED_REGIONS[0]
+const theme = themedRegionById(OFFICIAL_REGIONS[0].id)!
 
 function withStock(city: CityState, stock: Record<string, number>): CityState {
   return { ...city, inventory: { ...city.inventory, ...stock } }
@@ -26,13 +27,14 @@ describe("checkSatelliteCreation (region ladder)", () => {
     })
   })
   it("gates later regions on total Population milestones", () => {
-    const next = THEMED_REGIONS[1]
+    const next = OFFICIAL_REGIONS[1]
+    const nextGate = next.gate.kind === "population" ? next.gate.threshold : 0
     const input = { capitalLevel: 60, existingThemes: [theme.id], themeId: next.id }
-    expect(checkSatelliteCreation({ ...input, totalPopulation: next.populationMilestone - 1 })).toMatchObject({
+    expect(checkSatelliteCreation({ ...input, totalPopulation: nextGate - 1 })).toMatchObject({
       error: "region_locked",
-      unlock: { condition: "total_population", required: next.populationMilestone, progress: next.populationMilestone - 1 },
+      unlock: { condition: "total_population", required: nextGate, progress: nextGate - 1 },
     })
-    expect(checkSatelliteCreation({ ...input, totalPopulation: next.populationMilestone })).toEqual({ ok: true })
+    expect(checkSatelliteCreation({ ...input, totalPopulation: nextGate })).toEqual({ ok: true })
   })
   it("allows one satellite per region and rejects unknown themes", () => {
     expect(checkSatelliteCreation({ ...base, capitalLevel: 60, existingThemes: [theme.id], themeId: theme.id })).toEqual({ ok: false, error: "limit_reached" })
@@ -65,12 +67,12 @@ describe("retired tech region", () => {
   it("cannot be founded but still resolves for existing cities", () => {
     expect(checkSatelliteCreation({ capitalLevel: 60, totalPopulation: 99_000_000, existingThemes: [], themeId: "tech" })).toEqual({ ok: false, error: "unknown_theme" })
     expect(themedRegionById("tech")?.retired).toBe(true)
-    expect(THEMED_REGIONS.map((r) => r.id)).toEqual(["forest", "desert", "industrial", "tundra", "island"])
+    expect(OFFICIAL_REGIONS.map((r) => r.id)).toEqual(["green_valley", "cactus_canyon", "limestone_cliffs", "frosty_fjords", "sunny_isles"])
   })
 })
 describe("themed production", () => {
   it("multiplies themed outputs on the satellite only", () => {
-    const sat = createSatelliteCity("sat", "a", "industrial", 12, BASE_TIME)
+    const sat = createSatelliteCity("sat", "a", "limestone_cliffs", 12, BASE_TIME)
     const main = freshCity("main", BASE_TIME)
     expect(themedOutputs(sat, { metal: 3, wood: 3 })).toEqual({ metal: 6, wood: 3 })
     expect(themedOutputs(main, { metal: 3, wood: 3 })).toEqual({ metal: 3, wood: 3 })

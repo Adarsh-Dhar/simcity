@@ -98,18 +98,68 @@ export interface RegionMigrationEntry {
   mappedRegionId: string
 }
 
+const hasOwn = (o: object, k: string): boolean => Object.prototype.hasOwnProperty.call(o, k)
+
+/** The Official_Region id for a legacy id, the id itself when it is not a legacy id, or null when the legacy id has no counterpart. */
+export function officialRegionId(id: string): string | null {
+  return hasOwn(RETIRED_REGION_MAP, id) ? RETIRED_REGION_MAP[id] : id
+}
+
+/** Re-keys a record whose keys are region ids. Legacy keys with a counterpart move to the official id (summed with an existing value); unmapped keys stay as they are. */
+function rekeyRegions(rec: Readonly<Record<string, number>>, merge: (a: number, b: number) => number): { rec: Record<string, number>; renamed: [string, string][] } {
+  const out: Record<string, number> = {}
+  const renamed: [string, string][] = []
+  for (const [k, v] of Object.entries(rec)) {
+    const target = hasOwn(RETIRED_REGION_MAP, k) ? RETIRED_REGION_MAP[k] : null
+    const key = target ?? k
+    if (target !== null) renamed.push([k, target])
+    out[key] = hasOwn(out, key) ? merge(out[key], v) : v
+  }
+  return { rec: out, renamed }
+}
+
 /**
- * Remaps a city whose region is a previous custom id to its Official_Region, once (Req 2.4).
- * Only `satelliteTheme` and the `regionMigratedAt` marker change. A city with no mapping, an
- * unknown region or an already-set marker is returned as the same object, with no entry (Req 2.5).
+ * Remaps a city's legacy region ids to Official_Region ids, once (Req 2.4; audit-remediation Req 3.4).
+ * Covers `satelliteTheme`, the `regionalCurrency` balance keys and the `regionTimeSettings` keys, then sets the
+ * `regionMigratedAt` marker. A legacy id with no counterpart (`tech`, Req 3.5) is left as it is: the city is not
+ * modified for it and the caller reports the id. A city with nothing to remap, or with the marker set, is returned
+ * as the same object with no entry. The entry names the first conversion (the theme, else a currency or time key).
  */
 export function migrateRegion(city: CityState, now: number = Date.now()): { city: CityState; changeLogEntry?: RegionMigrationEntry } {
   if (city.regionMigratedAt !== undefined) return { city }
+  const renamed: [string, string][] = []
+  let next: CityState = city
   const previous = city.satelliteTheme
-  if (previous === undefined || !Object.prototype.hasOwnProperty.call(RETIRED_REGION_MAP, previous)) return { city }
-  const mapped = RETIRED_REGION_MAP[previous]
-  if (mapped === null) return { city }
-  return { city: { ...city, satelliteTheme: mapped, regionMigratedAt: now }, changeLogEntry: { previousRegionId: previous, mappedRegionId: mapped } }
+  if (previous !== undefined && hasOwn(RETIRED_REGION_MAP, previous) && RETIRED_REGION_MAP[previous] !== null) {
+    renamed.push([previous, RETIRED_REGION_MAP[previous] as string])
+    next = { ...next, satelliteTheme: RETIRED_REGION_MAP[previous] as string }
+  }
+  if (city.regionalCurrency) {
+    const r = rekeyRegions(city.regionalCurrency, (a, b) => a + b)
+    if (r.renamed.length > 0) {
+      renamed.push(...r.renamed)
+      next = { ...next, regionalCurrency: r.rec }
+    }
+  }
+  if (city.regionTimeSettings) {
+    const r = rekeyRegions(city.regionTimeSettings, (a) => a)
+    if (r.renamed.length > 0) {
+      renamed.push(...r.renamed)
+      next = { ...next, regionTimeSettings: r.rec }
+    }
+  }
+  if (renamed.length === 0) return { city }
+  const [previousRegionId, mappedRegionId] = renamed[0]
+  return { city: { ...next, regionMigratedAt: now }, changeLogEntry: { previousRegionId, mappedRegionId } }
+}
+
+/**
+ * Legacy region ids a city still references that have no Official_Region (Req 3.5). The caller loads the city
+ * without those regions, leaves the stored data as it is and shows the ids in an error message.
+ */
+export function unmappedRegionIds(city: Pick<CityState, "satelliteTheme" | "regionalCurrency" | "regionTimeSettings">): string[] {
+  const ids = [city.satelliteTheme, ...Object.keys(city.regionalCurrency ?? {}), ...Object.keys(city.regionTimeSettings ?? {})]
+  return [...new Set(ids.filter((id): id is string => id !== undefined && isRetiredRegion(id)))]
 }
 
 const URL_RE = /^https?:\/\/\S+$/

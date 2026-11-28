@@ -1,10 +1,15 @@
 import { ALL_REGION_DEFS, type ThemedRegionDef } from "./config"
+import { RETIRED_REGION_MAP } from "./regions.catalogue"
 import type { CityState } from "./types"
 
-/** Themed_Region by id (ladder or retired), or undefined when unknown (Req 26.1, gap-closure 8.2). */
+/** Region by id (official or retired), or undefined when unknown (Req 26.1, gap-closure 8.2). */
 export function themedRegionById(id: string | undefined | null): ThemedRegionDef | undefined {
   if (!id) return undefined
-  return ALL_REGION_DEFS.find((t) => t.id === id)
+  const direct = ALL_REGION_DEFS.find((t) => t.id === id)
+  if (direct) return direct
+  // A legacy id not yet migrated resolves to its Official_Region (Req 3.4).
+  const mapped = Object.prototype.hasOwnProperty.call(RETIRED_REGION_MAP, id) ? RETIRED_REGION_MAP[id] : null
+  return mapped ? ALL_REGION_DEFS.find((t) => t.id === mapped) : undefined
 }
 
 /**

@@ -1,7 +1,7 @@
 // Task 13.6: migration integration tests (chain in lib/accounts.ts and lib/server/saveMigration.ts).
 // **Validates: Requirements 2.4, 3.10, 3.11, 6.9, 6.10, 14.10**
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest"
-import { MIGRATION_CHAIN_ORDER, migrateCity, runMigrationChain } from "../../accounts"
+import { ALL_MIGRATION_STEPS, MIGRATION_CHAIN_ORDER, migrateCity, runMigrationChain } from "../../accounts"
 import { createInitialCity } from "../../game/engine"
 import { RETIRED_REGION_MAP } from "../../game/regions.catalogue"
 import type { CityState, TrainState } from "../../game/types"
@@ -30,7 +30,7 @@ describe("migration chain from a legacy v5 save (pure)", () => {
     expect(city.vipMigratedAt).toBe(5000)
     expect(city.omega?.neoSimoleons).toBe(40)
     expect(city.massTransit?.railTokens).toBeGreaterThan(0)
-    const order = (r.changeLog ?? []).map((e) => MIGRATION_CHAIN_ORDER.indexOf(e.step))
+    const order = (r.changeLog ?? []).map((e) => ALL_MIGRATION_STEPS.indexOf(e.step))
     expect(order.every((i) => i >= 0)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))
     const steps = new Set((r.changeLog ?? []).map((e) => e.step))

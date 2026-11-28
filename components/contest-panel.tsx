@@ -1,14 +1,14 @@
 "use client"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { api, defaultIdempotencyKey, type ContestChoiceView, type ContestResult, type ContestView } from "@/lib/client/api"
-import { assignmentDefById, rerollsPerWeek } from "@/lib/game/contest"
+import { api, defaultIdempotencyKey, type ContestChoiceView, type ContestResult, type ContestSlotView, type ContestView } from "@/lib/client/api"
+import { assignmentDefById } from "@/lib/game/contest"
 import type { CityState } from "@/lib/game/types"
 import PanelLayout, { PanelSection } from "./panel-layout"
-import { formatCountdown, initialContestSlots, pickSlot, rerollSlot, rerollsRemaining, syncSlotProgress, type ContestSlotsState } from "./mechanics-panels-logic"
+import { formatCountdown } from "./mechanics-panels-logic"
 import { createKeyBook, storeErrorMessage } from "./store-logic"
 
 export interface ContestPanelProps {
-  /** Called with the City returned by the Server after a read or claim. */
+  /** Called with the City returned by the Server after a read, pick, reroll or claim. */
   onCity: (city: CityState) => void
   onClose: () => void
 }
@@ -17,31 +17,21 @@ function formatDate(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10)
 }
 
-const storageKey = (week: number, league: number) => `contest-slots:${week}:${league}`
-
-function loadSlots(view: ContestView): ContestSlotsState {
-  const fresh = initialContestSlots(view.week.index, view.league, view.festivalActive ?? false, view.slots?.length ?? 0)
-  try {
-    const raw = typeof localStorage === "undefined" ? null : localStorage.getItem(storageKey(view.week.index, view.league))
-    if (!raw) return fresh
-    const parsed = JSON.parse(raw) as ContestSlotsState
-    if (parsed.weekIndex === fresh.weekIndex && parsed.league === fresh.league && parsed.slots?.length === fresh.slots.length) return parsed
-  } catch {
-    /* fall through to a fresh state */
-  }
-  return fresh
+/** A slot whose timer ran out before the target was reached reads as failed until the Server reports it. */
+function effectiveStatus(slot: ContestSlotView, progress: number, target: number, now: number): ContestSlotView["status"] {
+  if (slot.status === "active" && slot.endsAt !== null && slot.endsAt <= now && progress < target) return "failed"
+  return slot.status
 }
 
 /**
- * Weekly Assignments and Contest of Mayors: pick one choice per slot, watch its timer and reroll (Req 10.2, 10.3, 10.6).
+ * Weekly Assignments and Contest of Mayors: pick one choice per slot, watch its timer and reroll (Req 8.4, 8.5, 8.8).
  *
- * Limitation: the server exposes the offered choices and progress but has no pick or reroll endpoint yet, so the
- * picked choice, its timer and the reroll count are held on this device (localStorage, per week and League).
- * Claims are still validated and credited by the server. See docs/parity-changes.md.
+ * The picked choice, its timer and the reroll count are persisted by the Server and read from GET /api/contest. The
+ * reroll limit and cost shown come from the same response. Picks that an older version kept in localStorage are
+ * uploaded once on load (Req 8.13, 8.14).
  */
 export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
   const [contest, setContest] = useState<ContestView | null>(null)
-  const [slotState, setSlotState] = useState<ContestSlotsState | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [now, setNow] = useState(() => Date.now())
@@ -51,7 +41,6 @@ export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
     (r: ContestResult) => {
       if (r.ok) {
         setContest(r.contest)
-        setSlotState((prev) => (prev && prev.weekIndex === r.contest.week.index && prev.league === r.contest.league ? prev : loadSlots(r.contest)))
         onCity(r.city)
       }
     },
@@ -60,11 +49,22 @@ export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
 
   useEffect(() => {
     let live = true
-    void api.getContest().then((r) => {
+    void (async () => {
+      let r = await api.getContest()
       if (!live) return
-      if (r.ok) apply(r)
-      else setMessage(storeErrorMessage(r))
-    })
+      if (!r.ok) {
+        setMessage(storeErrorMessage(r))
+        return
+      }
+      apply(r)
+      const m = await api.migrateLegacyContestSlots(r.contest.week.index)
+      if (!live) return
+      if (!m.ok) setMessage(m.message)
+      else if (m.uploaded > 0) {
+        r = await api.getContest()
+        if (live && r.ok) apply(r)
+      }
+    })()
     return () => {
       live = false
     }
@@ -76,127 +76,114 @@ export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
     return () => clearInterval(id)
   }, [])
 
-  useEffect(() => {
-    if (!slotState) return
-    try {
-      localStorage.setItem(storageKey(slotState.weekIndex, slotState.league), JSON.stringify(slotState))
-    } catch {
-      /* storage unavailable */
-    }
-  }, [slotState])
-
   const choiceById = useMemo(() => {
     const m = new Map<string, ContestChoiceView>()
     for (const s of contest?.slots ?? []) for (const c of s.choices) m.set(c.templateId, c)
     return m
   }, [contest])
 
-  const claim = async (templateId: string) => {
-    const op = `claim:${templateId}`
+  const run = async (op: string, call: (key: string) => Promise<ContestResult>, done: string) => {
     setBusy(true)
-    const r = await api.claimContestAssignment(templateId, keys.current.keyFor(op))
+    const r = await call(keys.current.keyFor(op))
     keys.current.settle(op, r)
     setBusy(false)
     if (r.ok) {
       apply(r)
-      setMessage("Assignment claimed.")
+      setMessage(done)
     } else {
       setMessage(storeErrorMessage(r))
     }
   }
 
-  const pick = (slotIndex: number, choiceId: string) => {
-    if (!slotState) return
-    const r = pickSlot(slotState, slotIndex, choiceId, Date.now())
-    setSlotState(r.state)
-    setMessage(r.error ?? "Assignment started.")
-  }
+  const claim = (templateId: string) => run(`claim:${templateId}`, (k) => api.claimContestAssignment(templateId, k), "Assignment claimed.")
+  const pick = (slotIndex: number, choiceId: string) => run(`pick:${slotIndex}:${choiceId}`, (k) => api.pickContestChoice(slotIndex, choiceId, k), "Assignment started.")
   const doReroll = (slotIndex: number) => {
-    if (!slotState) return
-    const r = rerollSlot(slotState, slotIndex)
-    setSlotState(r.state)
-    setMessage(r.error ?? "Rerolled.")
+    // Each reroll is a new action, so its key includes the slot's reroll count.
+    const used = contest?.slots?.find((s) => s.slotIndex === slotIndex)?.slotRerollsUsed ?? 0
+    return run(`reroll:${slotIndex}:${used}`, (k) => api.rerollContestSlot(slotIndex, k), "Rerolled.")
   }
+
+  const remaining = contest?.rerollsRemaining ?? 0
+  const rerollLabel = `Reroll${contest?.rerollCost !== undefined ? ` (${contest.rerollCost} Simoleons, ${remaining} left)` : ` (${remaining} left)`}`
 
   return (
     <PanelLayout title="Contest of Mayors" panelId="contest" onClose={onClose}>
       {message && <p role="status">{message}</p>}
       <PanelSection title="This week">
-        {(!contest || !slotState) && <p className="mn-muted">Loading…</p>}
-        {contest && slotState && (
+        {!contest && <p className="mn-muted">Loading…</p>}
+        {contest && (
           <>
             <p>
               Week {contest.week.index} ({formatDate(contest.week.startsAt)} to {formatDate(contest.week.endsAt)}) · League <b>{contest.league}</b> · Points <b>{contest.points}</b>
             </p>
             <p data-testid="contest-rerolls">
-              Rerolls left <b>{rerollsRemaining(slotState)}</b> / {rerollsPerWeek(slotState.festivalActive)}
-              {slotState.festivalActive ? " (Festival of Lights)" : ""} · Week ends in {formatCountdown(contest.week.endsAt - now)}
+              Rerolls left <b>{remaining}</b> / {contest.rerollLimit ?? remaining}
+              {contest.rerollCost !== undefined ? ` · ${contest.rerollCost} Simoleons each` : ""}
+              {contest.festivalActive ? " (Festival of Lights)" : ""} · Week ends in {formatCountdown(contest.week.endsAt - now)}
             </p>
           </>
         )}
       </PanelSection>
-      {contest &&
-        slotState &&
-        slotState.slots.map((slot, i) => {
-          const live = syncSlotProgress(slot, slot.pickedId ? (choiceById.get(slot.pickedId)?.progress ?? 0) : 0, now)
-          const picked = live.pickedId ? (choiceById.get(live.pickedId) ?? null) : null
-          const def = live.pickedId ? assignmentDefById(live.pickedId) : undefined
-          return (
-            <PanelSection key={slot.slotIndex} title={`Slot ${i + 1}`} testId="contest-slot">
-              {live.status === "offered" || live.status === "failed" ? (
-                <>
-                  {live.status === "failed" && <p className="mn-muted">The timer ended before the target was reached. Pick another assignment.</p>}
-                  {live.offered.map((id) => {
-                    const c = choiceById.get(id)
-                    const d = assignmentDefById(id)
-                    return (
-                      <div key={id} className="mn-row" data-testid="contest-choice">
-                        <span>
-                          {c?.name ?? d?.name ?? id}
-                          <br />
-                          <small className="mn-muted">
-                            target {c?.target ?? d?.target} · {c?.contestPoints} contest pts · {c?.passPoints} pass pts{d ? ` · ${formatCountdown(d.durationMs)}` : ""}
-                          </small>
-                        </span>
-                        <button className="mn-btn small primary" onClick={() => pick(i, id)}>
-                          Pick
-                        </button>
-                      </div>
-                    )
-                  })}
-                  <button className="mn-btn small" disabled={rerollsRemaining(slotState) < 1} onClick={() => doReroll(i)} data-testid="contest-reroll">
-                    Reroll ({rerollsRemaining(slotState)} left)
-                  </button>
-                </>
-              ) : (
-                <div className="mn-row" data-testid="contest-assignment" data-claimed={picked?.claimed ?? false} data-status={live.status}>
-                  <span>
-                    {picked?.name ?? def?.name}
-                    <br />
-                    <small className="mn-muted">
-                      {Math.min(picked?.progress ?? 0, live.target ?? 0)} / {live.target} ·{" "}
-                      {live.status === "active" && live.endsAt !== undefined ? <span data-testid="contest-timer">{formatCountdown(live.endsAt - now)} left</span> : "Completed"}
-                    </small>
-                  </span>
-                  <span className="mn-row">
-                    {live.status === "active" && (
-                      <button className="mn-btn small" disabled={rerollsRemaining(slotState) < 1} onClick={() => doReroll(i)} data-testid="contest-reroll">
-                        Reroll ({rerollsRemaining(slotState)} left)
+      {contest?.slots?.map((slot, i) => {
+        const picked = slot.pickedId ? (choiceById.get(slot.pickedId) ?? null) : null
+        const def = slot.pickedId ? assignmentDefById(slot.pickedId) : undefined
+        const target = picked?.target ?? def?.target ?? 0
+        const status = effectiveStatus(slot, picked?.progress ?? 0, target, now)
+        return (
+          <PanelSection key={slot.slotIndex} title={`Slot ${i + 1}`} testId="contest-slot">
+            {status === "offered" || status === "failed" ? (
+              <>
+                {status === "failed" && <p className="mn-muted">The timer ended before the target was reached. Pick another assignment.</p>}
+                {slot.choices.map((c) => {
+                  const d = assignmentDefById(c.templateId)
+                  return (
+                    <div key={c.templateId} className="mn-row" data-testid="contest-choice">
+                      <span>
+                        {c.name ?? d?.name ?? c.templateId}
+                        <br />
+                        <small className="mn-muted">
+                          target {c.target ?? d?.target} · {c.contestPoints} contest pts · {c.passPoints} pass pts{d ? ` · ${formatCountdown(d.durationMs)}` : ""}
+                        </small>
+                      </span>
+                      <button className="mn-btn small primary" disabled={busy} onClick={() => void pick(slot.slotIndex, c.templateId)}>
+                        Pick
                       </button>
-                    )}
-                    <button
-                      className="mn-btn small primary"
-                      disabled={busy || !picked || picked.claimed || picked.progress < picked.target}
-                      onClick={() => picked && void claim(picked.templateId)}
-                    >
-                      {picked?.claimed ? "Claimed" : picked && picked.progress >= picked.target ? "Claim" : "In progress"}
+                    </div>
+                  )
+                })}
+                <button className="mn-btn small" disabled={busy || remaining < 1} onClick={() => void doReroll(slot.slotIndex)} data-testid="contest-reroll">
+                  {rerollLabel}
+                </button>
+              </>
+            ) : (
+              <div className="mn-row" data-testid="contest-assignment" data-claimed={picked?.claimed ?? false} data-status={status}>
+                <span>
+                  {picked?.name ?? def?.name}
+                  <br />
+                  <small className="mn-muted">
+                    {Math.min(picked?.progress ?? 0, target)} / {target} ·{" "}
+                    {status === "active" && slot.endsAt !== null ? <span data-testid="contest-timer">{formatCountdown(slot.endsAt - now)} left</span> : "Completed"}
+                  </small>
+                </span>
+                <span className="mn-row">
+                  {status === "active" && (
+                    <button className="mn-btn small" disabled={busy || remaining < 1} onClick={() => void doReroll(slot.slotIndex)} data-testid="contest-reroll">
+                      {rerollLabel}
                     </button>
-                  </span>
-                </div>
-              )}
-            </PanelSection>
-          )
-        })}
+                  )}
+                  <button
+                    className="mn-btn small primary"
+                    disabled={busy || !picked || picked.claimed || picked.progress < picked.target}
+                    onClick={() => picked && void claim(picked.templateId)}
+                  >
+                    {picked?.claimed ? "Claimed" : picked && picked.progress >= picked.target ? "Claim" : "In progress"}
+                  </button>
+                </span>
+              </div>
+            )}
+          </PanelSection>
+        )
+      })}
     </PanelLayout>
   )
 }

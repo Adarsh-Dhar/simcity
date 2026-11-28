@@ -399,9 +399,56 @@ export interface CityState {
   vip?: { monthlyPoints: number; monthKey: string; claimedThisMonth: readonly number[]; lastRolloverMonth?: string }
   /** Set once the VIP monthly migration has run (Req 14.10). */
   vipMigratedAt?: number
+  /** Set once the OMEGA II research re-timing has run (audit-remediation Req 5.4). */
+  omegaResearchMigratedAt?: number
+  /** Set once invalid Time_Settings were clamped to the nearest preset hour (audit-remediation Req 12.3). */
+  timeOfDayMigratedAt?: number
   timeControlUnlocked?: boolean
   /** Region id -> hour 0.00-23.99. */
   regionTimeSettings?: Readonly<Record<string, number>>
+
+  // ---- Buildit parity audit remediation (all optional; absent means default/locked/not built) ----
+  /** Service_Events raised for buildings lacking coverage (Req 6.1). */
+  serviceEvents?: ServiceEventState[]
+  /** Airport build and plane state (Req 15.14, 15.15). */
+  airport?: AirportState
+  /** Epic_Project progress by project id (Req 16.11). */
+  epicProjects?: Readonly<Record<string, EpicProjectProgress>>
+  /** Maxis_Manor state (Req 17.9). */
+  maxisManor?: MaxisManorState
+}
+
+export interface ServiceEventState {
+  id: string
+  kind: "fire" | "crime" | "health"
+  buildingId: string
+  startedAt: number
+  handledAt?: number
+  droneId?: string
+}
+
+export interface AirportState {
+  built: boolean
+  buildEndsAt?: number
+  planes: Readonly<
+    Record<string, { destinationId?: string; busyUntil?: number; rewardClaimable?: boolean }>
+  >
+}
+
+export interface EpicProjectProgress {
+  /** 1-based index into EpicProjectDef.stages. */
+  stage: number
+  /** Delivered quantity per material id. */
+  progress: Record<string, number>
+  startedAt: number
+  completedAt?: number
+  claimedAt?: number
+}
+
+export interface MaxisManorState {
+  /** 0 = not built. */
+  level: number
+  unlockedAt?: number
 }
 
 /** Ordered front-to-rear car assembly of one train. */

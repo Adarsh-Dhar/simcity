@@ -22,7 +22,7 @@ export type { SkyBridge, EmergencyDroneState }
 // ---------------------------------------------------------------------------
 // Emergency drones (Req 8.1, 8.2)
 
-function centreOf(b: Building): { x: number; y: number } {
+export function centreOf(b: Building): { x: number; y: number } {
   const def = defFor(b)
   const swap = b.rotation === 1 || b.rotation === 3
   const w = def ? (swap ? def.height : def.width) : 1
@@ -30,8 +30,20 @@ function centreOf(b: Building): { x: number; y: number } {
   return { x: b.x + (w - 1) / 2, y: b.y + (h - 1) / 2 }
 }
 
-/** True when the tile lies within range of an operating ControlNet provider. */
-export function tileInControlNetCoverage(city: Pick<CityState, "buildings">, tile: { x: number; y: number }): boolean {
+/**
+ * True when the tile lies within range of an operating ControlNet provider, or within
+ * SKY_BRIDGE_MAX_SPAN tiles of the far end (`toBuildingId`) of an existing Sky_Bridge (Req 6.7).
+ * The bridge extends coverage from its `fromBuildingId` anchor to its `toBuildingId` anchor. A
+ * bridge whose anchor building is gone (demolished) extends nothing (Req 6.8).
+ */
+export function tileInControlNetCoverage(city: Pick<CityState, "buildings"> & { omega?: CityState["omega"] }, tile: { x: number; y: number }): boolean {
+  for (const bridge of city.omega?.skyBridges ?? []) {
+    const from = city.buildings.find((b) => b.id === bridge.fromBuildingId)
+    const to = city.buildings.find((b) => b.id === bridge.toBuildingId)
+    if (!from || !to) continue
+    const c = centreOf(to)
+    if (Math.hypot(c.x - tile.x, c.y - tile.y) <= SKY_BRIDGE_MAX_SPAN) return true
+  }
   const cov = computeCoverage([...city.buildings])
   for (const [id, load] of Object.entries(cov.load)) {
     if (load.kind !== "control") continue
@@ -64,6 +76,7 @@ export function activeDrones(city: Pick<CityState, "omega">, now: number): Emerg
  * unchanged, so the event keeps its standard duration and outcome (Req 8.2).
  */
 export function dispatchDroneIfAvailable(city: CityState, eventId: string, eventTile: { x: number; y: number }, now: number): CityState {
+  if (omegaOf(city).drones.some((d) => d.targetEventId === eventId)) return city
   const fleet = fleetOf(city)
   const idle = fleet.findIndex((d) => (d.busyUntil ?? 0) <= now)
   if (idle < 0) return city

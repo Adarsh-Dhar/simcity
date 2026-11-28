@@ -5,6 +5,10 @@ import { describe, expect, it } from "vitest"
 const root = process.cwd()
 const audit = readFileSync(join(root, "docs", "parity-audit.md"), "utf8").split("\n")
 const sources = readFileSync(join(root, "docs", "parity-sources.md"), "utf8").split("\n")
+const STATUS_HEADING = "## Parity status table"
+const STATUS_ROWS = 21
+const STATUSES = ["complete", "partial", "missing"]
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const AREAS = "ABCDEFGHIJKLM".split("")
 
 /** Lines under the heading that starts with `prefix`, up to the next heading of the same or higher level. */
@@ -79,7 +83,11 @@ describe("docs/parity-audit.md", () => {
   it("has no pending after-states and ends with a 12-row checklist table", () => {
     expect(audit.join("\n")).not.toMatch(/\*\*After:\*\* pending/)
     const start = audit.findIndex((l) => l.startsWith("## Acceptance checklist"))
-    expect(start).toBeGreaterThan(0)
+    // The 12-item checklist was replaced by the 21-row status table (task 12.2).
+    if (start < 0) {
+      expect(audit.some((l) => l.startsWith(STATUS_HEADING))).toBe(true)
+      return
+    }
     const rows = audit.slice(start).filter((l) => /^\| \d+ \|/.test(l))
     expect(rows).toHaveLength(12)
     for (const r of rows) {
@@ -87,5 +95,125 @@ describe("docs/parity-audit.md", () => {
       expect(["done", "partial", "open"]).toContain(cells[3])
       expect(cells[4].length).toBeGreaterThan(0)
     }
+  })
+})
+
+// ---- 21-row status table (Requirements 1.1, 1.3-1.7, 2.9, 6.14) ----
+
+const REQUIRED_COLUMNS = ["system", "status", "previous status", "justification", "evidence", "tests", "open items"]
+const REQUIRED_META: { label: string; kind: "date" | "count" }[] = [
+  { label: "last updated", kind: "date" },
+  { label: "retrieval date", kind: "date" },
+  { label: "sourced before", kind: "count" },
+  { label: "unsourced before", kind: "count" },
+  { label: "sourced after", kind: "count" },
+  { label: "unsourced after", kind: "count" },
+  { label: "drone_dispatcher call sites", kind: "count" },
+]
+
+function realDate(v: string): boolean {
+  if (!ISO_DATE.test(v)) return false
+  const d = new Date(`${v}T00:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v
+}
+
+/** Validates the status-table block of the audit; returns problem messages naming the system and cell. */
+export function validateStatusTable(lines: string[]): string[] {
+  const problems: string[] = []
+  const start = lines.findIndex((l) => l.startsWith(STATUS_HEADING))
+  if (start < 0) return [`missing heading "${STATUS_HEADING}"`]
+  const body: string[] = []
+  for (const l of lines.slice(start + 1)) {
+    if (/^#{1,2} /.test(l)) break
+    body.push(l)
+  }
+  const tableLines = body.filter((l) => l.trim().startsWith("|"))
+  const header = tableLines[0]?.split("|").slice(1, -1).map((c) => c.trim().toLowerCase())
+  if (!header) return ["status table has no header row"]
+  const idx: Record<string, number> = {}
+  for (const col of REQUIRED_COLUMNS) {
+    const i = header.indexOf(col)
+    if (i < 0) problems.push(`missing column "${col}"`)
+    idx[col] = i
+  }
+  if (problems.length) return problems
+  const rows = tableLines.slice(1).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()))
+    .filter((c) => !c.every((x) => /^:?-+:?$/.test(x)))
+  if (rows.length !== STATUS_ROWS) problems.push(`expected ${STATUS_ROWS} rows, found ${rows.length}`)
+  for (const cells of rows) {
+    const sys = cells[idx.system] || "(unnamed row)"
+    for (const col of ["system", "status", "evidence", "open items"]) {
+      if (!cells[idx[col]]) problems.push(`${sys}: empty ${col} cell`)
+    }
+    const status = cells[idx.status]?.replace(/`/g, "")
+    if (status && !STATUSES.includes(status)) problems.push(`${sys}: status cell "${status}" is not complete/partial/missing`)
+    const prev = cells[idx["previous status"]]?.replace(/`/g, "") ?? ""
+    const changed = prev !== "" && prev.toLowerCase() !== "none" && prev.toLowerCase() !== "unchanged" && prev !== status
+    if (changed) {
+      if (!["complete", "partial", "missing", "not audited"].includes(prev.toLowerCase()))
+        problems.push(`${sys}: previous status cell "${prev}" is invalid`)
+      if (!cells[idx.justification]) problems.push(`${sys}: empty justification cell for changed status`)
+    }
+  }
+  const text = lines.join("\n")
+  for (const m of REQUIRED_META) {
+    const re = new RegExp(`^\\s*(?:[-*]\\s*)?(?:\\*\\*)?${m.label}(?:\\*\\*)?\\s*:\\s*(?:\\*\\*)?\\s*(\\S+)`, "im")
+    const v = text.match(re)?.[1]?.replace(/[`*]/g, "")
+    if (!v) problems.push(`missing "${m.label}" value`)
+    else if (m.kind === "date" && !realDate(v)) problems.push(`"${m.label}" is not an ISO YYYY-MM-DD date: ${v}`)
+    else if (m.kind === "count" && !/^\d+$/.test(v)) problems.push(`"${m.label}" is not a count: ${v}`)
+  }
+  return problems
+}
+
+describe("21-row status table validator", () => {
+  const meta = [
+    "Last updated: 2026-11-27",
+    "Retrieval date: 2026-11-27",
+    "Sourced before: 10",
+    "Unsourced before: 90",
+    "Sourced after: 20",
+    "Unsourced after: 80",
+    "Drone_Dispatcher call sites: 2",
+  ]
+  const head = "| System | Status | Previous status | Justification | Evidence | Tests | Open items |"
+  const row = (n: number, over: Partial<Record<string, string>> = {}) =>
+    `| ${over.system ?? `Sys ${n}`} | ${over.status ?? "complete"} | ${over.prev ?? "none"} | ${over.just ?? "none"} | ${over.ev ?? "lib/x.ts"} | t | ${over.open ?? "none"} |`
+  const doc = (rows: string[], m = meta) => [STATUS_HEADING, "", ...m, "", head, "|---|---|---|---|---|---|---|", ...rows]
+  const good = Array.from({ length: 21 }, (_, i) => row(i + 1))
+
+  it("accepts a well-formed table", () => {
+    expect(validateStatusTable(doc(good))).toEqual([])
+  })
+  it("fails with the wrong row count", () => {
+    expect(validateStatusTable(doc(good.slice(1)))[0]).toMatch(/expected 21 rows, found 20/)
+  })
+  it("names the system and cell for empty or invalid cells", () => {
+    const rows = [...good]
+    rows[0] = row(1, { system: "Regions", status: "", ev: "" })
+    rows[1] = row(2, { system: "Port", open: "" })
+    rows[2] = row(3, { system: "VIP", status: "done" })
+    const p = validateStatusTable(doc(rows))
+    expect(p).toContain("Regions: empty status cell")
+    expect(p).toContain("Regions: empty evidence cell")
+    expect(p).toContain("Port: empty open items cell")
+    expect(p.some((x) => x.startsWith("VIP: status cell"))).toBe(true)
+  })
+  it("requires justification when status changed", () => {
+    const rows = [...good]
+    rows[0] = row(1, { system: "Regions", prev: "partial", just: "" })
+    expect(validateStatusTable(doc(rows))).toContain("Regions: empty justification cell for changed status")
+  })
+  it("requires ISO dates and counts", () => {
+    const bad = meta.map((m) => m.replace("2026-11-27", "27/11/2026")).filter((m) => !m.startsWith("Drone"))
+    const p = validateStatusTable(doc(good, bad))
+    expect(p.some((x) => /last updated.*ISO/.test(x))).toBe(true)
+    expect(p).toContain('missing "drone_dispatcher call sites" value')
+  })
+})
+
+describe("docs/parity-audit.md status table", () => {
+  it("has 21 complete rows with dates, counts and the Drone_Dispatcher call-site count", () => {
+    expect(validateStatusTable(audit)).toEqual([])
   })
 })

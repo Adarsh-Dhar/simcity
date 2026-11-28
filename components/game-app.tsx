@@ -78,6 +78,9 @@ import SeasonPanel from "./season-panel"
 import DesignChallengePanel from "./design-challenge-panel"
 import MayorsPassPanel from "./mayors-pass-panel"
 import ContestPanel from "./contest-panel"
+import AirportPanel from "./airport-panel"
+import EpicProjectsPanel from "./epic-projects-panel"
+import ManorPanel from "./manor-panel"
 import TimeOfDayControl from "./time-of-day-control"
 import { CAPITAL_REGION_ID, regionTimeOfDay } from "@/lib/game/lighting"
 import { Icon, iconId } from "./icon-set"
@@ -225,7 +228,7 @@ const NET_ICON: Record<NetKind, string> = {
   control: "🛰",
 }
 
-type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "contests" | "pass" | "store" | "clubs" | "profile"
+type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "clubs" | "profile"
 
 const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
@@ -245,6 +248,9 @@ const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "vu", label: "Vu Tower", icon: Zap },
   { id: "meteorology", label: "Meteorology", icon: Globe },
   { id: "satellite", label: "Satellite", icon: Building2 },
+  { id: "airport", label: "Airport", icon: Package },
+  { id: "epic", label: "Epic Projects", icon: Building2 },
+  { id: "manor", label: "Manor", icon: Building2 },
   { id: "contests", label: "Contests", icon: Trophy },
   { id: "pass", label: "Mayor's Pass", icon: Trophy },
   { id: "store", label: "Store", icon: Gem },
@@ -1707,6 +1713,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         <ContestPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />
       </div>
     ),
+    airport: () => <AirportPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />,
+    epic: () => <EpicProjectsPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />,
+    manor: () => <ManorPanel onChanged={() => void api.loadCity().then((r) => r.ok && adoptHeldCity())} />,
     pass: () => <MayorsPassPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />,
     store: () => (
       <div className="mn-grid cols-2">

@@ -5,7 +5,8 @@ import { FESTIVAL_SEASONAL_BUILDINGS } from "./festival.catalogue"
 import { HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS } from "./hotspots.catalogue"
 import { NEO_STORAGE_CAPACITY } from "./omega.catalogue"
 import type { ObjectiveKind } from "./types"
-import { FIRST_REGION_CAPITAL_LEVEL, MAYORS_PASS, REGION_POPULATION_MILESTONES, STREETCARS, VU_TOWER } from "./tuning"
+import { OFFICIAL_REGIONS } from "./regions.catalogue"
+import { FIRST_REGION_CAPITAL_LEVEL, MAYORS_PASS, STREETCARS, VU_TOWER } from "./tuning"
 
 export const GRID = {
   width: 48,
@@ -193,7 +194,7 @@ const EXTRA_SPEC_ROWS = [
     sb("worship", `spec_${c.id}_shrine`, `${c.name} Shrine`, 6 + i, 1500 + i * 200, 600, "happiness", 2 + (i % 3), 8, { worshipCategory: c.id, icon: wc(c.id) }),
     sb("worship", `spec_${c.id}_temple`, `Grand ${c.name}`, 12 + i, 6000 + i * 500, 2400, "happiness", 5 + (i % 3), 13, { worshipCategory: c.id, icon: wc(c.id) }),
   ]),
-  // hot spots: one per THEMED_REGIONS ladder entry (gap-closure Req 10.4, 10.5). `level` bonus scales via hotSpotBonusFactor.
+  // hot spots: one per Official_Region (gap-closure Req 10.4, 10.5). `level` bonus scales via hotSpotBonusFactor.
   sb("hot_spots", "spec_hot_forest_cafe", "Canopy Cafe", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍃", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_forest_cafe, maxLevel: HOT_SPOT_MAX_LEVEL }),
   sb("hot_spots", "spec_hot_desert_bazaar", "Mesa Bazaar", 13, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏜️", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_desert_bazaar, maxLevel: HOT_SPOT_MAX_LEVEL }),
   sb("hot_spots", "spec_hot_industrial_pier", "Harbor Pier Market", 16, 8000, 3000, "happiness", 5, 12, { icon: "⚓", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_industrial_pier, maxLevel: HOT_SPOT_MAX_LEVEL }),
@@ -2549,14 +2550,23 @@ export interface PassReward {
 
 export { MAYORS_PASS }
 
-/** Cumulative points needed to reach tier i (1-based); explicit and strictly increasing (Req 15.2, gap-closure 12.8). */
+/**
+ * Cumulative points needed to reach tier i (1-based); explicit and strictly increasing (Req 15.2, gap-closure 12.8).
+ * Sourced: the 48 per-tier values of https://simcity-buildit.fandom.com/wiki/Mayor%E2%80%99s_Pass_Season_56:_Vibrant_Chicago
+ * (5,000 for tier 1, 8,920 for tiers 2-15, 16,250 for tiers 16-27, 28,500 for tiers 28-35, 32,330 for tiers 36-38,
+ * 15,000 for tiers 39-48; cumulative 649,870 at tier 38 and 799,870 at tier 48).
+ */
 export const MAYORS_PASS_THRESHOLDS: readonly number[] = [
-  100, 220, 360, 520, 700,
-  900, 1120, 1360, 1620, 1900,
-  2200, 2520, 2860, 3220, 3600,
-  4000, 4420, 4860, 5320, 5800,
-  6300, 6820, 7360, 7920, 8500,
-  9100, 9720, 10360, 11020, 11700,
+  5000, 13920, 22840, 31760, 40680,
+  49600, 58520, 67440, 76360, 85280,
+  94200, 103120, 112040, 120960, 129880,
+  146130, 162380, 178630, 194880, 211130,
+  227380, 243630, 259880, 276130, 292380,
+  308630, 324880, 353380, 381880, 410380,
+  438880, 467380, 495880, 524380, 552880,
+  585210, 617540, 649870, 664870, 679870,
+  694870, 709870, 724870, 739870, 754870,
+  769870, 784870, 799870,
 ]
 
 /** Explicit per-tier, per-track rewards; index 0 is tier 1 (gap-closure 12.9). */
@@ -2592,6 +2602,24 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { cityCash: 1 }, // 28
     { specialItems: { trade_voucher: 1 } }, // 29
     { seasonalBuilding: "season_fountain" }, // 30
+    { simoleons: 15500 }, // 31 (unsourced placeholder)
+    { materials: { metal: 5, wood: 5 } }, // 32 (unsourced placeholder)
+    { cityCash: 1 }, // 33 (unsourced placeholder)
+    { specialItems: { storage_expansion: 1 } }, // 34 (unsourced placeholder)
+    { specialItems: { golden_key: 1 } }, // 35 (unsourced placeholder)
+    { simoleons: 18000 }, // 36 (unsourced placeholder)
+    { materials: { metal: 5, wood: 5 } }, // 37 (unsourced placeholder)
+    { cityCash: 1 }, // 38 (unsourced placeholder)
+    { specialItems: { trade_voucher: 1 } }, // 39 (unsourced placeholder)
+    { specialItems: { golden_key: 1 } }, // 40 (unsourced placeholder)
+    { simoleons: 20500 }, // 41 (unsourced placeholder)
+    { materials: { metal: 5, wood: 5 } }, // 42 (unsourced placeholder)
+    { cityCash: 1 }, // 43 (unsourced placeholder)
+    { specialItems: { storage_expansion: 1 } }, // 44 (unsourced placeholder)
+    { specialItems: { golden_key: 1 } }, // 45 (unsourced placeholder)
+    { simoleons: 23000 }, // 46 (unsourced placeholder)
+    { materials: { metal: 5, wood: 5 } }, // 47 (unsourced placeholder)
+    { cityCash: 1 }, // 48 (unsourced placeholder)
   ],
   premium: [
     { simoleons: 1000 }, // 1
@@ -2624,6 +2652,24 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { cityCash: 2 }, // 28
     { specialItems: { trade_voucher: 2 } }, // 29
     { seasonalBuilding: "season_clock_tower", decoration: "season_banner_arch" }, // 30
+    { simoleons: 31000 }, // 31 (unsourced placeholder)
+    { materials: { metal: 10, wood: 10 } }, // 32 (unsourced placeholder)
+    { cityCash: 2 }, // 33 (unsourced placeholder)
+    { specialItems: { storage_expansion: 1 } }, // 34 (unsourced placeholder)
+    { specialItems: { golden_key: 1 } }, // 35 (unsourced placeholder)
+    { simoleons: 36000 }, // 36 (unsourced placeholder)
+    { materials: { metal: 10, wood: 10 } }, // 37 (unsourced placeholder)
+    { cityCash: 2 }, // 38 (unsourced placeholder)
+    { specialItems: { trade_voucher: 2 } }, // 39 (unsourced placeholder)
+    { specialItems: { golden_key: 1 } }, // 40 (unsourced placeholder)
+    { simoleons: 41000 }, // 41 (unsourced placeholder)
+    { materials: { metal: 10, wood: 10 } }, // 42 (unsourced placeholder)
+    { cityCash: 2 }, // 43 (unsourced placeholder)
+    { specialItems: { storage_expansion: 1 } }, // 44 (unsourced placeholder)
+    { specialItems: { golden_key: 1 } }, // 45 (unsourced placeholder)
+    { simoleons: 46000 }, // 46 (unsourced placeholder)
+    { materials: { metal: 10, wood: 10 } }, // 47 (unsourced placeholder)
+    { cityCash: 2 }, // 48 (unsourced placeholder)
   ],
   premium_plus: [
     { simoleons: 2000 }, // 1
@@ -2656,6 +2702,24 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { cityCash: 4 }, // 28
     { specialItems: { trade_voucher: 4 } }, // 29
     { seasonalBuilding: "season_grand_gazebo", decoration: "season_gilded_statue" }, // 30
+    { simoleons: 62000 }, // 31 (unsourced placeholder)
+    { materials: { metal: 20, wood: 20 } }, // 32 (unsourced placeholder)
+    { cityCash: 4 }, // 33 (unsourced placeholder)
+    { specialItems: { storage_expansion: 1 } }, // 34 (unsourced placeholder)
+    { specialItems: { platinum_key: 1 } }, // 35 (unsourced placeholder)
+    { simoleons: 72000 }, // 36 (unsourced placeholder)
+    { materials: { metal: 20, wood: 20 } }, // 37 (unsourced placeholder)
+    { cityCash: 4 }, // 38 (unsourced placeholder)
+    { specialItems: { trade_voucher: 4 } }, // 39 (unsourced placeholder)
+    { specialItems: { platinum_key: 1 } }, // 40 (unsourced placeholder)
+    { simoleons: 82000 }, // 41 (unsourced placeholder)
+    { materials: { metal: 20, wood: 20 } }, // 42 (unsourced placeholder)
+    { cityCash: 4 }, // 43 (unsourced placeholder)
+    { specialItems: { storage_expansion: 1 } }, // 44 (unsourced placeholder)
+    { specialItems: { platinum_key: 1 } }, // 45 (unsourced placeholder)
+    { simoleons: 92000 }, // 46 (unsourced placeholder)
+    { materials: { metal: 20, wood: 20 } }, // 47 (unsourced placeholder)
+    { cityCash: 4 }, // 48 (unsourced placeholder)
   ],
 }
 
@@ -3075,13 +3139,13 @@ assertConfigValid()
 
 // ---- satellite cities and themed regions (Req 26) ----
 
-/** A region-only material, factory, zone or crafting shop (Req 10.1, 10.9). */
+/** A region's currency (id and display name). */
 export interface RegionalEntry {
   id: string
   name: string
 }
 
-/** Original map layout of a Themed_Region (Req 10.1): terrain, palette and props for rendering. */
+/** Original map layout of a region (Req 10.1): terrain, palette and props for rendering. */
 export interface RegionMapLayout {
   width: number
   height: number
@@ -3090,6 +3154,10 @@ export interface RegionMapLayout {
   props: readonly string[]
 }
 
+/**
+ * A region as the game reads it for existing cities: production multipliers, scene layout and currency.
+ * Ladder membership, order and gates are NOT here; they come from `OFFICIAL_REGIONS` only (audit-remediation Req 3.1).
+ */
 export interface ThemedRegionDef {
   id: string
   name: string
@@ -3102,95 +3170,41 @@ export interface ThemedRegionDef {
    */
   outputMultipliers: Readonly<Record<string, number>>
   mapLayout: RegionMapLayout
-  /** Region-only materials (Req 10.1, 10.9). */
-  materials: readonly RegionalEntry[]
-  /** Regional factories (Req 10.9). */
-  factories: readonly RegionalEntry[]
-  /** Regional residential zones (Req 10.9). */
-  zones: readonly RegionalEntry[]
-  /** Regional crafting shops (Req 10.9). */
-  craftingShops: readonly RegionalEntry[]
   /** Currency earned and spent only in this region (Req 10.1). */
   regionalCurrency: RegionalEntry
-  /**
-   * Total Population across the Account's Cities needed to found here (Req 10.4, 10.5).
-   * The first region instead unlocks at Capital_City level 25 (Req 10.3) and has milestone 0.
-   */
-  populationMilestone: number
   /** True for a region removed from the founding ladder; existing cities in it still work. */
   retired?: boolean
 }
 
-/** Capital_City level that unlocks founding in the first Themed_Region (Req 10.3). */
+/** Capital_City level that unlocks founding in the first region (Req 10.3). */
 export { FIRST_REGION_CAPITAL_LEVEL }
 
-export const THEMED_REGIONS: readonly ThemedRegionDef[] = [
-  {
-    id: "forest",
-    name: "Forest Valley",
-    theme: "Timber camps, orchards and quiet woodland",
+/**
+ * Production multipliers and scene layout per Official_Region id. Custom, unsourced presentation values carried over
+ * from the previous custom regions; the ladder itself reads `OFFICIAL_REGIONS`.
+ */
+export const OFFICIAL_REGION_PRESENTATION: Readonly<Record<string, Pick<ThemedRegionDef, "outputMultipliers" | "mapLayout">>> = {
+  green_valley: {
     outputMultipliers: { wood: 2, planks: 2, seeds: 2, timber: 2 },
     mapLayout: { width: 40, height: 40, terrain: "forest", palette: { ground: "#4f7a45", accent: "#8b5a2b", water: "#4a8aa0" }, props: ["pine_tree", "log_pile", "cabin"] },
-    materials: [{ id: "amber_resin", name: "Amber Resin" }, { id: "heartwood", name: "Heartwood" }],
-    factories: [{ id: "valley_sawmill", name: "Valley Sawmill" }, { id: "resin_press", name: "Resin Press" }],
-    zones: [{ id: "lodge_homes", name: "Lodge Homes" }, { id: "glade_cottages", name: "Glade Cottages" }],
-    craftingShops: [{ id: "carvers_nook", name: "Carver's Nook" }, { id: "joinery_shed", name: "Joinery Shed" }],
-    regionalCurrency: { id: "valley_acorns", name: "Valley Acorns" },
-    populationMilestone: REGION_POPULATION_MILESTONES.forest,
   },
-  {
-    id: "desert",
-    name: "Sunbaked Mesa",
-    theme: "Dry canyons, solar farms and glassworks",
+  cactus_canyon: {
     outputMultipliers: { glass: 2, cement: 2, bricks: 2 },
     mapLayout: { width: 40, height: 40, terrain: "desert", palette: { ground: "#d8b172", accent: "#b5532f", water: "#5fa8b5" }, props: ["cactus", "mesa_rock", "adobe_wall"] },
-    materials: [{ id: "red_clay", name: "Red Clay" }, { id: "sun_salt", name: "Sun Salt" }],
-    factories: [{ id: "kiln_yard", name: "Kiln Yard" }, { id: "salt_evaporator", name: "Salt Evaporator" }],
-    zones: [{ id: "adobe_houses", name: "Adobe Houses" }, { id: "oasis_villas", name: "Oasis Villas" }],
-    craftingShops: [{ id: "potters_wheel", name: "Potter's Wheel" }, { id: "mosaic_stall", name: "Mosaic Stall" }],
-    regionalCurrency: { id: "mesa_scarabs", name: "Mesa Scarabs" },
-    populationMilestone: REGION_POPULATION_MILESTONES.desert,
   },
-  {
-    id: "industrial",
-    name: "Industrial Coast",
-    theme: "Harbors, smokestacks and heavy industry",
+  limestone_cliffs: {
     outputMultipliers: { metal: 2, minerals: 2, bricks: 2, cement: 2 },
     mapLayout: { width: 40, height: 40, terrain: "coast", palette: { ground: "#8a8f98", accent: "#c0722c", water: "#3b6f9c" }, props: ["crane", "container_stack", "smokestack"] },
-    materials: [{ id: "slag_iron", name: "Slag Iron" }, { id: "harbor_steel", name: "Harbor Steel" }],
-    factories: [{ id: "coast_foundry", name: "Coast Foundry" }, { id: "dockside_mill", name: "Dockside Mill" }],
-    zones: [{ id: "dockworker_flats", name: "Dockworker Flats" }, { id: "foreman_row", name: "Foreman Row" }],
-    craftingShops: [{ id: "anchor_smithy", name: "Anchor Smithy" }, { id: "rivet_works", name: "Rivet Works" }],
-    regionalCurrency: { id: "coast_rivets", name: "Coast Rivets" },
-    populationMilestone: REGION_POPULATION_MILESTONES.industrial,
   },
-  {
-    id: "tundra",
-    name: "Frostpeak Reach",
-    theme: "Snowfields, ice harbors and geothermal vents",
+  frosty_fjords: {
     outputMultipliers: { metal: 2, minerals: 2, chemicals: 2 },
     mapLayout: { width: 40, height: 40, terrain: "tundra", palette: { ground: "#dfe9f2", accent: "#4b6a8c", water: "#8ec5e0" }, props: ["snow_pine", "ice_block", "steam_vent"] },
-    materials: [{ id: "glacier_ice", name: "Glacier Ice" }, { id: "geo_crystal", name: "Geo Crystal" }],
-    factories: [{ id: "ice_quarry", name: "Ice Quarry" }, { id: "geothermal_smelter", name: "Geothermal Smelter" }],
-    zones: [{ id: "igloo_row", name: "Igloo Row" }, { id: "summit_chalets", name: "Summit Chalets" }],
-    craftingShops: [{ id: "furrier", name: "Furrier" }, { id: "crystal_cutter", name: "Crystal Cutter" }],
-    regionalCurrency: { id: "frost_shards", name: "Frost Shards" },
-    populationMilestone: REGION_POPULATION_MILESTONES.tundra,
   },
-  {
-    id: "island",
-    name: "Coral Isles",
-    theme: "Tropical lagoons, resorts and fishing piers",
+  sunny_isles: {
     outputMultipliers: { seeds: 2, plastic: 2, vegetables: 2 },
     mapLayout: { width: 40, height: 40, terrain: "island", palette: { ground: "#e6d9a8", accent: "#e0627a", water: "#2fa7c4" }, props: ["palm_tree", "pier", "beach_hut"] },
-    materials: [{ id: "pearl_shell", name: "Pearl Shell" }, { id: "kelp_fiber", name: "Kelp Fiber" }],
-    factories: [{ id: "cannery", name: "Cannery" }, { id: "kelp_weaver", name: "Kelp Weaver" }],
-    zones: [{ id: "stilt_houses", name: "Stilt Houses" }, { id: "lagoon_bungalows", name: "Lagoon Bungalows" }],
-    craftingShops: [{ id: "shell_jeweler", name: "Shell Jeweler" }, { id: "net_loft", name: "Net Loft" }],
-    regionalCurrency: { id: "isle_pearls", name: "Isle Pearls" },
-    populationMilestone: REGION_POPULATION_MILESTONES.island,
   },
-] as const
+}
 
 /** Regions that can no longer be founded but still resolve for existing cities (Req 4.10-4.12). */
 export const RETIRED_REGIONS: readonly ThemedRegionDef[] = [
@@ -3200,18 +3214,22 @@ export const RETIRED_REGIONS: readonly ThemedRegionDef[] = [
     theme: "Research campuses and glass towers on high ground",
     outputMultipliers: { plastic: 2, chemicals: 2, circuit: 2, phone: 2, glass: 2 },
     mapLayout: { width: 40, height: 40, terrain: "highland", palette: { ground: "#9aa7b4", accent: "#3fb6c9", water: "#5a86b8" }, props: ["antenna", "solar_panel", "glass_tower"] },
-    materials: [{ id: "quartz_wafer", name: "Quartz Wafer" }, { id: "neon_gel", name: "Neon Gel" }],
-    factories: [{ id: "chip_fab", name: "Chip Fab" }, { id: "polymer_lab", name: "Polymer Lab" }],
-    zones: [{ id: "campus_lofts", name: "Campus Lofts" }, { id: "skyline_pods", name: "Skyline Pods" }],
-    craftingShops: [{ id: "gadget_bench", name: "Gadget Bench" }, { id: "circuit_studio", name: "Circuit Studio" }],
     regionalCurrency: { id: "highland_bits", name: "Highland Bits" },
-    populationMilestone: 40_000,
     retired: true,
   },
 ] as const
 
-/** Every region definition, ladder and retired. Use for lookups of existing cities and currencies. */
-export const ALL_REGION_DEFS: readonly ThemedRegionDef[] = [...THEMED_REGIONS, ...RETIRED_REGIONS]
+/** Every region definition for lookups of existing cities and currencies: the Official_Regions, then the retired ones. */
+export const ALL_REGION_DEFS: readonly ThemedRegionDef[] = [
+  ...OFFICIAL_REGIONS.map((o): ThemedRegionDef => ({
+    id: o.id,
+    name: o.name,
+    theme: o.theme,
+    regionalCurrency: { id: o.currency.id, name: o.currency.name },
+    ...OFFICIAL_REGION_PRESENTATION[o.id],
+  })),
+  ...RETIRED_REGIONS,
+]
 
 // ---- disasters and repair (mayors-network-online Req 28.4-28.12) ----
 
@@ -3234,9 +3252,9 @@ export const DISASTERS = {
   serviceRepairDiscount: 0.5,
 } as const
 
-// ---- regional store goods (defined after THEMED_REGIONS) ----
+// ---- regional store goods (defined after ALL_REGION_DEFS) ----
 
-/** Regional goods: five per Themed_Region, each priced only in that region's currency (Req 17.7). */
+/** Regional goods: five per region, each priced only in that region's currency (Req 17.7). */
 const REGIONAL_GOOD_SPECS: readonly { suffix: string; name: string; price: number; item: SpecialItemId; qty: number }[] = [
   { suffix: "keys", name: "Key Cache", price: 40, item: "golden_key", qty: 1 },
   { suffix: "storage", name: "Storage Crate", price: 60, item: "storage_expansion", qty: 1 },

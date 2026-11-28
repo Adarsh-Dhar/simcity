@@ -1,5 +1,6 @@
 import { z } from "zod"
-import { THEMED_REGIONS } from "@/lib/game/config"
+import { ALL_REGION_DEFS } from "@/lib/game/config"
+import { OFFICIAL_REGIONS } from "@/lib/game/regions"
 import { checkCsrf } from "@/lib/server/auth"
 import { isDatabaseUnavailable, withDatabaseGuard } from "@/lib/server/availability"
 import { errorResponse, logRejection, okResponse, withAuth, withValidation } from "@/lib/server/http"
@@ -17,7 +18,8 @@ export const GET = withDatabaseGuard(
         satellite: r.satellite ? { id: r.satellite.id, theme: r.satellite.theme, version: r.satellite.version, city: r.city } : null,
         satellites: r.satellites.map((x) => ({ id: x.satellite.id, theme: x.satellite.theme, version: x.satellite.version, city: x.city })),
         regions: r.regions,
-        themes: THEMED_REGIONS.map((t) => ({ id: t.id, name: t.name, outputMultipliers: t.outputMultipliers })),
+        themes: ALL_REGION_DEFS.filter((t) => OFFICIAL_REGIONS.some((o) => o.id === t.id)).map((t) => ({ id: t.id, name: t.name, outputMultipliers: t.outputMultipliers, terrain: t.mapLayout.terrain, theme: t.theme })),
+        unmappedRegions: r.unmappedRegions,
         serverTime: r.serverTime,
       },
       { headers: { "Cache-Control": "no-store" } },

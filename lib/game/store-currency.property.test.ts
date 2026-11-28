@@ -2,13 +2,14 @@
 // Validates: Requirements 17.3, 17.4, 17.6, 17.8, 17.9
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { REGIONAL_EXCHANGE, SPECIAL_ITEMS, STORE_ITEMS, THEMED_REGIONS, type SpecialItemId } from "./config"
+import { REGIONAL_EXCHANGE, SPECIAL_ITEMS, STORE_ITEMS, type SpecialItemId } from "./config"
 import { createInitialCity } from "./engine"
+import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import { creditRegionalCurrency, exchangeRegionalCurrency, purchaseStoreItem, regionalCurrencyBalance, storePrice } from "./store"
 import type { CityState } from "./types"
 
 const NOW = 1_750_000_000_000
-const regionIds = THEMED_REGIONS.map((r) => r.id)
+const regionIds = OFFICIAL_REGIONS.map((r) => r.id)
 const regionArb = fc.constantFrom(...regionIds)
 const itemArb = fc.constantFrom(...STORE_ITEMS.map((i) => i.id))
 

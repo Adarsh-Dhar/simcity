@@ -8,6 +8,7 @@ import {
   migrateRegion,
   purchaseRegionalGood,
   regionGateMet,
+  unmappedRegionIds,
   validateCatalogue,
 } from "./regions"
 
@@ -46,6 +47,14 @@ describe("migrateRegion", () => {
     expect(migrateRegion(first.city, NOW + 1).changeLogEntry).toBeUndefined()
   })
 
+  it("remaps legacy regionalCurrency and regionTimeSettings keys, summing balances", () => {
+    const city = { ...createInitialCity("m", NOW), regionalCurrency: { forest: 5, green_valley: 2, tech: 7 }, regionTimeSettings: { industrial: 3, capital: 1 } }
+    const r = migrateRegion(city, NOW)
+    expect(r.city.regionalCurrency).toEqual({ green_valley: 7, tech: 7 })
+    expect(r.city.regionTimeSettings).toEqual({ limestone_cliffs: 3, capital: 1 })
+    expect(r.city.regionMigratedAt).toBe(NOW)
+    expect(unmappedRegionIds(r.city)).toEqual(["tech"])
+  })
   it("leaves a city in an unmapped retired region unchanged", () => {
     expect(RETIRED_REGION_MAP.tech).toBeNull()
     const city = { ...createInitialCity("t", NOW), satelliteTheme: "tech" }

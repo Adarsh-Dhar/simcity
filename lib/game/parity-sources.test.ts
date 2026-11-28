@@ -39,6 +39,12 @@ describe("docs/parity-sources.md", () => {
     expect(numeric.filter((name) => !hasRow(name))).toEqual([])
   })
 
+  // Validates: Requirements 2.1, 2.6
+  it("gives every sourced row a valid URL and a YYYY-MM-DD retrieval date", () => {
+    const offending = sourcedRows().filter((row) => !hasValidSourceShape(row.line)).map((row) => row.id)
+    expect(offending, `sourced rows with an invalid URL or retrieval date: ${offending.join(", ")}`).toEqual([])
+  })
+
   it("has a row for every exported constant of lib/game/**/*.catalogue.ts", () => {
     const missing: string[] = []
     for (const file of catalogueFiles(join(process.cwd(), "lib", "game"))) {
@@ -47,9 +53,38 @@ describe("docs/parity-sources.md", () => {
         if (!hasRow(match[1])) missing.push(`${file.slice(process.cwd().length + 1)}: ${match[1]}`)
       }
     }
-    expect(missing).toEqual([])
+    expect(missing, `exported constants with no row: ${missing.join(", ")}`).toEqual([])
   })
 })
+
+/** Table rows whose Status cell is `sourced`, with the first cell as the row id. */
+function sourcedRows(): { id: string; line: string }[] {
+  return doc
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("|"))
+    .map((line) => ({ line, cells: line.split("|").map((c) => c.trim()) }))
+    .filter(({ cells }) => cells[3] === "sourced")
+    .map(({ line, cells }) => ({ id: cells[1], line }))
+}
+
+/** A sourced row needs at least one parseable http(s) URL and a real YYYY-MM-DD date. */
+function hasValidSourceShape(line: string): boolean {
+  const urls = line.match(/https?:\/\/[^\s)`|]+/g) ?? []
+  const validUrl = urls.some((u) => {
+    try {
+      const { protocol, hostname } = new URL(u)
+      return (protocol === "http:" || protocol === "https:") && hostname.includes(".")
+    } catch {
+      return false
+    }
+  })
+  const validDate = (line.match(/\b\d{4}-\d{2}-\d{2}\b/g) ?? []).some((d) => {
+    const t = new Date(`${d}T00:00:00Z`)
+    return !Number.isNaN(t.getTime()) && t.toISOString().startsWith(d)
+  })
+  return validUrl && validDate
+}
 
 /** True when a table row's first cell names the constant, alone or as `NAME.field`. */
 function hasRow(name: string): boolean {

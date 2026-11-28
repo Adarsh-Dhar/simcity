@@ -638,6 +638,7 @@ Every non-test file under `components/`.
 | --- | --- |
 | `components/account-gate.tsx` | Adarsh Ayushman Dhar |
 | `components/achievements-panel.tsx` | Adarsh Ayushman Dhar |
+| `components/airport-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/architect-shop-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/building-archetypes.ts` | Adarsh Ayushman Dhar |
 | `components/building-models.tsx` | Adarsh Ayushman Dhar |
@@ -658,6 +659,7 @@ Every non-test file under `components/`.
 | `components/design-challenge-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/disaster-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/effect-projection.ts` | Adarsh Ayushman Dhar |
+| `components/epic-projects-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/events-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/friends-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/game-app.tsx` | Adarsh Ayushman Dhar |
@@ -668,6 +670,7 @@ Every non-test file under `components/`.
 | `components/inventory-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/landscaping.ts` | Adarsh Ayushman Dhar |
 | `components/layout-logic.ts` | Adarsh Ayushman Dhar |
+| `components/manor-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/marketplace-logic.ts` | Adarsh Ayushman Dhar |
 | `components/marketplace-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/mayors-pass-panel.tsx` | Adarsh Ayushman Dhar |

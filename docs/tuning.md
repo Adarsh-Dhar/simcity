@@ -31,10 +31,10 @@ All invented design values live in `lib/game/tuning.ts`. It imports nothing, so 
 ## Mayor's Pass
 | Value | Meaning | Default |
 |---|---|---|
-| `MAYORS_PASS.tiers` | Tiers per track | 30 |
+| `MAYORS_PASS.tiers` | Tiers per track | 48 |
 | `MAYORS_PASS.seasonMs` | Season length | 30 days |
 | `MAYORS_PASS.price` | City Cash price (simulated) | premium 100, premium_plus 250 |
-| `MAYORS_PASS_THRESHOLDS` (`config.ts`) | Explicit cumulative points per tier | 100 at tier 1, 11,700 at tier 30 |
+| `MAYORS_PASS_THRESHOLDS` (`config.ts`) | Explicit cumulative points per tier | 5,000 at tier 1, 799,870 at tier 48 |
 
 ## City Wars (`CITY_WARS_CONFIG`)
 | Value | Meaning | Default |

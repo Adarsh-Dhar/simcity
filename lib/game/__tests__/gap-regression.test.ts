@@ -2,8 +2,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
-import { ALL_REGION_DEFS, CITY_SCHEMA_VERSION, RETIRED_REGIONS, THEMED_REGIONS } from "../config"
+import { ALL_REGION_DEFS, CITY_SCHEMA_VERSION, RETIRED_REGIONS } from "../config"
 import { createInitialCity, settle } from "../engine"
+import { OFFICIAL_REGIONS } from "../regions.catalogue"
 import { buyArchitectOffer, architectOffers, architectWindow } from "../architect"
 import { setTimeOfDay, lightingAt } from "../lighting"
 import { purchaseTrainCar } from "../trains"
@@ -153,7 +154,7 @@ describe("Action idempotency across milestones (Req 1.8)", () => {
 
 describe("Retired tech region (Req 4.10-4.12)", () => {
   it("is outside the ladder, rejected for founding, and still loads and settles", () => {
-    expect(THEMED_REGIONS.some((r) => r.id === "tech")).toBe(false)
+    expect(OFFICIAL_REGIONS.some((r) => r.id === "tech")).toBe(false)
     expect(RETIRED_REGIONS.map((r) => r.id)).toEqual(["tech"])
     expect(ALL_REGION_DEFS.some((r) => r.id === "tech")).toBe(true)
 

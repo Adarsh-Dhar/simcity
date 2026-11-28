@@ -1,6 +1,6 @@
-import { ITEM_IDS, MATERIAL_IDS, RESOURCES, THEMED_REGIONS, FIRST_REGION_CAPITAL_LEVEL } from "./config"
+import { ITEM_IDS, MATERIAL_IDS, RESOURCES } from "./config"
 import { createInitialCity, storageCapacity, storageUsed } from "./engine"
-import { themedRegionById } from "./themes"
+import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import type { CityState, InventoryKey } from "./types"
 
 /**
@@ -36,17 +36,17 @@ export type SatelliteCreateCheck =
   | { ok: false; error: "region_locked"; unlock: RegionUnlockStatus }
 
 /**
- * Unlock state of a Themed_Region on the ladder (Req 10.3, 10.4, 10.6): the first
- * region needs Capital_City level `FIRST_REGION_CAPITAL_LEVEL`; later regions need
- * total Population at their `populationMilestone`. Monotonic in both inputs.
+ * Unlock state of a region on the Region_Ladder (Req 10.3, 10.4, 10.6). The list, order and gates come from
+ * `OFFICIAL_REGIONS` only: a `capital_level` gate needs that Capital_City level, a `population` gate needs that
+ * total Population. Monotonic in both inputs. Unknown and legacy ids return undefined.
  */
 export function regionUnlockStatus(themeId: string, capitalLevel: number, totalPopulation: number): RegionUnlockStatus | undefined {
-  const index = THEMED_REGIONS.findIndex((t) => t.id === themeId)
-  if (index < 0) return undefined
-  if (index === 0) {
-    return { themeId, unlocked: capitalLevel >= FIRST_REGION_CAPITAL_LEVEL, condition: "capital_level", required: FIRST_REGION_CAPITAL_LEVEL, progress: capitalLevel }
+  const region = OFFICIAL_REGIONS.find((r) => r.id === themeId)
+  if (!region) return undefined
+  if (region.gate.kind === "capital_level") {
+    return { themeId, unlocked: capitalLevel >= region.gate.level, condition: "capital_level", required: region.gate.level, progress: capitalLevel }
   }
-  const required = THEMED_REGIONS[index].populationMilestone
+  const required = region.gate.threshold
   return { themeId, unlocked: totalPopulation >= required, condition: "total_population", required, progress: totalPopulation }
 }
 

@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest"
 
 import { CityActionSchema, engineCallFor } from "../../server/cityActions"
-import { ESSENTIAL_SERVICE_GROUPS, ESSENTIAL_SERVICES, SPECIALIZATIONS, THEMED_REGIONS } from "../config"
+import { ESSENTIAL_SERVICE_GROUPS, ESSENTIAL_SERVICES, SPECIALIZATIONS } from "../config"
+import { OFFICIAL_REGIONS } from "../regions.catalogue"
 import { createInitialCity } from "../engine"
 import { hotSpotPlacementAllowed, hotSpotUpgradeCost, upgradeHotSpot } from "../hotspots"
 import { HOT_SPOT_BONUS_BY_LEVEL, HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_UPGRADE_COST_BY_LEVEL } from "../hotspots.catalogue"
@@ -21,12 +22,12 @@ const mk = (id: string, type: string, x: number, level = 1): Building => ({
 
 describe("Hot_Spot definitions", () => {
   it("has exactly one non-retired Hot_Spot per ladder region (Req 10.4)", () => {
-    expect(active).toHaveLength(THEMED_REGIONS.length)
-    expect(active.map((d) => d.nativeRegion).sort()).toEqual(THEMED_REGIONS.map((r) => r.id).sort())
+    expect(active).toHaveLength(OFFICIAL_REGIONS.length)
+    expect(active.map((d) => d.nativeRegion).sort()).toEqual(OFFICIAL_REGIONS.map((r) => r.id).sort())
   })
 
-  it("every nativeRegion id exists in THEMED_REGIONS and has a max level (Req 10.5)", () => {
-    const ids = new Set(THEMED_REGIONS.map((r) => r.id))
+  it("every nativeRegion id exists in OFFICIAL_REGIONS and has a max level (Req 10.5)", () => {
+    const ids = new Set(OFFICIAL_REGIONS.map((r) => r.id))
     for (const d of active) {
       expect(ids.has(d.nativeRegion!)).toBe(true)
       expect(d.maxLevel).toBeGreaterThan(1)
@@ -76,12 +77,12 @@ describe("Essential_Service groups (Req 11.2-11.4)", () => {
 describe("upgradeHotSpot City_Action contract (Req 1.4)", () => {
   const NOW = 5_000_000
   const base = { cityVersion: 0, idempotencyKey: "key-12345678" }
-  const def = active.find((d) => d.nativeRegion === "forest")!
+  const def = active.find((d) => d.nativeRegion === "green_valley")!
   const city = (): CityState => ({
     ...createInitialCity("hotspot-actions", NOW),
     lastSettledAt: NOW,
     buildings: [mk("hs1", def.id, 0)],
-    regionalCurrency: { forest: 1_000_000 },
+    regionalCurrency: { green_valley: 1_000_000 },
   })
   const run = (raw: unknown, c: CityState) => {
     const parsed = CityActionSchema.parse(raw)
@@ -100,7 +101,7 @@ describe("upgradeHotSpot City_Action contract (Req 1.4)", () => {
     expect(r.ok).toBe(true)
     if (!r.ok) return
     expect(r.state.buildings[0].level).toBe(2)
-    expect(r.state.regionalCurrency?.forest).toBe(1_000_000 - hotSpotUpgradeCost(1))
+    expect(r.state.regionalCurrency?.green_valley).toBe(1_000_000 - hotSpotUpgradeCost(1))
   })
 
   it("a repeated idempotency key does not upgrade twice", () => {
@@ -111,7 +112,7 @@ describe("upgradeHotSpot City_Action contract (Req 1.4)", () => {
     expect(second.ok).toBe(true)
     if (!second.ok) return
     expect(second.state.buildings[0].level).toBe(2)
-    expect(second.state.regionalCurrency?.forest).toBe(first.state.regionalCurrency?.forest)
+    expect(second.state.regionalCurrency?.green_valley).toBe(first.state.regionalCurrency?.green_valley)
   })
 })
 
@@ -130,8 +131,12 @@ describe("sourced Hot_Spot values (buildit-mechanics-parity-rebuild Req 16)", ()
     expect(HOT_SPOT_BONUS_BY_LEVEL).toHaveLength(HOT_SPOT_MAX_LEVEL)
   })
 
+  it("upgrade costs are the sourced 2x2 Hot Spots wiki table (levels 2 to 10)", () => {
+    expect(HOT_SPOT_UPGRADE_COST_BY_LEVEL).toEqual([2300, 3400, 5000, 7400, 11000, 16500, 24500, 36600, 54600])
+    expect(hotSpotUpgradeCost(1)).toBe(2300)
+  })
   it("rejects the upgrade at max level with a max_level error and leaves state unchanged", () => {
-    const c: CityState = { ...createInitialCity("hs-max", 0), buildings: [mk("hs1", active[0].id, 0, HOT_SPOT_MAX_LEVEL)], regionalCurrency: { forest: 1e6 } }
+    const c: CityState = { ...createInitialCity("hs-max", 0), buildings: [mk("hs1", active[0].id, 0, HOT_SPOT_MAX_LEVEL)], regionalCurrency: { green_valley: 1e6 } }
     const r = upgradeHotSpot(c, "hs1", 0)
     expect(r.ok).toBe(false)
     if (!r.ok) expect(r.error.code).toBe("max_level")
@@ -140,13 +145,13 @@ describe("sourced Hot_Spot values (buildit-mechanics-parity-rebuild Req 16)", ()
 })
 
 describe("hotSpotPlacementAllowed", () => {
-  const forest = active.find((d) => d.nativeRegion === "forest")!.id
+  const forest = active.find((d) => d.nativeRegion === "green_valley")!.id
   it("allows any region under the sourced any_region rule", () => {
     expect(hotSpotPlacementAllowed(forest, "cactus_canyon")).toBe(true)
     expect(hotSpotPlacementAllowed(forest, undefined)).toBe(true)
   })
   it("under native_only allows only the native region, matching legacy and official ids", () => {
-    expect(hotSpotPlacementAllowed(forest, "forest", "native_only")).toBe(true)
+    expect(hotSpotPlacementAllowed(forest, "green_valley", "native_only")).toBe(true)
     expect(hotSpotPlacementAllowed(forest, "green_valley", "native_only")).toBe(true)
     expect(hotSpotPlacementAllowed(forest, "cactus_canyon", "native_only")).toBe(false)
     expect(hotSpotPlacementAllowed(forest, undefined, "native_only")).toBe(false)

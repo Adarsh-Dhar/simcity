@@ -1,7 +1,8 @@
 "use client"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { api, type RegionUnlockView, type SatelliteLoaded, type SatelliteView, type TransferDirection } from "@/lib/client/api"
-import { THEMED_REGIONS } from "@/lib/game/config"
+import { ALL_REGION_DEFS } from "@/lib/game/config"
+import { OFFICIAL_REGIONS } from "@/lib/game/regions.catalogue"
 import { sceneRegionForTheme } from "./regional-props"
 import type { CityState } from "@/lib/game/types"
 import { RegionSection } from "./region-panel"
@@ -84,10 +85,15 @@ export default function SatellitePanel({ city, onCity }: SatellitePanelProps) {
   return (
     <div className="mn-grid">
       {message && <p role="status">{message}</p>}
+      {data && data.unmappedRegions.length > 0 && (
+        <p role="alert">
+          Some saved cities are in regions that no longer exist ({data.unmappedRegions.join(", ")}). They are not loaded and your saved data is unchanged.
+        </p>
+      )}
       <RegionSection title="Regions">
         {!data && <p className="mn-muted">Loading…</p>}
         {data &&
-          THEMED_REGIONS.map((def) => {
+          OFFICIAL_REGIONS.flatMap((o) => ALL_REGION_DEFS.filter((d) => d.id === o.id)).map((def) => {
             const theme = data.themes.find((t) => t.id === def.id)
             const unlock = data.regions.find((u) => u.themeId === def.id)
             const founded = satellites.some((s) => s.theme === def.id)

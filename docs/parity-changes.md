@@ -177,3 +177,73 @@ Audit of `lib/`, `components/`, `app/`, `scripts/` and `e2e/` for tests that ass
 | e2e specs | n/a | Audited `e2e/*.spec.ts`: screens (Satellite, Contests, Mayor's Pass, Port, Store), `data-region`, `pass-tier` and `design-reward` test ids all still exist, so no spec changed. Playwright was not run | `e2e/p1-workflows.spec.ts`, `e2e/visual.spec.ts` | no change needed |
 | Payment audit false positive | `components/building-archetypes.ts` comment said "hazard-striped", which matches the forbidden `stripe` pattern | Comment says "hazard-banded". No behavior change | `components/store-logic.test.ts` | done |
 | CAMERA_CONFIG audit rows | The eight `CAMERA_CONFIG` unsourced rows were missing from `docs/parity-audit.md` area D | Listed under area D | `lib/game/parity-audit.test.ts` | done |
+
+## Task 11.1 (buildit-parity-audit-remediation): regions, Train_Shop, deliveries, Mass Transit
+
+| Change | Previous value | New value | Row id | Reason |
+|---|---|---|---|---|
+| None applied | unchanged | unchanged | `REGIONAL_GOOD_PRICE`, `TRAIN_CARS.*`, `MAX_CARS_PER_TRAIN`, `TRAIN_SHOP_TRAIN`, `DELIVERY.*`, `DELIVERY_AWARDS.*`, `RANK_THRESHOLDS`, `TRAIN_PASS_TIERS` | No citable page that could be fetched states these values (fetches failed on 2026-11-28; snippets only). Rows stay `unsourced` and the gaps are listed in the "Sourced value pass" section of `docs/parity-sources.md`. |
+
+## Task 11.2 (buildit-parity-audit-remediation): OMEGA, Dr. Vu, Contest catalogue
+
+| Change | Previous value | New value | Row id | Reason |
+|---|---|---|---|---|
+| OMEGA II Research Center processing time | `OMEGA_RESEARCH_RECIPES.omega_material_2.durationSeconds` 14_400 | 10_800 | `OMEGA_RESEARCH_RECIPES#durationSeconds` (sourced) | https://simcity-buildit.fandom.com/wiki/OMEGA_Items and `OMEGA_Research_Center` give 1 h, 3 h and 8 h for OMEGA I, II and III. OMEGA I (3_600) and III (28_800) already matched. Test: `lib/game/omega.test.ts`. |
+| League promotion and demotion | `CONTEST.promotionFraction` 0.2: top 20% promoted and the same count demoted in every League | Removed. `LEAGUE_PROMOTION_POSITIONS` `[30, 30, 20, 20, 10, 0]`, `LEAGUE_DEMOTION_POSITIONS` `[0, 20, 20, 20, 20, 20]` of `LEAGUE_GROUP_SIZE` 100; `nextLeague` scales them by `ceil(n * positions / 100)` | `CONTEST.promotionFraction`, `LEAGUE_GROUP_SIZE`, `LEAGUE_PROMOTION_POSITIONS`, `LEAGUE_DEMOTION_POSITIONS` (sourced); `contest#promotionDemotion` (unsourced scaling) | https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors lists promotion and demotion positions per League for 100 mayors (same in the 2024 and 2026 snapshots). The scaling to other group sizes is not published. No active copy of 0.2 remains. Tests: `lib/game/__tests__/gap-property-25-league-movement.test.ts` rewritten, `lib/game/contest.test.ts` unchanged and passing. |
+| League count | `CONTEST.leagueCount` 6, `unsourced` | 6, `sourced` | `CONTEST.leagueCount` | The same page lists 6 Leagues. Value unchanged. |
+| Dr. Vu catalogue | 18 disasters, `VU_MAX_LEVEL` 18, 500 Simoleon repair reward | unchanged | `DISASTER_CATALOGUE.*`, `VU_MAX_LEVEL` | https://tradenotwarclub.wordpress.com/2020/12/08/vu-tower/ and the `Vu_Tower` wiki page agree with the stored values. Cooldown, radius, item kind, Vu_Points to upgrade, caps and weights have no source and stay `unsourced`. |
+| Not applied | unchanged | unchanged | `OMEGA_LAB_DURATION_SECONDS`, `OMEGA_UPGRADE_LEVELS`, `NEO_STORAGE_CAPACITY`, `REROLL_COST_SIMOLEONS`, `STANDARD_ASSIGNMENTS`, `ASSIGNMENT_SLOTS`, `WEEKLY_CONTEST_POINT_CAP`, `LEAGUE_REWARD_TABLE`, other OMEGA and Contest rows | The sources give ranges only, describe a different structure (Daily, Weekly Milestone and Bonus Assignments; SimCash replace cost; OMEGA item storage +5), or conflict between the 2024 and 2026 page versions. Listed in the "Sourced value pass: OMEGA, Dr. Vu and Contest" section of `docs/parity-sources.md`. The live wiki failed with ECONNRESET; pages were read from Wayback snapshots. |
+## Task 11.3 (buildit-parity-audit-remediation): Mayor's Pass, Festival of Lights, VIP
+| Change | Previous value | New value | Row id | Reason |
+|---|---|---|---|---|
+| Premium+ storage boost amount | `MAYORS_PASS.premiumPlusStorageBoost.amount` 100 | 40 | `MAYORS_PASS.premiumPlusStorageBoost#amount` (sourced) | https://simcity-buildit.fandom.com/wiki/Mayor's_Pass states that Premium+ gives a 40 temporary storage boost for the season. Read from a Wayback Machine snapshot (live page ECONNRESET). `durationMs` stays 7 days (unsourced). Existing boosts expire within 7 days, so no migration. Tests: `lib/game/pass-premium.property.test.ts` reads the constant and passes. |
+| Not applied | unchanged | unchanged | `MAYORS_PASS.tiers`, `MAYORS_PASS_THRESHOLDS`, `MAYORS_PASS_REWARDS`, `MAYORS_PASS.price`, `SEASON_CALENDAR`, `PASS_WEEKLY_POINT_CAP` | The wiki states 48 tiers and the Season 56 page lists 48 thresholds, but the table is season-specific, is about 800 times the Game's point scale and has season-themed rewards. Applying it would make tier 1 unreachable under the unsourced weekly cap of 500. Listed in the "Sourced value pass: Mayor's Pass, Festival of Lights and VIP" section of `docs/parity-sources.md`. |
+| Not applied | unchanged | unchanged | `FESTIVAL_*` rows, `VIP_MONTHLY_TIERS`, `VIP_PURCHASE_POINTS`, `VIP_PERMANENT_CONVERSION_DIVISOR` | No page that could be read states the values (the EA pages have no Wayback snapshot and fail with ECONNRESET; snippets give no numbers). Rows stay `unsourced`. |
+## Task 11.4 (buildit-parity-audit-remediation): Meteorology, Hot Spots, Architect, City Wars, Port
+| Change | Previous value | New value | Row id | Reason |
+|---|---|---|---|---|
+| Hot_Spot upgrade costs | `HOT_SPOT_UPGRADE_COST_BY_LEVEL` `[50, 120, 240, 420, 700, 1100, 1700, 2500, 3600]` | `[2300, 3400, 5000, 7400, 11000, 16500, 24500, 36600, 54600]` | `HOT_SPOT_UPGRADE_COST_BY_LEVEL` (sourced) | https://simcity-buildit.fandom.com/wiki/Hot_Spots (2x2 Hot Spot table, Regional Simoleons per level; Wayback snapshot). All Game Hot_Spots are 2x2. Tests: `lib/game/__tests__/hotspots.test.ts` (new exact-table test); `lib/game/hotspots.property.test.ts` and `gap-property-30-hotspot-upgrade.test.ts` read the function and pass. Existing saves have no migration yet (task 11.6). |
+| Port ship stay time | `PORT.shipDurationMs` 14_400_000 (4 h) | 64_800_000 (18 h) | `PORT.shipDurationMs` (sourced) | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock: the ship stays 18 hours. Tests: `lib/game/tuning.test.ts`, `lib/game/__tests__/bpc-property-38-41-port.test.ts`. Ships already stored keep their `departsAt`. |
+| Port arrival wait | `PORT.arrivalWaitMs` 3_600_000 (1 h) | 21_600_000 (6 h) | `PORT.arrivalWaitMs` (sourced) | Same page: a new ship arrives 6 hours later. Stored `nextArrivalAt` values keep their time. Same tests. |
+| Port skip cost | `PORT.skipBaseCost` 1, `PORT.skipCostPerHour` 1 (1 plus 1 per remaining hour) | 10 and 0 (flat 10 City_Cash) | `PORT.skipBaseCost`, `PORT.skipCostPerHour` (sourced) | Same page: speeding up the arrival costs 10 SimCash regardless of the time left. Same tests, with a new flat-cost assertion. |
+| Not applied | unchanged | unchanged | `HOT_SPOT_BONUS_BY_LEVEL`, `HOT_SPOT_NATIVE_REGIONS`, Hot_Spot population goals | The wiki boost is 15% to 80% of an area effect, a different scale from the Game's multiplier on unsourced base bonuses. Population goals need per-region population, which the Game does not have. Rows stay `unsourced`. |
+| Not applied | unchanged | unchanged | `TIME_SETTING_STEP`, `TIME_SETTING_MAX`, `PRESET_HOURS`, `HOUR_ANCHORS`, `ARCHITECT_SLOT_COUNT`, `ARCHITECT_ROTATION_MS`, `ARCHITECT_POOL` | No readable page states them: no wiki page exists for the Meteorology Center or the Architect's Shop, and the EA Meteorology post has no snapshot (snippet only). |
+| Not applied | unchanged | unchanged | `CITY_WARS_CONFIG.*`, `ATTACK_ACTIONS.*`, `PORT.minCrates`, `maxCrates`, `baseMaxQty`, `levelsPerQty`, `maxQtyCap`, `rewardMultiplier`, `bonusFraction` | `Club_Wars` gives a 12 h preparation, 36 h attack and 12 h cooldown (conflicting with the 46 h cool-down in earlier EA FAQ snippets), 10 members minimum, and War Items and energy per Disaster Card, which the Game does not model. `Cargo_Ship_Dock` gives 3 slots of 1 to 4 items, which does not map to 6 to 12 level-scaled crates. Listed in the 11.4 section of `docs/parity-sources.md`. |
+
+
+## Task 12.2 (buildit-parity-audit-remediation): audit documents
+
+| Change | Previous value | New value | Row id | Reason |
+|---|---|---|---|---|
+| Audit status record | 12-item acceptance checklist (8 done, 4 partial, 0 open) | 21-row parity status table: 17 `complete` and 4 `partial` (Mayor's Pass, City Wars and Port, Base building catalogue, Full visual recreation evidence) | `docs/parity-audit.md` "Parity status table" | Requirement 1.4. Statuses are based on the code and tests present at 2026-11-28. No game value changed in this task. |
+| Mayor's Pass status | `done` | `partial` | `MAYORS_PASS.tiers` | The source states 48 tiers; the Game keeps 30 because the published thresholds use a different point scale (task 11.3). |
+| Drone_Dispatcher call sites | 0 outside tests | 1 (`lib/game/serviceEvents.ts:109`) | `docs/parity-audit.md` | Requirement 6.14. Wired by tasks 2.1 and 2.2. |
+| Airport, Epic Projects, Maxis Manor | `defer` (absent) | implemented, `complete` | `AIRPORT_*`, `EPIC_*`, `MAXIS_MANOR_*` | Tasks 6, 7 and 8. Ledger rows exist; unsourced values stay in the Residual_Gap_List. |
+
+## Task 15.1 (buildit-parity-audit-remediation): Mayor's Pass 48 tiers
+Retrieval 2026-11-28. Source: https://simcity-buildit.fandom.com/wiki/Mayor%E2%80%99s_Pass_Season_56:_Vibrant_Chicago and https://simcity-buildit.fandom.com/wiki/Mayor's_Pass (Wayback Machine snapshots). Saved progress is migrated by task 15.2 (below).
+
+| Change | Previous value | New value | Row id | Reason |
+|---|---|---|---|---|
+| Tier count | `MAYORS_PASS.tiers` 30 | 48 | `MAYORS_PASS.tiers` (now sourced) | The wiki states 48 tiers per season since Season 34. |
+| Thresholds | `MAYORS_PASS_THRESHOLDS`, 30 invented values (100 to 11,700) | 48 cumulative values, 5,000 to 799,870 (649,870 at tier 38) | `MAYORS_PASS_THRESHOLDS` (now sourced) | The Season 56 per-tier table. |
+| Rewards | `MAYORS_PASS_REWARDS`, 30 entries per track | 48 entries per track; tiers 1 to 30 unchanged, tiers 31 to 48 continue the existing 5-tier cycle | `MAYORS_PASS_REWARDS` (unsourced) | Published rewards are season-themed, so tiers 31 to 48 are placeholders. |
+| Assignment Pass points | `passPoints` 15 to 25 | 30,000 to 50,000 (2,000 times) | `STANDARD_ASSIGNMENTS`, `FESTIVAL_ASSIGNMENTS` (unsourced) | Tier 1 needs 5,000 points; the best five assignments earn 250,000 a week. |
+| Weekly Pass cap | `PASS_WEEKLY_POINT_CAP` 500 | 1,000,000 | `PASS_WEEKLY_POINT_CAP` (unsourced) | Same 2,000 times scale; the cap stays 4 times the best weekly earning. |
+| Weekly Assignment Pass cap | `CONTEST.weeklyPassPointCap` 500 | 1,000,000 | `CONTEST.weeklyPassPointCap` (unsourced) | Same scale. |
+| Tests | `tuning.test.ts` and `gap-property-33-pass-tiers.test.ts` asserted 30 tiers and 100 to 11,700 | assert 48 tiers, 5,000 / 649,870 / 799,870, 48 rewards per track; `tuning.test.ts` checks tier 1 and tier 48 are reachable in every `SEASON_CALENDAR` season | `lib/game/tuning.test.ts` | Task 15.1. |
+
+## Task 15.2 (buildit-parity-audit-remediation): Mayor's Pass point migration
+
+Pass points are stored only on the server: `mayors_pass_progress.points` and `.weekly_points`, and `contest_weekly_pass_points.points_granted`. `CityState` has no Pass fields, so no `runMigrationChain` step or city marker was added. Migration `migrations/0127_pass_point_scale.sql` (next number after 0126) converts the rows instead.
+
+| Item | Rule |
+|---|---|
+| `points` | `max(points * 2,000, new threshold of the tier the old total had reached)`, capped at the `integer` maximum. Old tiers 1 to 30 keep their numbers in the new 48-tier table, so the tier reached never drops. Scaling alone already satisfies this for the current tables; the floor guarantees it. Totals below old tier 1 (under 100) scale only. |
+| `weekly_points`, `points_granted` | `points * 2,000`, capped at the new weekly cap 1,000,000. |
+| Claims | `mayors_pass_claims` is not touched, so claimed tiers stay claimed. Tiers 31 to 48 become claimable only through the new thresholds. |
+| Marker | `pass_scale_version` column on both tables: 1 = old unit. Existing rows start at 1, are converted and set to 2; the column default is then 2, so later rows are never rescaled and a re-run changes nothing. |
+| Down | Divides version 2 totals by 2,000 (rounded down) and drops the column. Lossy. |
+| Pure mirror | `scalePassPoints`, `scaleWeeklyPassPoints`, `OLD_MAYORS_PASS_THRESHOLDS` in `lib/game/auditMigration.ts`; unit tests in `lib/game/__tests__/auditMigration.test.ts`, SQL check in `lib/server/__tests__/passPointScale.db.test.ts`. |
+
+Failures: the SQL is set-based, so there is no per-row failure path; a row that cannot fit `integer` is clamped to the maximum. No change-log rows are written because the table-level conversion has no per-account audit hook.

@@ -63,6 +63,7 @@ import { applyAbandonment, capOfflineComplaintAge, evaluateNeeds, happyMultiplie
 import { bumpAchievement, raiseAchievementMetric } from "./achievements"
 import { bumpEventTask, settleEvents } from "./events"
 import { applyScheduledDisasters } from "./disasters"
+import { settleServiceEvents } from "./serviceEvents"
 import { refreshShipments } from "./shipments"
 import { settleTrains } from "./railDispatch"
 import { VU_TOWER } from "./tuning"
@@ -1768,6 +1769,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
   state = settleMaintenance(state, city, now, windowMs)
   state = settleTrade(state, settleStart, now)
   state = applyScheduledDisasters(state, now)
+  state = settleServiceEvents(state, now)
 
   if (windowMs > 0) {
     const stats = simulate(state)

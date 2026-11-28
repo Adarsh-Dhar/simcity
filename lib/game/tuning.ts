@@ -23,8 +23,8 @@ export const REGION_POPULATION_MILESTONES = {
 export const PORT = {
   minCrates: 6,
   maxCrates: 12,
-  /** How long a ship waits at the Port before departing. */
-  shipDurationMs: 4 * 60 * 60 * 1000,
+  /** How long a ship waits at the Port before departing. Sourced: the Cargo Ship Dock ship stays 18 hours (https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock, retrieved 2026-11-28). */
+  shipDurationMs: 18 * 60 * 60 * 1000,
   baseMaxQty: 3,
   levelsPerQty: 10,
   maxQtyCap: 12,
@@ -32,11 +32,14 @@ export const PORT = {
   rewardMultiplier: 1.5,
   /** Ship bonus = sum of crate rewards times this fraction (full load only). */
   bonusFraction: 0.25,
-  /** Wait between a ship departing and the next one arriving. */
-  arrivalWaitMs: 60 * 60 * 1000,
-  /** City_Cash cost to skip the wait: base plus a per-minute rate on the remaining wait. */
-  skipBaseCost: 1,
-  skipCostPerHour: 1,
+  /** Wait between a ship departing and the next one arriving. Sourced: a new ship arrives 6 hours later (Cargo_Ship_Dock, retrieved 2026-11-28). */
+  arrivalWaitMs: 6 * 60 * 60 * 1000,
+  /**
+   * City_Cash cost to skip the wait: base plus a per-hour rate on the remaining wait. Sourced: speeding up the next
+   * ship costs 10 SimCash and does not change with the time left (Cargo_Ship_Dock, retrieved 2026-11-28).
+   */
+  skipBaseCost: 10,
+  skipCostPerHour: 0,
 } as const
 
 // ---- Streetcars (Req 20) ----
@@ -83,9 +86,8 @@ export const VU_TOWER = {
 /** Contest tuning; all values are unsourced placeholders (see docs/parity-sources.md). */
 export const CONTEST = {
   assignmentsPerWeek: 5,
-  weeklyPassPointCap: 500,
+  weeklyPassPointCap: 1_000_000,
   leagueCount: 6,
-  promotionFraction: 0.2,
 } as const
 
 // Architect_Shop slot count, rotation interval and offer pool live in `architect.catalogue.ts`.
@@ -93,11 +95,14 @@ export const CONTEST = {
 // ---- Mayor's Pass (Req 15, 17.2) ----
 export const MAYORS_PASS = {
   /** Tiers on each track (Req 15.1). */
-  tiers: 30,
+  tiers: 48,
   /** In-game price of each track in City_Cash; all purchases are simulated (Req 17.2). */
   price: { premium: 100, premium_plus: 250 } as const,
-  /** Temporary storage granted on buying Premium_Plus (unsourced placeholder, gap-closure Req 12.4). */
-  premiumPlusStorageBoost: { amount: 100, durationMs: 7 * 24 * 60 * 60 * 1000 },
+  /**
+   * Temporary storage granted on buying Premium_Plus. `amount` 40 is sourced (https://simcity-buildit.fandom.com/wiki/Mayor's_Pass,
+   * retrieved 2026-11-28); the wiki says the boost lasts for the season, and `durationMs` stays an unsourced placeholder.
+   */
+  premiumPlusStorageBoost: { amount: 40, durationMs: 7 * 24 * 60 * 60 * 1000 },
 } as const
 
 

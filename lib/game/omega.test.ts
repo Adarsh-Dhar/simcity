@@ -40,6 +40,11 @@ function withFreeStorage(city: CityState, free: number): CityState {
 }
 
 describe("OMEGA catalogue (Req 6.3)", () => {
+  it("processes OMEGA I, II and III in the Research Center in 1, 3 and 8 hours", () => {
+    expect(OMEGA_RESEARCH_RECIPES.omega_material_1.durationSeconds).toBe(3_600)
+    expect(OMEGA_RESEARCH_RECIPES.omega_material_2.durationSeconds).toBe(10_800)
+    expect(OMEGA_RESEARCH_RECIPES.omega_material_3.durationSeconds).toBe(28_800)
+  })
   it("defines levels 2..max in order with Simoleon cost and sourced-shape requirements", () => {
     expect(OMEGA_UPGRADE_LEVELS.map((l) => l.level)).toEqual(Array.from({ length: OMEGA_MAX_LEVEL - 1 }, (_, i) => i + 2))
     for (const l of OMEGA_UPGRADE_LEVELS) {

@@ -2,8 +2,12 @@ import type { PoolClient } from "pg"
 import {
   assignmentDefById,
   claimAssignment,
+  expireSlot,
   festivalActiveForWeek,
   initialSlotState,
+  pickAssignmentChoice,
+  reroll,
+  rerollsPerWeek,
   settleContestWeek,
   toAssignment,
   weekIndexAt,
@@ -12,6 +16,8 @@ import {
   type ContestSlotState,
   type ContestStanding,
 } from "../game/contest"
+import { REROLL_COST_SIMOLEONS } from "../game/contest.catalogue"
+import { spendCurrency } from "../game/engine"
 import { creditFestivalAssignmentTokens } from "../game/festival"
 import { CONTEST } from "../game/tuning"
 import { ERROR_CODES } from "../shared/errorCodes"
@@ -45,6 +51,8 @@ const toStanding = (r: StandingRow): ContestStanding => ({
 /** Settles the Contest_Week that ended before `now` for every pending standing. Safe to repeat. */
 async function settleEndedWeek(db: Db, now: number): Promise<void> {
   await db.query("SELECT pg_advisory_xact_lock(hashtext('contest_settle'))")
+  // A new week has no picks or rerolls (Req 8.9): drop slot rows of earlier weeks.
+  await db.query("DELETE FROM contest_slots WHERE week_index < $1", [weekIndexAt(now)])
   const endedWeek = weekIndexAt(now) - 1
   const res = await db.query(
     "SELECT account_id, league, points, settled_week_index, rewards_granted FROM contest_standings WHERE settled_week_index IS NULL OR settled_week_index < $1 FOR UPDATE",
@@ -86,25 +94,121 @@ async function contestView(db: Db, accountId: string, standing: ContestStanding,
   const week = weekIndexAt(now)
   const progress = await loadProgress(db, week, accountId)
   const claimed = await loadClaimed(db, week, accountId)
+  const { slots, used, rerollsUsed } = await loadWeekSlots(db, accountId, week, standing.league, now)
+  const rerollLimit = rerollsPerWeek(festivalActiveForWeek(week))
   return {
     week: { index: week, ...weekWindow(week) },
+    rerollsUsed,
+    rerollLimit,
+    rerollsRemaining: Math.max(0, rerollLimit - rerollsUsed),
+    rerollCost: REROLL_COST_SIMOLEONS,
     league: standing.league,
     points: standing.points,
     rewardsGranted: standing.rewardsGranted,
     assignmentPassPointsGrantedThisWeek: await loadGranted(db, week, accountId),
     festivalActive: festivalActiveForWeek(week),
-    slots: weekSlots(week, standing.league).map((slot) => ({
+    slots: slots.map((slot) => ({
       slotIndex: slot.slotIndex,
+      status: slot.status,
+      pickedId: slot.pickedId ?? null,
+      startedAt: slot.startedAt ?? null,
+      endsAt: slot.endsAt ?? null,
+      slotRerollsUsed: used[slot.slotIndex] ?? 0,
       choices: slot.offered.map((id) => {
         const a = toAssignment(assignmentDefById(id)!)
         return { ...a, progress: progress[id] ?? 0, claimed: claimed.includes(id) }
       }),
     })),
-    assignments: weekSlots(week, standing.league).flatMap((slot) =>
+    assignments: slots.flatMap((slot) =>
       slot.offered.map((id) => ({ ...toAssignment(assignmentDefById(id)!), slotIndex: slot.slotIndex, progress: progress[id] ?? 0, claimed: claimed.includes(id) })),
     ),
   }
 }
+interface SlotRow {
+  slot_index: number
+  state: ContestSlotState
+  rerolls_used: number
+}
+/**
+ * The week's slot states: persisted rows override the derived initial offer. An active slot whose timer ended
+ * reads as failed. `used` is the Reroll count per slot; `rerollsUsed` is the week total. With `lock`, rows are
+ * locked FOR UPDATE so concurrent Rerolls serialize (Req 8.10).
+ */
+async function loadWeekSlots(db: Db, accountId: string, week: number, league: number, now: number, lock = false) {
+  const res = await db.query(
+    `SELECT slot_index, state, rerolls_used FROM contest_slots WHERE account_id = $1 AND week_index = $2${lock ? " FOR UPDATE" : ""}`,
+    [accountId, week],
+  )
+  const rows = new Map((res.rows as SlotRow[]).map((r) => [r.slot_index, r]))
+  const slots = weekSlots(week, league).map((initial) => {
+    const row = rows.get(initial.slotIndex)
+    return row ? expireSlot(row.state, now) : initial
+  })
+  const used = slots.map((s) => rows.get(s.slotIndex)?.rerolls_used ?? 0)
+  return { slots, used, rerollsUsed: used.reduce((a, b) => a + b, 0) }
+}
+async function saveSlot(db: Db, accountId: string, state: ContestSlotState, rerollsUsed: number): Promise<void> {
+  await db.query(
+    `INSERT INTO contest_slots (account_id, week_index, slot_index, state, rerolls_used) VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (account_id, week_index, slot_index) DO UPDATE SET state = EXCLUDED.state, rerolls_used = EXCLUDED.rerolls_used`,
+    [accountId, state.weekIndex, state.slotIndex, JSON.stringify(state), rerollsUsed],
+  )
+}
+const validSlot = (i: number) => Number.isInteger(i) && i >= 0 && i < CONTEST.assignmentsPerWeek
+
+/** Picks an offered choice for a slot and starts its timer (Req 8.1, 8.5, 8.8). */
+export function pickContestSlot(input: MutationInput & { slotIndex: number; choiceId: string }): Promise<StoreOutcome> {
+  return mutateStore(input, async (db, stored, now) => {
+    if (!validSlot(input.slotIndex)) return storeFail(ERROR_CODES.notFound, { reason: "unknown_slot" })
+    const standing = await lockStanding(db, input.accountId, now)
+    const week = weekIndexAt(now)
+    const { slots, used } = await loadWeekSlots(db, input.accountId, week, standing.league, now, true)
+    const slot = slots[input.slotIndex]
+    const picked = pickAssignmentChoice(slot, input.choiceId, now)
+    if ("error" in picked) {
+      const reason = picked.error === "choice_not_offered" ? "option_not_offered" : picked.error
+      return storeFail(picked.error === "unknown_assignment" ? ERROR_CODES.notFound : ERROR_CODES.invalidRequest, { reason })
+    }
+    await saveSlot(db, input.accountId, picked, used[input.slotIndex])
+    return {
+      ok: true,
+      state: stored.state,
+      reason: `contest_pick:${input.choiceId}`,
+      lines: [],
+      audit: { type: "contest_pick", details: { weekIndex: week, slotIndex: input.slotIndex, choiceId: input.choiceId } },
+      extra: async () => ({ contest: await contestView(db, input.accountId, standing, now) }),
+    }
+  })
+}
+
+/** Replaces a slot's choices, clears its pick and charges the Reroll cost once (Req 8.2, 8.6, 8.7, 8.8, 8.10). */
+export function rerollContestSlot(input: MutationInput & { slotIndex: number }): Promise<StoreOutcome> {
+  return mutateStore(input, async (db, stored, now) => {
+    if (!validSlot(input.slotIndex)) return storeFail(ERROR_CODES.notFound, { reason: "unknown_slot" })
+    const standing = await lockStanding(db, input.accountId, now)
+    const week = weekIndexAt(now)
+    const { slots, used, rerollsUsed } = await loadWeekSlots(db, input.accountId, week, standing.league, now, true)
+    const remaining = Math.max(0, rerollsPerWeek(festivalActiveForWeek(week)) - rerollsUsed)
+    const next = reroll(slots[input.slotIndex], remaining)
+    if ("error" in next) {
+      return next.error === "no_rerolls_remaining"
+        ? storeFail(ERROR_CODES.limitExceeded, { reason: "reroll_limit_reached" })
+        : storeFail(ERROR_CODES.invalidRequest, { reason: next.error })
+    }
+    const spent = spendCurrency(stored.state, "simoleons", REROLL_COST_SIMOLEONS, "adjustment", "Contest reroll", now, input.idempotencyKey)
+    if (!spent.ok) return storeFail(ERROR_CODES.insufficientFunds, { reason: "insufficient_balance" })
+    await saveSlot(db, input.accountId, next.state, used[input.slotIndex] + 1)
+    return {
+      ok: true,
+      state: spent.state,
+      reason: "contest_reroll",
+      lines: [],
+      audit: { type: "contest_reroll", details: { weekIndex: week, slotIndex: input.slotIndex, cost: REROLL_COST_SIMOLEONS } },
+      extra: async () => ({ contest: await contestView(db, input.accountId, standing, now) }),
+    }
+  })
+}
+
 /** Slot states for a week: festival choices apply while the week overlaps the Festival_Season (Req 11.2, 11.5). */
 function weekSlots(week: number, league: number): ContestSlotState[] {
   const festival = festivalActiveForWeek(week)
@@ -139,7 +243,8 @@ export function claimContestAssignment(input: MutationInput & { templateId: stri
   return mutateStore(input, async (db, stored, now) => {
     const standing = await lockStanding(db, input.accountId, now)
     const week = weekIndexAt(now)
-    const slot = weekSlots(week, standing.league).find((s) => s.offered.includes(input.templateId))
+    const { slots } = await loadWeekSlots(db, input.accountId, week, standing.league, now)
+    const slot = slots.find((s) => s.offered.includes(input.templateId))
     const def = slot ? assignmentDefById(input.templateId) : undefined
     if (!slot || !def) return storeFail(ERROR_CODES.notFound, { templateId: "unknown_assignment" })
     const assignment: Assignment = toAssignment(def)

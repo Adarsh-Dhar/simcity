@@ -9,8 +9,8 @@ import { pointsToCompleteTrack, tierForPoints } from "../mayorsPass"
 const LAST = MAYORS_PASS_THRESHOLDS[MAYORS_PASS_THRESHOLDS.length - 1]
 
 describe("Feature: buildit-parity-gap-closure, Property 33: Mayor's Pass tier functions are consistent with the threshold array", () => {
-  it("threshold array has length 30 and is strictly increasing", () => {
-    expect(MAYORS_PASS_THRESHOLDS).toHaveLength(30)
+  it("threshold array has length 48 and is strictly increasing", () => {
+    expect(MAYORS_PASS_THRESHOLDS).toHaveLength(48)
     for (let i = 1; i < MAYORS_PASS_THRESHOLDS.length; i++) {
       expect(MAYORS_PASS_THRESHOLDS[i]).toBeGreaterThan(MAYORS_PASS_THRESHOLDS[i - 1])
     }

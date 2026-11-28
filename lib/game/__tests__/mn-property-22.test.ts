@@ -2,7 +2,7 @@
 // **Validates: Requirements 26.10**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { ITEM_IDS, MATERIAL_IDS, RESOURCES, THEMED_REGIONS } from "../config"
+import { ITEM_IDS, MATERIAL_IDS, RESOURCES } from "../config"
 import { createSatelliteCity, transferItems } from "../satellite"
 import { BASE_TIME, freshCity } from "../test-utils"
 import type { CityState } from "../types"
@@ -31,7 +31,7 @@ describe("Property 22: Inter-city transfers conserve item quantity", () => {
     fc.assert(
       fc.property(stockArb, stockArb, itemsArb, fc.boolean(), (mainStock, satStock, items, toSatellite) => {
         const main = withStock(freshCity("main", BASE_TIME), mainStock)
-        const sat = withStock(createSatelliteCity("sat", "a", THEMED_REGIONS.find((r) => r.id === "forest")!.id, 12, BASE_TIME), satStock)
+        const sat = withStock(createSatelliteCity("sat", "a", "green_valley", 12, BASE_TIME), satStock)
         const [src, dst] = toSatellite ? [main, sat] : [sat, main]
         const before = totals(src, dst)
         const r = transferItems(src, dst, items)
@@ -48,7 +48,7 @@ describe("Property 22: Inter-city transfers conserve item quantity", () => {
 
   it("accepted transfers exercise both outcomes", () => {
     const main = withStock(freshCity("main", BASE_TIME), { timber: 10 })
-    const sat = createSatelliteCity("sat", "a", THEMED_REGIONS.find((r) => r.id === "forest")!.id, 12, BASE_TIME)
+    const sat = createSatelliteCity("sat", "a", "green_valley", 12, BASE_TIME)
     expect(transferItems(main, sat, { timber: 5 }).ok).toBe(true)
     expect(transferItems(main, sat, { timber: 50 }).ok).toBe(false)
   })

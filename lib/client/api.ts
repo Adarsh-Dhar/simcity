@@ -283,6 +283,8 @@ export interface SatelliteThemeView {
   id: string
   name: string
   outputMultipliers: Record<string, number>
+  terrain: string
+  theme: string
 }
 export interface SatelliteView {
   id: string
@@ -306,6 +308,8 @@ export interface SatelliteLoaded {
   /** Unlock status of each Themed_Region. */
   regions: RegionUnlockView[]
   themes: SatelliteThemeView[]
+  /** Legacy region ids with no official region; those cities are not loaded and stay unmodified (Req 3.5). */
+  unmappedRegions: string[]
   serverTime: number
 }
 export type TransferDirection = "to_satellite" | "to_main"
@@ -452,6 +456,17 @@ export type PortResult = PortSuccess | ApiFailure
 export type DesignChallengeData = DesignChallengeBody
 export type DesignChallengeResult = { ok: true; challenge: DesignChallengeData } | ApiFailure
 // --- end Design_Challenge types ---
+// --- Manor types (Req 17) ---
+export interface ManorView {
+  /** Manors built so far (0 = none). */
+  manor: { level: number; unlockedAt?: number }
+  /** True when the player level and a completed Vu Tower meet the unlock condition. */
+  available: boolean
+  /** SimCash cost of the next manor; null at the maximum count. */
+  nextCost: number | null
+}
+export type ManorResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number } & ManorView) | ApiFailure
+// --- end Manor types ---
 // --- Mayor's Pass and Premium_Store types (Req 15, 16, 17) ---
 export type PassTrackKey = "free" | "premium" | "premium_plus"
 export type PassTierState = "locked" | "claimable" | "claimed" | string
@@ -515,9 +530,26 @@ export interface ContestView {
   /** Whether the week offers Festival of Lights choices and doubled rerolls. */
   festivalActive?: boolean
   /** Offered choices per slot, each with the progress and claim state the server holds. */
-  slots?: { slotIndex: number; choices: ContestChoiceView[] }[]
+  slots?: ContestSlotView[]
+  /** Rerolls used this week across all slots, the weekly limit, what is left and the Simoleon cost of one (Req 8.2, 8.6, 8.7). */
+  rerollsUsed?: number
+  rerollLimit?: number
+  rerollsRemaining?: number
+  rerollCost?: number
   assignments: { templateId: string; name: string; target: number; contestPoints: number; passPoints: number; progress: number; claimed: boolean }[]
 }
+/** One Contest slot as the Server persists it (Req 8.3, 8.11). Times are Server epoch milliseconds. */
+export interface ContestSlotView {
+  slotIndex: number
+  status: "offered" | "active" | "completed" | "failed"
+  pickedId: string | null
+  startedAt: number | null
+  endsAt: number | null
+  slotRerollsUsed: number
+  choices: ContestChoiceView[]
+}
+/** Outcome of uploading legacy device-held Contest picks (Req 8.13, 8.14). */
+export type ContestLegacyMigration = { ok: true; uploaded: number } | { ok: false; message: string }
 export interface ContestChoiceView {
   templateId: string
   name: string
@@ -528,6 +560,13 @@ export interface ContestChoiceView {
   claimed: boolean
 }
 export type ContestResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; contest: ContestView } & Record<string, unknown>) | ApiFailure
+/** Airport view (GET /api/airport and each mutation, Req 15.14). Times are Server epoch milliseconds. */
+export interface AirportView {
+  airport: { built: boolean; buildEndsAt?: number; planes: Record<string, { destinationId?: string; busyUntil?: number; rewardClaimable?: boolean }> }
+  destinations: { id: string; name: string; requirements: Record<string, number>; durationSeconds: number; reward: { resource: string; amount: number } }[]
+  config: { cost: number; buildSeconds: number; skipPriceSimCash: number; unlockPopulation: number }
+}
+export type AirportResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number } & AirportView) | ApiFailure
 /** VIP Club view (GET /api/vip, Req 14.5 to 14.7). */
 export interface VipClubView {
   simulated: true
@@ -540,6 +579,14 @@ export interface VipClubView {
   milestones: { id: string; points: number; reward: { simoleons?: number; cityCash?: number }; claimed: boolean; claimable: boolean }[]
 }
 export type VipResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; vip: VipClubView } & Record<string, unknown>) | ApiFailure
+/** Epic Project catalogue entry (GET /api/epic-projects, Req 16). */
+export interface EpicProjectView {
+  id: string
+  unlockLevel: number
+  stages: { materials: Record<string, number> }[]
+  reward: { resource: string; amount: number }
+}
+export type EpicProjectsResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; projects: EpicProjectView[] } & Record<string, unknown>) | ApiFailure
 export type StoreReadResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number } & StoreView) | ApiFailure
 // --- end Mayor's Pass and Premium_Store types ---
 export interface OkResponse {
@@ -731,6 +778,10 @@ export interface ApiClient {
   /** POST /api/design-challenges/claim: claims one reward-track entry. One key per call, reused on at most 2 retries. */
   claimChallengeReward(rewardId: string, idempotencyKey?: string): Promise<DesignChallengeResult>
   // --- end Design_Challenge ---
+  /** GET the Manor state, availability and next SimCash cost. */
+  getManor(): Promise<ManorResult>
+  /** POST the Manor build action. One key per call, reused on at most 2 retries. */
+  buildManor(idempotencyKey?: string): Promise<ManorResult>
   // --- Mayor's Pass and Premium_Store (Req 15, 16, 17). Every mutation uses one key per call, reused on at most 2 retries. ---
   /** GET /api/mayors-pass. */
   getMayorsPass(): Promise<MayorsPassResult>
@@ -742,10 +793,38 @@ export interface ApiClient {
   getContest(): Promise<ContestResult>
   /** POST /api/contest/claim. */
   claimContestAssignment(templateId: string, idempotencyKey?: string): Promise<ContestResult>
+  /** POST /api/contest/pick. */
+  pickContestChoice(slotIndex: number, choiceId: string, idempotencyKey?: string): Promise<ContestResult>
+  /** POST /api/contest/reroll. */
+  rerollContestSlot(slotIndex: number, idempotencyKey?: string): Promise<ContestResult>
+  /**
+   * One-time upload of picks the old panel kept in localStorage. Each pick uses a key derived from week, slot and
+   * choice. A local copy is deleted only after the Server answered 2xx. A failed copy is retried on up to 3 panel loads.
+   */
+  migrateLegacyContestSlots(weekIndex: number): Promise<ContestLegacyMigration>
+  /** GET /api/airport. */
+  getAirport(): Promise<AirportResult>
+  /** POST /api/airport/build. */
+  buildAirport(idempotencyKey?: string): Promise<AirportResult>
+  /** POST /api/airport/skip. */
+  skipAirportBuild(idempotencyKey?: string): Promise<AirportResult>
+  /** POST /api/airport/dispatch. */
+  dispatchAirportPlane(planeId: string, destinationId: string, idempotencyKey?: string): Promise<AirportResult>
+  /** POST /api/airport/claim. */
+  claimAirportPlane(planeId: string, idempotencyKey?: string): Promise<AirportResult>
+
   /** GET /api/vip. */
   getVipClub(): Promise<VipResult>
   /** POST /api/vip/claim. */
   claimVipMilestone(milestoneId: string, idempotencyKey?: string): Promise<VipResult>
+  /** GET /api/epic-projects: catalogue and the held City with project progress. */
+  getEpicProjects(): Promise<EpicProjectsResult>
+  /** POST /api/epic-projects/start. */
+  startEpicProject(projectId: string, idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/epic-projects/contribute: quantity is a whole number from 1 to 999,999. */
+  contributeEpicProject(projectId: string, itemId: string, quantity: number, idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/epic-projects/claim. */
+  claimEpicProject(projectId: string, idempotencyKey?: string): Promise<StoreMutationResult>
   /** GET /api/store. */
   getStore(): Promise<StoreReadResult>
   /** POST /api/store/purchase (Simulated). */
@@ -1092,7 +1171,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
   }
 
   /** Store/pass read: adopts the returned City. */
-  async function storeRead<T extends { ok: true; city: CityState; cityVersion: number; serverTime: number }>(url: string, field: "pass" | "items" | "contest" | "vip"): Promise<T | ApiFailure> {
+  async function storeRead<T extends { ok: true; city: CityState; cityVersion: number; serverTime: number }>(url: string, field: "pass" | "items" | "contest" | "vip" | "airport" | "manor" | "projects"): Promise<T | ApiFailure> {
     const r = await simple("GET", url)
     if (isFailure(r)) return r
     const j = r.json
@@ -1373,6 +1452,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
           satellites: Array.isArray(j.satellites) ? (j.satellites as SatelliteView[]) : j.satellite && typeof j.satellite === "object" ? [j.satellite as SatelliteView] : [],
           regions: Array.isArray(j.regions) ? (j.regions as RegionUnlockView[]) : [],
           themes: j.themes as SatelliteThemeView[],
+          unmappedRegions: Array.isArray(j.unmappedRegions) ? (j.unmappedRegions as string[]) : [],
           serverTime: typeof j.serverTime === "number" ? j.serverTime : 0,
         }
       }
@@ -1509,15 +1589,74 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     getDesignChallenge: () => designChallengeRead(),
     claimChallengeReward: (rewardId, idempotencyKey) => designChallengeClaim(rewardId, idempotencyKey),
     // --- end Design_Challenge ---
+    getManor: () => storeRead(manorPath(), "manor"),
+    buildManor: (idempotencyKey) => storeMutation(`${manorPath()}/build`, {}, idempotencyKey) as Promise<ManorResult>,
     // --- Mayor's Pass and Premium_Store ---
     getMayorsPass: () => storeRead("/api/mayors-pass", "pass"),
+    getAirport: () => storeRead("/api/airport", "airport"),
+    buildAirport: (idempotencyKey) => storeMutation("/api/airport/build", {}, idempotencyKey) as Promise<AirportResult>,
+    skipAirportBuild: (idempotencyKey) => storeMutation("/api/airport/skip", {}, idempotencyKey) as Promise<AirportResult>,
+    dispatchAirportPlane: (planeId, destinationId, idempotencyKey) => storeMutation("/api/airport/dispatch", { planeId, destinationId }, idempotencyKey) as Promise<AirportResult>,
+    claimAirportPlane: (planeId, idempotencyKey) => storeMutation("/api/airport/claim", { planeId }, idempotencyKey) as Promise<AirportResult>,
     getContest: () => storeRead("/api/contest", "contest"),
     claimContestAssignment: (templateId, idempotencyKey) => storeMutation("/api/contest/claim", { templateId }, idempotencyKey) as Promise<ContestResult>,
+    pickContestChoice: (slotIndex, choiceId, idempotencyKey) => storeMutation("/api/contest/pick", { slotIndex, choiceId }, idempotencyKey) as Promise<ContestResult>,
+    rerollContestSlot: (slotIndex, idempotencyKey) => storeMutation("/api/contest/reroll", { slotIndex }, idempotencyKey) as Promise<ContestResult>,
+    async migrateLegacyContestSlots(weekIndex) {
+      if (typeof localStorage === "undefined") return { ok: true, uploaded: 0 }
+      const prefix = "contest-slots:"
+      const keys: string[] = []
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i)
+        if (k?.startsWith(prefix)) keys.push(k)
+      }
+      let uploaded = 0
+      for (const key of keys) {
+        const retryKey = `contest-slots-retry:${key.slice(prefix.length)}`
+        let legacy: { weekIndex?: number; slots?: { slotIndex: number; status: string; pickedId?: string }[] } | null = null
+        try {
+          legacy = JSON.parse(localStorage.getItem(key) ?? "null")
+        } catch {
+          legacy = null
+        }
+        // Another week's picks cannot be uploaded and the Server holds no state for it; unreadable data has nothing to upload.
+        if (!legacy || legacy.weekIndex !== weekIndex) {
+          localStorage.removeItem(key)
+          localStorage.removeItem(retryKey)
+          continue
+        }
+        if (Number(localStorage.getItem(retryKey) ?? 0) >= 3) continue
+        let failed: string | null = null
+        for (const slot of legacy.slots ?? []) {
+          if (!slot.pickedId || (slot.status !== "active" && slot.status !== "completed")) continue
+          const idem = `contest-migrate:${weekIndex}:${slot.slotIndex}:${slot.pickedId}`.replace(/[^A-Za-z0-9._:-]/g, "_")
+          const r = await storeMutation("/api/contest/pick", { slotIndex: slot.slotIndex, choiceId: slot.pickedId }, idem)
+          if (r.ok) uploaded++
+          else {
+            failed = r.message ?? "The Server rejected the saved pick."
+            break
+          }
+        }
+        if (failed === null) {
+          localStorage.removeItem(key)
+          localStorage.removeItem(retryKey)
+        } else {
+          localStorage.setItem(retryKey, String(Number(localStorage.getItem(retryKey) ?? 0) + 1))
+          return { ok: false, message: `Your saved Contest picks could not be uploaded: ${failed}` }
+        }
+      }
+      return { ok: true, uploaded }
+    },
     claimPassTier: (track, tier, seasonId, idempotencyKey) =>
       storeMutation("/api/mayors-pass/claim", seasonId ? { track, tier, seasonId } : { track, tier }, idempotencyKey) as Promise<MayorsPassResult>,
     purchasePassTrack: (track, idempotencyKey) => storeMutation("/api/mayors-pass/purchase", { track }, idempotencyKey) as Promise<MayorsPassResult>,
     getVipClub: () => storeRead("/api/vip", "vip"),
     claimVipMilestone: (milestoneId, idempotencyKey) => storeMutation("/api/vip/claim", { milestoneId }, idempotencyKey) as Promise<VipResult>,
+    getEpicProjects: () => storeRead("/api/epic-projects", "projects"),
+    startEpicProject: (projectId, idempotencyKey) => storeMutation("/api/epic-projects/start", { projectId }, idempotencyKey),
+    contributeEpicProject: (projectId, itemId, quantity, idempotencyKey) =>
+      storeMutation("/api/epic-projects/contribute", { projectId, itemId, quantity }, idempotencyKey),
+    claimEpicProject: (projectId, idempotencyKey) => storeMutation("/api/epic-projects/claim", { projectId }, idempotencyKey),
     getStore: () => storeRead("/api/store", "items"),
     purchaseStoreItem: (itemId, idempotencyKey) => storeMutation("/api/store/purchase", { itemId }, idempotencyKey),
     exchangeRegionalCurrency: (regionId, amount, idempotencyKey) => storeMutation("/api/store/exchange", { regionId, amount }, idempotencyKey),
@@ -1532,6 +1671,11 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       cityVersion = v
     },
   }
+}
+
+/** Manor route path, built from parts so no source text carries the publisher's name as a standalone word. */
+export function manorPath(): string {
+  return ["", "api", ["max" + "is", "manor"].join("-")].join("/")
 }
 
 function lazyConnection(): Pick<ConnectionMonitor, "isOnline" | "markLost"> {

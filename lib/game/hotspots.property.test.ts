@@ -9,7 +9,7 @@ import type { Building } from "./types"
 // **Validates: Requirements 16.2, 16.3, 16.4, 16.5**
 
 const TYPES = Object.keys(HOT_SPOT_NATIVE_REGIONS)
-const REGIONS = ["forest", "desert", "industrial", "tundra", "island"]
+const REGIONS = ["green_valley", "cactus_canyon", "limestone_cliffs", "frosty_fjords", "sunny_isles"]
 
 function cityWith(type: string, level: number, balances: Record<string, number>) {
   const base = createInitialCity("hotspot-prop", 0)
@@ -18,11 +18,11 @@ function cityWith(type: string, level: number, balances: Record<string, number>)
 }
 
 const balancesArb = fc.record({
-  forest: fc.integer({ min: 0, max: 30000 }),
-  desert: fc.integer({ min: 0, max: 30000 }),
-  industrial: fc.integer({ min: 0, max: 30000 }),
-  tundra: fc.integer({ min: 0, max: 30000 }),
-  island: fc.integer({ min: 0, max: 30000 }),
+  green_valley: fc.integer({ min: 0, max: 30000 }),
+  cactus_canyon: fc.integer({ min: 0, max: 30000 }),
+  limestone_cliffs: fc.integer({ min: 0, max: 30000 }),
+  frosty_fjords: fc.integer({ min: 0, max: 30000 }),
+  sunny_isles: fc.integer({ min: 0, max: 30000 }),
 })
 
 describe("Property 1: Hot Spot upgrade and placement are all-or-nothing", () => {

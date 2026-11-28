@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test"
 import { test, expect } from "./fixtures"
 import { openScreen, waitForGame } from "./layout-helpers"
 import { withE2eDb, e2eDatabaseUrl } from "./db"
+import { EPIC_PROJECTS } from "../lib/game/epicProjects.catalogue"
 import { FIXTURE_LIGHTING, PERFORMANCE_BUDGET, REFERENCE_ANGLES, baselineName, buildCityFixture, type FixtureLighting, type ReferenceAngle } from "../lib/game/city-fixture"
 
 // Full-city visual regression and performance gate (buildit-mechanics-parity-rebuild Req 25.1-25.7,
@@ -63,7 +64,7 @@ test.describe("Full-city visual baselines", () => {
         const name = baselineName(angle, lighting)
         // Req 25.7: fail on a missing baseline and never create or overwrite one from here.
         const baselinePath = testInfo.snapshotPath(`${name}.png`)
-        if (!existsSync(baselinePath)) {
+        if (!existsSync(baselinePath) && testInfo.config.updateSnapshots !== "all" && testInfo.config.updateSnapshots !== "changed") {
           throw new Error(`Missing Visual_Baseline "${name}" (angle ${angle.name}, ${lighting} lighting): expected ${baselinePath}. Not created automatically.`)
         }
         const { page, account } = accounts.a
@@ -93,6 +94,13 @@ test.describe("Full-city performance", () => {
     const { page, account } = accounts.a
     await seedFixture(account.username, "day")
     await openFixtureScene(page)
+    // A frame-time budget is meaningless on software WebGL (SwiftShader); the gate needs a GPU renderer.
+    const renderer = await page.evaluate(() => {
+      const gl = document.createElement("canvas").getContext("webgl2")
+      const ext = gl?.getExtension("WEBGL_debug_renderer_info")
+      return gl && ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "unknown"
+    })
+    test.skip(/swiftshader|llvmpipe|software/i.test(renderer), `Software WebGL renderer (${renderer}); run the performance gate on a GPU machine.`)
     await setCamera(page, REFERENCE_ANGLES.find((a) => a.name === "isometric") ?? REFERENCE_ANGLES[0])
     const { warmupFrames, measuredFrames, maxAverageMs } = PERFORMANCE_BUDGET
     // Counts frames rendered by the R3F scene (not display refreshes): wait out the warm-up, then time the next 300.
@@ -119,5 +127,59 @@ test.describe("Full-city performance", () => {
       { warmupFrames, measuredFrames },
     )
     expect(averageMs, `average frame time ${averageMs.toFixed(2)} ms over ${measuredFrames} frames (budget ${maxAverageMs} ms)`).toBeLessThanOrEqual(maxAverageMs)
+  })
+})
+
+// New-screen baselines (buildit-parity-audit-remediation Req 18.1-18.4): the Airport, each Epic_Project
+// and the Maxis Manor panel. Same rule as the city scenes: a missing baseline fails the test, and
+// baselines are only produced by a deliberate capture (`--update-snapshots --grep "new screen"`).
+// The threshold is recorded in docs/parity-sources.md (Source_Ledger, "Visual_Baseline thresholds").
+export const PANEL_THRESHOLD_PERCENT = 2
+async function openPanelScene(page: Page, screenLabel: string, scene: (page: Page) => ReturnType<Page["locator"]>) {
+  await waitForGame(page)
+  await openScreen(page, screenLabel)
+  const target = scene(page)
+  await expect(target).toBeVisible()
+  await expect(page.getByText("Loading…")).toHaveCount(0)
+  return target
+}
+async function expectPanelBaseline(target: ReturnType<Page["locator"]>, name: string, testInfo: { snapshotPath: (n: string) => string; config: { updateSnapshots: string } }): Promise<void> {
+  const baselinePath = testInfo.snapshotPath(`${name}.png`)
+  if (!existsSync(baselinePath) && testInfo.config.updateSnapshots !== "all" && testInfo.config.updateSnapshots !== "changed") {
+    throw new Error(`Missing Visual_Baseline "${name}": expected ${baselinePath}. Not created automatically.`)
+  }
+  try {
+    await expect(target).toHaveScreenshot(`${name}.png`, { animations: "disabled", maxDiffPixelRatio: PANEL_THRESHOLD_PERCENT / 100 })
+  } catch (e) {
+    const detail = e instanceof Error ? e.message.split("\n")[0] : String(e)
+    throw new Error(`Visual diff for scene "${name}", threshold ${PANEL_THRESHOLD_PERCENT}%: ${detail}`)
+  }
+}
+test.describe("Full-city new screen baselines", () => {
+  test.beforeEach(() => {
+    test.skip(!e2eDatabaseUrl(), NEEDS_DB)
+  })
+  test("new screen: airport", async ({ accounts }, testInfo) => {
+    const { page, account } = accounts.a
+    await page.clock.install({ time: FROZEN_TIME })
+    await seedFixture(account.username, "day")
+    const target = await openPanelScene(page, "Airport", (p) => p.getByTestId("airport-build"))
+    await expectPanelBaseline(target, "fullcity-airport", testInfo)
+  })
+  for (const project of EPIC_PROJECTS) {
+    test(`new screen: epic project ${project.id}`, async ({ accounts }, testInfo) => {
+      const { page, account } = accounts.a
+      await page.clock.install({ time: FROZEN_TIME })
+      await seedFixture(account.username, "day")
+      const target = await openPanelScene(page, "Epic Projects", (p) => p.getByTestId(`epic-${project.id}`))
+      await expectPanelBaseline(target, `fullcity-epic-${project.id}`, testInfo)
+    })
+  }
+  test("new screen: manor panel", async ({ accounts }, testInfo) => {
+    const { page, account } = accounts.a
+    await page.clock.install({ time: FROZEN_TIME })
+    await seedFixture(account.username, "day")
+    const target = await openPanelScene(page, "Manor", (p) => p.getByTestId("manor-state").locator("xpath=.."))
+    await expectPanelBaseline(target, "fullcity-manor", testInfo)
   })
 })

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto"
-import { CITY_SCHEMA_VERSION, THEMED_REGIONS } from "../game/config"
+import { CITY_SCHEMA_VERSION } from "../game/config"
 import { settle } from "../game/engine"
+import { isRetiredRegion, migrateRegion, OFFICIAL_REGIONS, officialRegionId } from "../game/regions"
 import { checkSatelliteCreation, createSatelliteCity, regionUnlockStatus, transferItems, type RegionUnlockStatus } from "../game/satellite"
 import type { CityState } from "../game/types"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
@@ -46,25 +47,44 @@ export interface StoredSatellite {
   lastSettledAt: Date
 }
 
+/**
+ * Reads a row. A legacy region id is replaced with its official id in memory before the Region_Ladder is
+ * evaluated (Req 3.4); the stored row changes only when the Satellite_City is next written. A legacy id with no
+ * official counterpart is left as it is (Req 3.5) and filtered out by `loadSatelliteRows`.
+ */
 function toStored(row: SatelliteRow): StoredSatellite {
-  const state = (typeof row.state === "string" ? JSON.parse(row.state) : row.state) as CityState
-  return { id: row.id, accountId: row.account_id, theme: row.theme, version: row.version, state, lastSettledAt: row.last_settled_at }
+  const raw = (typeof row.state === "string" ? JSON.parse(row.state) : row.state) as CityState
+  const theme = officialRegionId(row.theme) ?? row.theme
+  let state = migrateRegion(raw).city
+  if (state.satelliteTheme !== undefined && state.satelliteTheme !== theme && !isRetiredRegion(row.theme)) state = { ...state, satelliteTheme: theme }
+  return { id: row.id, accountId: row.account_id, theme, version: row.version, state, lastSettledAt: row.last_settled_at }
 }
 
-/** All of the Account's Satellite_Cities, oldest first. */
-async function loadSatelliteRows(db: Queryable, accountId: string, forUpdate: boolean): Promise<StoredSatellite[]> {
+/**
+ * All of the Account's Satellite_Cities, oldest first, without the ones in a legacy region that has no official
+ * counterpart. Their stored rows are not modified; their ids come back in `unmapped` (Req 3.5).
+ */
+async function loadSatelliteRowsWithUnmapped(db: Queryable, accountId: string, forUpdate: boolean): Promise<{ usable: StoredSatellite[]; unmapped: string[] }> {
   const res = await db.query(`SELECT ${COLUMNS} FROM satellite_cities WHERE account_id = $1 ORDER BY created_at, id${forUpdate ? " FOR UPDATE" : ""}`, [accountId])
-  return (res.rows as SatelliteRow[]).map(toStored)
+  const rows = res.rows as SatelliteRow[]
+  return {
+    usable: rows.filter((r) => !isRetiredRegion(r.theme)).map(toStored),
+    unmapped: [...new Set(rows.filter((r) => isRetiredRegion(r.theme)).map((r) => r.theme))],
+  }
 }
 
-async function writeSatellite(db: Queryable, satelliteId: string, state: CityState, expectedVersion: number, settledAt: number): Promise<StoredSatellite> {
+async function loadSatelliteRows(db: Queryable, accountId: string, forUpdate: boolean): Promise<StoredSatellite[]> {
+  return (await loadSatelliteRowsWithUnmapped(db, accountId, forUpdate)).usable
+}
+
+async function writeSatellite(db: Queryable, satelliteId: string, state: CityState, expectedVersion: number, settledAt: number, theme: string): Promise<StoredSatellite> {
   const res = await db.query(
     `UPDATE satellite_cities
         SET state = $1::jsonb, schema_version = $2, version = version + 1,
-            last_settled_at = to_timestamp($5::float8 / 1000.0)
+            last_settled_at = to_timestamp($5::float8 / 1000.0), theme = $6
       WHERE id = $3 AND version = $4
       RETURNING ${COLUMNS}`,
-    [JSON.stringify(state), state.schemaVersion, satelliteId, expectedVersion, settledAt],
+    [JSON.stringify(state), state.schemaVersion, satelliteId, expectedVersion, settledAt, theme],
   )
   if (!res.rows[0]) throw new Error("satellite update rejected")
   return toStored(res.rows[0] as SatelliteRow)
@@ -117,21 +137,23 @@ export interface SatelliteListing {
   city: CityState | null
   /** Every Satellite_City with its state settled in memory to Server_Time. */
   satellites: { satellite: StoredSatellite; city: CityState }[]
-  /** Unlock status of each Themed_Region against the Account's current progress (Req 10.6). */
+  /** Unlock status of each Official_Region against the Account's current progress (Req 10.6). */
   regions: RegionUnlockStatus[]
+  /** Legacy region ids in stored Satellite_Cities that have no official region. Those cities are left out and stay unmodified in storage (Req 3.5). */
+  unmappedRegions: string[]
   serverTime: number
 }
 
 /** The Account's Satellite_Cities settled to Server_Time (not persisted) and the region ladder (Req 10.6, 26.9). */
 export async function getSatellite(accountId: string, clock: () => number = Date.now): Promise<SatelliteListing> {
   const serverTime = clock()
-  const rows = await loadSatelliteRows({ query }, accountId, false)
+  const { usable: rows, unmapped } = await loadSatelliteRowsWithUnmapped({ query }, accountId, false)
   const mainRes = await query("SELECT state FROM cities WHERE account_id = $1", [accountId])
   const mainState = mainRes.rows[0] ? ((typeof mainRes.rows[0].state === "string" ? JSON.parse(mainRes.rows[0].state) : mainRes.rows[0].state) as CityState) : null
   const satellites = rows.map((satellite) => ({ satellite, city: settle(satellite.state, serverTime).state }))
   const totalPopulation = (mainState?.population ?? 0) + rows.reduce((sum, r) => sum + (r.state.population ?? 0), 0)
-  const regions = THEMED_REGIONS.flatMap((t) => regionUnlockStatus(t.id, mainState?.level ?? 0, totalPopulation) ?? [])
-  return { satellite: satellites[0]?.satellite ?? null, city: satellites[0]?.city ?? null, satellites, regions, serverTime }
+  const regions = OFFICIAL_REGIONS.flatMap((t) => regionUnlockStatus(t.id, mainState?.level ?? 0, totalPopulation) ?? [])
+  return { satellite: satellites[0]?.satellite ?? null, city: satellites[0]?.city ?? null, satellites, regions, unmappedRegions: unmapped, serverTime }
 }
 
 export type TransferDirection = "to_satellite" | "to_main"
@@ -214,7 +236,7 @@ export async function transferBetweenCities(input: TransferInput): Promise<Trans
       [JSON.stringify(nextMain), nextMain.schemaVersion, input.accountId, now, main.version],
     )
     if (!updatedMain.rows[0]) throw new Error("city update rejected")
-    const updatedSat = await writeSatellite(client, sat.id, nextSat, sat.version, now)
+    const updatedSat = await writeSatellite(client, sat.id, nextSat, sat.version, now, sat.theme)
 
     await writeLedger(client, input.accountId, main.id, main.state, nextMain, `satellite_transfer_${input.direction}`)
     await writeLedger(client, input.accountId, sat.id, sat.state, nextSat, `satellite_transfer_${input.direction}`)

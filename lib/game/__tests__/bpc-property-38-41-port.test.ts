@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest"
 import fc from "fast-check"
-import { arriveShip, generateCargoShip, isActive, loadCrate, loadedReward, PORT, settleTimeout, type CargoShipState, type Inventory } from "../port"
+import { arriveShip, generateCargoShip, isActive, loadCrate, loadedReward, PORT, settleTimeout, skipCost, type CargoShipState, type Inventory } from "../port"
 import { ITEM_IDS, MATERIAL_IDS } from "../config"
 
 const RUNS = { numRuns: 100 }
@@ -118,5 +118,10 @@ describe("Port properties", () => {
       }),
       RUNS,
     )
+  })
+  it("uses the sourced Cargo Ship Dock timings and a flat 10 City_Cash skip cost", () => {
+    expect(PORT.shipDurationMs).toBe(18 * 3_600_000)
+    expect(PORT.arrivalWaitMs).toBe(6 * 3_600_000)
+    for (const ms of [1, 3_600_000, 6 * 3_600_000]) expect(skipCost(ms)).toBe(10)
   })
 })

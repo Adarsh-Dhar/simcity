@@ -1,7 +1,7 @@
 // Task 13.2: migration chain registration.
 // **Validates: Requirements 2.4, 3.10, 3.11, 6.9, 6.10, 14.10**
 import { describe, expect, it } from "vitest"
-import { MIGRATION_CHAIN_ORDER, migrateCity, runMigrationChain } from "../../accounts"
+import { ALL_MIGRATION_STEPS, MIGRATION_CHAIN_ORDER, migrateCity, runMigrationChain } from "../../accounts"
 import { createInitialCity } from "../engine"
 import { RETIRED_REGION_MAP } from "../regions.catalogue"
 import type { CityState, TrainState } from "../types"
@@ -24,7 +24,7 @@ describe("runMigrationChain", () => {
     expect(r.ok).toBe(true)
     if (!r.ok) return
     const steps = r.log.map((e) => e.step)
-    const order = steps.map((s) => MIGRATION_CHAIN_ORDER.indexOf(s))
+    const order = steps.map((s) => ALL_MIGRATION_STEPS.indexOf(s))
     expect(order).toEqual([...order].sort((a, b) => a - b))
     expect(new Set(steps)).toEqual(new Set(retiredWithTarget ? MIGRATION_CHAIN_ORDER : ["train", "future_district", "vip"]))
     expect(r.city.railMigratedAt).toBe(5000)

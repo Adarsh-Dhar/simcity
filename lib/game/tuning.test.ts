@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest"
 import * as config from "./config"
 import { ATTACK_ACTIONS as CW_ATTACK, CITY_WARS_CONFIG as CW_CONFIG, DISASTER_CARDS as CW_DISASTERS } from "./cityWars"
+import { ASSIGNMENT_CATALOGUE, ASSIGNMENT_SLOTS } from "./contest.catalogue"
+import { PASS_WEEKLY_POINT_CAP, PASS_WEEK_MS, SEASON_CALENDAR } from "./mayorsPass.catalogue"
 import { PORT as PORT_REEXPORT } from "./port"
+import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import {
   ATTACK_ACTIONS,
   CITY_WARS_CONFIG,
+  CONTEST,
   DISASTER_CARDS,
   FIRST_REGION_CAPITAL_LEVEL,
   MAYORS_PASS,
@@ -22,18 +26,30 @@ describe("tuning defaults", () => {
   })
   it("keeps Port values", () => {
     expect(PORT).toEqual({
-      minCrates: 6, maxCrates: 12, shipDurationMs: 14_400_000, baseMaxQty: 3, levelsPerQty: 10, maxQtyCap: 12,
-      rewardMultiplier: 1.5, bonusFraction: 0.25, arrivalWaitMs: 3_600_000, skipBaseCost: 1, skipCostPerHour: 1,
+      minCrates: 6, maxCrates: 12, shipDurationMs: 64_800_000, baseMaxQty: 3, levelsPerQty: 10, maxQtyCap: 12,
+      rewardMultiplier: 1.5, bonusFraction: 0.25, arrivalWaitMs: 21_600_000, skipBaseCost: 10, skipCostPerHour: 0,
     })
   })
   it("keeps Streetcar values", () => {
     expect(STREETCARS).toEqual({ stopBuildingId: "streetcar_stop", trackBuildingId: "streetcar_track", demandReductionFactor: 0.7, serviceRadius: 12, speedTilesPerSecond: 1.5 })
   })
   it("keeps Mayor's Pass values", () => {
-    expect(MAYORS_PASS).toEqual({ tiers: 30, price: { premium: 100, premium_plus: 250 }, premiumPlusStorageBoost: { amount: 100, durationMs: 604_800_000 } })
-    expect(config.MAYORS_PASS_THRESHOLDS).toHaveLength(30)
-    expect(config.MAYORS_PASS_THRESHOLDS.slice(0, 3)).toEqual([100, 220, 360])
-    expect(config.MAYORS_PASS_THRESHOLDS[29]).toBe(11_700)
+    expect(MAYORS_PASS).toEqual({ tiers: 48, price: { premium: 100, premium_plus: 250 }, premiumPlusStorageBoost: { amount: 40, durationMs: 604_800_000 } })
+    expect(config.MAYORS_PASS_THRESHOLDS).toHaveLength(48)
+    expect(config.MAYORS_PASS_THRESHOLDS.slice(0, 3)).toEqual([5_000, 13_920, 22_840])
+    expect(config.MAYORS_PASS_THRESHOLDS[37]).toBe(649_870)
+    expect(config.MAYORS_PASS_THRESHOLDS[47]).toBe(799_870)
+    for (const track of config.PASS_TRACKS) expect(config.MAYORS_PASS_REWARDS[track]).toHaveLength(48)
+    expect(config.MAYORS_PASS.tiers).toBe(config.MAYORS_PASS_THRESHOLDS.length)
+  })
+  it("keeps tier 1 and tier 48 reachable from assignment Pass points within the weekly cap", () => {
+    const best = [...ASSIGNMENT_CATALOGUE].map((a) => a.passPoints).sort((a, b) => b - a).slice(0, ASSIGNMENT_SLOTS)
+    const weekly = Math.min(best.reduce((a, b) => a + b, 0), CONTEST.weeklyPassPointCap, PASS_WEEKLY_POINT_CAP)
+    expect(Math.min(...ASSIGNMENT_CATALOGUE.map((a) => a.passPoints))).toBeGreaterThanOrEqual(config.MAYORS_PASS_THRESHOLDS[0] / 2)
+    for (const s of SEASON_CALENDAR) {
+      const weeks = Math.floor((Date.parse(s.endsAtUtc) - Date.parse(s.startsAtUtc)) / PASS_WEEK_MS)
+      expect(weekly * weeks).toBeGreaterThanOrEqual(config.MAYORS_PASS_THRESHOLDS[47])
+    }
   })
   it("keeps City Wars values", () => {
     expect(CITY_WARS_CONFIG).toEqual({
@@ -59,7 +75,7 @@ describe("tuning defaults", () => {
     expect(config.STREETCARS).toBe(STREETCARS)
     expect(config.MAYORS_PASS).toBe(MAYORS_PASS)
     expect(config.FIRST_REGION_CAPITAL_LEVEL).toBe(FIRST_REGION_CAPITAL_LEVEL)
-    expect(config.THEMED_REGIONS.map((r) => r.populationMilestone)).toEqual(Object.values(REGION_POPULATION_MILESTONES))
+    expect(OFFICIAL_REGIONS.slice(1).map((r) => (r.gate.kind === "population" ? r.gate.threshold : -1))).toEqual(Object.values(REGION_POPULATION_MILESTONES).slice(1))
     expect(PORT_REEXPORT).toBe(PORT)
     expect(CW_CONFIG).toBe(CITY_WARS_CONFIG)
     expect(CW_ATTACK).toBe(ATTACK_ACTIONS)
