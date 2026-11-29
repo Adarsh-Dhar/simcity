@@ -1708,6 +1708,226 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[4].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[5].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.omega_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "RESIDENTIAL_DEFINITIONS.green_valley_zone.name": {
       "sourceType": "community_reference",
       "confidence": "verified",
@@ -2871,6 +3091,10 @@
       "name": "Residential Zone",
       "regionId": null,
       "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "city_level",
+        "level": 1
+      },
       "serviceDemand": "low",
       "taxPerResidentPerHour": 1,
       "taxMultiplier": 1,
@@ -2879,10 +3103,10 @@
           "stage": 0,
           "buildingTypeId": "residential_zone_stage0",
           "appearanceId": "residential_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
           "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
@@ -2890,13 +3114,13 @@
           "stage": 1,
           "buildingTypeId": "residential_zone_stage1",
           "appearanceId": "residential_zone_e1",
+          "populationCapacity": 104,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 104,
           "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
@@ -2904,6 +3128,7 @@
           "stage": 2,
           "buildingTypeId": "residential_zone_stage2",
           "appearanceId": "residential_zone_e2",
+          "populationCapacity": 154,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -2911,7 +3136,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 154,
           "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
@@ -2919,6 +3143,7 @@
           "stage": 3,
           "buildingTypeId": "residential_zone_stage3",
           "appearanceId": "residential_zone_e3",
+          "populationCapacity": 313,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -2926,7 +3151,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 313,
           "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
@@ -2934,6 +3158,7 @@
           "stage": 4,
           "buildingTypeId": "residential_zone_stage4",
           "appearanceId": "residential_zone_e4",
+          "populationCapacity": 752,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -2941,7 +3166,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 752,
           "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
@@ -2949,6 +3173,7 @@
           "stage": 5,
           "buildingTypeId": "residential_zone_stage5",
           "appearanceId": "residential_zone_e5",
+          "populationCapacity": 1836,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -2956,7 +3181,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 1836,
           "unlockLevel": 1,
           "regionalStyleId": "capital"
         }
@@ -2967,6 +3191,10 @@
       "name": "Old Town House",
       "regionId": null,
       "unlockLevel": 6,
+      "unlockCondition": {
+        "type": "city_level",
+        "level": 6
+      },
       "serviceDemand": "low",
       "taxPerResidentPerHour": 1,
       "taxMultiplier": 1,
@@ -2975,10 +3203,10 @@
           "stage": 0,
           "buildingTypeId": "old_town_house_stage0",
           "appearanceId": "old_town_house_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -2986,13 +3214,13 @@
           "stage": 1,
           "buildingTypeId": "old_town_house_stage1",
           "appearanceId": "old_town_house_e1",
+          "populationCapacity": 300,
           "materials": {
-            "planks": 2,
-            "bricks": 1
+            "planks": 4,
+            "bricks": 2
           },
           "simoleonCost": 0,
-          "constructionSeconds": 300,
-          "populationCapacity": 300,
+          "constructionSeconds": 1800,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         }
@@ -3003,6 +3231,10 @@
       "name": "Latin America Zone",
       "regionId": null,
       "unlockLevel": 6,
+      "unlockCondition": {
+        "type": "city_level",
+        "level": 6
+      },
       "serviceDemand": "low",
       "taxPerResidentPerHour": 1,
       "taxMultiplier": 1,
@@ -3011,10 +3243,10 @@
           "stage": 0,
           "buildingTypeId": "latin_america_zone_stage0",
           "appearanceId": "latin_america_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3022,13 +3254,13 @@
           "stage": 1,
           "buildingTypeId": "latin_america_zone_stage1",
           "appearanceId": "latin_america_zone_e1",
+          "populationCapacity": 400,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 400,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3036,6 +3268,7 @@
           "stage": 2,
           "buildingTypeId": "latin_america_zone_stage2",
           "appearanceId": "latin_america_zone_e2",
+          "populationCapacity": 900,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3043,7 +3276,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 900,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3051,6 +3283,7 @@
           "stage": 3,
           "buildingTypeId": "latin_america_zone_stage3",
           "appearanceId": "latin_america_zone_e3",
+          "populationCapacity": 1836,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3058,7 +3291,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 1836,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         }
@@ -3069,6 +3301,10 @@
       "name": "Kyoto House",
       "regionId": null,
       "unlockLevel": 6,
+      "unlockCondition": {
+        "type": "city_level",
+        "level": 6
+      },
       "serviceDemand": "low",
       "taxPerResidentPerHour": 1,
       "taxMultiplier": 1,
@@ -3077,10 +3313,10 @@
           "stage": 0,
           "buildingTypeId": "kyoto_house_stage0",
           "appearanceId": "kyoto_house_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3088,13 +3324,13 @@
           "stage": 1,
           "buildingTypeId": "kyoto_house_stage1",
           "appearanceId": "kyoto_house_e1",
+          "populationCapacity": 400,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 400,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3102,6 +3338,7 @@
           "stage": 2,
           "buildingTypeId": "kyoto_house_stage2",
           "appearanceId": "kyoto_house_e2",
+          "populationCapacity": 900,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3109,7 +3346,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 900,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3117,6 +3353,7 @@
           "stage": 3,
           "buildingTypeId": "kyoto_house_stage3",
           "appearanceId": "kyoto_house_e3",
+          "populationCapacity": 1836,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3124,7 +3361,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 1836,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         }
@@ -3135,6 +3371,10 @@
       "name": "Florentine Zone",
       "regionId": null,
       "unlockLevel": 6,
+      "unlockCondition": {
+        "type": "city_level",
+        "level": 6
+      },
       "serviceDemand": "low",
       "taxPerResidentPerHour": 1,
       "taxMultiplier": 1,
@@ -3143,10 +3383,10 @@
           "stage": 0,
           "buildingTypeId": "florentine_zone_stage0",
           "appearanceId": "florentine_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3154,13 +3394,13 @@
           "stage": 1,
           "buildingTypeId": "florentine_zone_stage1",
           "appearanceId": "florentine_zone_e1",
+          "populationCapacity": 400,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 400,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3168,6 +3408,7 @@
           "stage": 2,
           "buildingTypeId": "florentine_zone_stage2",
           "appearanceId": "florentine_zone_e2",
+          "populationCapacity": 900,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3175,7 +3416,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 900,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3183,6 +3423,7 @@
           "stage": 3,
           "buildingTypeId": "florentine_zone_stage3",
           "appearanceId": "florentine_zone_e3",
+          "populationCapacity": 1836,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3190,7 +3431,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 1836,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         }
@@ -3201,6 +3441,10 @@
       "name": "Art Nouveau Zone",
       "regionId": null,
       "unlockLevel": 6,
+      "unlockCondition": {
+        "type": "city_level",
+        "level": 6
+      },
       "serviceDemand": "low",
       "taxPerResidentPerHour": 1,
       "taxMultiplier": 1,
@@ -3209,10 +3453,10 @@
           "stage": 0,
           "buildingTypeId": "art_nouveau_zone_stage0",
           "appearanceId": "art_nouveau_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3220,13 +3464,13 @@
           "stage": 1,
           "buildingTypeId": "art_nouveau_zone_stage1",
           "appearanceId": "art_nouveau_zone_e1",
+          "populationCapacity": 400,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 400,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3234,6 +3478,7 @@
           "stage": 2,
           "buildingTypeId": "art_nouveau_zone_stage2",
           "appearanceId": "art_nouveau_zone_e2",
+          "populationCapacity": 900,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3241,7 +3486,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 900,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         },
@@ -3249,6 +3493,7 @@
           "stage": 3,
           "buildingTypeId": "art_nouveau_zone_stage3",
           "appearanceId": "art_nouveau_zone_e3",
+          "populationCapacity": 1836,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3256,7 +3501,6 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 1836,
           "unlockLevel": 6,
           "regionalStyleId": "capital"
         }
@@ -3266,7 +3510,10 @@
       "id": "parisian_zone",
       "name": "Parisian Zone",
       "regionId": null,
-      "unlockLevel": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "airport_built"
+      },
       "serviceDemand": "medium",
       "taxPerResidentPerHour": 1.5,
       "taxMultiplier": 1.25,
@@ -3275,31 +3522,32 @@
           "stage": 0,
           "buildingTypeId": "parisian_zone_stage0",
           "appearanceId": "parisian_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 1,
           "buildingTypeId": "parisian_zone_stage1",
           "appearanceId": "parisian_zone_e1",
+          "populationCapacity": 125,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 125,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 2,
           "buildingTypeId": "parisian_zone_stage2",
           "appearanceId": "parisian_zone_e2",
+          "populationCapacity": 185,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3307,14 +3555,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 185,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 3,
           "buildingTypeId": "parisian_zone_stage3",
           "appearanceId": "parisian_zone_e3",
+          "populationCapacity": 375,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3322,14 +3570,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 375,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 4,
           "buildingTypeId": "parisian_zone_stage4",
           "appearanceId": "parisian_zone_e4",
+          "populationCapacity": 902,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -3337,14 +3585,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 902,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 5,
           "buildingTypeId": "parisian_zone_stage5",
           "appearanceId": "parisian_zone_e5",
+          "populationCapacity": 2019,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -3352,8 +3600,7 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 2019,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         }
       ]
@@ -3362,7 +3609,12 @@
       "id": "london_town_zone",
       "name": "London Town Zone",
       "regionId": null,
-      "unlockLevel": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "airport_delivery_count",
+        "count": 3,
+        "destinationId": "london"
+      },
       "serviceDemand": "medium",
       "taxPerResidentPerHour": 1.5,
       "taxMultiplier": 1.25,
@@ -3371,31 +3623,32 @@
           "stage": 0,
           "buildingTypeId": "london_town_zone_stage0",
           "appearanceId": "london_town_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 1,
           "buildingTypeId": "london_town_zone_stage1",
           "appearanceId": "london_town_zone_e1",
+          "populationCapacity": 120,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 120,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 2,
           "buildingTypeId": "london_town_zone_stage2",
           "appearanceId": "london_town_zone_e2",
+          "populationCapacity": 180,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3403,14 +3656,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 180,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 3,
           "buildingTypeId": "london_town_zone_stage3",
           "appearanceId": "london_town_zone_e3",
+          "populationCapacity": 360,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3418,14 +3671,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 360,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 4,
           "buildingTypeId": "london_town_zone_stage4",
           "appearanceId": "london_town_zone_e4",
+          "populationCapacity": 880,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -3433,14 +3686,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 880,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 5,
           "buildingTypeId": "london_town_zone_stage5",
           "appearanceId": "london_town_zone_e5",
+          "populationCapacity": 2111,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -3448,8 +3701,7 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 2111,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         }
       ]
@@ -3458,7 +3710,12 @@
       "id": "tokyo_town_zone",
       "name": "Tokyo Town Zone",
       "regionId": null,
-      "unlockLevel": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "airport_delivery_count",
+        "count": 3,
+        "destinationId": "tokyo"
+      },
       "serviceDemand": "medium",
       "taxPerResidentPerHour": 1.5,
       "taxMultiplier": 1.25,
@@ -3467,31 +3724,32 @@
           "stage": 0,
           "buildingTypeId": "tokyo_town_zone_stage0",
           "appearanceId": "tokyo_town_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 1,
           "buildingTypeId": "tokyo_town_zone_stage1",
           "appearanceId": "tokyo_town_zone_e1",
+          "populationCapacity": 125,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 125,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 2,
           "buildingTypeId": "tokyo_town_zone_stage2",
           "appearanceId": "tokyo_town_zone_e2",
+          "populationCapacity": 185,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3499,14 +3757,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 185,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 3,
           "buildingTypeId": "tokyo_town_zone_stage3",
           "appearanceId": "tokyo_town_zone_e3",
+          "populationCapacity": 375,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3514,14 +3772,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 375,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 4,
           "buildingTypeId": "tokyo_town_zone_stage4",
           "appearanceId": "tokyo_town_zone_e4",
+          "populationCapacity": 902,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -3529,14 +3787,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 902,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
         {
           "stage": 5,
           "buildingTypeId": "tokyo_town_zone_stage5",
           "appearanceId": "tokyo_town_zone_e5",
+          "populationCapacity": 2204,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -3544,8 +3802,108 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 2204,
-          "unlockLevel": 0,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "omega_zone": {
+      "id": "omega_zone",
+      "name": "OMEGA Zone",
+      "regionId": null,
+      "unlockLevel": 30,
+      "unlockCondition": {
+        "type": "building_completed",
+        "buildingId": "neomall"
+      },
+      "serviceDemand": "high",
+      "taxPerResidentPerHour": 2,
+      "taxMultiplier": 1.5,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "omega_zone_stage0",
+          "appearanceId": "omega_zone_e0",
+          "populationCapacity": 52,
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "unlockLevel": 30,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "omega_zone_stage1",
+          "appearanceId": "omega_zone_e1",
+          "populationCapacity": 300,
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 600,
+          "unlockLevel": 30,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "omega_zone_stage2",
+          "appearanceId": "omega_zone_e2",
+          "populationCapacity": 800,
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1200,
+          "unlockLevel": 30,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "omega_zone_stage3",
+          "appearanceId": "omega_zone_e3",
+          "populationCapacity": 1400,
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 2400,
+          "unlockLevel": 30,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "omega_zone_stage4",
+          "appearanceId": "omega_zone_e4",
+          "populationCapacity": 2000,
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 4800,
+          "unlockLevel": 30,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "omega_zone_stage5",
+          "appearanceId": "omega_zone_e5",
+          "populationCapacity": 2550,
+          "materials": {
+            "glass": 6,
+            "cement": 5,
+            "tools": 4
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "unlockLevel": 30,
           "regionalStyleId": "capital"
         }
       ]
@@ -3554,7 +3912,11 @@
       "id": "green_valley_zone",
       "name": "Green Valley Zone",
       "regionId": "green_valley",
-      "unlockLevel": 25,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "green_valley"
+      },
       "serviceDemand": "medium",
       "taxPerResidentPerHour": 1.5,
       "taxMultiplier": 1.25,
@@ -3563,31 +3925,32 @@
           "stage": 0,
           "buildingTypeId": "green_valley_zone_stage0",
           "appearanceId": "green_valley_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "green_valley"
         },
         {
           "stage": 1,
           "buildingTypeId": "green_valley_zone_stage1",
           "appearanceId": "green_valley_zone_e1",
+          "populationCapacity": 120,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 120,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "green_valley"
         },
         {
           "stage": 2,
           "buildingTypeId": "green_valley_zone_stage2",
           "appearanceId": "green_valley_zone_e2",
+          "populationCapacity": 180,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3595,14 +3958,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 180,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "green_valley"
         },
         {
           "stage": 3,
           "buildingTypeId": "green_valley_zone_stage3",
           "appearanceId": "green_valley_zone_e3",
+          "populationCapacity": 370,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3610,14 +3973,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 370,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "green_valley"
         },
         {
           "stage": 4,
           "buildingTypeId": "green_valley_zone_stage4",
           "appearanceId": "green_valley_zone_e4",
+          "populationCapacity": 900,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -3625,14 +3988,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 900,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "green_valley"
         },
         {
           "stage": 5,
           "buildingTypeId": "green_valley_zone_stage5",
           "appearanceId": "green_valley_zone_e5",
+          "populationCapacity": 2347,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -3640,8 +4003,7 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 2347,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "green_valley"
         }
       ]
@@ -3650,7 +4012,11 @@
       "id": "cactus_canyon_zone",
       "name": "Cactus Canyon Zone",
       "regionId": "cactus_canyon",
-      "unlockLevel": 25,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "cactus_canyon"
+      },
       "serviceDemand": "medium",
       "taxPerResidentPerHour": 1.5,
       "taxMultiplier": 1.25,
@@ -3659,31 +4025,32 @@
           "stage": 0,
           "buildingTypeId": "cactus_canyon_zone_stage0",
           "appearanceId": "cactus_canyon_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "cactus_canyon"
         },
         {
           "stage": 1,
           "buildingTypeId": "cactus_canyon_zone_stage1",
           "appearanceId": "cactus_canyon_zone_e1",
+          "populationCapacity": 120,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 120,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "cactus_canyon"
         },
         {
           "stage": 2,
           "buildingTypeId": "cactus_canyon_zone_stage2",
           "appearanceId": "cactus_canyon_zone_e2",
+          "populationCapacity": 180,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3691,14 +4058,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 180,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "cactus_canyon"
         },
         {
           "stage": 3,
           "buildingTypeId": "cactus_canyon_zone_stage3",
           "appearanceId": "cactus_canyon_zone_e3",
+          "populationCapacity": 370,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3706,14 +4073,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 370,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "cactus_canyon"
         },
         {
           "stage": 4,
           "buildingTypeId": "cactus_canyon_zone_stage4",
           "appearanceId": "cactus_canyon_zone_e4",
+          "populationCapacity": 900,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -3721,14 +4088,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 900,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "cactus_canyon"
         },
         {
           "stage": 5,
           "buildingTypeId": "cactus_canyon_zone_stage5",
           "appearanceId": "cactus_canyon_zone_e5",
+          "populationCapacity": 2347,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -3736,8 +4103,7 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 2347,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "cactus_canyon"
         }
       ]
@@ -3746,7 +4112,11 @@
       "id": "sunny_isles_zone",
       "name": "Sunny Isles Zone",
       "regionId": "sunny_isles",
-      "unlockLevel": 25,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "sunny_isles"
+      },
       "serviceDemand": "medium",
       "taxPerResidentPerHour": 1.5,
       "taxMultiplier": 1.25,
@@ -3755,31 +4125,32 @@
           "stage": 0,
           "buildingTypeId": "sunny_isles_zone_stage0",
           "appearanceId": "sunny_isles_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "sunny_isles"
         },
         {
           "stage": 1,
           "buildingTypeId": "sunny_isles_zone_stage1",
           "appearanceId": "sunny_isles_zone_e1",
+          "populationCapacity": 120,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 120,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "sunny_isles"
         },
         {
           "stage": 2,
           "buildingTypeId": "sunny_isles_zone_stage2",
           "appearanceId": "sunny_isles_zone_e2",
+          "populationCapacity": 180,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3787,14 +4158,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 180,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "sunny_isles"
         },
         {
           "stage": 3,
           "buildingTypeId": "sunny_isles_zone_stage3",
           "appearanceId": "sunny_isles_zone_e3",
+          "populationCapacity": 370,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3802,14 +4173,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 370,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "sunny_isles"
         },
         {
           "stage": 4,
           "buildingTypeId": "sunny_isles_zone_stage4",
           "appearanceId": "sunny_isles_zone_e4",
+          "populationCapacity": 900,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -3817,14 +4188,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 900,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "sunny_isles"
         },
         {
           "stage": 5,
           "buildingTypeId": "sunny_isles_zone_stage5",
           "appearanceId": "sunny_isles_zone_e5",
+          "populationCapacity": 2347,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -3832,8 +4203,7 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 2347,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "sunny_isles"
         }
       ]
@@ -3842,7 +4212,11 @@
       "id": "frosty_fjords_zone",
       "name": "Frosty Fjords Zone",
       "regionId": "frosty_fjords",
-      "unlockLevel": 25,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "frosty_fjords"
+      },
       "serviceDemand": "medium",
       "taxPerResidentPerHour": 1.5,
       "taxMultiplier": 1.25,
@@ -3851,31 +4225,32 @@
           "stage": 0,
           "buildingTypeId": "frosty_fjords_zone_stage0",
           "appearanceId": "frosty_fjords_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "frosty_fjords"
         },
         {
           "stage": 1,
           "buildingTypeId": "frosty_fjords_zone_stage1",
           "appearanceId": "frosty_fjords_zone_e1",
+          "populationCapacity": 120,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 120,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "frosty_fjords"
         },
         {
           "stage": 2,
           "buildingTypeId": "frosty_fjords_zone_stage2",
           "appearanceId": "frosty_fjords_zone_e2",
+          "populationCapacity": 180,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3883,14 +4258,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 180,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "frosty_fjords"
         },
         {
           "stage": 3,
           "buildingTypeId": "frosty_fjords_zone_stage3",
           "appearanceId": "frosty_fjords_zone_e3",
+          "populationCapacity": 370,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3898,14 +4273,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 370,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "frosty_fjords"
         },
         {
           "stage": 4,
           "buildingTypeId": "frosty_fjords_zone_stage4",
           "appearanceId": "frosty_fjords_zone_e4",
+          "populationCapacity": 900,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -3913,14 +4288,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 900,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "frosty_fjords"
         },
         {
           "stage": 5,
           "buildingTypeId": "frosty_fjords_zone_stage5",
           "appearanceId": "frosty_fjords_zone_e5",
+          "populationCapacity": 2347,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -3928,8 +4303,7 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 2347,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "frosty_fjords"
         }
       ]
@@ -3938,7 +4312,11 @@
       "id": "limestone_cliffs_zone",
       "name": "Limestone Cliffs Zone",
       "regionId": "limestone_cliffs",
-      "unlockLevel": 25,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "limestone_cliffs"
+      },
       "serviceDemand": "medium",
       "taxPerResidentPerHour": 1.5,
       "taxMultiplier": 1.25,
@@ -3947,31 +4325,32 @@
           "stage": 0,
           "buildingTypeId": "limestone_cliffs_zone_stage0",
           "appearanceId": "limestone_cliffs_zone_e0",
+          "populationCapacity": 52,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
-          "populationCapacity": 52,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "limestone_cliffs"
         },
         {
           "stage": 1,
           "buildingTypeId": "limestone_cliffs_zone_stage1",
           "appearanceId": "limestone_cliffs_zone_e1",
+          "populationCapacity": 120,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
-          "populationCapacity": 120,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "limestone_cliffs"
         },
         {
           "stage": 2,
           "buildingTypeId": "limestone_cliffs_zone_stage2",
           "appearanceId": "limestone_cliffs_zone_e2",
+          "populationCapacity": 180,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -3979,14 +4358,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 900,
-          "populationCapacity": 180,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "limestone_cliffs"
         },
         {
           "stage": 3,
           "buildingTypeId": "limestone_cliffs_zone_stage3",
           "appearanceId": "limestone_cliffs_zone_e3",
+          "populationCapacity": 370,
           "materials": {
             "bricks": 4,
             "cement": 2,
@@ -3994,14 +4373,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
-          "populationCapacity": 370,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "limestone_cliffs"
         },
         {
           "stage": 4,
           "buildingTypeId": "limestone_cliffs_zone_stage4",
           "appearanceId": "limestone_cliffs_zone_e4",
+          "populationCapacity": 900,
           "materials": {
             "cement": 4,
             "glass": 3,
@@ -4009,14 +4388,14 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "populationCapacity": 900,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "limestone_cliffs"
         },
         {
           "stage": 5,
           "buildingTypeId": "limestone_cliffs_zone_stage5",
           "appearanceId": "limestone_cliffs_zone_e5",
+          "populationCapacity": 2347,
           "materials": {
             "glass": 5,
             "cement": 4,
@@ -4024,8 +4403,7 @@
           },
           "simoleonCost": 0,
           "constructionSeconds": 7200,
-          "populationCapacity": 2347,
-          "unlockLevel": 25,
+          "unlockLevel": 1,
           "regionalStyleId": "limestone_cliffs"
         }
       ]
@@ -4041,6 +4419,7 @@
     "parisian_zone",
     "london_town_zone",
     "tokyo_town_zone",
+    "omega_zone",
     "green_valley_zone",
     "cactus_canyon_zone",
     "sunny_isles_zone",

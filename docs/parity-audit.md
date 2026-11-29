@@ -384,7 +384,7 @@ Each subsection covers one Omitted_System. This section is the audit as of 2026-
 
 ## Base catalogue diff (Requirement 17, Requirement 14.5)
 
-One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 200 buildings, 3 `changed`, 6 `matched`, 191 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (817 in total: 197 cost, 199 build time, 194 footprint, 196 unlock level, and 31 capacity); the existing catalogue value is kept for each.
+One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 234 buildings, 3 `changed`, 30 `matched`, 201 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (928 in total: 226 cost, 233 build time, 219 footprint, 224 unlock level, and 31 capacity); the existing catalogue value is kept for each.
 
 | Building | Category | Status | Sourced attributes | Changed fields |
 | --- | --- | --- | --- | --- |
@@ -399,6 +399,40 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `kyoto_house` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
 | `florentine_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
 | `art_nouveau_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
+| `parisian_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placement gated by `unlockCondition` (Airport built) |
+| `london_town_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placement gated by `unlockCondition` (3 London deliveries) |
+| `tokyo_town_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placement gated by `unlockCondition` (3 Tokyo deliveries) |
+| `omega_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placement gated by `unlockCondition` (completed NeoMall) |
+| `green_valley_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placeable only in the Green Valley Satellite_City |
+| `cactus_canyon_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placeable only in the Cactus Canyon Satellite_City |
+| `sunny_isles_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placeable only in the Sunny Isles Satellite_City |
+| `frosty_fjords_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placeable only in the Frosty Fjords Satellite_City |
+| `limestone_cliffs_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placeable only in the Limestone Cliffs Satellite_City |
+| `small_factory` | industry | matched | 2/4 | cost (free) and unlockLevel (1) sourced; buildTime and footprint unsourced |
+| `basic_factory` | industry | matched | 1/4 | cost (500 coins) sourced; buildTime, footprint and unlockLevel (population 4,000 gate) unsourced |
+| `mass_production_factory` | industry | matched | 1/4 | cost (7000 coins) sourced; buildTime, footprint and unlockLevel (population 27,000 gate) unsourced |
+| `high_tech_factory` | industry | matched | 1/4 | cost (20000 coins) sourced; buildTime, footprint and unlockLevel (population 80,000 gate) unsourced |
+| `nano_tech_factory` | industry | matched | 1/4 | cost (50000 coins) sourced; buildTime, footprint and unlockLevel (population 150,000 gate) unsourced |
+| `green_factory` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Green Valley |
+| `oil_plant` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Cactus Canyon |
+| `mulberry_grove` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Limestone Cliffs |
+| `coconut_farm` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Sunny Isles |
+| `fishery` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Frosty Fjords |
+| `building_supplies_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `gardening_supplies_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `donut_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `fast_food_restaurant` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `home_appliances_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `sports_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `toy_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `bureau_of_restoration` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `country_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `dessert_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `eco_shop` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Green Valley |
+| `car_parts_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Cactus Canyon |
+| `silk_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Limestone Cliffs |
+| `tropical_products_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Sunny Isles |
+| `fish_market` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Frosty Fjords |
 | `cottage` | housing | not_sourced | 0/5 | none |
 | `small_house` | housing | not_sourced | 0/5 | none |
 | `townhouse` | housing | not_sourced | 0/5 | none |
@@ -605,8 +639,8 @@ This table replaces the 12-item acceptance checklist. It is the status of the 21
 - Retrieval date: 2026-11-28
 - Sourced before: 37
 - Unsourced before: 222
-- Sourced after: 148
-- Unsourced after: 1046
+- Sourced after: 189
+- Unsourced after: 1164
 - Drone_Dispatcher call sites: 1 (outside tests: `lib/game/serviceEvents.ts:109`, called from `settleServiceEvents`, which `lib/game/engine.ts:1772` calls from `settle()`)
 
 Counting method for the sourced and unsourced counts (recounted 2026-11-29 under the canonical rule; `lib/game/parity-counts.test.ts` regenerates them): rows of `docs/parity-sources.md` whose cell under the table's `Status` column is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began) recounted under the same rule: 37 sourced and 222 unsourced (the earlier figure of 199 used a literal third-column count that missed rows in tables whose `Status` column is not third). "After" is the ledger now: 148 sourced and 1,046 unsourced. Of the "after" rows, 831 are the per-building base catalogue rows (14 sourced, 817 unsourced); without them the count is 134 sourced and 229 unsourced.

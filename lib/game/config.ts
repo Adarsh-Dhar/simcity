@@ -4,7 +4,9 @@ import { REWARD_TRACK } from "./designChallenges"
 import { FESTIVAL_SEASONAL_BUILDINGS } from "./festival.catalogue"
 import { HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS } from "./hotspots.catalogue"
 import { NEO_STORAGE_CAPACITY } from "./omega.catalogue"
-import type { ObjectiveKind } from "./types"
+import type { ObjectiveKind, UnlockCondition } from "./types"
+import { RESIDENTIAL_DEFINITIONS } from "./residential.catalogue"
+import { COMMERCIAL_BUILDINGS, COMMERCIAL_RECIPES, FACTORY_BUILDINGS, RAW_MATERIAL_JOBS, STANDARD_RAW_MATERIAL_IDS, tradeDepotMaxPrice } from "./supply.catalogue"
 import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import { FIRST_REGION_CAPITAL_LEVEL, MAYORS_PASS, STREETCARS, VU_TOWER } from "./tuning"
 
@@ -120,6 +122,12 @@ export interface BuildingDef {
   designReward?: boolean
   /** Festival of Lights building: listed and placeable only while the Festival_Season is active (Req 13.1, 13.7). */
   seasonal?: boolean
+  /**
+   * Structured unlock requirement (city level, Airport progress, region
+   * ownership, completed building, event or Mayor's Pass reward). Evaluated by
+   * `isUnlockConditionSatisfied` in the placement validator and the build menu.
+   */
+  unlockCondition?: UnlockCondition
 }
 
 export interface ServiceEntry {
@@ -375,6 +383,9 @@ const NEW_SHOP_ROWS: readonly NewShopRow[] = [
   ] },
 ]
 
+/** Shop ids that already have a placeable BuildingDef (kept as approximations). */
+const NEW_COMMERCIAL_SHOP_IDS = new Set(["hardware_store", "farmers_market", "fashion_store", "furniture_store", "electronics_store", "bakery"])
+
 export const BUILDINGS: readonly BuildingDef[] = [
   // ---- roads (2 cells wide, snap to even coordinates) ----
   {
@@ -492,6 +503,39 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 0,
     unlockLevel: 6,
   },
+  // ---- gated residential types (buildit-parity Milestone 2) ----
+  // Airport-, NeoMall- and region-gated residential zones. Placement is gated
+  // by `unlockCondition`, evaluated by `isUnlockConditionSatisfied`; each
+  // mirrors its ResidentialDefinition in residential.catalogue.ts. Regional
+  // zones are placeable only inside their own Satellite_City.
+  ...(
+    [
+      "parisian_zone",
+      "london_town_zone",
+      "tokyo_town_zone",
+      "omega_zone",
+      "green_valley_zone",
+      "cactus_canyon_zone",
+      "sunny_isles_zone",
+      "frosty_fjords_zone",
+      "limestone_cliffs_zone",
+    ] as const
+  ).map(
+    (id): BuildingDef => {
+      const d = RESIDENTIAL_DEFINITIONS[id]
+      return {
+        id,
+        name: d.name,
+        category: "housing",
+        width: 2,
+        height: 2,
+        cost: {},
+        buildSeconds: 0,
+        unlockLevel: d.unlockLevel,
+        unlockCondition: d.unlockCondition,
+      }
+    },
+  ),
   {
     id: "cottage",
     name: "Cottage",
@@ -600,6 +644,10 @@ export const BUILDINGS: readonly BuildingDef[] = [
     jobs: 6,
   },
   // ---- raw factories (selectable recipes, see FACTORY_RECIPES) ----
+  // Retired (Milestone 3): the real game uses tiered factories that host any
+  // unlocked raw-material job (see supply.catalogue.ts). These per-material
+  // factories stay so old saves still resolve but are never offered for
+  // new placement.
   ...(
     [
       ["metal_factory", "Metal Factory", 1, 300],
@@ -620,6 +668,28 @@ export const BUILDINGS: readonly BuildingDef[] = [
       buildSeconds: 60,
       unlockLevel,
       jobs: 4,
+      retired: true,
+    }),
+  ),
+  // ---- tiered raw factories (supply-data pack, Milestone 3) ----
+  // Standard factories host ANY unlocked standard raw-material job; regional
+  // factories produce only their region's material. Values are
+  // corroborated_community_reference / community_reference_unverified — see
+  // lib/game/supply.catalogue.ts. Footprint and build time are not published;
+  // 4x4/0s are placeholders pending in-game captures.
+  ...FACTORY_BUILDINGS.map(
+    (fb): BuildingDef => ({
+      id: fb.id,
+      name: fb.name,
+      category: "industry",
+      width: 4,
+      height: 4,
+      cost: fb.priceSimoleons > 0 ? { coins: fb.priceSimoleons } : {},
+      buildSeconds: 60,
+      unlockLevel: fb.unlock.type === "city_level" ? fb.unlock.level : fb.regionId === "capital" ? 1 : 25,
+      ...(fb.unlock.type === "population" ? { unlockPopulation: fb.unlock.threshold } : {}),
+      ...(fb.unlock.type === "region_owned" ? { unlockCondition: fb.unlock } : {}),
+      jobs: fb.productionSlots,
     }),
   ),
   // ---- industry (auto-run factories) ----
@@ -799,7 +869,27 @@ export const BUILDINGS: readonly BuildingDef[] = [
       jobs: 4,
     }),
   ),
+  // ---- commercial catalogue (supply-data pack): shops with no existing
+  // BuildingDef. Cost/unlock level come from COMMERCIAL_BUILDINGS; regional
+  // shops are gated to their Satellite_City. Build time is not published —
+  // 120s is an unsourced placeholder.
+  ...COMMERCIAL_BUILDINGS.filter((cb) => !NEW_COMMERCIAL_SHOP_IDS.has(cb.id)).map(
+    (cb): BuildingDef => ({
+      id: cb.id,
+      name: cb.name,
+      category: "commercial",
+      width: 2,
+      height: 2,
+      cost: { coins: cb.priceSimoleons },
+      buildSeconds: 120,
+      unlockLevel: cb.unlockLevel,
+      ...(cb.regionId !== "capital" ? { unlockCondition: { type: "region_owned" as const, regionId: cb.regionId } } : {}),
+      jobs: 4,
+    }),
+  ),
   // ---- catalogue growth (Req 18): raw factories and crafting shops ----
+  // Retired (Milestone 3): these per-material pseudo-factories are not part of
+  // the real BuildIt factory model; kept for save compatibility only.
   ...NEW_FACTORY_ROWS.map(
     ([id, name, , unlockLevel, coins]): BuildingDef => ({
       id,
@@ -811,6 +901,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
       buildSeconds: 60 + unlockLevel * 10,
       unlockLevel,
       jobs: 4,
+      retired: true,
     }),
   ),
   ...NEW_SHOP_ROWS.map(
@@ -1577,6 +1668,20 @@ export const NEW_MATERIAL_IDS = [
   "silica",
   "fiber",
   "dye",
+  // supply-data pack (Milestone 3): the real BuildIt raw-material roster.
+  // The clay..dye rows above are legacy ids kept so old saves still resolve.
+  // `glass` is a raw material in the real game (also kept as an ItemId for
+  // legacy crafted-glass saves; the unions may overlap).
+  "glass",
+  "textiles",
+  "sugar_and_spices",
+  "animal_feed",
+  "electrical_components",
+  "recycled_fabric",
+  "crude_oil",
+  "silk",
+  "coconut",
+  "fish",
 ] as const
 type NewMaterialId = (typeof NEW_MATERIAL_IDS)[number]
 export const MATERIAL_IDS: readonly MaterialId[] = [
@@ -1623,6 +1728,25 @@ export const NEW_ITEM_IDS = [
   "fertilizer",
   "flower_pot",
   "drill",
+  // commercial catalogue (supply-data pack, Milestone 3): outputs of the
+  // sourced COMMERCIAL_RECIPES rows. Anomalous/conflicted recipes are
+  // catalogued but their outputs stay unregistered until reviewed.
+  "nails", "glue", "hammer", "measuring_tape", "hand_shovel", "cooking_utensils",
+  "ladder", "fruit_and_berries", "cream", "corn", "cheese", "beef",
+  "chairs", "table", "home_textiles", "cupboard", "couch",
+  "grass", "sapling", "garden_chair", "firepit", "lawn_mower", "garden_gnome",
+  "donuts", "green_smoothie", "bread_roll", "cherry_cheesecake",
+  "frozen_yogurt", "coffee", "sneakers", "watch", "business_suit", "backpack",
+  "ice_cream_sandwich", "pizza", "burger", "cheese_fries",
+  "bottled_lemonade", "popcorn", "bbq_grill", "refrigerator",
+  "lighting_system", "tv", "microwave", "tennis_racket", "sports_drink",
+  "football_shoes", "protein_bar", "table_tennis_table", "letter_blocks",
+  "kite", "teddy_bear", "video_game", "wrought_iron", "sculpted_wood",
+  "carved_stone", "tapestry", "stained_glass", "wool_shirt", "picnic_basket",
+  "apple_jam", "tiramisu", "churros", "profiteroles", "mochi", "pavlova",
+  "reusable_bag", "eco_shoes", "yoga_mat", "motor_oil", "car_tire", "engine",
+  "thread", "fan", "robe", "coconut_oil", "face_cream", "tropical_drink",
+  "canned_fish", "fish_soup", "salmon_sandwich",
 ] as const
 type NewItemId = (typeof NEW_ITEM_IDS)[number]
 type BaseItemId =
@@ -1894,6 +2018,36 @@ export const FACTORY_RECIPES: Record<string, FactoryDef> = {
   mineral_factory: rawFactory("mineral_factory", "Mineral Factory", "minerals", 6),
   chemical_factory: rawFactory("chemical_factory", "Chemical Factory", "chemicals", 9),
   ...Object.fromEntries(NEW_FACTORY_ROWS.map(([id, name, output, unlock]) => [id, rawFactory(id, name, output, unlock)])),
+  // Tiered factories (supply-data pack): every standard factory can run any
+  // unlocked standard raw-material job; a regional factory runs only its own
+  // material. One unit per order, no inputs — matching the source model.
+  ...Object.fromEntries(
+    FACTORY_BUILDINGS.map((fb): [string, FactoryDef] => {
+      const materialIds =
+        fb.allowedProduction === "all-standard-raw-materials"
+          ? STANDARD_RAW_MATERIAL_IDS
+          : [fb.allowedProduction.materialId]
+      return [
+        fb.id,
+        {
+          buildingId: fb.id,
+          name: fb.name,
+          slots: fb.productionSlots,
+          recipes: materialIds.map((mid) => {
+            const job = RAW_MATERIAL_JOBS.find((j) => j.materialId === mid)!
+            return {
+              id: `raw_${mid}`,
+              output: mid as MaterialId,
+              outputQty: job.outputQuantity,
+              durationSeconds: job.durationSeconds,
+              unlockLevel: job.unlockLevel,
+            }
+          }),
+          upgrades: [],
+        },
+      ]
+    }),
+  ),
 }
 
 // ---- commercial crafting ----
@@ -1907,6 +2061,8 @@ export interface ItemRecipe {
   outputs?: Partial<Record<ItemId, number>>
   durationSeconds: number
   unlockLevel: number
+  /** Minimum shop star level (Building.level) required; absent = any level. */
+  requiredShopLevel?: number
 }
 
 export interface CommercialCraftDef {
@@ -1916,37 +2072,35 @@ export interface CommercialCraftDef {
   recipes: readonly ItemRecipe[]
 }
 
+/**
+ * Legacy recipe aliases kept for save/plan compatibility: these outputs are
+ * still required by residential plan stages, quests and older saves, but the
+ * supply-data pack has no sourced equivalent (the real items are `hammer`,
+ * `sneakers`, `chairs`, `couch`, ...). Values remain unsourced approximations.
+ */
+const LEGACY_SHOP_RECIPES: Record<string, readonly ItemRecipe[]> = {
+  hardware_store: [
+    { id: "craft_tools", inputs: { metal: 1, wood: 1 }, output: "tools", outputQty: 1, durationSeconds: 120, unlockLevel: 1 },
+  ],
+  fashion_store: [
+    { id: "craft_shoes", inputs: { plastic: 2, chemicals: 1 }, output: "shoes", outputQty: 1, durationSeconds: 300, unlockLevel: 8 },
+  ],
+  furniture_store: [
+    { id: "craft_chair", inputs: { wood: 2, tools: 1 }, output: "chair", outputQty: 1, durationSeconds: 300, unlockLevel: 15 },
+    { id: "craft_sofa", inputs: { wood: 3, plastic: 1, tools: 1 }, output: "sofa", outputQty: 1, durationSeconds: 600, unlockLevel: 16 },
+    {
+      id: "craft_furniture_set",
+      inputs: { chair: 2, sofa: 1 },
+      output: "furniture_set",
+      outputQty: 1,
+      outputs: { furniture_set: 1, chair: 1 },
+      durationSeconds: 1800,
+      unlockLevel: 17,
+    },
+  ],
+}
+
 export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
-  hardware_store: {
-    buildingId: "hardware_store",
-    name: "Hardware Store",
-    slots: 4,
-    recipes: [
-      { id: "craft_planks", inputs: { wood: 2 }, output: "planks", outputQty: 1, durationSeconds: 60, unlockLevel: 1 },
-      { id: "craft_tools", inputs: { metal: 1, wood: 1 }, output: "tools", outputQty: 1, durationSeconds: 120, unlockLevel: 1 },
-      { id: "craft_bricks", inputs: { minerals: 2 }, output: "bricks", outputQty: 1, durationSeconds: 180, unlockLevel: 2 },
-      { id: "craft_cement", inputs: { minerals: 1, chemicals: 1 }, output: "cement", outputQty: 1, durationSeconds: 240, unlockLevel: 3 },
-      { id: "craft_glass", inputs: { minerals: 1, plastic: 1 }, output: "glass", outputQty: 1, durationSeconds: 300, unlockLevel: 4 },
-    ],
-  },
-  farmers_market: {
-    buildingId: "farmers_market",
-    name: "Farmers Market",
-    slots: 3,
-    recipes: [
-      { id: "craft_vegetables", inputs: { seeds: 2 }, output: "vegetables", outputQty: 1, durationSeconds: 120, unlockLevel: 4 },
-      { id: "craft_flour_bag", inputs: { seeds: 3 }, output: "flour_bag", outputQty: 1, durationSeconds: 240, unlockLevel: 5 },
-    ],
-  },
-  fashion_store: {
-    buildingId: "fashion_store",
-    name: "Fashion Store",
-    slots: 3,
-    recipes: [
-      { id: "craft_cap", inputs: { plastic: 1, metal: 1 }, output: "cap", outputQty: 1, durationSeconds: 180, unlockLevel: 6 },
-      { id: "craft_shoes", inputs: { plastic: 2, chemicals: 1 }, output: "shoes", outputQty: 1, durationSeconds: 300, unlockLevel: 8 },
-    ],
-  },
   // ---- added content (Req 25) ----
   bakery: {
     buildingId: "bakery",
@@ -1963,24 +2117,6 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
     recipes: [
       { id: "craft_circuit", inputs: { metal: 1, plastic: 1 }, output: "circuit", outputQty: 1, durationSeconds: 300, unlockLevel: 13 },
       { id: "craft_phone", inputs: { circuit: 1, glass: 1, plastic: 1 }, output: "phone", outputQty: 1, durationSeconds: 900, unlockLevel: 14 },
-    ],
-  },
-  furniture_store: {
-    buildingId: "furniture_store",
-    name: "Furniture Store",
-    slots: 3,
-    recipes: [
-      { id: "craft_chair", inputs: { wood: 2, tools: 1 }, output: "chair", outputQty: 1, durationSeconds: 300, unlockLevel: 15 },
-      { id: "craft_sofa", inputs: { wood: 3, plastic: 1, tools: 1 }, output: "sofa", outputQty: 1, durationSeconds: 600, unlockLevel: 16 },
-      {
-        id: "craft_furniture_set",
-        inputs: { chair: 2, sofa: 1 },
-        output: "furniture_set",
-        outputQty: 1,
-        outputs: { furniture_set: 1, chair: 1 },
-        durationSeconds: 1800,
-        unlockLevel: 17,
-      },
     ],
   },
   // ---- catalogue growth (Req 18) ----
@@ -2001,6 +2137,40 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
         })),
       },
     ]),
+  ),
+  // ---- commercial catalogue (supply-data pack, Milestone 3) ----
+  // Runtime-ready rows only: published duration AND unlock level, no source
+  // anomaly/conflict, and no shop-star gate (the star-upgrade mechanic is not
+  // implemented yet — star-gated recipes stay catalogued-only). Shop slot
+  // counts are not published; 3 is an unsourced placeholder.
+  ...Object.fromEntries(
+    COMMERCIAL_BUILDINGS.map((cb): [string, CommercialCraftDef | null] => {
+      const recipes = [
+        ...(LEGACY_SHOP_RECIPES[cb.id] ?? []),
+        ...COMMERCIAL_RECIPES.filter(
+          (r) =>
+            r.shopId === cb.id &&
+            r.durationSeconds !== null &&
+            r.unlockLevel !== null &&
+            r.provenance === "community_reference_unverified",
+        ).map((r) => ({
+          id: r.id,
+          inputs: r.inputs as Partial<Record<MaterialId | ItemId, number>>,
+          output: r.id as ItemId,
+          outputQty: 1,
+          durationSeconds: r.durationSeconds as number,
+          unlockLevel: Math.max(r.unlockLevel as number, cb.unlockLevel),
+          // Shop "star" = Building.level; base level 1 is unstarred, so a
+          // 1-star recipe needs level 2 (approximation pending captures).
+          ...(r.requiredShopStarLevel > 0 ? { requiredShopLevel: r.requiredShopStarLevel + 1 } : {}),
+        })),
+      ]
+      // Shops whose sourced rows are all blocked (unknown time/unlock,
+      // anomalies, star gates) offer no runtime recipes yet — omit the def
+      // entirely rather than registering an empty craft menu.
+      if (recipes.length === 0) return [cb.id, null]
+      return [cb.id, { buildingId: cb.id, name: cb.name, slots: 3, recipes }]
+    }).filter((e): e is [string, CommercialCraftDef] => e[1] !== null),
   ),
 }
 
@@ -2032,8 +2202,14 @@ export const ADDED_BUILDING_IDS: readonly string[] = [
   ...NEW_SHOP_ROWS.map((s) => s.id),
 ]
 
-/** Simoleons earned per crafted item sold to residents. */
-export const ITEM_SALE_PRICES: Record<ItemId, number> = {
+/**
+ * Legacy per-item reference values, kept ONLY as Trade_Depot price-band
+ * centres for items without a sourced depot maximum. These are invented
+ * approximations — they are NOT resident sale prices. BuildIt has no fixed
+ * per-item resident sale price; citizens offer per-offer deals instead
+ * (see lib/game/citizenDeals.ts and data_claude/2/DEVIN_HANDOFF.md).
+ */
+const LEGACY_ITEM_TRADE_REFERENCE: Partial<Record<ItemId, number>> = {
   planks: 6,
   bricks: 8,
   cement: 10,
@@ -2102,16 +2278,28 @@ export const TRADE_REFERENCE_PRICES: Record<MaterialId | ItemId, number> = {
   silica: 9,
   fiber: 7,
   dye: 13,
-  ...ITEM_SALE_PRICES,
+  // supply-data pack (Milestone 3): depot max prices from trade_prices.csv /
+  // raw_materials.csv (community reference). Anomalous/conflicted rows are
+  // excluded until reviewed — see lib/game/supply.catalogue.ts.
+  textiles: 90,
+  sugar_and_spices: 110,
+  animal_feed: 140,
+  electrical_components: 160,
+  recycled_fabric: 30,
+  crude_oil: 30,
+  silk: 30,
+  coconut: 30,
+  fish: 30,
+  // Items: prefer the sourced Trade Depot maximum; fall back to the legacy
+  // invented reference, then a flat unsourced default. The whole table is an
+  // approximation until real price bands are captured.
+  ...(Object.fromEntries(
+    ITEM_IDS.map((id) => [
+      id,
+      tradeDepotMaxPrice(id) ?? LEGACY_ITEM_TRADE_REFERENCE[id as ItemId] ?? 100,
+    ]),
+  ) as Record<ItemId, number>),
 }
-
-export const CRAFTING = {
-  /** Sales batch size settled per ledger entry. */
-  saleBatchUnits: 5,
-  /** Sales per hour per resident inside the customer radius. */
-  salesPerResidentPerHour: 0.05,
-  customerRadius: 10,
-} as const
 
 // ---- service networks ----
 

@@ -1,0 +1,115 @@
+{
+  "happinessToTaxRate": [
+    {
+      "minHappiness": 0,
+      "maxHappiness": 9,
+      "ratePercent": 0,
+      "rateDecimal": 0.0
+    },
+    {
+      "minHappiness": 10,
+      "maxHappiness": 19,
+      "ratePercent": 1,
+      "rateDecimal": 0.01
+    },
+    {
+      "minHappiness": 20,
+      "maxHappiness": 29,
+      "ratePercent": 2,
+      "rateDecimal": 0.02
+    },
+    {
+      "minHappiness": 30,
+      "maxHappiness": 39,
+      "ratePercent": 3,
+      "rateDecimal": 0.03
+    },
+    {
+      "minHappiness": 40,
+      "maxHappiness": 49,
+      "ratePercent": 4,
+      "rateDecimal": 0.04
+    },
+    {
+      "minHappiness": 50,
+      "maxHappiness": 59,
+      "ratePercent": 6,
+      "rateDecimal": 0.06
+    },
+    {
+      "minHappiness": 60,
+      "maxHappiness": 69,
+      "ratePercent": 8,
+      "rateDecimal": 0.08
+    },
+    {
+      "minHappiness": 70,
+      "maxHappiness": 79,
+      "ratePercent": 10,
+      "rateDecimal": 0.1
+    },
+    {
+      "minHappiness": 80,
+      "maxHappiness": 89,
+      "ratePercent": 14,
+      "rateDecimal": 0.14
+    },
+    {
+      "minHappiness": 90,
+      "maxHappiness": 100,
+      "ratePercent": 20,
+      "rateDecimal": 0.2
+    }
+  ],
+  "populationFormula": [
+    {
+      "minPopulation": 0,
+      "maxPopulation": 5000,
+      "baseConstant": 5995,
+      "perResidentCoefficient": 1.68,
+      "formula": "(5995 + 1.68 * population) * taxRate"
+    },
+    {
+      "minPopulation": 5001,
+      "maxPopulation": 50000,
+      "baseConstant": 10665,
+      "perResidentCoefficient": 0.7465,
+      "formula": "(10665 + 0.7465 * population) * taxRate"
+    },
+    {
+      "minPopulation": 50001,
+      "maxPopulation": 100000,
+      "baseConstant": 35740,
+      "perResidentCoefficient": 0.2432,
+      "formula": "(35740 + 0.2432 * population) * taxRate"
+    },
+    {
+      "minPopulation": 100001,
+      "maxPopulation": 500000,
+      "baseConstant": 51000,
+      "perResidentCoefficient": 0.09,
+      "formula": "(51000 + 0.09 * population) * taxRate"
+    },
+    {
+      "minPopulation": 500001,
+      "maxPopulation": null,
+      "baseConstant": 84000,
+      "perResidentCoefficient": 0.024,
+      "formula": "(84000 + 0.024 * population) * taxRate"
+    }
+  ],
+  "formulaWindow": "not specified in the tax table; do not implement as per-zone hourly tax without in-game validation",
+  "collectionRule": {
+    "reportedMaximumAccrualHours": 24,
+    "status": "community_reference_needs_in_game_crosscheck",
+    "note": "Separate community/E A forum references indicate a 24-hour City Hall tax collection cap; validate with City Hall screenshots before implementation."
+  },
+  "implementationWarning": "This is a city-level, happiness-bracket and population-based formula in the source. It does not support per-residential-definition taxPerResidentPerHour or low/medium/high tax multipliers. Do not use it to claim exact parity until tested against multiple in-game City Hall populations and happiness ratings.",
+  "provenance": {
+    "sourceIds": [
+      "wikiwiki_tax"
+    ],
+    "status": "community_reference_unverified",
+    "note": "Tax brackets and piecewise population formula are from a community wiki page. The source itself is not EA official and the calculation period is not explicit."
+  }
+}

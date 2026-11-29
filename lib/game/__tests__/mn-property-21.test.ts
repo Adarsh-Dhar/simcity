@@ -50,7 +50,8 @@ function setup(c: { added: AddedRecipe; extras: number[]; surplus: number[] }): 
     connected: true,
     jobs: [],
   }
-  const city = { ...base, level: 99, inventory: inventory as CityState["inventory"], buildings: [...base.buildings, building] }
+  // The catalogue grew past 100 storable ids; keep capacity non-limiting.
+  const city = { ...base, level: 99, storageExpansionsUsed: 200, inventory: inventory as CityState["inventory"], buildings: [...base.buildings, building] }
   return { city, buildingId: building.id }
 }
 

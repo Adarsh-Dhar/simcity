@@ -30,6 +30,7 @@ import { festivalActive } from "@/lib/game/festival"
 import { fixCategoryFor } from "@/lib/game/complaints"
 import { specializationFor, isSpecializationUnlocked } from "@/lib/game/specializations"
 import { GLOBAL_TRADE_HQ_ID, TRADE_DEPOT_ID } from "@/lib/game/trade"
+import { unlockConditionReason } from "@/lib/game/unlocks"
 import type { Building, CityState, PlacementError } from "@/lib/game/types"
 
 // ---------------------------------------------------------------------------
@@ -110,7 +111,10 @@ export interface BuildItemState {
   affordable: boolean
 }
 
-export function buildItemState(city: Pick<CityState, "level" | "population" | "simoleons">, def: BuildingDef): BuildItemState {
+export function buildItemState(
+  city: Pick<CityState, "level" | "population" | "simoleons" | "buildings" | "airport" | "satelliteTheme">,
+  def: BuildingDef,
+): BuildItemState {
   const cost = def.cost.coins ?? 0
   const found = specializationFor(def.id)
   const reasons: string[] = []
@@ -120,6 +124,10 @@ export function buildItemState(city: Pick<CityState, "level" | "population" | "s
     reasons.push(`Population ${found.spec.unlockPopulation} (now ${Math.floor(city.population)})`)
   }
   if (city.level < def.unlockLevel) reasons.push(`Level ${def.unlockLevel}`)
+  if (def.unlockCondition) {
+    const unmet = unlockConditionReason(undefined, city as CityState, def.unlockCondition)
+    if (unmet) reasons.push(unmet)
+  }
   return {
     cost,
     locked: reasons.length > 0,

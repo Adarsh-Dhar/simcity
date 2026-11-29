@@ -14,6 +14,7 @@ import {
   type SpecialItemId,
 } from "./config"
 import { bumpAchievement } from "./achievements"
+import { tradeDepotMaxPrice } from "./supply.catalogue"
 import { bumpEventTask } from "./events"
 import { addCurrency, addSpecialItem, bumpObjective, duplicateAction, spendCurrency, tryAddToInventory, withIdempotencyKey } from "./engine"
 import type { ActionResult, CityState, PlacementError, StorableId, TradeListing, TradeOffer } from "./types"
@@ -115,6 +116,13 @@ export function createListing(
   if (depot.status !== "active") return fail("under_construction", "The Trade Depot is still under construction.")
   if (!isStorableId(itemId)) return fail("not_found", "Unknown item.")
   if (!isPriceInBand(itemId, price)) return fail("invalid_state", "That price is outside the allowed price band.")
+  // Sourced Trade Depot ceiling (supply-data pack): the seller may not ask
+  // more than the published max per unit. Items with conflicted/unresolved
+  // sources have no cap here and stay band-limited only.
+  const depotMax = tradeDepotMaxPrice(itemId)
+  if (depotMax !== null && price > depotMax) {
+    return fail("invalid_state", `The maximum listing price for this item is ${depotMax} Simoleons per unit.`)
+  }
   const held = city.inventory[itemId] ?? 0
   if (!Number.isInteger(qty) || qty < 1 || qty > held) {
     return fail("insufficient_input", "Choose a whole quantity between 1 and the amount you hold.")

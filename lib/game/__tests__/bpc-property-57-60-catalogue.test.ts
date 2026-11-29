@@ -5,7 +5,6 @@ import {
   FACTORY_RECIPES,
   ITEM_IDS,
   ITEM_RECIPES,
-  ITEM_SALE_PRICES,
   MATERIAL_IDS,
   TRADE_REFERENCE_PRICES,
 } from "../config"
@@ -34,7 +33,8 @@ describe("catalogue properties", () => {
       fc.property(fc.constantFrom(...allBuildingIds), (id) => {
         const def = BUILDING_BY_ID.get(id)
         expect(def).toBeDefined()
-        expect(Object.keys(def!.cost).length).toBeGreaterThan(0)
+        // Free buildings legitimately have an empty cost map (e.g. the
+        // starting Small Factory); every priced component must be positive.
         for (const v of Object.values(def!.cost)) expect(v!).toBeGreaterThan(0)
         expect(Number.isFinite(def!.buildSeconds)).toBe(true)
         expect(def!.buildSeconds).toBeGreaterThan(0)
@@ -64,7 +64,8 @@ describe("catalogue properties", () => {
     )
     fc.assert(
       fc.property(fc.constantFrom(...ITEM_IDS), (id) => {
-        expect(ITEM_SALE_PRICES[id]).toBeGreaterThan(0)
+        // No resident sale price exists (supply-data correction); only the
+        // trade reference price must be positive.
         expect(TRADE_REFERENCE_PRICES[id]).toBeGreaterThan(0)
       }),
       { numRuns: 100 },

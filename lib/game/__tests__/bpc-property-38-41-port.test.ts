@@ -49,9 +49,13 @@ describe("Port properties", () => {
         expect(ship.crates.length).toBe(PORT.maxCrates)
         for (const c of ship.crates) {
           expect(KNOWN_IDS.has(c.itemId)).toBe(true)
-          // Cargo requests commercial goods only; raw factory materials are never shipment items.
+          // Cargo requests commercial goods only; raw factory materials are
+          // never shipment items. `glass` is dual-typed (raw material AND
+          // legacy crafted item) since the Milestone 3 supply-data pack, so
+          // only ids that are exclusively materials are rejected here.
           expect(COMMERCIAL_IDS.has(c.itemId)).toBe(true)
-          expect(MATERIAL_IDS.includes(c.itemId as (typeof MATERIAL_IDS)[number])).toBe(false)
+          const pureMaterial = MATERIAL_IDS.includes(c.itemId as (typeof MATERIAL_IDS)[number]) && !ITEM_IDS.includes(c.itemId as (typeof ITEM_IDS)[number])
+          expect(pureMaterial).toBe(false)
           expect(Number.isInteger(c.quantity) && c.quantity > 0).toBe(true)
           expect(c.rewardSimoleons).toBeGreaterThanOrEqual(0)
           expect(c.loaded).toBe(false)

@@ -190,6 +190,168 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "parisian_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "parisian_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "parisian_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "parisian_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "london_town_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "london_town_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "london_town_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "london_town_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tokyo_town_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tokyo_town_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tokyo_town_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "tokyo_town_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "omega_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_valley_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_valley_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_valley_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "green_valley_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cactus_canyon_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cactus_canyon_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cactus_canyon_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "cactus_canyon_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sunny_isles_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sunny_isles_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sunny_isles_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "sunny_isles_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "frosty_fjords_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "frosty_fjords_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "frosty_fjords_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "frosty_fjords_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "limestone_cliffs_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "limestone_cliffs_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "limestone_cliffs_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "limestone_cliffs_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "cottage.cost": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -450,6 +612,188 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "small_factory.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net/database/?ISubCateg=Factory"
+    },
+    "small_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_factory.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/工業"
+    },
+    "basic_factory.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net/database/?ISubCateg=Factory"
+    },
+    "basic_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "basic_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "basic_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mass_production_factory.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net/database/?ISubCateg=Factory"
+    },
+    "mass_production_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mass_production_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mass_production_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "high_tech_factory.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net/database/?ISubCateg=Factory"
+    },
+    "high_tech_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "high_tech_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "high_tech_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "nano_tech_factory.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net/database/?ISubCateg=Factory"
+    },
+    "nano_tech_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "nano_tech_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "nano_tech_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_factory.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/工業"
+    },
+    "oil_plant.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oil_plant.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oil_plant.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oil_plant.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/工業"
+    },
+    "mulberry_grove.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mulberry_grove.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mulberry_grove.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mulberry_grove.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/工業"
+    },
+    "coconut_farm.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "coconut_farm.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "coconut_farm.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "coconut_farm.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/工業"
+    },
+    "fishery.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fishery.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fishery.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fishery.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/工業"
+    },
     "lumber_mill.cost": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -689,6 +1033,256 @@
     "furniture_store.unlockLevel": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "building_supplies_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "building_supplies_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "building_supplies_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "building_supplies_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "gardening_supplies_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "gardening_supplies_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "gardening_supplies_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "gardening_supplies_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "donut_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "donut_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "donut_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "donut_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fast_food_restaurant.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fast_food_restaurant.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fast_food_restaurant.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fast_food_restaurant.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "home_appliances_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "home_appliances_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "home_appliances_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "home_appliances_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "toy_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "toy_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "toy_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "toy_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bureau_of_restoration.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bureau_of_restoration.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bureau_of_restoration.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bureau_of_restoration.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "country_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "country_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "country_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "country_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dessert_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dessert_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dessert_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dessert_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "eco_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "eco_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "eco_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "eco_shop.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/"
+    },
+    "car_parts_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "car_parts_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "car_parts_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "car_parts_store.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/"
+    },
+    "silk_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "silk_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "silk_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "silk_store.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/"
+    },
+    "tropical_products_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tropical_products_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tropical_products_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tropical_products_store.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/"
+    },
+    "fish_market.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fish_market.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fish_market.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fish_market.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/"
     },
     "clay_factory.cost": {
       "sourceType": "approximation",
@@ -3475,6 +4069,133 @@
       "unlockLevel": 6
     },
     {
+      "id": "parisian_zone",
+      "name": "Parisian Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "airport_built"
+      }
+    },
+    {
+      "id": "london_town_zone",
+      "name": "London Town Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "airport_delivery_count",
+        "count": 3,
+        "destinationId": "london"
+      }
+    },
+    {
+      "id": "tokyo_town_zone",
+      "name": "Tokyo Town Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "airport_delivery_count",
+        "count": 3,
+        "destinationId": "tokyo"
+      }
+    },
+    {
+      "id": "omega_zone",
+      "name": "OMEGA Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 30,
+      "unlockCondition": {
+        "type": "building_completed",
+        "buildingId": "neomall"
+      }
+    },
+    {
+      "id": "green_valley_zone",
+      "name": "Green Valley Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "green_valley"
+      }
+    },
+    {
+      "id": "cactus_canyon_zone",
+      "name": "Cactus Canyon Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "cactus_canyon"
+      }
+    },
+    {
+      "id": "sunny_isles_zone",
+      "name": "Sunny Isles Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "sunny_isles"
+      }
+    },
+    {
+      "id": "frosty_fjords_zone",
+      "name": "Frosty Fjords Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "frosty_fjords"
+      }
+    },
+    {
+      "id": "limestone_cliffs_zone",
+      "name": "Limestone Cliffs Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "limestone_cliffs"
+      }
+    },
+    {
       "id": "cottage",
       "name": "Cottage",
       "category": "housing",
@@ -3640,7 +4361,8 @@
       },
       "buildSeconds": 60,
       "unlockLevel": 1,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "wood_factory",
@@ -3653,7 +4375,8 @@
       },
       "buildSeconds": 60,
       "unlockLevel": 1,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "plastic_factory",
@@ -3666,7 +4389,8 @@
       },
       "buildSeconds": 60,
       "unlockLevel": 3,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "seed_factory",
@@ -3679,7 +4403,8 @@
       },
       "buildSeconds": 60,
       "unlockLevel": 4,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "mineral_factory",
@@ -3692,7 +4417,8 @@
       },
       "buildSeconds": 60,
       "unlockLevel": 6,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "chemical_factory",
@@ -3705,7 +4431,160 @@
       },
       "buildSeconds": 60,
       "unlockLevel": 9,
+      "jobs": 4,
+      "retired": true
+    },
+    {
+      "id": "small_factory",
+      "name": "Small Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {},
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "jobs": 2
+    },
+    {
+      "id": "basic_factory",
+      "name": "Basic Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 500
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "unlockPopulation": 4000,
+      "jobs": 3
+    },
+    {
+      "id": "mass_production_factory",
+      "name": "Mass Production Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 7000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "unlockPopulation": 27000,
       "jobs": 4
+    },
+    {
+      "id": "high_tech_factory",
+      "name": "High-tech Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 20000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "unlockPopulation": 80000,
+      "jobs": 5
+    },
+    {
+      "id": "nano_tech_factory",
+      "name": "Nano-tech Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 50000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "unlockPopulation": 150000,
+      "jobs": 5
+    },
+    {
+      "id": "green_factory",
+      "name": "Green Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "green_valley"
+      },
+      "jobs": 5
+    },
+    {
+      "id": "oil_plant",
+      "name": "Oil Plant",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "cactus_canyon"
+      },
+      "jobs": 5
+    },
+    {
+      "id": "mulberry_grove",
+      "name": "Mulberry Grove",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "limestone_cliffs"
+      },
+      "jobs": 5
+    },
+    {
+      "id": "coconut_farm",
+      "name": "Coconut Farm",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "sunny_isles"
+      },
+      "jobs": 5
+    },
+    {
+      "id": "fishery",
+      "name": "Fishery",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "frosty_fjords"
+      },
+      "jobs": 5
     },
     {
       "id": "lumber_mill",
@@ -3997,6 +4876,221 @@
       "jobs": 4
     },
     {
+      "id": "building_supplies_store",
+      "name": "Building Supplies Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 100
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 1,
+      "jobs": 4
+    },
+    {
+      "id": "gardening_supplies_store",
+      "name": "Gardening Supplies Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 13000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 14,
+      "jobs": 4
+    },
+    {
+      "id": "donut_shop",
+      "name": "Donut Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 17000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 18,
+      "jobs": 4
+    },
+    {
+      "id": "fast_food_restaurant",
+      "name": "Fast Food Restaurant",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 25000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 25,
+      "jobs": 4
+    },
+    {
+      "id": "home_appliances_store",
+      "name": "Home Appliances Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 30000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 29,
+      "jobs": 4
+    },
+    {
+      "id": "sports_shop",
+      "name": "Sports Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 80000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 35,
+      "jobs": 4
+    },
+    {
+      "id": "toy_shop",
+      "name": "Toy Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 100000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 40,
+      "jobs": 4
+    },
+    {
+      "id": "bureau_of_restoration",
+      "name": "Bureau of Restoration",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 250000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 45,
+      "jobs": 4
+    },
+    {
+      "id": "country_store",
+      "name": "Country Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 300000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 50,
+      "jobs": 4
+    },
+    {
+      "id": "dessert_shop",
+      "name": "Dessert Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 350000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 55,
+      "jobs": 4
+    },
+    {
+      "id": "eco_shop",
+      "name": "Eco Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 13000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "green_valley"
+      },
+      "jobs": 4
+    },
+    {
+      "id": "car_parts_store",
+      "name": "Car Parts Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 13000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "cactus_canyon"
+      },
+      "jobs": 4
+    },
+    {
+      "id": "silk_store",
+      "name": "Silk Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 13000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "limestone_cliffs"
+      },
+      "jobs": 4
+    },
+    {
+      "id": "tropical_products_store",
+      "name": "Tropical Products Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 13000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "sunny_isles"
+      },
+      "jobs": 4
+    },
+    {
+      "id": "fish_market",
+      "name": "Fish Market",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 13000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 25,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "frosty_fjords"
+      },
+      "jobs": 4
+    },
+    {
       "id": "clay_factory",
       "name": "Clay Factory",
       "category": "industry",
@@ -4007,7 +5101,8 @@
       },
       "buildSeconds": 90,
       "unlockLevel": 3,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "sand_factory",
@@ -4020,7 +5115,8 @@
       },
       "buildSeconds": 110,
       "unlockLevel": 5,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "cotton_factory",
@@ -4033,7 +5129,8 @@
       },
       "buildSeconds": 130,
       "unlockLevel": 7,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "copper_factory",
@@ -4046,7 +5143,8 @@
       },
       "buildSeconds": 140,
       "unlockLevel": 8,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "rubber_factory",
@@ -4059,7 +5157,8 @@
       },
       "buildSeconds": 160,
       "unlockLevel": 10,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "grain_factory",
@@ -4072,7 +5171,8 @@
       },
       "buildSeconds": 180,
       "unlockLevel": 12,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "sugar_factory",
@@ -4085,7 +5185,8 @@
       },
       "buildSeconds": 200,
       "unlockLevel": 14,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "salt_factory",
@@ -4098,7 +5199,8 @@
       },
       "buildSeconds": 220,
       "unlockLevel": 16,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "resin_factory",
@@ -4111,7 +5213,8 @@
       },
       "buildSeconds": 240,
       "unlockLevel": 18,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "silica_factory",
@@ -4124,7 +5227,8 @@
       },
       "buildSeconds": 260,
       "unlockLevel": 20,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "fiber_factory",
@@ -4137,7 +5241,8 @@
       },
       "buildSeconds": 280,
       "unlockLevel": 22,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "dye_factory",
@@ -4150,7 +5255,8 @@
       },
       "buildSeconds": 300,
       "unlockLevel": 24,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "pottery_studio",

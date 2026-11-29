@@ -17,12 +17,10 @@ import {
   type ObjectiveTemplate,
   CITY_SCHEMA_VERSION,
   CURRENCY,
-  CRAFTING,
   FACTORY_RECIPES,
   GRID,
   ITEM_IDS,
   ITEM_RECIPES,
-  ITEM_SALE_PRICES,
   MATERIAL_IDS,
   XP_AWARDS,
   HOUSING_CAPACITY,
@@ -52,6 +50,7 @@ import {
   type RoadTypeId,
   CURRENCY_LABELS,
 } from "./config"
+import { COMMERCIAL_BUILDINGS } from "./supply.catalogue"
 import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty, zoneServiceDemandUnits, type Coverage } from "./coverage"
 import { settleOmegaSlots } from "./omega"
 import { removeSkyBridgesAnchoredTo } from "./omegaServices"
@@ -78,6 +77,7 @@ import { MAXIS_MANOR_BUILDING_ID, MAXIS_MANOR_REQUIRED_BUILDING, MAXIS_MANOR_UNL
 import { themedOutputs } from "./themes"
 import { GLOBAL_TRADE_HQ_ID, refreshGlobalOffers, settleTrade } from "./trade"
 import { adjacentUnlockedPlot, isPlotUnlocked, nextExpansionCost, plotById, touchesLockedPlot } from "./plots"
+import { isUnlockConditionSatisfied, unlockConditionReason } from "./unlocks"
 import type {
   ActionResult,
   Building,
@@ -537,6 +537,7 @@ function createBuildingPlan(defId: ResidentialDefinitionId, fromStage: number, n
       populationCapacity: s.populationCapacity,
       coinsCost: s.simoleonCost,
       unlockLevel: s.unlockLevel,
+      unlockCondition: s.unlockCondition,
       appearanceId: s.appearanceId,
       styleId: s.regionalStyleId,
       stageIndex: s.stage,
@@ -566,7 +567,11 @@ export function deliverMaterial(city: CityState, buildingId: string, material: S
   if (!stage) return fail(err("invalid_state", "That zone has no active Building Plan."))
   if (stage.startedAt !== null) return fail(err("invalid_state", "This stage is already under construction."))
   if (!Number.isInteger(qty) || qty < 1) return fail(err("invalid_state", "Deliver a whole quantity of at least 1."))
-  if (stage.unlockLevel !== undefined && city.level < stage.unlockLevel) {
+  if (stage.unlockCondition) {
+    if (!isUnlockConditionSatisfied(undefined, city, stage.unlockCondition, now)) {
+      return fail(err("locked", `This stage is locked — ${unlockConditionReason(undefined, city, stage.unlockCondition, now) ?? "requirement not met"}.`))
+    }
+  } else if (stage.unlockLevel !== undefined && city.level < stage.unlockLevel) {
     return fail(err("locked", `This stage unlocks at city level ${stage.unlockLevel}.`))
   }
   const required = stage.materials[material] ?? 0
@@ -629,7 +634,13 @@ export function requestResidentialUpgrade(city: CityState, buildingId: string, n
   const nextStage = Math.max(0, Math.floor(target.evolutionStage ?? 0)) + 1
   const nextDef = zoneDef.stages[nextStage]
   if (!nextDef) return fail(err("invalid_state", "This zone is already at the highest stage."))
-  if (city.level < nextDef.unlockLevel) return fail(err("locked", `${zoneDef.name} stage ${nextStage + 1} unlocks at city level ${nextDef.unlockLevel}.`))
+  if (nextDef.unlockCondition) {
+    if (!isUnlockConditionSatisfied(undefined, city, nextDef.unlockCondition, now)) {
+      return fail(err("locked", `${zoneDef.name} stage ${nextStage + 1} is locked — ${unlockConditionReason(undefined, city, nextDef.unlockCondition, now) ?? "requirement not met"}.`))
+    }
+  } else if (city.level < nextDef.unlockLevel) {
+    return fail(err("locked", `${zoneDef.name} stage ${nextStage + 1} unlocks at city level ${nextDef.unlockLevel}.`))
+  }
 
   const state: CityState = {
     ...city,
@@ -973,6 +984,9 @@ export function startCraftJob(city: CityState, buildingId: string, recipeId: str
   if (!recipe) return fail(err("invalid_recipe", "Unknown recipe."))
   if (target.status !== "active") return fail(err("invalid_state", "That shop isn't finished yet."))
   if (city.level < recipe.unlockLevel) return fail(err("locked", `That recipe unlocks at city level ${recipe.unlockLevel}.`))
+  if ((recipe.requiredShopLevel ?? 1) > target.level) {
+    return fail(err("locked", `That recipe needs a higher-star ${cdef.name}.`))
+  }
   // Running and uncollected (ready) jobs both occupy a slot.
   if (target.jobs.length >= cdef.slots) return fail(err("slots_full", "All job slots are busy."))
 
@@ -1524,34 +1538,6 @@ function advanceBuildingJobs(
   }
 }
 
-/** Simoleons per crafted unit sold by a Commercial_Building (price of its selected recipe's output; 0 if none). */
-function craftSalePrice(b: Building): number {
-  const recipe = ITEM_RECIPES[b.type]?.recipes.find((r) => r.id === b.activeRecipeId)
-  return recipe ? ITEM_SALE_PRICES[recipe.output] : 0
-}
-
-/**
- * Turn accrued sale units (only accrued while residents are in the customer
- * radius) into whole batches. Each batch credits Simoleons and writes one
- * Ledger entry; the fractional remainder carries to the next settle.
- */
-function settleCraftSales(city: CityState, units: Map<string, number>, now: number): CityState {
-  let state = city
-  for (const [id, gained] of units) {
-    const b = state.buildings.find((x) => x.id === id)
-    if (!b) continue
-    const total = (b.salesCarry ?? 0) + gained
-    const batches = Math.floor(total / CRAFTING.saleBatchUnits)
-    const price = craftSalePrice(b)
-    for (let i = 0; i < batches; i++) {
-      state = addCurrency(state, "simoleons", CRAFTING.saleBatchUnits * price, `${ITEM_RECIPES[b.type]?.name ?? b.type} sale batch`, now, undefined, "sale").state
-    }
-    const carry = total - batches * CRAFTING.saleBatchUnits
-    state = { ...state, buildings: state.buildings.map((x) => (x.id === id ? { ...x, salesCarry: carry } : x)) }
-  }
-  return state
-}
-
 function objectiveCompletionEvents(before: CityState, after: CityState): GameEvent[] {
   const prior = new Map(before.objectives.map((o) => [o.id, o.completed]))
   return after.objectives
@@ -1647,7 +1633,8 @@ export function settle(city: CityState, now: number): { state: CityState; events
   const bufferDelta = new Map<string, number>()
   const deliveredTotals: Partial<Record<Exclude<ResourceId, "coins">, number>> = {}
   const soldTotals: Partial<Record<Exclude<ResourceId, "coins">, number>> = {}
-  const salesUnits = new Map<string, number>()
+  // (The resident-sales accumulator was removed with the supply-data
+  // correction: commercial outputs sell via Depot/GTHQ/deals/shipments.)
   let taxAccrual = 0
   let inventory: Inventory = { ...city.inventory }
   const ledgerEntries: LedgerEntry[] = []
@@ -1747,13 +1734,10 @@ export function settle(city: CityState, now: number): { state: CityState; events
         if (def.sells) {
           settleShopSales(b, def, segmentBuildings, stats.occupancy, hours, inventory, bufferDelta, soldTotals)
         }
-        if (ITEM_RECIPES[b.type]) {
-          const price = craftSalePrice(b)
-          if (price > 0) {
-            const customers = residentsNear(buildingCenterOf(b, def), CRAFTING.customerRadius, segmentBuildings, stats.occupancy)
-            if (customers > 0) salesUnits.set(b.id, (salesUnits.get(b.id) ?? 0) + customers * CRAFTING.salesPerResidentPerHour * hours)
-          }
-        }
+        // NOTE (supply-data correction): the invented radius-based resident
+        // sale accrual for crafted items was removed. Commercial outputs are
+        // collected into City Storage and sold through Trade Depot listings,
+        // Global Trade HQ offers, Citizen Deal bubbles and cargo shipments.
         if (FACTORY_RECIPES[b.type] || ITEM_RECIPES[b.type]) {
           // Raw_Factory and craft jobs need no inputs: they accrue work and wait in the output queue.
           for (const job of jobsByBuilding.get(b.id) ?? []) {
@@ -1849,7 +1833,6 @@ export function settle(city: CityState, now: number): { state: CityState; events
   if (!state.timeControlUnlocked && buildings.some((b) => b.type === "meteorology_center" && b.status === "active")) {
     state = { ...state, timeControlUnlocked: true }
   }
-  state = settleCraftSales(state, salesUnits, now)
   state = settleOmegaSlots(state, now)
   state = settleMaintenance(state, city, now, windowMs)
   state = settleTrade(state, settleStart, now)
@@ -1977,6 +1960,13 @@ export function validatePlacement(
   const specProblem = validateSpecializationPlacement(city, def.id)
   if (specProblem) return specProblem
   if (city.level < def.unlockLevel) return err("locked", `${def.name} unlocks at city level ${def.unlockLevel}.`)
+  // Structured unlock requirement (Airport deliveries, region ownership,
+  // completed buildings, event/Pass rewards). Account-scoped conditions are
+  // evaluated without the account record here; the server layer re-checks
+  // them with the account when it dispatches the action.
+  if (def.unlockCondition && !isUnlockConditionSatisfied(undefined, city, def.unlockCondition, now)) {
+    return err("locked", `${def.name} is locked — ${unlockConditionReason(undefined, city, def.unlockCondition, now) ?? "requirement not met"}.`)
+  }
 
   const rotation = req.rotation ?? 0
   const tiles = footprintTiles(def, req.x, req.y, rotation)
@@ -2424,21 +2414,39 @@ export function upgradeBuilding(city: CityState, buildingId: string, now = Date.
   const target = city.buildings.find((b) => b.id === buildingId)
   if (!target) return fail(err("not_found", "Building not found."))
   const def = defFor(target)
-  if (!def || def.category !== "housing") return fail(err("invalid_state", "Only houses can be upgraded."))
+  if (!def) return fail(err("not_found", "Building not found."))
+  const isHousing = def.category === "housing"
+  const commercialDef = !isHousing ? COMMERCIAL_BUILDINGS.find((cb) => cb.id === target.type) : undefined
+  if (!isHousing && !commercialDef) return fail(err("invalid_state", "Only houses and shops can be upgraded."))
   if (target.status !== "active") return fail(err("under_construction", "That building isn't finished yet."))
   if (target.pendingLevel !== undefined) return fail(err("under_construction", "An upgrade is already in progress."))
-  if (target.level >= HOUSING_UPGRADES.maxLevel) return fail(err("limit_reached", "That house is at maximum level."))
 
-  const targetLevel = target.level + 1
-  const scale = HOUSING_UPGRADES.costScale[targetLevel] ?? 1
-  const timeScale = HOUSING_UPGRADES.timeScale[targetLevel] ?? 1
-  const cost: Cost = {}
-  for (const [k, v] of Object.entries(def.cost)) {
-    if (v === undefined) continue
-    ;(cost as Record<string, number>)[k] = Math.ceil(v * scale)
+  let cost: Cost
+  let timeScale = 1
+  if (isHousing) {
+    if (target.level >= HOUSING_UPGRADES.maxLevel) return fail(err("limit_reached", "That house is at maximum level."))
+    const scale = HOUSING_UPGRADES.costScale[target.level + 1] ?? 1
+    timeScale = HOUSING_UPGRADES.timeScale[target.level + 1] ?? 1
+    cost = {}
+    for (const [k, v] of Object.entries(def.cost)) {
+      if (v === undefined) continue
+      ;(cost as Record<string, number>)[k] = Math.ceil(v * scale)
+    }
+  } else {
+    // Shop star upgrade (supply-data pack): three sourced tiers; a null price
+    // or unlock level means the source did not publish it — the tier stays
+    // blocked rather than guessing a value.
+    const tier = commercialDef!.upgrades[target.level - 1]
+    if (!tier) return fail(err("limit_reached", "That shop is at maximum star level."))
+    if (tier.price === null || tier.unlockLevel === null) {
+      return fail(err("invalid_state", "That shop upgrade tier is not yet verified."))
+    }
+    if (city.level < tier.unlockLevel) return fail(err("locked", `That upgrade unlocks at city level ${tier.unlockLevel}.`))
+    cost = { coins: tier.price }
   }
   if (!canAfford(city, cost)) return fail(err("unaffordable", "You can't afford that upgrade."))
 
+  const targetLevel = target.level + 1
   let state = payCost(city, cost, "upgrade_cost", `Upgraded ${def.name}`, now, idempotencyKey)
   state = {
     ...state,

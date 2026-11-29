@@ -104,12 +104,15 @@ describe("residential definitions (Req 2.11)", () => {
 })
 
 describe("raw factories (Req 3.1, 3.2)", () => {
-  it("defines the six raw factory types with 2..10 recipes each", () => {
-    const outputs = Object.values(FACTORY_RECIPES).map((f) => f.recipes[0].output)
+  it("covers every material id through raw-material jobs (Milestone 3 model)", () => {
+    // Tiered factories each expose every standard raw-material job; regional
+    // factories expose only their own material. Across all factories the
+    // union of recipe outputs must equal MATERIAL_IDS exactly.
+    const outputs = new Set(Object.values(FACTORY_RECIPES).flatMap((f) => f.recipes.map((r) => r.output)))
     expect([...outputs].sort()).toEqual([...MATERIAL_IDS].sort())
     for (const f of Object.values(FACTORY_RECIPES)) {
-      expect(f.recipes.length).toBeGreaterThanOrEqual(2)
-      expect(f.recipes.length).toBeLessThanOrEqual(10)
+      expect(f.recipes.length).toBeGreaterThanOrEqual(1)
+      expect(f.recipes.length).toBeLessThanOrEqual(11)
       expect(f.slots).toBeGreaterThanOrEqual(1)
       expect(f.slots).toBeLessThanOrEqual(6)
       for (const u of f.upgrades) expect(f.slots + u.extraSlots).toBeLessThanOrEqual(6)
@@ -152,7 +155,12 @@ describe("commercial item recipes (Req 4.1, 4.10)", () => {
   })
 
   it("item recipe outputs cover every material used by building plan stages", () => {
-    const outputs = new Set<string>(all.map(({ r }) => r.output))
+    // Raw materials (e.g. `glass` since the supply-data pack) are produced by
+    // factory jobs, not commercial recipes, so both output sets count.
+    const outputs = new Set<string>([
+      ...all.map(({ r }) => r.output),
+      ...Object.values(FACTORY_RECIPES).flatMap((f) => f.recipes.map((r) => r.output)),
+    ])
     for (const def of Object.values(RESIDENTIAL_DEFINITIONS)) {
       for (const s of def.stages) {
         for (const m of Object.keys(s.materials)) expect(outputs.has(m), `missing recipe for ${m}`).toBe(true)

@@ -187,10 +187,18 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
     }
   }
 
-  // Price tables only reference real ids.
-  for (const [id, price] of Object.entries(config.ITEM_SALE_PRICES)) {
-    if (!ITEM_IDS.has(id)) problems.push(problem("reward-reference", `ITEM_SALE_PRICES.${id}: not an item id`))
-    if (typeof price !== "number" || price < 0) problems.push(problem("reward-reference", `ITEM_SALE_PRICES.${id}: invalid price`))
+  // Supply-data correction: there is no fixed per-item resident sale price.
+  // Commercial recipe outputs must not carry one, and no runtime table may
+  // reintroduce ITEM_SALE_PRICES.
+  for (const [key, def] of Object.entries(config.ITEM_RECIPES)) {
+    for (const r of def.recipes) {
+      if ("residentSalePricePerUnit" in r || "residentSalePricePerUnit" in (r as object)) {
+        problems.push(problem("reward-reference", `ITEM_RECIPES.${key}.${r.id}: residentSalePricePerUnit must not exist`))
+      }
+    }
+  }
+  if ("ITEM_SALE_PRICES" in config) {
+    problems.push(problem("reward-reference", "ITEM_SALE_PRICES must not exist: resident sale prices are per-offer citizen deals"))
   }
   for (const id of Object.keys(config.TRADE_REFERENCE_PRICES)) {
     if (!MATERIAL_IDS.has(id) && !ITEM_IDS.has(id)) problems.push(problem("reward-reference", `TRADE_REFERENCE_PRICES.${id}: not a material/item id`))

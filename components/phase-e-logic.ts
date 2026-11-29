@@ -60,8 +60,9 @@ export function shipmentRows(city: Pick<CityState, "inventory" | "cargoShipments
 
 export function dealRows(city: Pick<CityState, "inventory" | "citizenDeals">, now: number): ShipmentRowView[] {
   return [...(city.citizenDeals ?? [])]
+    .filter((d) => d.status !== "declined" && d.status !== "accepted" && d.status !== "expired")
     .sort((a: CitizenDeal, b: CitizenDeal) => a.index - b.index)
-    .map((d) => rowFor(city, d.id, d.items, d.reward, d.expiresAt, d.completed === true, now))
+    .map((d) => rowFor(city, d.id, d.items, d.reward, d.expiresAt, d.completed === true || d.status === "accepted", now))
 }
 
 // --- Disaster repair (Req 28.8) ---

@@ -18,6 +18,33 @@ export type InventoryKey = Exclude<ResourceId, "coins">
 /** Anything counted against Storage_Capacity. */
 export type StorableId = MaterialId | ItemId
 
+// ---- Unlock conditions (shared by buildings, recipes and residential stages) ----
+
+/**
+ * Structured unlock requirement. Evaluated by `isUnlockConditionSatisfied`
+ * in `lib/game/unlocks.ts`; the same function is used by the placement
+ * validator, the build menu and the server action layer.
+ */
+export type UnlockCondition =
+  | { type: "city_level"; level: number }
+  | { type: "population"; threshold: number }
+  | { type: "airport_built" }
+  | { type: "airport_delivery_count"; count: number; destinationId?: string }
+  | { type: "region_owned"; regionId: string }
+  | { type: "building_completed"; buildingId: string }
+  | { type: "event_reward"; rewardId: string }
+  | { type: "mayors_pass_reward"; rewardId: string }
+
+/**
+ * Account-level state an unlock condition may consult. Reward-based
+ * conditions read the ids the account has already claimed; absent lists mean
+ * nothing claimed yet.
+ */
+export interface UnlockAccountState {
+  eventRewardIds?: readonly string[]
+  mayorsPassRewardIds?: readonly string[]
+}
+
 // ---- Building plans (residential construction) ----
 
 export interface BuildingPlanStage {
@@ -37,6 +64,8 @@ export interface BuildingPlanStage {
   coinsCost?: number
   /** City level required before this stage can be constructed. */
   unlockLevel?: number
+  /** Structured unlock requirement; supersedes `unlockLevel` when present. */
+  unlockCondition?: UnlockCondition
   /** Appearance/model id shown once this stage completes. */
   appearanceId?: string
   /** Residential style grouping. */
@@ -466,6 +495,8 @@ export interface AirportState {
   planes: Readonly<
     Record<string, { destinationId?: string; busyUntil?: number; rewardClaimable?: boolean }>
   >
+  /** Completed cargo deliveries per Airline_Destination id; absent means none. */
+  deliveriesCompleted?: Record<string, number>
 }
 
 export interface EpicProjectProgress {
@@ -643,6 +674,24 @@ export interface CitizenDeal {
   reward: ShipmentReward
   expiresAt: number
   completed?: boolean
+  // ---- offer-instance fields (data_claude/2 schema alignment) ----
+  /** Primary offered item (first key of `items`); kept for the per-offer record. */
+  itemId?: StorableId
+  /** Total units offered across `items`. */
+  quantity?: number
+  /** Currency the offer pays in. Defaults to "simoleons" for legacy deals. */
+  currency?: "simoleons" | "neosimoleons" | "regional_simoleons"
+  /** Exact total amount offered (offer instances carry their own amount — there is no per-item unit price). */
+  offeredAmount?: number
+  /** Regional currency id when currency is "regional_simoleons". */
+  regionalCurrencyId?: string | null
+  /** Offer lifecycle status; "pending" deals can be accepted or declined. */
+  status?: "pending" | "accepted" | "declined" | "kept_for_later" | "expired"
+  createdAt?: number
+  acceptedAt?: number | null
+  declinedAt?: number | null
+  /** Provenance of the generation rule; "unverified" until measured in-game. */
+  generationProvenance?: "unverified" | "measured_model" | "in_game_observation" | "test_fixture"
 }
 
 // ---- Placement / validation ----

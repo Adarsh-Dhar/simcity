@@ -1,0 +1,90 @@
+id,displayName,shopId,baseProductionMinutes,speedUpSimCash,unlockLevel,requiredShopStarLevel,inputs,maxTradeDepotPricePerUnit,sourceMaterialCostSimoleons,status,reviewNote
+nails,Nails,building_supplies_store,5,3,1,0,"{""metal"": 2}",80,20,community_reference_unverified,
+planks,Planks,building_supplies_store,30,12,3,0,"{""wood"": 2}",120,40,community_reference_unverified,
+bricks,Bricks,building_supplies_store,20,9,13,0,"{""minerals"": 2}",190,80,community_reference_unverified,
+cement,Cement,building_supplies_store,50,17,14,0,"{""minerals"": 2, ""chemicals"": 1}",440,140,community_reference_unverified,
+glue,Glue,building_supplies_store,60,20,15,0,"{""plastic"": 1, ""chemicals"": 2}",440,145,community_reference_unverified,
+paint,Paint,building_supplies_store,60,9,16,1,"{""metal"": 2, ""minerals"": 1, ""chemicals"": 2}",320,180,community_reference_unverified,
+hammer,Hammer,hardware_store,14,7,4,0,"{""metal"": 1, ""wood"": 1}",90,30,community_reference_unverified,
+measuring_tape,Measuring Tape,hardware_store,20,9,6,0,"{""metal"": 1, ""plastic"": 1}",110,35,community_reference_unverified,
+shovel,Shovel,hardware_store,30,12,9,0,"{""metal"": 1, ""plastic"": 1, ""wood"": 1}",150,55,community_reference_unverified,
+cooking_utensils,Cooking Utensils,hardware_store,45,16,17,0,"{""metal"": 2, ""plastic"": 2, ""wood"": 2}",250,110,community_reference_unverified,
+ladder,Ladder,hardware_store,60,17,20,1,"{""planks"": 2, ""metal"": 2}",420,260,community_reference_unverified,
+drill,Drill,hardware_store,120,,30,0,"{""metal"": 2, ""plastic"": 2, ""electrical_components"": 1}",590,,community_reference_unverified,
+vegetables,Vegetables,farmers_market,20,9,8,0,"{""seeds"": 2}",160,60,community_reference_unverified,
+flour_bag,Flour Bag,farmers_market,30,12,17,0,"{""seeds"": 2, ""textiles"": 2}",570,240,community_reference_unverified,
+fruit_and_berries,Fruit and Berries,farmers_market,90,24,18,0,"{""seeds"": 2, ""sapling"": 1}",,480,community_reference_unverified,Price conflict: wikiwiki lists 730; Fandom Trade Depot table lists 750. Do not select a single max price until checked in-game.
+cream,Cream,farmers_market,75,22,23,0,"{""animal_feed"": 1}",440,140,community_reference_unverified,
+corn,Corn,farmers_market,60,17,24,1,"{""minerals"": 1, ""seeds"": 4}",280,160,community_reference_unverified,
+cheese,Cheese,farmers_market,105,,26,0,"{""animal_feed"": 2}",660,,community_reference_unverified,
+beef,Beef,farmers_market,150,,27,0,"{""animal_feed"": 3}",860,,community_reference_unverified,
+chairs,Chairs,furniture_store,20,9,10,0,"{""wood"": 2, ""nails"": 1, ""hammer"": 1}",300,210,community_reference_unverified,
+table,Table,furniture_store,30,12,16,0,"{""nails"": 2, ""planks"": 1, ""hammer"": 1}",500,370,community_reference_unverified,
+home_textiles,Home Textiles,furniture_store,75,22,25,0,"{""textiles"": 2, ""measuring_tape"": 1}",610,290,community_reference_unverified,
+cupboard,Cupboard,furniture_store,45,13,26,1,"{""planks"": 2, ""glass"": 2, ""paint"": 1}",900,800,community_reference_unverified,
+couch,Couch,furniture_store,150,32,33,0,"{""textiles"": 3, ""drill"": 1, ""glue"": 1}",1810,1300,community_reference_unverified,
+grass,Grass,gardening_supplies_store,30,12,14,0,"{""seeds"": 1, ""shovel"": 1}",310,180,community_reference_unverified,
+sapling,Tree Sapling,gardening_supplies_store,90,24,16,0,"{""seeds"": 2, ""shovel"": 1}",420,210,community_reference_unverified,
+garden_chair,Garden Chair,gardening_supplies_store,135,30,21,0,"{""planks"": 2, ""plastic"": 2, ""textiles"": 2}",820,470,community_reference_unverified,
+firepit,Fire Pit,gardening_supplies_store,240,44,28,0,"{""bricks"": 2, ""shovel"": 1, ""cement"": 2}",1740,1410,community_reference_unverified,
+lawn_mower,Lawn Mower,gardening_supplies_store,120,,30,1,"{""metal"": 3, ""paint"": 1, ""electrical_components"": 1}",840,,community_reference_unverified,
+garden_gnome,Garden Gnome,gardening_supplies_store,90,,34,0,"{""cement"": 2, ""glue"": 1}",1600,,community_reference_unverified,
+donuts,Donuts,donut_shop,45,16,18,0,"{""flour_bag"": 1, ""sugar_and_spices"": 1}",950,680,community_reference_unverified,
+green_smoothie,Green Smoothie,donut_shop,30,12,20,0,"{""vegetables"": 1, ""fruit_and_berries"": 1}",1150,890,community_reference_unverified,
+bread_roll,Bread Roll,donut_shop,60,20,24,0,"{""flour_bag"": 2, ""cream"": 1}",1840,1580,community_reference_unverified,
+cherry_cheesecake,Cherry Cheesecake,donut_shop,90,24,27,0,"{""flour_bag"": 1, ""fruit_and_berries"": 1, ""cheese"": 1}",2240,1960,community_reference_unverified,
+frozen_yogurt,Frozen Yogurt,donut_shop,240,44,28,0,"{""fruit_and_berries"": 1, ""cream"": 1, ""sugar_and_spices"": 1}",1750,1280,community_reference_unverified,
+coffee,Coffee,donut_shop,60,17,33,1,"{""cream"": 1, ""seeds"": 2, ""sugar_and_spices"": 1}",750,610,community_reference_unverified,
+cap,Cap,fashion_store,60,20,19,0,"{""textiles"": 2, ""measuring_tape"": 1}",600,290,community_reference_unverified,
+sneakers,Sneakers,fashion_store,75,22,21,0,"{""textiles"": 2, ""plastic"": 1, ""glue"": 1}",980,645,community_reference_unverified,
+watch,Watch,fashion_store,90,24,22,0,"{""plastic"": 2, ""glass"": 1, ""chemicals"": 1}",580,230,community_reference_unverified,
+business_suit,Business Suit,fashion_store,210,,32,0,"{""textiles"": 3, ""measuring_tape"": 1, ""glue"": 1}",1170,,community_reference_unverified,
+backpack,Backpack,fashion_store,150,,34,1,"{""textiles"": 2, ""plastic"": 2, ""measuring_tape"": 1}",430,,community_reference_unverified,Low max value is what the community table reports; verify in-game.
+ice_cream_sandwich,Ice Cream Sandwich,fast_food_restaurant,14,7,25,0,"{""bread_roll"": 1, ""cream"": 1}",2560,2280,community_reference_unverified,
+pizza,Pizza,fast_food_restaurant,24,10,28,0,"{""flour_bag"": 1, ""cheese"": 1, ""beef"": 1}",2560,2090,community_reference_unverified,
+burger,Burger,fast_food_restaurant,35,13,31,0,"{""beef"": 1, ""bread_roll"": 1, ""bbq_grill"": 1}",3620,3230,community_reference_unverified,
+cheese_fries,Cheese Fries,fast_food_restaurant,20,9,33,0,"{""vegetables"": 1, ""cheese"": 1}",1050,820,community_reference_unverified,
+bottled_lemonade,Lemonade Bottle,fast_food_restaurant,60,20,37,0,"{""glass"": 2, ""sugar_and_spices"": 2, ""fruit_and_berries"": 1}",1690,1190,community_reference_unverified,
+popcorn,Popcorn,fast_food_restaurant,30,10,43,1,"{""microwave"": 1, ""corn"": 2}",1250,1040,community_reference_unverified,
+bbq_grill,BBQ Grill,home_appliances_store,165,34,29,0,"{""metal"": 3, ""cooking_utensils"": 1}",530,280,community_reference_unverified,
+refrigerator,Refrigerator,home_appliances_store,210,40,35,0,"{""plastic"": 2, ""chemicals"": 2, ""electrical_components"": 2}",1060,490,community_reference_unverified,
+lighting_system,Lighting System,home_appliances_store,105,26,36,0,"{""chemicals"": 1, ""electrical_components"": 1, ""glass"": 1}",890,340,community_reference_unverified,
+tv,TV,home_appliances_store,150,32,38,0,"{""plastic"": 2, ""glass"": 2, ""electrical_components"": 2}",1280,610,community_reference_unverified,
+microwave,Microwave Oven,home_appliances_store,120,25,42,1,"{""metal"": 4, ""glass"": 1, ""electrical_components"": 1}",480,320,community_reference_unverified,
+tennis_racket,Tennis Racket,sports_shop,45,,,0,"{""minerals"": 4, ""hammer"": 2}",780,340,community_reference_unverified,The main shop table has player-level value shown as unknown. Recipe/value are community-table values.
+sports_drink,Sports Drink,sports_shop,35,,,0,"{""fruit_and_berries"": 2, ""sugar_and_spices"": 4}",,1900,source_anomaly_review_required,"Source table lists a selling value of 270 and material cost 1,900, an obvious anomaly. Price omitted from runtime-ready field."
+football_shoes,Football Shoes,sports_shop,35,,,0,"{""sneakers"": 1, ""chemicals"": 3}",920,1160,source_anomaly_review_required,Source material cost exceeds listed max value; do not accept as economically verified.
+protein_bar,Protein Bar,sports_shop,45,,,0,"{""cherry_cheesecake"": 1, ""sugar_and_spices"": 2}",1045,2460,source_anomaly_review_required,Source material cost exceeds listed max value; verify source table and game capture.
+table_tennis_table,Table Tennis Table,sports_shop,90,,,0,"{""table"": 1, ""minerals"": 4, ""wood"": 4}",1245,740,community_reference_unverified,Player unlock level is not stated in source table.
+letter_blocks,Letter Blocks,toy_shop,60,,40,0,"{""wood"": 4, ""measuring_tape"": 1}",360,190,community_reference_unverified,
+kite,Kite,toy_shop,75,,,0,"{""home_textiles"": 2, ""planks"": 2, ""paint"": 2}",1000,2100,source_anomaly_review_required,Source material cost exceeds listed max value and item unlock level is unknown; review before runtime use.
+teddy_bear,Teddy Bear,toy_shop,60,,,0,"{""home_textiles"": 4, ""plastic"": 2}",600,2490,source_anomaly_review_required,Source material cost exceeds listed max value and item unlock level is unknown; review before runtime use.
+video_game,Video Game,toy_shop,75,,58,1,"{""lighting_system"": 1, ""glass"": 3, ""electrical_components"": 3}",2240,1730,community_reference_unverified,
+wrought_iron,Wrought Iron,bureau_of_restoration,30,,45,0,"{""metal"": 4, ""hammer"": 2, ""chemicals"": 2}",560,340,community_reference_unverified,
+sculpted_wood,Sculpted Wood,bureau_of_restoration,60,,54,0,"{""planks"": 5, ""measuring_tape"": 2, ""drill"": 2}",2800,2000,community_reference_unverified,
+carved_stone,Carved Stone,bureau_of_restoration,,,59,0,"{""hammer"": 2, ""minerals"": 6, ""drill"": 2}",2300,1600,community_reference_unverified,Production time is not present in source table.
+tapestry,Tapestry,bureau_of_restoration,,,67,0,"{""textiles"": 4, ""paint"": 2, ""glue"": 2}",2560,1880,community_reference_unverified,Production time is not present in source table.
+stained_glass,Stained Glass,bureau_of_restoration,,,76,0,"{""metal"": 5, ""glass"": 6, ""glue"": 2}",2300,1650,community_reference_unverified,Production time is not present in source table.
+wool_shirt,Wool Shirt,country_store,75,,50,0,"{""textiles"": 4, ""measuring_tape"": 2, ""paint"": 2}",1700,1310,community_reference_unverified,
+picnic_basket,Picnic Basket,country_store,,,,0,"{""fruit_and_berries"": 4, ""textiles"": 4, ""glue"": 2}",6000,,community_reference_unverified,"Time, unlock and material cost are missing in source table."
+apple_jam,Apple Jam,country_store,,,73,0,"{""seeds"": 4, ""glass"": 2, ""flour_bag"": 4}",3700,,community_reference_unverified,Time and material cost are missing in source table.
+tiramisu,Tiramisu,dessert_shop,,,55,0,"{""sugar_and_spices"": 1, ""vegetables"": 1, ""cream"": 1}",1250,,community_reference_unverified,Time and material cost are missing in source table.
+churros,Churros,dessert_shop,,,62,0,"{""cooking_utensils"": 1, ""flour_bag"": 2}",1750,,community_reference_unverified,Time and material cost are missing in source table.
+profiteroles,Profiteroles,dessert_shop,,,71,0,"{""donuts"": 2, ""bread_roll"": 2, ""cream"": 1}",6550,,community_reference_unverified,Time and material cost are missing in source table.
+mochi,Mochi,dessert_shop,,,79,0,"{""frozen_yogurt"": 1, ""green_smoothie"": 1}",3950,,community_reference_unverified,Time and material cost are missing in source table.
+pavlova,Pavlova,dessert_shop,,,,0,"{""cooking_utensils"": 1, ""fruit_and_berries"": 2, ""cream"": 2}",3470,,community_reference_unverified,"Time, unlock and material cost are missing in source table."
+reusable_bag,Reusable Bag,eco_shop,20,,,0,"{""recycled_fabric"": 2}",120,90,community_reference_unverified,Unlock level not published in the table.
+eco_shoes,Eco Shoes,eco_shop,120,,,0,"{""recycled_fabric"": 2, ""glue"": 1, ""measuring_tape"": 1}",750,562,community_reference_unverified,Unlock level not published in the table.
+yoga_mat,Yoga Mat,eco_shop,240,,,0,"{""recycled_fabric"": 3, ""home_textiles"": 2, ""paint"": 1}",2000,1500,community_reference_unverified,Unlock level not published in the table.
+motor_oil,Motor Oil,car_parts_store,20,,,0,"{""crude_oil"": 2}",120,90,community_reference_unverified,Unlock level not published in the table.
+car_tire,Car Tire,car_parts_store,120,,,0,"{""crude_oil"": 2, ""glue"": 1, ""nails"": 3}",,950,source_conflict_review_required,Source table reports 712 as max value and 950 as material cost. Fandom/other trade reference reports a conflicting max of 950. Leave price unresolved.
+engine,Engine,car_parts_store,240,,,0,"{""electrical_components"": 1, ""drill"": 1, ""nails"": 3}",2000,1500,community_reference_unverified,Unlock level not published in the table.
+thread,Thread,silk_store,20,,,0,"{""silk"": 2}",120,90,community_reference_unverified,Unlock level not published in the table.
+fan,Fan,silk_store,150,,,0,"{""silk"": 2, ""wood"": 1, ""glue"": 2}",1100,825,community_reference_unverified,Unlock level not published in the table.
+robe,Robe,silk_store,240,,,0,"{""silk"": 3, ""paint"": 2, ""home_textiles"": 1}",2000,1500,community_reference_unverified,Unlock level not published in the table.
+coconut_oil,Coconut Oil,tropical_products_store,20,,,0,"{""coconut"": 2}",120,90,community_reference_unverified,Unlock level not published in the table.
+face_cream,Face Cream,tropical_products_store,120,,,0,"{""coconut_oil"": 2, ""chemicals"": 1}",,950,source_anomaly_review_required,Source table reports max value 712 and material cost 950; treat as anomaly and do not use max price pending in-game check.
+tropical_drink,Tropical Drink,tropical_products_store,240,,,0,"{""fruit_and_berries"": 2, ""coconut"": 2, ""sugar_and_spices"": 1}",2000,1500,community_reference_unverified,Unlock level not published in the table.
+canned_fish,Canned Fish,fish_market,20,,,0,"{""fish"": 1, ""metal"": 1}",120,90,community_reference_unverified,Unlock level not published in the table.
+fish_soup,Fish Soup,fish_market,120,,,0,"{""vegetables"": 1, ""fish"": 2, ""cooking_utensils"": 2}",1100,825,source_conflict_review_required,"Wikiwiki table says 1,100; Fandom Trade Depot table says 400. Price conflict must be checked in-game."
+salmon_sandwich,Salmon Sandwich,fish_market,180,,,0,"{""bread_roll"": 1, ""fish"": 2}",2200,1650,community_reference_unverified,Unlock level not published in the table.

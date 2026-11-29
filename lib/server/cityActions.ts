@@ -15,7 +15,7 @@ import * as engine from "../game/engine"
 import * as trade from "../game/trade"
 import { claimAchievementTier } from "../game/achievements"
 import { claimEventReward } from "../game/events"
-import { completeCitizenDeal, fulfillCargoShipment, refreshCargoAndDeals } from "../game/shipments"
+import { completeCitizenDeal, declineCitizenDeal, fulfillCargoShipment, refreshCargoAndDeals } from "../game/shipments"
 import { upgradeHotSpot } from "../game/hotspots"
 import { buyTrain, purchaseTrainCar, setTrainConfig } from "../game/trains"
 import { dispatchTrain } from "../game/railDispatch"
@@ -158,6 +158,7 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("refreshCargoAndDeals", none),
   action("fulfillCargoShipment", z.strictObject({ shipmentId: entityId })),
   action("completeCitizenDeal", z.strictObject({ dealId: entityId })),
+  action("declineCitizenDeal", z.strictObject({ dealId: entityId })),
   action("repairBuilding", building),
   action("setDisastersEnabled", z.strictObject({ enabled: z.boolean() })),
   action(
@@ -326,6 +327,10 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
     case "completeCitizenDeal": {
       const p = req.payload
       return (c, now, k) => completeCitizenDeal(c, p.dealId, now, k)
+    }
+    case "declineCitizenDeal": {
+      const p = req.payload
+      return (c, now, k) => declineCitizenDeal(c, p.dealId, now, k)
     }
     case "repairBuilding": {
       const p = req.payload

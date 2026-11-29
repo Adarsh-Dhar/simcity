@@ -1,0 +1,135 @@
+{
+  "dataset": "SimCity BuildIt reference supply data",
+  "createdAt": "2026-11-29",
+  "targetVersion": "unknown-current-game-version; captures needed to bind data to a specific app build",
+  "sources": {
+    "wikiwiki_industry": {
+      "title": "SimCity BuildIt Wikiwiki — Industry / Factories",
+      "url": "https://wikiwiki.jp/simcitybuild/%E5%B7%A5%E6%A5%AD",
+      "sourceType": "community_reference",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "factory types",
+        "factory slots",
+        "pollution ranges",
+        "raw material production times",
+        "raw material unlock levels",
+        "raw material max sell prices",
+        "regional factories"
+      ],
+      "limitations": "Japanese community wiki; not an EA-published specification and not an in-game capture."
+    },
+    "hubsinfo_factory": {
+      "title": "HubsInfo — Factory database",
+      "url": "https://scbuildit.hubsinfo.net/database/?ISubCateg=Factory",
+      "sourceType": "community_database",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "standard factory prices",
+        "population requirements",
+        "production slots",
+        "pollution radius"
+      ],
+      "limitations": "Community-maintained database; corroborates the standard factory building rows."
+    },
+    "hubsinfo_raw_materials": {
+      "title": "HubsInfo — Raw Materials database",
+      "url": "https://scbuildit.hubsinfo.net/database/?ISubCateg=Raw-Materials",
+      "sourceType": "community_database",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "standard raw material unlock levels",
+        "production times",
+        "max values"
+      ],
+      "limitations": "Community-maintained database; corroborates standard raw material rows."
+    },
+    "wikiwiki_commercial": {
+      "title": "SimCity BuildIt Wikiwiki — Commercial buildings and recipes",
+      "url": "https://wikiwiki.jp/simcitybuild/%E5%95%86%E6%A5%AD",
+      "sourceType": "community_reference",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "commercial building costs",
+        "building unlock levels",
+        "commercial product recipes",
+        "initial production times",
+        "required player levels",
+        "max sale prices",
+        "material cost column"
+      ],
+      "limitations": "Community wiki. Some rows contain question marks, odd prices or apparent material-cost anomalies. Those are preserved as unknown/anomalous rather than normalized."
+    },
+    "wikiwiki_production_times": {
+      "title": "SimCity BuildIt Wikiwiki — Production times",
+      "url": "https://wikiwiki.jp/simcitybuild/%E7%94%9F%E7%94%A3%E6%99%82%E9%96%93",
+      "sourceType": "community_reference",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "commercial production times by store upgrade star"
+      ],
+      "limitations": "The page says times were cross-checked from several sites but records historical compilation dating to 2016. Treat as community reference; verify against target app version before asserting exact parity."
+    },
+    "wikiwiki_tax": {
+      "title": "SimCity BuildIt Wikiwiki — Tax rate and income",
+      "url": "https://wikiwiki.jp/simcitybuild/%E7%A8%8E%E7%8E%87%E3%81%A8%E5%8F%8E%E5%85%A5",
+      "sourceType": "community_reference",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "happiness-to-tax-rate brackets",
+        "piecewise population tax formula"
+      ],
+      "limitations": "Single community reference. The source does not clearly state the calculation window in the same table. Keep formula as provisional until compared with City Hall screenshots at known population and happiness."
+    },
+    "fandom_trade_depot": {
+      "title": "SimCity BuildIt Wiki — Trade Depot",
+      "url": "https://simcity-buildit.fandom.com/wiki/Trade_Depot",
+      "sourceType": "community_reference",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "Trade Depot unlock and slots",
+        "advertising rules",
+        "Daniel 48-hour purchase",
+        "max sale value table"
+      ],
+      "limitations": "Fandom page was retrievable through search snippets but not directly openable during this run. Prices are community references, not measured app captures. Fandom content is community-licensed; retain attribution and check license terms before redistribution outside this research pack."
+    },
+    "fandom_global_trade_hq": {
+      "title": "SimCity BuildIt Wiki — Global Trade HQ",
+      "url": "https://simcity-buildit.fandom.com/wiki/Global_Trade_HQ",
+      "sourceType": "community_reference",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "GTHQ unlock",
+        "visible offers",
+        "rotation time",
+        "excluded item groups"
+      ],
+      "limitations": "Community reference; verify version-specific values in game."
+    },
+    "ea_beginner_guide": {
+      "title": "EA Help — The SimCity BuildIt beginner guide",
+      "url": "https://help.ea.com/en/articles/simcity/simcity-buildit/beginner-guide/",
+      "sourceType": "official_general_mechanics",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "factory raw material flow",
+        "commercial crafting flow",
+        "residential hard-hat plan flow",
+        "Trade Depot and Global Trade HQ roles",
+        "inventory storage"
+      ],
+      "limitations": "Official guide describes mechanics but does not publish the numeric recipe/time/price tables in this pack."
+    },
+    "gamelytic_price_guide": {
+      "title": "Gamelytic — Complete SimCity BuildIt Buy/Sell Trading Guide",
+      "url": "https://gamelytic.com/complete-simcity-buildit-buy-sell-trading-guide/",
+      "sourceType": "historical_community_reference",
+      "checkedAt": "2026-11-29",
+      "supports": [
+        "some starting and max marketplace prices"
+      ],
+      "limitations": "Historical/incomplete source. Not used as the authoritative price source in this pack; useful only for discrepancy review."
+    }
+  }
+}

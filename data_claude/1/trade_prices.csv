@@ -1,0 +1,102 @@
+itemId,maxPerUnit,currency,status,sourceIds,note
+metal,10,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+wood,20,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+plastic,25,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+seeds,30,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+minerals,40,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+chemicals,60,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+textiles,90,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+sugar_and_spices,110,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+glass,120,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+animal_feed,140,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+electrical_components,160,Simoleons,corroborated_community_reference,hubsinfo_raw_materials,
+recycled_fabric,30,Simoleons,community_reference_unverified,wikiwiki_industry,
+crude_oil,30,Simoleons,community_reference_unverified,wikiwiki_industry,
+silk,30,Simoleons,community_reference_unverified,wikiwiki_industry,
+coconut,30,Simoleons,community_reference_unverified,wikiwiki_industry,
+fish,30,Simoleons,community_reference_unverified,wikiwiki_industry,
+nails,80,Simoleons,community_reference_unverified,wikiwiki_commercial,
+planks,120,Simoleons,community_reference_unverified,wikiwiki_commercial,
+bricks,190,Simoleons,community_reference_unverified,wikiwiki_commercial,
+cement,440,Simoleons,community_reference_unverified,wikiwiki_commercial,
+glue,440,Simoleons,community_reference_unverified,wikiwiki_commercial,
+paint,320,Simoleons,community_reference_unverified,wikiwiki_commercial,
+hammer,90,Simoleons,community_reference_unverified,wikiwiki_commercial,
+measuring_tape,110,Simoleons,community_reference_unverified,wikiwiki_commercial,
+shovel,150,Simoleons,community_reference_unverified,wikiwiki_commercial,
+cooking_utensils,250,Simoleons,community_reference_unverified,wikiwiki_commercial,
+ladder,420,Simoleons,community_reference_unverified,wikiwiki_commercial,
+drill,590,Simoleons,community_reference_unverified,wikiwiki_commercial,
+vegetables,160,Simoleons,community_reference_unverified,wikiwiki_commercial,
+flour_bag,570,Simoleons,community_reference_unverified,wikiwiki_commercial,
+cream,440,Simoleons,community_reference_unverified,wikiwiki_commercial,
+corn,280,Simoleons,community_reference_unverified,wikiwiki_commercial,
+cheese,660,Simoleons,community_reference_unverified,wikiwiki_commercial,
+beef,860,Simoleons,community_reference_unverified,wikiwiki_commercial,
+chairs,300,Simoleons,community_reference_unverified,wikiwiki_commercial,
+table,500,Simoleons,community_reference_unverified,wikiwiki_commercial,
+home_textiles,610,Simoleons,community_reference_unverified,wikiwiki_commercial,
+cupboard,900,Simoleons,community_reference_unverified,wikiwiki_commercial,
+couch,1810,Simoleons,community_reference_unverified,wikiwiki_commercial,
+grass,310,Simoleons,community_reference_unverified,wikiwiki_commercial,
+sapling,420,Simoleons,community_reference_unverified,wikiwiki_commercial,
+garden_chair,820,Simoleons,community_reference_unverified,wikiwiki_commercial,
+firepit,1740,Simoleons,community_reference_unverified,wikiwiki_commercial,
+lawn_mower,840,Simoleons,community_reference_unverified,wikiwiki_commercial,
+garden_gnome,1600,Simoleons,community_reference_unverified,wikiwiki_commercial,
+donuts,950,Simoleons,community_reference_unverified,wikiwiki_commercial,
+green_smoothie,1150,Simoleons,community_reference_unverified,wikiwiki_commercial,
+bread_roll,1840,Simoleons,community_reference_unverified,wikiwiki_commercial,
+cherry_cheesecake,2240,Simoleons,community_reference_unverified,wikiwiki_commercial,
+frozen_yogurt,1750,Simoleons,community_reference_unverified,wikiwiki_commercial,
+coffee,750,Simoleons,community_reference_unverified,wikiwiki_commercial,
+cap,600,Simoleons,community_reference_unverified,wikiwiki_commercial,
+sneakers,980,Simoleons,community_reference_unverified,wikiwiki_commercial,
+watch,580,Simoleons,community_reference_unverified,wikiwiki_commercial,
+business_suit,1170,Simoleons,community_reference_unverified,wikiwiki_commercial,
+backpack,430,Simoleons,community_reference_unverified,wikiwiki_commercial,Low max value is what the community table reports; verify in-game.
+ice_cream_sandwich,2560,Simoleons,community_reference_unverified,wikiwiki_commercial,
+pizza,2560,Simoleons,community_reference_unverified,wikiwiki_commercial,
+burger,3620,Simoleons,community_reference_unverified,wikiwiki_commercial,
+cheese_fries,1050,Simoleons,community_reference_unverified,wikiwiki_commercial,
+bottled_lemonade,1690,Simoleons,community_reference_unverified,wikiwiki_commercial,
+popcorn,1250,Simoleons,community_reference_unverified,wikiwiki_commercial,
+bbq_grill,530,Simoleons,community_reference_unverified,wikiwiki_commercial,
+refrigerator,1060,Simoleons,community_reference_unverified,wikiwiki_commercial,
+lighting_system,890,Simoleons,community_reference_unverified,wikiwiki_commercial,
+tv,1280,Simoleons,community_reference_unverified,wikiwiki_commercial,
+microwave,480,Simoleons,community_reference_unverified,wikiwiki_commercial,
+tennis_racket,780,Simoleons,community_reference_unverified,wikiwiki_commercial,The main shop table has player-level value shown as unknown. Recipe/value are community-table values.
+football_shoes,920,Simoleons,source_anomaly_review_required,wikiwiki_commercial,Source material cost exceeds listed max value; do not accept as economically verified.
+protein_bar,1045,Simoleons,source_anomaly_review_required,wikiwiki_commercial,Source material cost exceeds listed max value; verify source table and game capture.
+table_tennis_table,1245,Simoleons,community_reference_unverified,wikiwiki_commercial,Player unlock level is not stated in source table.
+letter_blocks,360,Simoleons,community_reference_unverified,wikiwiki_commercial,
+kite,1000,Simoleons,source_anomaly_review_required,wikiwiki_commercial,Source material cost exceeds listed max value and item unlock level is unknown; review before runtime use.
+teddy_bear,600,Simoleons,source_anomaly_review_required,wikiwiki_commercial,Source material cost exceeds listed max value and item unlock level is unknown; review before runtime use.
+video_game,2240,Simoleons,community_reference_unverified,wikiwiki_commercial,
+wrought_iron,560,Simoleons,community_reference_unverified,wikiwiki_commercial,
+sculpted_wood,2800,Simoleons,community_reference_unverified,wikiwiki_commercial,
+carved_stone,2300,Simoleons,community_reference_unverified,wikiwiki_commercial,Production time is not present in source table.
+tapestry,2560,Simoleons,community_reference_unverified,wikiwiki_commercial,Production time is not present in source table.
+stained_glass,2300,Simoleons,community_reference_unverified,wikiwiki_commercial,Production time is not present in source table.
+wool_shirt,1700,Simoleons,community_reference_unverified,wikiwiki_commercial,
+picnic_basket,6000,Simoleons,community_reference_unverified,wikiwiki_commercial,"Time, unlock and material cost are missing in source table."
+apple_jam,3700,Simoleons,community_reference_unverified,wikiwiki_commercial,Time and material cost are missing in source table.
+tiramisu,1250,Simoleons,community_reference_unverified,wikiwiki_commercial,Time and material cost are missing in source table.
+churros,1750,Simoleons,community_reference_unverified,wikiwiki_commercial,Time and material cost are missing in source table.
+profiteroles,6550,Simoleons,community_reference_unverified,wikiwiki_commercial,Time and material cost are missing in source table.
+mochi,3950,Simoleons,community_reference_unverified,wikiwiki_commercial,Time and material cost are missing in source table.
+pavlova,3470,Simoleons,community_reference_unverified,wikiwiki_commercial,"Time, unlock and material cost are missing in source table."
+reusable_bag,120,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+eco_shoes,750,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+yoga_mat,2000,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+motor_oil,120,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+engine,2000,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+thread,120,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+fan,1100,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+robe,2000,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+coconut_oil,120,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+tropical_drink,2000,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+canned_fish,120,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.
+fish_soup,1100,Simoleons,source_conflict_review_required,wikiwiki_commercial,"Wikiwiki table says 1,100; Fandom Trade Depot table says 400. Price conflict must be checked in-game."
+salmon_sandwich,2200,Simoleons,community_reference_unverified,wikiwiki_commercial,Unlock level not published in the table.

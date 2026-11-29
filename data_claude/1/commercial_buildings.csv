@@ -1,0 +1,20 @@
+id,displayName,regionId,priceSimoleons,unlockLevel,upgrade1Price,upgrade1Unlock,upgrade2Price,upgrade2Unlock,upgrade3Price,upgrade3Unlock
+building_supplies_store,Building Supplies Store,capital,100,1,12000,13,24000,26,32000,33
+hardware_store,Hardware Store,capital,2500,4,15000,16,27000,28,35000,36
+farmers_market,Farmers Market,capital,5000,8,19000,20,31000,32,39000,40
+furniture_store,Furniture Store,capital,8000,10,21000,22,33000,34,41000,42
+gardening_supplies_store,Gardening Supplies Store,capital,13000,14,25000,27,37000,38,45000,46
+donut_shop,Donut Shop,capital,17000,18,29000,30,41000,42,49000,50
+fashion_store,Fashion Store,capital,22000,19,30000,31,42000,43,50000,51
+fast_food_restaurant,Fast Food Restaurant,capital,25000,25,36000,37,48000,49,56000,57
+home_appliances_store,Home Appliances Store,capital,30000,29,40000,41,52000,53,60000,61
+sports_shop,Sports Shop,capital,80000,35,,55,,,500000,
+toy_shop,Toy Shop,capital,100000,40,280000,,420000,,550000,75
+bureau_of_restoration,Bureau of Restoration,capital,250000,45,450000,,600000,,750000,
+country_store,Country Store,capital,300000,50,310000,,400000,,450000,
+dessert_shop,Dessert Shop,capital,350000,55,450000,,550000,,870000,
+eco_shop,Eco Shop,green_valley,13000,25,25000,,37000,,45000,35
+car_parts_store,Car Parts Store,cactus_canyon,13000,25,25000,,37000,,45000,35
+silk_store,Silk Store,limestone_cliffs,13000,25,25000,,37000,,45000,35
+tropical_products_store,Tropical Products Store,sunny_isles,13000,25,25000,,37000,,45000,35
+fish_market,Fish Market,frosty_fjords,13000,25,25000,,37000,,45000,35

@@ -1,6 +1,7 @@
 // Feature: simcity-buildit-parity, Property 41: Trade_Listing creation validates price band, quantity, and slot availability
 // **Validates: Requirements 13.2, 13.3, 13.4, 13.5**
 import fc from "fast-check"
+import { tradeDepotMaxPrice } from "../supply.catalogue"
 import { describe, expect, it } from "vitest"
 import { HOUR_MS, TRADE } from "../config"
 import { createListing, priceBand, TRADE_DEPOT_ID } from "../trade"
@@ -58,7 +59,9 @@ describe("Property 41: Trade_Listing creation validates price band, quantity, an
       fc.property(arbCase, ({ itemId, held, used, qtySeed, priceSeed }) => {
         const city = setup(itemId, held, used)
         const { min, max } = priceBand(itemId)
-        const priceOk = Number.isInteger(priceSeed) && priceSeed >= 1 && priceSeed >= min && priceSeed <= max
+        // The sourced Trade Depot maximum is a hard ceiling on top of the band.
+        const ceiling = Math.min(max, tradeDepotMaxPrice(itemId) ?? max)
+        const priceOk = Number.isInteger(priceSeed) && priceSeed >= 1 && priceSeed >= min && priceSeed <= ceiling
         const qtyOk = qtySeed >= 1 && qtySeed <= held
         const slotFree = used < TRADE.depotSlots
 
@@ -93,11 +96,12 @@ describe("Property 41: Trade_Listing creation validates price band, quantity, an
       fc.property(arbStorableId, (itemId) => {
         const city = setup(itemId, 10, 0)
         const { min, max } = priceBand(itemId)
+        const ceiling = Math.min(max, tradeDepotMaxPrice(itemId) ?? max)
         const lo = Math.max(1, Math.ceil(min))
-        const hi = Math.floor(max)
+        const hi = Math.floor(ceiling)
         expect(createListing(city, DEPOT_ID, itemId, 1, lo, BASE_TIME).ok).toBe(true)
         expect(createListing(city, DEPOT_ID, itemId, 1, hi, BASE_TIME).ok).toBe(true)
-        const above = createListing(city, DEPOT_ID, itemId, 1, hi + Math.ceil(max - hi) + 1, BASE_TIME)
+        const above = createListing(city, DEPOT_ID, itemId, 1, hi + Math.ceil(ceiling - hi) + 1, BASE_TIME)
         expect(above.ok).toBe(false)
         if (!above.ok) expect(above.error.code).toBe("invalid_state")
       }),

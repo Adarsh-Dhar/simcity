@@ -1,0 +1,307 @@
+{
+  "records": [
+    {
+      "id": "small_factory",
+      "displayName": "Small Factory",
+      "regionId": "capital",
+      "priceSimoleons": 0,
+      "unlock": {
+        "type": "default_starting_factory"
+      },
+      "productionSlots": 2,
+      "pollutionArea": {
+        "width": 12,
+        "height": 12
+      },
+      "produces": "any_unlocked_standard_raw_material",
+      "provenance": {
+        "sourceIds": [
+          "wikiwiki_industry"
+        ],
+        "status": "corroborated_community_reference"
+      }
+    },
+    {
+      "id": "basic_factory",
+      "displayName": "Basic Factory",
+      "regionId": "capital",
+      "priceSimoleons": 500,
+      "unlock": {
+        "type": "population",
+        "value": 4000
+      },
+      "productionSlots": 3,
+      "pollutionArea": {
+        "width": 10,
+        "height": 10
+      },
+      "produces": "any_unlocked_standard_raw_material",
+      "provenance": {
+        "sourceIds": [
+          "hubsinfo_factory"
+        ],
+        "status": "corroborated_community_reference"
+      }
+    },
+    {
+      "id": "mass_production_factory",
+      "displayName": "Mass Production Factory",
+      "regionId": "capital",
+      "priceSimoleons": 7000,
+      "unlock": {
+        "type": "population",
+        "value": 27000
+      },
+      "productionSlots": 4,
+      "pollutionArea": {
+        "width": 8,
+        "height": 8
+      },
+      "produces": "any_unlocked_standard_raw_material",
+      "provenance": {
+        "sourceIds": [
+          "hubsinfo_factory"
+        ],
+        "status": "corroborated_community_reference"
+      }
+    },
+    {
+      "id": "high_tech_factory",
+      "displayName": "High-tech Factory",
+      "regionId": "capital",
+      "priceSimoleons": 20000,
+      "unlock": {
+        "type": "population",
+        "value": 80000
+      },
+      "productionSlots": 5,
+      "pollutionArea": {
+        "width": 6,
+        "height": 6
+      },
+      "produces": "any_unlocked_standard_raw_material",
+      "provenance": {
+        "sourceIds": [
+          "hubsinfo_factory"
+        ],
+        "status": "corroborated_community_reference"
+      }
+    },
+    {
+      "id": "nano_tech_factory",
+      "displayName": "Nano-tech Factory",
+      "regionId": "capital",
+      "priceSimoleons": 50000,
+      "unlock": {
+        "type": "population",
+        "value": 150000
+      },
+      "productionSlots": 5,
+      "pollutionArea": null,
+      "produces": "any_unlocked_standard_raw_material",
+      "provenance": {
+        "sourceIds": [
+          "hubsinfo_factory"
+        ],
+        "status": "corroborated_community_reference",
+        "note": "No pollution is listed."
+      }
+    },
+    {
+      "id": "green_factory",
+      "displayName": "Green Factory",
+      "regionId": "green_valley",
+      "priceSimoleons": 15000,
+      "unlock": {
+        "type": "level_and_region",
+        "level": 25,
+        "regionId": "green_valley"
+      },
+      "productionSlots": 5,
+      "pollutionArea": null,
+      "produces": "recycled_fabric",
+      "provenance": {
+        "sourceIds": [
+          "wikiwiki_industry"
+        ],
+        "status": "community_reference_unverified"
+      }
+    },
+    {
+      "id": "oil_plant",
+      "displayName": "Oil Plant",
+      "regionId": "cactus_canyon",
+      "priceSimoleons": 15000,
+      "unlock": {
+        "type": "level_and_region",
+        "level": 25,
+        "regionId": "cactus_canyon"
+      },
+      "productionSlots": 5,
+      "pollutionArea": {
+        "width": 10,
+        "height": 10
+      },
+      "produces": "crude_oil",
+      "provenance": {
+        "sourceIds": [
+          "wikiwiki_industry"
+        ],
+        "status": "community_reference_unverified"
+      }
+    },
+    {
+      "id": "mulberry_grove",
+      "displayName": "Mulberry Grove",
+      "regionId": "limestone_cliffs",
+      "priceSimoleons": 15000,
+      "unlock": {
+        "type": "level_and_region",
+        "level": 25,
+        "regionId": "limestone_cliffs"
+      },
+      "productionSlots": 5,
+      "pollutionArea": {
+        "width": 6,
+        "height": 6
+      },
+      "produces": "silk",
+      "provenance": {
+        "sourceIds": [
+          "wikiwiki_industry"
+        ],
+        "status": "community_reference_unverified"
+      }
+    },
+    {
+      "id": "coconut_farm",
+      "displayName": "Coconut Farm",
+      "regionId": "sunny_isles",
+      "priceSimoleons": 15000,
+      "unlock": {
+        "type": "level_and_region",
+        "level": 25,
+        "regionId": "sunny_isles"
+      },
+      "productionSlots": 5,
+      "pollutionArea": {
+        "width": 10,
+        "height": 10
+      },
+      "produces": "coconut",
+      "provenance": {
+        "sourceIds": [
+          "wikiwiki_industry"
+        ],
+        "status": "community_reference_unverified"
+      }
+    },
+    {
+      "id": "fishery",
+      "displayName": "Fishery",
+      "regionId": "frosty_fjords",
+      "priceSimoleons": 15000,
+      "unlock": {
+        "type": "level_and_region",
+        "level": 25,
+        "regionId": "frosty_fjords"
+      },
+      "productionSlots": 5,
+      "pollutionArea": {
+        "width": 12,
+        "height": 8
+      },
+      "produces": "fish",
+      "provenance": {
+        "sourceIds": [
+          "wikiwiki_industry"
+        ],
+        "status": "community_reference_unverified"
+      }
+    },
+    {
+      "id": "ad_factory",
+      "displayName": "Ad Factory",
+      "regionId": "capital",
+      "priceSimoleons": 0,
+      "unlock": {
+        "type": "city_level",
+        "value": 4
+      },
+      "productionSlots": 5,
+      "pollutionArea": null,
+      "produces": "temporary_ad_jobs_only",
+      "availability": "special_ad_factory",
+      "provenance": {
+        "sourceIds": [
+          "wikiwiki_industry"
+        ],
+        "status": "community_reference_unverified",
+        "note": "Separate special factory; source warns its ad-charge production loop is not equivalent to a normal factory. Do not include in normal raw production without implementing ad-charge timers."
+      }
+    }
+  ],
+  "progression": {
+    "factoryCountByCityLevel": [
+      {
+        "cityLevel": 1,
+        "maxFactories": 1
+      },
+      {
+        "cityLevel": 2,
+        "maxFactories": 2
+      },
+      {
+        "cityLevel": 3,
+        "maxFactories": 3
+      },
+      {
+        "cityLevel": 4,
+        "maxFactories": 4
+      },
+      {
+        "cityLevel": 6,
+        "maxFactories": 5
+      },
+      {
+        "cityLevel": 12,
+        "maxFactories": 6
+      },
+      {
+        "cityLevel": 18,
+        "maxFactories": 7
+      },
+      {
+        "cityLevel": 24,
+        "maxFactories": 8
+      },
+      {
+        "cityLevel": 30,
+        "maxFactories": 9
+      },
+      {
+        "cityLevel": 37,
+        "maxFactories": 10
+      },
+      {
+        "cityLevel": 46,
+        "maxFactories": 11
+      },
+      {
+        "cityLevel": 58,
+        "maxFactories": 12
+      }
+    ],
+    "provenance": {
+      "sourceIds": [
+        "wikiwiki_industry"
+      ],
+      "status": "community_reference_unverified",
+      "note": "Starting count inferred as one at level 1; each listed level adds one factory."
+    }
+  },
+  "notes": [
+    "Factory identity controls slots and pollution rather than restricting output to one raw material.",
+    "Ad Factory is a distinct temporary advertisement mechanic, not a normal factory replacement."
+  ]
+}

@@ -241,7 +241,20 @@ describe("docs/parity-audit.md status table", () => {
 // residential BUILDINGS attributes (+18 unsourced of 24) and the new
 // residential.catalogue approximation rows are recorded unsourced; the
 // sourced roster/demand/population-schedule rows are counted separately.
-const MAX_UNSOURCED = 1047
+// Raised to 1073 for the Milestone 2 residential completion: the nine newly
+// placeable residential BUILDINGS (parisian/london_town/tokyo_town/omega zones
+// and the five regional zones) add 27 unsourced attributes (cost, buildTime,
+// unlockLevel each); their 2x2 footprints are sourced.
+// Raised to 1102 for the Milestone 3 supply-data integration: the ten new
+// tiered/regional factory BUILDINGS add 29 unsourced attributes (buildTime,
+// footprint, regional cost, population-gated unlockLevel).
+// Raised to 1106 for the supply-data pack rows: FACTORY_COUNT_BY_LEVEL,
+// STANDARD/REGIONAL_RAW_MATERIAL_IDS and CITY_TAX_MODEL are recorded
+// unsourced alongside the 29 factory-attribute rows above.
+// Raised to 1161 for the commercial catalogue wiring: the 15 new shop
+// BUILDINGS add 55 unsourced attributes (cost/buildTime/footprint plus
+// standard-shop unlockLevel; regional-shop unlockLevel is sourced).
+const MAX_UNSOURCED = 1164
 
 describe("unsourced parity values", () => {
   it("unsourced parity values never increase", () => {

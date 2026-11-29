@@ -1,0 +1,131 @@
+{
+  "game": "SimCity BuildIt",
+  "systemId": "citizen-deals",
+  "status": "mechanics_partially_documented_reward_generation_algorithm_unknown",
+  "supportedCurrencies": ["simoleons", "neosimoleons", "regional_simoleons"],
+  "mechanics": [
+    {
+      "id": "random_item_quantity_offer",
+      "description": "A deal requests a random quantity of an item in exchange for an offered currency amount.",
+      "status": "community_reference",
+      "sourceId": "business-deal-wiki"
+    },
+    {
+      "id": "offer_value_can_be_bad_or_good",
+      "description": "Offers are not guaranteed to be profitable. Intermediate crafting materials are often poor deals; some finished products may be offered above their Global Trade HQ maximum value. Regional-item deals are often comparatively profitable.",
+      "status": "community_reference",
+      "sourceId": "business-deal-wiki"
+    },
+    {
+      "id": "accept_deal",
+      "description": "Accepting sells/removes the requested goods immediately and credits the offered currency.",
+      "status": "community_reference",
+      "sourceId": "scbuildit-hubsinfo"
+    },
+    {
+      "id": "decline_deal",
+      "description": "A player can refuse a deal; another deal appears after a cooldown. The exact cooldown is not established by the cited source.",
+      "status": "community_reference",
+      "sourceId": "business-deal-wiki"
+    },
+    {
+      "id": "keep_deal_open",
+      "description": "Tapping outside the offer window keeps the current offer available for later.",
+      "status": "community_reference",
+      "sourceId": "scbuildit-hubsinfo"
+    },
+    {
+      "id": "no_future_offer_effect",
+      "description": "Completing or cancelling a deal does not affect future deals according to the community reference.",
+      "status": "community_reference",
+      "sourceId": "business-deal-wiki"
+    },
+    {
+      "id": "epic_project_suppression",
+      "description": "Citizen deals are inactive during an Epic Project according to the community reference.",
+      "status": "community_reference",
+      "sourceId": "business-deal-wiki"
+    },
+    {
+      "id": "regional_currency_type",
+      "description": "Regional item deals can reward the relevant region's regional Simoleons. Each region has its own currency.",
+      "status": "community_reference",
+      "sourceId": "regional-simoleons-wiki"
+    },
+    {
+      "id": "regional_offer_inventory_filter",
+      "description": "A community player report says regional offers select only goods currently in that region's inventory.",
+      "status": "single_player_observation",
+      "sourceId": "reddit-regional-deals-2023"
+    },
+    {
+      "id": "regional_single_active_offer_and_cooldown",
+      "description": "A community player report says one offer can be active at a time per region and the next offer appears about 5-10 minutes after accepting/rejecting. This is not confirmed as a universal/current rule.",
+      "status": "single_player_observation",
+      "sourceId": "reddit-regional-deals-2023"
+    }
+  ],
+  "rewardAlgorithm": {
+    "status": "unknown_do_not_implement_as_verified",
+    "knownFacts": [
+      "Offered amount varies by deal.",
+      "Requested quantity varies.",
+      "Currency can be Simoleons, NeoSimoleons or the relevant regional Simoleons.",
+      "Some deals can be below the item's Trade Depot maximum value and some finished-product deals can exceed that maximum."
+    ],
+    "notEstablished": [
+      "A universal rewardMultiplier.",
+      "A deterministic formula based on Trade Depot maximum price.",
+      "A deterministic formula based on production costs or recipe ingredient values.",
+      "A universal quantity range for every item.",
+      "A universal item eligibility table across Capital, OMEGA and all regions.",
+      "The exact random weighting or seed rules."
+    ],
+    "implementationRule": "Store observed offers as explicit records. Do not calculate offeredAmount as itemValue * rewardMultiplier until sufficient in-game captures demonstrate a stable rule."
+  },
+  "capturedExamples": [
+    {
+      "cityType": "regional",
+      "region": "Green Valley",
+      "itemName": "Tropical Drink",
+      "quantity": 5,
+      "currency": "regional_simoleons",
+      "currencyName": "Wave Simoleons",
+      "offeredAmount": 453,
+      "captureDate": "2023-08-02",
+      "status": "single_player_report_not_verified_screenshot",
+      "sourceId": "reddit-regional-deals-2023",
+      "warning": "Example only. Not a price formula or canonical value."
+    }
+  ],
+  "sources": [
+    {
+      "id": "business-deal-wiki",
+      "title": "Business deal - SimCity BuildIt Wiki",
+      "url": "https://simcity.fandom.com/wiki/Business_deal",
+      "supports": ["random quantities", "currency types", "poor/good deal examples", "accept/cancel/keep", "inactive during Epic Project"],
+      "confidence": "community_reference"
+    },
+    {
+      "id": "scbuildit-hubsinfo",
+      "title": "Buying, selling, shipping, and dealing in SimCity BuildIt",
+      "url": "https://scbuildit.hubsinfo.net/dealing-in-simcity-buildit/",
+      "supports": ["accept deal", "refuse deal", "keep deal open", "offered Simoleons credited"],
+      "confidence": "community_reference"
+    },
+    {
+      "id": "regional-simoleons-wiki",
+      "title": "Regional Simoleons - SimCity BuildIt Wiki",
+      "url": "https://simcity-buildit.fandom.com/wiki/Regional_Simoleons",
+      "supports": ["regional currency and regional item deal rewards"],
+      "confidence": "community_reference"
+    },
+    {
+      "id": "reddit-regional-deals-2023",
+      "title": "How do you get more offers to sell regional items at a better price?",
+      "url": "https://www.reddit.com/r/SCBuildIt/comments/15gellg/",
+      "supports": ["single regional offer example", "single player observations about stock eligibility and cooldown"],
+      "confidence": "single_player_observation"
+    }
+  ]
+}

@@ -123,3 +123,45 @@ describe("Citizen_Deals (Req 24.6, 24.7)", () => {
     expect(late.ok === false && late.error.code).toBe("expired")
   })
 })
+
+describe("Citizen_Deals reference-data rules (cityhall-citizendeals pack)", () => {
+  it("reward generation uses the marked approximation fixture, not an authoritative formula", () => {
+    const deals = generateDeals("acc-1", 6, 3)
+    expect(deals.length).toBe(CITIZEN_DEALS.perSlot)
+    for (const d of deals) {
+      expect(d.generationProvenance).toBe("test_fixture")
+      expect(d.currency).toBe("simoleons")
+      expect(d.regionalCurrencyId).toBeNull()
+    }
+  })
+
+  it("regional cities get a single regional_simoleons offer drawn from held items", () => {
+    const deals = generateDeals("sat-1", 6, 3, {
+      currency: "regional_simoleons",
+      regionalCurrencyId: "leaf_simoleons",
+      heldItemIds: ["nails" as StorableId],
+    })
+    expect(deals).toHaveLength(1)
+    const d = deals[0]
+    expect(d.currency).toBe("regional_simoleons")
+    expect(d.regionalCurrencyId).toBe("leaf_simoleons")
+    expect(Object.keys(d.items)).toEqual(["nails"])
+    // empty held pool -> no offer rather than inventing items
+    expect(generateDeals("sat-1", 6, 3, { currency: "regional_simoleons", regionalCurrencyId: "leaf_simoleons", heldItemIds: [] })).toHaveLength(0)
+  })
+
+  it("refreshDeals suppresses generation during an active Epic Project", () => {
+    const base = createInitialCity("acc-1", NOW)
+    const epicCity: CityState = {
+      ...base,
+      level: 6,
+      epicProjects: { ep1: { stage: 0, progress: {}, startedAt: NOW - 1000 } },
+    }
+    const out = refreshDeals(epicCity, NOW)
+    expect(out.citizenDeals ?? []).toHaveLength(0)
+    expect(out.citizenDealsSlot).not.toBe(Math.floor(NOW / CITIZEN_DEALS.slotMs))
+    // completed epic project -> generation resumes
+    const done: CityState = { ...epicCity, epicProjects: { ep1: { stage: 0, progress: {}, startedAt: NOW - 1000, completedAt: NOW - 500 } } }
+    expect(refreshDeals(done, NOW).citizenDeals!.length).toBeGreaterThan(0)
+  })
+})

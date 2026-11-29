@@ -10,7 +10,15 @@ import { BASE_TIME, arbRotation, freshCity } from "../test-utils"
 
 // Retired buildings are rejected with `locked` as well. Seasonal buildings are also `locked` outside the
 // Festival_Season window (buildit-mechanics-parity-rebuild Req 13.12), which festival tests cover, so they are excluded here.
-const PLACEABLE = BUILDINGS.filter((b) => !b.fixed && !b.retired && !b.seasonal && b.id !== "city_hall").map((b) => b.id)
+// `maxis_manor` is excluded too: it is purchase-gated (SimCash + completed Vu Tower) and can return `locked`
+// before the plot check runs, so "locked iff a locked plot is touched" does not hold for it. Its gated
+// placement is covered by __tests__/maxis-manor-placement.test.ts.
+// Buildings with a structured `unlockCondition` (Airport deliveries, region ownership, NeoMall) are
+// excluded for the same reason: their `locked` result does not depend on the plot. Their gating is
+// covered by the unlock-condition tests.
+const PLACEABLE = BUILDINGS.filter(
+  (b) => !b.fixed && !b.retired && !b.seasonal && !b.unlockCondition && b.id !== "city_hall" && b.id !== "maxis_manor",
+).map((b) => b.id)
 const MAX_LEVEL = Math.max(...BUILDINGS.map((b) => b.unlockLevel))
 
 /** Tops up level and funds so the plot lock is the only check that can say "locked". */

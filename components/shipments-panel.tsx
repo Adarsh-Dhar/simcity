@@ -7,7 +7,7 @@ import { dealRows, shipmentRows, type ShipmentRowView } from "./phase-e-logic"
 export interface ShipmentsPanelProps {
   city: CityState
   /** Sends an Action through the shared `act()` in game-app; resolves true when applied. */
-  act: (kind: "refreshCargoAndDeals" | "fulfillCargoShipment" | "completeCitizenDeal", payload: Record<string, string>, okMessage?: string) => Promise<boolean>
+  act: (kind: "refreshCargoAndDeals" | "fulfillCargoShipment" | "completeCitizenDeal" | "declineCitizenDeal", payload: Record<string, string>, okMessage?: string) => Promise<boolean>
   /** Server-synced clock override (tests). */
   now?: number
 }
@@ -55,7 +55,12 @@ export default function ShipmentsPanel({ city, act, now: nowProp }: ShipmentsPan
       <RegionSection title="Citizen deals">
         {deals.length === 0 && <p className="mn-muted">No deals right now.</p>}
         {deals.map((d) => (
-          <Row key={d.id} row={d} label="Complete" onGo={() => void act("completeCitizenDeal", { dealId: d.id }, "Deal completed.")} />
+          <div key={d.id} className="mn-row">
+            <Row row={d} label="Complete" onGo={() => void act("completeCitizenDeal", { dealId: d.id }, "Deal completed.")} />
+            <button className="mn-btn mn-btn-ghost" onClick={() => void act("declineCitizenDeal", { dealId: d.id }, "Deal declined.")}>
+              Decline
+            </button>
+          </div>
         ))}
       </RegionSection>
     </div>

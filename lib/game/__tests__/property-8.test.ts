@@ -41,7 +41,9 @@ describe("Property 8: Factory and craft job lifecycle (start → collect/cancel)
         fc.integer({ min: 0, max: 4 }),
         (type, recipeIdx, complete, cityLevel, runningJobs) => {
           const def = FACTORY_RECIPES[type]
-          const recipe = def.recipes[recipeIdx]
+          // Regional factories expose a single recipe; wrap the index so every
+          // factory stays in the property domain (Milestone 3 supply model).
+          const recipe = def.recipes[recipeIdx % def.recipes.length]
           const city = withBuilding(makeBuilding(type, complete ? "active" : "under_construction", fillers(runningJobs, "running")), cityLevel)
           const res = startFactoryJob(city, BID, recipe.id, BASE_TIME + 5)
           const levelOk = cityLevel >= recipe.unlockLevel
@@ -93,8 +95,9 @@ describe("Property 8: Factory and craft job lifecycle (start → collect/cancel)
           const hasInputs = shortIdx >= inputs.length
           const res = startCraftJob(city, BID, recipe.id, BASE_TIME + 5)
           const levelOk = cityLevel >= recipe.unlockLevel
+          const shopOk = (recipe.requiredShopLevel ?? 1) <= (bldg(city).level ?? 1)
           const slotFree = occupied < def.slots
-          if (complete && levelOk && slotFree && hasInputs) {
+          if (complete && levelOk && shopOk && slotFree && hasInputs) {
             expect(res.ok).toBe(true)
             if (!res.ok) return
             const jobs = bldg(res.state).jobs
@@ -108,7 +111,7 @@ describe("Property 8: Factory and craft job lifecycle (start → collect/cancel)
           } else {
             expect(res.ok).toBe(false)
             if (res.ok) return
-            const expected = !complete ? "invalid_state" : !levelOk ? "locked" : !slotFree ? "slots_full" : "insufficient_input"
+            const expected = !complete ? "invalid_state" : !levelOk || !shopOk ? "locked" : !slotFree ? "slots_full" : "insufficient_input"
             expect(res.error.code).toBe(expected)
           }
         },

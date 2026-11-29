@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SimCity BuildIt Citizen Deal Offer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "itemId",
+    "quantity",
+    "currency",
+    "offeredAmount",
+    "status",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "itemId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "currency": {
+      "enum": [
+        "simoleons",
+        "neosimoleons",
+        "regional_simoleons"
+      ]
+    },
+    "regionalCurrencyId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "offeredAmount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "unitOfferAmount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "accepted",
+        "declined",
+        "kept_for_later",
+        "expired"
+      ]
+    },
+    "createdAt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expiresAt": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "acceptedAt": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "declinedAt": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "source": {
+      "enum": [
+        "in_game_observation",
+        "measured_model",
+        "test_fixture"
+      ]
+    },
+    "sourceCaptureId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

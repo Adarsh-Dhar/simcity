@@ -1,0 +1,67 @@
+{
+  "game": "SimCity BuildIt",
+  "modelId": "city-hall-tax-community-reconstruction-v1",
+  "status": "community_reference_not_officially_verified_for_2026_client_build",
+  "scope": {
+    "city": "Capital City",
+    "currency": "simoleons",
+    "collectionBuilding": "City Hall",
+    "collectionIntervalSeconds": 86400,
+    "regionalCitiesIncluded": false
+  },
+  "formula": {
+    "description": "Daily city tax = populationBase(population) * happinessTaxRate(happinessPercent) / 100",
+    "populationBasePiecewise": [
+      { "populationMinInclusive": 0, "populationMaxExclusive": 5000, "constant": 5995, "perResident": 1.68 },
+      { "populationMinInclusive": 5000, "populationMaxExclusive": 50000, "constant": 10665, "perResident": 0.7465 },
+      { "populationMinInclusive": 50000, "populationMaxExclusive": 100000, "constant": 35740, "perResident": 0.2432 },
+      { "populationMinInclusive": 100000, "populationMaxExclusive": 500000, "constant": 51000, "perResident": 0.09 },
+      { "populationMinInclusive": 500000, "populationMaxExclusive": null, "constant": 84000, "perResident": 0.024 }
+    ],
+    "rounding": "unknown; retain decimal internally and compare against captured in-game integer display before selecting floor/round/ceil",
+    "windowScaling": "The published model is daily. For a partial window, do not prorate until direct in-game captures establish whether accumulation is continuous or a daily fixed collection."
+  },
+  "happinessTaxRates": [
+    { "happinessMinInclusive": 0, "happinessMaxInclusive": 9, "taxRatePercent": 0 },
+    { "happinessMinInclusive": 10, "happinessMaxInclusive": 19, "taxRatePercent": 1 },
+    { "happinessMinInclusive": 20, "happinessMaxInclusive": 29, "taxRatePercent": 2 },
+    { "happinessMinInclusive": 30, "happinessMaxInclusive": 39, "taxRatePercent": 3 },
+    { "happinessMinInclusive": 40, "happinessMaxInclusive": 49, "taxRatePercent": 4 },
+    { "happinessMinInclusive": 50, "happinessMaxInclusive": 59, "taxRatePercent": 6 },
+    { "happinessMinInclusive": 60, "happinessMaxInclusive": 69, "taxRatePercent": 8 },
+    { "happinessMinInclusive": 70, "happinessMaxInclusive": 79, "taxRatePercent": 10 },
+    { "happinessMinInclusive": 80, "happinessMaxInclusive": 89, "taxRatePercent": 14 },
+    { "happinessMinInclusive": 90, "happinessMaxInclusive": 100, "taxRatePercent": 20 }
+  ],
+  "knownCaveats": [
+    "The happiness-to-rate table and population piecewise formula are community-published reverse engineering, not an EA-published specification.",
+    "The Japanese community wiki was last modified 2025-03-28; the tax formula may have changed in later game versions.",
+    "An EA forum report gives one 336710-population, 99%-happiness observation of 8153 Simoleons, while the published piecewise formula predicts about 16261. This is a material unresolved discrepancy; do not silently force the formula to match either value.",
+    "An EA forum response says daily tax is based on Capital City population and happiness and is collected in Capital City. Validate this scope in the target build before enabling regional tax collection.",
+    "The source does not establish precise rounding or partial-window accumulation semantics."
+  ],
+  "sources": [
+    {
+      "sourceType": "community_reference",
+      "title": "Tax rate and income - SimCity BuildIt Wiki* (Japanese community wiki)",
+      "url": "https://wikiwiki.jp/simcitybuild/%E7%A8%8E%E7%8E%87%E3%81%A8%E5%8F%8E%E5%85%A5",
+      "lastModified": "2025-03-28",
+      "supports": ["happinessTaxRates", "populationBasePiecewise"],
+      "confidence": "corroborated_community_reference"
+    },
+    {
+      "sourceType": "community_reference",
+      "title": "EA Forums - Tax is a percentage of what?",
+      "url": "https://forums.ea.com/discussions/simcity-buildit-en/tax-is-a-percentage-of-what-simcity-buildit/10363910",
+      "supports": ["daily_collection_claim", "capital_city_scope_claim", "piecewise_formula_report", "conflicting_336710_population_observation"],
+      "confidence": "community_forum_observations_with_internal_conflict"
+    },
+    {
+      "sourceType": "community_reference",
+      "title": "EA Forums - Daily income",
+      "url": "https://forums.ea.com/discussions/simcity-buildit-en/daily-income/10472062",
+      "supports": ["daily_collection", "capital_city_population_and_happiness_scope"],
+      "confidence": "community_answer_by_retired_ea_helper"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+id,displayName,kind,regionId,unlockLevel,productionSeconds,productionQuantity,speedUpSimCash,maxTradeDepotPricePerUnit,status
+metal,Metal,standard_raw_material,capital,1,60,1,1,10,corroborated_community_reference
+wood,Wood,standard_raw_material,capital,2,180,1,2,20,corroborated_community_reference
+plastic,Plastic,standard_raw_material,capital,5,540,1,5,25,corroborated_community_reference
+seeds,Seeds,standard_raw_material,capital,7,1200,1,9,30,corroborated_community_reference
+minerals,Minerals,standard_raw_material,capital,11,1800,1,12,40,corroborated_community_reference
+chemicals,Chemicals,standard_raw_material,capital,13,7200,1,28,60,corroborated_community_reference
+textiles,Textiles,standard_raw_material,capital,15,10800,1,36,90,corroborated_community_reference
+sugar_and_spices,Sugar and Spices,standard_raw_material,capital,17,14400,1,44,110,corroborated_community_reference
+glass,Glass,standard_raw_material,capital,19,18000,1,52,120,corroborated_community_reference
+animal_feed,Animal Feed,standard_raw_material,capital,23,21600,1,60,140,corroborated_community_reference
+electrical_components,Electrical Components,standard_raw_material,capital,29,25200,1,65,160,corroborated_community_reference
+recycled_fabric,Recycled Fabric,regional_raw_material,green_valley,25,360,1,3,30,community_reference_unverified
+crude_oil,Crude Oil,regional_raw_material,cactus_canyon,25,360,1,3,30,community_reference_unverified
+silk,Silk,regional_raw_material,limestone_cliffs,25,360,1,3,30,community_reference_unverified
+coconut,Coconut,regional_raw_material,sunny_isles,25,360,1,3,30,community_reference_unverified
+fish,Fish,regional_raw_material,frosty_fjords,25,360,1,3,30,community_reference_unverified

@@ -1,0 +1,6 @@
+population_min_inclusive,population_max_exclusive,constant,per_resident,formula,provenance_status,source_id
+0,5000,5995,1.68,"(5995 + 1.68 * population) * taxRate",community_reference,tax-wiki-2025
+5000,50000,10665,0.7465,"(10665 + 0.7465 * population) * taxRate",community_reference,tax-wiki-2025
+50000,100000,35740,0.2432,"(35740 + 0.2432 * population) * taxRate",community_reference,tax-wiki-2025
+100000,500000,51000,0.09,"(51000 + 0.09 * population) * taxRate",community_reference,tax-wiki-2025
+500000,,84000,0.024,"(84000 + 0.024 * population) * taxRate",community_reference,tax-wiki-2025

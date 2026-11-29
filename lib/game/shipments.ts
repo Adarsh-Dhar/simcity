@@ -11,6 +11,7 @@ import {
   SHIPMENTS,
   TRADE_REFERENCE_PRICES,
 } from "./config"
+import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import { bumpAchievement } from "./achievements"
 import { addCurrency, bumpObjective, duplicateAction, gainXp, withIdempotencyKey } from "./engine"
 import type { ActionResult, CargoShipment, CitizenDeal, CityState, PlacementError, ShipmentReward, StorableId } from "./types"
@@ -64,8 +65,9 @@ function pickItems(
   baseMaxQty: number,
   levelsPerQty: number,
   maxQtyCap: number,
+  poolOverride?: readonly StorableId[],
 ): ItemQuantities {
-  const pool = itemPool(Math.max(1, Math.floor(level)))
+  const pool = poolOverride ? [...poolOverride] : itemPool(Math.max(1, Math.floor(level)))
   const count = Math.min(randInt(rng, minItems, maxItems), pool.length)
   const maxQty = Math.min(maxQtyCap, baseMaxQty + Math.floor(Math.max(0, level) / levelsPerQty))
   const items: ItemQuantities = {}
@@ -99,20 +101,68 @@ export function generateShipment(accountId: string, level: number, slot: number,
   return { items, reward }
 }
 
+/**
+ * DEVELOPMENT-ONLY simulation fixture for Citizen Deal rewards.
+ * The real reward-generation algorithm is UNKNOWN (data pack
+ * buildit-cityhall-citizendeals-reference-2026-11-29): there is no supported
+ * value × multiplier rule, and depot max prices must NOT be substituted.
+ * This fixture only keeps the deal loop playable until enough in-game
+ * captures (citizen_deal_capture_template.csv) establish a repeatable rule.
+ * Marked `approximation` — never treat its output as measured/verified.
+ */
+export const SIMULATED_DEAL_REWARD_FIXTURE = {
+  provenance: "approximation",
+  /** Fraction of the items' Trade-Depot reference value paid as Simoleons. */
+  fractionOfReferenceValue: 1.0,
+} as const
+
+/** Region currency context for a satellite City (capital deals pay Simoleons). */
+function dealCurrencyFor(city: CityState): { currency: "simoleons" | "regional_simoleons"; regionalCurrencyId: string | null } {
+  const region = OFFICIAL_REGIONS.find((r) => r.id === city.satelliteTheme)
+  return region ? { currency: "regional_simoleons", regionalCurrencyId: region.currency.id } : { currency: "simoleons", regionalCurrencyId: null }
+}
+
 /** The Citizen_Deals offered in generation slot `slot`. Pure. */
-export function generateDeals(accountId: string, level: number, slot: number): CitizenDeal[] {
+export function generateDeals(
+  accountId: string,
+  level: number,
+  slot: number,
+  region?: { currency: "simoleons" | "regional_simoleons"; regionalCurrencyId: string | null; heldItemIds?: readonly StorableId[] },
+): CitizenDeal[] {
+  const pay = region ?? { currency: "simoleons" as const, regionalCurrencyId: null }
+  // single_player_observation (reddit-regional-deals-2023): regional offers
+  // draw only from items held in that region's inventory, and only one offer
+  // is active per region at a time. Low confidence — pending captures.
+  const isRegional = pay.currency === "regional_simoleons"
+  const dealCount = isRegional ? 1 : CITIZEN_DEALS.perSlot
   const deals: CitizenDeal[] = []
-  for (let index = 0; index < CITIZEN_DEALS.perSlot; index++) {
+  for (let index = 0; index < dealCount; index++) {
     const rng = rngFor(`deal|${accountId}|${level}|${slot}|${index}`)
-    const items = pickItems(rng, level, CITIZEN_DEALS.minItems, CITIZEN_DEALS.maxItems, CITIZEN_DEALS.baseMaxQty, CITIZEN_DEALS.levelsPerQty, CITIZEN_DEALS.maxQtyCap)
+    const items = pickItems(rng, level, CITIZEN_DEALS.minItems, CITIZEN_DEALS.maxItems, CITIZEN_DEALS.baseMaxQty, CITIZEN_DEALS.levelsPerQty, CITIZEN_DEALS.maxQtyCap, isRegional ? pay.heldItemIds : undefined)
+    if (isRegional && Object.keys(items).length === 0) break
     const value = referenceValue(items)
+    const offeredAmount = Math.max(1, Math.floor(value * SIMULATED_DEAL_REWARD_FIXTURE.fractionOfReferenceValue))
+    const qty = Object.values(items).reduce((a, b) => a + (b ?? 0), 0)
     deals.push({
       id: `deal-${slot}-${index}`,
       index,
       slot,
       items,
-      reward: { simoleons: Math.max(1, Math.floor(value * CITIZEN_DEALS.rewardMultiplier)), xp: Math.max(1, Math.floor(value * CITIZEN_DEALS.xpPerValue)) },
+      reward: { simoleons: offeredAmount, xp: Math.max(1, Math.floor(value * CITIZEN_DEALS.xpPerValue)) },
       expiresAt: (slot + 1) * CITIZEN_DEALS.slotMs,
+      // Offer-instance fields. Reward algorithm status: unknown — the
+      // SIMULATED_DEAL_REWARD_FIXTURE is a development placeholder
+      // (approximation), not the real generation rule.
+      itemId: Object.keys(items)[0] as StorableId | undefined,
+      quantity: qty,
+      currency: pay.currency,
+      offeredAmount,
+      regionalCurrencyId: pay.regionalCurrencyId,
+      status: "pending",
+      createdAt: slot * CITIZEN_DEALS.slotMs,
+      acceptedAt: null,
+      declinedAt: null,
+      generationProvenance: "test_fixture",
     })
   }
   return deals
@@ -175,7 +225,16 @@ export function refreshShipments(city: CityState, now: number): CityState {
 export function refreshDeals(city: CityState, now: number): CityState {
   const slot = dealSlot(now)
   if (city.citizenDealsSlot === slot && city.citizenDeals) return city
-  return { ...city, citizenDealsSlot: slot, citizenDeals: generateDeals(city.id, city.level, slot) }
+  // community_reference: citizen deals are inactive during an Epic Project.
+  const epicActive = Object.values(city.epicProjects ?? {}).some((p) => p.startedAt != null && p.completedAt == null)
+  if (epicActive) return city
+  const currency = dealCurrencyFor(city)
+  const heldItemIds = (Object.keys(city.inventory) as StorableId[]).filter((id) => (city.inventory[id] ?? 0) > 0)
+  return {
+    ...city,
+    citizenDealsSlot: slot,
+    citizenDeals: generateDeals(city.id, city.level, slot, { ...currency, heldItemIds }),
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -243,23 +302,59 @@ export function completeCitizenDeal(city: CityState, dealId: string, now = Date.
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate) return duplicate
   const stored = city.citizenDeals?.find((d) => d.id === dealId)
-  if (stored && !stored.completed && stored.expiresAt <= now) return fail("expired", "That deal has expired.")
+  if (stored && !stored.completed && stored.status !== "declined" && stored.expiresAt <= now) {
+    return fail("expired", "That deal has expired.")
+  }
   const refreshed = refreshDeals(city, now)
   const deal = refreshed.citizenDeals?.find((d) => d.id === dealId)
   if (!deal) return fail("not_found", "Deal not found.")
-  if (deal.completed) return fail("already_settled", "That deal is already completed.")
-  if (deal.expiresAt <= now) return fail("expired", "That deal has expired.")
+  if (deal.completed || deal.status === "accepted" || deal.status === "declined") {
+    return fail("already_settled", "That deal is already completed.")
+  }
+  if (deal.status === "expired" || deal.expiresAt <= now) return fail("expired", "That deal has expired.")
   const missing = missingOf(refreshed, deal.items)
   if (Object.keys(missing).length > 0) return fail("insufficient_input", "Not enough items for this deal.", missing)
 
   let state = consume(refreshed, deal.items)
-  state = grant(state, deal.reward, "Citizen deal reward", now, idempotencyKey)
+  const regional = deal.currency === "regional_simoleons" && deal.regionalCurrencyId
+  const payout = regional ? { ...deal.reward, simoleons: 0 } : deal.reward
+  state = grant(state, payout, "Citizen deal reward", now, idempotencyKey)
+  if (regional) {
+    const key = deal.regionalCurrencyId!
+    const amount = deal.offeredAmount ?? deal.reward.simoleons
+    state = {
+      ...state,
+      regionalCurrency: { ...(state.regionalCurrency ?? {}), [key]: (state.regionalCurrency?.[key] ?? 0) + amount },
+    }
+  }
   state = {
     ...state,
-    citizenDeals: (state.citizenDeals ?? []).map((d) => (d.id === dealId ? { ...d, completed: true } : d)),
+    citizenDeals: (state.citizenDeals ?? []).map((d) =>
+      d.id === dealId ? { ...d, completed: true, status: "accepted" as const, acceptedAt: now } : d,
+    ),
     citizenDealsCompleted: (state.citizenDealsCompleted ?? 0) + 1,
   }
   state = bumpAchievement(state, "citizen_deals", 1)
   state = bumpObjective(state, "complete_deal", 1)
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
+}
+
+/** Decline a pending Citizen Deal offer. Idempotent; never touches inventory or currency. */
+export function declineCitizenDeal(city: CityState, dealId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  const refreshed = refreshDeals(city, now)
+  const deal = refreshed.citizenDeals?.find((d) => d.id === dealId)
+  if (!deal) return fail("not_found", "Deal not found.")
+  if (deal.status === "declined") return { ok: true, state: city }
+  if (deal.completed || deal.status === "accepted" || deal.status === "expired" || deal.expiresAt <= now) {
+    return fail("invalid_state", "That deal can no longer be declined.")
+  }
+  const state = {
+    ...refreshed,
+    citizenDeals: (refreshed.citizenDeals ?? []).map((d) =>
+      d.id === dealId ? { ...d, status: "declined" as const, declinedAt: now } : d,
+    ),
+  }
   return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }

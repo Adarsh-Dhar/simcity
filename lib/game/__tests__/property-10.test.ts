@@ -51,7 +51,8 @@ describe("Property 10: Factory upgrades apply only to jobs started after the upg
         (type, before, bump, recipeIdx) => {
           const def = FACTORY_RECIPES[type]
           const after = Math.min(2, before + bump)
-          const recipe = def.recipes[recipeIdx]
+          // Regional factories expose a single recipe; wrap the index.
+          const recipe = def.recipes[recipeIdx % def.recipes.length]
           const levelOf = (l: number) => def.upgrades.find((u) => u.level === l)
           let city = cityWithFactory(type, before)
           const first = startFactoryJob(city, "p10-factory", recipe.id, BASE_TIME)

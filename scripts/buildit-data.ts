@@ -174,7 +174,6 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
       void r
     })
   }
-  addEntryProvs(ledger, productionProv, "ITEM_SALE_PRICES", config.ITEM_SALE_PRICES)
   addEntryProvs(ledger, productionProv, "MARKET_REFERENCE_PRICES", config.MARKET_REFERENCE_PRICES)
   addEntryProvs(ledger, productionProv, "TRADE_REFERENCE_PRICES", config.TRADE_REFERENCE_PRICES)
   addEntryProvs(ledger, productionProv, "STORAGE", config.STORAGE)
@@ -188,7 +187,6 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
         itemIds: config.ITEM_IDS,
         factoryRecipes: config.FACTORY_RECIPES,
         itemRecipes: config.ITEM_RECIPES,
-        itemSalePrices: config.ITEM_SALE_PRICES,
         marketReferencePrices: config.MARKET_REFERENCE_PRICES,
         tradeReferencePrices: config.TRADE_REFERENCE_PRICES,
         storage: config.STORAGE,

@@ -254,6 +254,7 @@
     "lib/game/regions.catalogue.test.ts",
     "lib/game/regions.official.test.ts",
     "lib/game/residential-lifecycle.test.ts",
+    "lib/game/residential-unlocks.test.ts",
     "lib/game/satellite.test.ts",
     "lib/game/seasons.test.ts",
     "lib/game/serviceEvents.dispatch-exclusive.property.test.ts",
@@ -264,6 +265,7 @@
     "lib/game/settlement.property.test.ts",
     "lib/game/shipments.test.ts",
     "lib/game/store-currency.property.test.ts",
+    "lib/game/supply.test.ts",
     "lib/game/trade-marketplace.test.ts",
     "lib/game/traffic.test.ts",
     "lib/game/trains-dispatch.property.test.ts",
@@ -353,7 +355,7 @@
     "scripts/test-manifest.test.ts",
     "scripts/validate-buildit-data.test.ts"
   ],
-  "total": 352,
-  "pureCount": 301,
+  "total": 354,
+  "pureCount": 303,
   "dbCount": 51
 }

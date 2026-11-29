@@ -156,5 +156,11 @@ export function claimCargoPlaneReward(city: CityState, planeId: string, now = Da
     state = { ...city, inventory: { ...inventory, [resource]: (inventory[resource] ?? 0) + amount } as unknown as CityState["inventory"] }
   }
   const planes = { ...airport.planes, [planeId]: {} }
-  return { ok: true, state: withIdempotencyKey({ ...state, airport: { ...airport, planes } }, idempotencyKey) }
+  // Count the completed delivery per destination; residential unlocks
+  // (London Town, Tokyo Town) read this counter (Milestone 2).
+  const deliveriesCompleted = {
+    ...(airport.deliveriesCompleted ?? {}),
+    [destination.id]: (airport.deliveriesCompleted?.[destination.id] ?? 0) + 1,
+  }
+  return { ok: true, state: withIdempotencyKey({ ...state, airport: { ...airport, planes, deliveriesCompleted } }, idempotencyKey) }
 }
