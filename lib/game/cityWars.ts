@@ -249,6 +249,8 @@ export interface WarRound {
   readonly clubA: string
   readonly clubB: string
   readonly startsAt: number
+  /** Start of the attack phase: `startsAt + preparationMs`. Scoring runs in [attackStartsAt, endsAt). */
+  readonly attackStartsAt: number
   readonly endsAt: number
   readonly settled: boolean
   readonly clubScores: Readonly<Record<string, number>>
@@ -263,6 +265,7 @@ export function newRound(clubA: string, clubB: string, startsAt: number): WarRou
     clubA,
     clubB,
     startsAt,
+    attackStartsAt: startsAt + CITY_WARS_CONFIG.preparationMs,
     endsAt: startsAt + CITY_WARS_CONFIG.roundDurationMs,
     settled: false,
     clubScores: { [clubA]: 0, [clubB]: 0 },
@@ -271,7 +274,11 @@ export function newRound(clubA: string, clubB: string, startsAt: number): WarRou
   }
 }
 
-export const isRoundActive = (r: WarRound, now: number): boolean => !r.settled && now >= r.startsAt && now < r.endsAt
+/** True while the attack phase runs: the only window in which Actions score. */
+export const isRoundActive = (r: WarRound, now: number): boolean => !r.settled && now >= r.attackStartsAt && now < r.endsAt
+
+/** True during the preparation phase: matched but not yet attackable. */
+export const isRoundPreparing = (r: WarRound, now: number): boolean => !r.settled && now >= r.startsAt && now < r.attackStartsAt
 
 /** Sum of the member scores recorded for a Club. */
 export function sumMemberScores(r: WarRound, clubId: string): number {
@@ -463,15 +470,17 @@ export function applyMonsterStrike(target: CityState, seed: string | number): Co
 }
 
 /** Why a Club may not enter matchmaking (6.5, 6.6). */
-export type MatchmakingRejection = "too_few_members" | "already_in_round"
+export type MatchmakingRejection = "too_few_members" | "already_in_round" | "cooldown"
 
 /** Eligibility gate for a matchmaking request: the member minimum and one active round per Club. */
 export function matchmakingEligibility(
   memberCount: number,
   inActiveRound: boolean,
+  inCooldown = false,
   minMembers: number = CITY_WARS_CONFIG.minMembers,
 ): { ok: true } | { ok: false; reason: MatchmakingRejection } {
   if (inActiveRound) return { ok: false, reason: "already_in_round" }
+  if (inCooldown) return { ok: false, reason: "cooldown" }
   if (memberCount < minMembers) return { ok: false, reason: "too_few_members" }
   return { ok: true }
 }

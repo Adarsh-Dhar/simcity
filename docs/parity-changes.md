@@ -247,3 +247,17 @@ Pass points are stored only on the server: `mayors_pass_progress.points` and `.w
 | Pure mirror | `scalePassPoints`, `scaleWeeklyPassPoints`, `OLD_MAYORS_PASS_THRESHOLDS` in `lib/game/auditMigration.ts`; unit tests in `lib/game/__tests__/auditMigration.test.ts`, SQL check in `lib/server/__tests__/passPointScale.db.test.ts`. |
 
 Failures: the SQL is set-based, so there is no per-row failure path; a row that cannot fit `integer` is clamped to the maximum. No change-log rows are written because the table-level conversion has no per-account audit hook.
+
+## Task 16.1 (2026-11-29): City Wars phases and cool-down
+
+Sources: https://simcity-buildit.fandom.com/wiki/Club_Wars, the EA Answers FAQ and the EA Help Club Wars page (see the "City Wars and Port audit" section of `docs/parity-sources.md`). The sources conflict on the cool-down (12 h on the wiki, 46 h on EA Help); the longer EA Help value is used.
+
+| Change | Previous value | New value | Row id | Reason |
+|---|---|---|---|---|
+| Preparation phase | none; scoring ran for the whole round | `CITY_WARS_CONFIG.preparationMs` 43_200_000 (12 h) before the attack phase | `CITY_WARS_CONFIG.preparationMs` (sourced) | Published 12 h preparation phase. |
+| Attack phase | the whole 24 h round | `CITY_WARS_CONFIG.attackMs` 129_600_000 (36 h); `roundDurationMs` is now 172_800_000 (48 h = 12 h + 36 h) | `CITY_WARS_CONFIG.attackMs`, `CITY_WARS_CONFIG.roundDurationMs` (sourced) | Published 36 h attack phase replaces the invented 24 h round. |
+| Attack window | `starts_at <= now < ends_at` | `attack_starts_at <= now < ends_at`; `city_war_rounds.attack_starts_at` added by `migrations/0130_city_war_phases.sql` (existing rounds keep `attack_starts_at = starts_at`) | `CITY_WARS_CONFIG.roundDurationMs` (sourced) | Scoring, combat actions, monster strikes and the panel countdown are gated on the attack phase. |
+| Post-war cool-down | none; a Club could re-enter matchmaking once its round settled | `CITY_WARS_CONFIG.cooldownMs` 165_600_000 (46 h); `runMatchmaking` eligibility and `joinMatchmaking` reject Clubs whose latest round ended less than 46 h ago | `CITY_WARS_CONFIG.cooldownMs` (sourced) | Published 46 h cool-down (EA Help; the wiki's 12 h conflicts, the longer value is used). |
+| Client view | `CityWarData` had no phase fields | `attackStartsAt` and `phase` ("preparing" \| "attack" \| "ended") are returned by `getCityWar`; the panel hides matchmaking during a live round, polls during preparation and shows the attack-start countdown | — | The panel previously offered "Find a match" during the preparation phase. |
+| Route tests | no API route tests for Epic Projects or Maxis Manor | `app/api/epic-projects/epic-projects.db.test.ts` (18 tests: GET, start, contribute, claim incl. idempotency) and `app/api/maxis-manor/maxis-manor.db.test.ts` (11 tests: GET, build incl. locked, insufficient funds, limit and idempotency) | — | Requirement 19 route coverage; both suites pass against PostgreSQL. |
+| Not applied | unchanged | unchanged | `CITY_WARS_CONFIG.minMembers`, `matchmakingPeriodMs`, `maxMemberDifference`, rewards, monster tuning, `ATTACK_ACTIONS.*`, `DISASTER_CARDS.*` | Published rules need a War Items, energy and arena model the Game does not have; `minMembers` 2 keeps small servers matchable. Rows stay `unsourced`. |

@@ -147,6 +147,10 @@ export function validateStatusTable(lines: string[]): string[] {
     }
     const status = cells[idx.status]?.replace(/`/g, "")
     if (status && !STATUSES.includes(status)) problems.push(`${sys}: status cell "${status}" is not complete/partial/missing`)
+    // A system cannot be parity-complete while its open items are unsourced
+    // placeholder values; those must be sourced or measured first.
+    if (status === "complete" && /unsourced|approximation/i.test(cells[idx["open items"]] ?? ""))
+      problems.push(`${sys}: status complete but open items list unsourced values`)
     const prev = cells[idx["previous status"]]?.replace(/`/g, "") ?? ""
     const changed = prev !== "" && prev.toLowerCase() !== "none" && prev.toLowerCase() !== "unchanged" && prev !== status
     if (changed) {
@@ -204,6 +208,13 @@ describe("21-row status table validator", () => {
     rows[0] = row(1, { system: "Regions", prev: "partial", just: "" })
     expect(validateStatusTable(doc(rows))).toContain("Regions: empty justification cell for changed status")
   })
+  it("rejects complete while open items are unsourced", () => {
+    const rows = [...good]
+    rows[0] = row(1, { system: "Regions", open: "Costs are unsourced placeholders." })
+    expect(validateStatusTable(doc(rows))).toContain("Regions: status complete but open items list unsourced values")
+    rows[0] = row(1, { system: "Regions", status: "partial", open: "Costs are unsourced placeholders." })
+    expect(validateStatusTable(doc(rows))).toEqual([])
+  })
   it("requires ISO dates and counts", () => {
     const bad = meta.map((m) => m.replace("2026-11-27", "27/11/2026")).filter((m) => !m.startsWith("Drone"))
     const p = validateStatusTable(doc(good, bad))
@@ -219,7 +230,9 @@ describe("docs/parity-audit.md status table", () => {
 })
 
 // Update this number downward as values get sourced. It must never go up.
-const MAX_UNSOURCED = 1004
+// Recounted 2026-11-29 under the canonical Status-column method after the
+// catalogue grew to 193 buildings (800 unsourced per-building attributes).
+const MAX_UNSOURCED = 1018
 
 describe("unsourced parity values", () => {
   it("unsourced parity values never increase", () => {

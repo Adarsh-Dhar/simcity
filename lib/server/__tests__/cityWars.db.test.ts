@@ -89,15 +89,16 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
     expect(pair.rows.map((r) => r.club_id).sort()).toEqual([lone.id, partner.id].sort())
   })
 
-  it("scores only while active and keeps Club score equal to the member sum (30.3, 30.4, 30.10)", async () => {
+  it("scores only while the attack phase runs and keeps Club score equal to the member sum (30.3, 30.4, 30.10)", async () => {
     const a = await makeClub(2)
     const b = await makeClub(2)
     const [round] = await runMatchmaking(NOW)
-    await score(a.members[0], "graffiti", NOW + 1000)
-    await score(a.members[1], "wrecking_crew", NOW + 2000)
-    await score(a.members[0], "collectTaxes", NOW + 2000) // not qualifying
-    await score(b.members[0], "wrecking_crew", NOW + 3000)
-    await score(a.members[0], "graffiti", NOW - 1000) // before start
+    const attack = NOW + CITY_WARS_CONFIG.preparationMs
+    await score(a.members[0], "graffiti", attack + 1000)
+    await score(a.members[1], "wrecking_crew", attack + 2000)
+    await score(a.members[0], "collectTaxes", attack + 2000) // not qualifying
+    await score(b.members[0], "wrecking_crew", attack + 3000)
+    await score(a.members[0], "graffiti", NOW + 1000) // preparation phase: no scoring
     await score(b.members[1], "graffiti", NOW + CITY_WARS_CONFIG.roundDurationMs) // at end
     const clubs = await query<{ club_id: string; score: number; sum: number }>(
       `SELECT rc.club_id, rc.score, coalesce((SELECT sum(points) FROM city_war_scores s WHERE s.round_id = rc.round_id AND s.club_id = rc.club_id), 0)::int AS sum
@@ -113,14 +114,19 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
     const a = await makeClub(2)
     const b = await makeClub(2)
     const [round] = await runMatchmaking(NOW)
-    await score(a.members[0], "wrecking_crew", NOW + 1000)
-    await score(b.members[0], "graffiti", NOW + 1000)
+    const attack = NOW + CITY_WARS_CONFIG.preparationMs
+    await score(a.members[0], "wrecking_crew", attack + 1000)
+    await score(b.members[0], "graffiti", attack + 1000)
     const end = NOW + CITY_WARS_CONFIG.roundDurationMs
+    expect(await getCityWar(a.members[0], attack + 5000)).toMatchObject({
+      ok: true,
+      war: { active: true, phase: "attack", settled: false, ownScore: 40, result: null },
+    })
     expect(await getCityWar(a.members[0], NOW + 5000)).toMatchObject({
       ok: true,
-      war: { active: true, settled: false, ownScore: 40, result: null },
+      war: { active: false, phase: "preparing" },
     })
-    const liveView = await getCityWar(a.members[0], NOW + 5000)
+    const liveView = await getCityWar(a.members[0], attack + 5000)
     expect(liveView.ok && liveView.war?.rivals.map((r) => r.accountId).sort()).toEqual([...b.members].sort())
     expect(liveView.ok && liveView.war?.members.every((m) => m.clubId === a.id)).toBe(true)
     expect(await settleDueRounds(end - 1)).toBe(0)
@@ -144,7 +150,9 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
     const view = await getCityWar(a.members[0], end + 61_000)
     expect(view).toMatchObject({ ok: true, war: { settled: true, ownScore: 40 } })
     await query("INSERT INTO city_war_pool (club_id) VALUES ($1), ($2)", [a.id, b.id])
-    const next = await runMatchmaking(end + 16 * 60_000)
+    // The 46 h cool-down after a war must pass before the Clubs can match again.
+    expect(await runMatchmaking(end + CITY_WARS_CONFIG.cooldownMs - 60_000)).toEqual([])
+    const next = await runMatchmaking(end + CITY_WARS_CONFIG.cooldownMs + 60_000)
     expect(next).toHaveLength(1)
   })
 
@@ -152,8 +160,9 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
     const a = await makeClub(2)
     const b = await makeClub(2)
     await runMatchmaking(NOW)
-    await score(a.members[0], "graffiti", NOW + 1)
-    await score(b.members[0], "graffiti", NOW + 1)
+    const attack = NOW + CITY_WARS_CONFIG.preparationMs
+    await score(a.members[0], "graffiti", attack + 1)
+    await score(b.members[0], "graffiti", attack + 1)
     const end = NOW + CITY_WARS_CONFIG.roundDurationMs
     await settleDueRounds(end)
     await processDueRewards(end)
@@ -166,7 +175,7 @@ describe.skipIf(!databaseUrl)("City_Wars (database)", () => {
     const b = await makeClub(2, false)
     await runMatchmaking(NOW)
     // Scoring needs no City.
-    await score(a.members[0], "graffiti", NOW + 1)
+    await score(a.members[0], "graffiti", NOW + CITY_WARS_CONFIG.preparationMs + 1)
     const end = NOW + CITY_WARS_CONFIG.roundDurationMs
     await settleDueRounds(end)
     const step = CITY_WARS_CONFIG.retryIntervalMs

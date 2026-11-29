@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures"
-import { touchGesture, waitForGame } from "./layout-helpers"
+import { openScreen, touchGesture, waitForGame } from "./layout-helpers"
 
 // Req 24.8: touch gestures at 390x844. The scene exposes no camera state in the DOM, so camera values
 // are asserted through `window.__simcityCamera` when the app provides it; without it the spec still
@@ -15,10 +15,13 @@ test("pan, pinch beyond limits, pan beyond bounds and double-tap keep the camera
   const errors: string[] = []
   page.on("pageerror", (e) => errors.push(e.message))
   await waitForGame(page)
+  await openScreen(page, "My City")
 
   const canvas = page.locator("canvas").first()
+  await canvas.waitFor({ state: "visible" })
   test.skip((await canvas.count()) === 0, "city canvas not rendered on this screen")
   const box = (await canvas.boundingBox())!
+  test.skip(!box, "city canvas has no layout box on this screen")
   const cx = box.x + box.width / 2
   const cy = box.y + box.height / 2
   const line = (from: [number, number], to: [number, number], n = 6) =>

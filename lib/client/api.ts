@@ -386,7 +386,11 @@ export interface ClubMessageData {
 export interface CityWarData {
   id: string
   startsAt: number
+  /** Start of the attack phase; the preparation phase is [startsAt, attackStartsAt). */
+  attackStartsAt: number
   endsAt: number
+  /** "preparing" | "attack" | "ended" for an unsettled round. */
+  phase: "preparing" | "attack" | "ended"
   active: boolean
   settled: boolean
   result: "win" | "tie" | null

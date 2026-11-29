@@ -91,6 +91,8 @@ describe("cityWarStatus", () => {
   const base = { active: false, settled: true, result: "win" as const, winnerClubId: "a", ownClubId: "a" }
   it("describes each state", () => {
     expect(cityWarStatus({ ...base, active: true, settled: false })).toBe("In progress")
+    expect(cityWarStatus({ ...base, settled: false, phase: "preparing" })).toBe("Preparing")
+    expect(cityWarStatus({ ...base, settled: false, phase: "attack" })).toBe("In progress")
     expect(cityWarStatus({ ...base, settled: false })).toBe("Awaiting results")
     expect(cityWarStatus(base)).toBe("Your Club won")
     expect(cityWarStatus({ ...base, winnerClubId: "b" })).toBe("Your Club lost")

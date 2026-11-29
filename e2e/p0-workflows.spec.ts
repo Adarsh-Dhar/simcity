@@ -204,8 +204,9 @@ test.describe("Friends and Visit_Mode (Req 24.3, 24.4)", () => {
 })
 
 test.describe("City Wars (Req 24.5)", () => {
-  // Matchmaking runs once per 15-minute window and a round lasts 24 hours, so the test clears the
-  // window marker and moves the round end into the past through the disposable database.
+  // Matchmaking runs once per 15-minute window and a round lasts 48 hours (12 h preparation, then
+  // 36 h attack), so the test clears the window marker, moves the attack phase into the past and
+  // the round end into the past through the disposable database.
   test.skip(needsDb, NEEDS_DB)
 
   test("match, attack, Disaster_Card and settlement", async ({ accounts, browser, baseURL }) => {
@@ -230,6 +231,11 @@ test.describe("City Wars (Req 24.5)", () => {
       type War = { war: { id: string; ownScore: number; settled: boolean; rewards: { status: string }[] } | null }
       const matched = await api<War>(a, "GET", "/api/city-wars")
       expect(matched.body.war).not.toBeNull()
+      // The round starts in the 12 h preparation phase; move the attack phase into the past so
+      // Attack_Actions and Disaster_Cards are accepted.
+      await withE2eDb((q) =>
+        q("UPDATE city_war_rounds SET attack_starts_at = now() - interval '1 minute' WHERE id = $1", [matched.body.war!.id]),
+      )
 
       await openScreen(a.page, "Clubs")
       await expect(a.page.getByText(`WarB ${tag}`).first()).toBeVisible()

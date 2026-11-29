@@ -66,7 +66,7 @@ describe.skipIf(!databaseUrl)("City_Wars matchmaking properties (database)", () 
         const club = await makeClub(size)
         if (busy) {
           const r = await query<{ id: string }>(
-            "INSERT INTO city_war_rounds (starts_at, ends_at) VALUES (now(), now() + interval '1 day') RETURNING id",
+            "INSERT INTO city_war_rounds (starts_at, attack_starts_at, ends_at) VALUES (now(), now(), now() + interval '1 day') RETURNING id",
           )
           await query("INSERT INTO city_war_round_clubs (round_id, club_id, club_name) VALUES ($1, $2, 'x')", [
             r.rows[0].id,

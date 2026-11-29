@@ -70,8 +70,8 @@ export default function CityWarsPanel() {
     return () => clearInterval(t)
   }, [])
 
-  // Poll while a round is active or while searching for a match.
-  const polling = war?.active === true || searching
+  // Poll while a round is live (preparation or attack) or while searching for a match.
+  const polling = war?.active === true || war?.phase === "preparing" || searching
   useEffect(() => {
     if (!polling) return
     const t = setInterval(() => void load(), CITY_WAR_REFRESH_MS)
@@ -143,8 +143,8 @@ export default function CityWarsPanel() {
       {message && <p role="status">{message}</p>}
       {war === undefined && !message && <p className="mn-muted">Loading…</p>}
 
-      {/* Matchmaking (Req 6.2, 6.3) */}
-      {war !== undefined && !active && (
+      {/* Matchmaking (Req 6.2, 6.3); hidden while a round is live */}
+      {war !== undefined && war?.phase !== "preparing" && war?.phase !== "attack" && (
         <div className="mn-row">
           {searching ? (
             <>
@@ -171,7 +171,8 @@ export default function CityWarsPanel() {
           <p className="mn-muted">
             Starts {new Date(war.startsAt).toLocaleString()}
             {serverNow < war.startsAt && <> · begins in {formatCountdown(war.startsAt - serverNow)}</>}
-            {active && serverNow >= war.startsAt && <> · ends in {formatCountdown(war.endsAt - serverNow)}</>}
+            {war.phase === "preparing" && <> · attack begins in {formatCountdown(war.attackStartsAt - serverNow)}</>}
+            {war.phase === "attack" && <> · ends in {formatCountdown(war.endsAt - serverNow)}</>}
           </p>
           <div className="mn-row">
             <span>{own?.name ?? "Your Club"}</span>

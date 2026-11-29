@@ -46,7 +46,7 @@ describe("Feature: buildit-parity-completion, Property 16: Only combat actions s
 
   it("non-combat actions leave the round unchanged; combat actions add exactly their points", () => {
     fc.assert(
-      fc.property(fc.string({ minLength: 1 }), fc.constantFrom(...combatIds), fc.integer({ min: 0, max: 1000 }), (kind, combat, offset) => {
+      fc.property(fc.string({ minLength: 1 }), fc.constantFrom(...combatIds), fc.integer({ min: CITY_WARS_CONFIG.preparationMs, max: CITY_WARS_CONFIG.roundDurationMs - 1 }), (kind, combat, offset) => {
         const r = newRound("A", "B", T0)
         const now = T0 + offset
         if (!combatIds.includes(kind)) expect(applyAction(r, "p1", "A", kind, now)).toBe(r)

@@ -64,7 +64,7 @@ describe.skipIf(!databaseUrl)("Property 27: City_Wars rewards are granted at mos
           const b = await club(regionId, pointsB.length)
           const round = (
             await query<{ id: string }>(
-              `INSERT INTO city_war_rounds (starts_at, ends_at) VALUES (to_timestamp($1::float8 / 1000.0), to_timestamp($2::float8 / 1000.0)) RETURNING id`,
+              `INSERT INTO city_war_rounds (starts_at, attack_starts_at, ends_at) VALUES (to_timestamp($1::float8 / 1000.0), to_timestamp($1::float8 / 1000.0), to_timestamp($2::float8 / 1000.0)) RETURNING id`,
               [T0, END],
             )
           ).rows[0].id

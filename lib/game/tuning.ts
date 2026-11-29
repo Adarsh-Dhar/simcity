@@ -113,7 +113,13 @@ export const MAYORS_PASS = {
 export const CITY_WARS_CONFIG = {
   /** Matched Clubs' member counts differ by at most this many (30.1). */
   maxMemberDifference: 5,
-  roundDurationMs: 24 * 3_600_000,
+  /** Sourced Club Wars phases: a 12 h preparation phase, then a 36 h attack phase (EA Answers FAQ, Club Wars wiki). */
+  preparationMs: 12 * 3_600_000,
+  attackMs: 36 * 3_600_000,
+  /** After a war ends a Club waits this long before it can enter another (EA Help cool-down). */
+  cooldownMs: 46 * 3_600_000,
+  /** Round span = preparation + attack; scoring and combat run only during the attack phase. */
+  roundDurationMs: 48 * 3_600_000,
   /** Matchmaking runs once per window of this length (Server_Time aligned); at most 15 minutes (6.4). */
   matchmakingPeriodMs: 900_000,
   /** Fewest members a Club needs to enter matchmaking (6.5). */

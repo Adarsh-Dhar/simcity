@@ -40,44 +40,49 @@ describe("matchClubs (30.1, 30.2)", () => {
 })
 
 describe("scoring (30.3, 30.4, 30.10)", () => {
-  it("adds points to member and Club only while active", () => {
+  it("adds points to member and Club only while the attack phase runs", () => {
+    const A0 = T0 + CITY_WARS_CONFIG.preparationMs // attack phase start
     let r = newRound("A", "B", T0)
-    r = applyAction(r, "p1", "A", "graffiti", T0)
-    r = applyAction(r, "p2", "A", "wrecking_crew", T0 + 1)
-    r = applyAction(r, "p3", "B", "wrecking_crew", T0 + 2)
+    r = applyAction(r, "p1", "A", "graffiti", A0)
+    r = applyAction(r, "p2", "A", "wrecking_crew", A0 + 1)
+    r = applyAction(r, "p3", "B", "wrecking_crew", A0 + 2)
     expect(r.clubScores).toEqual({ A: 50, B: 40 })
     // Building, upgrade and production Actions score 0 (7.3)
     for (const k of ["placeBuilding", "upgradeBuilding", "expandPlot", "startProductionJob", "collectBuildingOutput"]) {
-      expect(applyAction(r, "p1", "A", k, T0 + 5)).toBe(r)
+      expect(applyAction(r, "p1", "A", k, A0 + 5)).toBe(r)
     }
     const before = r
-    expect(applyAction(r, "p1", "A", "graffiti", T0 - 1)).toBe(before)
+    expect(applyAction(r, "p1", "A", "graffiti", T0 + 1)).toBe(before) // preparation phase
+    expect(applyAction(r, "p1", "A", "graffiti", A0 - 1)).toBe(before)
     expect(applyAction(r, "p1", "A", "graffiti", r.endsAt)).toBe(before)
-    expect(applyAction(r, "p1", "A", "collectTaxes", T0 + 5)).toBe(before)
-    expect(applyAction(r, "p1", "Z", "graffiti", T0 + 5)).toBe(before)
+    expect(applyAction(r, "p1", "A", "collectTaxes", A0 + 5)).toBe(before)
+    expect(applyAction(r, "p1", "Z", "graffiti", A0 + 5)).toBe(before)
     expect(sumMemberScores(r, "A")).toBe(r.clubScores.A)
   })
 })
 
 describe("outcome and rewards (30.5-30.9)", () => {
   it("names the higher Club winner and rewards members with a score above zero", () => {
+    const A0 = T0 + CITY_WARS_CONFIG.preparationMs
     let r = newRound("A", "B", T0)
-    r = applyAction(r, "p1", "A", "wrecking_crew", T0)
-    r = applyAction(r, "p2", "B", "graffiti", T0)
+    r = applyAction(r, "p1", "A", "wrecking_crew", A0)
+    r = applyAction(r, "p2", "B", "graffiti", A0)
     expect(decideOutcome(r)).toEqual({ kind: "win", winner: "A", loser: "B" })
     const plan = planRewards(r)
     expect(plan.map((g) => `${g.type}:${g.accountId}`)).toEqual(["participation:p1", "winner:p1", "participation:p2"])
   })
   it("grants only participation on a tie", () => {
+    const A0 = T0 + CITY_WARS_CONFIG.preparationMs
     let r = newRound("A", "B", T0)
-    r = applyAction(r, "p1", "A", "graffiti", T0)
-    r = applyAction(r, "p2", "B", "graffiti", T0)
+    r = applyAction(r, "p1", "A", "graffiti", A0)
+    r = applyAction(r, "p2", "B", "graffiti", A0)
     expect(decideOutcome(r).kind).toBe("tie")
     expect(planRewards(r).every((g) => g.type === "participation")).toBe(true)
   })
   it("round-end processing is idempotent and waits for the end time", () => {
+    const A0 = T0 + CITY_WARS_CONFIG.preparationMs
     let r = newRound("A", "B", T0)
-    r = applyAction(r, "p1", "A", "graffiti", T0)
+    r = applyAction(r, "p1", "A", "graffiti", A0)
     expect(processRoundEnd(r, r.endsAt - 1).grants).toEqual([])
     const first = processRoundEnd(r, r.endsAt)
     expect(first.grants).toHaveLength(2)

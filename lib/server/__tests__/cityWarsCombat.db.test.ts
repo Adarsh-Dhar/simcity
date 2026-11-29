@@ -70,7 +70,7 @@ describe.skipIf(!databaseUrl)("City Wars combat (database properties)", () => {
   /** Inserts a round between two Clubs; `offset` shifts its window relative to NOW. */
   async function round(a: string, b: string, startOffset = -HOUR, endOffset = HOUR): Promise<string> {
     const r = await query<{ id: string }>(
-      "INSERT INTO city_war_rounds (starts_at, ends_at) VALUES (to_timestamp($1::float8 / 1000.0), to_timestamp($2::float8 / 1000.0)) RETURNING id",
+      "INSERT INTO city_war_rounds (starts_at, attack_starts_at, ends_at) VALUES (to_timestamp($1::float8 / 1000.0), to_timestamp($1::float8 / 1000.0), to_timestamp($2::float8 / 1000.0)) RETURNING id",
       [NOW + startOffset, NOW + endOffset],
     )
     for (const c of [a, b]) {

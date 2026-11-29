@@ -53,7 +53,8 @@ describe("tuning defaults", () => {
   })
   it("keeps City Wars values", () => {
     expect(CITY_WARS_CONFIG).toEqual({
-      maxMemberDifference: 5, roundDurationMs: 86_400_000, matchmakingPeriodMs: 900_000, minMembers: 2,
+      maxMemberDifference: 5, preparationMs: 43_200_000, attackMs: 129_600_000, cooldownMs: 165_600_000,
+      roundDurationMs: 172_800_000, matchmakingPeriodMs: 900_000, minMembers: 2,
       participationReward: 200, winnerReward: 500, maxRetries: 3, retryIntervalMs: 10_000,
       defenceReductionPercent: 50, repairCostPerDamagePoint: 10, maxBuildingDamage: 100,
       monsterHealth: 1_000, monsterAttackIntervalMs: 600_000, monsterMaxStrikesPerSweep: 3,

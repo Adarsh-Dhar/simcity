@@ -3,6 +3,8 @@
     "app/api/airport/airport.db.test.ts",
     "app/api/auth/auth.db.test.ts",
     "app/api/contest/contest.db.test.ts",
+    "app/api/epic-projects/epic-projects.db.test.ts",
+    "app/api/maxis-manor/maxis-manor.db.test.ts",
     "components/building-models.test.ts",
     "components/camera-controller.test.ts",
     "components/camera-gesture.test.ts",
@@ -235,6 +237,7 @@
     "lib/game/omegaMigration.test.ts",
     "lib/game/omegaServices.test.ts",
     "lib/game/parity-audit.test.ts",
+    "lib/game/parity-counts.test.ts",
     "lib/game/parity-sources-shape.test.ts",
     "lib/game/parity-sources.test.ts",
     "lib/game/pass-boost.property.test.ts",
@@ -351,7 +354,7 @@
     "scripts/asset-ledger.test.ts",
     "scripts/test-manifest.test.ts"
   ],
-  "total": 350,
-  "pureCount": 301,
-  "dbCount": 49
+  "total": 353,
+  "pureCount": 302,
+  "dbCount": 51
 }

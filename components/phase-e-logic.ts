@@ -158,8 +158,9 @@ export function mergeChatMessages<T extends ChatMessageLike>(existing: readonly 
 
 // --- City_Wars (Req 30.3) ---
 
-export function cityWarStatus(war: { active: boolean; settled: boolean; result: "win" | "tie" | null; winnerClubId: string | null; ownClubId: string }): string {
-  if (war.active) return "In progress"
+export function cityWarStatus(war: { active: boolean; settled: boolean; phase?: string; result: "win" | "tie" | null; winnerClubId: string | null; ownClubId: string }): string {
+  if (war.phase === "preparing") return "Preparing"
+  if (war.active || war.phase === "attack") return "In progress"
   if (!war.settled) return "Awaiting results"
   if (war.result === "tie") return "Tie"
   return war.winnerClubId === war.ownClubId ? "Your Club won" : "Your Club lost"

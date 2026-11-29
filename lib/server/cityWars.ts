@@ -75,22 +75,30 @@ export async function runMatchmaking(now: number = Date.now()): Promise<string[]
       [windowStart],
     )
     if (run.rows.length === 0) return []
+    // A Club inside the post-war cool-down (its latest round ended less than
+    // `cooldownMs` ago) is not eligible for another match.
+    const cooldownCutoff = now - CITY_WARS_CONFIG.cooldownMs
     const eligible = await client.query<{ id: string; name: string; n: number }>(
       `SELECT c.id, c.name, count(m.account_id)::int AS n
          FROM clubs c JOIN club_members m ON m.club_id = c.id
         WHERE EXISTS (SELECT 1 FROM city_war_pool p WHERE p.club_id = c.id)
           AND NOT EXISTS (SELECT 1 FROM city_war_round_clubs rc WHERE rc.club_id = c.id AND rc.active)
+          AND NOT EXISTS (
+            SELECT 1 FROM city_war_round_clubs rc2
+              JOIN city_war_rounds r2 ON r2.id = rc2.round_id
+             WHERE rc2.club_id = c.id AND r2.ends_at > ${ts("$1")}
+          )
         GROUP BY c.id, c.name
-       HAVING count(m.account_id) >= $1`,
-      [CITY_WARS_CONFIG.minMembers],
+       HAVING count(m.account_id) >= $2`,
+      [cooldownCutoff, CITY_WARS_CONFIG.minMembers],
     )
     const names = new Map(eligible.rows.map((r) => [r.id, r.name]))
     const { pairs } = matchClubs(eligible.rows.map((r) => ({ id: r.id, memberCount: r.n })))
     const ids: string[] = []
     for (const [a, b] of pairs) {
       const r = await client.query<{ id: string }>(
-        `INSERT INTO city_war_rounds (starts_at, ends_at) VALUES (${ts("$1")}, ${ts("$2")}) RETURNING id`,
-        [now, now + CITY_WARS_CONFIG.roundDurationMs],
+        `INSERT INTO city_war_rounds (starts_at, attack_starts_at, ends_at) VALUES (${ts("$1")}, ${ts("$2")}, ${ts("$3")}) RETURNING id`,
+        [now, now + CITY_WARS_CONFIG.preparationMs, now + CITY_WARS_CONFIG.roundDurationMs],
       )
       const id = r.rows[0].id
       for (const club of [a, b]) {
@@ -133,15 +141,23 @@ export async function joinMatchmaking(accountId: string): Promise<{ ok: true } |
     const club = await managedClub(client, accountId)
     if (!club.ok) return club
     const active = await client.query("SELECT 1 FROM city_war_round_clubs WHERE club_id = $1 AND active", [club.clubId])
-    const gate = matchmakingEligibility(club.members, active.rows.length > 0)
+    const cooldown = await client.query(
+      `SELECT 1 FROM city_war_round_clubs rc
+         JOIN city_war_rounds r ON r.id = rc.round_id
+        WHERE rc.club_id = $1 AND r.ends_at > ${ts("$2")} LIMIT 1`,
+      [club.clubId, Date.now() - CITY_WARS_CONFIG.cooldownMs],
+    )
+    const gate = matchmakingEligibility(club.members, active.rows.length > 0, cooldown.rows.length > 0)
     if (!gate.ok) {
       return gate.reason === "already_in_round"
         ? { ok: false as const, error: ERROR_CODES.alreadyExists, fields: { club: "already_in_round" } }
-        : {
-            ok: false as const,
-            error: ERROR_CODES.invalidRequest,
-            fields: { members: `min_${CITY_WARS_CONFIG.minMembers}` },
-          }
+        : gate.reason === "cooldown"
+          ? { ok: false as const, error: ERROR_CODES.invalidRequest, fields: { club: "cooldown" } }
+          : {
+              ok: false as const,
+              error: ERROR_CODES.invalidRequest,
+              fields: { members: `min_${CITY_WARS_CONFIG.minMembers}` },
+            }
     }
     await client.query("INSERT INTO city_war_pool (club_id) VALUES ($1) ON CONFLICT DO NOTHING", [club.clubId])
     return { ok: true as const }
@@ -184,7 +200,7 @@ export async function recordCityWarAction(db: Db, accountId: string, actionKind:
        FROM club_members m
        JOIN city_war_round_clubs rc ON rc.club_id = m.club_id AND rc.active
        JOIN city_war_rounds r ON r.id = rc.round_id
-      WHERE m.account_id = $1 AND r.starts_at <= ${ts("$2")} AND r.ends_at > ${ts("$2")}`,
+      WHERE m.account_id = $1 AND r.attack_starts_at <= ${ts("$2")} AND r.ends_at > ${ts("$2")}`,
     [accountId, now],
   )
   const row = found.rows[0]
@@ -374,7 +390,11 @@ export interface CityWarClubView {
 export interface CityWarView {
   id: string
   startsAt: number
+  /** Start of the attack phase (preparation is [startsAt, attackStartsAt)). */
+  attackStartsAt: number
   endsAt: number
+  /** "preparing" | "attack" | "ended" for an unsettled round. */
+  phase: "preparing" | "attack" | "ended"
   active: boolean
   settled: boolean
   /** "win" or "tie" once settled. */
@@ -402,8 +422,8 @@ export async function getCityWar(accountId: string, now: number = Date.now()): P
   const own = await query<{ club_id: string }>("SELECT club_id FROM club_members WHERE account_id = $1", [accountId])
   const clubId = own.rows[0]?.club_id
   if (!clubId) return { ok: false, error: ERROR_CODES.notFound, fields: { club: "no_club" } }
-  const r = await query<{ id: string; starts_ms: string; ends_ms: string; settled: boolean; winner_club_id: string | null; is_tie: boolean }>(
-    `SELECT r.id, ${ms("r.starts_at", "starts_ms")}, ${ms("r.ends_at", "ends_ms")}, (r.settled_at IS NOT NULL) AS settled,
+  const r = await query<{ id: string; starts_ms: string; attack_ms: string; ends_ms: string; settled: boolean; winner_club_id: string | null; is_tie: boolean }>(
+    `SELECT r.id, ${ms("r.starts_at", "starts_ms")}, ${ms("r.attack_starts_at", "attack_ms")}, ${ms("r.ends_at", "ends_ms")}, (r.settled_at IS NOT NULL) AS settled,
             r.winner_club_id, r.is_tie
        FROM city_war_rounds r JOIN city_war_round_clubs rc ON rc.round_id = r.id
       WHERE rc.club_id = $1
@@ -435,15 +455,19 @@ export async function getCityWar(accountId: string, now: number = Date.now()): P
   )
   const monster = await readMonster({ query }, round.id)
   const startsAt = Number(round.starts_ms)
+  const attackStartsAt = Number(round.attack_ms)
   const endsAt = Number(round.ends_ms)
+  const phase = round.settled || now >= endsAt ? "ended" : now >= attackStartsAt ? "attack" : "preparing"
   return {
     ok: true,
     serverTime: now,
     war: {
       id: round.id,
       startsAt,
+      attackStartsAt,
       endsAt,
-      active: !round.settled && now >= startsAt && now < endsAt,
+      phase,
+      active: !round.settled && now >= attackStartsAt && now < endsAt,
       settled: round.settled,
       result: !round.settled ? null : round.is_tie ? "tie" : "win",
       winnerClubId: round.winner_club_id,
@@ -583,7 +607,7 @@ async function lockActiveRound(
        FROM club_members m
        JOIN city_war_round_clubs rc ON rc.club_id = m.club_id AND rc.active
        JOIN city_war_rounds r ON r.id = rc.round_id
-      WHERE m.account_id = $1 AND r.settled_at IS NULL AND r.starts_at <= ${ts("$2")} AND r.ends_at > ${ts("$2")}`,
+      WHERE m.account_id = $1 AND r.settled_at IS NULL AND r.attack_starts_at <= ${ts("$2")} AND r.ends_at > ${ts("$2")}`,
     [accountId, now],
   )
   const row = found.rows[0]
@@ -910,7 +934,7 @@ export async function processMonsterStrikes(now: number = Date.now()): Promise<n
   const due = await query<{ round_id: string; last_ms: string }>(
     `SELECT m.round_id, ${ms("m.last_attack_at", "last_ms")}
        FROM city_war_monster m JOIN city_war_rounds r ON r.id = m.round_id
-      WHERE m.status = 'alive' AND r.settled_at IS NULL AND r.ends_at > ${ts("$1")}
+      WHERE m.status = 'alive' AND r.settled_at IS NULL AND r.attack_starts_at <= ${ts("$1")} AND r.ends_at > ${ts("$1")}
         AND m.last_attack_at <= ${ts("$2")}
       ORDER BY m.round_id`,
     [now, now - interval],
