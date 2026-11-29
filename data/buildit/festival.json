@@ -1,0 +1,189 @@
+{
+  "$provenance": {
+    "FESTIVAL_SEASON": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_UPGRADES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "festivalSeason": {
+    "startUtc": 1795478400000,
+    "endUtc": 1797292800000
+  },
+  "festivalCountdownRefreshMs": 1000,
+  "festivalTokenExpiry": {
+    "keepFraction": 0
+  },
+  "serenityShoreId": "serenity_shore",
+  "smallCanalId": "small_canal",
+  "renamedBuildings": [
+    {
+      "oldId": "lantern_pier",
+      "oldName": "Lantern Pier",
+      "newId": "serenity_shore",
+      "newName": "Serenity Shore"
+    },
+    {
+      "oldId": "glimmer_canal",
+      "oldName": "Glimmer Canal",
+      "newId": "small_canal",
+      "newName": "Small Canal"
+    }
+  ],
+  "festivalMaxLevel": 3,
+  "festivalUpgrades": {
+    "serenity_shore": [
+      {
+        "toLevel": 2,
+        "tokens": 30,
+        "materials": {
+          "planks": 20,
+          "stone": 20
+        },
+        "appearance": "shore_lanterns"
+      },
+      {
+        "toLevel": 3,
+        "tokens": 60,
+        "materials": {
+          "planks": 40,
+          "bricks": 30
+        },
+        "appearance": "shore_floating_lanterns"
+      }
+    ],
+    "small_canal": [
+      {
+        "toLevel": 2,
+        "tokens": 20,
+        "materials": {
+          "stone": 15
+        },
+        "appearance": "canal_lit_banks"
+      },
+      {
+        "toLevel": 3,
+        "tokens": 40,
+        "materials": {
+          "stone": 30,
+          "bricks": 15
+        },
+        "appearance": "canal_glow_bridge"
+      }
+    ]
+  },
+  "festivalBaseAppearance": {
+    "serenity_shore": "shore_plain",
+    "small_canal": "canal_plain"
+  },
+  "festivalRewardTiers": [
+    {
+      "tier": 1,
+      "threshold": 25,
+      "reward": {
+        "simoleons": 2000
+      }
+    },
+    {
+      "tier": 2,
+      "threshold": 75,
+      "reward": {
+        "simoleons": 5000
+      }
+    },
+    {
+      "tier": 3,
+      "threshold": 150,
+      "reward": {
+        "cityCash": 10
+      }
+    },
+    {
+      "tier": 4,
+      "threshold": 300,
+      "reward": {
+        "cityCash": 25
+      }
+    }
+  ],
+  "seasonalBuildings": [
+    {
+      "id": "serenity_shore",
+      "name": "Serenity Shore",
+      "category": "park",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 4000,
+        "planks": 30
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 10,
+      "seasonal": true
+    },
+    {
+      "id": "small_canal",
+      "name": "Small Canal",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 500,
+        "stone": 10
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 10,
+      "seasonal": true
+    },
+    {
+      "id": "lantern_garden",
+      "name": "Lantern Garden",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 10,
+      "seasonal": true
+    },
+    {
+      "id": "aurora_pavilion",
+      "name": "Aurora Pavilion",
+      "category": "park",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 1500,
+      "unlockLevel": 12,
+      "seasonal": true
+    },
+    {
+      "id": "beacon_arch",
+      "name": "Beacon Arch",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2500
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 11,
+      "seasonal": true
+    }
+  ]
+}

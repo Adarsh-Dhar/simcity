@@ -1,0 +1,3461 @@
+{
+  "$provenance": {
+    "MAYORS_PASS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Mayor%E2%80%99s_Pass_Season_56:_Vibrant_Chicago"
+    },
+    "MAYORS_PASS_REWARDS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SEASON_CALENDAR": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PASS_WEEKLY_POINT_CAP": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "mayorsPass": {
+    "tiers": 48,
+    "price": {
+      "premium": 100,
+      "premium_plus": 250
+    },
+    "premiumPlusStorageBoost": {
+      "amount": 40,
+      "durationMs": 604800000
+    }
+  },
+  "passTracks": [
+    "free",
+    "premium",
+    "premium_plus"
+  ],
+  "passThresholds": [
+    5000,
+    13920,
+    22840,
+    31760,
+    40680,
+    49600,
+    58520,
+    67440,
+    76360,
+    85280,
+    94200,
+    103120,
+    112040,
+    120960,
+    129880,
+    146130,
+    162380,
+    178630,
+    194880,
+    211130,
+    227380,
+    243630,
+    259880,
+    276130,
+    292380,
+    308630,
+    324880,
+    353380,
+    381880,
+    410380,
+    438880,
+    467380,
+    495880,
+    524380,
+    552880,
+    585210,
+    617540,
+    649870,
+    664870,
+    679870,
+    694870,
+    709870,
+    724870,
+    739870,
+    754870,
+    769870,
+    784870,
+    799870
+  ],
+  "passRewards": {
+    "free": [
+      {
+        "simoleons": 500
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 3000
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 5500
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 8000
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 10500
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 13000
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 1
+        }
+      },
+      {},
+      {
+        "simoleons": 15500
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 18000
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 20500
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 23000
+      },
+      {
+        "materials": {
+          "metal": 5,
+          "wood": 5
+        }
+      },
+      {
+        "cityCash": 1
+      }
+    ],
+    "premium": [
+      {
+        "simoleons": 1000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 6000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 2
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 11000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 16000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 2
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 21000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 26000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 2
+        }
+      },
+      {},
+      {
+        "simoleons": 31000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 36000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 2
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 41000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "golden_key": 1
+        }
+      },
+      {
+        "simoleons": 46000
+      },
+      {
+        "materials": {
+          "metal": 10,
+          "wood": 10
+        }
+      },
+      {
+        "cityCash": 2
+      }
+    ],
+    "premium_plus": [
+      {
+        "simoleons": 2000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "platinum_key": 1
+        }
+      },
+      {
+        "simoleons": 12000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 4
+        }
+      },
+      {
+        "specialItems": {
+          "platinum_key": 1
+        }
+      },
+      {
+        "simoleons": 22000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "platinum_key": 1
+        }
+      },
+      {
+        "simoleons": 32000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 4
+        }
+      },
+      {
+        "specialItems": {
+          "platinum_key": 1
+        }
+      },
+      {
+        "simoleons": 42000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "platinum_key": 1
+        }
+      },
+      {
+        "simoleons": 52000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 4
+        }
+      },
+      {},
+      {
+        "simoleons": 62000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "platinum_key": 1
+        }
+      },
+      {
+        "simoleons": 72000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "trade_voucher": 4
+        }
+      },
+      {
+        "specialItems": {
+          "platinum_key": 1
+        }
+      },
+      {
+        "simoleons": 82000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      },
+      {
+        "specialItems": {
+          "storage_expansion": 1
+        }
+      },
+      {
+        "specialItems": {
+          "platinum_key": 1
+        }
+      },
+      {
+        "simoleons": 92000
+      },
+      {
+        "materials": {
+          "metal": 20,
+          "wood": 20
+        }
+      },
+      {
+        "cityCash": 4
+      }
+    ]
+  },
+  "seasonCalendar": [
+    {
+      "id": "season_2026_10",
+      "startsAtUtc": "2026-10-05T00:00:00.000Z",
+      "endsAtUtc": "2026-11-02T00:00:00.000Z",
+      "tiers": [
+        {
+          "tier": 1,
+          "threshold": 5000,
+          "rewards": {
+            "free": {
+              "simoleons": 500
+            },
+            "premium": {
+              "simoleons": 1000
+            },
+            "premium_plus": {
+              "simoleons": 2000
+            }
+          }
+        },
+        {
+          "tier": 2,
+          "threshold": 13920,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 3,
+          "threshold": 22840,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 4,
+          "threshold": 31760,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 5,
+          "threshold": 40680,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 6,
+          "threshold": 49600,
+          "rewards": {
+            "free": {
+              "simoleons": 3000
+            },
+            "premium": {
+              "simoleons": 6000
+            },
+            "premium_plus": {
+              "simoleons": 12000
+            }
+          }
+        },
+        {
+          "tier": 7,
+          "threshold": 58520,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 8,
+          "threshold": 67440,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 9,
+          "threshold": 76360,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 10,
+          "threshold": 85280,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 11,
+          "threshold": 94200,
+          "rewards": {
+            "free": {
+              "simoleons": 5500
+            },
+            "premium": {
+              "simoleons": 11000
+            },
+            "premium_plus": {
+              "simoleons": 22000
+            }
+          }
+        },
+        {
+          "tier": 12,
+          "threshold": 103120,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 13,
+          "threshold": 112040,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 14,
+          "threshold": 120960,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 15,
+          "threshold": 129880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 16,
+          "threshold": 146130,
+          "rewards": {
+            "free": {
+              "simoleons": 8000
+            },
+            "premium": {
+              "simoleons": 16000
+            },
+            "premium_plus": {
+              "simoleons": 32000
+            }
+          }
+        },
+        {
+          "tier": 17,
+          "threshold": 162380,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 18,
+          "threshold": 178630,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 19,
+          "threshold": 194880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 20,
+          "threshold": 211130,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 21,
+          "threshold": 227380,
+          "rewards": {
+            "free": {
+              "simoleons": 10500
+            },
+            "premium": {
+              "simoleons": 21000
+            },
+            "premium_plus": {
+              "simoleons": 42000
+            }
+          }
+        },
+        {
+          "tier": 22,
+          "threshold": 243630,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 23,
+          "threshold": 259880,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 24,
+          "threshold": 276130,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 25,
+          "threshold": 292380,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 26,
+          "threshold": 308630,
+          "rewards": {
+            "free": {
+              "simoleons": 13000
+            },
+            "premium": {
+              "simoleons": 26000
+            },
+            "premium_plus": {
+              "simoleons": 52000
+            }
+          }
+        },
+        {
+          "tier": 27,
+          "threshold": 324880,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 28,
+          "threshold": 353380,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 29,
+          "threshold": 381880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 30,
+          "threshold": 410380,
+          "rewards": {
+            "free": {},
+            "premium": {},
+            "premium_plus": {}
+          }
+        },
+        {
+          "tier": 31,
+          "threshold": 438880,
+          "rewards": {
+            "free": {
+              "simoleons": 15500
+            },
+            "premium": {
+              "simoleons": 31000
+            },
+            "premium_plus": {
+              "simoleons": 62000
+            }
+          }
+        },
+        {
+          "tier": 32,
+          "threshold": 467380,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 33,
+          "threshold": 495880,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 34,
+          "threshold": 524380,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 35,
+          "threshold": 552880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 36,
+          "threshold": 585210,
+          "rewards": {
+            "free": {
+              "simoleons": 18000
+            },
+            "premium": {
+              "simoleons": 36000
+            },
+            "premium_plus": {
+              "simoleons": 72000
+            }
+          }
+        },
+        {
+          "tier": 37,
+          "threshold": 617540,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 38,
+          "threshold": 649870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 39,
+          "threshold": 664870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 40,
+          "threshold": 679870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 41,
+          "threshold": 694870,
+          "rewards": {
+            "free": {
+              "simoleons": 20500
+            },
+            "premium": {
+              "simoleons": 41000
+            },
+            "premium_plus": {
+              "simoleons": 82000
+            }
+          }
+        },
+        {
+          "tier": 42,
+          "threshold": 709870,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 43,
+          "threshold": 724870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 44,
+          "threshold": 739870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 45,
+          "threshold": 754870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 46,
+          "threshold": 769870,
+          "rewards": {
+            "free": {
+              "simoleons": 23000
+            },
+            "premium": {
+              "simoleons": 46000
+            },
+            "premium_plus": {
+              "simoleons": 92000
+            }
+          }
+        },
+        {
+          "tier": 47,
+          "threshold": 784870,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 48,
+          "threshold": 799870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "season_2026_11",
+      "startsAtUtc": "2026-11-02T00:00:00.000Z",
+      "endsAtUtc": "2026-12-14T00:00:00.000Z",
+      "tiers": [
+        {
+          "tier": 1,
+          "threshold": 5000,
+          "rewards": {
+            "free": {
+              "simoleons": 500
+            },
+            "premium": {
+              "simoleons": 1000
+            },
+            "premium_plus": {
+              "simoleons": 2000
+            }
+          }
+        },
+        {
+          "tier": 2,
+          "threshold": 13920,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 3,
+          "threshold": 22840,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 4,
+          "threshold": 31760,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 5,
+          "threshold": 40680,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 6,
+          "threshold": 49600,
+          "rewards": {
+            "free": {
+              "simoleons": 3000
+            },
+            "premium": {
+              "simoleons": 6000
+            },
+            "premium_plus": {
+              "simoleons": 12000
+            }
+          }
+        },
+        {
+          "tier": 7,
+          "threshold": 58520,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 8,
+          "threshold": 67440,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 9,
+          "threshold": 76360,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 10,
+          "threshold": 85280,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 11,
+          "threshold": 94200,
+          "rewards": {
+            "free": {
+              "simoleons": 5500
+            },
+            "premium": {
+              "simoleons": 11000
+            },
+            "premium_plus": {
+              "simoleons": 22000
+            }
+          }
+        },
+        {
+          "tier": 12,
+          "threshold": 103120,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 13,
+          "threshold": 112040,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 14,
+          "threshold": 120960,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 15,
+          "threshold": 129880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 16,
+          "threshold": 146130,
+          "rewards": {
+            "free": {
+              "simoleons": 8000
+            },
+            "premium": {
+              "simoleons": 16000
+            },
+            "premium_plus": {
+              "simoleons": 32000
+            }
+          }
+        },
+        {
+          "tier": 17,
+          "threshold": 162380,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 18,
+          "threshold": 178630,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 19,
+          "threshold": 194880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 20,
+          "threshold": 211130,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 21,
+          "threshold": 227380,
+          "rewards": {
+            "free": {
+              "simoleons": 10500
+            },
+            "premium": {
+              "simoleons": 21000
+            },
+            "premium_plus": {
+              "simoleons": 42000
+            }
+          }
+        },
+        {
+          "tier": 22,
+          "threshold": 243630,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 23,
+          "threshold": 259880,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 24,
+          "threshold": 276130,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 25,
+          "threshold": 292380,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 26,
+          "threshold": 308630,
+          "rewards": {
+            "free": {
+              "simoleons": 13000
+            },
+            "premium": {
+              "simoleons": 26000
+            },
+            "premium_plus": {
+              "simoleons": 52000
+            }
+          }
+        },
+        {
+          "tier": 27,
+          "threshold": 324880,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 28,
+          "threshold": 353380,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 29,
+          "threshold": 381880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 30,
+          "threshold": 410380,
+          "rewards": {
+            "free": {},
+            "premium": {},
+            "premium_plus": {}
+          }
+        },
+        {
+          "tier": 31,
+          "threshold": 438880,
+          "rewards": {
+            "free": {
+              "simoleons": 15500
+            },
+            "premium": {
+              "simoleons": 31000
+            },
+            "premium_plus": {
+              "simoleons": 62000
+            }
+          }
+        },
+        {
+          "tier": 32,
+          "threshold": 467380,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 33,
+          "threshold": 495880,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 34,
+          "threshold": 524380,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 35,
+          "threshold": 552880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 36,
+          "threshold": 585210,
+          "rewards": {
+            "free": {
+              "simoleons": 18000
+            },
+            "premium": {
+              "simoleons": 36000
+            },
+            "premium_plus": {
+              "simoleons": 72000
+            }
+          }
+        },
+        {
+          "tier": 37,
+          "threshold": 617540,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 38,
+          "threshold": 649870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 39,
+          "threshold": 664870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 40,
+          "threshold": 679870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 41,
+          "threshold": 694870,
+          "rewards": {
+            "free": {
+              "simoleons": 20500
+            },
+            "premium": {
+              "simoleons": 41000
+            },
+            "premium_plus": {
+              "simoleons": 82000
+            }
+          }
+        },
+        {
+          "tier": 42,
+          "threshold": 709870,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 43,
+          "threshold": 724870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 44,
+          "threshold": 739870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 45,
+          "threshold": 754870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 46,
+          "threshold": 769870,
+          "rewards": {
+            "free": {
+              "simoleons": 23000
+            },
+            "premium": {
+              "simoleons": 46000
+            },
+            "premium_plus": {
+              "simoleons": 92000
+            }
+          }
+        },
+        {
+          "tier": 47,
+          "threshold": 784870,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 48,
+          "threshold": 799870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "season_2027_01",
+      "startsAtUtc": "2027-01-04T00:00:00.000Z",
+      "endsAtUtc": "2027-02-01T00:00:00.000Z",
+      "tiers": [
+        {
+          "tier": 1,
+          "threshold": 5000,
+          "rewards": {
+            "free": {
+              "simoleons": 500
+            },
+            "premium": {
+              "simoleons": 1000
+            },
+            "premium_plus": {
+              "simoleons": 2000
+            }
+          }
+        },
+        {
+          "tier": 2,
+          "threshold": 13920,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 3,
+          "threshold": 22840,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 4,
+          "threshold": 31760,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 5,
+          "threshold": 40680,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 6,
+          "threshold": 49600,
+          "rewards": {
+            "free": {
+              "simoleons": 3000
+            },
+            "premium": {
+              "simoleons": 6000
+            },
+            "premium_plus": {
+              "simoleons": 12000
+            }
+          }
+        },
+        {
+          "tier": 7,
+          "threshold": 58520,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 8,
+          "threshold": 67440,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 9,
+          "threshold": 76360,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 10,
+          "threshold": 85280,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 11,
+          "threshold": 94200,
+          "rewards": {
+            "free": {
+              "simoleons": 5500
+            },
+            "premium": {
+              "simoleons": 11000
+            },
+            "premium_plus": {
+              "simoleons": 22000
+            }
+          }
+        },
+        {
+          "tier": 12,
+          "threshold": 103120,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 13,
+          "threshold": 112040,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 14,
+          "threshold": 120960,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 15,
+          "threshold": 129880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 16,
+          "threshold": 146130,
+          "rewards": {
+            "free": {
+              "simoleons": 8000
+            },
+            "premium": {
+              "simoleons": 16000
+            },
+            "premium_plus": {
+              "simoleons": 32000
+            }
+          }
+        },
+        {
+          "tier": 17,
+          "threshold": 162380,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 18,
+          "threshold": 178630,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 19,
+          "threshold": 194880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 20,
+          "threshold": 211130,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 21,
+          "threshold": 227380,
+          "rewards": {
+            "free": {
+              "simoleons": 10500
+            },
+            "premium": {
+              "simoleons": 21000
+            },
+            "premium_plus": {
+              "simoleons": 42000
+            }
+          }
+        },
+        {
+          "tier": 22,
+          "threshold": 243630,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 23,
+          "threshold": 259880,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 24,
+          "threshold": 276130,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 25,
+          "threshold": 292380,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 26,
+          "threshold": 308630,
+          "rewards": {
+            "free": {
+              "simoleons": 13000
+            },
+            "premium": {
+              "simoleons": 26000
+            },
+            "premium_plus": {
+              "simoleons": 52000
+            }
+          }
+        },
+        {
+          "tier": 27,
+          "threshold": 324880,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 28,
+          "threshold": 353380,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 29,
+          "threshold": 381880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 30,
+          "threshold": 410380,
+          "rewards": {
+            "free": {},
+            "premium": {},
+            "premium_plus": {}
+          }
+        },
+        {
+          "tier": 31,
+          "threshold": 438880,
+          "rewards": {
+            "free": {
+              "simoleons": 15500
+            },
+            "premium": {
+              "simoleons": 31000
+            },
+            "premium_plus": {
+              "simoleons": 62000
+            }
+          }
+        },
+        {
+          "tier": 32,
+          "threshold": 467380,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 33,
+          "threshold": 495880,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 34,
+          "threshold": 524380,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 35,
+          "threshold": 552880,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 36,
+          "threshold": 585210,
+          "rewards": {
+            "free": {
+              "simoleons": 18000
+            },
+            "premium": {
+              "simoleons": 36000
+            },
+            "premium_plus": {
+              "simoleons": 72000
+            }
+          }
+        },
+        {
+          "tier": 37,
+          "threshold": 617540,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 38,
+          "threshold": 649870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 39,
+          "threshold": 664870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "trade_voucher": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "trade_voucher": 2
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "trade_voucher": 4
+              }
+            }
+          }
+        },
+        {
+          "tier": 40,
+          "threshold": 679870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 41,
+          "threshold": 694870,
+          "rewards": {
+            "free": {
+              "simoleons": 20500
+            },
+            "premium": {
+              "simoleons": 41000
+            },
+            "premium_plus": {
+              "simoleons": 82000
+            }
+          }
+        },
+        {
+          "tier": 42,
+          "threshold": 709870,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 43,
+          "threshold": 724870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        },
+        {
+          "tier": 44,
+          "threshold": 739870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "storage_expansion": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 45,
+          "threshold": 754870,
+          "rewards": {
+            "free": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium": {
+              "specialItems": {
+                "golden_key": 1
+              }
+            },
+            "premium_plus": {
+              "specialItems": {
+                "platinum_key": 1
+              }
+            }
+          }
+        },
+        {
+          "tier": 46,
+          "threshold": 769870,
+          "rewards": {
+            "free": {
+              "simoleons": 23000
+            },
+            "premium": {
+              "simoleons": 46000
+            },
+            "premium_plus": {
+              "simoleons": 92000
+            }
+          }
+        },
+        {
+          "tier": 47,
+          "threshold": 784870,
+          "rewards": {
+            "free": {
+              "materials": {
+                "metal": 5,
+                "wood": 5
+              }
+            },
+            "premium": {
+              "materials": {
+                "metal": 10,
+                "wood": 10
+              }
+            },
+            "premium_plus": {
+              "materials": {
+                "metal": 20,
+                "wood": 20
+              }
+            }
+          }
+        },
+        {
+          "tier": 48,
+          "threshold": 799870,
+          "rewards": {
+            "free": {
+              "cityCash": 1
+            },
+            "premium": {
+              "cityCash": 2
+            },
+            "premium_plus": {
+              "cityCash": 4
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "weeklyPointCap": 1000000,
+  "weekMs": 604800000
+}

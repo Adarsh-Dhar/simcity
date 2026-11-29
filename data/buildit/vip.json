@@ -1,0 +1,59 @@
+{
+  "$provenance": {
+    "VIP_MONTHLY_TIERS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_PURCHASE_POINTS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_PERMANENT_CONVERSION_DIVISOR": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "monthlyTiers": [
+    {
+      "threshold": 100,
+      "reward": {
+        "simoleons": 5000
+      }
+    },
+    {
+      "threshold": 300,
+      "reward": {
+        "simoleons": 15000,
+        "cityCash": 5
+      }
+    },
+    {
+      "threshold": 800,
+      "reward": {
+        "simoleons": 40000,
+        "cityCash": 10
+      }
+    },
+    {
+      "threshold": 2000,
+      "reward": {
+        "simoleons": 100000,
+        "cityCash": 25
+      }
+    },
+    {
+      "threshold": 5000,
+      "reward": {
+        "simoleons": 250000,
+        "cityCash": 60
+      }
+    }
+  ],
+  "purchasePoints": {
+    "pass_premium": 100,
+    "pass_premium_plus": 250,
+    "bundle_starter": 30,
+    "bundle_explorer": 60
+  },
+  "permanentConversionDivisor": 10
+}

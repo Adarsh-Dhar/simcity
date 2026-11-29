@@ -1,0 +1,199 @@
+{
+  "$provenance": {
+    "OMEGA_COMPONENTS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_RECIPES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "NEO_MALL_PRICE_FACTOR": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "NEO_BANK_CAPACITY": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "NEO_STORAGE_CAPACITY": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "NEO_BANK_KEY_LIMIT": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SKY_BRIDGE_QUALIFYING_LEVEL": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SKY_BRIDGE_MAX_SPAN": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SKY_BRIDGE_COST": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SKY_BRIDGE_REFUND": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DRONES_PER_OMEGA_BUILDING": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DRONE_FLEET_MAX": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DRONE_RESPONSE_SECONDS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "residentialTypes": [
+    "omega_pod",
+    "omega_loft",
+    "omega_spire"
+  ],
+  "labType": "omega_lab",
+  "researchCenterType": "omega_research_center",
+  "neoMallType": "neomall",
+  "neoBankType": "neobank",
+  "neoStorageType": "neostorage",
+  "buildingTypes": [
+    "omega_pod",
+    "omega_loft",
+    "omega_spire",
+    "omega_lab",
+    "omega_research_center",
+    "neomall",
+    "neobank",
+    "neostorage"
+  ],
+  "neoMallPriceFactor": 1,
+  "neoBankCapacity": 50000,
+  "neoStorageCapacity": 500,
+  "neoBankKeyLimit": 50,
+  "components": [
+    {
+      "id": "omega_material_1",
+      "name": "OMEGA Material I",
+      "tier": 1
+    },
+    {
+      "id": "omega_material_2",
+      "name": "OMEGA Material II",
+      "tier": 2
+    },
+    {
+      "id": "omega_material_3",
+      "name": "OMEGA Material III",
+      "tier": 3
+    }
+  ],
+  "researchItems": [
+    {
+      "id": "omega_item_1",
+      "name": "OMEGA Item I",
+      "tier": 1
+    },
+    {
+      "id": "omega_item_2",
+      "name": "OMEGA Item II",
+      "tier": 2
+    },
+    {
+      "id": "omega_item_3",
+      "name": "OMEGA Item III",
+      "tier": 3
+    }
+  ],
+  "labProductionCost": 7000,
+  "labSlots": 1,
+  "researchSlots": 4,
+  "labDurationSeconds": {
+    "omega_material_1": 3600,
+    "omega_material_2": 14400,
+    "omega_material_3": 28800
+  },
+  "researchRecipes": {
+    "omega_material_1": {
+      "outputId": "omega_item_1",
+      "durationSeconds": 3600
+    },
+    "omega_material_2": {
+      "outputId": "omega_item_2",
+      "durationSeconds": 10800
+    },
+    "omega_material_3": {
+      "outputId": "omega_item_3",
+      "durationSeconds": 28800
+    }
+  },
+  "maxLevel": 6,
+  "upgradeLevels": [
+    {
+      "level": 2,
+      "simoleonCost": 10000,
+      "components": {},
+      "research": {
+        "omega_item_1": 2
+      }
+    },
+    {
+      "level": 3,
+      "simoleonCost": 20000,
+      "components": {},
+      "research": {
+        "omega_item_1": 4
+      }
+    },
+    {
+      "level": 4,
+      "simoleonCost": 40000,
+      "components": {
+        "omega_material_1": 1
+      },
+      "research": {
+        "omega_item_1": 4,
+        "omega_item_2": 2
+      }
+    },
+    {
+      "level": 5,
+      "simoleonCost": 80000,
+      "components": {
+        "omega_material_2": 1
+      },
+      "research": {
+        "omega_item_2": 4,
+        "omega_item_3": 2
+      }
+    },
+    {
+      "level": 6,
+      "simoleonCost": 160000,
+      "components": {
+        "omega_material_3": 1
+      },
+      "research": {
+        "omega_item_2": 4,
+        "omega_item_3": 4
+      }
+    }
+  ],
+  "skyBridgeQualifyingLevel": 3,
+  "skyBridgeMaxSpan": 12,
+  "skyBridgeCost": 20000,
+  "skyBridgeRefund": 0,
+  "dronesPerOmegaBuilding": 1,
+  "droneFleetMax": 8,
+  "droneResponseSeconds": 30
+}

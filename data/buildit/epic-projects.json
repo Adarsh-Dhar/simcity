@@ -1,0 +1,85 @@
+{
+  "$provenance": {
+    "EPIC_DEPARTMENT_UNLOCK_LEVEL": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
+    },
+    "EPIC_PROJECT_UNLOCK_LEVEL": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
+    },
+    "EPIC_MATERIAL_QTY_MIN": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_MATERIAL_QTY_MAX": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_PROJECTS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "departmentUnlockLevel": 16,
+  "projectUnlockLevel": 24,
+  "materialQtyMin": 1,
+  "materialQtyMax": 999999,
+  "projects": [
+    {
+      "id": "epic_landmark_a",
+      "unlockLevel": 24,
+      "stages": [
+        {
+          "materials": {
+            "metal": 20,
+            "wood": 20
+          }
+        },
+        {
+          "materials": {
+            "plastic": 30,
+            "minerals": 30
+          }
+        },
+        {
+          "materials": {
+            "metal": 50,
+            "wood": 50,
+            "chemicals": 25
+          }
+        }
+      ],
+      "reward": {
+        "resource": "simoleons",
+        "amount": 50000
+      }
+    },
+    {
+      "id": "epic_landmark_b",
+      "unlockLevel": 24,
+      "stages": [
+        {
+          "materials": {
+            "seeds": 40,
+            "minerals": 40
+          }
+        },
+        {
+          "materials": {
+            "plastic": 60,
+            "chemicals": 40
+          }
+        }
+      ],
+      "reward": {
+        "resource": "cityCash",
+        "amount": 20
+      }
+    }
+  ]
+}

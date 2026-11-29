@@ -1,0 +1,926 @@
+{
+  "$provenance": {
+    "OFFICIAL_REGIONS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_GOOD_PRICE": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FIRST_REGION_CAPITAL_LEVEL": {
+      "sourceType": "official",
+      "confidence": "verified",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://forums.ea.com/discussions/simcity-buildit-en/re-simcity-buildit---all-about-regions/10467984"
+    },
+    "REGION_POPULATION_MILESTONES": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/%E5%9C%B0%E5%9F%9F"
+    },
+    "RETIRED_REGIONS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ALL_REGION_DEFS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "officialRegions": [
+    {
+      "id": "green_valley",
+      "name": "Green Valley",
+      "theme": "Eco-friendly valley with beaches and organic services",
+      "order": 1,
+      "gate": {
+        "kind": "capital_level",
+        "level": 25
+      },
+      "currency": {
+        "id": "leaf_simoleons",
+        "name": "Leaf Simoleons"
+      },
+      "buildings": [
+        "green_factory",
+        "eco_shop"
+      ],
+      "resources": [
+        "recycled_fabric"
+      ],
+      "regionalGoods": [
+        {
+          "id": "recycled_fabric",
+          "currencyId": "leaf_simoleons",
+          "price": 10
+        }
+      ],
+      "sources": {
+        "green_factory": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Recycled_Fabric",
+          "retrieved": "2026-11-27"
+        },
+        "eco_shop": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Eco_Shop",
+          "retrieved": "2026-11-27"
+        },
+        "recycled_fabric": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Recycled_Fabric",
+          "retrieved": "2026-11-27"
+        }
+      }
+    },
+    {
+      "id": "cactus_canyon",
+      "name": "Cactus Canyon",
+      "theme": "Desert canyon with oil and car parts",
+      "order": 2,
+      "gate": {
+        "kind": "population",
+        "threshold": 15000
+      },
+      "currency": {
+        "id": "cactus_simoleons",
+        "name": "Cactus Simoleons"
+      },
+      "buildings": [
+        "oil_plant",
+        "car_parts"
+      ],
+      "resources": [
+        "crude_oil"
+      ],
+      "regionalGoods": [
+        {
+          "id": "crude_oil",
+          "currencyId": "cactus_simoleons",
+          "price": 10
+        }
+      ],
+      "sources": {
+        "oil_plant": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Oil_Plant",
+          "retrieved": "2026-11-27"
+        },
+        "car_parts": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Cactus_Canyon",
+          "retrieved": "2026-11-27"
+        },
+        "crude_oil": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Crude_Oil",
+          "retrieved": "2026-11-27"
+        }
+      }
+    },
+    {
+      "id": "limestone_cliffs",
+      "name": "Limestone Cliffs",
+      "theme": "Cliff country with silk and street food",
+      "order": 3,
+      "gate": {
+        "kind": "population",
+        "threshold": 250000
+      },
+      "currency": {
+        "id": "lime_simoleons",
+        "name": "Lime Simoleons"
+      },
+      "buildings": [
+        "mulberry_grove",
+        "silk_store"
+      ],
+      "resources": [
+        "silk"
+      ],
+      "regionalGoods": [
+        {
+          "id": "silk",
+          "currencyId": "lime_simoleons",
+          "price": 10
+        }
+      ],
+      "sources": {
+        "mulberry_grove": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Silk",
+          "retrieved": "2026-11-27"
+        },
+        "silk_store": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Silk_Store",
+          "retrieved": "2026-11-27"
+        },
+        "silk": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Silk",
+          "retrieved": "2026-11-27"
+        }
+      }
+    },
+    {
+      "id": "frosty_fjords",
+      "name": "Frosty Fjords",
+      "theme": "Snowy fjords with fisheries and central heating",
+      "order": 4,
+      "gate": {
+        "kind": "population",
+        "threshold": 1000000
+      },
+      "currency": {
+        "id": "fish_simoleons",
+        "name": "Fish Simoleons"
+      },
+      "buildings": [
+        "fishery",
+        "fish_marketplace"
+      ],
+      "resources": [
+        "fish"
+      ],
+      "regionalGoods": [
+        {
+          "id": "fish",
+          "currencyId": "fish_simoleons",
+          "price": 10
+        }
+      ],
+      "sources": {
+        "fishery": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Fish",
+          "retrieved": "2026-11-27"
+        },
+        "fish_marketplace": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Fish_Marketplace",
+          "retrieved": "2026-11-27"
+        },
+        "fish": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Fish",
+          "retrieved": "2026-11-27"
+        }
+      }
+    },
+    {
+      "id": "sunny_isles",
+      "name": "Sunny Isles",
+      "theme": "Tropical islands with coconuts and tourism",
+      "order": 5,
+      "gate": {
+        "kind": "population",
+        "threshold": 10000000
+      },
+      "currency": {
+        "id": "wave_simoleons",
+        "name": "Wave Simoleons"
+      },
+      "buildings": [
+        "coconut_farm",
+        "tropical_products_store"
+      ],
+      "resources": [
+        "coconut"
+      ],
+      "regionalGoods": [
+        {
+          "id": "coconut",
+          "currencyId": "wave_simoleons",
+          "price": 10
+        }
+      ],
+      "sources": {
+        "coconut_farm": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Coconut",
+          "retrieved": "2026-11-27"
+        },
+        "tropical_products_store": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Coconut_Oil",
+          "retrieved": "2026-11-27"
+        },
+        "coconut": {
+          "url": "https://simcity-buildit.fandom.com/wiki/Coconut",
+          "retrieved": "2026-11-27"
+        }
+      }
+    }
+  ],
+  "retiredRegions": [
+    {
+      "id": "tech",
+      "name": "Tech Highlands",
+      "theme": "Research campuses and glass towers on high ground",
+      "outputMultipliers": {
+        "plastic": 2,
+        "chemicals": 2,
+        "circuit": 2,
+        "phone": 2,
+        "glass": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "highland",
+        "palette": {
+          "ground": "#9aa7b4",
+          "accent": "#3fb6c9",
+          "water": "#5a86b8"
+        },
+        "props": [
+          "antenna",
+          "solar_panel",
+          "glass_tower"
+        ]
+      },
+      "regionalCurrency": {
+        "id": "highland_bits",
+        "name": "Highland Bits"
+      },
+      "retired": true
+    }
+  ],
+  "retiredRegionMap": {
+    "forest": "green_valley",
+    "desert": "cactus_canyon",
+    "industrial": "limestone_cliffs",
+    "tundra": "frosty_fjords",
+    "island": "sunny_isles",
+    "tech": null
+  },
+  "allRegionDefs": [
+    {
+      "id": "green_valley",
+      "name": "Green Valley",
+      "theme": "Eco-friendly valley with beaches and organic services",
+      "regionalCurrency": {
+        "id": "leaf_simoleons",
+        "name": "Leaf Simoleons"
+      },
+      "outputMultipliers": {
+        "wood": 2,
+        "planks": 2,
+        "seeds": 2,
+        "timber": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "forest",
+        "palette": {
+          "ground": "#4f7a45",
+          "accent": "#8b5a2b",
+          "water": "#4a8aa0"
+        },
+        "props": [
+          "pine_tree",
+          "log_pile",
+          "cabin"
+        ]
+      }
+    },
+    {
+      "id": "cactus_canyon",
+      "name": "Cactus Canyon",
+      "theme": "Desert canyon with oil and car parts",
+      "regionalCurrency": {
+        "id": "cactus_simoleons",
+        "name": "Cactus Simoleons"
+      },
+      "outputMultipliers": {
+        "glass": 2,
+        "cement": 2,
+        "bricks": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "desert",
+        "palette": {
+          "ground": "#d8b172",
+          "accent": "#b5532f",
+          "water": "#5fa8b5"
+        },
+        "props": [
+          "cactus",
+          "mesa_rock",
+          "adobe_wall"
+        ]
+      }
+    },
+    {
+      "id": "limestone_cliffs",
+      "name": "Limestone Cliffs",
+      "theme": "Cliff country with silk and street food",
+      "regionalCurrency": {
+        "id": "lime_simoleons",
+        "name": "Lime Simoleons"
+      },
+      "outputMultipliers": {
+        "metal": 2,
+        "minerals": 2,
+        "bricks": 2,
+        "cement": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "coast",
+        "palette": {
+          "ground": "#8a8f98",
+          "accent": "#c0722c",
+          "water": "#3b6f9c"
+        },
+        "props": [
+          "crane",
+          "container_stack",
+          "smokestack"
+        ]
+      }
+    },
+    {
+      "id": "frosty_fjords",
+      "name": "Frosty Fjords",
+      "theme": "Snowy fjords with fisheries and central heating",
+      "regionalCurrency": {
+        "id": "fish_simoleons",
+        "name": "Fish Simoleons"
+      },
+      "outputMultipliers": {
+        "metal": 2,
+        "minerals": 2,
+        "chemicals": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "tundra",
+        "palette": {
+          "ground": "#dfe9f2",
+          "accent": "#4b6a8c",
+          "water": "#8ec5e0"
+        },
+        "props": [
+          "snow_pine",
+          "ice_block",
+          "steam_vent"
+        ]
+      }
+    },
+    {
+      "id": "sunny_isles",
+      "name": "Sunny Isles",
+      "theme": "Tropical islands with coconuts and tourism",
+      "regionalCurrency": {
+        "id": "wave_simoleons",
+        "name": "Wave Simoleons"
+      },
+      "outputMultipliers": {
+        "seeds": 2,
+        "plastic": 2,
+        "vegetables": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "island",
+        "palette": {
+          "ground": "#e6d9a8",
+          "accent": "#e0627a",
+          "water": "#2fa7c4"
+        },
+        "props": [
+          "palm_tree",
+          "pier",
+          "beach_hut"
+        ]
+      }
+    },
+    {
+      "id": "tech",
+      "name": "Tech Highlands",
+      "theme": "Research campuses and glass towers on high ground",
+      "outputMultipliers": {
+        "plastic": 2,
+        "chemicals": 2,
+        "circuit": 2,
+        "phone": 2,
+        "glass": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "highland",
+        "palette": {
+          "ground": "#9aa7b4",
+          "accent": "#3fb6c9",
+          "water": "#5a86b8"
+        },
+        "props": [
+          "antenna",
+          "solar_panel",
+          "glass_tower"
+        ]
+      },
+      "regionalCurrency": {
+        "id": "highland_bits",
+        "name": "Highland Bits"
+      },
+      "retired": true
+    }
+  ],
+  "officialRegionPresentation": {
+    "green_valley": {
+      "outputMultipliers": {
+        "wood": 2,
+        "planks": 2,
+        "seeds": 2,
+        "timber": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "forest",
+        "palette": {
+          "ground": "#4f7a45",
+          "accent": "#8b5a2b",
+          "water": "#4a8aa0"
+        },
+        "props": [
+          "pine_tree",
+          "log_pile",
+          "cabin"
+        ]
+      }
+    },
+    "cactus_canyon": {
+      "outputMultipliers": {
+        "glass": 2,
+        "cement": 2,
+        "bricks": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "desert",
+        "palette": {
+          "ground": "#d8b172",
+          "accent": "#b5532f",
+          "water": "#5fa8b5"
+        },
+        "props": [
+          "cactus",
+          "mesa_rock",
+          "adobe_wall"
+        ]
+      }
+    },
+    "limestone_cliffs": {
+      "outputMultipliers": {
+        "metal": 2,
+        "minerals": 2,
+        "bricks": 2,
+        "cement": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "coast",
+        "palette": {
+          "ground": "#8a8f98",
+          "accent": "#c0722c",
+          "water": "#3b6f9c"
+        },
+        "props": [
+          "crane",
+          "container_stack",
+          "smokestack"
+        ]
+      }
+    },
+    "frosty_fjords": {
+      "outputMultipliers": {
+        "metal": 2,
+        "minerals": 2,
+        "chemicals": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "tundra",
+        "palette": {
+          "ground": "#dfe9f2",
+          "accent": "#4b6a8c",
+          "water": "#8ec5e0"
+        },
+        "props": [
+          "snow_pine",
+          "ice_block",
+          "steam_vent"
+        ]
+      }
+    },
+    "sunny_isles": {
+      "outputMultipliers": {
+        "seeds": 2,
+        "plastic": 2,
+        "vegetables": 2
+      },
+      "mapLayout": {
+        "width": 40,
+        "height": 40,
+        "terrain": "island",
+        "palette": {
+          "ground": "#e6d9a8",
+          "accent": "#e0627a",
+          "water": "#2fa7c4"
+        },
+        "props": [
+          "palm_tree",
+          "pier",
+          "beach_hut"
+        ]
+      }
+    }
+  },
+  "regionalStoreItems": [
+    {
+      "id": "green_valley_keys",
+      "name": "Green Valley Key Cache",
+      "section": "regional",
+      "currency": "regional",
+      "price": 40,
+      "regionId": "green_valley",
+      "specialItems": {
+        "golden_key": 1
+      }
+    },
+    {
+      "id": "green_valley_storage",
+      "name": "Green Valley Storage Crate",
+      "section": "regional",
+      "currency": "regional",
+      "price": 60,
+      "regionId": "green_valley",
+      "specialItems": {
+        "storage_expansion": 1
+      }
+    },
+    {
+      "id": "green_valley_banner",
+      "name": "Green Valley Regional Banner",
+      "section": "regional",
+      "currency": "regional",
+      "price": 25,
+      "regionId": "green_valley",
+      "specialItems": {
+        "city_banner": 1
+      }
+    },
+    {
+      "id": "green_valley_charm",
+      "name": "Green Valley Regional Charm",
+      "section": "regional",
+      "currency": "regional",
+      "price": 30,
+      "regionId": "green_valley",
+      "specialItems": {
+        "lucky_coin": 3
+      }
+    },
+    {
+      "id": "green_valley_atlas",
+      "name": "Green Valley Atlas Leaf",
+      "section": "regional",
+      "currency": "regional",
+      "price": 80,
+      "regionId": "green_valley",
+      "specialItems": {
+        "atlas_page": 1
+      }
+    },
+    {
+      "id": "cactus_canyon_keys",
+      "name": "Cactus Canyon Key Cache",
+      "section": "regional",
+      "currency": "regional",
+      "price": 40,
+      "regionId": "cactus_canyon",
+      "specialItems": {
+        "golden_key": 1
+      }
+    },
+    {
+      "id": "cactus_canyon_storage",
+      "name": "Cactus Canyon Storage Crate",
+      "section": "regional",
+      "currency": "regional",
+      "price": 60,
+      "regionId": "cactus_canyon",
+      "specialItems": {
+        "storage_expansion": 1
+      }
+    },
+    {
+      "id": "cactus_canyon_banner",
+      "name": "Cactus Canyon Regional Banner",
+      "section": "regional",
+      "currency": "regional",
+      "price": 25,
+      "regionId": "cactus_canyon",
+      "specialItems": {
+        "city_banner": 1
+      }
+    },
+    {
+      "id": "cactus_canyon_charm",
+      "name": "Cactus Canyon Regional Charm",
+      "section": "regional",
+      "currency": "regional",
+      "price": 30,
+      "regionId": "cactus_canyon",
+      "specialItems": {
+        "lucky_coin": 3
+      }
+    },
+    {
+      "id": "cactus_canyon_atlas",
+      "name": "Cactus Canyon Atlas Leaf",
+      "section": "regional",
+      "currency": "regional",
+      "price": 80,
+      "regionId": "cactus_canyon",
+      "specialItems": {
+        "atlas_page": 1
+      }
+    },
+    {
+      "id": "limestone_cliffs_keys",
+      "name": "Limestone Cliffs Key Cache",
+      "section": "regional",
+      "currency": "regional",
+      "price": 40,
+      "regionId": "limestone_cliffs",
+      "specialItems": {
+        "golden_key": 1
+      }
+    },
+    {
+      "id": "limestone_cliffs_storage",
+      "name": "Limestone Cliffs Storage Crate",
+      "section": "regional",
+      "currency": "regional",
+      "price": 60,
+      "regionId": "limestone_cliffs",
+      "specialItems": {
+        "storage_expansion": 1
+      }
+    },
+    {
+      "id": "limestone_cliffs_banner",
+      "name": "Limestone Cliffs Regional Banner",
+      "section": "regional",
+      "currency": "regional",
+      "price": 25,
+      "regionId": "limestone_cliffs",
+      "specialItems": {
+        "city_banner": 1
+      }
+    },
+    {
+      "id": "limestone_cliffs_charm",
+      "name": "Limestone Cliffs Regional Charm",
+      "section": "regional",
+      "currency": "regional",
+      "price": 30,
+      "regionId": "limestone_cliffs",
+      "specialItems": {
+        "lucky_coin": 3
+      }
+    },
+    {
+      "id": "limestone_cliffs_atlas",
+      "name": "Limestone Cliffs Atlas Leaf",
+      "section": "regional",
+      "currency": "regional",
+      "price": 80,
+      "regionId": "limestone_cliffs",
+      "specialItems": {
+        "atlas_page": 1
+      }
+    },
+    {
+      "id": "frosty_fjords_keys",
+      "name": "Frosty Fjords Key Cache",
+      "section": "regional",
+      "currency": "regional",
+      "price": 40,
+      "regionId": "frosty_fjords",
+      "specialItems": {
+        "golden_key": 1
+      }
+    },
+    {
+      "id": "frosty_fjords_storage",
+      "name": "Frosty Fjords Storage Crate",
+      "section": "regional",
+      "currency": "regional",
+      "price": 60,
+      "regionId": "frosty_fjords",
+      "specialItems": {
+        "storage_expansion": 1
+      }
+    },
+    {
+      "id": "frosty_fjords_banner",
+      "name": "Frosty Fjords Regional Banner",
+      "section": "regional",
+      "currency": "regional",
+      "price": 25,
+      "regionId": "frosty_fjords",
+      "specialItems": {
+        "city_banner": 1
+      }
+    },
+    {
+      "id": "frosty_fjords_charm",
+      "name": "Frosty Fjords Regional Charm",
+      "section": "regional",
+      "currency": "regional",
+      "price": 30,
+      "regionId": "frosty_fjords",
+      "specialItems": {
+        "lucky_coin": 3
+      }
+    },
+    {
+      "id": "frosty_fjords_atlas",
+      "name": "Frosty Fjords Atlas Leaf",
+      "section": "regional",
+      "currency": "regional",
+      "price": 80,
+      "regionId": "frosty_fjords",
+      "specialItems": {
+        "atlas_page": 1
+      }
+    },
+    {
+      "id": "sunny_isles_keys",
+      "name": "Sunny Isles Key Cache",
+      "section": "regional",
+      "currency": "regional",
+      "price": 40,
+      "regionId": "sunny_isles",
+      "specialItems": {
+        "golden_key": 1
+      }
+    },
+    {
+      "id": "sunny_isles_storage",
+      "name": "Sunny Isles Storage Crate",
+      "section": "regional",
+      "currency": "regional",
+      "price": 60,
+      "regionId": "sunny_isles",
+      "specialItems": {
+        "storage_expansion": 1
+      }
+    },
+    {
+      "id": "sunny_isles_banner",
+      "name": "Sunny Isles Regional Banner",
+      "section": "regional",
+      "currency": "regional",
+      "price": 25,
+      "regionId": "sunny_isles",
+      "specialItems": {
+        "city_banner": 1
+      }
+    },
+    {
+      "id": "sunny_isles_charm",
+      "name": "Sunny Isles Regional Charm",
+      "section": "regional",
+      "currency": "regional",
+      "price": 30,
+      "regionId": "sunny_isles",
+      "specialItems": {
+        "lucky_coin": 3
+      }
+    },
+    {
+      "id": "sunny_isles_atlas",
+      "name": "Sunny Isles Atlas Leaf",
+      "section": "regional",
+      "currency": "regional",
+      "price": 80,
+      "regionId": "sunny_isles",
+      "specialItems": {
+        "atlas_page": 1
+      }
+    },
+    {
+      "id": "tech_keys",
+      "name": "Tech Highlands Key Cache",
+      "section": "regional",
+      "currency": "regional",
+      "price": 40,
+      "regionId": "tech",
+      "specialItems": {
+        "golden_key": 1
+      }
+    },
+    {
+      "id": "tech_storage",
+      "name": "Tech Highlands Storage Crate",
+      "section": "regional",
+      "currency": "regional",
+      "price": 60,
+      "regionId": "tech",
+      "specialItems": {
+        "storage_expansion": 1
+      }
+    },
+    {
+      "id": "tech_banner",
+      "name": "Tech Highlands Regional Banner",
+      "section": "regional",
+      "currency": "regional",
+      "price": 25,
+      "regionId": "tech",
+      "specialItems": {
+        "city_banner": 1
+      }
+    },
+    {
+      "id": "tech_charm",
+      "name": "Tech Highlands Regional Charm",
+      "section": "regional",
+      "currency": "regional",
+      "price": 30,
+      "regionId": "tech",
+      "specialItems": {
+        "lucky_coin": 3
+      }
+    },
+    {
+      "id": "tech_atlas",
+      "name": "Tech Highlands Atlas Leaf",
+      "section": "regional",
+      "currency": "regional",
+      "price": 80,
+      "regionId": "tech",
+      "specialItems": {
+        "atlas_page": 1
+      }
+    }
+  ],
+  "regionalGoodPrice": 10,
+  "firstRegionCapitalLevel": 25,
+  "regionPopulationMilestones": {
+    "forest": 0,
+    "desert": 15000,
+    "industrial": 250000,
+    "tundra": 1000000,
+    "island": 10000000
+  }
+}

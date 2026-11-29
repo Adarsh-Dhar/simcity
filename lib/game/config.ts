@@ -2640,7 +2640,7 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { materials: { metal: 5, wood: 5 } }, // 27
     { cityCash: 1 }, // 28
     { specialItems: { trade_voucher: 1 } }, // 29
-    { seasonalBuilding: "season_fountain" }, // 30
+    {}, // 30 (seasonal building reward removed: target id did not resolve to a catalogue building)
     { simoleons: 15500 }, // 31 (unsourced placeholder)
     { materials: { metal: 5, wood: 5 } }, // 32 (unsourced placeholder)
     { cityCash: 1 }, // 33 (unsourced placeholder)
@@ -2690,7 +2690,7 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { materials: { metal: 10, wood: 10 } }, // 27
     { cityCash: 2 }, // 28
     { specialItems: { trade_voucher: 2 } }, // 29
-    { seasonalBuilding: "season_clock_tower", decoration: "season_banner_arch" }, // 30
+    {}, // 30 (seasonal building/decoration rewards removed: target ids did not resolve to catalogue entries)
     { simoleons: 31000 }, // 31 (unsourced placeholder)
     { materials: { metal: 10, wood: 10 } }, // 32 (unsourced placeholder)
     { cityCash: 2 }, // 33 (unsourced placeholder)
@@ -2740,7 +2740,7 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { materials: { metal: 20, wood: 20 } }, // 27
     { cityCash: 4 }, // 28
     { specialItems: { trade_voucher: 4 } }, // 29
-    { seasonalBuilding: "season_grand_gazebo", decoration: "season_gilded_statue" }, // 30
+    {}, // 30 (seasonal building/decoration rewards removed: target ids did not resolve to catalogue entries)
     { simoleons: 62000 }, // 31 (unsourced placeholder)
     { materials: { metal: 20, wood: 20 } }, // 32 (unsourced placeholder)
     { cityCash: 4 }, // 33 (unsourced placeholder)

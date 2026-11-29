@@ -1,0 +1,76 @@
+{
+  "$provenance": {
+    "ARCHITECT_SLOT_COUNT": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_ROTATION_MS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_POOL": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "slotCount": 4,
+  "rotationMs": 86400000,
+  "pool": [
+    {
+      "itemId": "arch_glass_pavilion",
+      "name": "Glass Pavilion",
+      "quantity": 1,
+      "currency": "cityCash",
+      "price": 18
+    },
+    {
+      "itemId": "arch_terrace_garden",
+      "name": "Terrace Garden",
+      "quantity": 1,
+      "currency": "cityCash",
+      "price": 12
+    },
+    {
+      "itemId": "arch_clock_plaza",
+      "name": "Clock Plaza",
+      "quantity": 1,
+      "currency": "cityCash",
+      "price": 15
+    },
+    {
+      "itemId": "arch_brick_lofts",
+      "name": "Brick Lofts",
+      "quantity": 1,
+      "currency": "cityCash",
+      "price": 20
+    },
+    {
+      "itemId": "arch_lantern_walk",
+      "name": "Lantern Walk",
+      "quantity": 1,
+      "currency": "cityCash",
+      "price": 10
+    },
+    {
+      "itemId": "arch_copper_dome",
+      "name": "Copper Dome",
+      "quantity": 1,
+      "currency": "cityCash",
+      "price": 25
+    },
+    {
+      "itemId": "arch_stone_bridge",
+      "name": "Stone Footbridge",
+      "quantity": 1,
+      "currency": "cityCash",
+      "price": 14
+    },
+    {
+      "itemId": "arch_sky_atrium",
+      "name": "Sky Atrium",
+      "quantity": 1,
+      "currency": "cityCash",
+      "price": 30
+    }
+  ]
+}

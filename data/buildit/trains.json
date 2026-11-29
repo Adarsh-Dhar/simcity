@@ -1,0 +1,283 @@
+{
+  "$provenance": {
+    "TRAINS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STREETCARS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAX_CARS_PER_TRAIN": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_SHOP_TRAIN": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY_AWARDS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "trains": {
+    "trackBuildingId": "train_track",
+    "stationBuildingId": "train_station",
+    "speedTilesPerSecond": 3,
+    "dwellSeconds": 20,
+    "maxTrains": 6
+  },
+  "streetcars": {
+    "stopBuildingId": "streetcar_stop",
+    "trackBuildingId": "streetcar_track",
+    "demandReductionFactor": 0.7,
+    "serviceRadius": 12,
+    "speedTilesPerSecond": 1.5
+  },
+  "trainCars": [
+    {
+      "id": "passenger_basic",
+      "kind": "passenger",
+      "capacity": 40,
+      "price": 2000,
+      "currencyId": "simoleons",
+      "unlock": {
+        "kind": "rank",
+        "rank": 1
+      }
+    },
+    {
+      "id": "passenger_standard",
+      "kind": "passenger",
+      "capacity": 60,
+      "price": 6000,
+      "currencyId": "simoleons",
+      "unlock": {
+        "kind": "rank",
+        "rank": 1
+      }
+    },
+    {
+      "id": "passenger_double",
+      "kind": "passenger",
+      "capacity": 90,
+      "price": 15000,
+      "currencyId": "simoleons",
+      "unlock": {
+        "kind": "rank",
+        "rank": 2
+      }
+    },
+    {
+      "id": "passenger_express",
+      "kind": "passenger",
+      "capacity": 120,
+      "price": 30,
+      "currencyId": "cityCash",
+      "unlock": {
+        "kind": "rank",
+        "rank": 3
+      }
+    },
+    {
+      "id": "passenger_luxury",
+      "kind": "passenger",
+      "capacity": 160,
+      "price": 40,
+      "currencyId": "railTokens",
+      "unlock": {
+        "kind": "rank",
+        "rank": 4
+      }
+    },
+    {
+      "id": "cargo_boxcar",
+      "kind": "cargo",
+      "capacity": 30,
+      "price": 2500,
+      "currencyId": "simoleons",
+      "unlock": {
+        "kind": "rank",
+        "rank": 1
+      }
+    },
+    {
+      "id": "cargo_hopper",
+      "kind": "cargo",
+      "capacity": 50,
+      "price": 7000,
+      "currencyId": "simoleons",
+      "unlock": {
+        "kind": "rank",
+        "rank": 2
+      }
+    },
+    {
+      "id": "cargo_tanker",
+      "kind": "cargo",
+      "capacity": 70,
+      "price": 18000,
+      "currencyId": "simoleons",
+      "unlock": {
+        "kind": "rank",
+        "rank": 2
+      }
+    },
+    {
+      "id": "cargo_refrigerated",
+      "kind": "cargo",
+      "capacity": 100,
+      "price": 25,
+      "currencyId": "railTokens",
+      "unlock": {
+        "kind": "rank",
+        "rank": 3
+      }
+    },
+    {
+      "id": "cargo_flatbed",
+      "kind": "cargo",
+      "capacity": 140,
+      "price": 40,
+      "currencyId": "cityCash",
+      "unlock": {
+        "kind": "rank",
+        "rank": 4
+      }
+    },
+    {
+      "id": "cargo_armoured",
+      "kind": "cargo",
+      "capacity": 200,
+      "price": 80,
+      "currencyId": "railTokens",
+      "unlock": {
+        "kind": "rank",
+        "rank": 5
+      }
+    }
+  ],
+  "maxCarsPerTrain": 6,
+  "trainShopTrain": {
+    "id": "train",
+    "price": 5000,
+    "currencyId": "simoleons",
+    "unlock": {
+      "kind": "rank",
+      "rank": 1
+    }
+  },
+  "rankThresholds": [
+    100,
+    300,
+    700,
+    1400,
+    2500,
+    4200,
+    6600,
+    10000,
+    15000
+  ],
+  "maxRank": 10,
+  "deliveryAwards": {
+    "xp": {
+      "base": 10,
+      "perRank": 5,
+      "perRequirement": 10
+    },
+    "railTokens": {
+      "base": 1,
+      "perRank": 1,
+      "perRequirement": 1
+    },
+    "passProgress": {
+      "base": 5,
+      "perRank": 2,
+      "perRequirement": 5
+    }
+  },
+  "trainPassTiers": [
+    {
+      "threshold": 20,
+      "reward": {
+        "simoleons": 1000
+      }
+    },
+    {
+      "threshold": 60,
+      "reward": {
+        "railTokens": 5
+      }
+    },
+    {
+      "threshold": 120,
+      "reward": {
+        "simoleons": 4000
+      }
+    },
+    {
+      "threshold": 200,
+      "reward": {
+        "cityCash": 2
+      }
+    },
+    {
+      "threshold": 300,
+      "reward": {
+        "railTokens": 15
+      }
+    },
+    {
+      "threshold": 430,
+      "reward": {
+        "simoleons": 10000
+      }
+    },
+    {
+      "threshold": 600,
+      "reward": {
+        "cityCash": 5
+      }
+    },
+    {
+      "threshold": 800,
+      "reward": {
+        "railTokens": 30
+      }
+    }
+  ],
+  "delivery": {
+    "minSlots": 1,
+    "maxSlots": 6,
+    "ranksPerExtraSlot": 2,
+    "secondRequirementRank": 2,
+    "baseCapacity": 20,
+    "capacityPerRank": 15,
+    "spreadBase": 20,
+    "spreadPerRank": 15,
+    "maxCapacity": 400,
+    "minTimeLimitSeconds": 1800,
+    "maxTimeLimitSeconds": 14400,
+    "rewardPerCapacity": 5,
+    "rewardPerRank": 50,
+    "minTripSeconds": 1,
+    "maxTripSeconds": 86400
+  }
+}

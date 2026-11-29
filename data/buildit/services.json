@@ -1,0 +1,447 @@
+{
+  "$provenance": {
+    "SERVICE_NETWORKS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_PENALTIES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATION_CAPS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "serviceNetworkIds": [
+    "power",
+    "water",
+    "sewage",
+    "garbage",
+    "fire",
+    "police",
+    "health",
+    "education",
+    "transport",
+    "control"
+  ],
+  "serviceNetworks": {
+    "power": {
+      "id": "power",
+      "name": "Power",
+      "demandPerResident": 0.25,
+      "buildings": [
+        {
+          "id": "wind_turbine",
+          "name": "Wind Turbine",
+          "cost": 400,
+          "unlockLevel": 2,
+          "maintenancePerHour": 4,
+          "capacity": 6,
+          "range": 12,
+          "buildSeconds": 180
+        },
+        {
+          "id": "power_plant",
+          "name": "Coal Plant",
+          "cost": 1000,
+          "unlockLevel": 2,
+          "maintenancePerHour": 15,
+          "capacity": 40,
+          "range": 18,
+          "buildSeconds": 600
+        },
+        {
+          "id": "solar_farm",
+          "name": "Solar Farm",
+          "cost": 1200,
+          "unlockLevel": 6,
+          "maintenancePerHour": 10,
+          "capacity": 16,
+          "range": 16,
+          "buildSeconds": 600
+        }
+      ]
+    },
+    "water": {
+      "id": "water",
+      "name": "Water",
+      "demandPerResident": 0.25,
+      "buildings": [
+        {
+          "id": "water_tower",
+          "name": "Water Tower",
+          "cost": 500,
+          "unlockLevel": 2,
+          "maintenancePerHour": 5,
+          "capacity": 12,
+          "range": 12,
+          "buildSeconds": 300
+        },
+        {
+          "id": "water_pump",
+          "name": "Pump Station",
+          "cost": 900,
+          "unlockLevel": 5,
+          "maintenancePerHour": 12,
+          "capacity": 30,
+          "range": 20,
+          "buildSeconds": 420
+        },
+        {
+          "id": "water_works",
+          "name": "Water Works",
+          "cost": 2400,
+          "unlockLevel": 11,
+          "maintenancePerHour": 30,
+          "capacity": 90,
+          "range": 28,
+          "buildSeconds": 900
+        }
+      ]
+    },
+    "sewage": {
+      "id": "sewage",
+      "name": "Sewage",
+      "demandPerResident": 0.25,
+      "buildings": [
+        {
+          "id": "septic_tank",
+          "name": "Septic Tank",
+          "cost": 300,
+          "unlockLevel": 2,
+          "maintenancePerHour": 3,
+          "capacity": 12,
+          "range": 8,
+          "buildSeconds": 120
+        },
+        {
+          "id": "sewage_outlet",
+          "name": "Sewage Outlet",
+          "cost": 600,
+          "unlockLevel": 3,
+          "maintenancePerHour": 6,
+          "capacity": 40,
+          "range": 14,
+          "buildSeconds": 300
+        },
+        {
+          "id": "sewage_plant",
+          "name": "Sewage Treatment Plant",
+          "cost": 2000,
+          "unlockLevel": 9,
+          "maintenancePerHour": 20,
+          "capacity": 160,
+          "range": 22,
+          "buildSeconds": 900
+        }
+      ]
+    },
+    "garbage": {
+      "id": "garbage",
+      "name": "Garbage",
+      "demandPerResident": 0.25,
+      "buildings": [
+        {
+          "id": "compost_site",
+          "name": "Compost Site",
+          "cost": 350,
+          "unlockLevel": 2,
+          "maintenancePerHour": 3,
+          "capacity": 12,
+          "range": 8,
+          "buildSeconds": 120
+        },
+        {
+          "id": "garbage_dump",
+          "name": "Garbage Dump",
+          "cost": 700,
+          "unlockLevel": 3,
+          "maintenancePerHour": 6,
+          "capacity": 40,
+          "range": 14,
+          "buildSeconds": 300
+        },
+        {
+          "id": "recycling_center",
+          "name": "Recycling Center",
+          "cost": 2200,
+          "unlockLevel": 10,
+          "maintenancePerHour": 22,
+          "capacity": 160,
+          "range": 22,
+          "buildSeconds": 900
+        }
+      ]
+    },
+    "fire": {
+      "id": "fire",
+      "name": "Fire",
+      "demandPerResident": 0,
+      "buildings": [
+        {
+          "id": "fire_post",
+          "name": "Fire Post",
+          "cost": 450,
+          "unlockLevel": 3,
+          "maintenancePerHour": 5,
+          "capacity": 12,
+          "range": 8,
+          "buildSeconds": 240
+        },
+        {
+          "id": "fire_station",
+          "name": "Fire Station",
+          "cost": 900,
+          "unlockLevel": 5,
+          "maintenancePerHour": 10,
+          "capacity": 30,
+          "range": 14,
+          "buildSeconds": 600
+        },
+        {
+          "id": "fire_hq",
+          "name": "Fire Headquarters",
+          "cost": 2600,
+          "unlockLevel": 10,
+          "maintenancePerHour": 30,
+          "capacity": 120,
+          "range": 20,
+          "buildSeconds": 1200
+        }
+      ]
+    },
+    "police": {
+      "id": "police",
+      "name": "Police",
+      "demandPerResident": 0,
+      "buildings": [
+        {
+          "id": "police_kiosk",
+          "name": "Police Kiosk",
+          "cost": 500,
+          "unlockLevel": 3,
+          "maintenancePerHour": 5,
+          "capacity": 12,
+          "range": 8,
+          "buildSeconds": 240
+        },
+        {
+          "id": "police_station",
+          "name": "Police Station",
+          "cost": 1200,
+          "unlockLevel": 6,
+          "maintenancePerHour": 12,
+          "capacity": 30,
+          "range": 14,
+          "buildSeconds": 600
+        },
+        {
+          "id": "police_hq",
+          "name": "Police Headquarters",
+          "cost": 3000,
+          "unlockLevel": 11,
+          "maintenancePerHour": 32,
+          "capacity": 120,
+          "range": 20,
+          "buildSeconds": 1200
+        }
+      ]
+    },
+    "health": {
+      "id": "health",
+      "name": "Health",
+      "demandPerResident": 0,
+      "buildings": [
+        {
+          "id": "first_aid_post",
+          "name": "First Aid Post",
+          "cost": 450,
+          "unlockLevel": 3,
+          "maintenancePerHour": 5,
+          "capacity": 12,
+          "range": 10,
+          "buildSeconds": 240
+        },
+        {
+          "id": "clinic",
+          "name": "Clinic",
+          "cost": 1000,
+          "unlockLevel": 7,
+          "maintenancePerHour": 12,
+          "capacity": 40,
+          "range": 16,
+          "buildSeconds": 600
+        },
+        {
+          "id": "hospital",
+          "name": "Hospital",
+          "cost": 3200,
+          "unlockLevel": 11,
+          "maintenancePerHour": 35,
+          "capacity": 140,
+          "range": 22,
+          "buildSeconds": 1500
+        }
+      ]
+    },
+    "education": {
+      "id": "education",
+      "name": "Education",
+      "demandPerResident": 0,
+      "buildings": [
+        {
+          "id": "kindergarten",
+          "name": "Kindergarten",
+          "cost": 600,
+          "unlockLevel": 4,
+          "maintenancePerHour": 6,
+          "capacity": 12,
+          "range": 10,
+          "buildSeconds": 300
+        },
+        {
+          "id": "school",
+          "name": "School",
+          "cost": 1500,
+          "unlockLevel": 8,
+          "maintenancePerHour": 15,
+          "capacity": 40,
+          "range": 16,
+          "buildSeconds": 900
+        },
+        {
+          "id": "college",
+          "name": "College",
+          "cost": 3500,
+          "unlockLevel": 12,
+          "maintenancePerHour": 38,
+          "capacity": 140,
+          "range": 22,
+          "buildSeconds": 1500
+        }
+      ]
+    },
+    "transport": {
+      "id": "transport",
+      "name": "Transport",
+      "demandPerResident": 0,
+      "buildings": [
+        {
+          "id": "bus_stop",
+          "name": "Bus Stop",
+          "cost": 500,
+          "unlockLevel": 4,
+          "maintenancePerHour": 5,
+          "capacity": 30,
+          "range": 10,
+          "buildSeconds": 180
+        },
+        {
+          "id": "train_station",
+          "name": "Train Station",
+          "cost": 3000,
+          "unlockLevel": 12,
+          "maintenancePerHour": 25,
+          "capacity": 150,
+          "range": 22,
+          "buildSeconds": 1200
+        }
+      ]
+    },
+    "control": {
+      "id": "control",
+      "name": "Control Grid",
+      "demandPerResident": 0,
+      "buildings": [
+        {
+          "id": "control_hub",
+          "name": "Control Hub",
+          "cost": 20000,
+          "unlockLevel": 30,
+          "maintenancePerHour": 40,
+          "capacity": 60,
+          "range": 20,
+          "buildSeconds": 2400
+        }
+      ]
+    }
+  },
+  "servicePenalties": {
+    "sewage": {
+      "taxMultiplier": 0.8,
+      "happiness": 5
+    },
+    "garbage": {
+      "taxMultiplier": 0.85,
+      "happiness": 4
+    },
+    "fire": {
+      "taxMultiplier": 1,
+      "happiness": 3
+    },
+    "police": {
+      "taxMultiplier": 1,
+      "happiness": 5
+    },
+    "health": {
+      "taxMultiplier": 1,
+      "happiness": 4
+    },
+    "education": {
+      "taxMultiplier": 1,
+      "happiness": 3
+    }
+  },
+  "essentialServices": [
+    {
+      "id": "power",
+      "net": "power",
+      "group": "basic"
+    },
+    {
+      "id": "water",
+      "net": "water",
+      "group": "basic"
+    },
+    {
+      "id": "sewage",
+      "net": "sewage",
+      "group": "basic"
+    },
+    {
+      "id": "garbage",
+      "net": "garbage",
+      "group": "basic"
+    },
+    {
+      "id": "fire",
+      "net": "fire",
+      "group": "emergency"
+    },
+    {
+      "id": "police",
+      "net": "police",
+      "group": "emergency"
+    },
+    {
+      "id": "health",
+      "net": "clinic",
+      "group": "emergency"
+    },
+    {
+      "id": "education",
+      "net": "school",
+      "group": "specialization"
+    }
+  ],
+  "specializationCaps": {
+    "happiness": 20,
+    "taxMultiplier": 0.5,
+    "populationCapacity": 5000
+  }
+}

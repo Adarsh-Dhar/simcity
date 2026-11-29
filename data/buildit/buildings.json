@@ -1,0 +1,6040 @@
+{
+  "$provenance": {
+    "dirt_road.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dirt_road.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dirt_road.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dirt_road.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "street.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "street.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "street.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "street.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "roundabout.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "roundabout.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "roundabout.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "roundabout.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "avenue.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "avenue.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "avenue.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "avenue.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highway.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highway.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highway.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highway.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cottage.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cottage.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cottage.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cottage.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cottage.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_house.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_house.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_house.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_house.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_house.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "townhouse.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "townhouse.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "townhouse.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "townhouse.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "townhouse.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "apartment_block.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "apartment_block.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "apartment_block.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "apartment_block.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "apartment_block.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highrise.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highrise.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highrise.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highrise.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "highrise.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "farm.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "farm.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "farm.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "farm.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "forestry_camp.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "forestry_camp.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "forestry_camp.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "forestry_camp.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "quarry.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "quarry.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "quarry.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "quarry.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "iron_mine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "iron_mine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "iron_mine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "iron_mine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "metal_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "metal_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "metal_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "metal_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wood_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wood_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wood_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wood_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "plastic_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "plastic_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "plastic_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "plastic_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "seed_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "seed_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "seed_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "seed_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mineral_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mineral_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mineral_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mineral_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "chemical_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "chemical_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "chemical_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "chemical_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lumber_mill.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lumber_mill.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lumber_mill.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lumber_mill.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "brickworks.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "brickworks.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "brickworks.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "brickworks.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "general_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "general_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "general_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "general_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "grocery.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "grocery.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "grocery.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "grocery.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cafe.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cafe.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cafe.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cafe.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "market_square.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "market_square.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "market_square.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "market_square.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bank.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bank.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bank.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bank.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mall.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mall.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mall.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mall.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hardware_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hardware_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hardware_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hardware_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "farmers_market.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "farmers_market.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "farmers_market.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "farmers_market.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fashion_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fashion_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fashion_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fashion_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bakery.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bakery.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bakery.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bakery.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "electronics_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "electronics_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "electronics_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "electronics_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "furniture_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "furniture_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "furniture_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "furniture_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clay_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clay_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clay_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clay_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sand_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sand_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sand_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sand_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cotton_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cotton_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cotton_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cotton_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "copper_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "copper_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "copper_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "copper_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "rubber_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "rubber_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "rubber_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "rubber_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "grain_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "grain_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "grain_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "grain_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sugar_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sugar_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sugar_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sugar_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "salt_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "salt_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "salt_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "salt_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "resin_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "resin_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "resin_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "resin_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "silica_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "silica_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "silica_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "silica_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fiber_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fiber_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fiber_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fiber_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dye_factory.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dye_factory.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dye_factory.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "dye_factory.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pottery_studio.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pottery_studio.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pottery_studio.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pottery_studio.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "glassworks.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "glassworks.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "glassworks.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "glassworks.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "textile_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "textile_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "textile_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "textile_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wire_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wire_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wire_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wire_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tire_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tire_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tire_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tire_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tailor.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tailor.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tailor.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tailor.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pasta_house.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pasta_house.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pasta_house.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pasta_house.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garden_center.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garden_center.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garden_center.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garden_center.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "candy_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "candy_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "candy_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "candy_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "soap_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "soap_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "soap_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "soap_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deli.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deli.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deli.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deli.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "appliance_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "appliance_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "appliance_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "appliance_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lighting_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lighting_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lighting_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lighting_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pharmacy.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pharmacy.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pharmacy.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pharmacy.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bookshop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bookshop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bookshop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bookshop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "paint_shop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "paint_shop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "paint_shop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "paint_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "toy_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "toy_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "toy_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "toy_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "jewelry_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "jewelry_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "jewelry_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "jewelry_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tool_depot.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tool_depot.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tool_depot.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tool_depot.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "trade_depot.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "trade_depot.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "trade_depot.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "trade_depot.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "global_trade_hq.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "global_trade_hq.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "global_trade_hq.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "global_trade_hq.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cargo_dock.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cargo_dock.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cargo_dock.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cargo_dock.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wind_turbine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wind_turbine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wind_turbine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "wind_turbine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "power_plant.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "power_plant.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "power_plant.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "power_plant.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "solar_farm.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "solar_farm.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "solar_farm.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "solar_farm.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_tower.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_tower.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_tower.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_tower.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_pump.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_pump.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_pump.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_pump.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_outlet.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_outlet.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_outlet.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_outlet.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_outlet.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_plant.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_plant.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_plant.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_plant.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sewage_plant.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garbage_dump.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garbage_dump.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garbage_dump.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garbage_dump.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "garbage_dump.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "recycling_center.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "recycling_center.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "recycling_center.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "recycling_center.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "recycling_center.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "septic_tank.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "septic_tank.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "septic_tank.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "septic_tank.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "septic_tank.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compost_site.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compost_site.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compost_site.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compost_site.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compost_site.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_works.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_works.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_works.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water_works.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bus_stop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bus_stop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bus_stop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bus_stop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bus_stop.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "streetcar_stop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "streetcar_stop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "streetcar_stop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "streetcar_stop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "streetcar_track.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "streetcar_track.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "streetcar_track.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "streetcar_track.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_track.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_track.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_track.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_track.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "train_station.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_station.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_station.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clinic.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clinic.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clinic.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clinic.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "clinic.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "school.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "school.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "school.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "school.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "school.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_post.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_post.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_post.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_post.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_post.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_hq.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_hq.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_hq.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_hq.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fire_hq.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_kiosk.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_kiosk.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_kiosk.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_kiosk.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_kiosk.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_hq.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_hq.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_hq.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_hq.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "police_hq.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "first_aid_post.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "first_aid_post.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "first_aid_post.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "first_aid_post.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "first_aid_post.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hospital.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hospital.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hospital.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hospital.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hospital.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "kindergarten.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "kindergarten.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "kindergarten.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "kindergarten.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "kindergarten.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "college.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "college.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "college.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "college.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "college.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "city_hall.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "city_hall.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "city_hall.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "city_hall.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "vu_tower.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Vu_Tower"
+    },
+    "vu_tower.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Vu_Tower"
+    },
+    "vu_tower.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "vu_tower.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Vu_Tower"
+    },
+    "meteorology_center.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "meteorology_center.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "meteorology_center.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "meteorology_center.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "maxis_manor.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "maxis_manor.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "maxis_manor.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "maxis_manor.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "control_hub.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "control_hub.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "control_hub.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "control_hub.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "control_hub.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_pod.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_pod.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_pod.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_pod.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_pod.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_loft.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_loft.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_loft.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_loft.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_loft.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_spire.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_spire.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_spire.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_spire.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_spire.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_lab.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_lab.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_lab.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_lab.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_research_center.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_research_center.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_research_center.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "omega_research_center.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neomall.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neomall.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neomall.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neomall.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neobank.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neobank.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neobank.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neobank.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neostorage.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neostorage.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neostorage.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neostorage.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "neostorage.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "park.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "park.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "park.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "park.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "playground.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "playground.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "playground.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "playground.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "plaza.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "plaza.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "plaza.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "plaza.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "water.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "canal.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "canal.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "canal.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "canal.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bridge.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bridge.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bridge.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bridge.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_field.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_field.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_field.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sports_field.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lake_park.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lake_park.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lake_park.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lake_park.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "warehouse.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "warehouse.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "warehouse.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "warehouse.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "warehouse.capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_flower_garden.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_flower_garden.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_flower_garden.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_flower_garden.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_fountain_park.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_fountain_park.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_fountain_park.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_fountain_park.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_library.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_library.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_library.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_library.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_university.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_university.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_university.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_university.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_cinema.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_cinema.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_cinema.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_cinema.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stadium.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stadium.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stadium.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stadium.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_casino.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_casino.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_casino.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_casino.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_statue.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_statue.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_statue.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_statue.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_monument.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_monument.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_monument.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_monument.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_bus_depot.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_bus_depot.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_bus_depot.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_bus_depot.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_subway.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_subway.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_subway.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_subway.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_playground.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_playground.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_playground.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_playground.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_city_square.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_city_square.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_city_square.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_city_square.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_botanic_garden.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_botanic_garden.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_botanic_garden.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_botanic_garden.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_zen_park.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_zen_park.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_zen_park.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_zen_park.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_primary_academy.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_primary_academy.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_primary_academy.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_primary_academy.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_art_school.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_art_school.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_art_school.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_art_school.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_science_museum.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_science_museum.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_science_museum.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_science_museum.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_research_lab.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_research_lab.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_research_lab.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_research_lab.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_arcade.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_arcade.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_arcade.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_arcade.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_theater.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_theater.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_theater.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_theater.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_amusement_park.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_amusement_park.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_amusement_park.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_amusement_park.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_concert_hall.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_concert_hall.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_concert_hall.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_concert_hall.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lottery_kiosk.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lottery_kiosk.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lottery_kiosk.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lottery_kiosk.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_card_club.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_card_club.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_card_club.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_card_club.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_racetrack.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_racetrack.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_racetrack.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_racetrack.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_slot_hall.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_slot_hall.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_slot_hall.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_slot_hall.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grand_casino.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grand_casino.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grand_casino.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grand_casino.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_clock_tower.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_clock_tower.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_clock_tower.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_clock_tower.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_obelisk.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_obelisk.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_obelisk.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_obelisk.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grand_arch.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grand_arch.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grand_arch.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grand_arch.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_sky_tower.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_sky_tower.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_sky_tower.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_sky_tower.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_taxi_stand.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_taxi_stand.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_taxi_stand.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_taxi_stand.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tram_stop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tram_stop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tram_stop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tram_stop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_rail_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_rail_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_rail_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_rail_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_air_terminal.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_air_terminal.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_air_terminal.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_air_terminal.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_dawn_shrine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_dawn_shrine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_dawn_shrine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_dawn_shrine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_dawn_temple.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_dawn_temple.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_dawn_temple.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_dawn_temple.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lotus_shrine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lotus_shrine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lotus_shrine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lotus_shrine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lotus_temple.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lotus_temple.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lotus_temple.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_lotus_temple.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_star_shrine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_star_shrine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_star_shrine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_star_shrine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_star_temple.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_star_temple.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_star_temple.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_star_temple.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stone_shrine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stone_shrine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stone_shrine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stone_shrine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stone_temple.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stone_temple.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stone_temple.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_stone_temple.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tide_shrine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tide_shrine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tide_shrine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tide_shrine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tide_temple.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tide_temple.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tide_temple.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tide_temple.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grove_shrine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grove_shrine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grove_shrine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grove_shrine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grove_temple.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grove_temple.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grove_temple.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_grove_temple.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_ember_shrine.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_ember_shrine.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_ember_shrine.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_ember_shrine.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_ember_temple.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_ember_temple.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_ember_temple.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_ember_temple.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_forest_cafe.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_forest_cafe.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_forest_cafe.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_forest_cafe.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_desert_bazaar.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_desert_bazaar.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_desert_bazaar.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_desert_bazaar.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_industrial_pier.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_industrial_pier.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_industrial_pier.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_industrial_pier.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_tundra_lodge.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_tundra_lodge.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_tundra_lodge.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_tundra_lodge.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_island_resort.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_island_resort.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_island_resort.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_hot_island_resort.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_food_court.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_food_court.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_food_court.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_food_court.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_night_market.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_night_market.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_night_market.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_night_market.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_beach_club.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_beach_club.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_beach_club.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_beach_club.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_rooftop_lounge.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_rooftop_lounge.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_rooftop_lounge.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_rooftop_lounge.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tech_hub.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tech_hub.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tech_hub.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_tech_hub.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_skyline_lofts.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_skyline_lofts.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_skyline_lofts.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "spec_skyline_lofts.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_lantern_arch.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_lantern_arch.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_lantern_arch.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_lantern_arch.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_mosaic_bench.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_mosaic_bench.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_mosaic_bench.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_mosaic_bench.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_terrace_garden.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_terrace_garden.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_terrace_garden.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_terrace_garden.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_wind_chimes.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_wind_chimes.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_wind_chimes.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_wind_chimes.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_glass_pavilion.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_glass_pavilion.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_glass_pavilion.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bp_glass_pavilion.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_koi_pond.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_koi_pond.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_koi_pond.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "deco_koi_pond.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "serenity_shore.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "serenity_shore.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "serenity_shore.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "serenity_shore.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_canal.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_canal.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_canal.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "small_canal.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lantern_garden.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lantern_garden.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lantern_garden.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "lantern_garden.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "aurora_pavilion.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "aurora_pavilion.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "aurora_pavilion.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "aurora_pavilion.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "beacon_arch.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "beacon_arch.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "beacon_arch.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "beacon_arch.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "buildings": [
+    {
+      "id": "dirt_road",
+      "name": "Dirt Road",
+      "category": "road",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5
+      },
+      "buildSeconds": 0,
+      "unlockLevel": 1
+    },
+    {
+      "id": "street",
+      "name": "Street",
+      "category": "road",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 10
+      },
+      "buildSeconds": 0,
+      "unlockLevel": 1
+    },
+    {
+      "id": "roundabout",
+      "name": "Roundabout",
+      "category": "road",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 80
+      },
+      "buildSeconds": 0,
+      "unlockLevel": 4
+    },
+    {
+      "id": "avenue",
+      "name": "Avenue",
+      "category": "road",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 30
+      },
+      "buildSeconds": 0,
+      "unlockLevel": 6
+    },
+    {
+      "id": "highway",
+      "name": "Highway",
+      "category": "road",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 80
+      },
+      "buildSeconds": 0,
+      "unlockLevel": 14
+    },
+    {
+      "id": "cottage",
+      "name": "Cottage",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 100
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "needs": {
+        "power": 1,
+        "water": 1
+      }
+    },
+    {
+      "id": "small_house",
+      "name": "Small House",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 250,
+        "planks": 10
+      },
+      "buildSeconds": 180,
+      "unlockLevel": 2,
+      "needs": {
+        "power": 2,
+        "water": 2
+      }
+    },
+    {
+      "id": "townhouse",
+      "name": "Townhouse Row",
+      "category": "housing",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 600,
+        "planks": 20,
+        "bricks": 10
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 4,
+      "needs": {
+        "power": 4,
+        "water": 4
+      }
+    },
+    {
+      "id": "apartment_block",
+      "name": "Apartment Block",
+      "category": "housing",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1500,
+        "bricks": 30,
+        "metal": 20
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 6,
+      "needs": {
+        "power": 10,
+        "water": 10
+      }
+    },
+    {
+      "id": "highrise",
+      "name": "Highrise",
+      "category": "housing",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 3500,
+        "bricks": 60,
+        "metal": 40
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 9,
+      "needs": {
+        "power": 22,
+        "water": 22
+      }
+    },
+    {
+      "id": "farm",
+      "name": "Farm",
+      "category": "resource",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 150
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 1,
+      "produces": {
+        "resource": "food",
+        "perHour": 12,
+        "bufferSize": 24
+      },
+      "needs": {
+        "water": 1
+      },
+      "jobs": 4
+    },
+    {
+      "id": "forestry_camp",
+      "name": "Forestry Camp",
+      "category": "resource",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 200
+      },
+      "buildSeconds": 180,
+      "unlockLevel": 1,
+      "produces": {
+        "resource": "timber",
+        "perHour": 10,
+        "bufferSize": 20
+      },
+      "jobs": 5
+    },
+    {
+      "id": "quarry",
+      "name": "Quarry",
+      "category": "resource",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 400,
+        "planks": 20
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 3,
+      "produces": {
+        "resource": "stone",
+        "perHour": 8,
+        "bufferSize": 16
+      },
+      "needs": {
+        "power": 1
+      },
+      "jobs": 5
+    },
+    {
+      "id": "iron_mine",
+      "name": "Iron Mine",
+      "category": "resource",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 800,
+        "planks": 30
+      },
+      "buildSeconds": 420,
+      "unlockLevel": 5,
+      "produces": {
+        "resource": "metal",
+        "perHour": 6,
+        "bufferSize": 12
+      },
+      "needs": {
+        "power": 1
+      },
+      "jobs": 6
+    },
+    {
+      "id": "metal_factory",
+      "name": "Metal Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 300
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "jobs": 4
+    },
+    {
+      "id": "wood_factory",
+      "name": "Wood Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 300
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "jobs": 4
+    },
+    {
+      "id": "plastic_factory",
+      "name": "Plastic Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 600
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 3,
+      "jobs": 4
+    },
+    {
+      "id": "seed_factory",
+      "name": "Seed Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 800
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 4,
+      "jobs": 4
+    },
+    {
+      "id": "mineral_factory",
+      "name": "Mineral Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 6,
+      "jobs": 4
+    },
+    {
+      "id": "chemical_factory",
+      "name": "Chemical Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 2000
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 9,
+      "jobs": 4
+    },
+    {
+      "id": "lumber_mill",
+      "name": "Lumber Mill",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 500
+      },
+      "buildSeconds": 480,
+      "unlockLevel": 3,
+      "recipe": {
+        "inputs": {
+          "timber": 6
+        },
+        "outputs": {
+          "planks": 5
+        },
+        "durationSeconds": 1200,
+        "jobSlots": 2
+      },
+      "autoRun": false,
+      "jobs": 6
+    },
+    {
+      "id": "brickworks",
+      "name": "Brickworks",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 800,
+        "planks": 20
+      },
+      "buildSeconds": 720,
+      "unlockLevel": 5,
+      "recipe": {
+        "inputs": {
+          "stone": 6
+        },
+        "outputs": {
+          "bricks": 5
+        },
+        "durationSeconds": 1800,
+        "jobSlots": 2
+      },
+      "autoRun": false,
+      "jobs": 8
+    },
+    {
+      "id": "factory",
+      "name": "Goods Factory",
+      "category": "industry",
+      "width": 6,
+      "height": 4,
+      "cost": {
+        "coins": 1500,
+        "planks": 40,
+        "metal": 20
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 7,
+      "recipe": {
+        "inputs": {
+          "planks": 4,
+          "metal": 2
+        },
+        "outputs": {
+          "goods": 8
+        },
+        "durationSeconds": 1200,
+        "jobSlots": 2
+      },
+      "autoRun": false,
+      "jobs": 10
+    },
+    {
+      "id": "general_store",
+      "name": "General Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 300
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 2,
+      "jobs": 6,
+      "taxBonus": 0.02,
+      "sells": {
+        "resources": [
+          "goods"
+        ],
+        "pricePerUnit": 3,
+        "maxPerHour": 6,
+        "customerRadius": 8,
+        "consumptionPerHour": {
+          "goods": 0.03
+        }
+      }
+    },
+    {
+      "id": "grocery",
+      "name": "Grocery",
+      "category": "commercial",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 500,
+        "planks": 10
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 3,
+      "jobs": 6,
+      "sells": {
+        "resources": [
+          "food"
+        ],
+        "pricePerUnit": 2,
+        "maxPerHour": 10,
+        "customerRadius": 8,
+        "consumptionPerHour": {
+          "food": 0.05
+        }
+      }
+    },
+    {
+      "id": "cafe",
+      "name": "Café",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 400
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 4,
+      "jobs": 4,
+      "service": {
+        "kind": "cafe",
+        "radius": 5
+      }
+    },
+    {
+      "id": "market_square",
+      "name": "Market Square",
+      "category": "commercial",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1100,
+        "planks": 20
+      },
+      "buildSeconds": 480,
+      "unlockLevel": 5,
+      "jobs": 8,
+      "sells": {
+        "resources": [
+          "goods",
+          "food"
+        ],
+        "pricePerUnit": 3,
+        "maxPerHour": 12,
+        "customerRadius": 10,
+        "consumptionPerHour": {
+          "goods": 0.03,
+          "food": 0.05
+        }
+      }
+    },
+    {
+      "id": "bank",
+      "name": "Bank",
+      "category": "commercial",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 1200,
+        "bricks": 20
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 8,
+      "jobs": 8,
+      "taxBonus": 0.1
+    },
+    {
+      "id": "mall",
+      "name": "Mall",
+      "category": "commercial",
+      "width": 6,
+      "height": 4,
+      "cost": {
+        "coins": 3000,
+        "bricks": 50,
+        "metal": 30
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 11,
+      "jobs": 20,
+      "sells": {
+        "resources": [
+          "goods"
+        ],
+        "pricePerUnit": 4,
+        "maxPerHour": 40,
+        "customerRadius": 14,
+        "consumptionPerHour": {
+          "goods": 0.03
+        }
+      }
+    },
+    {
+      "id": "hardware_store",
+      "name": "Hardware Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 400
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 1,
+      "jobs": 4
+    },
+    {
+      "id": "farmers_market",
+      "name": "Farmers Market",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 700
+      },
+      "buildSeconds": 180,
+      "unlockLevel": 4,
+      "jobs": 4
+    },
+    {
+      "id": "fashion_store",
+      "name": "Fashion Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1000
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 6,
+      "jobs": 4
+    },
+    {
+      "id": "bakery",
+      "name": "Bakery",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1800
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 11,
+      "jobs": 4
+    },
+    {
+      "id": "electronics_store",
+      "name": "Electronics Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 420,
+      "unlockLevel": 13,
+      "jobs": 4
+    },
+    {
+      "id": "furniture_store",
+      "name": "Furniture Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 4000
+      },
+      "buildSeconds": 480,
+      "unlockLevel": 15,
+      "jobs": 4
+    },
+    {
+      "id": "clay_factory",
+      "name": "Clay Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 500
+      },
+      "buildSeconds": 90,
+      "unlockLevel": 3,
+      "jobs": 4
+    },
+    {
+      "id": "sand_factory",
+      "name": "Sand Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 600
+      },
+      "buildSeconds": 110,
+      "unlockLevel": 5,
+      "jobs": 4
+    },
+    {
+      "id": "cotton_factory",
+      "name": "Cotton Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 800
+      },
+      "buildSeconds": 130,
+      "unlockLevel": 7,
+      "jobs": 4
+    },
+    {
+      "id": "copper_factory",
+      "name": "Copper Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1000
+      },
+      "buildSeconds": 140,
+      "unlockLevel": 8,
+      "jobs": 4
+    },
+    {
+      "id": "rubber_factory",
+      "name": "Rubber Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1300
+      },
+      "buildSeconds": 160,
+      "unlockLevel": 10,
+      "jobs": 4
+    },
+    {
+      "id": "grain_factory",
+      "name": "Grain Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1600
+      },
+      "buildSeconds": 180,
+      "unlockLevel": 12,
+      "jobs": 4
+    },
+    {
+      "id": "sugar_factory",
+      "name": "Sugar Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1900
+      },
+      "buildSeconds": 200,
+      "unlockLevel": 14,
+      "jobs": 4
+    },
+    {
+      "id": "salt_factory",
+      "name": "Salt Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 2200
+      },
+      "buildSeconds": 220,
+      "unlockLevel": 16,
+      "jobs": 4
+    },
+    {
+      "id": "resin_factory",
+      "name": "Resin Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 2600
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 18,
+      "jobs": 4
+    },
+    {
+      "id": "silica_factory",
+      "name": "Silica Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 260,
+      "unlockLevel": 20,
+      "jobs": 4
+    },
+    {
+      "id": "fiber_factory",
+      "name": "Fiber Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 3400
+      },
+      "buildSeconds": 280,
+      "unlockLevel": 22,
+      "jobs": 4
+    },
+    {
+      "id": "dye_factory",
+      "name": "Dye Factory",
+      "category": "industry",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 3800
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 24,
+      "jobs": 4
+    },
+    {
+      "id": "pottery_studio",
+      "name": "Pottery Studio",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 8,
+      "jobs": 4
+    },
+    {
+      "id": "glassworks",
+      "name": "Glassworks",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 270,
+      "unlockLevel": 9,
+      "jobs": 4
+    },
+    {
+      "id": "textile_shop",
+      "name": "Textile Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1800
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 10,
+      "jobs": 4
+    },
+    {
+      "id": "wire_shop",
+      "name": "Wire Works",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2000
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 11,
+      "jobs": 4
+    },
+    {
+      "id": "tire_shop",
+      "name": "Tire Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2200
+      },
+      "buildSeconds": 330,
+      "unlockLevel": 12,
+      "jobs": 4
+    },
+    {
+      "id": "tailor",
+      "name": "Tailor",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2500
+      },
+      "buildSeconds": 360,
+      "unlockLevel": 13,
+      "jobs": 4
+    },
+    {
+      "id": "pasta_house",
+      "name": "Pasta House",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2600
+      },
+      "buildSeconds": 360,
+      "unlockLevel": 14,
+      "jobs": 4
+    },
+    {
+      "id": "garden_center",
+      "name": "Garden Center",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2800
+      },
+      "buildSeconds": 390,
+      "unlockLevel": 15,
+      "jobs": 4
+    },
+    {
+      "id": "candy_shop",
+      "name": "Candy Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 390,
+      "unlockLevel": 16,
+      "jobs": 4
+    },
+    {
+      "id": "soap_shop",
+      "name": "Soap Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3200
+      },
+      "buildSeconds": 420,
+      "unlockLevel": 17,
+      "jobs": 4
+    },
+    {
+      "id": "deli",
+      "name": "Deli",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3400
+      },
+      "buildSeconds": 420,
+      "unlockLevel": 18,
+      "jobs": 4
+    },
+    {
+      "id": "sports_store",
+      "name": "Sports Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3600
+      },
+      "buildSeconds": 450,
+      "unlockLevel": 19,
+      "jobs": 4
+    },
+    {
+      "id": "appliance_store",
+      "name": "Appliance Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 4000
+      },
+      "buildSeconds": 480,
+      "unlockLevel": 21,
+      "jobs": 4
+    },
+    {
+      "id": "lighting_store",
+      "name": "Lighting Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 4300
+      },
+      "buildSeconds": 510,
+      "unlockLevel": 22,
+      "jobs": 4
+    },
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 4600
+      },
+      "buildSeconds": 540,
+      "unlockLevel": 23,
+      "jobs": 4
+    },
+    {
+      "id": "bookshop",
+      "name": "Bookshop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 540,
+      "unlockLevel": 24,
+      "jobs": 4
+    },
+    {
+      "id": "paint_shop",
+      "name": "Paint Shop",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5500
+      },
+      "buildSeconds": 570,
+      "unlockLevel": 26,
+      "jobs": 4
+    },
+    {
+      "id": "toy_store",
+      "name": "Toy Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6000
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 27,
+      "jobs": 4
+    },
+    {
+      "id": "jewelry_store",
+      "name": "Jewelry Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6500
+      },
+      "buildSeconds": 630,
+      "unlockLevel": 28,
+      "jobs": 4
+    },
+    {
+      "id": "tool_depot",
+      "name": "Tool Depot",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 7000
+      },
+      "buildSeconds": 660,
+      "unlockLevel": 30,
+      "jobs": 4
+    },
+    {
+      "id": "trade_depot",
+      "name": "Trade Depot",
+      "category": "commercial",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 3,
+      "jobs": 6
+    },
+    {
+      "id": "global_trade_hq",
+      "name": "Global Trade HQ",
+      "category": "commercial",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 4000
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 5,
+      "jobs": 10
+    },
+    {
+      "id": "cargo_dock",
+      "name": "Cargo Dock",
+      "category": "commercial",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 2500
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 8,
+      "jobs": 6
+    },
+    {
+      "id": "wind_turbine",
+      "name": "Wind Turbine",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 400
+      },
+      "buildSeconds": 180,
+      "unlockLevel": 2,
+      "provides": {
+        "power": 6,
+        "range": 12
+      },
+      "jobs": 1
+    },
+    {
+      "id": "power_plant",
+      "name": "Coal Plant",
+      "category": "utility",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1000
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 2,
+      "provides": {
+        "power": 40,
+        "range": 18
+      },
+      "pollution": 2,
+      "jobs": 4
+    },
+    {
+      "id": "solar_farm",
+      "name": "Solar Farm",
+      "category": "utility",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1200,
+        "planks": 20
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 6,
+      "provides": {
+        "power": 16,
+        "range": 16
+      },
+      "jobs": 2
+    },
+    {
+      "id": "water_tower",
+      "name": "Water Tower",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 500
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 2,
+      "provides": {
+        "water": 12,
+        "range": 12
+      }
+    },
+    {
+      "id": "water_pump",
+      "name": "Pump Station",
+      "category": "utility",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 900,
+        "planks": 20
+      },
+      "buildSeconds": 420,
+      "unlockLevel": 5,
+      "provides": {
+        "water": 30,
+        "range": 20
+      },
+      "needs": {
+        "power": 1
+      },
+      "jobs": 4
+    },
+    {
+      "id": "sewage_outlet",
+      "name": "Sewage Outlet",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 600
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 3,
+      "service": {
+        "kind": "sewage",
+        "radius": 14,
+        "capacity": 40
+      },
+      "pollution": 1,
+      "jobs": 2
+    },
+    {
+      "id": "sewage_plant",
+      "name": "Sewage Treatment Plant",
+      "category": "utility",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 2000
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 9,
+      "service": {
+        "kind": "sewage",
+        "radius": 22,
+        "capacity": 160
+      },
+      "jobs": 6
+    },
+    {
+      "id": "garbage_dump",
+      "name": "Garbage Dump",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 700
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 3,
+      "service": {
+        "kind": "garbage",
+        "radius": 14,
+        "capacity": 40
+      },
+      "pollution": 1,
+      "jobs": 2
+    },
+    {
+      "id": "recycling_center",
+      "name": "Recycling Center",
+      "category": "utility",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 2200
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 10,
+      "service": {
+        "kind": "garbage",
+        "radius": 22,
+        "capacity": 160
+      },
+      "jobs": 6
+    },
+    {
+      "id": "septic_tank",
+      "name": "Septic Tank",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 300
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 2,
+      "service": {
+        "kind": "sewage",
+        "radius": 8,
+        "capacity": 12
+      },
+      "jobs": 1
+    },
+    {
+      "id": "compost_site",
+      "name": "Compost Site",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 350
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 2,
+      "service": {
+        "kind": "garbage",
+        "radius": 8,
+        "capacity": 12
+      },
+      "jobs": 1
+    },
+    {
+      "id": "water_works",
+      "name": "Water Works",
+      "category": "utility",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 2400
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 11,
+      "provides": {
+        "water": 90,
+        "range": 28
+      },
+      "jobs": 6
+    },
+    {
+      "id": "bus_stop",
+      "name": "Bus Stop",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 500
+      },
+      "buildSeconds": 180,
+      "unlockLevel": 4,
+      "service": {
+        "kind": "transport",
+        "radius": 10,
+        "capacity": 30
+      },
+      "jobs": 2
+    },
+    {
+      "id": "streetcar_stop",
+      "name": "Streetcar Stop",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 800
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 8
+    },
+    {
+      "id": "streetcar_track",
+      "name": "Streetcar Line",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 60
+      },
+      "buildSeconds": 0,
+      "unlockLevel": 8
+    },
+    {
+      "id": "train_track",
+      "name": "Train Track",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 100
+      },
+      "buildSeconds": 0,
+      "unlockLevel": 12
+    },
+    {
+      "id": "train_station",
+      "name": "Train Station",
+      "category": "service",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 12,
+      "service": {
+        "kind": "transport",
+        "radius": 22,
+        "capacity": 150
+      },
+      "jobs": 10
+    },
+    {
+      "id": "fire_station",
+      "name": "Fire Station",
+      "category": "service",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 900
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 5,
+      "service": {
+        "kind": "fire",
+        "radius": 14,
+        "capacity": 30
+      },
+      "jobs": 8
+    },
+    {
+      "id": "police_station",
+      "name": "Police Station",
+      "category": "service",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 1200,
+        "bricks": 10
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 6,
+      "service": {
+        "kind": "police",
+        "radius": 14,
+        "capacity": 30
+      },
+      "jobs": 8
+    },
+    {
+      "id": "clinic",
+      "name": "Clinic",
+      "category": "service",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1000,
+        "bricks": 20
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 7,
+      "service": {
+        "kind": "clinic",
+        "radius": 16,
+        "capacity": 40
+      },
+      "jobs": 8
+    },
+    {
+      "id": "school",
+      "name": "School",
+      "category": "service",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1500,
+        "bricks": 30,
+        "planks": 10
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 8,
+      "service": {
+        "kind": "school",
+        "radius": 16,
+        "capacity": 40
+      },
+      "jobs": 10
+    },
+    {
+      "id": "fire_post",
+      "name": "Fire Post",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 450
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 3,
+      "service": {
+        "kind": "fire",
+        "radius": 8,
+        "capacity": 12
+      },
+      "jobs": 3
+    },
+    {
+      "id": "fire_hq",
+      "name": "Fire Headquarters",
+      "category": "service",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 2600
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 10,
+      "service": {
+        "kind": "fire",
+        "radius": 20,
+        "capacity": 120
+      },
+      "jobs": 16
+    },
+    {
+      "id": "police_kiosk",
+      "name": "Police Kiosk",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 500
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 3,
+      "service": {
+        "kind": "police",
+        "radius": 8,
+        "capacity": 12
+      },
+      "jobs": 3
+    },
+    {
+      "id": "police_hq",
+      "name": "Police Headquarters",
+      "category": "service",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 11,
+      "service": {
+        "kind": "police",
+        "radius": 20,
+        "capacity": 120
+      },
+      "jobs": 16
+    },
+    {
+      "id": "first_aid_post",
+      "name": "First Aid Post",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 450
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 3,
+      "service": {
+        "kind": "clinic",
+        "radius": 10,
+        "capacity": 12
+      },
+      "jobs": 3
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "category": "service",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 3200
+      },
+      "buildSeconds": 1500,
+      "unlockLevel": 11,
+      "service": {
+        "kind": "clinic",
+        "radius": 22,
+        "capacity": 140
+      },
+      "jobs": 20
+    },
+    {
+      "id": "kindergarten",
+      "name": "Kindergarten",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 600
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 4,
+      "service": {
+        "kind": "school",
+        "radius": 10,
+        "capacity": 12
+      },
+      "jobs": 4
+    },
+    {
+      "id": "college",
+      "name": "College",
+      "category": "service",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 3500
+      },
+      "buildSeconds": 1500,
+      "unlockLevel": 12,
+      "service": {
+        "kind": "school",
+        "radius": 22,
+        "capacity": 140
+      },
+      "jobs": 20
+    },
+    {
+      "id": "city_hall",
+      "name": "City Hall",
+      "category": "service",
+      "width": 4,
+      "height": 4,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "jobs": 8,
+      "provides": {
+        "power": 8,
+        "water": 8,
+        "range": 12
+      }
+    },
+    {
+      "id": "vu_tower",
+      "name": "Vu Tower",
+      "category": "service",
+      "width": 3,
+      "height": 3,
+      "cost": {
+        "coins": 40000
+      },
+      "buildSeconds": 43200,
+      "unlockLevel": 1,
+      "unlockPopulation": 90000,
+      "jobs": 20
+    },
+    {
+      "id": "meteorology_center",
+      "name": "Meteorology Center",
+      "category": "service",
+      "width": 3,
+      "height": 3,
+      "cost": {},
+      "buildSeconds": 1800,
+      "unlockLevel": 7,
+      "maxPerCity": 1,
+      "jobs": 10
+    },
+    {
+      "id": "maxis_manor",
+      "name": "Manor",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 22,
+      "services": [
+        {
+          "kind": "fire",
+          "radius": 11,
+          "capacity": 100
+        },
+        {
+          "kind": "police",
+          "radius": 11,
+          "capacity": 100
+        },
+        {
+          "kind": "clinic",
+          "radius": 11,
+          "capacity": 100
+        }
+      ],
+      "jobs": 0
+    },
+    {
+      "id": "control_hub",
+      "name": "Control Hub",
+      "category": "service",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 20000
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 30,
+      "service": {
+        "kind": "control",
+        "radius": 20,
+        "capacity": 60
+      },
+      "needs": {
+        "power": 2
+      },
+      "jobs": 8
+    },
+    {
+      "id": "omega_pod",
+      "name": "Omega Pod",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 12000
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 30,
+      "needs": {
+        "power": 6,
+        "water": 6
+      }
+    },
+    {
+      "id": "omega_loft",
+      "name": "Omega Loft",
+      "category": "housing",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 30000
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 30,
+      "needs": {
+        "power": 14,
+        "water": 14
+      }
+    },
+    {
+      "id": "omega_spire",
+      "name": "Omega Spire",
+      "category": "housing",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 80000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 30,
+      "needs": {
+        "power": 30,
+        "water": 30
+      }
+    },
+    {
+      "id": "omega_lab",
+      "name": "OMEGA Lab",
+      "category": "service",
+      "width": 3,
+      "height": 3,
+      "cost": {
+        "coins": 50000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 30,
+      "jobs": 8,
+      "needs": {
+        "power": 4
+      }
+    },
+    {
+      "id": "omega_research_center",
+      "name": "OMEGA Research Center",
+      "category": "service",
+      "width": 3,
+      "height": 3,
+      "cost": {
+        "coins": 60000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 30,
+      "jobs": 8,
+      "needs": {
+        "power": 4
+      }
+    },
+    {
+      "id": "neomall",
+      "name": "NeoMall",
+      "category": "service",
+      "width": 4,
+      "height": 3,
+      "cost": {
+        "coins": 80000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 30,
+      "jobs": 12,
+      "needs": {
+        "power": 6
+      }
+    },
+    {
+      "id": "neobank",
+      "name": "NeoBank",
+      "category": "service",
+      "width": 3,
+      "height": 3,
+      "cost": {
+        "coins": 70000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 30,
+      "jobs": 8,
+      "needs": {
+        "power": 4
+      }
+    },
+    {
+      "id": "neostorage",
+      "name": "NeoStorage",
+      "category": "storage",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 60000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 30,
+      "storageCapacity": 500
+    },
+    {
+      "id": "park",
+      "name": "Pocket Park",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 200
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 2,
+      "service": {
+        "kind": "park",
+        "radius": 6
+      }
+    },
+    {
+      "id": "playground",
+      "name": "Playground",
+      "category": "park",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 350
+      },
+      "buildSeconds": 180,
+      "unlockLevel": 3,
+      "service": {
+        "kind": "playground",
+        "radius": 8
+      }
+    },
+    {
+      "id": "plaza",
+      "name": "Plaza with Fountain",
+      "category": "park",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1100,
+        "planks": 20
+      },
+      "buildSeconds": 480,
+      "unlockLevel": 5,
+      "service": {
+        "kind": "plaza",
+        "radius": 10
+      }
+    },
+    {
+      "id": "water",
+      "name": "Pond",
+      "category": "park",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 600
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 3
+    },
+    {
+      "id": "canal",
+      "name": "Canal",
+      "category": "park",
+      "width": 6,
+      "height": 2,
+      "cost": {
+        "coins": 400
+      },
+      "buildSeconds": 90,
+      "unlockLevel": 4
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "category": "park",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 700,
+        "planks": 10
+      },
+      "buildSeconds": 150,
+      "unlockLevel": 4
+    },
+    {
+      "id": "sports_field",
+      "name": "Sports Field",
+      "category": "park",
+      "width": 6,
+      "height": 4,
+      "cost": {
+        "coins": 1400,
+        "planks": 30
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 6,
+      "service": {
+        "kind": "sports",
+        "radius": 12
+      }
+    },
+    {
+      "id": "lake_park",
+      "name": "Lake Park",
+      "category": "park",
+      "width": 6,
+      "height": 6,
+      "cost": {
+        "coins": 2500,
+        "planks": 40
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 9,
+      "service": {
+        "kind": "lake",
+        "radius": 14
+      }
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "category": "storage",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 600,
+        "planks": 30
+      },
+      "buildSeconds": 480,
+      "unlockLevel": 3,
+      "storageCapacity": 100
+    },
+    {
+      "id": "spec_flower_garden",
+      "name": "Flower Garden",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 300
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 2
+    },
+    {
+      "id": "spec_fountain_park",
+      "name": "Fountain Park",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 480,
+      "unlockLevel": 6
+    },
+    {
+      "id": "spec_library",
+      "name": "Library",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2000
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 8
+    },
+    {
+      "id": "spec_university",
+      "name": "University",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 14
+    },
+    {
+      "id": "spec_cinema",
+      "name": "Cinema",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 10
+    },
+    {
+      "id": "spec_stadium",
+      "name": "Stadium",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 12000
+      },
+      "buildSeconds": 5400,
+      "unlockLevel": 18
+    },
+    {
+      "id": "spec_casino",
+      "name": "Casino",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 20000
+      },
+      "buildSeconds": 7200,
+      "unlockLevel": 20
+    },
+    {
+      "id": "spec_statue",
+      "name": "Grand Statue",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 8000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 12
+    },
+    {
+      "id": "spec_monument",
+      "name": "Monument",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 30000
+      },
+      "buildSeconds": 10800,
+      "unlockLevel": 22
+    },
+    {
+      "id": "spec_bus_depot",
+      "name": "Bus Depot",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2500
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 9
+    },
+    {
+      "id": "spec_subway",
+      "name": "Subway Station",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 9000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 16
+    },
+    {
+      "id": "spec_playground",
+      "name": "Playground",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 500
+      },
+      "buildSeconds": 180,
+      "unlockLevel": 3
+    },
+    {
+      "id": "spec_city_square",
+      "name": "City Square",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1800
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 7
+    },
+    {
+      "id": "spec_botanic_garden",
+      "name": "Botanic Garden",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 11
+    },
+    {
+      "id": "spec_zen_park",
+      "name": "Zen Park",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6000
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 15
+    },
+    {
+      "id": "spec_primary_academy",
+      "name": "Primary Academy",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2200
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 9
+    },
+    {
+      "id": "spec_art_school",
+      "name": "Art School",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3800
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 12
+    },
+    {
+      "id": "spec_science_museum",
+      "name": "Science Museum",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5500
+      },
+      "buildSeconds": 2700,
+      "unlockLevel": 15
+    },
+    {
+      "id": "spec_research_lab",
+      "name": "Research Lab",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 9000
+      },
+      "buildSeconds": 4500,
+      "unlockLevel": 19
+    },
+    {
+      "id": "spec_arcade",
+      "name": "Arcade",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2600
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 11
+    },
+    {
+      "id": "spec_theater",
+      "name": "Theater",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 4500
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 13
+    },
+    {
+      "id": "spec_amusement_park",
+      "name": "Amusement Park",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 9000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 17
+    },
+    {
+      "id": "spec_concert_hall",
+      "name": "Concert Hall",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 6000,
+      "unlockLevel": 20
+    },
+    {
+      "id": "spec_lottery_kiosk",
+      "name": "Lottery Kiosk",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6000
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 18
+    },
+    {
+      "id": "spec_card_club",
+      "name": "Card Club",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 10000
+      },
+      "buildSeconds": 3600,
+      "unlockLevel": 19
+    },
+    {
+      "id": "spec_racetrack",
+      "name": "Racetrack",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 18000
+      },
+      "buildSeconds": 5400,
+      "unlockLevel": 21
+    },
+    {
+      "id": "spec_slot_hall",
+      "name": "Slot Hall",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 24000
+      },
+      "buildSeconds": 7200,
+      "unlockLevel": 22
+    },
+    {
+      "id": "spec_grand_casino",
+      "name": "Grand Casino",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 40000
+      },
+      "buildSeconds": 10800,
+      "unlockLevel": 24
+    },
+    {
+      "id": "spec_clock_tower",
+      "name": "Clock Tower",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 11
+    },
+    {
+      "id": "spec_obelisk",
+      "name": "Obelisk",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 12000
+      },
+      "buildSeconds": 5400,
+      "unlockLevel": 15
+    },
+    {
+      "id": "spec_grand_arch",
+      "name": "Grand Arch",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 22000
+      },
+      "buildSeconds": 8100,
+      "unlockLevel": 20
+    },
+    {
+      "id": "spec_sky_tower",
+      "name": "Sky Tower",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 40000
+      },
+      "buildSeconds": 12600,
+      "unlockLevel": 24
+    },
+    {
+      "id": "spec_taxi_stand",
+      "name": "Taxi Stand",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 8
+    },
+    {
+      "id": "spec_tram_stop",
+      "name": "Tram Stop",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 4000
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 12
+    },
+    {
+      "id": "spec_rail_station",
+      "name": "Rail Station",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 14000
+      },
+      "buildSeconds": 5400,
+      "unlockLevel": 18
+    },
+    {
+      "id": "spec_air_terminal",
+      "name": "Air Terminal",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 28000
+      },
+      "buildSeconds": 9000,
+      "unlockLevel": 23
+    },
+    {
+      "id": "spec_dawn_shrine",
+      "name": "Dawn Sanctuary Shrine",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 6
+    },
+    {
+      "id": "spec_dawn_temple",
+      "name": "Grand Dawn Sanctuary",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6000
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 12
+    },
+    {
+      "id": "spec_lotus_shrine",
+      "name": "Lotus Temple Shrine",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1700
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 7
+    },
+    {
+      "id": "spec_lotus_temple",
+      "name": "Grand Lotus Temple",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6500
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 13
+    },
+    {
+      "id": "spec_star_shrine",
+      "name": "Starlight Chapel Shrine",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1900
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 8
+    },
+    {
+      "id": "spec_star_temple",
+      "name": "Grand Starlight Chapel",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 7000
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 14
+    },
+    {
+      "id": "spec_stone_shrine",
+      "name": "Standing Stones Shrine",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2100
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 9
+    },
+    {
+      "id": "spec_stone_temple",
+      "name": "Grand Standing Stones",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 7500
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 15
+    },
+    {
+      "id": "spec_tide_shrine",
+      "name": "Tidewater Shrine Shrine",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2300
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 10
+    },
+    {
+      "id": "spec_tide_temple",
+      "name": "Grand Tidewater Shrine",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 8000
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 16
+    },
+    {
+      "id": "spec_grove_shrine",
+      "name": "Elder Grove Shrine",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2500
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 11
+    },
+    {
+      "id": "spec_grove_temple",
+      "name": "Grand Elder Grove",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 8500
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 17
+    },
+    {
+      "id": "spec_ember_shrine",
+      "name": "Ember Hall Shrine",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2700
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 12
+    },
+    {
+      "id": "spec_ember_temple",
+      "name": "Grand Ember Hall",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 9000
+      },
+      "buildSeconds": 2400,
+      "unlockLevel": 18
+    },
+    {
+      "id": "spec_hot_forest_cafe",
+      "name": "Canopy Cafe",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 10
+    },
+    {
+      "id": "spec_hot_desert_bazaar",
+      "name": "Mesa Bazaar",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 13
+    },
+    {
+      "id": "spec_hot_industrial_pier",
+      "name": "Harbor Pier Market",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 8000
+      },
+      "buildSeconds": 3000,
+      "unlockLevel": 16
+    },
+    {
+      "id": "spec_hot_tundra_lodge",
+      "name": "Aurora Lodge",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 12000
+      },
+      "buildSeconds": 4500,
+      "unlockLevel": 19
+    },
+    {
+      "id": "spec_hot_island_resort",
+      "name": "Lagoon Resort",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 18000
+      },
+      "buildSeconds": 6000,
+      "unlockLevel": 22
+    },
+    {
+      "id": "spec_food_court",
+      "name": "Food Court",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 10,
+      "retired": true
+    },
+    {
+      "id": "spec_night_market",
+      "name": "Night Market",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 14,
+      "retired": true
+    },
+    {
+      "id": "spec_beach_club",
+      "name": "Beach Club",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 4500
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 13,
+      "retired": true
+    },
+    {
+      "id": "spec_rooftop_lounge",
+      "name": "Rooftop Lounge",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 8000
+      },
+      "buildSeconds": 3000,
+      "unlockLevel": 17,
+      "retired": true
+    },
+    {
+      "id": "spec_tech_hub",
+      "name": "Tech Hub",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 12000
+      },
+      "buildSeconds": 4500,
+      "unlockLevel": 19,
+      "retired": true
+    },
+    {
+      "id": "spec_skyline_lofts",
+      "name": "Skyline Lofts",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 18000
+      },
+      "buildSeconds": 6000,
+      "unlockLevel": 21,
+      "retired": true
+    },
+    {
+      "id": "bp_lantern_arch",
+      "name": "Lantern Arch",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 500
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 1,
+      "designReward": true,
+      "service": {
+        "kind": "plaza",
+        "radius": 6
+      }
+    },
+    {
+      "id": "deco_mosaic_bench",
+      "name": "Mosaic Bench",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 200
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 1,
+      "designReward": true
+    },
+    {
+      "id": "bp_terrace_garden",
+      "name": "Terrace Garden",
+      "category": "park",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 360,
+      "unlockLevel": 1,
+      "designReward": true,
+      "service": {
+        "kind": "plaza",
+        "radius": 9
+      }
+    },
+    {
+      "id": "deco_wind_chimes",
+      "name": "Wind Chime Post",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 350
+      },
+      "buildSeconds": 90,
+      "unlockLevel": 1,
+      "designReward": true
+    },
+    {
+      "id": "bp_glass_pavilion",
+      "name": "Glass Pavilion",
+      "category": "park",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 1,
+      "designReward": true,
+      "service": {
+        "kind": "plaza",
+        "radius": 12
+      }
+    },
+    {
+      "id": "deco_koi_pond",
+      "name": "Koi Pond",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 600
+      },
+      "buildSeconds": 150,
+      "unlockLevel": 1,
+      "designReward": true
+    },
+    {
+      "id": "serenity_shore",
+      "name": "Serenity Shore",
+      "category": "park",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 4000,
+        "planks": 30
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 10,
+      "seasonal": true
+    },
+    {
+      "id": "small_canal",
+      "name": "Small Canal",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 500,
+        "stone": 10
+      },
+      "buildSeconds": 60,
+      "unlockLevel": 10,
+      "seasonal": true
+    },
+    {
+      "id": "lantern_garden",
+      "name": "Lantern Garden",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 10,
+      "seasonal": true
+    },
+    {
+      "id": "aurora_pavilion",
+      "name": "Aurora Pavilion",
+      "category": "park",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 1500,
+      "unlockLevel": 12,
+      "seasonal": true
+    },
+    {
+      "id": "beacon_arch",
+      "name": "Beacon Arch",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2500
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 11,
+      "seasonal": true
+    }
+  ],
+  "housingCapacity": {
+    "cottage": 4,
+    "small_house": 8,
+    "townhouse": 16,
+    "apartment_block": 40,
+    "highrise": 90,
+    "omega_pod": 60,
+    "omega_loft": 140,
+    "omega_spire": 320
+  }
+}

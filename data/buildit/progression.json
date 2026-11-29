@@ -1,0 +1,55 @@
+{
+  "$provenance": {
+    "MAX_LEVEL": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "XP_AWARDS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEVEL_REWARD": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_CASH_REWARDS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "maxLevel": 60,
+  "xpAwards": {
+    "buildingComplete": 10,
+    "jobCollect": 5,
+    "objectiveClaim": 50
+  },
+  "levelReward": {
+    "simoleons": 100,
+    "cityCash": 1
+  },
+  "cityCashRewards": {
+    "levelUp": 1,
+    "objective": 1,
+    "achievementTier": 2,
+    "event": 5
+  },
+  "currency": {
+    "cap": 999999999,
+    "startingSimoleons": 1000,
+    "startingCityCash": 25
+  },
+  "startingCity": {
+    "level": 1,
+    "coins": 1000,
+    "resources": {
+      "timber": 50,
+      "stone": 50,
+      "planks": 20
+    },
+    "warehouseCapacityPerResource": 100
+  },
+  "speedup": {
+    "cityCashPerHour": 1,
+    "minCost": 1
+  }
+}

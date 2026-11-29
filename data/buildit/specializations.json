@@ -1,0 +1,992 @@
+{
+  "$provenance": {
+    "SPECIALIZATIONS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Hot_Spots"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Hot_Spots"
+    },
+    "HOT_SPOT_AREA_BY_LEVEL": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Hot_Spots"
+    },
+    "HOT_SPOT_UPGRADE_POPULATION": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Hot_Spots"
+    }
+  },
+  "specializations": {
+    "parks": {
+      "id": "parks",
+      "name": "Parks",
+      "unlockPopulation": 1,
+      "buildings": [
+        {
+          "id": "spec_flower_garden",
+          "name": "Flower Garden",
+          "unlockLevel": 2,
+          "cost": 300,
+          "buildSeconds": 120,
+          "bonusType": "happiness",
+          "bonusValue": 2,
+          "radius": 6
+        },
+        {
+          "id": "spec_fountain_park",
+          "name": "Fountain Park",
+          "unlockLevel": 6,
+          "cost": 1200,
+          "buildSeconds": 480,
+          "bonusType": "happiness",
+          "bonusValue": 5,
+          "radius": 10
+        },
+        {
+          "id": "spec_playground",
+          "name": "Playground",
+          "unlockLevel": 3,
+          "cost": 500,
+          "buildSeconds": 180,
+          "bonusType": "happiness",
+          "bonusValue": 2,
+          "radius": 7
+        },
+        {
+          "id": "spec_city_square",
+          "name": "City Square",
+          "unlockLevel": 7,
+          "cost": 1800,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 4,
+          "radius": 9
+        },
+        {
+          "id": "spec_botanic_garden",
+          "name": "Botanic Garden",
+          "unlockLevel": 11,
+          "cost": 3500,
+          "buildSeconds": 1200,
+          "bonusType": "happiness",
+          "bonusValue": 5,
+          "radius": 11
+        },
+        {
+          "id": "spec_zen_park",
+          "name": "Zen Park",
+          "unlockLevel": 15,
+          "cost": 6000,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 7,
+          "radius": 12
+        }
+      ]
+    },
+    "education": {
+      "id": "education",
+      "name": "Education",
+      "unlockPopulation": 500,
+      "buildings": [
+        {
+          "id": "spec_library",
+          "name": "Library",
+          "unlockLevel": 8,
+          "cost": 2000,
+          "buildSeconds": 900,
+          "bonusType": "happiness",
+          "bonusValue": 4,
+          "radius": 12
+        },
+        {
+          "id": "spec_university",
+          "name": "University",
+          "unlockLevel": 14,
+          "cost": 6000,
+          "buildSeconds": 3600,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.05,
+          "radius": 16
+        },
+        {
+          "id": "spec_primary_academy",
+          "name": "Primary Academy",
+          "unlockLevel": 9,
+          "cost": 2200,
+          "buildSeconds": 900,
+          "bonusType": "happiness",
+          "bonusValue": 3,
+          "radius": 10
+        },
+        {
+          "id": "spec_art_school",
+          "name": "Art School",
+          "unlockLevel": 12,
+          "cost": 3800,
+          "buildSeconds": 1800,
+          "bonusType": "happiness",
+          "bonusValue": 4,
+          "radius": 12
+        },
+        {
+          "id": "spec_science_museum",
+          "name": "Science Museum",
+          "unlockLevel": 15,
+          "cost": 5500,
+          "buildSeconds": 2700,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.04,
+          "radius": 14
+        },
+        {
+          "id": "spec_research_lab",
+          "name": "Research Lab",
+          "unlockLevel": 19,
+          "cost": 9000,
+          "buildSeconds": 4500,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.06,
+          "radius": 16
+        }
+      ]
+    },
+    "entertainment": {
+      "id": "entertainment",
+      "name": "Entertainment",
+      "unlockPopulation": 2000,
+      "buildings": [
+        {
+          "id": "spec_cinema",
+          "name": "Cinema",
+          "unlockLevel": 10,
+          "cost": 3000,
+          "buildSeconds": 1200,
+          "bonusType": "happiness",
+          "bonusValue": 6,
+          "radius": 14
+        },
+        {
+          "id": "spec_stadium",
+          "name": "Stadium",
+          "unlockLevel": 18,
+          "cost": 12000,
+          "buildSeconds": 5400,
+          "bonusType": "populationCapacity",
+          "bonusValue": 200,
+          "radius": 0
+        },
+        {
+          "id": "spec_arcade",
+          "name": "Arcade",
+          "unlockLevel": 11,
+          "cost": 2600,
+          "buildSeconds": 900,
+          "bonusType": "happiness",
+          "bonusValue": 3,
+          "radius": 10
+        },
+        {
+          "id": "spec_theater",
+          "name": "Theater",
+          "unlockLevel": 13,
+          "cost": 4500,
+          "buildSeconds": 1800,
+          "bonusType": "happiness",
+          "bonusValue": 5,
+          "radius": 13
+        },
+        {
+          "id": "spec_amusement_park",
+          "name": "Amusement Park",
+          "unlockLevel": 17,
+          "cost": 9000,
+          "buildSeconds": 3600,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.06,
+          "radius": 16
+        },
+        {
+          "id": "spec_concert_hall",
+          "name": "Concert Hall",
+          "unlockLevel": 20,
+          "cost": 15000,
+          "buildSeconds": 6000,
+          "bonusType": "populationCapacity",
+          "bonusValue": 250,
+          "radius": 0
+        }
+      ]
+    },
+    "gambling": {
+      "id": "gambling",
+      "name": "Gambling",
+      "unlockPopulation": 5000,
+      "buildings": [
+        {
+          "id": "spec_casino",
+          "name": "Casino",
+          "unlockLevel": 20,
+          "cost": 20000,
+          "buildSeconds": 7200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.1,
+          "radius": 20
+        },
+        {
+          "id": "spec_lottery_kiosk",
+          "name": "Lottery Kiosk",
+          "unlockLevel": 18,
+          "cost": 6000,
+          "buildSeconds": 1800,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10
+        },
+        {
+          "id": "spec_card_club",
+          "name": "Card Club",
+          "unlockLevel": 19,
+          "cost": 10000,
+          "buildSeconds": 3600,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.04,
+          "radius": 14
+        },
+        {
+          "id": "spec_racetrack",
+          "name": "Racetrack",
+          "unlockLevel": 21,
+          "cost": 18000,
+          "buildSeconds": 5400,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.06,
+          "radius": 18
+        },
+        {
+          "id": "spec_slot_hall",
+          "name": "Slot Hall",
+          "unlockLevel": 22,
+          "cost": 24000,
+          "buildSeconds": 7200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.08,
+          "radius": 18
+        },
+        {
+          "id": "spec_grand_casino",
+          "name": "Grand Casino",
+          "unlockLevel": 24,
+          "cost": 40000,
+          "buildSeconds": 10800,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.12,
+          "radius": 22
+        }
+      ]
+    },
+    "landmarks": {
+      "id": "landmarks",
+      "name": "Landmarks",
+      "unlockPopulation": 3000,
+      "buildings": [
+        {
+          "id": "spec_statue",
+          "name": "Grand Statue",
+          "unlockLevel": 12,
+          "cost": 8000,
+          "buildSeconds": 3600,
+          "bonusType": "happiness",
+          "bonusValue": 8,
+          "radius": 18
+        },
+        {
+          "id": "spec_monument",
+          "name": "Monument",
+          "unlockLevel": 22,
+          "cost": 30000,
+          "buildSeconds": 10800,
+          "bonusType": "populationCapacity",
+          "bonusValue": 500,
+          "radius": 0
+        },
+        {
+          "id": "spec_clock_tower",
+          "name": "Clock Tower",
+          "unlockLevel": 11,
+          "cost": 5000,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 5,
+          "radius": 14
+        },
+        {
+          "id": "spec_obelisk",
+          "name": "Obelisk",
+          "unlockLevel": 15,
+          "cost": 12000,
+          "buildSeconds": 5400,
+          "bonusType": "happiness",
+          "bonusValue": 6,
+          "radius": 16
+        },
+        {
+          "id": "spec_grand_arch",
+          "name": "Grand Arch",
+          "unlockLevel": 20,
+          "cost": 22000,
+          "buildSeconds": 8100,
+          "bonusType": "populationCapacity",
+          "bonusValue": 350,
+          "radius": 0
+        },
+        {
+          "id": "spec_sky_tower",
+          "name": "Sky Tower",
+          "unlockLevel": 24,
+          "cost": 40000,
+          "buildSeconds": 12600,
+          "bonusType": "populationCapacity",
+          "bonusValue": 600,
+          "radius": 0
+        }
+      ]
+    },
+    "transportation": {
+      "id": "transportation",
+      "name": "Transportation",
+      "unlockPopulation": 1000,
+      "buildings": [
+        {
+          "id": "spec_bus_depot",
+          "name": "Bus Depot",
+          "unlockLevel": 9,
+          "cost": 2500,
+          "buildSeconds": 900,
+          "bonusType": "happiness",
+          "bonusValue": 2,
+          "radius": 14,
+          "trafficReduction": 0.2
+        },
+        {
+          "id": "spec_subway",
+          "name": "Subway Station",
+          "unlockLevel": 16,
+          "cost": 9000,
+          "buildSeconds": 3600,
+          "bonusType": "happiness",
+          "bonusValue": 3,
+          "radius": 18,
+          "trafficReduction": 0.4
+        },
+        {
+          "id": "spec_taxi_stand",
+          "name": "Taxi Stand",
+          "unlockLevel": 8,
+          "cost": 1500,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 1,
+          "radius": 10,
+          "trafficReduction": 0.1
+        },
+        {
+          "id": "spec_tram_stop",
+          "name": "Tram Stop",
+          "unlockLevel": 12,
+          "cost": 4000,
+          "buildSeconds": 1800,
+          "bonusType": "happiness",
+          "bonusValue": 2,
+          "radius": 14,
+          "trafficReduction": 0.25
+        },
+        {
+          "id": "spec_rail_station",
+          "name": "Rail Station",
+          "unlockLevel": 18,
+          "cost": 14000,
+          "buildSeconds": 5400,
+          "bonusType": "happiness",
+          "bonusValue": 3,
+          "radius": 20,
+          "trafficReduction": 0.45
+        },
+        {
+          "id": "spec_air_terminal",
+          "name": "Air Terminal",
+          "unlockLevel": 23,
+          "cost": 28000,
+          "buildSeconds": 9000,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.08,
+          "radius": 22,
+          "trafficReduction": 0.3
+        }
+      ]
+    },
+    "worship": {
+      "id": "worship",
+      "name": "Worship",
+      "unlockPopulation": 1500,
+      "buildings": [
+        {
+          "id": "spec_dawn_shrine",
+          "name": "Dawn Sanctuary Shrine",
+          "unlockLevel": 6,
+          "cost": 1500,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 2,
+          "radius": 8,
+          "worshipCategory": "dawn",
+          "icon": "🌅"
+        },
+        {
+          "id": "spec_dawn_temple",
+          "name": "Grand Dawn Sanctuary",
+          "unlockLevel": 12,
+          "cost": 6000,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 5,
+          "radius": 13,
+          "worshipCategory": "dawn",
+          "icon": "🌅"
+        },
+        {
+          "id": "spec_lotus_shrine",
+          "name": "Lotus Temple Shrine",
+          "unlockLevel": 7,
+          "cost": 1700,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 3,
+          "radius": 8,
+          "worshipCategory": "lotus",
+          "icon": "🪷"
+        },
+        {
+          "id": "spec_lotus_temple",
+          "name": "Grand Lotus Temple",
+          "unlockLevel": 13,
+          "cost": 6500,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 6,
+          "radius": 13,
+          "worshipCategory": "lotus",
+          "icon": "🪷"
+        },
+        {
+          "id": "spec_star_shrine",
+          "name": "Starlight Chapel Shrine",
+          "unlockLevel": 8,
+          "cost": 1900,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 4,
+          "radius": 8,
+          "worshipCategory": "star",
+          "icon": "🌟"
+        },
+        {
+          "id": "spec_star_temple",
+          "name": "Grand Starlight Chapel",
+          "unlockLevel": 14,
+          "cost": 7000,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 7,
+          "radius": 13,
+          "worshipCategory": "star",
+          "icon": "🌟"
+        },
+        {
+          "id": "spec_stone_shrine",
+          "name": "Standing Stones Shrine",
+          "unlockLevel": 9,
+          "cost": 2100,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 2,
+          "radius": 8,
+          "worshipCategory": "stone",
+          "icon": "🗿"
+        },
+        {
+          "id": "spec_stone_temple",
+          "name": "Grand Standing Stones",
+          "unlockLevel": 15,
+          "cost": 7500,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 5,
+          "radius": 13,
+          "worshipCategory": "stone",
+          "icon": "🗿"
+        },
+        {
+          "id": "spec_tide_shrine",
+          "name": "Tidewater Shrine Shrine",
+          "unlockLevel": 10,
+          "cost": 2300,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 3,
+          "radius": 8,
+          "worshipCategory": "tide",
+          "icon": "🌊"
+        },
+        {
+          "id": "spec_tide_temple",
+          "name": "Grand Tidewater Shrine",
+          "unlockLevel": 16,
+          "cost": 8000,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 6,
+          "radius": 13,
+          "worshipCategory": "tide",
+          "icon": "🌊"
+        },
+        {
+          "id": "spec_grove_shrine",
+          "name": "Elder Grove Shrine",
+          "unlockLevel": 11,
+          "cost": 2500,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 4,
+          "radius": 8,
+          "worshipCategory": "grove",
+          "icon": "🌳"
+        },
+        {
+          "id": "spec_grove_temple",
+          "name": "Grand Elder Grove",
+          "unlockLevel": 17,
+          "cost": 8500,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 7,
+          "radius": 13,
+          "worshipCategory": "grove",
+          "icon": "🌳"
+        },
+        {
+          "id": "spec_ember_shrine",
+          "name": "Ember Hall Shrine",
+          "unlockLevel": 12,
+          "cost": 2700,
+          "buildSeconds": 600,
+          "bonusType": "happiness",
+          "bonusValue": 2,
+          "radius": 8,
+          "worshipCategory": "ember",
+          "icon": "🕯️"
+        },
+        {
+          "id": "spec_ember_temple",
+          "name": "Grand Ember Hall",
+          "unlockLevel": 18,
+          "cost": 9000,
+          "buildSeconds": 2400,
+          "bonusType": "happiness",
+          "bonusValue": 5,
+          "radius": 13,
+          "worshipCategory": "ember",
+          "icon": "🕯️"
+        }
+      ]
+    },
+    "hot_spots": {
+      "id": "hot_spots",
+      "name": "Hot Spots",
+      "unlockPopulation": 1000,
+      "buildings": [
+        {
+          "id": "spec_hot_forest_cafe",
+          "name": "Canopy Cafe",
+          "unlockLevel": 10,
+          "cost": 3000,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.03,
+          "radius": 10,
+          "icon": "🍃",
+          "nativeRegion": "green_valley",
+          "maxLevel": 10
+        },
+        {
+          "id": "spec_hot_desert_bazaar",
+          "name": "Mesa Bazaar",
+          "unlockLevel": 13,
+          "cost": 5000,
+          "buildSeconds": 1800,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.05,
+          "radius": 12,
+          "icon": "🏜️",
+          "nativeRegion": "cactus_canyon",
+          "maxLevel": 10
+        },
+        {
+          "id": "spec_hot_industrial_pier",
+          "name": "Harbor Pier Market",
+          "unlockLevel": 16,
+          "cost": 8000,
+          "buildSeconds": 3000,
+          "bonusType": "happiness",
+          "bonusValue": 5,
+          "radius": 12,
+          "icon": "⚓",
+          "nativeRegion": "limestone_cliffs",
+          "maxLevel": 10
+        },
+        {
+          "id": "spec_hot_tundra_lodge",
+          "name": "Aurora Lodge",
+          "unlockLevel": 19,
+          "cost": 12000,
+          "buildSeconds": 4500,
+          "bonusType": "happiness",
+          "bonusValue": 7,
+          "radius": 13,
+          "icon": "🏔️",
+          "nativeRegion": "frosty_fjords",
+          "maxLevel": 10
+        },
+        {
+          "id": "spec_hot_island_resort",
+          "name": "Lagoon Resort",
+          "unlockLevel": 22,
+          "cost": 18000,
+          "buildSeconds": 6000,
+          "bonusType": "populationCapacity",
+          "bonusValue": 450,
+          "radius": 0,
+          "icon": "🌴",
+          "nativeRegion": "sunny_isles",
+          "maxLevel": 10
+        },
+        {
+          "id": "spec_food_court",
+          "name": "Food Court",
+          "unlockLevel": 10,
+          "cost": 3000,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.03,
+          "radius": 10,
+          "icon": "🍜",
+          "retired": true
+        },
+        {
+          "id": "spec_night_market",
+          "name": "Night Market",
+          "unlockLevel": 14,
+          "cost": 5000,
+          "buildSeconds": 1800,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.05,
+          "radius": 12,
+          "icon": "🏮",
+          "retired": true
+        },
+        {
+          "id": "spec_beach_club",
+          "name": "Beach Club",
+          "unlockLevel": 13,
+          "cost": 4500,
+          "buildSeconds": 1800,
+          "bonusType": "happiness",
+          "bonusValue": 4,
+          "radius": 11,
+          "icon": "🏖️",
+          "retired": true
+        },
+        {
+          "id": "spec_rooftop_lounge",
+          "name": "Rooftop Lounge",
+          "unlockLevel": 17,
+          "cost": 8000,
+          "buildSeconds": 3000,
+          "bonusType": "happiness",
+          "bonusValue": 6,
+          "radius": 13,
+          "icon": "🍸",
+          "retired": true
+        },
+        {
+          "id": "spec_tech_hub",
+          "name": "Tech Hub",
+          "unlockLevel": 19,
+          "cost": 12000,
+          "buildSeconds": 4500,
+          "bonusType": "populationCapacity",
+          "bonusValue": 300,
+          "radius": 0,
+          "icon": "💡",
+          "retired": true
+        },
+        {
+          "id": "spec_skyline_lofts",
+          "name": "Skyline Lofts",
+          "unlockLevel": 21,
+          "cost": 18000,
+          "buildSeconds": 6000,
+          "bonusType": "populationCapacity",
+          "bonusValue": 450,
+          "radius": 0,
+          "icon": "🏙️",
+          "retired": true
+        }
+      ]
+    }
+  },
+  "worshipCategories": [
+    {
+      "id": "dawn",
+      "name": "Dawn Sanctuary",
+      "icon": "🌅"
+    },
+    {
+      "id": "lotus",
+      "name": "Lotus Temple",
+      "icon": "🪷"
+    },
+    {
+      "id": "star",
+      "name": "Starlight Chapel",
+      "icon": "🌟"
+    },
+    {
+      "id": "stone",
+      "name": "Standing Stones",
+      "icon": "🗿"
+    },
+    {
+      "id": "tide",
+      "name": "Tidewater Shrine",
+      "icon": "🌊"
+    },
+    {
+      "id": "grove",
+      "name": "Elder Grove",
+      "icon": "🌳"
+    },
+    {
+      "id": "ember",
+      "name": "Ember Hall",
+      "icon": "🕯️"
+    }
+  ],
+  "hotSpots": {
+    "maxLevel": 10,
+    "placementRule": "any_region",
+    "upgradeCurrency": "native_region",
+    "nativeRegions": {
+      "spec_hot_forest_cafe": "green_valley",
+      "spec_hot_desert_bazaar": "cactus_canyon",
+      "spec_hot_industrial_pier": "limestone_cliffs",
+      "spec_hot_tundra_lodge": "frosty_fjords",
+      "spec_hot_island_resort": "sunny_isles"
+    },
+    "upgradeCostByLevel": [
+      2300,
+      3400,
+      5000,
+      7400,
+      11000,
+      16500,
+      24500,
+      36600,
+      54600
+    ],
+    "upgradeCost2x3ByLevel": [
+      1800,
+      2700,
+      4000,
+      5900,
+      8800,
+      13200,
+      19600,
+      29300,
+      43700
+    ],
+    "boostByLevel": [
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "areaByLevel": {
+      "square": [
+        {
+          "w": 12,
+          "h": 12
+        },
+        {
+          "w": 12,
+          "h": 12
+        },
+        {
+          "w": 14,
+          "h": 14
+        },
+        {
+          "w": 14,
+          "h": 14
+        },
+        {
+          "w": 16,
+          "h": 16
+        },
+        {
+          "w": 18,
+          "h": 18
+        },
+        {
+          "w": 20,
+          "h": 20
+        },
+        {
+          "w": 22,
+          "h": 22
+        },
+        {
+          "w": 24,
+          "h": 24
+        },
+        {
+          "w": 26,
+          "h": 26
+        }
+      ],
+      "wide": [
+        {
+          "w": 12,
+          "h": 14
+        },
+        {
+          "w": 12,
+          "h": 14
+        },
+        {
+          "w": 14,
+          "h": 16
+        },
+        {
+          "w": 14,
+          "h": 16
+        },
+        {
+          "w": 16,
+          "h": 18
+        },
+        {
+          "w": 18,
+          "h": 20
+        },
+        {
+          "w": 20,
+          "h": 22
+        },
+        {
+          "w": 22,
+          "h": 24
+        },
+        {
+          "w": 24,
+          "h": 26
+        },
+        {
+          "w": 26,
+          "h": 28
+        }
+      ]
+    },
+    "epicPointsByLevel": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
+    "upgradePopulation": {
+      "education": [
+        1000,
+        2000,
+        4000,
+        8000,
+        12000,
+        18000,
+        36000,
+        72000,
+        140000,
+        280000
+      ],
+      "transportation": [
+        1500,
+        3000,
+        6000,
+        12000,
+        18000,
+        27000,
+        54000,
+        108000,
+        220000,
+        440000
+      ],
+      "entertainment": [
+        3000,
+        6000,
+        12000,
+        24000,
+        36000,
+        54000,
+        108000,
+        216000,
+        430000,
+        860000
+      ],
+      "gambling": [
+        3500,
+        7000,
+        14000,
+        28000,
+        42000,
+        63000,
+        126000,
+        252000,
+        500000,
+        1000000
+      ]
+    }
+  }
+}

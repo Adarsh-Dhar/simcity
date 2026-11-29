@@ -1,0 +1,552 @@
+{
+  "$provenance": {
+    "VU_TOWER": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Vu_Tower"
+    },
+    "DISASTER_CATALOGUE": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "vuTower": {
+    "buildingId": "vu_tower",
+    "unlockPopulation": 90000,
+    "cost": 40000,
+    "maxLevel": 18
+  },
+  "vuMaxLevel": 18,
+  "disasterCatalogue": [
+    {
+      "id": "meteor_strike_1",
+      "family": "meteor_strike",
+      "tier": 1,
+      "requiredItems": {
+        "vu_circuit": 2
+      },
+      "requiredTowerLevel": 1,
+      "radius": 4,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 1
+        },
+        "vuPoints": 1
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "meteor_strike_1_repair",
+          "materialId": "metal",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "meteor_strike_2",
+      "family": "meteor_strike",
+      "tier": 2,
+      "requiredItems": {
+        "vu_circuit": 3
+      },
+      "requiredTowerLevel": 3,
+      "radius": 5,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 2
+        },
+        "vuPoints": 1
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "meteor_strike_2_repair",
+          "materialId": "metal",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "meteor_strike_3",
+      "family": "meteor_strike",
+      "tier": 3,
+      "requiredItems": {
+        "vu_circuit": 4
+      },
+      "requiredTowerLevel": 6,
+      "radius": 6,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 3
+        },
+        "vuPoints": 1
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "meteor_strike_3_repair",
+          "materialId": "metal",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "earthquake_1",
+      "family": "earthquake",
+      "tier": 1,
+      "requiredItems": {
+        "vu_coil": 3
+      },
+      "requiredTowerLevel": 2,
+      "radius": 4,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 1
+        },
+        "vuPoints": 2
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "earthquake_1_repair",
+          "materialId": "metal",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "earthquake_2",
+      "family": "earthquake",
+      "tier": 2,
+      "requiredItems": {
+        "vu_coil": 4
+      },
+      "requiredTowerLevel": 5,
+      "radius": 6,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 2
+        },
+        "vuPoints": 2
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "earthquake_2_repair",
+          "materialId": "metal",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "earthquake_3",
+      "family": "earthquake",
+      "tier": 3,
+      "requiredItems": {
+        "vu_coil": 5
+      },
+      "requiredTowerLevel": 9,
+      "radius": 8,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 3
+        },
+        "vuPoints": 2
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "earthquake_3_repair",
+          "materialId": "metal",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "alien_invasion_1",
+      "family": "alien_invasion",
+      "tier": 1,
+      "requiredItems": {
+        "vu_lens": 4
+      },
+      "requiredTowerLevel": 4,
+      "radius": 4,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 2
+        },
+        "vuPoints": 3
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "alien_invasion_1_repair",
+          "materialId": "metal",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "id": "alien_invasion_2",
+      "family": "alien_invasion",
+      "tier": 2,
+      "requiredItems": {
+        "vu_lens": 5
+      },
+      "requiredTowerLevel": 8,
+      "radius": 5,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 3
+        },
+        "vuPoints": 3
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "alien_invasion_2_repair",
+          "materialId": "metal",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "id": "alien_invasion_3",
+      "family": "alien_invasion",
+      "tier": 3,
+      "requiredItems": {
+        "vu_lens": 6
+      },
+      "requiredTowerLevel": 11,
+      "radius": 6,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 4
+        },
+        "vuPoints": 3
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "alien_invasion_3_repair",
+          "materialId": "metal",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "id": "tornado_1",
+      "family": "tornado",
+      "tier": 1,
+      "requiredItems": {
+        "vu_circuit": 5
+      },
+      "requiredTowerLevel": 7,
+      "radius": 6,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 2
+        },
+        "vuPoints": 4
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "tornado_1_repair",
+          "materialId": "metal",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "tornado_2",
+      "family": "tornado",
+      "tier": 2,
+      "requiredItems": {
+        "vu_circuit": 6
+      },
+      "requiredTowerLevel": 12,
+      "radius": 8,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 3
+        },
+        "vuPoints": 4
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "tornado_2_repair",
+          "materialId": "metal",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "tornado_3",
+      "family": "tornado",
+      "tier": 3,
+      "requiredItems": {
+        "vu_circuit": 7
+      },
+      "requiredTowerLevel": 15,
+      "radius": 10,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 4
+        },
+        "vuPoints": 4
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "tornado_3_repair",
+          "materialId": "metal",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "lightning_storm_1",
+      "family": "lightning_storm",
+      "tier": 1,
+      "requiredItems": {
+        "vu_coil": 6
+      },
+      "requiredTowerLevel": 10,
+      "radius": 6,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 3
+        },
+        "vuPoints": 5
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "lightning_storm_1_repair",
+          "materialId": "metal",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "lightning_storm_2",
+      "family": "lightning_storm",
+      "tier": 2,
+      "requiredItems": {
+        "vu_coil": 7
+      },
+      "requiredTowerLevel": 14,
+      "radius": 7,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 4
+        },
+        "vuPoints": 5
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "lightning_storm_2_repair",
+          "materialId": "metal",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "lightning_storm_3",
+      "family": "lightning_storm",
+      "tier": 3,
+      "requiredItems": {
+        "vu_coil": 8
+      },
+      "requiredTowerLevel": 17,
+      "radius": 9,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 5
+        },
+        "vuPoints": 5
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "lightning_storm_3_repair",
+          "materialId": "metal",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "robot_1",
+      "family": "robot",
+      "tier": 1,
+      "requiredItems": {
+        "vu_lens": 7
+      },
+      "requiredTowerLevel": 13,
+      "radius": 7,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 5
+        },
+        "vuPoints": 6
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "robot_1_repair",
+          "materialId": "metal",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "id": "robot_2",
+      "family": "robot",
+      "tier": 2,
+      "requiredItems": {
+        "vu_lens": 8
+      },
+      "requiredTowerLevel": 16,
+      "radius": 8,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 6
+        },
+        "vuPoints": 6
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "robot_2_repair",
+          "materialId": "metal",
+          "quantity": 12
+        }
+      ]
+    },
+    {
+      "id": "robot_3",
+      "family": "robot",
+      "tier": 3,
+      "requiredItems": {
+        "vu_lens": 9
+      },
+      "requiredTowerLevel": 18,
+      "radius": 9,
+      "cooldownMs": 3600000,
+      "rewards": {
+        "items": {
+          "golden_key": 7
+        },
+        "vuPoints": 6
+      },
+      "recoveryReward": {
+        "simoleons": 500
+      },
+      "recoveryLoop": [
+        {
+          "id": "robot_3_repair",
+          "materialId": "metal",
+          "quantity": 12
+        }
+      ]
+    }
+  ],
+  "disasterIds": [
+    "meteor_strike_1",
+    "meteor_strike_2",
+    "meteor_strike_3",
+    "earthquake_1",
+    "earthquake_2",
+    "earthquake_3",
+    "alien_invasion_1",
+    "alien_invasion_2",
+    "alien_invasion_3",
+    "tornado_1",
+    "tornado_2",
+    "tornado_3",
+    "lightning_storm_1",
+    "lightning_storm_2",
+    "lightning_storm_3",
+    "robot_1",
+    "robot_2",
+    "robot_3"
+  ],
+  "upgradePoints": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170
+  ]
+}

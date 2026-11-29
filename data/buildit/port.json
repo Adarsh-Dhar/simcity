@@ -1,0 +1,22 @@
+{
+  "$provenance": {
+    "PORT": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "port": {
+    "minCrates": 3,
+    "maxCrates": 3,
+    "shipDurationMs": 64800000,
+    "baseMaxQty": 4,
+    "levelsPerQty": 1000000,
+    "maxQtyCap": 4,
+    "rewardMultiplier": 1.5,
+    "bonusFraction": 0,
+    "goldenKeyBonus": 1,
+    "arrivalWaitMs": 21600000,
+    "skipBaseCost": 10,
+    "skipCostPerHour": 0
+  }
+}

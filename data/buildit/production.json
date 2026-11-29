@@ -1,0 +1,1677 @@
+{
+  "$provenance": {
+    "FACTORY_RECIPES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MARKET_REFERENCE_PRICES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STORAGE": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STORAGE_EXPANSION": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "resources": [
+    "timber",
+    "stone",
+    "planks",
+    "bricks",
+    "food",
+    "metal",
+    "goods"
+  ],
+  "materialIds": [
+    "metal",
+    "wood",
+    "plastic",
+    "seeds",
+    "minerals",
+    "chemicals",
+    "clay",
+    "sand",
+    "cotton",
+    "copper",
+    "rubber",
+    "grain",
+    "sugar",
+    "salt",
+    "resin",
+    "silica",
+    "fiber",
+    "dye"
+  ],
+  "itemIds": [
+    "planks",
+    "bricks",
+    "cement",
+    "glass",
+    "tools",
+    "vegetables",
+    "flour_bag",
+    "cap",
+    "shoes",
+    "bread",
+    "circuit",
+    "phone",
+    "chair",
+    "sofa",
+    "furniture_set",
+    "pottery",
+    "ceramic_tiles",
+    "bottles",
+    "lenses",
+    "fabric",
+    "rope",
+    "shirt",
+    "jacket",
+    "copper_wire",
+    "cable",
+    "tires",
+    "candy",
+    "jam",
+    "soup",
+    "pasta",
+    "paint",
+    "varnish",
+    "soap",
+    "toy_blocks",
+    "toy_car",
+    "ball",
+    "toaster",
+    "lamp",
+    "necklace",
+    "paper",
+    "book",
+    "medicine",
+    "fertilizer",
+    "flower_pot",
+    "drill"
+  ],
+  "factoryRecipes": {
+    "metal_factory": {
+      "buildingId": "metal_factory",
+      "name": "Metal Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "metal_small",
+          "output": "metal",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 1
+        },
+        {
+          "id": "metal_medium",
+          "output": "metal",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 3
+        },
+        {
+          "id": "metal_large",
+          "output": "metal",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 6
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 4
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 9
+        }
+      ]
+    },
+    "wood_factory": {
+      "buildingId": "wood_factory",
+      "name": "Wood Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "wood_small",
+          "output": "wood",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 1
+        },
+        {
+          "id": "wood_medium",
+          "output": "wood",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 3
+        },
+        {
+          "id": "wood_large",
+          "output": "wood",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 6
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 4
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 9
+        }
+      ]
+    },
+    "plastic_factory": {
+      "buildingId": "plastic_factory",
+      "name": "Plastic Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "plastic_small",
+          "output": "plastic",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 3
+        },
+        {
+          "id": "plastic_medium",
+          "output": "plastic",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 5
+        },
+        {
+          "id": "plastic_large",
+          "output": "plastic",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 8
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 6
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 11
+        }
+      ]
+    },
+    "seed_factory": {
+      "buildingId": "seed_factory",
+      "name": "Seed Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "seeds_small",
+          "output": "seeds",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 4
+        },
+        {
+          "id": "seeds_medium",
+          "output": "seeds",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 6
+        },
+        {
+          "id": "seeds_large",
+          "output": "seeds",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 9
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 7
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 12
+        }
+      ]
+    },
+    "mineral_factory": {
+      "buildingId": "mineral_factory",
+      "name": "Mineral Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "minerals_small",
+          "output": "minerals",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 6
+        },
+        {
+          "id": "minerals_medium",
+          "output": "minerals",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 8
+        },
+        {
+          "id": "minerals_large",
+          "output": "minerals",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 11
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 9
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 14
+        }
+      ]
+    },
+    "chemical_factory": {
+      "buildingId": "chemical_factory",
+      "name": "Chemical Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "chemicals_small",
+          "output": "chemicals",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 9
+        },
+        {
+          "id": "chemicals_medium",
+          "output": "chemicals",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 11
+        },
+        {
+          "id": "chemicals_large",
+          "output": "chemicals",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 14
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 12
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 17
+        }
+      ]
+    },
+    "clay_factory": {
+      "buildingId": "clay_factory",
+      "name": "Clay Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "clay_small",
+          "output": "clay",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 3
+        },
+        {
+          "id": "clay_medium",
+          "output": "clay",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 5
+        },
+        {
+          "id": "clay_large",
+          "output": "clay",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 8
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 6
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 11
+        }
+      ]
+    },
+    "sand_factory": {
+      "buildingId": "sand_factory",
+      "name": "Sand Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "sand_small",
+          "output": "sand",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 5
+        },
+        {
+          "id": "sand_medium",
+          "output": "sand",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 7
+        },
+        {
+          "id": "sand_large",
+          "output": "sand",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 10
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 8
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 13
+        }
+      ]
+    },
+    "cotton_factory": {
+      "buildingId": "cotton_factory",
+      "name": "Cotton Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "cotton_small",
+          "output": "cotton",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 7
+        },
+        {
+          "id": "cotton_medium",
+          "output": "cotton",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 9
+        },
+        {
+          "id": "cotton_large",
+          "output": "cotton",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 12
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 10
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 15
+        }
+      ]
+    },
+    "copper_factory": {
+      "buildingId": "copper_factory",
+      "name": "Copper Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "copper_small",
+          "output": "copper",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 8
+        },
+        {
+          "id": "copper_medium",
+          "output": "copper",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 10
+        },
+        {
+          "id": "copper_large",
+          "output": "copper",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 13
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 11
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 16
+        }
+      ]
+    },
+    "rubber_factory": {
+      "buildingId": "rubber_factory",
+      "name": "Rubber Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "rubber_small",
+          "output": "rubber",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 10
+        },
+        {
+          "id": "rubber_medium",
+          "output": "rubber",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 12
+        },
+        {
+          "id": "rubber_large",
+          "output": "rubber",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 15
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 13
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 18
+        }
+      ]
+    },
+    "grain_factory": {
+      "buildingId": "grain_factory",
+      "name": "Grain Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "grain_small",
+          "output": "grain",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 12
+        },
+        {
+          "id": "grain_medium",
+          "output": "grain",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 14
+        },
+        {
+          "id": "grain_large",
+          "output": "grain",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 17
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 15
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 20
+        }
+      ]
+    },
+    "sugar_factory": {
+      "buildingId": "sugar_factory",
+      "name": "Sugar Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "sugar_small",
+          "output": "sugar",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 14
+        },
+        {
+          "id": "sugar_medium",
+          "output": "sugar",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 16
+        },
+        {
+          "id": "sugar_large",
+          "output": "sugar",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 19
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 17
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 22
+        }
+      ]
+    },
+    "salt_factory": {
+      "buildingId": "salt_factory",
+      "name": "Salt Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "salt_small",
+          "output": "salt",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 16
+        },
+        {
+          "id": "salt_medium",
+          "output": "salt",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 18
+        },
+        {
+          "id": "salt_large",
+          "output": "salt",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 21
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 19
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 24
+        }
+      ]
+    },
+    "resin_factory": {
+      "buildingId": "resin_factory",
+      "name": "Resin Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "resin_small",
+          "output": "resin",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 18
+        },
+        {
+          "id": "resin_medium",
+          "output": "resin",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 20
+        },
+        {
+          "id": "resin_large",
+          "output": "resin",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 23
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 21
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 26
+        }
+      ]
+    },
+    "silica_factory": {
+      "buildingId": "silica_factory",
+      "name": "Silica Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "silica_small",
+          "output": "silica",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 20
+        },
+        {
+          "id": "silica_medium",
+          "output": "silica",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 22
+        },
+        {
+          "id": "silica_large",
+          "output": "silica",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 25
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 23
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 28
+        }
+      ]
+    },
+    "fiber_factory": {
+      "buildingId": "fiber_factory",
+      "name": "Fiber Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "fiber_small",
+          "output": "fiber",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 22
+        },
+        {
+          "id": "fiber_medium",
+          "output": "fiber",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 24
+        },
+        {
+          "id": "fiber_large",
+          "output": "fiber",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 27
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 25
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 30
+        }
+      ]
+    },
+    "dye_factory": {
+      "buildingId": "dye_factory",
+      "name": "Dye Factory",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "dye_small",
+          "output": "dye",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 24
+        },
+        {
+          "id": "dye_medium",
+          "output": "dye",
+          "outputQty": 3,
+          "durationSeconds": 300,
+          "unlockLevel": 26
+        },
+        {
+          "id": "dye_large",
+          "output": "dye",
+          "outputQty": 8,
+          "durationSeconds": 1200,
+          "unlockLevel": 29
+        }
+      ],
+      "upgrades": [
+        {
+          "level": 1,
+          "timeReduction": 0.1,
+          "extraSlots": 0,
+          "unlockLevel": 27
+        },
+        {
+          "level": 2,
+          "timeReduction": 0.2,
+          "extraSlots": 1,
+          "unlockLevel": 32
+        }
+      ]
+    }
+  },
+  "itemRecipes": {
+    "hardware_store": {
+      "buildingId": "hardware_store",
+      "name": "Hardware Store",
+      "slots": 4,
+      "recipes": [
+        {
+          "id": "craft_planks",
+          "inputs": {
+            "wood": 2
+          },
+          "output": "planks",
+          "outputQty": 1,
+          "durationSeconds": 60,
+          "unlockLevel": 1
+        },
+        {
+          "id": "craft_tools",
+          "inputs": {
+            "metal": 1,
+            "wood": 1
+          },
+          "output": "tools",
+          "outputQty": 1,
+          "durationSeconds": 120,
+          "unlockLevel": 1
+        },
+        {
+          "id": "craft_bricks",
+          "inputs": {
+            "minerals": 2
+          },
+          "output": "bricks",
+          "outputQty": 1,
+          "durationSeconds": 180,
+          "unlockLevel": 2
+        },
+        {
+          "id": "craft_cement",
+          "inputs": {
+            "minerals": 1,
+            "chemicals": 1
+          },
+          "output": "cement",
+          "outputQty": 1,
+          "durationSeconds": 240,
+          "unlockLevel": 3
+        },
+        {
+          "id": "craft_glass",
+          "inputs": {
+            "minerals": 1,
+            "plastic": 1
+          },
+          "output": "glass",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 4
+        }
+      ]
+    },
+    "farmers_market": {
+      "buildingId": "farmers_market",
+      "name": "Farmers Market",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_vegetables",
+          "inputs": {
+            "seeds": 2
+          },
+          "output": "vegetables",
+          "outputQty": 1,
+          "durationSeconds": 120,
+          "unlockLevel": 4
+        },
+        {
+          "id": "craft_flour_bag",
+          "inputs": {
+            "seeds": 3
+          },
+          "output": "flour_bag",
+          "outputQty": 1,
+          "durationSeconds": 240,
+          "unlockLevel": 5
+        }
+      ]
+    },
+    "fashion_store": {
+      "buildingId": "fashion_store",
+      "name": "Fashion Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_cap",
+          "inputs": {
+            "plastic": 1,
+            "metal": 1
+          },
+          "output": "cap",
+          "outputQty": 1,
+          "durationSeconds": 180,
+          "unlockLevel": 6
+        },
+        {
+          "id": "craft_shoes",
+          "inputs": {
+            "plastic": 2,
+            "chemicals": 1
+          },
+          "output": "shoes",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 8
+        }
+      ]
+    },
+    "bakery": {
+      "buildingId": "bakery",
+      "name": "Bakery",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_bread",
+          "inputs": {
+            "flour_bag": 1,
+            "vegetables": 1
+          },
+          "output": "bread",
+          "outputQty": 2,
+          "durationSeconds": 300,
+          "unlockLevel": 11
+        }
+      ]
+    },
+    "electronics_store": {
+      "buildingId": "electronics_store",
+      "name": "Electronics Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_circuit",
+          "inputs": {
+            "metal": 1,
+            "plastic": 1
+          },
+          "output": "circuit",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 13
+        },
+        {
+          "id": "craft_phone",
+          "inputs": {
+            "circuit": 1,
+            "glass": 1,
+            "plastic": 1
+          },
+          "output": "phone",
+          "outputQty": 1,
+          "durationSeconds": 900,
+          "unlockLevel": 14
+        }
+      ]
+    },
+    "furniture_store": {
+      "buildingId": "furniture_store",
+      "name": "Furniture Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_chair",
+          "inputs": {
+            "wood": 2,
+            "tools": 1
+          },
+          "output": "chair",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 15
+        },
+        {
+          "id": "craft_sofa",
+          "inputs": {
+            "wood": 3,
+            "plastic": 1,
+            "tools": 1
+          },
+          "output": "sofa",
+          "outputQty": 1,
+          "durationSeconds": 600,
+          "unlockLevel": 16
+        },
+        {
+          "id": "craft_furniture_set",
+          "inputs": {
+            "chair": 2,
+            "sofa": 1
+          },
+          "output": "furniture_set",
+          "outputQty": 1,
+          "outputs": {
+            "furniture_set": 1,
+            "chair": 1
+          },
+          "durationSeconds": 1800,
+          "unlockLevel": 17
+        }
+      ]
+    },
+    "pottery_studio": {
+      "buildingId": "pottery_studio",
+      "name": "Pottery Studio",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_pottery",
+          "inputs": {
+            "clay": 2
+          },
+          "output": "pottery",
+          "outputQty": 1,
+          "durationSeconds": 120,
+          "unlockLevel": 8
+        },
+        {
+          "id": "craft_ceramic_tiles",
+          "inputs": {
+            "clay": 2,
+            "minerals": 1
+          },
+          "output": "ceramic_tiles",
+          "outputQty": 2,
+          "durationSeconds": 240,
+          "unlockLevel": 10
+        }
+      ]
+    },
+    "glassworks": {
+      "buildingId": "glassworks",
+      "name": "Glassworks",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_bottles",
+          "inputs": {
+            "sand": 2
+          },
+          "output": "bottles",
+          "outputQty": 2,
+          "durationSeconds": 150,
+          "unlockLevel": 9
+        },
+        {
+          "id": "craft_lenses",
+          "inputs": {
+            "silica": 1,
+            "glass": 1
+          },
+          "output": "lenses",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 22
+        }
+      ]
+    },
+    "textile_shop": {
+      "buildingId": "textile_shop",
+      "name": "Textile Shop",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_fabric",
+          "inputs": {
+            "cotton": 2
+          },
+          "output": "fabric",
+          "outputQty": 1,
+          "durationSeconds": 180,
+          "unlockLevel": 10
+        },
+        {
+          "id": "craft_rope",
+          "inputs": {
+            "fiber": 2
+          },
+          "output": "rope",
+          "outputQty": 1,
+          "durationSeconds": 150,
+          "unlockLevel": 23
+        }
+      ]
+    },
+    "wire_shop": {
+      "buildingId": "wire_shop",
+      "name": "Wire Works",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_copper_wire",
+          "inputs": {
+            "copper": 1
+          },
+          "output": "copper_wire",
+          "outputQty": 2,
+          "durationSeconds": 150,
+          "unlockLevel": 11
+        },
+        {
+          "id": "craft_cable",
+          "inputs": {
+            "copper_wire": 2,
+            "rubber": 1
+          },
+          "output": "cable",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 12
+        }
+      ]
+    },
+    "tire_shop": {
+      "buildingId": "tire_shop",
+      "name": "Tire Shop",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_tires",
+          "inputs": {
+            "rubber": 2,
+            "metal": 1
+          },
+          "output": "tires",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 12
+        }
+      ]
+    },
+    "tailor": {
+      "buildingId": "tailor",
+      "name": "Tailor",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_shirt",
+          "inputs": {
+            "fabric": 2
+          },
+          "output": "shirt",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 13
+        },
+        {
+          "id": "craft_jacket",
+          "inputs": {
+            "fabric": 2,
+            "plastic": 1,
+            "dye": 1
+          },
+          "output": "jacket",
+          "outputQty": 1,
+          "durationSeconds": 600,
+          "unlockLevel": 25
+        }
+      ]
+    },
+    "pasta_house": {
+      "buildingId": "pasta_house",
+      "name": "Pasta House",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_pasta",
+          "inputs": {
+            "grain": 2
+          },
+          "output": "pasta",
+          "outputQty": 1,
+          "durationSeconds": 240,
+          "unlockLevel": 14
+        }
+      ]
+    },
+    "garden_center": {
+      "buildingId": "garden_center",
+      "name": "Garden Center",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_fertilizer",
+          "inputs": {
+            "chemicals": 1,
+            "seeds": 1
+          },
+          "output": "fertilizer",
+          "outputQty": 2,
+          "durationSeconds": 240,
+          "unlockLevel": 15
+        },
+        {
+          "id": "craft_flower_pot",
+          "inputs": {
+            "pottery": 1,
+            "seeds": 1
+          },
+          "output": "flower_pot",
+          "outputQty": 1,
+          "durationSeconds": 240,
+          "unlockLevel": 15
+        }
+      ]
+    },
+    "candy_shop": {
+      "buildingId": "candy_shop",
+      "name": "Candy Shop",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_candy",
+          "inputs": {
+            "sugar": 2
+          },
+          "output": "candy",
+          "outputQty": 2,
+          "durationSeconds": 180,
+          "unlockLevel": 16
+        }
+      ]
+    },
+    "soap_shop": {
+      "buildingId": "soap_shop",
+      "name": "Soap Shop",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_soap",
+          "inputs": {
+            "salt": 1,
+            "chemicals": 1
+          },
+          "output": "soap",
+          "outputQty": 2,
+          "durationSeconds": 240,
+          "unlockLevel": 17
+        }
+      ]
+    },
+    "deli": {
+      "buildingId": "deli",
+      "name": "Deli",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_jam",
+          "inputs": {
+            "sugar": 1,
+            "vegetables": 1
+          },
+          "output": "jam",
+          "outputQty": 1,
+          "durationSeconds": 240,
+          "unlockLevel": 18
+        },
+        {
+          "id": "craft_soup",
+          "inputs": {
+            "vegetables": 2,
+            "salt": 1
+          },
+          "output": "soup",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 18
+        }
+      ]
+    },
+    "sports_store": {
+      "buildingId": "sports_store",
+      "name": "Sports Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_ball",
+          "inputs": {
+            "rubber": 1,
+            "fabric": 1
+          },
+          "output": "ball",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 19
+        }
+      ]
+    },
+    "appliance_store": {
+      "buildingId": "appliance_store",
+      "name": "Appliance Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_toaster",
+          "inputs": {
+            "metal": 2,
+            "cable": 1
+          },
+          "output": "toaster",
+          "outputQty": 1,
+          "durationSeconds": 480,
+          "unlockLevel": 21
+        }
+      ]
+    },
+    "lighting_store": {
+      "buildingId": "lighting_store",
+      "name": "Lighting Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_lamp",
+          "inputs": {
+            "glass": 1,
+            "cable": 1
+          },
+          "output": "lamp",
+          "outputQty": 1,
+          "durationSeconds": 360,
+          "unlockLevel": 22
+        }
+      ]
+    },
+    "pharmacy": {
+      "buildingId": "pharmacy",
+      "name": "Pharmacy",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_varnish",
+          "inputs": {
+            "resin": 2,
+            "chemicals": 1
+          },
+          "output": "varnish",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 23
+        },
+        {
+          "id": "craft_medicine",
+          "inputs": {
+            "chemicals": 2,
+            "sugar": 1
+          },
+          "output": "medicine",
+          "outputQty": 1,
+          "durationSeconds": 420,
+          "unlockLevel": 23
+        }
+      ]
+    },
+    "bookshop": {
+      "buildingId": "bookshop",
+      "name": "Bookshop",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_paper",
+          "inputs": {
+            "fiber": 2
+          },
+          "output": "paper",
+          "outputQty": 2,
+          "durationSeconds": 240,
+          "unlockLevel": 24
+        },
+        {
+          "id": "craft_book",
+          "inputs": {
+            "paper": 3,
+            "dye": 1
+          },
+          "output": "book",
+          "outputQty": 1,
+          "durationSeconds": 420,
+          "unlockLevel": 26
+        }
+      ]
+    },
+    "paint_shop": {
+      "buildingId": "paint_shop",
+      "name": "Paint Shop",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_paint",
+          "inputs": {
+            "dye": 1,
+            "resin": 1
+          },
+          "output": "paint",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 26
+        }
+      ]
+    },
+    "toy_store": {
+      "buildingId": "toy_store",
+      "name": "Toy Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_toy_blocks",
+          "inputs": {
+            "wood": 1,
+            "paint": 1
+          },
+          "output": "toy_blocks",
+          "outputQty": 1,
+          "durationSeconds": 300,
+          "unlockLevel": 27
+        },
+        {
+          "id": "craft_toy_car",
+          "inputs": {
+            "plastic": 2,
+            "tires": 1
+          },
+          "output": "toy_car",
+          "outputQty": 1,
+          "durationSeconds": 420,
+          "unlockLevel": 27
+        }
+      ]
+    },
+    "jewelry_store": {
+      "buildingId": "jewelry_store",
+      "name": "Jewelry Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_necklace",
+          "inputs": {
+            "copper": 1,
+            "glass": 1
+          },
+          "output": "necklace",
+          "outputQty": 1,
+          "durationSeconds": 420,
+          "unlockLevel": 28
+        }
+      ]
+    },
+    "tool_depot": {
+      "buildingId": "tool_depot",
+      "name": "Tool Depot",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "craft_drill",
+          "inputs": {
+            "tools": 1,
+            "circuit": 1
+          },
+          "output": "drill",
+          "outputQty": 1,
+          "durationSeconds": 480,
+          "unlockLevel": 30
+        }
+      ]
+    }
+  },
+  "itemSalePrices": {
+    "planks": 6,
+    "bricks": 8,
+    "cement": 10,
+    "glass": 12,
+    "tools": 14,
+    "vegetables": 9,
+    "flour_bag": 12,
+    "cap": 16,
+    "shoes": 22,
+    "bread": 14,
+    "circuit": 20,
+    "phone": 60,
+    "chair": 30,
+    "sofa": 45,
+    "furniture_set": 110,
+    "pottery": 20,
+    "ceramic_tiles": 30,
+    "bottles": 14,
+    "lenses": 38,
+    "fabric": 22,
+    "rope": 18,
+    "shirt": 55,
+    "jacket": 90,
+    "copper_wire": 15,
+    "cable": 40,
+    "tires": 45,
+    "candy": 18,
+    "jam": 24,
+    "soup": 28,
+    "pasta": 26,
+    "paint": 40,
+    "varnish": 36,
+    "soap": 20,
+    "toy_blocks": 42,
+    "toy_car": 70,
+    "ball": 48,
+    "toaster": 90,
+    "lamp": 75,
+    "necklace": 85,
+    "paper": 20,
+    "book": 80,
+    "medicine": 70,
+    "fertilizer": 24,
+    "flower_pot": 40,
+    "drill": 120
+  },
+  "marketReferencePrices": {
+    "timber": 4,
+    "stone": 3,
+    "planks": 6,
+    "bricks": 8,
+    "food": 2,
+    "metal": 12,
+    "goods": 5
+  },
+  "tradeReferencePrices": {
+    "metal": 10,
+    "wood": 8,
+    "plastic": 12,
+    "seeds": 6,
+    "minerals": 9,
+    "chemicals": 15,
+    "clay": 7,
+    "sand": 5,
+    "cotton": 8,
+    "copper": 11,
+    "rubber": 10,
+    "grain": 6,
+    "sugar": 7,
+    "salt": 5,
+    "resin": 12,
+    "silica": 9,
+    "fiber": 7,
+    "dye": 13,
+    "planks": 6,
+    "bricks": 8,
+    "cement": 10,
+    "glass": 12,
+    "tools": 14,
+    "vegetables": 9,
+    "flour_bag": 12,
+    "cap": 16,
+    "shoes": 22,
+    "bread": 14,
+    "circuit": 20,
+    "phone": 60,
+    "chair": 30,
+    "sofa": 45,
+    "furniture_set": 110,
+    "pottery": 20,
+    "ceramic_tiles": 30,
+    "bottles": 14,
+    "lenses": 38,
+    "fabric": 22,
+    "rope": 18,
+    "shirt": 55,
+    "jacket": 90,
+    "copper_wire": 15,
+    "cable": 40,
+    "tires": 45,
+    "candy": 18,
+    "jam": 24,
+    "soup": 28,
+    "pasta": 26,
+    "paint": 40,
+    "varnish": 36,
+    "soap": 20,
+    "toy_blocks": 42,
+    "toy_car": 70,
+    "ball": 48,
+    "toaster": 90,
+    "lamp": 75,
+    "necklace": 85,
+    "paper": 20,
+    "book": 80,
+    "medicine": 70,
+    "fertilizer": 24,
+    "flower_pot": 40,
+    "drill": 120
+  },
+  "storage": {
+    "startingCapacity": 200,
+    "startingMaterials": {
+      "metal": 10,
+      "wood": 10
+    },
+    "warehouseCapacityByLevel": [
+      100,
+      150,
+      220,
+      320
+    ]
+  },
+  "storageExpansion": {
+    "amountPerUse": 50,
+    "maxUses": 40
+  }
+}

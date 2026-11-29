@@ -1,0 +1,192 @@
+{
+  "$provenance": {
+    "HOUSING_CAPACITY": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_UPGRADES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_TIERS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "housingCapacity": {
+    "cottage": 4,
+    "small_house": 8,
+    "townhouse": 16,
+    "apartment_block": 40,
+    "highrise": 90,
+    "omega_pod": 60,
+    "omega_loft": 140,
+    "omega_spire": 320
+  },
+  "housingUpgrades": {
+    "maxLevel": 4,
+    "capacityMultiplierPerLevel": 1.5,
+    "costScale": [
+      0,
+      0,
+      0.5,
+      1,
+      1.5
+    ],
+    "timeScale": [
+      0,
+      0,
+      0.5,
+      1,
+      1.5
+    ]
+  },
+  "residentialTiers": {
+    "low": {
+      "id": "low",
+      "name": "Low density",
+      "buildingId": "cottage",
+      "unlockLevel": 1,
+      "stages": [
+        {
+          "materials": {
+            "planks": 2,
+            "tools": 1
+          },
+          "durationSeconds": 60
+        },
+        {
+          "materials": {
+            "bricks": 2,
+            "cement": 1
+          },
+          "durationSeconds": 120
+        },
+        {
+          "materials": {
+            "glass": 1,
+            "planks": 2
+          },
+          "durationSeconds": 240
+        }
+      ],
+      "residentCapacity": 8,
+      "taxPerResidentPerHour": 1,
+      "taxMultiplier": 1
+    },
+    "medium": {
+      "id": "medium",
+      "name": "Medium density",
+      "buildingId": "townhouse",
+      "unlockLevel": 8,
+      "stages": [
+        {
+          "materials": {
+            "planks": 4,
+            "bricks": 3
+          },
+          "durationSeconds": 300
+        },
+        {
+          "materials": {
+            "cement": 3,
+            "tools": 2
+          },
+          "durationSeconds": 600
+        },
+        {
+          "materials": {
+            "glass": 3,
+            "bricks": 4
+          },
+          "durationSeconds": 1200
+        },
+        {
+          "materials": {
+            "cement": 4,
+            "planks": 4,
+            "tools": 2
+          },
+          "durationSeconds": 1800
+        },
+        {
+          "materials": {
+            "glass": 4,
+            "tools": 3
+          },
+          "durationSeconds": 2700
+        }
+      ],
+      "residentCapacity": 24,
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25
+    },
+    "high": {
+      "id": "high",
+      "name": "High density",
+      "buildingId": "apartment_block",
+      "unlockLevel": 16,
+      "stages": [
+        {
+          "materials": {
+            "cement": 6,
+            "bricks": 6
+          },
+          "durationSeconds": 900
+        },
+        {
+          "materials": {
+            "planks": 6,
+            "tools": 4
+          },
+          "durationSeconds": 1800
+        },
+        {
+          "materials": {
+            "glass": 6,
+            "cement": 6
+          },
+          "durationSeconds": 3600
+        },
+        {
+          "materials": {
+            "bricks": 8,
+            "tools": 5
+          },
+          "durationSeconds": 5400
+        },
+        {
+          "materials": {
+            "glass": 8,
+            "cement": 8
+          },
+          "durationSeconds": 7200
+        },
+        {
+          "materials": {
+            "planks": 8,
+            "glass": 6,
+            "tools": 6
+          },
+          "durationSeconds": 10800
+        },
+        {
+          "materials": {
+            "cement": 10,
+            "glass": 10,
+            "tools": 8
+          },
+          "durationSeconds": 14400
+        }
+      ],
+      "residentCapacity": 60,
+      "taxPerResidentPerHour": 2,
+      "taxMultiplier": 1.5
+    }
+  },
+  "residentialTierOrder": [
+    "low",
+    "medium",
+    "high"
+  ]
+}

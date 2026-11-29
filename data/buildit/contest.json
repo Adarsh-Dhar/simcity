@@ -1,0 +1,608 @@
+{
+  "$provenance": {
+    "CONTEST": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STANDARD_ASSIGNMENTS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_ASSIGNMENTS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_SLOTS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STANDARD_CHOICES_PER_SLOT": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_CHOICES_PER_SLOT": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STANDARD_REROLLS_PER_WEEK": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REROLL_COST_SIMOLEONS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "WEEKLY_CONTEST_POINT_CAP": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_REWARD_TABLE": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_PROMOTION_POSITIONS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors"
+    },
+    "LEAGUE_DEMOTION_POSITIONS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors"
+    }
+  },
+  "contest": {
+    "assignmentsPerWeek": 5,
+    "weeklyPassPointCap": 1000000,
+    "leagueCount": 6
+  },
+  "contestWeekMs": 604800000,
+  "contestEpochMs": 345600000,
+  "minLeague": 0,
+  "maxLeague": 5,
+  "assignmentCatalogue": [
+    {
+      "id": "produce_items",
+      "name": "Produce Items",
+      "durationMs": 86400000,
+      "target": 40,
+      "points": 10,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "produce_collect"
+      }
+    },
+    {
+      "id": "collect_income",
+      "name": "Collect Income",
+      "durationMs": 86400000,
+      "target": 20,
+      "points": 10,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "produce_collect"
+      }
+    },
+    {
+      "id": "upgrade_buildings",
+      "name": "Upgrade Buildings",
+      "durationMs": 172800000,
+      "target": 4,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "upgrade"
+      }
+    },
+    {
+      "id": "upgrade_residential",
+      "name": "Upgrade Residential Buildings",
+      "durationMs": 172800000,
+      "target": 6,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "upgrade"
+      }
+    },
+    {
+      "id": "win_wars",
+      "name": "Win City Wars Attacks",
+      "durationMs": 172800000,
+      "target": 3,
+      "points": 15,
+      "passPoints": 50000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "war"
+      }
+    },
+    {
+      "id": "launch_vu_disasters",
+      "name": "Launch Dr. Vu Disasters",
+      "durationMs": 172800000,
+      "target": 2,
+      "points": 15,
+      "passPoints": 50000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "vu_tower"
+      }
+    },
+    {
+      "id": "earn_vu_points",
+      "name": "Earn Vu Points",
+      "durationMs": 172800000,
+      "target": 60,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "vu_tower"
+      }
+    },
+    {
+      "id": "complete_deliveries",
+      "name": "Complete Deliveries",
+      "durationMs": 86400000,
+      "target": 6,
+      "points": 14,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "delivery"
+      }
+    },
+    {
+      "id": "send_trains",
+      "name": "Send Trains",
+      "durationMs": 86400000,
+      "target": 4,
+      "points": 14,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "train"
+      }
+    },
+    {
+      "id": "expand_land",
+      "name": "Expand Land",
+      "durationMs": 259200000,
+      "target": 2,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "expand"
+      }
+    },
+    {
+      "id": "expand_storage",
+      "name": "Expand Storage",
+      "durationMs": 172800000,
+      "target": 5,
+      "points": 10,
+      "passPoints": 30000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "expand"
+      }
+    },
+    {
+      "id": "earn_simoleons",
+      "name": "Earn Simoleons",
+      "durationMs": 86400000,
+      "target": 20000,
+      "points": 10,
+      "passPoints": 30000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "earn"
+      }
+    },
+    {
+      "id": "trade_market",
+      "name": "Trade on the Market",
+      "durationMs": 86400000,
+      "target": 8,
+      "points": 10,
+      "passPoints": 30000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "export_trade"
+      }
+    },
+    {
+      "id": "ship_orders",
+      "name": "Ship Orders",
+      "durationMs": 86400000,
+      "target": 10,
+      "points": 15,
+      "passPoints": 50000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "export_trade"
+      }
+    },
+    {
+      "id": "finish_design_challenges",
+      "name": "Finish Design Challenges",
+      "durationMs": 172800000,
+      "target": 3,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "design_challenge"
+      }
+    },
+    {
+      "id": "light_lanterns",
+      "name": "Light Lanterns",
+      "festival": true,
+      "durationMs": 172800000,
+      "target": 12,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [
+        {
+          "kind": "festivalTokens",
+          "amount": 5
+        }
+      ],
+      "qualifyingAction": {
+        "category": "festival"
+      }
+    },
+    {
+      "id": "host_glow_parade",
+      "name": "Host a Glow Parade",
+      "festival": true,
+      "durationMs": 172800000,
+      "target": 3,
+      "points": 15,
+      "passPoints": 50000,
+      "rewards": [
+        {
+          "kind": "festivalTokens",
+          "amount": 5
+        }
+      ],
+      "qualifyingAction": {
+        "category": "festival"
+      }
+    },
+    {
+      "id": "decorate_canals",
+      "name": "Decorate the Canals",
+      "festival": true,
+      "durationMs": 172800000,
+      "target": 6,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [
+        {
+          "kind": "festivalTokens",
+          "amount": 5
+        }
+      ],
+      "qualifyingAction": {
+        "category": "festival"
+      }
+    },
+    {
+      "id": "visit_harbor_lights",
+      "name": "Visit Harbor Lights",
+      "festival": true,
+      "durationMs": 86400000,
+      "target": 10,
+      "points": 10,
+      "passPoints": 30000,
+      "rewards": [
+        {
+          "kind": "festivalTokens",
+          "amount": 5
+        }
+      ],
+      "qualifyingAction": {
+        "category": "festival"
+      }
+    }
+  ],
+  "standardAssignments": [
+    {
+      "id": "produce_items",
+      "name": "Produce Items",
+      "durationMs": 86400000,
+      "target": 40,
+      "points": 10,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "produce_collect"
+      }
+    },
+    {
+      "id": "collect_income",
+      "name": "Collect Income",
+      "durationMs": 86400000,
+      "target": 20,
+      "points": 10,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "produce_collect"
+      }
+    },
+    {
+      "id": "upgrade_buildings",
+      "name": "Upgrade Buildings",
+      "durationMs": 172800000,
+      "target": 4,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "upgrade"
+      }
+    },
+    {
+      "id": "upgrade_residential",
+      "name": "Upgrade Residential Buildings",
+      "durationMs": 172800000,
+      "target": 6,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "upgrade"
+      }
+    },
+    {
+      "id": "win_wars",
+      "name": "Win City Wars Attacks",
+      "durationMs": 172800000,
+      "target": 3,
+      "points": 15,
+      "passPoints": 50000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "war"
+      }
+    },
+    {
+      "id": "launch_vu_disasters",
+      "name": "Launch Dr. Vu Disasters",
+      "durationMs": 172800000,
+      "target": 2,
+      "points": 15,
+      "passPoints": 50000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "vu_tower"
+      }
+    },
+    {
+      "id": "earn_vu_points",
+      "name": "Earn Vu Points",
+      "durationMs": 172800000,
+      "target": 60,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "vu_tower"
+      }
+    },
+    {
+      "id": "complete_deliveries",
+      "name": "Complete Deliveries",
+      "durationMs": 86400000,
+      "target": 6,
+      "points": 14,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "delivery"
+      }
+    },
+    {
+      "id": "send_trains",
+      "name": "Send Trains",
+      "durationMs": 86400000,
+      "target": 4,
+      "points": 14,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "train"
+      }
+    },
+    {
+      "id": "expand_land",
+      "name": "Expand Land",
+      "durationMs": 259200000,
+      "target": 2,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "expand"
+      }
+    },
+    {
+      "id": "expand_storage",
+      "name": "Expand Storage",
+      "durationMs": 172800000,
+      "target": 5,
+      "points": 10,
+      "passPoints": 30000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "expand"
+      }
+    },
+    {
+      "id": "earn_simoleons",
+      "name": "Earn Simoleons",
+      "durationMs": 86400000,
+      "target": 20000,
+      "points": 10,
+      "passPoints": 30000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "earn"
+      }
+    },
+    {
+      "id": "trade_market",
+      "name": "Trade on the Market",
+      "durationMs": 86400000,
+      "target": 8,
+      "points": 10,
+      "passPoints": 30000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "export_trade"
+      }
+    },
+    {
+      "id": "ship_orders",
+      "name": "Ship Orders",
+      "durationMs": 86400000,
+      "target": 10,
+      "points": 15,
+      "passPoints": 50000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "export_trade"
+      }
+    },
+    {
+      "id": "finish_design_challenges",
+      "name": "Finish Design Challenges",
+      "durationMs": 172800000,
+      "target": 3,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [],
+      "qualifyingAction": {
+        "category": "design_challenge"
+      }
+    }
+  ],
+  "festivalAssignments": [
+    {
+      "id": "light_lanterns",
+      "name": "Light Lanterns",
+      "festival": true,
+      "durationMs": 172800000,
+      "target": 12,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [
+        {
+          "kind": "festivalTokens",
+          "amount": 5
+        }
+      ],
+      "qualifyingAction": {
+        "category": "festival"
+      }
+    },
+    {
+      "id": "host_glow_parade",
+      "name": "Host a Glow Parade",
+      "festival": true,
+      "durationMs": 172800000,
+      "target": 3,
+      "points": 15,
+      "passPoints": 50000,
+      "rewards": [
+        {
+          "kind": "festivalTokens",
+          "amount": 5
+        }
+      ],
+      "qualifyingAction": {
+        "category": "festival"
+      }
+    },
+    {
+      "id": "decorate_canals",
+      "name": "Decorate the Canals",
+      "festival": true,
+      "durationMs": 172800000,
+      "target": 6,
+      "points": 12,
+      "passPoints": 40000,
+      "rewards": [
+        {
+          "kind": "festivalTokens",
+          "amount": 5
+        }
+      ],
+      "qualifyingAction": {
+        "category": "festival"
+      }
+    },
+    {
+      "id": "visit_harbor_lights",
+      "name": "Visit Harbor Lights",
+      "festival": true,
+      "durationMs": 86400000,
+      "target": 10,
+      "points": 10,
+      "passPoints": 30000,
+      "rewards": [
+        {
+          "kind": "festivalTokens",
+          "amount": 5
+        }
+      ],
+      "qualifyingAction": {
+        "category": "festival"
+      }
+    }
+  ],
+  "assignmentSlots": 5,
+  "standardChoicesPerSlot": 3,
+  "festivalChoicesPerSlot": 4,
+  "standardRerollsPerWeek": 2,
+  "festivalRerollMultiplier": 2,
+  "rerollCostSimoleons": 500,
+  "weeklyContestPointCap": 1000,
+  "leagueGroupSize": 100,
+  "leaguePromotionPositions": [
+    30,
+    30,
+    20,
+    20,
+    10,
+    0
+  ],
+  "leagueDemotionPositions": [
+    0,
+    20,
+    20,
+    20,
+    20,
+    20
+  ],
+  "leagueRewardTable": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600
+  ],
+  "festivalAssignmentTokens": 5
+}

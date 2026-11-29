@@ -1,0 +1,93 @@
+{
+  "$provenance": {
+    "AIRPORT_BUILDING_ID": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRPORT_COST": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Airport"
+    },
+    "AIRPORT_BUILD_SECONDS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Airport"
+    },
+    "AIRPORT_SKIP_PRICE_SIMCASH": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRPORT_UNLOCK_POPULATION": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Airport"
+    },
+    "AIRPORT_FOOTPRINT": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRPORT_JOBS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "buildingId": "airport",
+  "cost": 80000,
+  "buildSeconds": 111600,
+  "skipPriceSimCash": 100,
+  "unlockPopulation": 120000,
+  "footprint": {
+    "w": 4,
+    "h": 4
+  },
+  "jobs": 40,
+  "airlineDestinations": [
+    {
+      "id": "paris",
+      "name": "Paris",
+      "requirements": {
+        "bricks": 10,
+        "glass": 5
+      },
+      "durationSeconds": 14400,
+      "reward": {
+        "resource": "simoleons",
+        "amount": 20000
+      }
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "requirements": {
+        "chair": 8,
+        "tools": 4
+      },
+      "durationSeconds": 21600,
+      "reward": {
+        "resource": "simoleons",
+        "amount": 30000
+      }
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "requirements": {
+        "circuit": 6,
+        "phone": 3
+      },
+      "durationSeconds": 28800,
+      "reward": {
+        "resource": "simoleons",
+        "amount": 40000
+      }
+    }
+  ]
+}

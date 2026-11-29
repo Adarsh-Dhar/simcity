@@ -1,0 +1,50 @@
+{
+  "$provenance": {
+    "MAXIS_MANOR_BUILDING_ID": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_UNLOCK_LEVEL": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_REQUIRED_BUILDING": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_SIMCASH_COSTS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_MAX_COUNT": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_RANGE": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_FOOTPRINT": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    }
+  },
+  "buildingId": "maxis_manor",
+  "unlockLevel": 22,
+  "requiredBuilding": "vu_tower",
+  "simCashCosts": [
+    1000,
+    2000,
+    4000,
+    8000
+  ],
+  "maxCount": 7,
+  "range": {
+    "width": 22,
+    "height": 22
+  },
+  "footprint": {
+    "width": 2,
+    "height": 2
+  }
+}
