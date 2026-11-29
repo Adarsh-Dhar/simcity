@@ -1172,6 +1172,20 @@ export const BUILDINGS: readonly BuildingDef[] = [
     unlockPopulation: VU_TOWER.unlockPopulation,
     jobs: 20,
   },
+  // Department of Epic Projects: free, unlocks at level 16, one per city. Footprint and
+  // build time are UNSOURCED approximations; "free to build" is sourced.
+  {
+    id: "epic_department",
+    name: "Department of Epic Projects",
+    category: "service",
+    width: 2,
+    height: 2,
+    cost: {},
+    buildSeconds: 60, // UNSOURCED
+    unlockLevel: 16,
+    maxPerCity: 1,
+    jobs: 0,
+  },
   // Meteorology Center: unlocks at level 7, free, one per city. Build time is UNSOURCED.
   {
     id: "meteorology_center",
@@ -1600,6 +1614,10 @@ export const SPECIAL_ITEM_ID_LIST = [
   "vu_circuit",
   "vu_coil",
   "vu_lens",
+  // Epic Building Speed-Up Token Parts (Epic Projects rebuild)
+  "epic_turtle_part",
+  "epic_llama_part",
+  "epic_cheetah_part",
 ] as const
 export type SpecialItemId = (typeof SPECIAL_ITEM_ID_LIST)[number]
 export const SPECIAL_ITEM_IDS: readonly SpecialItemId[] = SPECIAL_ITEM_ID_LIST
@@ -2482,7 +2500,7 @@ export interface SpecialItemDef {
   name: string
   maxHeld: number
   /** Where the item can be earned. */
-  sources: readonly ("level_up" | "objective" | "achievement" | "event" | "global_trade" | "mayors_pass" | "store" | "keyed_reward")[]
+  sources: readonly ("level_up" | "objective" | "achievement" | "event" | "global_trade" | "mayors_pass" | "store" | "keyed_reward" | "epic_project")[]
   /** Global Trade HQ price in Simoleons, if sold there. */
   tradePrice?: number
   unlockLevel: number
@@ -2527,6 +2545,9 @@ const SPECIAL_ITEM_LIST: readonly SpecialItemDef[] = [
   { id: "vu_circuit", name: "Vu Circuit", maxHeld: 99, sources: ["keyed_reward"], unlockLevel: 1, category: "tool", description: "Powers the Vu Tower's basic disasters." },
   { id: "vu_coil", name: "Vu Coil", maxHeld: 99, sources: ["keyed_reward"], unlockLevel: 1, category: "tool", description: "Charges the Vu Tower's stronger disasters." },
   { id: "vu_lens", name: "Vu Lens", maxHeld: 99, sources: ["keyed_reward"], unlockLevel: 1, category: "tool", description: "Focuses the Vu Tower's most severe disasters." },
+  { id: "epic_turtle_part", name: "Turtle Speed-Up Token Part", maxHeld: 99, sources: ["epic_project"], unlockLevel: 24, category: "boost", description: "A part that assembles into a Turtle Speed-Up Token." },
+  { id: "epic_llama_part", name: "Llama Speed-Up Token Part", maxHeld: 99, sources: ["epic_project"], unlockLevel: 24, category: "boost", description: "A part that assembles into a Llama Speed-Up Token." },
+  { id: "epic_cheetah_part", name: "Cheetah Speed-Up Token Part", maxHeld: 99, sources: ["epic_project"], unlockLevel: 24, category: "boost", description: "A part that assembles into a Cheetah Speed-Up Token." },
 ]
 
 export const SPECIAL_ITEMS: Record<SpecialItemId, SpecialItemDef> = Object.fromEntries(

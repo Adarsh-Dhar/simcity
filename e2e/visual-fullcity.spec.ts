@@ -3,7 +3,6 @@ import type { Page } from "@playwright/test"
 import { test, expect } from "./fixtures"
 import { openScreen, waitForGame } from "./layout-helpers"
 import { withE2eDb, e2eDatabaseUrl } from "./db"
-import { EPIC_PROJECTS } from "../lib/game/epicProjects.catalogue"
 import { FIXTURE_LIGHTING, PERFORMANCE_BUDGET, REFERENCE_ANGLES, baselineName, buildCityFixture, type FixtureLighting, type ReferenceAngle } from "../lib/game/city-fixture"
 
 // Full-city visual regression and performance gate (buildit-mechanics-parity-rebuild Req 25.1-25.7,
@@ -166,15 +165,13 @@ test.describe("Full-city new screen baselines", () => {
     const target = await openPanelScene(page, "Airport", (p) => p.getByTestId("airport-build"))
     await expectPanelBaseline(target, "fullcity-airport", testInfo)
   })
-  for (const project of EPIC_PROJECTS) {
-    test(`new screen: epic project ${project.id}`, async ({ accounts }, testInfo) => {
-      const { page, account } = accounts.a
-      await page.clock.install({ time: FROZEN_TIME })
-      await seedFixture(account.username, "day")
-      const target = await openPanelScene(page, "Epic Projects", (p) => p.getByTestId(`epic-${project.id}`))
-      await expectPanelBaseline(target, `fullcity-epic-${project.id}`, testInfo)
-    })
-  }
+  test("new screen: epic projects", async ({ accounts }, testInfo) => {
+    const { page, account } = accounts.a
+    await page.clock.install({ time: FROZEN_TIME })
+    await seedFixture(account.username, "day")
+    const target = await openPanelScene(page, "Epic Projects", (p) => p.getByTestId("epic-department"))
+    await expectPanelBaseline(target, "fullcity-epic", testInfo)
+  })
   test("new screen: manor panel", async ({ accounts }, testInfo) => {
     const { page, account } = accounts.a
     await page.clock.install({ time: FROZEN_TIME })

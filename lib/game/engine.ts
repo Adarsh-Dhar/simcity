@@ -72,6 +72,7 @@ import { bumpAchievement, raiseAchievementMetric } from "./achievements"
 import { bumpEventTask, settleEvents } from "./events"
 import { applyScheduledDisasters } from "./disasters"
 import { settleServiceEvents } from "./serviceEvents"
+import { settleEpic } from "./epicProjects"
 import { refreshShipments } from "./shipments"
 import { settleTrains } from "./railDispatch"
 import { VU_TOWER } from "./tuning"
@@ -615,6 +616,7 @@ export function requestResidentialUpgrade(city: CityState, buildingId: string, n
   const tier = zoneTier(target)
   if (!tier || !isTierZone(target)) return fail(err("invalid_state", "That building is not a residential zone."))
   if (target.abandoned) return fail(err("invalid_state", "Abandoned zones can't be upgraded."))
+  if (target.epic) return fail(err("invalid_state", "Epic Buildings are already fully upgraded."))
   if (target.plan || target.status !== "active" || target.residents === undefined) {
     return fail(err("invalid_state", "Finish the current Building Plan before upgrading."))
   }
@@ -1859,6 +1861,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
   state = settleTrade(state, settleStart, now)
   state = applyScheduledDisasters(state, now)
   state = settleServiceEvents(state, now)
+  state = settleEpic(state, now)
 
   if (windowMs > 0) {
     const stats = simulate(state)

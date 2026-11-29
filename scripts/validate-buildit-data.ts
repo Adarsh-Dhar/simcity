@@ -216,20 +216,27 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
     }
   }
 
-  // Epic projects and airline destinations.
-  for (const p of epicCatalogue.EPIC_PROJECTS) {
-    if (!isPosInt(p.unlockLevel)) problems.push(problem("invalid-unlock-level", `EPIC_PROJECTS.${p.id}: invalid unlockLevel`))
-    if (!p.stages?.length) problems.push(problem("recipe", `EPIC_PROJECTS.${p.id}: no stages`))
-    for (const [si, s] of (p.stages ?? []).entries()) {
-      for (const [itemId, qty] of Object.entries(s.materials)) {
-        if (!validRewardResource(itemId)) problems.push(problem("reward-reference", `EPIC_PROJECTS.${p.id}.stage${si + 1}: unknown material ${itemId}`))
-        if (qty < epicCatalogue.EPIC_MATERIAL_QTY_MIN || qty > epicCatalogue.EPIC_MATERIAL_QTY_MAX) {
-          problems.push(problem("reward-reference", `EPIC_PROJECTS.${p.id}.stage${si + 1}: ${itemId} qty ${qty} out of range`))
-        }
+  // Epic projects: tier thresholds must be strictly increasing and token items must exist.
+  {
+    let prev = 0
+    for (const t of epicCatalogue.EPIC_TIERS) {
+      if (!isPosInt(t.pointsRequired) || t.pointsRequired <= prev) {
+        problems.push(problem("invalid-unlock-level", `EPIC_TIERS.${t.id}: pointsRequired must increase`))
+      }
+      prev = t.pointsRequired
+      if (!SPECIAL_ITEM_IDS.has(t.tokenItemId)) {
+        problems.push(problem("reward-reference", `EPIC_TIERS.${t.id}: token item ${t.tokenItemId} is not a special item`))
       }
     }
-    if (!validRewardResource(p.reward.resource)) problems.push(problem("reward-reference", `EPIC_PROJECTS.${p.id}: reward resource ${p.reward.resource} unknown`))
-    if (!isPosInt(p.reward.amount)) problems.push(problem("reward-reference", `EPIC_PROJECTS.${p.id}: invalid reward amount`))
+    for (const spec of epicCatalogue.EPIC_CAPABLE_SPECIALIZATIONS) {
+      if (!(spec in config.SPECIALIZATIONS)) problems.push(problem("invalid-region", `EPIC_CAPABLE_SPECIALIZATIONS: unknown specialization ${spec}`))
+    }
+    if (epicCatalogue.EPIC_TASK_QTY_MIN > epicCatalogue.EPIC_TASK_QTY_MAX) {
+      problems.push(problem("recipe", "EPIC task quantity bounds are inverted"))
+    }
+    if (epicCatalogue.EPIC_TASK_POINTS_MIN > epicCatalogue.EPIC_TASK_POINTS_MAX) {
+      problems.push(problem("recipe", "EPIC task points bounds are inverted"))
+    }
   }
   const airlineIds = new Set<string>()
   for (const d of airportCatalogue.AIRLINE_DESTINATIONS) {

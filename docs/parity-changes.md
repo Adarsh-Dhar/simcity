@@ -299,3 +299,20 @@ Source: EA announcement "See the new Meteorology Center" (https://www.ea.com/gam
 | Design Challenge controls | The Design Challenge screen had no time controls | `DesignChallengePanel` accepts `city`/`act` and shows `TimeOfDayControl` when provided; Photo Sharing / Submit Design screens do not exist in this client yet | `components/design-challenge-panel.tsx`, `components/game-app.tsx` |
 
 Remaining unsourced: `TIME_SETTING_STEP`, `TIME_SETTING_MAX`, `PRESET_HOURS`, `HOUR_ANCHORS`, the night-light window, `meteorology_center.buildTime` and `.footprint`.
+
+## Epic Projects rebuild (2026-11-29)
+
+Sources: EA Help "Epic Projects" (https://help.ea.com/en/articles/simcity/simcity-buildit/epic-projects/) and https://simcity-buildit.fandom.com/wiki/Epic_Projects (retrieved 2026-11-29).
+
+| Change | Previous behavior | New behavior | Affected spec |
+|---|---|---|---|
+| Core model | Fake "material project" catalogue (`epic_landmark_a/b`, staged item contributions, simoleon/cityCash rewards) | Residential-zone conversion: fully upgraded zone + Epic-capable Specialization coverage → 24 h project → Epic Building | supersedes audit-remediation Req 16 |
+| Department | none | New `epic_department` service building (free, level 16, one per city) required before projects | EA Help |
+| Start | per-project unlock level only | City level 24, one project at a time, 24 h cooldown, per-Specialization start cost (1,000 first, rising after) | EA Help + wiki |
+| Progress | material delivery per stage | Epic Tasks on covering Specialization buildings pay Epic Points; tiers Turtle 40 / Llama 100 / Cheetah 200 (Cheetah ends early) | EA Help + wiki |
+| Reward | currency reward claim | Zone becomes an Epic Building: +31% population, daily Speed-Up Token Parts by tier, collectable into Special_Items | EA Help + wiki |
+| Hat | none | `selectEpicTarget` places/moves the helmet; relocation costs Simoleons (120 early, 80 later — curve unsourced) | wiki |
+| API | GET + start/contribute/claim with `projectId` | GET view + select/start/task/upgrade/collect with building/task ids | `app/api/epic-projects/` |
+| Saves | `epicProjects` record per project id | Legacy `epicProjects` field kept but unused; new optional `epic` state and `Building.epic` are additive (no migration needed) | `lib/game/types.ts` |
+
+Unsourced approximations: hat move fee curve, cooldown length (24 h), repeat-start cost step (500), tasks per building (6), task quantity bounds (1-5), per-task points (1-6 from building cost), regional Epic Building selection and Speed-Up Token assembly/use.

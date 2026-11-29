@@ -1,41 +1,108 @@
-// Route tests for /api/epic-projects (GET, start, contribute, claim). Requirements: 16.11, 16.12, 19.2 to 19.4
+// Route tests for /api/epic-projects (GET, select, start, task, upgrade, collect).
+// Epic Projects rebuild: residential-zone conversion model.
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest"
-import { EPIC_PROJECTS, EPIC_PROJECT_UNLOCK_LEVEL } from "@/lib/game/epicProjects.catalogue"
+import { EPIC_PROJECT_UNLOCK_LEVEL } from "@/lib/game/epicProjects.catalogue"
 
 const databaseUrl = inject("databaseUrl") || process.env.TEST_DATABASE_URL || ""
 
 type Json = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 
+function zoneBuilding(id: string, x: number, y: number) {
+  return {
+    id,
+    type: "cottage",
+    x,
+    y,
+    rotation: 0,
+    level: 1,
+    status: "active",
+    endsAt: null,
+    buffer: 0,
+    connected: true,
+    jobs: [],
+    tier: "low",
+    residents: 8,
+    evolutionStage: 3,
+  }
+}
+
+function specBuilding(id: string, x: number, y: number) {
+  return {
+    id,
+    type: "spec_library",
+    x,
+    y,
+    rotation: 0,
+    level: 1,
+    status: "active",
+    endsAt: null,
+    buffer: 0,
+    connected: true,
+    jobs: [],
+  }
+}
+
+function departmentBuilding(id: string) {
+  return {
+    id,
+    type: "epic_department",
+    x: 0,
+    y: 0,
+    rotation: 0,
+    level: 1,
+    status: "active",
+    endsAt: null,
+    buffer: 0,
+    connected: true,
+    jobs: [],
+  }
+}
+
 describe.skipIf(!databaseUrl)("epic project routes (DB)", () => {
   let getProjects: typeof import("./route").GET
+  let select: typeof import("./select/route").POST
   let start: typeof import("./start/route").POST
-  let contribute: typeof import("./contribute/route").POST
-  let claim: typeof import("./claim/route").POST
+  let task: typeof import("./task/route").POST
+  let upgrade: typeof import("./upgrade/route").POST
+  let collect: typeof import("./collect/route").POST
   let db: typeof import("@/lib/server/db")
   let n = 0
-
-  const PROJECT = "epic_landmark_a"
 
   beforeAll(async () => {
     process.env.DATABASE_URL = databaseUrl
     process.env.SESSION_SIGNING_KEY = "x".repeat(40)
     db = await import("@/lib/server/db")
     getProjects = (await import("./route")).GET
+    select = (await import("./select/route")).POST
     start = (await import("./start/route")).POST
-    contribute = (await import("./contribute/route")).POST
-    claim = (await import("./claim/route")).POST
+    task = (await import("./task/route")).POST
+    upgrade = (await import("./upgrade/route")).POST
+    collect = (await import("./collect/route")).POST
   })
   afterAll(async () => {
     await db?.closePool()
   })
 
-  /** Creates an Account with a City and a Session; `patch` is merged into the City JSON. */
+  /** Account whose City is ready for Epic Projects: level, department, zone and covering spec. */
+  async function readyAccount(patch: Json = {}) {
+    const { createInitialCity } = await import("@/lib/game/engine")
+    const base = createInitialCity(`ep-${Date.now()}-${n++}`, Date.now())
+    const buildings = [departmentBuilding("b-dept"), zoneBuilding("b-zone", 4, 4), specBuilding("b-spec", 6, 4)]
+    return account({
+      ...patch,
+      level: EPIC_PROJECT_UNLOCK_LEVEL,
+      simoleons: 100_000,
+      buildings,
+    })
+  }
+
   async function account(patch: Json = {}) {
     const [{ createInitialCity }, { createCity }, { createSession }] = await Promise.all([
       import("@/lib/game/engine"),
       import("@/lib/server/cities"),
       import("@/lib/server/auth"),
     ])
+    void createInitialCity
     const tag = `${Date.now()}-${n++}`
     const r = await db.query<{ id: string }>(
       "INSERT INTO accounts (username, email, password_hash) VALUES ($1, $2, 'x') RETURNING id",
@@ -67,18 +134,6 @@ describe.skipIf(!databaseUrl)("epic project routes (DB)", () => {
     const v = await view(a)
     return post(req({ cityVersion: v.cityVersion, idempotencyKey: idem, ...extra }, a.cookie))
   }
-  const unlocked = { level: EPIC_PROJECT_UNLOCK_LEVEL, simoleons: 1_000_000, cityCash: 1_000 }
-  /** Inventory holding every material the first stage of PROJECT needs, plus `extra` of each. */
-  const stocked = async (extra = 0) => {
-    const { createInitialCity } = await import("@/lib/game/engine")
-    const stage1 = EPIC_PROJECTS.find((p) => p.id === PROJECT)!.stages[0]
-    const inventory: Record<string, number> = { ...createInitialCity("x", 0).inventory }
-    for (const [item, q] of Object.entries(stage1.materials)) inventory[item] = (inventory[item] ?? 0) + q + extra
-    return { inventory }
-  }
-  const progress = (over: Json = {}) => ({
-    epicProjects: { [PROJECT]: { stage: 1, progress: {}, startedAt: 1, ...over } },
-  })
 
   describe("GET /api/epic-projects", () => {
     it("returns 401 without a session", async () => {
@@ -87,164 +142,130 @@ describe.skipIf(!databaseUrl)("epic project routes (DB)", () => {
       expect((await json(res)).error).toBe("unauthenticated")
     })
 
-    it("returns the catalogue and empty progress for a fresh City", async () => {
+    it("returns the view for a fresh City", async () => {
       const a = await account()
       const body = await view(a)
-      expect(body.projects.map((p: Json) => p.id)).toEqual(EPIC_PROJECTS.map((p) => p.id))
-      expect(body.city.epicProjects ?? {}).toEqual({})
+      expect(body.epic.departmentBuilt).toBe(false)
+      expect(body.epic.eligibleTargets).toEqual([])
+      expect(body.epic.project).toBeNull()
     })
   })
 
-  describe("start", () => {
+  describe("select + start", () => {
     it("returns 401 without a session", async () => {
-      const res = await start(req({ cityVersion: 0, idempotencyKey: key(), projectId: PROJECT }))
+      const res = await start(req({ cityVersion: 0, idempotencyKey: key(), buildingId: "b", specializationId: "education" }))
       expect(res.status).toBe(401)
     })
 
-    it("returns 400 naming idempotencyKey when it is invalid", async () => {
-      const a = await account(unlocked)
-      const res = await start(req({ cityVersion: 0, idempotencyKey: "short", projectId: PROJECT }, a.cookie))
+    it("rejects start without the Department and below level 24", async () => {
+      const a = await account({ level: EPIC_PROJECT_UNLOCK_LEVEL, simoleons: 100_000 })
+      const res = await mutate(start, a, { buildingId: "b-zone", specializationId: "education" })
       expect(res.status).toBe(400)
-      expect(Object.keys((await json(res)).fields)).toContain("idempotencyKey")
+      expect((await json(res)).fields).toEqual({ reason: "locked" })
     })
 
-    it("returns 404 for an unknown project", async () => {
-      const a = await account(unlocked)
-      const res = await mutate(start, a, { projectId: "epic_nope" })
-      expect(res.status).toBe(404)
-      expect((await json(res)).error).toBe("not_found")
-    })
-
-    it("rejects with locked below the unlock level and starts nothing", async () => {
-      const a = await account({ ...unlocked, level: EPIC_PROJECT_UNLOCK_LEVEL - 1 })
-      const res = await mutate(start, a, { projectId: PROJECT })
-      expect(res.status).toBe(400)
-      const body = await json(res)
-      expect(body.error).toBe("invalid_request")
-      expect(body.fields).toEqual({ reason: "locked" })
-      expect((await view(a)).city.epicProjects ?? {}).toEqual({})
-    })
-
-    it("starts the project at stage 1", async () => {
-      const a = await account(unlocked)
-      const res = await mutate(start, a, { projectId: PROJECT })
-      expect(res.status).toBe(200)
-      const body = await json(res)
-      expect(body.city.epicProjects[PROJECT]).toMatchObject({ stage: 1, progress: {} })
+    it("selects a target, starts the project and lists tasks", async () => {
+      const a = await readyAccount()
+      const sel = await mutate(select, a, { buildingId: "b-zone", specializationId: "education" })
+      expect(sel.status).toBe(200)
+      const started = await mutate(start, a, { buildingId: "b-zone", specializationId: "education" })
+      expect(started.status).toBe(200)
+      const body = await json(started)
+      const project = body.city.epic.project
+      expect(project.buildingId).toBe("b-zone")
+      expect(project.specializationId).toBe("education")
+      expect(project.endsAt - project.startedAt).toBe(24 * 3_600_000)
+      expect(project.tasks.length).toBeGreaterThan(0)
+      const viewBody = await view(a)
+      expect(viewBody.epic.project.tasks.length).toBe(project.tasks.length)
     })
 
     it("a repeated Idempotency_Key is a no-op and a second start is rejected", async () => {
-      const a = await account(unlocked)
+      const a = await readyAccount()
       const k = key()
       const v = await view(a)
-      const first = await start(req({ cityVersion: v.cityVersion, idempotencyKey: k, projectId: PROJECT }, a.cookie))
+      const first = await start(req({ cityVersion: v.cityVersion, idempotencyKey: k, buildingId: "b-zone", specializationId: "education" }, a.cookie))
       expect(first.status).toBe(200)
-      const again = await start(req({ cityVersion: v.cityVersion, idempotencyKey: k, projectId: PROJECT }, a.cookie))
+      const again = await start(req({ cityVersion: v.cityVersion, idempotencyKey: k, buildingId: "b-zone", specializationId: "education" }, a.cookie))
       expect(again.status).toBe(200)
-      const second = await mutate(start, a, { projectId: PROJECT })
+      const second = await mutate(start, a, { buildingId: "b-zone", specializationId: "education" })
       expect(second.status).toBe(400)
       expect((await json(second)).fields).toEqual({ reason: "invalid_state" })
     })
   })
 
-  describe("contribute", () => {
-    const stage1 = () => EPIC_PROJECTS.find((p) => p.id === PROJECT)!.stages[0]
-    const ready = async (extra = 0) =>
-      account({ ...unlocked, ...(await stocked(extra)), ...progress() })
-
-    it("returns 401 without a session", async () => {
-      const res = await contribute(req({ cityVersion: 0, idempotencyKey: key(), projectId: PROJECT, itemId: "metal", quantity: 1 }))
-      expect(res.status).toBe(401)
-    })
-
-    it("deducts the accepted quantity and records progress", async () => {
-      const a = await ready(5)
-      const res = await mutate(contribute, a, { projectId: PROJECT, itemId: "metal", quantity: 3 })
-      expect(res.status).toBe(200)
-      const body = await json(res)
-      const need = stage1().materials.metal
-      expect(body.city.inventory.metal).toBe(need + 5 - 3)
-      expect(body.city.epicProjects[PROJECT].progress.metal).toBe(3)
-    })
-
-    it("caps the accepted quantity at what the stage still needs", async () => {
-      const a = await ready(0)
-      const res = await mutate(contribute, a, { projectId: PROJECT, itemId: "metal", quantity: stage1().materials.metal + 10 })
-      expect(res.status).toBe(200)
-      const body = await json(res)
-      expect(body.city.epicProjects[PROJECT].progress.metal).toBe(stage1().materials.metal)
-    })
-
-    it("rejects with insufficient_funds when the inventory is short and changes nothing", async () => {
-      const a = await account({ ...unlocked, ...progress() })
-      const res = await mutate(contribute, a, { projectId: PROJECT, itemId: "metal", quantity: 1 })
-      expect(res.status).toBe(400)
-      const body = await json(res)
-      expect(body.error).toBe("insufficient_funds")
-      expect(body.fields).toEqual({ reason: "unaffordable" })
-      expect((await view(a)).city.epicProjects[PROJECT].progress).toEqual({})
-    })
-
-    it("rejects a material the stage does not need and an unstarted project", async () => {
-      const a = await ready()
-      const res = await mutate(contribute, a, { projectId: PROJECT, itemId: "seeds", quantity: 1 })
-      expect(res.status).toBe(400)
-      expect((await json(res)).fields).toEqual({ reason: "invalid_state" })
-      const b = await account(unlocked)
-      const res2 = await mutate(contribute, b, { projectId: PROJECT, itemId: "metal", quantity: 1 })
-      expect(res2.status).toBe(400)
-      expect((await json(res2)).fields).toEqual({ reason: "invalid_state" })
-    })
-
-    it("completing a stage activates the next one", async () => {
-      const a = await ready()
-      for (const [item, q] of Object.entries(stage1().materials)) {
-        const res = await mutate(contribute, a, { projectId: PROJECT, itemId: item, quantity: q })
-        expect(res.status).toBe(200)
-      }
-      const body = await view(a)
-      expect(body.city.epicProjects[PROJECT]).toMatchObject({ stage: 2, progress: {} })
-    })
-  })
-
-  describe("claim", () => {
-    const def = () => EPIC_PROJECTS.find((p) => p.id === PROJECT)!
-    const completed = { stage: def().stages.length, progress: {}, startedAt: 1, completedAt: 2 }
-
-    it("returns 401 without a session", async () => {
-      const res = await claim(req({ cityVersion: 0, idempotencyKey: key(), projectId: PROJECT }))
-      expect(res.status).toBe(401)
-    })
-
-    it("grants the reward once", async () => {
-      const a = await account({ simoleons: 100, ...progress(completed) })
-      const res = await mutate(claim, a, { projectId: PROJECT })
-      expect(res.status).toBe(200)
-      const body = await json(res)
-      expect(body.city.simoleons).toBe(100 + def().reward.amount)
-      expect(body.city.epicProjects[PROJECT].claimedAt).toBeGreaterThan(0)
-    })
-
-    it("a repeated Idempotency_Key grants no second reward and a fresh claim is rejected", async () => {
-      const a = await account({ simoleons: 100, ...progress(completed) })
-      const k = key()
+  describe("task + upgrade + collect", () => {
+    async function startedAccount() {
+      const a = await readyAccount()
       const v = await view(a)
-      const first = await claim(req({ cityVersion: v.cityVersion, idempotencyKey: k, projectId: PROJECT }, a.cookie))
-      expect(first.status).toBe(200)
-      const again = await claim(req({ cityVersion: v.cityVersion, idempotencyKey: k, projectId: PROJECT }, a.cookie))
-      expect(again.status).toBe(200)
-      const second = await mutate(claim, a, { projectId: PROJECT })
-      expect(second.status).toBe(400)
-      expect((await json(second)).fields).toEqual({ reason: "already_claimed" })
-      expect((await view(a)).city.simoleons).toBe(100 + def().reward.amount)
+      const res = await start(req({ cityVersion: v.cityVersion, idempotencyKey: key(), buildingId: "b-zone", specializationId: "education" }, a.cookie))
+      expect(res.status).toBe(200)
+      const body = await json(res)
+      // Stock every item the generated tasks ask for.
+      const tasks = body.city.epic.project.tasks as { itemId: string; quantity: number }[]
+      const inventory: Record<string, number> = {}
+      for (const t of tasks) inventory[t.itemId] = (inventory[t.itemId] ?? 0) + t.quantity
+      const patch = { inventory }
+      await db.query("UPDATE cities SET state = state || $2::jsonb WHERE account_id = $1", [a.id, JSON.stringify(patch)])
+      return a
+    }
+
+    it("completing a task deducts the item and awards points", async () => {
+      const a = await startedAccount()
+      const v = await view(a)
+      const taskId = v.epic.project.tasks[0].id
+      const itemId = v.epic.project.tasks[0].itemId
+      const qty = v.epic.project.tasks[0].quantity
+      const before = (v.city.inventory[itemId] ?? 0) as number
+      const res = await mutate(task, a, { taskId })
+      expect(res.status).toBe(200)
+      const body = await json(res)
+      expect(body.city.inventory[itemId]).toBe(before - qty)
+      expect(body.city.epic.project.points).toBe(v.epic.project.tasks[0].points)
     })
 
-    it("rejects with not_reached while the project is unfinished", async () => {
-      const a = await account({ simoleons: 100, ...progress() })
-      const res = await mutate(claim, a, { projectId: PROJECT })
-      expect(res.status).toBe(400)
-      expect((await json(res)).fields).toEqual({ reason: "not_reached" })
-      expect((await view(a)).city.simoleons).toBe(100)
+    it("upgrade before finish is rejected; after settle it converts the zone", async () => {
+      const a = await startedAccount()
+      const early = await mutate(upgrade, a, {})
+      expect(early.status).toBe(400)
+      expect((await json(early)).fields).toEqual({ reason: "invalid_state" })
+
+      // Force the project past its end, then settle via a mutation.
+      await db.query(
+        "UPDATE cities SET state = jsonb_set(state, '{epic,project,endsAt}', to_jsonb($2::bigint)) WHERE account_id = $1",
+        [a.id, Date.now() - 1000],
+      )
+      const v = await view(a)
+      const res = await mutate(task, a, { taskId: v.epic.project.tasks[0].id })
+      // Task completion runs through mutateStore -> settle; project should now be finished.
+      const after = await view(a)
+      expect(after.epic.project.finishedAt).toBeDefined()
+      const up = await mutate(upgrade, a, {})
+      expect(up.status).toBe(200)
+      const body = await json(up)
+      const zone = body.city.buildings.find((b: Json) => b.id === "b-zone")
+      expect(zone.epic).toBeDefined()
+      expect(zone.residents).toBeGreaterThan(8)
+      expect(body.city.epic.cooldownUntil).toBeGreaterThan(Date.now())
+    })
+
+    it("collect moves pending parts into special items", async () => {
+      const a = await startedAccount()
+      // Give the zone epic state directly, then settle to accrue parts.
+      await db.query(
+        `UPDATE cities SET state = jsonb_set(state, '{buildings}', (
+           SELECT jsonb_agg(CASE WHEN b->>'id' = 'b-zone'
+             THEN b || '{"epic":{"tier":1,"specializationId":"education","lastTokenAt":1,"pendingParts":{"turtle":3}}}'::jsonb
+             ELSE b END)
+           FROM jsonb_array_elements(state->'buildings') b)) WHERE account_id = $1`,
+        [a.id],
+      )
+      const res = await mutate(collect, a, { buildingId: "b-zone" })
+      expect(res.status).toBe(200)
+      const body = await json(res)
+      expect(body.city.specialItems.epic_turtle_part).toBe(3)
+      const zone = body.city.buildings.find((b: Json) => b.id === "b-zone")
+      expect(zone.epic.pendingParts.turtle ?? 0).toBe(0)
     })
   })
 })

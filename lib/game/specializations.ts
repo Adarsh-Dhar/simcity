@@ -172,6 +172,25 @@ export function specializationPopulationCapacity(buildings: readonly Building[])
 }
 
 /**
+ * Operational Specialization buildings whose coverage radius reaches `zone`,
+ * with their Specialization and building defs. Used by Epic Projects to find
+ * the Specializations that can sponsor a residential zone.
+ */
+export function coveringSpecializationBuildings(
+  zone: Building,
+  buildings: readonly Building[],
+): { b: Building; spec: SpecializationDef; def: SpecializationBuildingDef }[] {
+  const out: { b: Building; spec: SpecializationDef; def: SpecializationBuildingDef }[] = []
+  for (const b of buildings) {
+    const found = SPEC_BY_BUILDING.get(b.type)
+    if (!found || !isSpecializationOperational(b)) continue
+    if (found.def.radius <= 0) continue
+    if (inRadius(b, zone, found.def.radius)) out.push({ b, spec: found.spec, def: found.def })
+  }
+  return out
+}
+
+/**
  * Req 7.11: multiplier (0..1) applied to a road segment's traffic load. Only
  * applies once the Transportation Specialization is unlocked; reductions from
  * several buildings add and the result never falls below zero.

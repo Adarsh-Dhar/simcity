@@ -587,14 +587,47 @@ export interface VipClubView {
   milestones: { id: string; points: number; reward: { simoleons?: number; cityCash?: number }; claimed: boolean; claimable: boolean }[]
 }
 export type VipResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; vip: VipClubView } & Record<string, unknown>) | ApiFailure
-/** Epic Project catalogue entry (GET /api/epic-projects, Req 16). */
-export interface EpicProjectView {
+/** Epic Projects view returned by GET /api/epic-projects (Epic Projects rebuild). */
+export interface EpicTaskView {
   id: string
-  unlockLevel: number
-  stages: { materials: Record<string, number> }[]
-  reward: { resource: string; amount: number }
+  buildingId: string
+  specializationId: string
+  itemId: string
+  quantity: number
+  points: number
+  completedAt?: number
 }
-export type EpicProjectsResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number; projects: EpicProjectView[] } & Record<string, unknown>) | ApiFailure
+export interface EpicProjectView {
+  buildingId: string
+  specializationId: string
+  startedAt: number
+  endsAt: number
+  points: number
+  tier: number
+  finishedAt?: number
+  upgradedAt?: number
+  tasks: EpicTaskView[]
+}
+export interface EpicProjectsView {
+  departmentBuilt: boolean
+  eligibleTargets: { buildingId: string; specializationIds: string[] }[]
+  selection: { buildingId: string; specializationId: string; moves: number } | null
+  hatMoveCost: number | null
+  project: EpicProjectView | null
+  cooldownUntil: number | null
+  specializationStarts: Record<string, number>
+  tiers: { id: string; name: string; pointsRequired: number }[]
+  epicBuildings: {
+    buildingId: string
+    tier: number
+    specializationId: string
+    pendingParts: Record<string, number>
+    tokenItemIds: Record<string, string>
+  }[]
+}
+export type EpicProjectsResult =
+  | ({ ok: true; city: CityState; cityVersion: number; serverTime: number; epic: EpicProjectsView; durationMs: number; cooldownMs: number } & Record<string, unknown>)
+  | ApiFailure
 export type StoreReadResult = ({ ok: true; city: CityState; cityVersion: number; serverTime: number } & StoreView) | ApiFailure
 // --- end Mayor's Pass and Premium_Store types ---
 export interface OkResponse {
@@ -827,14 +860,18 @@ export interface ApiClient {
   getVipClub(): Promise<VipResult>
   /** POST /api/vip/claim. */
   claimVipMilestone(milestoneId: string, idempotencyKey?: string): Promise<VipResult>
-  /** GET /api/epic-projects: catalogue and the held City with project progress. */
+  /** GET /api/epic-projects: eligibility, selection, project and Epic Building state. */
   getEpicProjects(): Promise<EpicProjectsResult>
+  /** POST /api/epic-projects/select: places or moves the helmet (charges the move fee). */
+  selectEpicTarget(buildingId: string, specializationId: string, idempotencyKey?: string): Promise<StoreMutationResult>
   /** POST /api/epic-projects/start. */
-  startEpicProject(projectId: string, idempotencyKey?: string): Promise<StoreMutationResult>
-  /** POST /api/epic-projects/contribute: quantity is a whole number from 1 to 999,999. */
-  contributeEpicProject(projectId: string, itemId: string, quantity: number, idempotencyKey?: string): Promise<StoreMutationResult>
-  /** POST /api/epic-projects/claim. */
-  claimEpicProject(projectId: string, idempotencyKey?: string): Promise<StoreMutationResult>
+  startEpicProject(buildingId: string, specializationId: string, idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/epic-projects/task: completes one Epic Task. */
+  completeEpicTask(taskId: string, idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/epic-projects/upgrade: converts the finished zone into an Epic Building. */
+  upgradeEpicProject(idempotencyKey?: string): Promise<StoreMutationResult>
+  /** POST /api/epic-projects/collect: collects Speed-Up Token Parts from an Epic Building. */
+  collectEpicTokens(buildingId: string, idempotencyKey?: string): Promise<StoreMutationResult>
   /** GET /api/store. */
   getStore(): Promise<StoreReadResult>
   /** POST /api/store/purchase (Simulated). */
@@ -1181,7 +1218,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
   }
 
   /** Store/pass read: adopts the returned City. */
-  async function storeRead<T extends { ok: true; city: CityState; cityVersion: number; serverTime: number }>(url: string, field: "pass" | "items" | "contest" | "vip" | "airport" | "manor" | "projects"): Promise<T | ApiFailure> {
+  async function storeRead<T extends { ok: true; city: CityState; cityVersion: number; serverTime: number }>(url: string, field: "pass" | "items" | "contest" | "vip" | "airport" | "manor" | "projects" | "epic"): Promise<T | ApiFailure> {
     const r = await simple("GET", url)
     if (isFailure(r)) return r
     const j = r.json
@@ -1663,11 +1700,15 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     purchasePassTrack: (track, idempotencyKey) => storeMutation("/api/mayors-pass/purchase", { track }, idempotencyKey) as Promise<MayorsPassResult>,
     getVipClub: () => storeRead("/api/vip", "vip"),
     claimVipMilestone: (milestoneId, idempotencyKey) => storeMutation("/api/vip/claim", { milestoneId }, idempotencyKey) as Promise<VipResult>,
-    getEpicProjects: () => storeRead("/api/epic-projects", "projects"),
-    startEpicProject: (projectId, idempotencyKey) => storeMutation("/api/epic-projects/start", { projectId }, idempotencyKey),
-    contributeEpicProject: (projectId, itemId, quantity, idempotencyKey) =>
-      storeMutation("/api/epic-projects/contribute", { projectId, itemId, quantity }, idempotencyKey),
-    claimEpicProject: (projectId, idempotencyKey) => storeMutation("/api/epic-projects/claim", { projectId }, idempotencyKey),
+    getEpicProjects: () => storeRead("/api/epic-projects", "epic"),
+    selectEpicTarget: (buildingId, specializationId, idempotencyKey) =>
+      storeMutation("/api/epic-projects/select", { buildingId, specializationId }, idempotencyKey),
+    startEpicProject: (buildingId, specializationId, idempotencyKey) =>
+      storeMutation("/api/epic-projects/start", { buildingId, specializationId }, idempotencyKey),
+    completeEpicTask: (taskId, idempotencyKey) => storeMutation("/api/epic-projects/task", { taskId }, idempotencyKey),
+    upgradeEpicProject: (idempotencyKey) => storeMutation("/api/epic-projects/upgrade", {}, idempotencyKey),
+    collectEpicTokens: (buildingId, idempotencyKey) =>
+      storeMutation("/api/epic-projects/collect", { buildingId }, idempotencyKey),
     getStore: () => storeRead("/api/store", "items"),
     purchaseStoreItem: (itemId, idempotencyKey) => storeMutation("/api/store/purchase", { itemId }, idempotencyKey),
     exchangeRegionalCurrency: (regionId, amount, idempotencyKey) => storeMutation("/api/store/exchange", { regionId, amount }, idempotencyKey),

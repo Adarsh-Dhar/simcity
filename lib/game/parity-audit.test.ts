@@ -234,7 +234,10 @@ describe("docs/parity-audit.md status table", () => {
 // residential lifecycle rows added 2026-11-29 account for +9).
 // Recounted 2026-11-29 under the canonical Status-column method after the
 // catalogue grew to 193 buildings (800 unsourced per-building attributes).
-const MAX_UNSOURCED = 1025
+// Raised to 1028 for the Epic Projects rebuild: the new epic_department
+// building attributes (+2) and the new epic catalogue rows (+3 net) are
+// recorded unsourced approximations.
+const MAX_UNSOURCED = 1028
 
 describe("unsourced parity values", () => {
   it("unsourced parity values never increase", () => {

@@ -1722,6 +1722,26 @@
       "observedAt": "2026-11-28",
       "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Vu_Tower"
     },
+    "epic_department.cost": {
+      "sourceType": "official",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://help.ea.com/en/articles/simcity/simcity-buildit/epic-projects/"
+    },
+    "epic_department.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "epic_department.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "epic_department.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
+    },
     "meteorology_center.cost": {
       "sourceType": "official",
       "confidence": "verified",
@@ -4814,6 +4834,18 @@
       "unlockLevel": 1,
       "unlockPopulation": 90000,
       "jobs": 20
+    },
+    {
+      "id": "epic_department",
+      "name": "Department of Epic Projects",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 60,
+      "unlockLevel": 16,
+      "maxPerCity": 1,
+      "jobs": 0
     },
     {
       "id": "meteorology_center",

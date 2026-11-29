@@ -3,83 +3,134 @@
     "EPIC_DEPARTMENT_UNLOCK_LEVEL": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-28",
+      "observedAt": "2026-11-29",
       "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
     },
     "EPIC_PROJECT_UNLOCK_LEVEL": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-28",
+      "observedAt": "2026-11-29",
       "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
     },
-    "EPIC_MATERIAL_QTY_MIN": {
+    "EPIC_PROJECT_DURATION_MS": {
+      "sourceType": "official",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://help.ea.com/en/articles/simcity/simcity-buildit/epic-projects/"
+    },
+    "EPIC_POPULATION_MULTIPLIER": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
+    },
+    "EPIC_FIRST_START_COST": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
+    },
+    "EPIC_REPEAT_START_COST_STEP": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "EPIC_MATERIAL_QTY_MAX": {
+    "EPIC_COOLDOWN_MS": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "EPIC_PROJECTS": {
+    "EPIC_TOKEN_PERIOD_MS": {
+      "sourceType": "official",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://help.ea.com/en/articles/simcity/simcity-buildit/epic-projects/"
+    },
+    "EPIC_CAPABLE_SPECIALIZATIONS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
+    },
+    "EPIC_HAT_MOVE_COST_EARLY": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "EPIC_HAT_MOVE_COST_LATE": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_HAT_MOVE_FULL_PRICE_MOVES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TASKS_PER_BUILDING": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TASK_QTY_MIN": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TASK_QTY_MAX": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TASK_POINTS_MIN": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TASK_POINTS_MAX": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
     }
   },
+  "departmentBuildingId": "epic_department",
   "departmentUnlockLevel": 16,
   "projectUnlockLevel": 24,
-  "materialQtyMin": 1,
-  "materialQtyMax": 999999,
-  "projects": [
+  "projectDurationMs": 86400000,
+  "populationMultiplier": 1.31,
+  "firstStartCost": 1000,
+  "repeatStartCostStep": 500,
+  "cooldownMs": 86400000,
+  "tokenPeriodMs": 86400000,
+  "capableSpecializations": [
+    "education",
+    "transportation",
+    "entertainment",
+    "gambling",
+    "landmarks"
+  ],
+  "hatMoveCostEarly": 120,
+  "hatMoveCostLate": 80,
+  "hatMoveFullPriceMoves": 12,
+  "tasksPerBuilding": 6,
+  "taskQtyMin": 1,
+  "taskQtyMax": 5,
+  "taskPointsMin": 1,
+  "taskPointsMax": 6,
+  "tiers": [
     {
-      "id": "epic_landmark_a",
-      "unlockLevel": 24,
-      "stages": [
-        {
-          "materials": {
-            "metal": 20,
-            "wood": 20
-          }
-        },
-        {
-          "materials": {
-            "plastic": 30,
-            "minerals": 30
-          }
-        },
-        {
-          "materials": {
-            "metal": 50,
-            "wood": 50,
-            "chemicals": 25
-          }
-        }
-      ],
-      "reward": {
-        "resource": "simoleons",
-        "amount": 50000
-      }
+      "id": "turtle",
+      "name": "Turtle",
+      "pointsRequired": 40,
+      "tokenItemId": "epic_turtle_part"
     },
     {
-      "id": "epic_landmark_b",
-      "unlockLevel": 24,
-      "stages": [
-        {
-          "materials": {
-            "seeds": 40,
-            "minerals": 40
-          }
-        },
-        {
-          "materials": {
-            "plastic": 60,
-            "chemicals": 40
-          }
-        }
-      ],
-      "reward": {
-        "resource": "cityCash",
-        "amount": 20
-      }
+      "id": "llama",
+      "name": "Llama",
+      "pointsRequired": 100,
+      "tokenItemId": "epic_llama_part"
+    },
+    {
+      "id": "cheetah",
+      "name": "Cheetah",
+      "pointsRequired": 200,
+      "tokenItemId": "epic_cheetah_part"
     }
   ]
 }

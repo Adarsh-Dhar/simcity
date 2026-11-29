@@ -198,11 +198,7 @@
     "lib/game/designRewardPlacement.property.test.ts",
     "lib/game/disasters.test.ts",
     "lib/game/engine.test.ts",
-    "lib/game/epicProjects.conservation.property.test.ts",
-    "lib/game/epicProjects.contribute.property.test.ts",
-    "lib/game/epicProjects.idempotency.property.test.ts",
-    "lib/game/epicProjects.shortfall.property.test.ts",
-    "lib/game/epicProjects.stage.property.test.ts",
+    "lib/game/epicProjects.test.ts",
     "lib/game/festival-expiry.property.test.ts",
     "lib/game/festival-rewards.property.test.ts",
     "lib/game/festival-upgrade.property.test.ts",
@@ -257,6 +253,7 @@
     "lib/game/regions-purchase.property.test.ts",
     "lib/game/regions.catalogue.test.ts",
     "lib/game/regions.official.test.ts",
+    "lib/game/residential-lifecycle.test.ts",
     "lib/game/satellite.test.ts",
     "lib/game/seasons.test.ts",
     "lib/game/serviceEvents.dispatch-exclusive.property.test.ts",
@@ -352,9 +349,11 @@
     "lib/server/__tests__/vuActions.test.ts",
     "scripts/asset-ledger.gen.test.ts",
     "scripts/asset-ledger.test.ts",
-    "scripts/test-manifest.test.ts"
+    "scripts/buildit-data.gen.test.ts",
+    "scripts/test-manifest.test.ts",
+    "scripts/validate-buildit-data.test.ts"
   ],
-  "total": 353,
-  "pureCount": 302,
+  "total": 352,
+  "pureCount": 301,
   "dbCount": 51
 }

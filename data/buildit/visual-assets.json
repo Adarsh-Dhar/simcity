@@ -107,6 +107,7 @@
     "college",
     "city_hall",
     "vu_tower",
+    "epic_department",
     "meteorology_center",
     "maxis_manor",
     "control_hub",
@@ -200,5 +201,5 @@
     "aurora_pavilion",
     "beacon_arch"
   ],
-  "buildingCount": 193
+  "buildingCount": 194
 }

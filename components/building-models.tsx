@@ -858,6 +858,7 @@ const DEDICATED: Record<string, ModelComponent> = {
   college: College,
   vu_tower: VuTower,
   meteorology_center: MeteorologyCenter,
+  epic_department: College,
   maxis_manor: MaxisManor,
   control_hub: ControlHub,
   omega_lab: OmegaLab,

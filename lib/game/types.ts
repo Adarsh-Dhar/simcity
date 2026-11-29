@@ -168,6 +168,8 @@ export interface Building {
   evolutionStage?: number
   /** Epoch ms of the last successful move (residential move cooldown). */
   lastMovedAt?: number
+  /** Set once a residential zone has been converted into an Epic Building. */
+  epic?: BuildingEpic
   /** Disaster damage (Req 28.6); present while the building is in the repair state. */
   damage?: BuildingDamage
 }
@@ -432,8 +434,10 @@ export interface CityState {
   serviceEvents?: ServiceEventState[]
   /** Airport build and plane state (Req 15.14, 15.15). */
   airport?: AirportState
-  /** Epic_Project progress by project id (Req 16.11). */
+  /** Epic_Project progress by project id (Req 16.11). Legacy material-project model; superseded by `epic`. */
   epicProjects?: Readonly<Record<string, EpicProjectProgress>>
+  /** Epic Projects state: hat selection, the single active project and cooldown (Epic Projects rebuild). */
+  epic?: EpicCityState
   /** Maxis_Manor state (Req 17.9). */
   maxisManor?: MaxisManorState
 }
@@ -456,13 +460,74 @@ export interface AirportState {
 }
 
 export interface EpicProjectProgress {
-  /** 1-based index into EpicProjectDef.stages. */
+  /** Legacy material-project stage index; superseded by the `epic` project model. */
   stage: number
   /** Delivered quantity per material id. */
   progress: Record<string, number>
   startedAt: number
   completedAt?: number
   claimedAt?: number
+}
+
+// ---- Epic Projects (residential-zone conversion model) ----
+
+/** One Epic Task offered by a Specialization building during a project. */
+export interface EpicTask {
+  id: string
+  /** Building id of the Specialization building offering the task. */
+  buildingId: string
+  specializationId: string
+  itemId: StorableId
+  quantity: number
+  points: number
+  completedAt?: number
+}
+
+/** The single active Epic Project (at most one per city). */
+export interface EpicProjectState {
+  /** Residential zone building id the project converts. */
+  buildingId: string
+  /** Epic-capable Specialization chosen for the project. */
+  specializationId: string
+  startedAt: number
+  /** Project deadline; reaching the Cheetah tier finishes it early. */
+  endsAt: number
+  /** Cumulative Epic Points earned. */
+  points: number
+  /** Highest tier reached: 0 = none, 1 = Turtle, 2 = Llama, 3 = Cheetah. */
+  tier: number
+  /** Set when the timer ended or the Cheetah tier was reached; Upgrade is then allowed. */
+  finishedAt?: number
+  upgradedAt?: number
+  tasks: EpicTask[]
+}
+
+/** Where the winged helmet currently points and how often it was moved. */
+export interface EpicSelection {
+  buildingId: string
+  specializationId: string
+  /** Hat relocations paid for during this selection window (resets after a project). */
+  moves: number
+}
+
+export interface EpicCityState {
+  project?: EpicProjectState
+  /** Epoch ms before which no new project may start. */
+  cooldownUntil?: number
+  /** Projects started per Specialization id (drives the rising start cost). */
+  specializationStarts?: Record<string, number>
+  selection?: EpicSelection
+}
+
+/** Epic Building state stored on the converted residential zone. */
+export interface BuildingEpic {
+  /** Tier reached: 0 = none, 1 = Turtle, 2 = Llama, 3 = Cheetah. */
+  tier: number
+  specializationId: string
+  /** Last epoch ms a Speed-Up Token Part was generated. */
+  lastTokenAt: number
+  /** Collected-but-uncollected Speed-Up Token Parts waiting on the building, by tier id. */
+  pendingParts: Partial<Record<string, number>>
 }
 
 export interface MaxisManorState {
