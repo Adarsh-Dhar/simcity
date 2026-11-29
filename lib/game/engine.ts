@@ -32,8 +32,6 @@ import {
   PEOPLE_PER_HOUSEHOLD,
   PLOTS,
   PROGRESSION,
-  RESIDENTIAL_TIERS,
-  RESIDENTIAL_TIER_ORDER,
   RESOURCES,
   ROAD_TYPES,
   ROAD_TYPE_ORDER,
@@ -50,12 +48,11 @@ import {
   type Cost,
   type MaterialId,
   type NetKind,
-  type ResidentialTierId,
   type ResourceId,
   type RoadTypeId,
   CURRENCY_LABELS,
 } from "./config"
-import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty, type Coverage } from "./coverage"
+import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty, zoneServiceDemandUnits, type Coverage } from "./coverage"
 import { settleOmegaSlots } from "./omega"
 import { removeSkyBridgesAnchoredTo } from "./omegaServices"
 import { computeTraffic } from "./traffic"
@@ -64,9 +61,10 @@ import { applyAbandonment, capOfflineComplaintAge, evaluateNeeds, happyMultiplie
 import {
   RESIDENTIAL_PLAN_TTL_MS,
   RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS,
-  rerollResidentialStageMaterials,
+  residentialDefinition,
+  residentialDefinitionForType,
   residentialStage,
-  residentialZoneDef,
+  type ResidentialDefinitionId,
 } from "./residential.catalogue"
 import { bumpAchievement, raiseAchievementMetric } from "./achievements"
 import { bumpEventTask, settleEvents } from "./events"
@@ -492,9 +490,9 @@ function withConnectivity(state: CityState): CityState {
 // ---------------------------------------------------------------------------
 // residential zones (Building Plans)
 
-/** Tier whose zone building is `type`, if any. */
-export function residentialTierForType(type: string): ResidentialTierId | undefined {
-  return RESIDENTIAL_TIER_ORDER.find((t) => RESIDENTIAL_TIERS[t].buildingId === type)
+/** Residential definition whose placed building type is `type`, if any. */
+export function residentialDefinitionIdForType(type: string): ResidentialDefinitionId | undefined {
+  return residentialDefinitionForType(type)?.id
 }
 
 /** True for zones driven by Building Plans (as opposed to legacy timer-built houses). */
@@ -502,8 +500,9 @@ export function isTierZone(b: Building): boolean {
   return b.plan !== undefined || b.residents !== undefined
 }
 
-function zoneTier(b: Building): ResidentialTierId | undefined {
-  return b.tier ?? residentialTierForType(b.type)
+function zoneTier(b: Building): ResidentialDefinitionId | undefined {
+  if (b.tier !== undefined) return residentialDefinition(b.tier) ? b.tier : undefined
+  return residentialDefinitionIdForType(b.type)
 }
 
 /** Simoleons per hour (unrounded) a complete, non-abandoned zone currently yields. */
@@ -512,29 +511,35 @@ export function zoneTaxPerHour(b: Building): number {
   const residents = b.residents ?? 0
   const tier = zoneTier(b)
   if (residents <= 0 || !tier) return 0
-  const def = RESIDENTIAL_TIERS[tier]
+  const def = residentialDefinition(tier)!
   return def.taxPerResidentPerHour * residents * def.taxMultiplier
 }
 
-function createBuildingPlan(tier: ResidentialTierId, now = Date.now()): BuildingPlan {
-  const zoneDef = residentialZoneDef(tier)
+/**
+ * Build the plan stages for a zone upgrade: every evolution stage after
+ * `fromStage` (the last completed stage), each stamped with its absolute
+ * `stageIndex` in the definition's ladder.
+ */
+function createBuildingPlan(defId: ResidentialDefinitionId, fromStage: number, now = Date.now()): BuildingPlan {
+  const zoneDef = residentialDefinition(defId)!
   return {
-    tier,
+    tier: defId,
     stage: 1,
     refreshedAt: now,
-    expiresAt: now + RESIDENTIAL_PLAN_TTL_MS,
-    stages: zoneDef.stages.map((s) => ({
+    expiresAt: RESIDENTIAL_PLAN_TTL_MS == null ? null : now + RESIDENTIAL_PLAN_TTL_MS,
+    stages: zoneDef.stages.slice(fromStage + 1).map((s) => ({
       materials: { ...s.materials },
       delivered: {},
-      durationSeconds: s.durationSeconds,
+      durationSeconds: s.constructionSeconds,
       startedAt: null,
       endsAt: null,
       remainingMs: null,
       populationCapacity: s.populationCapacity,
-      coinsCost: s.coinsCost,
+      coinsCost: s.simoleonCost,
       unlockLevel: s.unlockLevel,
       appearanceId: s.appearanceId,
-      styleId: s.styleId,
+      styleId: s.regionalStyleId,
+      stageIndex: s.stage,
     })),
   }
 }
@@ -613,21 +618,22 @@ export function requestResidentialUpgrade(city: CityState, buildingId: string, n
   if (duplicate) return duplicate
   const target = city.buildings.find((b) => b.id === buildingId)
   if (!target) return fail(err("not_found", "Building not found."))
-  const tier = zoneTier(target)
-  if (!tier || !isTierZone(target)) return fail(err("invalid_state", "That building is not a residential zone."))
+  const defId = zoneTier(target)
+  if (!defId || !isTierZone(target)) return fail(err("invalid_state", "That building is not a residential zone."))
   if (target.abandoned) return fail(err("invalid_state", "Abandoned zones can't be upgraded."))
   if (target.epic) return fail(err("invalid_state", "Epic Buildings are already fully upgraded."))
   if (target.plan || target.status !== "active" || target.residents === undefined) {
     return fail(err("invalid_state", "Finish the current Building Plan before upgrading."))
   }
-  const nextTier = RESIDENTIAL_TIER_ORDER[RESIDENTIAL_TIER_ORDER.indexOf(tier) + 1]
-  if (!nextTier) return fail(err("invalid_state", "This zone is already at the highest tier."))
-  const nextDef = RESIDENTIAL_TIERS[nextTier]
-  if (city.level < nextDef.unlockLevel) return fail(err("locked", `${nextDef.name} unlocks at city level ${nextDef.unlockLevel}.`))
+  const zoneDef = residentialDefinition(defId)!
+  const nextStage = Math.max(0, Math.floor(target.evolutionStage ?? 0)) + 1
+  const nextDef = zoneDef.stages[nextStage]
+  if (!nextDef) return fail(err("invalid_state", "This zone is already at the highest stage."))
+  if (city.level < nextDef.unlockLevel) return fail(err("locked", `${zoneDef.name} stage ${nextStage + 1} unlocks at city level ${nextDef.unlockLevel}.`))
 
   const state: CityState = {
     ...city,
-    buildings: city.buildings.map((b) => (b.id === buildingId ? { ...b, tier, plan: createBuildingPlan(nextTier, now) } : b)),
+    buildings: city.buildings.map((b) => (b.id === buildingId ? { ...b, tier: defId, plan: createBuildingPlan(defId, nextStage - 1, now) } : b)),
   }
   return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }
@@ -694,18 +700,24 @@ function stepZone(zone: Building, connected: boolean, segStart: number, segEnd: 
     earn(finishedAt)
     cursor = finishedAt
     // Population grows to the completed stage's capacity; an upgrade plan never
-    // reduces residents below what the zone already housed.
+    // reduces residents below what the zone already housed. `stageIndex` is the
+    // absolute index in the definition's evolution ladder; plans written before
+    // per-definition stages fall back to their position in `plan.stages`.
     const completedStage = plan.stages[plan.stage - 1]
+    const completedIndex = completedStage?.stageIndex ?? plan.stage - 1
     const stageCapacity =
       completedStage?.populationCapacity ??
-      residentialStage(plan.tier, plan.stage)?.populationCapacity ??
-      RESIDENTIAL_TIERS[plan.tier].residentCapacity
+      residentialStage(plan.tier, completedIndex)?.populationCapacity ??
+      residentialDefinition(plan.tier)?.stages.at(-1)?.populationCapacity ??
+      0
     const grownResidents = Math.max(z.residents ?? 0, stageCapacity)
+    const lastStageIndex = plan.stages[plan.stages.length - 1]?.stageIndex ?? plan.stages.length - 1
+    const finalCapacity = residentialDefinition(plan.tier)?.stages.at(-1)?.populationCapacity ?? stageCapacity
     if (plan.stage < plan.stages.length) {
       z = {
         ...z,
         residents: grownResidents,
-        evolutionStage: plan.stage,
+        evolutionStage: completedIndex,
         plan: {
           ...plan,
           stage: plan.stage + 1,
@@ -719,8 +731,8 @@ function stepZone(zone: Building, connected: boolean, segStart: number, segEnd: 
         status: "active",
         endsAt: null,
         tier: plan.tier,
-        residents: Math.max(grownResidents, RESIDENTIAL_TIERS[plan.tier].residentCapacity),
-        evolutionStage: plan.stages.length,
+        residents: Math.max(grownResidents, finalCapacity),
+        evolutionStage: lastStageIndex,
       }
       completed = true
     }
@@ -812,17 +824,21 @@ function simulateBuildings(buildings: Building[]): CityStats {
     taxMultiplier: number
   }
 
+  const housingDemandUnits = (b: Building, def: BuildingDef): number => {
+    const zoneUnits = zoneServiceDemandUnits(b)
+    return zoneUnits > 0 ? zoneUnits : Math.ceil(houseCapacity(b, def) / PEOPLE_PER_HOUSEHOLD)
+  }
   const powerDemand = defs.reduce((sum, e) => {
     if (e.def.category === "road" || e.def.category === "park") return sum
     if (e.def.category === "housing") {
-      return sum + Math.ceil(houseCapacity(e.b, e.def) / PEOPLE_PER_HOUSEHOLD)
+      return sum + housingDemandUnits(e.b, e.def)
     }
     return sum + (e.def.needs?.power ?? 0)
   }, 0)
   const waterDemand = defs.reduce((sum, e) => {
     if (e.def.category === "road" || e.def.category === "park") return sum
     if (e.def.category === "housing") {
-      return sum + Math.ceil(houseCapacity(e.b, e.def) / PEOPLE_PER_HOUSEHOLD)
+      return sum + housingDemandUnits(e.b, e.def)
     }
     return sum + (e.def.needs?.water ?? 0)
   }, 0)
@@ -899,12 +915,12 @@ function simulateBuildings(buildings: Building[]): CityStats {
   const powerServedUnits = [...cov.served.power].reduce((sum, id) => {
     const e = defs.find((x) => x.b.id === id)
     if (!e) return sum
-    return sum + (e.def.category === "housing" ? Math.ceil(houseCapacity(e.b, e.def) / PEOPLE_PER_HOUSEHOLD) : e.def.needs?.power ?? 0)
+    return sum + (e.def.category === "housing" ? housingDemandUnits(e.b, e.def) : e.def.needs?.power ?? 0)
   }, 0)
   const waterServedUnits = [...cov.served.water].reduce((sum, id) => {
     const e = defs.find((x) => x.b.id === id)
     if (!e) return sum
-    return sum + (e.def.category === "housing" ? Math.ceil(houseCapacity(e.b, e.def) / PEOPLE_PER_HOUSEHOLD) : e.def.needs?.water ?? 0)
+    return sum + (e.def.category === "housing" ? housingDemandUnits(e.b, e.def) : e.def.needs?.water ?? 0)
   }, 0)
   const powerRatio = ratio(powerServedUnits, powerDemand)
   const waterRatio = ratio(waterServedUnits, waterDemand)
@@ -1790,32 +1806,10 @@ export function settle(city: CityState, now: number): { state: CityState; events
     return changed || nextJobs.some((j, idx) => j !== jobs[idx]) ? { ...b, jobs: nextJobs } : b
   })
 
-  // Residential plan refresh: an unstarted stage whose requirements expired
-  // re-rolls its materials deterministically; partial deliveries are clamped
-  // to the new requirements.
-  for (const [id, zone] of zones) {
-    const plan = zone.plan
-    if (!plan || plan.expiresAt == null || now < plan.expiresAt) continue
-    const stage = plan.stages[plan.stage - 1]
-    if (!stage || stage.startedAt !== null) continue
-    const materials = rerollResidentialStageMaterials(plan.tier, plan.stage, id, now)
-    const delivered: typeof stage.delivered = {}
-    for (const [m, qty] of Object.entries(stage.delivered)) {
-      const need = materials[m as StorableId] ?? 0
-      if (need > 0 && qty > 0) delivered[m as StorableId] = Math.min(qty, need)
-    }
-    zones.set(id, {
-      ...zone,
-      plan: {
-        ...plan,
-        refreshedAt: now,
-        expiresAt: now + RESIDENTIAL_PLAN_TTL_MS,
-        stages: plan.stages.map((s, i) =>
-          i === plan.stage - 1 ? { ...s, materials, delivered, startedAt: null, endsAt: null, remainingMs: null } : s,
-        ),
-      },
-    })
-  }
+  // Residential plan expiry / material re-roll is disabled while
+  // RESIDENTIAL_PLAN_TTL_MS is null (unverified); no refresh block runs until
+  // a measured TTL and reroll rule are captured in-game.
+  void RESIDENTIAL_PLAN_TTL_MS
 
   if (zones.size > 0) {
     buildings = buildings.map((b) => {
@@ -2032,24 +2026,26 @@ export function placeBuilding(
   let state = ensureObjectives(city, now)
   state = payCost(state, def.cost, "construction_cost", `Built ${def.name}`, now, idempotencyKey)
 
-  const tier = def.category === "housing" ? residentialTierForType(def.id) : undefined
-  const building: Building = tier
+  const residentialDefId = def.category === "housing" ? residentialDefinitionIdForType(def.id) : undefined
+  const residentialDef = residentialDefId ? residentialDefinition(residentialDefId) : undefined
+  const building: Building = residentialDef
     ? {
+        // Residential zones are free and usable as placed: the base Evolution
+        // Stage (index 0) houses `stages[0].populationCapacity` residents. Later
+        // stages are requested one at a time through requestResidentialUpgrade.
         id: uid("b"),
         type: def.id,
         x: req.x,
         y: req.y,
         rotation,
         level: 1,
-        status: "under_construction",
+        status: "active",
         endsAt: null,
         buffer: 0,
         connected: false,
         jobs: [],
-        autoRun: def.autoRun,
-        plan: createBuildingPlan(tier, now),
-        residents: 0,
-        tier,
+        residents: residentialDef.stages[0]?.populationCapacity ?? 0,
+        tier: residentialDefId,
         evolutionStage: 0,
       }
     : {
@@ -2073,12 +2069,10 @@ export function placeBuilding(
   // be stored afterwards and the unlock persists. Road connection is not required.
   if (def.id === "meteorology_center") state = { ...state, timeControlUnlocked: true }
 
-  const xpGain = (def.cost.coins ?? 0) * PROGRESSION.xpPerCoinSpentOnConstruction
-  const { state: xpState, events } = gainXp(state, xpGain, now)
-  state = bumpObjective(xpState, "place_building", 1)
+  state = bumpObjective(state, "place_building", 1)
   state = bumpAchievement(state, def.category === "road" ? "roads_built" : "buildings_placed", 1)
   state = bumpEventTask(state, "place_building", now)
-  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events: [] }
 }
 
 // ---------------------------------------------------------------------------
@@ -2405,7 +2399,12 @@ export function moveBuilding(city: CityState, buildingId: string, x: number, y: 
   const problem = validateMove(city, { buildingId, x, y, rotation })
   if (problem) return fail(problem)
   if (!targetDef) return fail(err("not_found", "Building not found."))
-  if (isTierZone(targetDef) && targetDef.lastMovedAt != null && now - targetDef.lastMovedAt < RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS) {
+  if (
+    isTierZone(targetDef) &&
+    RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS != null &&
+    targetDef.lastMovedAt != null &&
+    now - targetDef.lastMovedAt < RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS
+  ) {
     return fail(err("invalid_state", "That residence was moved recently. Try again later."))
   }
   const zoneMove = isTierZone(targetDef)
@@ -2447,9 +2446,8 @@ export function upgradeBuilding(city: CityState, buildingId: string, now = Date.
       b.id === buildingId ? { ...b, pendingLevel: targetLevel, endsAt: now + def.buildSeconds * timeScale * 1000 } : b,
     ),
   }
-  const { state: xpState, events } = gainXp(state, (cost.coins ?? 0) * PROGRESSION.xpPerCoinSpentOnConstruction, now)
-  state = bumpObjective(xpState, "upgrade_house", 1)
-  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events }
+  state = bumpObjective(state, "upgrade_house", 1)
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events: [] }
 }
 
 // ---------------------------------------------------------------------------
@@ -2536,12 +2534,11 @@ export function collectBuildingOutput(city: CityState, buildingId: string, now =
     return fail(err("invalid_recipe", "That building produces nothing."))
   }
 
-  const { state: xpState, events } = gainXp(state, collected * PROGRESSION.xpPerUnitCollected, now)
-  state = def.sells ? xpState : bumpObjective(xpState, "collect_goods", collected)
+  state = def.sells ? state : bumpObjective(state, "collect_goods", collected)
   for (const [r, amount] of Object.entries(perResource)) {
     if (amount > 0 && r !== "coins") state = bumpObjective(state, "produce_resource", amount, r)
   }
-  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey), events: [] }
 }
 
 // ---------------------------------------------------------------------------

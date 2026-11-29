@@ -11,6 +11,38 @@
     "ARCHITECT_POOL": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "ARCHITECT_POOL[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_POOL[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_POOL[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_POOL[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_POOL[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_POOL[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_POOL[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ARCHITECT_POOL[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "slotCount": 4,

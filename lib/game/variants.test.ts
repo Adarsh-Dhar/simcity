@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { RESIDENTIAL_TIER_ORDER } from "./config"
+import { RESIDENTIAL_DEFINITION_IDS } from "./residential.catalogue"
 import {
   COMMERCIAL_TYPE_IDS,
   MIN_VARIANTS,
@@ -36,7 +36,7 @@ describe("variantIndex", () => {
 
 describe("variant definitions", () => {
   it("has at least 3 distinct variants per residential tier", () => {
-    for (const tier of RESIDENTIAL_TIER_ORDER) {
+    for (const tier of RESIDENTIAL_DEFINITION_IDS) {
       const vs = residentialVariants(tier)
       expect(vs.length).toBeGreaterThanOrEqual(MIN_VARIANTS)
       const keys = new Set(vs.map((v) => `${v.color}|${v.roofColor}|${v.roofStyle}|${v.heightScale}`))

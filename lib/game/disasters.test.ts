@@ -109,7 +109,7 @@ describe("damaged buildings contribute nothing (Req 28.10)", () => {
   })
 
   it("earns no tax and produces nothing while damaged", () => {
-    const zone = mk("z", "cottage", 24, 20, { residents: 10, tier: "low" })
+    const zone = mk("z", "residential_zone", 24, 20, { residents: 10, tier: "residential_zone" })
     expect(zoneTaxPerHour(zone)).toBeGreaterThan(0)
     expect(zoneTaxPerHour({ ...zone, damage: { disasterId: "d", repairCost: 5 } })).toBe(0)
 

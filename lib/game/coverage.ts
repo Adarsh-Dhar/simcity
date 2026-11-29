@@ -13,8 +13,6 @@ import {
   HOUSING_CAPACITY,
   HOUSING_UPGRADES,
   PEOPLE_PER_HOUSEHOLD,
-  RESIDENTIAL_TIERS,
-  RESIDENTIAL_TIER_ORDER,
   RESOURCES,
   SERVICE_NETWORKS,
   SERVICE_PENALTIES,
@@ -23,7 +21,13 @@ import {
   type NetKind,
 } from "./config"
 import { defFor } from "./engine"
-import { residentialStage } from "./residential.catalogue"
+import {
+  RESIDENTIAL_SERVICE_DEMAND_UNITS,
+  residentialDefinition,
+  residentialDefinitionForType,
+  residentialStageCapacity,
+  type ResidentialServiceDemand,
+} from "./residential.catalogue"
 import type { Building, CityState } from "./types"
 
 export const NET_KINDS: readonly NetKind[] = ["power", "water", "sewage", "garbage", "fire", "police", "clinic", "school", "transport", "control"]
@@ -40,19 +44,28 @@ export function maintenancePerHourFor(type: string): number {
   return 0
 }
 
-/** Residents a Residential_Zone (or legacy house) can hold at its current tier/level. */
+/** Residential definition id driving a zone building, if it is one. */
+export function zoneDefinitionId(b: Building): string | undefined {
+  if (b.tier !== undefined && residentialDefinition(b.tier)) return b.tier
+  if (b.plan !== undefined || b.residents !== undefined) return residentialDefinitionForType(b.type)?.id
+  return undefined
+}
+
+/** Service-demand units a residential zone requires from each service network (1/2/5). */
+export function zoneServiceDemandUnits(b: Building): number {
+  const defId = zoneDefinitionId(b)
+  if (!defId) return 0
+  const demand: ResidentialServiceDemand = residentialDefinition(defId)!.serviceDemand
+  return RESIDENTIAL_SERVICE_DEMAND_UNITS[demand]
+}
+
+/** Residents a Residential_Zone (or legacy house) can hold at its current stage/level. */
 export function zoneCapacityPeople(b: Building, def: BuildingDef): number {
-  const tierId =
-    b.tier ?? (b.plan !== undefined || b.residents !== undefined ? RESIDENTIAL_TIER_ORDER.find((t) => RESIDENTIAL_TIERS[t].buildingId === b.type) : undefined)
-  if (tierId) {
-    const tierDef = RESIDENTIAL_TIERS[tierId]
-    // A zone mid-plan demands only the capacity of its last completed stage
-    // (or the first stage while none has completed yet).
-    if (b.plan) {
-      const completed = Math.max(0, Math.min(b.plan.stages.length, b.plan.stage - 1))
-      return residentialStage(tierId, Math.max(1, completed))?.populationCapacity ?? tierDef.residentCapacity
-    }
-    return tierDef.residentCapacity
+  const defId = zoneDefinitionId(b)
+  if (defId) {
+    // Demand tracks the last completed Evolution_Stage; an in-flight plan does
+    // not change capacity until its stage timer finishes.
+    return residentialStageCapacity(defId, b.evolutionStage ?? 0)
   }
   const base = HOUSING_CAPACITY[def.id] ?? def.needs?.power ?? 1
   return base * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, b.level - 1)
@@ -60,6 +73,8 @@ export function zoneCapacityPeople(b: Building, def: BuildingDef): number {
 
 /** Capacity units a zone demands from a sewage/garbage/transport network. */
 export function zoneNetDemand(b: Building, def: BuildingDef, kind: NetKind): number {
+  const zoneUnits = zoneServiceDemandUnits(b)
+  if (zoneUnits > 0) return zoneUnits
   const per = kind === "sewage" || kind === "garbage" ? SERVICE_NETWORKS[kind].demandPerResident : 0
   if (per > 0) return Math.max(1, Math.ceil(zoneCapacityPeople(b, def) * per))
   return Math.max(1, Math.ceil(zoneCapacityPeople(b, def) / PEOPLE_PER_HOUSEHOLD))
@@ -159,7 +174,7 @@ function isAllocatableZone(b: Building, def: BuildingDef): boolean {
   return def.category === "housing"
 }
 
-/** Capacity a housing building demands on a utility network, in households. */
+/** Capacity a legacy (non-zone) housing building demands on a utility network, in households. */
 export function houseDemandUnits(b: Building, def: BuildingDef): number {
   const base = HOUSING_CAPACITY[def.id] ?? def.needs?.power ?? 1
   const capacity = base * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, b.level - 1)
@@ -170,9 +185,10 @@ export function houseDemandUnits(b: Building, def: BuildingDef): number {
 export function utilityDemand(b: Building, def: BuildingDef, kind: "power" | "water"): number {
   if (def.category === "road" || def.category === "park") return 0
   if (def.category === "housing") {
-    const units = houseDemandUnits(b, def)
-    // Houses need both networks in equal measure.
-    return kind === "power" ? units : units
+    // Residential zones demand their flat service-demand units (1/2/5); legacy
+    // houses (e.g. OMEGA residences) keep the household-derived demand.
+    const zoneUnits = zoneServiceDemandUnits(b)
+    return zoneUnits > 0 ? zoneUnits : houseDemandUnits(b, def)
   }
   return def.needs?.[kind] ?? 0
 }
@@ -311,7 +327,7 @@ export function computeCoverage(buildings: Building[]): Coverage {
         consumers.push({
           id: b.id,
           kind,
-          demand: houseDemandUnits(b, def),
+          demand: zoneServiceDemandUnits(b) || houseDemandUnits(b, def),
           priority: 0,
           x: c.x,
           y: c.y,

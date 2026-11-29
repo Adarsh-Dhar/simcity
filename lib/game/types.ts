@@ -5,12 +5,12 @@ import type {
   MaterialId,
   NetKind,
   ResourceId,
-  ResidentialTierId,
   ComplaintType,
   SpecialItemId,
 } from "./config"
+import type { ResidentialDefinitionId } from "./residential.catalogue"
 
-export type { ItemId, MaterialId, SpecialItemId, ResidentialTierId, ComplaintType }
+export type { ItemId, MaterialId, SpecialItemId, ResidentialDefinitionId, ComplaintType }
 
 /** Inventory keys currently held in `CityState.inventory`. */
 export type InventoryKey = Exclude<ResourceId, "coins">
@@ -41,10 +41,17 @@ export interface BuildingPlanStage {
   appearanceId?: string
   /** Residential style grouping. */
   styleId?: string
+  /**
+   * 0-based index of this stage in the residential definition's evolution
+   * ladder. Absent on plans written before per-definition stages existed;
+   * readers fall back to the stage's position in `plan.stages`.
+   */
+  stageIndex?: number
 }
 
 export interface BuildingPlan {
-  tier: ResidentialTierId
+  /** Residential definition id this plan evolves (ResidentialDefinitionId). */
+  tier: ResidentialDefinitionId
   /** 1-based index of the active stage. */
   stage: number
   stages: BuildingPlanStage[]
@@ -162,9 +169,9 @@ export interface Building {
   factoryUpgradeLevel?: number
   /** Fractional crafted units sold but not yet settled into a whole sale batch (commercial crafters). */
   salesCarry?: number
-  /** Density tier of a residential zone (set when a plan is created or completes). */
-  tier?: ResidentialTierId
-  /** Completed evolution stages of a residential zone (0 = none yet). */
+  /** Residential definition id of a zone (set when placed or migrated). */
+  tier?: ResidentialDefinitionId
+  /** Completed evolution stage of a residential zone (0 = as placed). */
   evolutionStage?: number
   /** Epoch ms of the last successful move (residential move cooldown). */
   lastMovedAt?: number
@@ -425,6 +432,8 @@ export interface CityState {
   timeOfDayMigratedAt?: number
   /** Set once recipe buildings stored with autoRun were switched to manual production. */
   manualProductionMigratedAt?: number
+  /** Set once legacy housing buildings were converted to residential definitions (Milestone 2). */
+  residentialZonesMigratedAt?: number
   timeControlUnlocked?: boolean
   /** Region id -> hour 0.00-23.99. */
   regionTimeSettings?: Readonly<Record<string, number>>

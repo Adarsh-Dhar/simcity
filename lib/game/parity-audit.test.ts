@@ -237,7 +237,11 @@ describe("docs/parity-audit.md status table", () => {
 // Raised to 1028 for the Epic Projects rebuild: the new epic_department
 // building attributes (+2) and the new epic catalogue rows (+3 net) are
 // recorded unsourced approximations.
-const MAX_UNSOURCED = 1028
+// Raised to 1047 for the residential catalogue rebuild: the six new
+// residential BUILDINGS attributes (+18 unsourced of 24) and the new
+// residential.catalogue approximation rows are recorded unsourced; the
+// sourced roster/demand/population-schedule rows are counted separately.
+const MAX_UNSOURCED = 1047
 
 describe("unsourced parity values", () => {
   it("unsourced parity values never increase", () => {

@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { type ComplaintType, COMPLAINT_SETTINGS, COMPLAINT_TYPES, RESIDENTIAL_TIERS, RESIDENTIAL_TIER_ORDER } from "../config"
+import { type ComplaintType, COMPLAINT_SETTINGS, COMPLAINT_TYPES } from "../config"
 import { happyMultiplier } from "../complaints"
 import type { Building, Complaint } from "../types"
 
 // Feature: simcity-buildit-parity, Property 24: Zero-complaint zones receive the happy-resident tax bonus
 // **Validates: Requirements 8.8**
 
-function zone(tier: (typeof RESIDENTIAL_TIER_ORDER)[number], residents: number, complaints: Complaint[], abandoned = false): Building {
+function zone(tier: string, residents: number, complaints: Complaint[], abandoned = false): Building {
   return {
     id: "zone-1",
-    type: RESIDENTIAL_TIERS[tier].buildingId,
+    type: "residential_zone",
     x: 0,
     y: 0,
     rotation: 0,
@@ -21,13 +21,13 @@ function zone(tier: (typeof RESIDENTIAL_TIER_ORDER)[number], residents: number, 
     connected: true,
     jobs: [],
     residents,
-    tier,
+    tier: "residential_zone",
     complaints,
     ...(abandoned ? { abandoned: true } : {}),
   }
 }
 
-const tierArb = fc.constantFrom(...RESIDENTIAL_TIER_ORDER)
+const tierArb = fc.constant("residential_zone")
 const residentsArb = fc.integer({ min: 0, max: 60 })
 const complaintsArb = fc
   .uniqueArray(fc.constantFrom(...(Object.keys(COMPLAINT_TYPES) as ComplaintType[])), { minLength: 1, maxLength: 5 })

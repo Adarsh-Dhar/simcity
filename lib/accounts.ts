@@ -1,4 +1,4 @@
-import { createInitialCity, residentialTierForType } from "./game/engine"
+import { createInitialCity, residentialDefinitionIdForType } from "./game/engine"
 import {
   BUILDING_BY_ID,
   BUILD_MARGIN,
@@ -6,11 +6,11 @@ import {
   GRID,
   HOUR_MS,
   PLOTS,
-  RESIDENTIAL_TIERS,
   RESOURCES,
   SPECIAL_ITEM_IDS,
 } from "./game/config"
-import { migrateManualProduction, migrateOmegaResearch, migrateTimeOfDay } from "./game/auditMigration"
+import { residentialDefinition, residentialStageCapacity } from "./game/residential.catalogue"
+import { migrateManualProduction, migrateOmegaResearch, migrateResidentialZones, migrateTimeOfDay } from "./game/auditMigration"
 import { migrateFutureDistrict } from "./game/omegaMigration"
 import { migrateRegion } from "./game/regions"
 import { referencePrice, TRADE_DEPOT_ID } from "./game/trade"
@@ -93,28 +93,33 @@ export function seedDemoFixtures(city: CityState, now: number = city.lastSettled
     connected: false,
     jobs: [],
   })
-  const lowTier = RESIDENTIAL_TIERS.low
-  const stages = lowTier.stages.map((s, i) => ({
+  const zoneDef = residentialDefinition("residential_zone")!
+  const stages = zoneDef.stages.slice(1).map((s, i) => ({
     materials: { ...s.materials },
     delivered: i === 0 ? { ...s.materials } : {},
-    durationSeconds: s.durationSeconds,
+    durationSeconds: s.constructionSeconds,
     startedAt: i === 0 ? now - 10_000 : null,
-    endsAt: i === 0 ? now - 10_000 + s.durationSeconds * 1000 : null,
+    endsAt: i === 0 ? now - 10_000 + s.constructionSeconds * 1000 : null,
     remainingMs: null,
+    populationCapacity: s.populationCapacity,
+    stageIndex: s.stage,
   }))
-  const plan: BuildingPlan = { tier: "low", stage: 1, stages }
+  const plan: BuildingPlan = { tier: "residential_zone", stage: 1, stages }
   const streets = Array.from({ length: 7 }, (_, i) => base(`street-${i}`, "street", 18 + i * 2, 22))
-  const planZone: Building = { ...base("plan", lowTier.buildingId, 18, 24), status: "under_construction", plan, residents: 0, tier: "low" }
+  const planZone: Building = { ...base("plan", "residential_zone", 18, 24), status: "under_construction", plan, residents: 0, tier: "residential_zone" }
+  const maxPop = residentialStageCapacity("residential_zone", zoneDef.stages.length - 1)
   const complaintZone: Building = {
-    ...base("complaint", lowTier.buildingId, 22, 24),
-    residents: lowTier.residentCapacity,
-    tier: "low",
+    ...base("complaint", "residential_zone", 22, 24),
+    residents: maxPop,
+    tier: "residential_zone",
+    evolutionStage: zoneDef.stages.length - 1,
     complaints: [{ id: "demo-complaint-1", type: "no_power", buildingId: "demo-complaint", createdAt: now }],
   }
   const abandonedZone: Building = {
-    ...base("abandoned", lowTier.buildingId, 26, 24),
-    residents: lowTier.residentCapacity,
-    tier: "low",
+    ...base("abandoned", "residential_zone", 26, 24),
+    residents: maxPop,
+    tier: "residential_zone",
+    evolutionStage: zoneDef.stages.length - 1,
     abandoned: true,
     complaints: [{ id: "demo-complaint-2", type: "no_water", buildingId: "demo-abandoned", createdAt: now - 12 * HOUR_MS }],
   }
@@ -219,7 +224,7 @@ export interface MigrationResult {
 /** The mechanics-parity migration steps, in the order they run. */
 export const MIGRATION_CHAIN_ORDER = ["region", "train", "future_district", "vip"] as const
 /** Audit-remediation steps (task 11.6); they run after the steps above and log only when they change something. */
-export const AUDIT_MIGRATION_STEPS = ["omega_research", "time_of_day", "manual_production"] as const
+export const AUDIT_MIGRATION_STEPS = ["omega_research", "time_of_day", "manual_production", "residential_zones"] as const
 export type MigrationStepName = (typeof MIGRATION_CHAIN_ORDER)[number] | (typeof AUDIT_MIGRATION_STEPS)[number]
 export const ALL_MIGRATION_STEPS: readonly MigrationStepName[] = [...MIGRATION_CHAIN_ORDER, ...AUDIT_MIGRATION_STEPS]
 
@@ -272,28 +277,42 @@ export function runMigrationChain(input: CityState, opts: MigrationChainOptions 
 
   const manual = migrateManualProduction(time.city, now)
   for (const e of manual.entries) log.push({ step: "manual_production", detail: { ...e } })
-  return { ok: true, city: manual.city, log }
+
+  const residential = migrateResidentialZones(manual.city, now)
+  for (const e of residential.entries) log.push({ step: "residential_zones", detail: { ...e } })
+  return { ok: true, city: residential.city, log }
 }
 
 /** Wrap an in-progress legacy housing upgrade in the Building Plan shape (Req 17.3). */
 function upgradeToPlan(b: Building): Building {
   const { pendingLevel, ...rest } = b
-  const tier = residentialTierForType(b.type) ?? "low"
-  const def = RESIDENTIAL_TIERS[tier]
-  const endsAt = b.endsAt
-  const stageIndex = Math.min(def.stages.length, Math.max(1, pendingLevel ?? 1)) - 1
-  const stages = def.stages.map((s, i) => {
-    const active = i === stageIndex
+  const defId = residentialDefinitionIdForType(b.type) ?? "residential_zone"
+  const def = residentialDefinition(defId)!
+  const lastIndex = def.stages.length - 1
+  const stageIndex = Math.min(lastIndex, Math.max(1, pendingLevel ?? 1))
+  const stages = def.stages.slice(stageIndex).map((s) => {
+    const active = s.stage === stageIndex
     return {
       materials: { ...s.materials },
-      delivered: i <= stageIndex ? { ...s.materials } : {},
-      durationSeconds: s.durationSeconds,
-      startedAt: active && endsAt !== null ? endsAt - s.durationSeconds * 1000 : null,
-      endsAt: active ? endsAt : null,
+      delivered: s.stage <= stageIndex ? { ...s.materials } : {},
+      durationSeconds: s.constructionSeconds,
+      startedAt: active && rest.endsAt !== null ? rest.endsAt - s.constructionSeconds * 1000 : null,
+      endsAt: active ? rest.endsAt : null,
       remainingMs: null,
+      populationCapacity: s.populationCapacity,
+      stageIndex: s.stage,
     }
   })
-  return { ...rest, status: "under_construction", endsAt: null, plan: { tier, stage: stageIndex + 1, stages }, residents: 0, tier }
+  return {
+    ...rest,
+    status: "under_construction",
+    endsAt: null,
+    plan: { tier: defId, stage: 1, stages },
+    residents: b.residents ?? 0,
+    tier: defId,
+    type: defId,
+    evolutionStage: stageIndex - 1,
+  }
 }
 
 /**

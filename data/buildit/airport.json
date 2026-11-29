@@ -37,6 +37,66 @@
     "AIRLINE_DESTINATIONS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[0].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[0].requirements": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[0].reward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[1].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[1].requirements": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[1].reward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[2].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[2].requirements": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "AIRLINE_DESTINATIONS[2].reward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "buildingId": "airport",

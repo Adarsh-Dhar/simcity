@@ -428,6 +428,70 @@ export const BUILDINGS: readonly BuildingDef[] = [
     unlockLevel: 14,
   },
   // ---- housing ----
+  // Residential buildings are placed for free and evolve through per-type
+  // stage ladders defined in residential.catalogue.ts. The original game has
+  // no paid houses with upgrade levels; the five legacy house defs below are
+  // retired so old saves still resolve but they are never offered for placement.
+  {
+    id: "residential_zone",
+    name: "Residential Zone",
+    category: "housing",
+    width: 2,
+    height: 2,
+    cost: {},
+    buildSeconds: 0,
+    unlockLevel: 1,
+  },
+  {
+    id: "old_town_house",
+    name: "Old Town House",
+    category: "housing",
+    width: 2,
+    height: 2,
+    cost: {},
+    buildSeconds: 0,
+    unlockLevel: 6,
+  },
+  {
+    id: "latin_america_zone",
+    name: "Latin America Zone",
+    category: "housing",
+    width: 2,
+    height: 2,
+    cost: {},
+    buildSeconds: 0,
+    unlockLevel: 6,
+  },
+  {
+    id: "kyoto_house",
+    name: "Kyoto House",
+    category: "housing",
+    width: 2,
+    height: 2,
+    cost: {},
+    buildSeconds: 0,
+    unlockLevel: 6,
+  },
+  {
+    id: "florentine_zone",
+    name: "Florentine Zone",
+    category: "housing",
+    width: 2,
+    height: 2,
+    cost: {},
+    buildSeconds: 0,
+    unlockLevel: 6,
+  },
+  {
+    id: "art_nouveau_zone",
+    name: "Art Nouveau Zone",
+    category: "housing",
+    width: 2,
+    height: 2,
+    cost: {},
+    buildSeconds: 0,
+    unlockLevel: 6,
+  },
   {
     id: "cottage",
     name: "Cottage",
@@ -437,7 +501,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 100 },
     buildSeconds: 60,
     unlockLevel: 1,
-    needs: { power: 1, water: 1 },
+    retired: true,
   },
   {
     id: "small_house",
@@ -448,7 +512,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 250, planks: 10 },
     buildSeconds: 180,
     unlockLevel: 2,
-    needs: { power: 2, water: 2 },
+    retired: true,
   },
   {
     id: "townhouse",
@@ -459,7 +523,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 600, planks: 20, bricks: 10 },
     buildSeconds: 600,
     unlockLevel: 4,
-    needs: { power: 4, water: 4 },
+    retired: true,
   },
   {
     id: "apartment_block",
@@ -470,7 +534,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 1500, bricks: 30, metal: 20 },
     buildSeconds: 1800,
     unlockLevel: 6,
-    needs: { power: 10, water: 10 },
+    retired: true,
   },
   {
     id: "highrise",
@@ -481,7 +545,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 3500, bricks: 60, metal: 40 },
     buildSeconds: 3600,
     unlockLevel: 9,
-    needs: { power: 22, water: 22 },
+    retired: true,
   },
   // ---- resources ----
   {
@@ -1425,20 +1489,38 @@ export const SIMULATION = {
 
 // XP / levels / objectives (§8)
 export const PROGRESSION = {
-  xpPerCoinSpentOnConstruction: 0.1, // building cost ÷ 10
-  xpPerUnitCollected: 1,
   xpObjectiveMin: 50,
   xpObjectiveMax: 150,
   objectiveCoinRewardMin: 50,
   objectiveCoinRewardMax: 200,
   dailyObjectiveCount: 3,
   freeRerollsPerDay: 1,
-  levelXpBase: 100,
-  levelXpExponent: 1.5, // xp_needed = 100 * level^1.5
 } as const
 
+/**
+ * Published BuildIt XP requirement table. Index is the current level; the value
+ * is the XP needed to reach the next level. Index 99 is the published
+ * requirement for the theoretical level 100 (84,803,000 XP); MAX_LEVEL caps the
+ * game at the practical maximum 99, so xpNeededForLevel returns 0 there.
+ * Source: https://wikiwiki.jp/simcitybuild/レベル (retrieved 2026-11-29).
+ */
+export const LEVEL_XP_REQUIREMENTS = [
+  0,
+  50, 120, 230, 380, 560, 790, 1_060, 1_380, 1_760, 2_200,
+  2_680, 3_240, 3_900, 4_610, 5_430, 6_320, 7_300, 8_320, 9_440, 10_670,
+  11_950, 13_270, 14_790, 16_290, 18_000, 19_690, 21_610, 23_590, 25_650, 27_870,
+  30_160, 32_630, 35_180, 37_910, 40_630, 43_540, 46_650, 49_860, 53_160, 56_560,
+  60_180, 63_910, 67_860, 71_930, 76_110, 80_540, 85_090, 89_760, 94_690, 99_750,
+  104_940, 110_420, 116_030, 121_770, 127_820, 134_010, 140_350, 147_010, 153_820, 160_980,
+  168_290, 175_760, 183_390, 191_350, 199_660, 208_330, 217_380, 226_820, 236_670, 246_950,
+  257_680, 268_880, 280_570, 292_770, 305_500, 318_780, 332_640, 347_100, 362_190, 377_940,
+  394_370, 411_510, 429_390, 448_050, 467_520, 487_840, 509_040, 531_160, 554_240, 578_320,
+  603_450, 629_670, 657_030, 685_580, 715_370, 746_450, 778_880, 812_720, 84_803_000,
+] as const
+
 export function xpNeededForLevel(level: number): number {
-  return Math.floor(PROGRESSION.levelXpBase * Math.pow(level, PROGRESSION.levelXpExponent))
+  if (!Number.isInteger(level) || level < 1 || level >= MAX_LEVEL) return 0
+  return LEVEL_XP_REQUIREMENTS[level] ?? 0
 }
 
 // Production jobs (§6)
@@ -1655,8 +1737,6 @@ export type SpecializationId =
   | "transportation"
   | "worship"
   | "hot_spots"
-export type ResidentialTierId = "low" | "medium" | "high"
-export const RESIDENTIAL_TIER_ORDER: readonly ResidentialTierId[] = ["low", "medium", "high"] as const
 export type RoadTypeId = "dirt" | "street" | "avenue" | "highway"
 export const ROAD_TYPE_ORDER: readonly RoadTypeId[] = ["dirt", "street", "avenue", "highway"] as const
 
@@ -1684,7 +1764,7 @@ export const CURRENCY = {
 
 /** Player-facing currency names. Internal ids (`cityCash`) are unchanged. */
 export const CURRENCY_LABELS = { simoleons: "Simoleons", cityCash: "SimCash" } as const
-export const MAX_LEVEL = 60
+export const MAX_LEVEL = 99
 
 /** XP awards (non-negative integers). */
 export const XP_AWARDS = {
@@ -1762,80 +1842,6 @@ function buildPlots(): PlotDef[] {
 }
 
 export const PLOTS: readonly PlotDef[] = buildPlots()
-
-// ---- residential tiers (building plans) ----
-
-export interface ResidentialStageDef {
-  materials: Partial<Record<MaterialId | ItemId, number>>
-  durationSeconds: number
-  /** Simoleons charged when this stage's construction timer starts (unsourced). */
-  coinsCost?: number
-  /** City level required before this stage can be constructed (unsourced). */
-  unlockLevel?: number
-}
-
-export interface ResidentialTierDef {
-  id: ResidentialTierId
-  name: string
-  /** Building definition used for this tier's zones. */
-  buildingId: string
-  unlockLevel: number
-  stages: readonly ResidentialStageDef[]
-  residentCapacity: number
-  taxPerResidentPerHour: number
-  taxMultiplier: number
-}
-
-export const RESIDENTIAL_TIERS: Record<ResidentialTierId, ResidentialTierDef> = {
-  low: {
-    id: "low",
-    name: "Low density",
-    buildingId: "cottage",
-    unlockLevel: 1,
-    stages: [
-      { materials: { planks: 2, tools: 1 }, durationSeconds: 60 },
-      { materials: { bricks: 2, cement: 1 }, durationSeconds: 120 },
-      { materials: { glass: 1, planks: 2 }, durationSeconds: 240 },
-    ],
-    residentCapacity: 8,
-    taxPerResidentPerHour: 1,
-    taxMultiplier: 1,
-  },
-  medium: {
-    id: "medium",
-    name: "Medium density",
-    buildingId: "townhouse",
-    unlockLevel: 8,
-    stages: [
-      { materials: { planks: 4, bricks: 3 }, durationSeconds: 300 },
-      { materials: { cement: 3, tools: 2 }, durationSeconds: 600 },
-      { materials: { glass: 3, bricks: 4 }, durationSeconds: 1200 },
-      { materials: { cement: 4, planks: 4, tools: 2 }, durationSeconds: 1800 },
-      { materials: { glass: 4, tools: 3 }, durationSeconds: 2700 },
-    ],
-    residentCapacity: 24,
-    taxPerResidentPerHour: 1.5,
-    taxMultiplier: 1.25,
-  },
-  high: {
-    id: "high",
-    name: "High density",
-    buildingId: "apartment_block",
-    unlockLevel: 16,
-    stages: [
-      { materials: { cement: 6, bricks: 6 }, durationSeconds: 900 },
-      { materials: { planks: 6, tools: 4 }, durationSeconds: 1800 },
-      { materials: { glass: 6, cement: 6 }, durationSeconds: 3600 },
-      { materials: { bricks: 8, tools: 5 }, durationSeconds: 5400 },
-      { materials: { glass: 8, cement: 8 }, durationSeconds: 7200 },
-      { materials: { planks: 8, glass: 6, tools: 6 }, durationSeconds: 10800 },
-      { materials: { cement: 10, glass: 10, tools: 8 }, durationSeconds: 14400 },
-    ],
-    residentCapacity: 60,
-    taxPerResidentPerHour: 2,
-    taxMultiplier: 1.5,
-  },
-}
 
 // ---- raw factories ----
 
@@ -2665,7 +2671,7 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { materials: { metal: 5, wood: 5 } }, // 27
     { cityCash: 1 }, // 28
     { specialItems: { trade_voucher: 1 } }, // 29
-    {}, // 30 (seasonal building reward removed: target id did not resolve to a catalogue building)
+    { simoleons: 15000 }, // 30 (unsourced placeholder; seasonal building reward target unresolved)
     { simoleons: 15500 }, // 31 (unsourced placeholder)
     { materials: { metal: 5, wood: 5 } }, // 32 (unsourced placeholder)
     { cityCash: 1 }, // 33 (unsourced placeholder)
@@ -2715,7 +2721,7 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { materials: { metal: 10, wood: 10 } }, // 27
     { cityCash: 2 }, // 28
     { specialItems: { trade_voucher: 2 } }, // 29
-    {}, // 30 (seasonal building/decoration rewards removed: target ids did not resolve to catalogue entries)
+    { simoleons: 30000 }, // 30 (unsourced placeholder; seasonal building/decoration rewards removed: target ids unresolved)
     { simoleons: 31000 }, // 31 (unsourced placeholder)
     { materials: { metal: 10, wood: 10 } }, // 32 (unsourced placeholder)
     { cityCash: 2 }, // 33 (unsourced placeholder)
@@ -2765,7 +2771,7 @@ export const MAYORS_PASS_REWARDS: Record<PassTrackId, readonly PassReward[]> = {
     { materials: { metal: 20, wood: 20 } }, // 27
     { cityCash: 4 }, // 28
     { specialItems: { trade_voucher: 4 } }, // 29
-    {}, // 30 (seasonal building/decoration rewards removed: target ids did not resolve to catalogue entries)
+    { simoleons: 60000 }, // 30 (unsourced placeholder; seasonal building/decoration rewards removed: target ids unresolved)
     { simoleons: 62000 }, // 31 (unsourced placeholder)
     { materials: { metal: 20, wood: 20 } }, // 32 (unsourced placeholder)
     { cityCash: 4 }, // 33 (unsourced placeholder)

@@ -1,8 +1,16 @@
 {
   "$provenance": {
     "MAX_LEVEL": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/%E3%83%AC%E3%83%99%E3%83%AB"
+    },
+    "LEVEL_XP_REQUIREMENTS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild/%E3%83%AC%E3%83%99%E3%83%AB"
     },
     "XP_AWARDS": {
       "sourceType": "approximation",
@@ -15,9 +23,195 @@
     "CITY_CASH_REWARDS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "CURRENCY": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STARTING_CITY": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPEEDUP": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "XP_AWARDS.buildingComplete": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "XP_AWARDS.jobCollect": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "XP_AWARDS.objectiveClaim": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEVEL_REWARD.simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEVEL_REWARD.cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_CASH_REWARDS.levelUp": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_CASH_REWARDS.objective": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_CASH_REWARDS.achievementTier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_CASH_REWARDS.event": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CURRENCY.cap": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CURRENCY.startingSimoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CURRENCY.startingCityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STARTING_CITY.level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STARTING_CITY.coins": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STARTING_CITY.resources": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STARTING_CITY.warehouseCapacityPerResource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPEEDUP.cityCashPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPEEDUP.minCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
-  "maxLevel": 60,
+  "maxLevel": 99,
+  "levelXpRequirements": [
+    0,
+    50,
+    120,
+    230,
+    380,
+    560,
+    790,
+    1060,
+    1380,
+    1760,
+    2200,
+    2680,
+    3240,
+    3900,
+    4610,
+    5430,
+    6320,
+    7300,
+    8320,
+    9440,
+    10670,
+    11950,
+    13270,
+    14790,
+    16290,
+    18000,
+    19690,
+    21610,
+    23590,
+    25650,
+    27870,
+    30160,
+    32630,
+    35180,
+    37910,
+    40630,
+    43540,
+    46650,
+    49860,
+    53160,
+    56560,
+    60180,
+    63910,
+    67860,
+    71930,
+    76110,
+    80540,
+    85090,
+    89760,
+    94690,
+    99750,
+    104940,
+    110420,
+    116030,
+    121770,
+    127820,
+    134010,
+    140350,
+    147010,
+    153820,
+    160980,
+    168290,
+    175760,
+    183390,
+    191350,
+    199660,
+    208330,
+    217380,
+    226820,
+    236670,
+    246950,
+    257680,
+    268880,
+    280570,
+    292770,
+    305500,
+    318780,
+    332640,
+    347100,
+    362190,
+    377940,
+    394370,
+    411510,
+    429390,
+    448050,
+    467520,
+    487840,
+    509040,
+    531160,
+    554240,
+    578320,
+    603450,
+    629670,
+    657030,
+    685580,
+    715370,
+    746450,
+    778880,
+    812720,
+    84803000
+  ],
   "xpAwards": {
     "buildingComplete": 10,
     "jobCollect": 5,

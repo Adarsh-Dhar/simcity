@@ -2,7 +2,8 @@
 // **Validates: Requirements 2.12, 2.13**
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { HOUR_MS, RESIDENTIAL_TIERS } from "../config"
+import { HOUR_MS } from "../config"
+import { residentialDefinition, residentialMaxPopulation } from "../residential.catalogue"
 import { settle } from "../engine"
 import { BASE_TIME, freshCity } from "../test-utils"
 import type { Building, CityState } from "../types"
@@ -38,9 +39,9 @@ function cityWithRunningZone(durationMs: number): { city: CityState; zoneId: str
     connected: true,
     jobs: [],
     residents: 0,
-    tier: "low",
+    tier: "residential_zone",
     plan: {
-      tier: "low",
+      tier: "residential_zone",
       stage: 1,
       stages: [
         {
@@ -102,7 +103,7 @@ describe("Property 7: disconnect pauses and reconnect resumes a Building_Plan ti
           if (resumedEnd <= t3) {
             expect(zone.plan).toBeUndefined()
             expect(zone.status).toBe("active")
-            expect(zone.residents).toBe(RESIDENTIAL_TIERS.low.residentCapacity)
+            expect(zone.residents).toBe(residentialMaxPopulation("residential_zone"))
           } else {
             const resumed = zone.plan!.stages[0]
             expect(resumed.endsAt).toBe(resumedEnd)

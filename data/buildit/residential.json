@@ -8,11 +8,13 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_TIERS": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+    "RESIDENTIAL_DEFINITIONS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
     },
-    "RESIDENTIAL_ZONE_DEFS": {
+    "RESIDENTIAL_SERVICE_DEMAND_UNITS": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -23,6 +25,2816 @@
     "RESIDENTIAL_PLAN_TTL_MS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "HOUSING_CAPACITY.cottage": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_CAPACITY.small_house": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_CAPACITY.townhouse": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_CAPACITY.apartment_block": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_CAPACITY.highrise": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_CAPACITY.omega_pod": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_CAPACITY.omega_loft": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_CAPACITY.omega_spire": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_UPGRADES.maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_UPGRADES.capacityMultiplierPerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_UPGRADES.costScale": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOUSING_UPGRADES.timeScale": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[0].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://namu.wiki/w/심시티빌드/시설"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[1].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://namu.wiki/w/심시티빌드/시설"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[2].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://namu.wiki/w/심시티빌드/시설"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[3].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://namu.wiki/w/심시티빌드/시설"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[4].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://namu.wiki/w/심시티빌드/시설"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[5].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://namu.wiki/w/심시티빌드/시설"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.residential_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.old_town_house.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.latin_america_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.kyoto_house.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.florentine_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.art_nouveau_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[0].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[1].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[2].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[3].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[4].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[5].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.parisian_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[4].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[5].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.london_town_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[0].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[1].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[2].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[3].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[4].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[5].populationCapacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://scbuildit.hubsinfo.net"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.tokyo_town_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.regionId": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[4].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[5].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.green_valley_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.regionId": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[4].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[5].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cactus_canyon_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.regionId": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[4].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[5].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.sunny_isles_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.regionId": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[4].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[5].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.frosty_fjords_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.name": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.regionId": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.serviceDemand": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[4].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[5].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.limestone_cliffs_zone.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_SERVICE_DEMAND_UNITS.low": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_SERVICE_DEMAND_UNITS.medium": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "RESIDENTIAL_SERVICE_DEMAND_UNITS.high": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
     }
   },
   "housingCapacity": {
@@ -53,388 +2865,1193 @@
       1.5
     ]
   },
-  "residentialTiers": {
-    "low": {
-      "id": "low",
-      "name": "Low density",
-      "buildingId": "cottage",
+  "residentialDefinitions": {
+    "residential_zone": {
+      "id": "residential_zone",
+      "name": "Residential Zone",
+      "regionId": null,
       "unlockLevel": 1,
-      "stages": [
-        {
-          "materials": {
-            "planks": 2,
-            "tools": 1
-          },
-          "durationSeconds": 60
-        },
-        {
-          "materials": {
-            "bricks": 2,
-            "cement": 1
-          },
-          "durationSeconds": 120
-        },
-        {
-          "materials": {
-            "glass": 1,
-            "planks": 2
-          },
-          "durationSeconds": 240
-        }
-      ],
-      "residentCapacity": 8,
+      "serviceDemand": "low",
       "taxPerResidentPerHour": 1,
-      "taxMultiplier": 1
-    },
-    "medium": {
-      "id": "medium",
-      "name": "Medium density",
-      "buildingId": "townhouse",
-      "unlockLevel": 8,
+      "taxMultiplier": 1,
       "stages": [
         {
-          "materials": {
-            "planks": 4,
-            "bricks": 3
-          },
-          "durationSeconds": 300
-        },
-        {
-          "materials": {
-            "cement": 3,
-            "tools": 2
-          },
-          "durationSeconds": 600
-        },
-        {
-          "materials": {
-            "glass": 3,
-            "bricks": 4
-          },
-          "durationSeconds": 1200
-        },
-        {
-          "materials": {
-            "cement": 4,
-            "planks": 4,
-            "tools": 2
-          },
-          "durationSeconds": 1800
-        },
-        {
-          "materials": {
-            "glass": 4,
-            "tools": 3
-          },
-          "durationSeconds": 2700
-        }
-      ],
-      "residentCapacity": 24,
-      "taxPerResidentPerHour": 1.5,
-      "taxMultiplier": 1.25
-    },
-    "high": {
-      "id": "high",
-      "name": "High density",
-      "buildingId": "apartment_block",
-      "unlockLevel": 16,
-      "stages": [
-        {
-          "materials": {
-            "cement": 6,
-            "bricks": 6
-          },
-          "durationSeconds": 900
-        },
-        {
-          "materials": {
-            "planks": 6,
-            "tools": 4
-          },
-          "durationSeconds": 1800
-        },
-        {
-          "materials": {
-            "glass": 6,
-            "cement": 6
-          },
-          "durationSeconds": 3600
-        },
-        {
-          "materials": {
-            "bricks": 8,
-            "tools": 5
-          },
-          "durationSeconds": 5400
-        },
-        {
-          "materials": {
-            "glass": 8,
-            "cement": 8
-          },
-          "durationSeconds": 7200
-        },
-        {
-          "materials": {
-            "planks": 8,
-            "glass": 6,
-            "tools": 6
-          },
-          "durationSeconds": 10800
-        },
-        {
-          "materials": {
-            "cement": 10,
-            "glass": 10,
-            "tools": 8
-          },
-          "durationSeconds": 14400
-        }
-      ],
-      "residentCapacity": 60,
-      "taxPerResidentPerHour": 2,
-      "taxMultiplier": 1.5
-    }
-  },
-  "residentialTierOrder": [
-    "low",
-    "medium",
-    "high"
-  ],
-  "residentialZoneDefs": {
-    "low": {
-      "tier": "low",
-      "name": "Low density",
-      "buildingId": "cottage",
-      "unlockLevel": 1,
-      "stages": [
-        {
-          "stage": 1,
-          "appearanceId": "cottage_e1",
-          "styleId": "res_low",
-          "materials": {
-            "planks": 2,
-            "tools": 1
-          },
-          "coinsCost": 0,
-          "durationSeconds": 60,
-          "populationCapacity": 3,
-          "unlockLevel": 1
-        },
-        {
-          "stage": 2,
-          "appearanceId": "cottage_e2",
-          "styleId": "res_low",
-          "materials": {
-            "bricks": 2,
-            "cement": 1
-          },
-          "coinsCost": 0,
-          "durationSeconds": 120,
-          "populationCapacity": 6,
-          "unlockLevel": 1
-        },
-        {
-          "stage": 3,
-          "appearanceId": "cottage_e3",
-          "styleId": "res_low",
-          "materials": {
-            "glass": 1,
-            "planks": 2
-          },
-          "coinsCost": 0,
-          "durationSeconds": 240,
-          "populationCapacity": 8,
-          "unlockLevel": 1
-        }
-      ],
-      "residentCapacity": 8,
-      "taxPerResidentPerHour": 1,
-      "taxMultiplier": 1
-    },
-    "medium": {
-      "tier": "medium",
-      "name": "Medium density",
-      "buildingId": "townhouse",
-      "unlockLevel": 8,
-      "stages": [
-        {
-          "stage": 1,
-          "appearanceId": "townhouse_e1",
-          "styleId": "res_medium",
-          "materials": {
-            "planks": 4,
-            "bricks": 3
-          },
-          "coinsCost": 0,
-          "durationSeconds": 300,
-          "populationCapacity": 5,
-          "unlockLevel": 8
-        },
-        {
-          "stage": 2,
-          "appearanceId": "townhouse_e2",
-          "styleId": "res_medium",
-          "materials": {
-            "cement": 3,
-            "tools": 2
-          },
-          "coinsCost": 0,
-          "durationSeconds": 600,
-          "populationCapacity": 10,
-          "unlockLevel": 8
-        },
-        {
-          "stage": 3,
-          "appearanceId": "townhouse_e3",
-          "styleId": "res_medium",
-          "materials": {
-            "glass": 3,
-            "bricks": 4
-          },
-          "coinsCost": 0,
-          "durationSeconds": 1200,
-          "populationCapacity": 15,
-          "unlockLevel": 8
-        },
-        {
-          "stage": 4,
-          "appearanceId": "townhouse_e4",
-          "styleId": "res_medium",
-          "materials": {
-            "cement": 4,
-            "planks": 4,
-            "tools": 2
-          },
-          "coinsCost": 0,
-          "durationSeconds": 1800,
-          "populationCapacity": 20,
-          "unlockLevel": 8
-        },
-        {
-          "stage": 5,
-          "appearanceId": "townhouse_e5",
-          "styleId": "res_medium",
-          "materials": {
-            "glass": 4,
-            "tools": 3
-          },
-          "coinsCost": 0,
-          "durationSeconds": 2700,
-          "populationCapacity": 24,
-          "unlockLevel": 8
-        }
-      ],
-      "residentCapacity": 24,
-      "taxPerResidentPerHour": 1.5,
-      "taxMultiplier": 1.25
-    },
-    "high": {
-      "tier": "high",
-      "name": "High density",
-      "buildingId": "apartment_block",
-      "unlockLevel": 16,
-      "stages": [
-        {
-          "stage": 1,
-          "appearanceId": "apartment_block_e1",
-          "styleId": "res_high",
-          "materials": {
-            "cement": 6,
-            "bricks": 6
-          },
-          "coinsCost": 0,
-          "durationSeconds": 900,
-          "populationCapacity": 9,
-          "unlockLevel": 16
-        },
-        {
-          "stage": 2,
-          "appearanceId": "apartment_block_e2",
-          "styleId": "res_high",
-          "materials": {
-            "planks": 6,
-            "tools": 4
-          },
-          "coinsCost": 0,
-          "durationSeconds": 1800,
-          "populationCapacity": 18,
-          "unlockLevel": 16
-        },
-        {
-          "stage": 3,
-          "appearanceId": "apartment_block_e3",
-          "styleId": "res_high",
-          "materials": {
-            "glass": 6,
-            "cement": 6
-          },
-          "coinsCost": 0,
-          "durationSeconds": 3600,
-          "populationCapacity": 26,
-          "unlockLevel": 16
-        },
-        {
-          "stage": 4,
-          "appearanceId": "apartment_block_e4",
-          "styleId": "res_high",
-          "materials": {
-            "bricks": 8,
-            "tools": 5
-          },
-          "coinsCost": 0,
-          "durationSeconds": 5400,
-          "populationCapacity": 35,
-          "unlockLevel": 16
-        },
-        {
-          "stage": 5,
-          "appearanceId": "apartment_block_e5",
-          "styleId": "res_high",
-          "materials": {
-            "glass": 8,
-            "cement": 8
-          },
-          "coinsCost": 0,
-          "durationSeconds": 7200,
-          "populationCapacity": 43,
-          "unlockLevel": 16
-        },
-        {
-          "stage": 6,
-          "appearanceId": "apartment_block_e6",
-          "styleId": "res_high",
-          "materials": {
-            "planks": 8,
-            "glass": 6,
-            "tools": 6
-          },
-          "coinsCost": 0,
-          "durationSeconds": 10800,
+          "stage": 0,
+          "buildingTypeId": "residential_zone_stage0",
+          "appearanceId": "residential_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
           "populationCapacity": 52,
-          "unlockLevel": 16
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
         },
         {
-          "stage": 7,
-          "appearanceId": "apartment_block_e7",
-          "styleId": "res_high",
+          "stage": 1,
+          "buildingTypeId": "residential_zone_stage1",
+          "appearanceId": "residential_zone_e1",
           "materials": {
-            "cement": 10,
-            "glass": 10,
-            "tools": 8
+            "planks": 2,
+            "bricks": 1
           },
-          "coinsCost": 0,
-          "durationSeconds": 14400,
-          "populationCapacity": 60,
-          "unlockLevel": 16
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 104,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "residential_zone_stage2",
+          "appearanceId": "residential_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 154,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "residential_zone_stage3",
+          "appearanceId": "residential_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 313,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "residential_zone_stage4",
+          "appearanceId": "residential_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 752,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "residential_zone_stage5",
+          "appearanceId": "residential_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 1836,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
         }
-      ],
-      "residentCapacity": 60,
-      "taxPerResidentPerHour": 2,
-      "taxMultiplier": 1.5
+      ]
+    },
+    "old_town_house": {
+      "id": "old_town_house",
+      "name": "Old Town House",
+      "regionId": null,
+      "unlockLevel": 6,
+      "serviceDemand": "low",
+      "taxPerResidentPerHour": 1,
+      "taxMultiplier": 1,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "old_town_house_stage0",
+          "appearanceId": "old_town_house_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "old_town_house_stage1",
+          "appearanceId": "old_town_house_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 300,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "latin_america_zone": {
+      "id": "latin_america_zone",
+      "name": "Latin America Zone",
+      "regionId": null,
+      "unlockLevel": 6,
+      "serviceDemand": "low",
+      "taxPerResidentPerHour": 1,
+      "taxMultiplier": 1,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "latin_america_zone_stage0",
+          "appearanceId": "latin_america_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "latin_america_zone_stage1",
+          "appearanceId": "latin_america_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 400,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "latin_america_zone_stage2",
+          "appearanceId": "latin_america_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 900,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "latin_america_zone_stage3",
+          "appearanceId": "latin_america_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 1836,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "kyoto_house": {
+      "id": "kyoto_house",
+      "name": "Kyoto House",
+      "regionId": null,
+      "unlockLevel": 6,
+      "serviceDemand": "low",
+      "taxPerResidentPerHour": 1,
+      "taxMultiplier": 1,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "kyoto_house_stage0",
+          "appearanceId": "kyoto_house_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "kyoto_house_stage1",
+          "appearanceId": "kyoto_house_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 400,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "kyoto_house_stage2",
+          "appearanceId": "kyoto_house_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 900,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "kyoto_house_stage3",
+          "appearanceId": "kyoto_house_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 1836,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "florentine_zone": {
+      "id": "florentine_zone",
+      "name": "Florentine Zone",
+      "regionId": null,
+      "unlockLevel": 6,
+      "serviceDemand": "low",
+      "taxPerResidentPerHour": 1,
+      "taxMultiplier": 1,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "florentine_zone_stage0",
+          "appearanceId": "florentine_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "florentine_zone_stage1",
+          "appearanceId": "florentine_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 400,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "florentine_zone_stage2",
+          "appearanceId": "florentine_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 900,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "florentine_zone_stage3",
+          "appearanceId": "florentine_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 1836,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "art_nouveau_zone": {
+      "id": "art_nouveau_zone",
+      "name": "Art Nouveau Zone",
+      "regionId": null,
+      "unlockLevel": 6,
+      "serviceDemand": "low",
+      "taxPerResidentPerHour": 1,
+      "taxMultiplier": 1,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "art_nouveau_zone_stage0",
+          "appearanceId": "art_nouveau_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "art_nouveau_zone_stage1",
+          "appearanceId": "art_nouveau_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 400,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "art_nouveau_zone_stage2",
+          "appearanceId": "art_nouveau_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 900,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "art_nouveau_zone_stage3",
+          "appearanceId": "art_nouveau_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 1836,
+          "unlockLevel": 6,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "parisian_zone": {
+      "id": "parisian_zone",
+      "name": "Parisian Zone",
+      "regionId": null,
+      "unlockLevel": 0,
+      "serviceDemand": "medium",
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "parisian_zone_stage0",
+          "appearanceId": "parisian_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "parisian_zone_stage1",
+          "appearanceId": "parisian_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 125,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "parisian_zone_stage2",
+          "appearanceId": "parisian_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 185,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "parisian_zone_stage3",
+          "appearanceId": "parisian_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 375,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "parisian_zone_stage4",
+          "appearanceId": "parisian_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 902,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "parisian_zone_stage5",
+          "appearanceId": "parisian_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 2019,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "london_town_zone": {
+      "id": "london_town_zone",
+      "name": "London Town Zone",
+      "regionId": null,
+      "unlockLevel": 0,
+      "serviceDemand": "medium",
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "london_town_zone_stage0",
+          "appearanceId": "london_town_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "london_town_zone_stage1",
+          "appearanceId": "london_town_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 120,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "london_town_zone_stage2",
+          "appearanceId": "london_town_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 180,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "london_town_zone_stage3",
+          "appearanceId": "london_town_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 360,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "london_town_zone_stage4",
+          "appearanceId": "london_town_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 880,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "london_town_zone_stage5",
+          "appearanceId": "london_town_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 2111,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "tokyo_town_zone": {
+      "id": "tokyo_town_zone",
+      "name": "Tokyo Town Zone",
+      "regionId": null,
+      "unlockLevel": 0,
+      "serviceDemand": "medium",
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "tokyo_town_zone_stage0",
+          "appearanceId": "tokyo_town_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "tokyo_town_zone_stage1",
+          "appearanceId": "tokyo_town_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 125,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "tokyo_town_zone_stage2",
+          "appearanceId": "tokyo_town_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 185,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "tokyo_town_zone_stage3",
+          "appearanceId": "tokyo_town_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 375,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "tokyo_town_zone_stage4",
+          "appearanceId": "tokyo_town_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 902,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "tokyo_town_zone_stage5",
+          "appearanceId": "tokyo_town_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 2204,
+          "unlockLevel": 0,
+          "regionalStyleId": "capital"
+        }
+      ]
+    },
+    "green_valley_zone": {
+      "id": "green_valley_zone",
+      "name": "Green Valley Zone",
+      "regionId": "green_valley",
+      "unlockLevel": 25,
+      "serviceDemand": "medium",
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "green_valley_zone_stage0",
+          "appearanceId": "green_valley_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 25,
+          "regionalStyleId": "green_valley"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "green_valley_zone_stage1",
+          "appearanceId": "green_valley_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 120,
+          "unlockLevel": 25,
+          "regionalStyleId": "green_valley"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "green_valley_zone_stage2",
+          "appearanceId": "green_valley_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 180,
+          "unlockLevel": 25,
+          "regionalStyleId": "green_valley"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "green_valley_zone_stage3",
+          "appearanceId": "green_valley_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 370,
+          "unlockLevel": 25,
+          "regionalStyleId": "green_valley"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "green_valley_zone_stage4",
+          "appearanceId": "green_valley_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 900,
+          "unlockLevel": 25,
+          "regionalStyleId": "green_valley"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "green_valley_zone_stage5",
+          "appearanceId": "green_valley_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 2347,
+          "unlockLevel": 25,
+          "regionalStyleId": "green_valley"
+        }
+      ]
+    },
+    "cactus_canyon_zone": {
+      "id": "cactus_canyon_zone",
+      "name": "Cactus Canyon Zone",
+      "regionId": "cactus_canyon",
+      "unlockLevel": 25,
+      "serviceDemand": "medium",
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "cactus_canyon_zone_stage0",
+          "appearanceId": "cactus_canyon_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 25,
+          "regionalStyleId": "cactus_canyon"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "cactus_canyon_zone_stage1",
+          "appearanceId": "cactus_canyon_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 120,
+          "unlockLevel": 25,
+          "regionalStyleId": "cactus_canyon"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "cactus_canyon_zone_stage2",
+          "appearanceId": "cactus_canyon_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 180,
+          "unlockLevel": 25,
+          "regionalStyleId": "cactus_canyon"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "cactus_canyon_zone_stage3",
+          "appearanceId": "cactus_canyon_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 370,
+          "unlockLevel": 25,
+          "regionalStyleId": "cactus_canyon"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "cactus_canyon_zone_stage4",
+          "appearanceId": "cactus_canyon_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 900,
+          "unlockLevel": 25,
+          "regionalStyleId": "cactus_canyon"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "cactus_canyon_zone_stage5",
+          "appearanceId": "cactus_canyon_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 2347,
+          "unlockLevel": 25,
+          "regionalStyleId": "cactus_canyon"
+        }
+      ]
+    },
+    "sunny_isles_zone": {
+      "id": "sunny_isles_zone",
+      "name": "Sunny Isles Zone",
+      "regionId": "sunny_isles",
+      "unlockLevel": 25,
+      "serviceDemand": "medium",
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "sunny_isles_zone_stage0",
+          "appearanceId": "sunny_isles_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 25,
+          "regionalStyleId": "sunny_isles"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "sunny_isles_zone_stage1",
+          "appearanceId": "sunny_isles_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 120,
+          "unlockLevel": 25,
+          "regionalStyleId": "sunny_isles"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "sunny_isles_zone_stage2",
+          "appearanceId": "sunny_isles_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 180,
+          "unlockLevel": 25,
+          "regionalStyleId": "sunny_isles"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "sunny_isles_zone_stage3",
+          "appearanceId": "sunny_isles_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 370,
+          "unlockLevel": 25,
+          "regionalStyleId": "sunny_isles"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "sunny_isles_zone_stage4",
+          "appearanceId": "sunny_isles_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 900,
+          "unlockLevel": 25,
+          "regionalStyleId": "sunny_isles"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "sunny_isles_zone_stage5",
+          "appearanceId": "sunny_isles_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 2347,
+          "unlockLevel": 25,
+          "regionalStyleId": "sunny_isles"
+        }
+      ]
+    },
+    "frosty_fjords_zone": {
+      "id": "frosty_fjords_zone",
+      "name": "Frosty Fjords Zone",
+      "regionId": "frosty_fjords",
+      "unlockLevel": 25,
+      "serviceDemand": "medium",
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "frosty_fjords_zone_stage0",
+          "appearanceId": "frosty_fjords_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 25,
+          "regionalStyleId": "frosty_fjords"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "frosty_fjords_zone_stage1",
+          "appearanceId": "frosty_fjords_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 120,
+          "unlockLevel": 25,
+          "regionalStyleId": "frosty_fjords"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "frosty_fjords_zone_stage2",
+          "appearanceId": "frosty_fjords_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 180,
+          "unlockLevel": 25,
+          "regionalStyleId": "frosty_fjords"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "frosty_fjords_zone_stage3",
+          "appearanceId": "frosty_fjords_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 370,
+          "unlockLevel": 25,
+          "regionalStyleId": "frosty_fjords"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "frosty_fjords_zone_stage4",
+          "appearanceId": "frosty_fjords_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 900,
+          "unlockLevel": 25,
+          "regionalStyleId": "frosty_fjords"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "frosty_fjords_zone_stage5",
+          "appearanceId": "frosty_fjords_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 2347,
+          "unlockLevel": 25,
+          "regionalStyleId": "frosty_fjords"
+        }
+      ]
+    },
+    "limestone_cliffs_zone": {
+      "id": "limestone_cliffs_zone",
+      "name": "Limestone Cliffs Zone",
+      "regionId": "limestone_cliffs",
+      "unlockLevel": 25,
+      "serviceDemand": "medium",
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "limestone_cliffs_zone_stage0",
+          "appearanceId": "limestone_cliffs_zone_e0",
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "populationCapacity": 52,
+          "unlockLevel": 25,
+          "regionalStyleId": "limestone_cliffs"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "limestone_cliffs_zone_stage1",
+          "appearanceId": "limestone_cliffs_zone_e1",
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "populationCapacity": 120,
+          "unlockLevel": 25,
+          "regionalStyleId": "limestone_cliffs"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "limestone_cliffs_zone_stage2",
+          "appearanceId": "limestone_cliffs_zone_e2",
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "populationCapacity": 180,
+          "unlockLevel": 25,
+          "regionalStyleId": "limestone_cliffs"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "limestone_cliffs_zone_stage3",
+          "appearanceId": "limestone_cliffs_zone_e3",
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "tools": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "populationCapacity": 370,
+          "unlockLevel": 25,
+          "regionalStyleId": "limestone_cliffs"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "limestone_cliffs_zone_stage4",
+          "appearanceId": "limestone_cliffs_zone_e4",
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "tools": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "populationCapacity": 900,
+          "unlockLevel": 25,
+          "regionalStyleId": "limestone_cliffs"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "limestone_cliffs_zone_stage5",
+          "appearanceId": "limestone_cliffs_zone_e5",
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "tools": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "populationCapacity": 2347,
+          "unlockLevel": 25,
+          "regionalStyleId": "limestone_cliffs"
+        }
+      ]
     }
   },
-  "stagePopulationCapacity": "ceil(residentCapacity * stage / stageCount), capped at residentCapacity",
-  "moveCooldownMs": 300000,
-  "planTtlMs": 86400000
+  "residentialDefinitionIds": [
+    "residential_zone",
+    "old_town_house",
+    "latin_america_zone",
+    "kyoto_house",
+    "florentine_zone",
+    "art_nouveau_zone",
+    "parisian_zone",
+    "london_town_zone",
+    "tokyo_town_zone",
+    "green_valley_zone",
+    "cactus_canyon_zone",
+    "sunny_isles_zone",
+    "frosty_fjords_zone",
+    "limestone_cliffs_zone"
+  ],
+  "serviceDemandUnits": {
+    "low": 1,
+    "medium": 2,
+    "high": 5
+  },
+  "moveCooldownMs": null,
+  "planTtlMs": null
 }

@@ -35,6 +35,466 @@
     "DELIVERY": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "TRAINS.trackBuildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAINS.stationBuildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAINS.speedTilesPerSecond": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAINS.dwellSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAINS.maxTrains": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STREETCARS.stopBuildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STREETCARS.trackBuildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STREETCARS.demandReductionFactor": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STREETCARS.serviceRadius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STREETCARS.speedTilesPerSecond": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[0].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[0].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[0].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[0].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[0].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[1].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[1].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[1].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[1].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[1].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[2].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[2].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[2].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[2].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[2].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[3].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[3].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[3].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[3].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[3].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[3].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[4].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[4].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[4].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[4].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[4].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[4].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[5].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[5].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[5].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[5].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[5].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[5].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[6].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[6].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[6].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[6].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[6].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[6].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[7].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[7].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[7].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[7].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[7].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[7].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[8].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[8].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[8].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[8].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[8].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[8].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[9].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[9].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[9].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[9].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[9].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[9].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[10].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[10].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[10].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[10].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[10].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[10].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_SHOP_TRAIN.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_SHOP_TRAIN.price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_SHOP_TRAIN.currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_SHOP_TRAIN.unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY_AWARDS.xp": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY_AWARDS.railTokens": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY_AWARDS.passProgress": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_PASS_TIERS[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.minSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.maxSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.ranksPerExtraSlot": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.secondRequirementRank": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.baseCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.capacityPerRank": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.spreadBase": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.spreadPerRank": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.maxCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.minTimeLimitSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.maxTimeLimitSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.rewardPerCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.rewardPerRank": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.minTripSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DELIVERY.maxTripSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "trains": {

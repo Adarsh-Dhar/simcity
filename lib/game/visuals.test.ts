@@ -71,10 +71,10 @@ describe("governorStep", () => {
 
 describe("variantForBuilding", () => {
   it("is deterministic and within the variant count", () => {
-    const b = { id: "abc", type: "cottage", tier: "medium" as const }
+    const b = { id: "abc", type: "residential_zone", tier: "residential_zone" as const }
     expect(variantForBuilding(b)).toEqual(variantForBuilding({ ...b }))
     expect(variantForBuilding(b)).not.toBeNull()
-    expect(variantCountFor("medium")).toBeGreaterThanOrEqual(3)
+    expect(variantCountFor("residential_zone")).toBeGreaterThanOrEqual(3)
   })
   it("returns null for non-housing, non-commercial buildings", () => {
     expect(variantForBuilding({ id: "r", type: "street" })).toBeNull()

@@ -2,15 +2,21 @@
 // Epic Projects rebuild: residential-zone conversion model.
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest"
 import { EPIC_PROJECT_UNLOCK_LEVEL } from "@/lib/game/epicProjects.catalogue"
+import { residentialDefinition } from "@/lib/game/residential.catalogue"
+import { refreshCargoAndDeals } from "@/lib/game/shipments"
+import { runAction } from "@/lib/server/pipeline"
 
 const databaseUrl = inject("databaseUrl") || process.env.TEST_DATABASE_URL || ""
+const ZONE_DEF = "residential_zone"
+const ZONE_LAST_STAGE = residentialDefinition(ZONE_DEF)!.stages.length - 1
+const ZONE_POPULATION = residentialDefinition(ZONE_DEF)!.stages[ZONE_LAST_STAGE].populationCapacity
 
 type Json = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 
 function zoneBuilding(id: string, x: number, y: number) {
   return {
     id,
-    type: "cottage",
+    type: ZONE_DEF,
     x,
     y,
     rotation: 0,
@@ -20,9 +26,9 @@ function zoneBuilding(id: string, x: number, y: number) {
     buffer: 0,
     connected: true,
     jobs: [],
-    tier: "low",
-    residents: 8,
-    evolutionStage: 3,
+    tier: ZONE_DEF,
+    residents: ZONE_POPULATION,
+    evolutionStage: ZONE_LAST_STAGE,
   }
 }
 
@@ -236,8 +242,15 @@ describe.skipIf(!databaseUrl)("epic project routes (DB)", () => {
         [a.id, Date.now() - 1000],
       )
       const v = await view(a)
-      const res = await mutate(task, a, { taskId: v.epic.project.tasks[0].id })
-      // Task completion runs through mutateStore -> settle; project should now be finished.
+      const settled = await runAction({
+        accountId: a.id,
+        cityVersion: v.cityVersion,
+        idempotencyKey: key(),
+        requestHash: key(),
+        reason: "refreshCargoAndDeals",
+        apply: (c, now, k) => refreshCargoAndDeals(c, now, k),
+      })
+      expect(settled.kind).toBe("applied")
       const after = await view(a)
       expect(after.epic.project.finishedAt).toBeDefined()
       const up = await mutate(upgrade, a, {})

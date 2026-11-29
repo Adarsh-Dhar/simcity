@@ -8,6 +8,7 @@ import {
   discardItem,
   expandPlot,
   placeBuilding,
+  requestResidentialUpgrade,
   startCraftJob,
   startFactoryJob,
 } from "../engine"
@@ -23,22 +24,24 @@ function mustPlace(city: CityState, type: string, x: number, y: number): CitySta
   return res.state
 }
 
-/** City with a factory, a shop, a depot and an under-construction cottage, all made active. */
+/** City with a factory, a shop, a depot and a zoned residential building with an upgrade plan. */
 function fixture(): CityState {
   let city = mustPlace(freshCity("p65", BASE_TIME), "city_hall", 18, 10)
   for (let x = 8; x <= 30; x += 2) city = mustPlace(city, "dirt_road", x, 14)
   city = mustPlace(city, "hardware_store", 8, 16)
   city = mustPlace(city, "metal_factory", 20, 16)
   city = mustPlace(city, "trade_depot", 24, 16)
-  const cottageBefore = city
-  city = mustPlace(city, "cottage", 12, 16)
-  const cottage = city.buildings.find((b) => !cottageBefore.buildings.some((o) => o.id === b.id))!
-  city = {
+  const zoneBefore = city
+  city = mustPlace(city, "residential_zone", 12, 16)
+  const zone = city.buildings.find((b) => !zoneBefore.buildings.some((o) => o.id === b.id))!
+  const up = requestResidentialUpgrade(city, zone.id, BASE_TIME)
+  if (!up.ok) throw new Error(`upgrade request failed: ${JSON.stringify(up)}`)
+  city = up.state
+  return {
     ...city,
     level: 50,
-    buildings: city.buildings.map((b) => (b.id === cottage.id ? b : { ...b, status: "active" as const, endsAt: null })),
+    buildings: city.buildings.map((b) => (b.id === zone.id ? b : { ...b, status: "active" as const, endsAt: null })),
   }
-  return city
 }
 
 const keyArb = fc.string({ minLength: 1, maxLength: 12 }).map((s) => `k-${s}`)
@@ -58,10 +61,10 @@ describe("Property 65: Idempotency keys suppress re-application of an action", (
   const factory = base.buildings.find((b) => b.type === "metal_factory")!
   const shop = base.buildings.find((b) => b.type === "hardware_store")!
   const depot = base.buildings.find((b) => b.type === "trade_depot")!
-  const cottage = base.buildings.find((b) => b.type === "cottage")!
+  const zone = base.buildings.find((b) => b.type === "residential_zone")!
   const factoryRecipes = FACTORY_RECIPES.metal_factory.recipes.filter((r) => r.unlockLevel <= 50)
   const craftRecipes = ITEM_RECIPES.hardware_store.recipes.filter((r) => r.unlockLevel <= 50)
-  const planStage = cottage.plan!.stages[0]
+  const planStage = zone.plan!.stages[0]
   const planMaterials = Object.keys(planStage.materials) as StorableId[]
   const locked = PLOTS.filter((p) => !p.startsUnlocked).map((p) => p.id)
   const ach = ACHIEVEMENTS[0]
@@ -96,7 +99,7 @@ describe("Property 65: Idempotency keys suppress re-application of an action", (
               }
               return expandPlot(c, locked[0], t, k)
             }],
-            ["deliverMaterial", (c, k) => deliverMaterial(c, cottage.id, material, qty, t, k)],
+            ["deliverMaterial", (c, k) => deliverMaterial(c, zone.id, material, qty, t, k)],
             ["startFactoryJob", (c, k) => startFactoryJob(c, factory.id, factoryRecipes[pickA % factoryRecipes.length].id, t, k)],
             ["startCraftJob", (c, k) => startCraftJob(c, shop.id, craftRecipes[pickB % craftRecipes.length].id, t, k)],
             ["createListing", (c, k) => createListing(c, depot.id, "wood" as never, qty, 10, t, k)],

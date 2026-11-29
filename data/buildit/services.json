@@ -15,6 +15,114 @@
     "SPECIALIZATION_CAPS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.power": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.water": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.sewage": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.garbage": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.fire": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.police": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.health": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.education": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.transport": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_NETWORKS.control": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_PENALTIES.sewage": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_PENALTIES.garbage": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_PENALTIES.fire": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_PENALTIES.police": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_PENALTIES.health": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_PENALTIES.education": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ESSENTIAL_SERVICES[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATION_CAPS.happiness": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATION_CAPS.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATION_CAPS.populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "serviceNetworkIds": [

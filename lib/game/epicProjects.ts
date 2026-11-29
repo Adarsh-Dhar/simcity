@@ -15,7 +15,7 @@
 // rejects without changing the city.
 import { ITEM_IDS, SPECIAL_ITEMS, type SpecializationBuildingDef } from "./config"
 import { addSpecialItem, duplicateAction, spendCurrency, withIdempotencyKey } from "./engine"
-import { residentialZoneDef } from "./residential.catalogue"
+import { residentialDefinition, residentialDefinitionForType } from "./residential.catalogue"
 import { coveringSpecializationBuildings } from "./specializations"
 import {
   EPIC_CAPABLE_SPECIALIZATIONS,
@@ -77,27 +77,26 @@ export function epicDepartmentBuilt(city: Pick<CityState, "buildings">): boolean
   return city.buildings.some((b) => b.type === EPIC_DEPARTMENT_BUILDING_ID && b.status === "active")
 }
 
-/** Residential tier of a zone building, or undefined for non-zones. */
-function zoneTierOf(b: Building): "low" | "medium" | "high" | undefined {
-  if (b.tier) return b.tier
-  for (const t of ["low", "medium", "high"] as const) {
-    if (residentialZoneDef(t).buildingId === b.type) return t
-  }
-  return undefined
+/** Residential definition id of a zone building, or undefined for non-zones. */
+function zoneTierOf(b: Building): string | undefined {
+  if (b.tier && residentialDefinition(b.tier)) return b.tier
+  const byType = residentialDefinitionForType(b.type)
+  return byType && (b.plan !== undefined || b.residents !== undefined) ? byType.id : undefined
 }
 
 /**
  * A "regular fully upgraded residential zone": a residential zone with no
  * active plan, no pending upgrade, no damage and every evolution stage of its
- * tier complete. Approximation — the exact in-game definition is unsourced.
+ * definition complete. Approximation — the exact in-game definition is unsourced.
  */
 export function isEpicEligibleZone(b: Building): boolean {
   if (b.epic) return false
   if (b.status !== "active" || b.abandoned || b.plan || b.pendingLevel !== undefined || b.damage) return false
   if (b.residents === undefined) return false
-  const tier = zoneTierOf(b)
-  if (!tier) return false
-  return (b.evolutionStage ?? 0) >= residentialZoneDef(tier).stages.length
+  const defId = zoneTierOf(b)
+  if (!defId) return false
+  const stageCount = residentialDefinition(defId)!.stages.length
+  return (b.evolutionStage ?? 0) >= stageCount - 1
 }
 
 export interface EpicEligibleTarget {

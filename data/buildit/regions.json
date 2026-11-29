@@ -31,6 +31,358 @@
     "ALL_REGION_DEFS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.green_valley.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.green_valley.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.green_valley.order": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.green_valley.currency": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.green_valley.gate": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.green_valley.regionalGoods.recycled_fabric.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.green_valley.regionalGoods.recycled_fabric.currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.green_valley.regionalGoods.recycled_fabric.price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.cactus_canyon.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.cactus_canyon.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.cactus_canyon.order": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.cactus_canyon.currency": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.cactus_canyon.gate": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.cactus_canyon.regionalGoods.crude_oil.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.cactus_canyon.regionalGoods.crude_oil.currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.cactus_canyon.regionalGoods.crude_oil.price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.limestone_cliffs.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.limestone_cliffs.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.limestone_cliffs.order": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.limestone_cliffs.currency": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.limestone_cliffs.gate": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.limestone_cliffs.regionalGoods.silk.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.limestone_cliffs.regionalGoods.silk.currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.limestone_cliffs.regionalGoods.silk.price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.frosty_fjords.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.frosty_fjords.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.frosty_fjords.order": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.frosty_fjords.currency": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.frosty_fjords.gate": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.frosty_fjords.regionalGoods.fish.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.frosty_fjords.regionalGoods.fish.currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.frosty_fjords.regionalGoods.fish.price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.sunny_isles.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.sunny_isles.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.sunny_isles.order": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.sunny_isles.currency": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.sunny_isles.gate": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.sunny_isles.regionalGoods.coconut.id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.sunny_isles.regionalGoods.coconut.currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGIONS.sunny_isles.regionalGoods.coconut.price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RETIRED_REGIONS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RETIRED_REGION_MAP.forest": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RETIRED_REGION_MAP.desert": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RETIRED_REGION_MAP.industrial": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RETIRED_REGION_MAP.tundra": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RETIRED_REGION_MAP.island": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RETIRED_REGION_MAP.tech": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ALL_REGION_DEFS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ALL_REGION_DEFS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ALL_REGION_DEFS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ALL_REGION_DEFS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ALL_REGION_DEFS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ALL_REGION_DEFS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGION_PRESENTATION.green_valley": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGION_PRESENTATION.cactus_canyon": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGION_PRESENTATION.limestone_cliffs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGION_PRESENTATION.frosty_fjords": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OFFICIAL_REGION_PRESENTATION.sunny_isles": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[9]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[10]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[11]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[12]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[13]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[14]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[15]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[16]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[17]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[18]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[19]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[20]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[21]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[22]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[23]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[24]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[25]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[26]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[27]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[28]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "REGIONAL_STORE_ITEMS[29]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "officialRegions": [

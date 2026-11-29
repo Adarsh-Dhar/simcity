@@ -9,12 +9,12 @@ import {
   FACTORY_RECIPES,
   ITEM_IDS,
   ITEM_RECIPES,
+  LEVEL_XP_REQUIREMENTS,
   MATERIAL_IDS,
+  MAX_LEVEL,
   OBJECTIVE_TEMPLATES,
   PLOTS,
   PLOT_GRID,
-  RESIDENTIAL_TIERS,
-  RESIDENTIAL_TIER_ORDER,
   ROAD_TYPES,
   ROAD_TYPE_ORDER,
   SERVICE_NETWORKS,
@@ -22,8 +22,10 @@ import {
   SPECIALIZATIONS,
   STORAGE,
   XP_AWARDS,
+  xpNeededForLevel,
   COMPLAINT_TYPES,
 } from "./config"
+import { RESIDENTIAL_DEFINITIONS, RESIDENTIAL_DEFINITION_IDS } from "./residential.catalogue"
 import { createInitialCity } from "./engine"
 
 const sum = (o: Record<string, number | undefined>) => Object.values(o).reduce<number>((a, b) => a + (b ?? 0), 0)
@@ -71,29 +73,33 @@ describe("plots (Req 1.1, 1.8)", () => {
   })
 })
 
-describe("residential tiers (Req 2.11)", () => {
-  it("defines low/medium/high with valid stages and tier fields", () => {
-    for (const id of RESIDENTIAL_TIER_ORDER) {
-      const t = RESIDENTIAL_TIERS[id]
-      expect(t.stages.length).toBeGreaterThanOrEqual(1)
-      expect(t.stages.length).toBeLessThanOrEqual(10)
-      for (const s of t.stages) {
-        expect(s.durationSeconds).toBeGreaterThanOrEqual(1)
-        expect(s.durationSeconds).toBeLessThanOrEqual(604_800)
-        expect(Object.keys(s.materials).length).toBeGreaterThan(0)
-        for (const q of Object.values(s.materials)) {
-          expect(Number.isInteger(q)).toBe(true)
-          expect(q).toBeGreaterThanOrEqual(1)
+describe("residential definitions (Req 2.11)", () => {
+  it("defines per-type evolution ladders with valid stages", () => {
+    for (const id of RESIDENTIAL_DEFINITION_IDS) {
+      const d = RESIDENTIAL_DEFINITIONS[id]
+      expect(d.stages.length).toBeGreaterThanOrEqual(1)
+      expect(d.stages.length).toBeLessThanOrEqual(10)
+      expect(Number.isInteger(d.unlockLevel)).toBe(true)
+      expect(d.unlockLevel).toBeGreaterThanOrEqual(0)
+      expect(["low", "medium", "high"]).toContain(d.serviceDemand)
+      expect(d.taxPerResidentPerHour).toBeGreaterThan(0)
+      expect(d.taxMultiplier).toBeGreaterThan(0)
+      d.stages.forEach((s, i) => {
+        expect(s.stage).toBe(i)
+        expect(s.populationCapacity).toBeGreaterThan(0)
+        if (i > 0) {
+          expect(s.constructionSeconds).toBeGreaterThanOrEqual(1)
+          expect(Object.keys(s.materials).length).toBeGreaterThan(0)
+          for (const q of Object.values(s.materials)) {
+            expect(Number.isInteger(q)).toBe(true)
+            expect(q).toBeGreaterThanOrEqual(1)
+          }
         }
+      })
+      for (let i = 1; i < d.stages.length; i++) {
+        expect(d.stages[i].populationCapacity).toBeGreaterThanOrEqual(d.stages[i - 1].populationCapacity)
       }
-      expect(t.residentCapacity).toBeGreaterThan(0)
-      expect(t.taxPerResidentPerHour).toBeGreaterThan(0)
-      expect(t.taxMultiplier).toBeGreaterThan(0)
-      expect(Number.isInteger(t.unlockLevel)).toBe(true)
-      expect(t.unlockLevel).toBeGreaterThanOrEqual(1)
     }
-    expect(RESIDENTIAL_TIERS.low.unlockLevel).toBeLessThan(RESIDENTIAL_TIERS.medium.unlockLevel)
-    expect(RESIDENTIAL_TIERS.medium.unlockLevel).toBeLessThan(RESIDENTIAL_TIERS.high.unlockLevel)
   })
 })
 
@@ -147,8 +153,8 @@ describe("commercial item recipes (Req 4.1, 4.10)", () => {
 
   it("item recipe outputs cover every material used by building plan stages", () => {
     const outputs = new Set<string>(all.map(({ r }) => r.output))
-    for (const tier of Object.values(RESIDENTIAL_TIERS)) {
-      for (const s of tier.stages) {
+    for (const def of Object.values(RESIDENTIAL_DEFINITIONS)) {
+      for (const s of def.stages) {
         for (const m of Object.keys(s.materials)) expect(outputs.has(m), `missing recipe for ${m}`).toBe(true)
       }
     }
@@ -293,6 +299,16 @@ describe("unlock levels and XP (Req 14.4, 14.5, 14.11)", () => {
       expect(XP_AWARDS[k]).toBeGreaterThanOrEqual(0)
     }
     expect(CITY_CASH_REWARDS.levelUp).toBeGreaterThanOrEqual(0)
+  })
+
+  it("level XP requirements use the sourced table and practical cap", () => {
+    expect(MAX_LEVEL).toBe(99)
+    expect(LEVEL_XP_REQUIREMENTS).toHaveLength(100)
+    expect(xpNeededForLevel(1)).toBe(50)
+    expect(xpNeededForLevel(98)).toBe(812_720)
+    expect(xpNeededForLevel(99)).toBe(0)
+    expect(xpNeededForLevel(100)).toBe(0)
+    expect(xpNeededForLevel(0)).toBe(0)
   })
 
   it("has a daily objective for deliver, craft, trade and plot unlock", () => {

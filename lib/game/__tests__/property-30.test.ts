@@ -2,7 +2,8 @@
 // **Validates: Requirements 10.5, 10.6**
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { RESIDENTIAL_TIERS, ROAD_TYPES } from "../config"
+import { ROAD_TYPES } from "../config"
+import { residentialMaxPopulation } from "../residential.catalogue"
 import { evaluateNeeds, reconcileComplaints } from "../complaints"
 import type { Coverage } from "../coverage"
 import { defFor, footprintTiles } from "../engine"
@@ -27,7 +28,7 @@ function road(id: string, x: number, y: number): Building {
 function makeZone(): Building {
   return {
     id: "z",
-    type: RESIDENTIAL_TIERS.low.buildingId,
+    type: "residential_zone",
     x: 20,
     y: 20,
     rotation: 0,
@@ -37,8 +38,8 @@ function makeZone(): Building {
     buffer: 0,
     connected: true,
     jobs: [],
-    residents: RESIDENTIAL_TIERS.low.residentCapacity,
-    tier: "low",
+    residents: residentialMaxPopulation("residential_zone"),
+    tier: "residential_zone",
   }
 }
 

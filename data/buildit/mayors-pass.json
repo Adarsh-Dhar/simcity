@@ -21,6 +21,812 @@
     "PASS_WEEKLY_POINT_CAP": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[0].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[2].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[3].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[4].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[5].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[6].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[7].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[8].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[9].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[10].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[11].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[12].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[13].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[14].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[15].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[16].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[17].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[18].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[19].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[20].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[21].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[22].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[23].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[24].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[25].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[26].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[27].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[28].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[29].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[30].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[31].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[32].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[33].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[34].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[35].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[36].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[37].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[38].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[39].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[40].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[41].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[42].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[43].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[44].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[45].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[46].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.free[47].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[0].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[2].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[3].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[4].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[5].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[6].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[7].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[8].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[9].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[10].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[11].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[12].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[13].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[14].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[15].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[16].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[17].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[18].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[19].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[20].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[21].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[22].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[23].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[24].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[25].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[26].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[27].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[28].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[29].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[30].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[31].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[32].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[33].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[34].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[35].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[36].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[37].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[38].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[39].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[40].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[41].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[42].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[43].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[44].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[45].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[46].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium[47].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[0].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[2].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[3].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[4].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[5].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[6].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[7].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[8].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[9].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[10].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[11].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[12].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[13].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[14].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[15].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[16].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[17].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[18].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[19].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[20].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[21].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[22].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[23].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[24].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[25].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[26].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[27].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[28].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[29].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[30].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[31].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[32].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[33].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[34].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[35].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[36].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[37].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[38].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[39].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[40].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[41].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[42].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[43].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[44].specialItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[45].simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[46].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_REWARDS.premium_plus[47].cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[9]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[10]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[11]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[12]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[13]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[14]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[15]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[16]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[17]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[18]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[19]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[20]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[21]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[22]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[23]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[24]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[25]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[26]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[27]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[28]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[29]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[30]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[31]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[32]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[33]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[34]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[35]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[36]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[37]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[38]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[39]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[40]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[41]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[42]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[43]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[44]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[45]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[46]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS_THRESHOLDS[47]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PASS_TRACKS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PASS_TRACKS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PASS_TRACKS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SEASON_CALENDAR[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SEASON_CALENDAR[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SEASON_CALENDAR[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS.tiers": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Mayor's_Pass"
+    },
+    "MAYORS_PASS.price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAYORS_PASS.premiumPlusStorageBoost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "mayorsPass": {
@@ -218,7 +1024,9 @@
           "trade_voucher": 1
         }
       },
-      {},
+      {
+        "simoleons": 15000
+      },
       {
         "simoleons": 15500
       },
@@ -426,7 +1234,9 @@
           "trade_voucher": 2
         }
       },
-      {},
+      {
+        "simoleons": 30000
+      },
       {
         "simoleons": 31000
       },
@@ -634,7 +1444,9 @@
           "trade_voucher": 4
         }
       },
-      {},
+      {
+        "simoleons": 60000
+      },
       {
         "simoleons": 62000
       },
@@ -1280,9 +2092,15 @@
           "tier": 30,
           "threshold": 410380,
           "rewards": {
-            "free": {},
-            "premium": {},
-            "premium_plus": {}
+            "free": {
+              "simoleons": 15000
+            },
+            "premium": {
+              "simoleons": 30000
+            },
+            "premium_plus": {
+              "simoleons": 60000
+            }
           }
         },
         {
@@ -2193,9 +3011,15 @@
           "tier": 30,
           "threshold": 410380,
           "rewards": {
-            "free": {},
-            "premium": {},
-            "premium_plus": {}
+            "free": {
+              "simoleons": 15000
+            },
+            "premium": {
+              "simoleons": 30000
+            },
+            "premium_plus": {
+              "simoleons": 60000
+            }
           }
         },
         {
@@ -3106,9 +3930,15 @@
           "tier": 30,
           "threshold": 410380,
           "rewards": {
-            "free": {},
-            "premium": {},
-            "premium_plus": {}
+            "free": {
+              "simoleons": 15000
+            },
+            "premium": {
+              "simoleons": 30000
+            },
+            "premium_plus": {
+              "simoleons": 60000
+            }
           }
         },
         {

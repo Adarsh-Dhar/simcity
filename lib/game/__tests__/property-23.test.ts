@@ -2,7 +2,8 @@
 // **Validates: Requirements 8.2, 8.7**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { RESIDENTIAL_TIERS, type ComplaintType } from "../config"
+import type { ComplaintType } from "../config"
+import { residentialMaxPopulation } from "../residential.catalogue"
 import { settle } from "../engine"
 import { BASE_TIME, freshCity } from "../test-utils"
 import type { Building, CityState } from "../types"
@@ -27,12 +28,12 @@ function baseCity(): CityState {
   const hall: Building = { id: "p23-hall", type: "city_hall", x: 8, y: 8, ...common }
   const zone: Building = {
     id: ZONE_ID,
-    type: RESIDENTIAL_TIERS.low.buildingId,
+    type: "residential_zone",
     x: 12,
     y: 8,
     ...common,
-    residents: RESIDENTIAL_TIERS.low.residentCapacity,
-    tier: "low",
+    residents: residentialMaxPopulation("residential_zone"),
+    tier: "residential_zone",
   }
   // A road row under the hall so providers placed along it are connected.
   const roads: Building[] = Array.from({ length: 12 }, (_, i) => ({ id: `p23-road-${i}`, type: "street", x: i * 2, y: 12, ...common }))

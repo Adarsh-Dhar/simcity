@@ -15,6 +15,7 @@ import * as hotspotsCatalogue from "../lib/game/hotspots.catalogue"
 import * as airportCatalogue from "../lib/game/airport.catalogue"
 import * as epicCatalogue from "../lib/game/epicProjects.catalogue"
 import * as manorCatalogue from "../lib/game/maxisManor.catalogue"
+import * as residentialCatalogue from "../lib/game/residential.catalogue"
 import { DELIVERY } from "../lib/game/railDispatch"
 import { KNOWN_FALLBACKS } from "../components/building-models"
 import { hasProvenanceEvidence, isVerifiedProvenance, type GameDataProvenance } from "../lib/game/dataProvenance"
@@ -85,6 +86,45 @@ function checkProvenance(prov: unknown, where: string, problems: ValidationProbl
   if (p.confidence === "unverified" && p.sourceType !== "approximation") {
     problems.push(problem("placeholder-marked-verified", `${where}: unverified confidence with sourceType ${p.sourceType}`))
   }
+}
+
+/**
+ * A reward object is "empty" when every field is absent, zero, an empty
+ * string, or an empty object/array. Reward-bearing catalogue entries must
+ * never silently resolve to an empty reward.
+ */
+export function isEmptyReward(r: unknown): boolean {
+  if (r == null) return true
+  if (typeof r !== "object" || Array.isArray(r)) return false
+  return Object.values(r as Record<string, unknown>).every((v) => {
+    if (v == null || v === 0 || v === "") return true
+    if (Array.isArray(v)) return v.length === 0
+    if (typeof v === "object") return Object.keys(v as object).length === 0
+    return false
+  })
+}
+
+/**
+ * Provenance coverage for one generated snapshot: every `$provenance` key the
+ * generator emits is required on disk, and every generated record must itself
+ * satisfy the provenance rules. Removing a provenance record therefore fails
+ * validation with `missing-provenance` even before the snapshot-freshness
+ * check reports the file as out of sync.
+ */
+export function provenanceProblems(file: string, expected: unknown, disk: unknown): ValidationProblem[] {
+  const problems: ValidationProblem[] = []
+  const expectedProv = (expected as Record<string, unknown> | null | undefined)?.$provenance
+  if (!expectedProv || typeof expectedProv !== "object") return problems
+  for (const [key, p] of Object.entries(expectedProv as Record<string, GameDataProvenance>)) {
+    checkProvenance(p, `${file}#${key}`, problems)
+  }
+  const diskProv = (disk as Record<string, unknown> | null | undefined)?.$provenance
+  for (const key of Object.keys(expectedProv)) {
+    if (!diskProv || typeof diskProv !== "object" || !(key in (diskProv as Record<string, unknown>))) {
+      problems.push(problem("missing-provenance", `${file}: $provenance.${key} is missing`, file))
+    }
+  }
+  return problems
 }
 
 export function validateBuilditData(root: string = process.cwd()): ValidationProblem[] {
@@ -172,6 +212,7 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
   for (const [track, tiers] of Object.entries(config.MAYORS_PASS_REWARDS)) {
     tiers.forEach((reward, i) => {
       const where = `MAYORS_PASS_REWARDS.${track}[${i + 1}]`
+      if (isEmptyReward(reward)) problems.push(problem("empty-reward", `${where}: empty reward`))
       checkRewardMap(where, reward.materials as Record<string, number> | undefined, MATERIAL_IDS)
       checkRewardMap(where, reward.specialItems as Record<string, number> | undefined, SPECIAL_ITEM_IDS)
       if (reward.seasonalBuilding && !BUILDING_IDS.has(reward.seasonalBuilding)) {
@@ -186,8 +227,9 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
     problems.push(problem("reward-reference", `MAYORS_PASS_THRESHOLDS (${config.MAYORS_PASS_THRESHOLDS.length}) != MAYORS_PASS.tiers (${config.MAYORS_PASS.tiers})`))
   }
 
-  // Festival reward tiers only grant simoleons/cityCash.
+  // Festival reward tiers only grant simoleons/cityCash and must be non-empty.
   for (const t of festivalCatalogue.FESTIVAL_REWARD_TIERS) {
+    if (isEmptyReward(t.reward)) problems.push(problem("empty-reward", `FESTIVAL_REWARD_TIERS tier ${t.tier}: empty reward`))
     for (const [k, v] of Object.entries(t.reward)) {
       if (k !== "simoleons" && k !== "cityCash") problems.push(problem("reward-reference", `FESTIVAL_REWARD_TIERS tier ${t.tier}: unknown reward key ${k}`))
       if (typeof v !== "number" || v < 0) problems.push(problem("reward-reference", `FESTIVAL_REWARD_TIERS tier ${t.tier}: invalid ${k}`))
@@ -208,8 +250,9 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
     }
   }
 
-  // VIP rewards: only simoleons/cityCash.
+  // VIP rewards: only simoleons/cityCash, and must be non-empty.
   for (const t of vipCatalogue.VIP_MONTHLY_TIERS) {
+    if (isEmptyReward(t.reward)) problems.push(problem("empty-reward", `VIP tier ${t.threshold}: empty reward`))
     for (const [k, v] of Object.entries(t.reward)) {
       if (k !== "simoleons" && k !== "cityCash") problems.push(problem("reward-reference", `VIP tier ${t.threshold}: unknown reward key ${k}`))
       if (typeof v !== "number" || v < 0) problems.push(problem("reward-reference", `VIP tier ${t.threshold}: invalid ${k}`))
@@ -249,6 +292,10 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
     if (!(d.durationSeconds > 0)) problems.push(problem("reward-reference", `AIRLINE_DESTINATIONS.${d.id}: invalid durationSeconds`))
     if (!validRewardResource(d.reward.resource)) problems.push(problem("reward-reference", `AIRLINE_DESTINATIONS.${d.id}: reward resource ${d.reward.resource} unknown`))
     if (!isPosInt(d.reward.amount)) problems.push(problem("reward-reference", `AIRLINE_DESTINATIONS.${d.id}: invalid reward amount`))
+    if (isEmptyReward(d.reward)) problems.push(problem("empty-reward", `AIRLINE_DESTINATIONS.${d.id}: empty reward`))
+  }
+  for (const [i, t] of massTransitCatalogue.TRAIN_PASS_TIERS.entries()) {
+    if (isEmptyReward(t.reward)) problems.push(problem("empty-reward", `TRAIN_PASS_TIERS[${i}]: empty reward`))
   }
 
   // Train cars.
@@ -293,8 +340,91 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
     }
     checkRewardMap(`DISASTER_CATALOGUE.${d.id}.requiredItems`, d.requiredItems as Record<string, number>, SPECIAL_ITEM_IDS)
     checkRewardMap(`DISASTER_CATALOGUE.${d.id}.rewards.items`, d.rewards.items as Record<string, number>, SPECIAL_ITEM_IDS)
+    if (isEmptyReward(d.rewards)) problems.push(problem("empty-reward", `DISASTER_CATALOGUE.${d.id}: empty rewards`))
+    if (isEmptyReward(d.recoveryReward)) problems.push(problem("empty-reward", `DISASTER_CATALOGUE.${d.id}: empty recoveryReward`))
     if (!(d.rewards.vuPoints >= 0)) problems.push(problem("reward-reference", `DISASTER_CATALOGUE.${d.id}: invalid vuPoints`))
     if (!(d.cooldownMs >= 0)) problems.push(problem("reward-reference", `DISASTER_CATALOGUE.${d.id}: invalid cooldownMs`))
+  }
+
+  // ---------- residential catalogue ----------
+
+  for (const [defId, zoneDef] of Object.entries(residentialCatalogue.RESIDENTIAL_DEFINITIONS)) {
+    if (!zoneDef.name) problems.push(problem("missing-catalogue-entry", `RESIDENTIAL_DEFINITIONS.${defId}: empty name`))
+    if (!["low", "medium", "high"].includes(zoneDef.serviceDemand)) {
+      problems.push(problem("invalid-unlock-level", `RESIDENTIAL_DEFINITIONS.${defId}: invalid serviceDemand`))
+    }
+    const placeable = BUILDING_IDS.has(defId)
+    if (placeable) {
+      const bdef = config.BUILDING_BY_ID.get(defId)
+      if (bdef?.category !== "housing") problems.push(problem("missing-catalogue-entry", `RESIDENTIAL_DEFINITIONS.${defId}: building ${defId} is not category housing`))
+    }
+    if (zoneDef.stages.length === 0) {
+      problems.push(problem("missing-catalogue-entry", `RESIDENTIAL_DEFINITIONS.${defId}: no evolution stages`))
+      continue
+    }
+    let maxCapacity = 0
+    zoneDef.stages.forEach((s, i) => {
+      const p = `RESIDENTIAL_DEFINITIONS.${defId}.stages[${i}]`
+      if (s.stage !== i) problems.push(problem("missing-catalogue-entry", `${p}: stage index ${s.stage} != ${i}`))
+      for (const id of Object.keys(s.materials)) {
+        if (!MATERIAL_IDS.has(id) && !ITEM_IDS.has(id)) problems.push(problem("recipe", `${p}: material ${id} is not a material/item id`))
+      }
+      if (!(s.populationCapacity > 0)) problems.push(problem("missing-attribute", `${p}: invalid populationCapacity`))
+      maxCapacity = Math.max(maxCapacity, s.populationCapacity)
+      if (i > 0 && !(s.constructionSeconds > 0)) problems.push(problem("missing-attribute", `${p}: invalid constructionSeconds`))
+      // Catalogue-only definitions (airport/regional gated types) may carry
+      // unlockLevel 0 meaning "gated by something other than city level".
+      if (placeable ? !isPosInt(s.unlockLevel) : s.unlockLevel < 0) {
+        problems.push(problem("invalid-unlock-level", `${p}: invalid unlockLevel`))
+      }
+    })
+    // Population must be non-decreasing across the evolution ladder.
+    for (let i = 1; i < zoneDef.stages.length; i++) {
+      if (zoneDef.stages[i].populationCapacity < zoneDef.stages[i - 1].populationCapacity) {
+        problems.push(problem("missing-attribute", `RESIDENTIAL_DEFINITIONS.${defId}.stages[${i}]: populationCapacity decreases`))
+      }
+    }
+    void maxCapacity
+  }
+
+  // ---------- building references for late-game catalogues ----------
+
+  // The Airport is defined by its own catalogue (airport.catalogue.ts), not
+  // BUILDINGS; only its identifier must be present and non-empty.
+  if (!airportCatalogue.AIRPORT_BUILDING_ID) {
+    problems.push(problem("missing-catalogue-entry", "AIRPORT_BUILDING_ID is empty"))
+  }
+  for (const [name, id] of [
+    ["MAXIS_MANOR_BUILDING_ID", manorCatalogue.MAXIS_MANOR_BUILDING_ID],
+    ["MAXIS_MANOR_REQUIRED_BUILDING", manorCatalogue.MAXIS_MANOR_REQUIRED_BUILDING],
+  ] as const) {
+    if (!BUILDING_IDS.has(id)) problems.push(problem("missing-catalogue-entry", `${name}: ${id} is not a building`))
+  }
+  if (manorCatalogue.MAXIS_MANOR_SIMCASH_COSTS.length === 0) {
+    problems.push(problem("missing-catalogue-entry", "MAXIS_MANOR_SIMCASH_COSTS: empty cost table"))
+  }
+  for (const typeId of [
+    omegaCatalogue.OMEGA_LAB_TYPE,
+    omegaCatalogue.OMEGA_RESEARCH_CENTER_TYPE,
+    omegaCatalogue.NEO_MALL_TYPE,
+    omegaCatalogue.NEO_BANK_TYPE,
+    omegaCatalogue.NEO_STORAGE_TYPE,
+  ]) {
+    if (!BUILDING_IDS.has(typeId)) problems.push(problem("missing-catalogue-entry", `OMEGA building type ${typeId} is not a building`))
+  }
+  for (const [id, steps] of Object.entries(festivalCatalogue.FESTIVAL_UPGRADES)) {
+    if (!steps.length) problems.push(problem("missing-catalogue-entry", `FESTIVAL_UPGRADES.${id}: empty upgrade steps`))
+    for (const step of steps) {
+      for (const [mat, qty] of Object.entries(step.materials)) {
+        // Festival upgrade costs use Cost, which allows raw resources as well
+        // as storable materials/items.
+        if (!RESOURCE_IDS.has(mat) && !MATERIAL_IDS.has(mat) && !ITEM_IDS.has(mat)) {
+          problems.push(problem("recipe", `FESTIVAL_UPGRADES.${id}: material ${mat} is not a resource/material/item id`))
+        }
+        if (!isPosInt(qty)) problems.push(problem("recipe", `FESTIVAL_UPGRADES.${id}: ${mat} qty ${qty} invalid`))
+      }
+      if (!(step.tokens > 0)) problems.push(problem("missing-attribute", `FESTIVAL_UPGRADES.${id}: invalid token cost`))
+    }
   }
 
   // ---------- region references ----------
@@ -364,13 +494,9 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
     if (JSON.stringify(disk) !== JSON.stringify(f.data)) {
       problems.push(problem("data-file", `${f.file}: out of sync with code catalogues; regenerate`))
     }
-    // Provenance rules on every $provenance entry.
-    const prov = (disk as Record<string, unknown>).$provenance
-    if (prov && typeof prov === "object") {
-      for (const [key, p] of Object.entries(prov as Record<string, GameDataProvenance>)) {
-        checkProvenance(p, `${f.file}#${key}`, problems)
-      }
-    }
+    // Provenance coverage: every emitted key must exist on disk and every
+    // generated record must satisfy the provenance rules.
+    problems.push(...provenanceProblems(f.file, f.data, disk))
   }
 
   return problems

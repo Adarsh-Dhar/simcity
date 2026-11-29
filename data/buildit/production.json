@@ -27,6 +27,4210 @@
     "STORAGE_EXPANSION": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "RESOURCES[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESOURCES[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESOURCES[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESOURCES[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESOURCES[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESOURCES[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESOURCES[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[9]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[10]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[11]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[12]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[13]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[14]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[15]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[16]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MATERIAL_IDS[17]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[9]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[10]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[11]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[12]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[13]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[14]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[15]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[16]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[17]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[18]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[19]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[20]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[21]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[22]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[23]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[24]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[25]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[26]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[27]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[28]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[29]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[30]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[31]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[32]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[33]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[34]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[35]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[36]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[37]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[38]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[39]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[40]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[41]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[42]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[43]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_IDS[44]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.metal_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.wood_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.plastic_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.seed_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.mineral_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.chemical_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.clay_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sand_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.cotton_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.copper_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.rubber_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.grain_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.sugar_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.salt_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.resin_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.silica_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.fiber_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.upgrades[1].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.upgrades[1].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.upgrades[1].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.upgrades[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.upgrades[2].level": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.upgrades[2].timeReduction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.upgrades[2].extraSlots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FACTORY_RECIPES.dye_factory.upgrades[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[2].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[2].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[3].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[3].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[3].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[3].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[3].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[3].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[4].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[4].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[4].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[4].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[4].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[4].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.hardware_store.recipes[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.farmers_market.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fashion_store.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bakery.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.electronics_store.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[2].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[2].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.furniture_store.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pottery_studio.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.glassworks.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.textile_shop.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.wire_shop.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tire_shop.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tailor.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pasta_house.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.garden_center.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.candy_shop.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.soap_shop.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.deli.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.sports_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.appliance_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.lighting_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.pharmacy.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.bookshop.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.paint_shop.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.toy_store.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.jewelry_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tool_depot.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.planks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.bricks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.cement": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.glass": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.tools": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.vegetables": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.flour_bag": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.cap": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.shoes": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.bread": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.circuit": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.phone": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.chair": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.sofa": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.furniture_set": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.pottery": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.ceramic_tiles": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.bottles": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.lenses": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.fabric": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.rope": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.shirt": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.jacket": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.copper_wire": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.cable": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.tires": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.candy": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.jam": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.soup": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.pasta": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.paint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.varnish": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.soap": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.toy_blocks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.toy_car": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.ball": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.toaster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.lamp": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.necklace": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.paper": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.book": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.medicine": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.fertilizer": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.flower_pot": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_SALE_PRICES.drill": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MARKET_REFERENCE_PRICES.timber": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MARKET_REFERENCE_PRICES.stone": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MARKET_REFERENCE_PRICES.planks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MARKET_REFERENCE_PRICES.bricks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MARKET_REFERENCE_PRICES.food": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MARKET_REFERENCE_PRICES.metal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MARKET_REFERENCE_PRICES.goods": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.metal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.wood": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.plastic": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.seeds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.minerals": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.chemicals": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.clay": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.sand": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.cotton": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.copper": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.rubber": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.grain": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.sugar": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.salt": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.resin": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.silica": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.fiber": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.dye": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.planks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.bricks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.cement": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.glass": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.tools": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.vegetables": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.flour_bag": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.cap": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.shoes": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.bread": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.circuit": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.phone": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.chair": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.sofa": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.furniture_set": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.pottery": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.ceramic_tiles": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.bottles": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.lenses": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.fabric": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.rope": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.shirt": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.jacket": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.copper_wire": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.cable": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.tires": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.candy": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.jam": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.soup": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.pasta": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.paint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.varnish": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.soap": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.toy_blocks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.toy_car": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.ball": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.toaster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.lamp": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.necklace": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.paper": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.book": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.medicine": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.fertilizer": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.flower_pot": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRADE_REFERENCE_PRICES.drill": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STORAGE.startingCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STORAGE.startingMaterials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STORAGE.warehouseCapacityByLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STORAGE_EXPANSION.amountPerUse": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "STORAGE_EXPANSION.maxUses": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "resources": [

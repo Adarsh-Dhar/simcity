@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { ABANDONMENT, COMPLAINT_SETTINGS, HOUR_MS, RESIDENTIAL_TIERS } from "./config"
+import { ABANDONMENT, COMPLAINT_SETTINGS, HOUR_MS } from "./config"
+import { residentialMaxPopulation } from "./residential.catalogue"
 import { settle } from "./engine"
 import { BASE_TIME, freshCity } from "./test-utils"
 import type { Building, CityState } from "./types"
@@ -9,7 +10,7 @@ function cityWithZone(): { city: CityState; zoneId: string } {
   const hall: Building = { id: "cmp-hall", type: "city_hall", x: 8, y: 8, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] }
   const zone: Building = {
     id: "cmp-zone",
-    type: RESIDENTIAL_TIERS.low.buildingId,
+    type: "residential_zone",
     x: 12,
     y: 8,
     rotation: 0,
@@ -19,8 +20,8 @@ function cityWithZone(): { city: CityState; zoneId: string } {
     buffer: 0,
     connected: true,
     jobs: [],
-    residents: RESIDENTIAL_TIERS.low.residentCapacity,
-    tier: "low",
+    residents: residentialMaxPopulation("residential_zone"),
+    tier: "residential_zone",
   }
   return { city: { ...base, buildings: [...base.buildings, hall, zone] }, zoneId: zone.id }
 }

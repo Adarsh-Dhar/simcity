@@ -15,6 +15,282 @@
     "FESTIVAL_SEASONAL_BUILDINGS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS[0].reward.simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS[0].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS[1].reward.simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS[1].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS[2].reward.cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS[2].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS[3].reward.cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_REWARD_TIERS[3].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_UPGRADES.serenity_shore[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_UPGRADES.serenity_shore[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_UPGRADES.small_canal[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_UPGRADES.small_canal[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_BASE_APPEARANCE.serenity_shore": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_BASE_APPEARANCE.small_canal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].category": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].width": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].height": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].buildSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[0].seasonal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].category": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].width": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].height": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].buildSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[1].seasonal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].category": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].width": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].height": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].buildSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[2].seasonal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].category": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].width": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].height": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].buildSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[3].seasonal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].category": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].width": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].height": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].buildSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASONAL_BUILDINGS[4].seasonal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_RENAMED_BUILDINGS[0].oldId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_RENAMED_BUILDINGS[0].oldName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_RENAMED_BUILDINGS[0].newId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_RENAMED_BUILDINGS[0].newName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_RENAMED_BUILDINGS[1].oldId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_RENAMED_BUILDINGS[1].oldName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_RENAMED_BUILDINGS[1].newId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_RENAMED_BUILDINGS[1].newName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASON.startUtc": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "FESTIVAL_SEASON.endUtc": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "festivalSeason": {

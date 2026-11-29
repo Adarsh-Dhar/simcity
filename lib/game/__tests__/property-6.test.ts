@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { HOUR_MS, RESIDENTIAL_TIERS, RESIDENTIAL_TIER_ORDER } from "../config"
+import { HOUR_MS } from "../config"
+import { residentialDefinition, residentialMaxPopulation } from "../residential.catalogue"
 import { createInitialCity, settle } from "../engine"
 import type { Building, CityState } from "../types"
 
@@ -9,12 +10,12 @@ import type { Building, CityState } from "../types"
 
 const T0 = Date.UTC(2026, 0, 1)
 
-function cityWithZone(tier: (typeof RESIDENTIAL_TIER_ORDER)[number], residents: number, abandoned: boolean, at: number): CityState {
+function cityWithZone(tier: string, residents: number, abandoned: boolean, at: number): CityState {
   // Left unconnected so legacy housing income from `simulate` stays out of the
   // accrual; residential zone tax does not depend on connectivity.
   const zone: Building = {
     id: "zone-1",
-    type: RESIDENTIAL_TIERS[tier].buildingId,
+    type: "residential_zone",
     x: 0,
     y: 0,
     rotation: 0,
@@ -25,13 +26,13 @@ function cityWithZone(tier: (typeof RESIDENTIAL_TIER_ORDER)[number], residents: 
     connected: false,
     jobs: [],
     residents,
-    tier,
+    tier: "residential_zone",
     ...(abandoned ? { abandoned: true } : {}),
   }
   return { ...createInitialCity("p6", at), buildings: [zone], pendingTaxes: 0, taxCarry: 0, lastSettledAt: at }
 }
 
-const tierArb = fc.constantFrom(...RESIDENTIAL_TIER_ORDER)
+const tierArb = fc.constant("residential_zone")
 const residentsArb = fc.integer({ min: 0, max: 60 })
 // Windows stay below the 24h settle/pending caps so neither clamps the result.
 const windowMsArb = fc.integer({ min: 1, max: 10 * HOUR_MS })
@@ -44,7 +45,7 @@ describe("Property 6: residential tax accrual", () => {
       fc.property(tierArb, residentsArb, windowMsArb, (tier, residents, windowMs) => {
         const city = cityWithZone(tier, residents, false, T0)
         const { state } = settle(city, T0 + windowMs)
-        const def = RESIDENTIAL_TIERS[tier]
+        const def = residentialDefinition("residential_zone")!
         const expected = Math.floor(def.taxPerResidentPerHour * residents * def.taxMultiplier * (windowMs / HOUR_MS))
         expect(state.pendingTaxes).toBe(expected)
       }),
@@ -78,7 +79,7 @@ describe("Property 6: residential tax accrual", () => {
   })
 
   it("example: 8 low-tier residents for 2 hours yield 16 Simoleons", () => {
-    const { state } = settle(cityWithZone("low", 8, false, T0), T0 + 2 * HOUR_MS)
-    expect(state.pendingTaxes).toBe(Math.floor(RESIDENTIAL_TIERS.low.taxPerResidentPerHour * 8 * RESIDENTIAL_TIERS.low.taxMultiplier * 2))
+    const { state } = settle(cityWithZone("residential_zone", 8, false, T0), T0 + 2 * HOUR_MS)
+    expect(state.pendingTaxes).toBe(Math.floor(residentialDefinition("residential_zone")!.taxPerResidentPerHour * 8 * residentialDefinition("residential_zone")!.taxMultiplier * 2))
   })
 })

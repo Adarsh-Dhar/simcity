@@ -3,6 +3,58 @@
     "PORT": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "PORT.minCrates": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.maxCrates": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.shipDurationMs": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock"
+    },
+    "PORT.baseMaxQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.levelsPerQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.maxQtyCap": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.rewardMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.bonusFraction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.goldenKeyBonus": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.arrivalWaitMs": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock"
+    },
+    "PORT.skipBaseCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "PORT.skipCostPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "port": {

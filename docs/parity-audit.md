@@ -340,7 +340,7 @@ These rows have no area letter in `docs/parity-sources.md` or use area N (visual
 - `TRAFFIC.assignmentChunks`
 - `BUILD_MARGIN`, `PEOPLE_PER_HOUSEHOLD`, `DAY_MS`, `HOUR_MS`, `OFFLINE_LIMIT_SECONDS`, `PLOT_SIZE`, `UTILITY_ABANDONMENT_DELAY_SECONDS`, `BULLDOZE_REFUND_FRACTION`, `EVENT_EPOCH_MS`, `CITY_SCHEMA_VERSION`, `MAX_RECIPE_CHAIN` (engine and unit constants of `config.ts`)
 - Base building catalogue: 798 unsourced per-building attribute rows (193 buildings; cost, build time, footprint, unlock level, capacity), listed one per building and attribute in `docs/parity-sources.md` "Base building catalogue"
-- Residential upgrade requirement, service coverage rule, specialization bonus and the level progression table (Requirements 17.4, 17.5)
+- Residential upgrade requirement, service coverage rule, specialization bonus and XP award amounts (Requirements 17.4, 17.5)
 - Area N: `REFERENCE_ANGLES[top-down].thresholdPercent`, `REFERENCE_ANGLES[isometric].thresholdPercent`, `REFERENCE_ANGLES[street-level].thresholdPercent`, `REFERENCE_ANGLES[skyline].thresholdPercent`, `PERFORMANCE_BUDGET`
 
 ## Omitted systems (Requirement 18)
@@ -384,7 +384,7 @@ Each subsection covers one Omitted_System. This section is the audit as of 2026-
 
 ## Base catalogue diff (Requirement 17, Requirement 14.5)
 
-One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 194 buildings, 3 `changed`, 0 `matched`, 191 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (800 in total: 194 footprint, 191 each for cost and unlock level, 193 for build time, and 31 capacity); the existing catalogue value is kept for each.
+One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 200 buildings, 3 `changed`, 6 `matched`, 191 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (817 in total: 197 cost, 199 build time, 194 footprint, 196 unlock level, and 31 capacity); the existing catalogue value is kept for each.
 
 | Building | Category | Status | Sourced attributes | Changed fields |
 | --- | --- | --- | --- | --- |
@@ -393,6 +393,12 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `roundabout` | road | not_sourced | 0/4 | none |
 | `avenue` | road | not_sourced | 0/4 | none |
 | `highway` | road | not_sourced | 0/4 | none |
+| `residential_zone` | housing | matched | 2/4 | footprint (2x2) and unlockLevel (level 1) sourced; cost and buildTime unsourced |
+| `old_town_house` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
+| `latin_america_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
+| `kyoto_house` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
+| `florentine_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
+| `art_nouveau_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
 | `cottage` | housing | not_sourced | 0/5 | none |
 | `small_house` | housing | not_sourced | 0/5 | none |
 | `townhouse` | housing | not_sourced | 0/5 | none |
@@ -588,7 +594,7 @@ Other entries of the base catalogue (not buildings in `BUILDINGS`):
 | Entry group | Status | Differing fields or reason |
 | --- | --- | --- |
 | Specializations (parks, education, entertainment, gambling, landmarks, transportation) | not_sourced | unlock population, bonus type, bonus value, radius (unsourced) |
-| Level progression table | not_sourced | XP requirement per level (formula stand-in, unsourced) |
+| Level progression table | sourced | XP requirement per level uses the published table; `MAX_LEVEL` is the practical maximum 99 |
 | Airport and cargo planes, city destinations, Epic Projects, Maxis Manor | missing | Excluded or deferred from the base catalogue; see the Omitted systems section (Requirement 17.2, 18). |
 
 ## Parity status table
@@ -599,11 +605,11 @@ This table replaces the 12-item acceptance checklist. It is the status of the 21
 - Retrieval date: 2026-11-28
 - Sourced before: 37
 - Unsourced before: 222
-- Sourced after: 82
-- Unsourced after: 1028
+- Sourced after: 148
+- Unsourced after: 1046
 - Drone_Dispatcher call sites: 1 (outside tests: `lib/game/serviceEvents.ts:109`, called from `settleServiceEvents`, which `lib/game/engine.ts:1772` calls from `settle()`)
 
-Counting method for the sourced and unsourced counts (recounted 2026-11-29 under the canonical rule; `lib/game/parity-counts.test.ts` regenerates them): rows of `docs/parity-sources.md` whose cell under the table's `Status` column is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began) recounted under the same rule: 37 sourced and 222 unsourced (the earlier figure of 199 used a literal third-column count that missed rows in tables whose `Status` column is not third). "After" is the ledger now: 74 sourced and 1,023 unsourced. Of the "after" rows, 803 are the per-building base catalogue rows (5 sourced, 798 unsourced); without them the count is 69 sourced and 225 unsourced.
+Counting method for the sourced and unsourced counts (recounted 2026-11-29 under the canonical rule; `lib/game/parity-counts.test.ts` regenerates them): rows of `docs/parity-sources.md` whose cell under the table's `Status` column is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began) recounted under the same rule: 37 sourced and 222 unsourced (the earlier figure of 199 used a literal third-column count that missed rows in tables whose `Status` column is not third). "After" is the ledger now: 148 sourced and 1,046 unsourced. Of the "after" rows, 831 are the per-building base catalogue rows (14 sourced, 817 unsourced); without them the count is 134 sourced and 229 unsourced.
 
 Test names below are test files under `lib/game/` unless a path is given. Run with `pnpm vitest run <file>`. Tests named `*.db.test.ts` and Playwright specs need the test database (`DATABASE_URL` / the e2e database) and are skipped without it.
 

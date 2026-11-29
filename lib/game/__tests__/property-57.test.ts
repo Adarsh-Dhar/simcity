@@ -19,6 +19,7 @@ const CHAIN_ADDED = [
   "manualProductionMigratedAt",
   "omegaResearchMigratedAt",
   "timeOfDayMigratedAt",
+  "residentialZonesMigratedAt",
 ] as const
 const withoutChain = (c: CityState): Record<string, unknown> => {
   const copy: Record<string, unknown> = { ...c }

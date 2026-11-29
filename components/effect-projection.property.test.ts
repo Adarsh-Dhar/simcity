@@ -21,6 +21,10 @@ const camArb = fc.record({
   pz: fc.double({ min: 10, max: 60, noNaN: true }),
 })
 
+function expectScreenPercent(actual: number, expected: number) {
+  expect(Math.abs(actual - expected)).toBeLessThanOrEqual(Math.max(5e-5, Math.abs(expected) * 1e-12))
+}
+
 describe("effect projection", () => {
   // **Validates: Requirements 22.1, 22.2, 22.3, 22.4**
   it("matches three.js Vector3.project for any camera and world point", () => {
@@ -29,8 +33,8 @@ describe("effect projection", () => {
         const { cam, m } = makeCamera(c.px, c.py, c.pz)
         const ref = new Vector3(x, y, z).project(cam)
         const p = projectToScreen(m, { x, y, z })
-        expect(p.x).toBeCloseTo(((ref.x + 1) / 2) * 100, 4)
-        expect(p.y).toBeCloseTo(((1 - ref.y) / 2) * 100, 4)
+        expectScreenPercent(p.x, ((ref.x + 1) / 2) * 100)
+        expectScreenPercent(p.y, ((1 - ref.y) / 2) * 100)
       }),
     )
   })

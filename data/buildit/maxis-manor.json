@@ -27,6 +27,22 @@
     "MAXIS_MANOR_FOOTPRINT": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "MAXIS_MANOR_SIMCASH_COSTS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_SIMCASH_COSTS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_SIMCASH_COSTS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "MAXIS_MANOR_SIMCASH_COSTS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "buildingId": "maxis_manor",

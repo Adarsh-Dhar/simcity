@@ -2,7 +2,8 @@
 // **Validates: Requirements 9.6**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { ABANDONMENT, RESIDENTIAL_TIERS } from "../config"
+import { ABANDONMENT } from "../config"
+import { residentialMaxPopulation } from "../residential.catalogue"
 import { capOfflineComplaintAge } from "../complaints"
 import { settle } from "../engine"
 import { BASE_TIME, freshCity } from "../test-utils"
@@ -19,12 +20,12 @@ function cityWithComplaint(createdAt: number): CityState {
   const hall: Building = { id: "p27-hall", type: "city_hall", x: 8, y: 8, ...common }
   const zone: Building = {
     id: ZONE_ID,
-    type: RESIDENTIAL_TIERS.low.buildingId,
+    type: "residential_zone",
     x: 12,
     y: 8,
     ...common,
-    residents: RESIDENTIAL_TIERS.low.residentCapacity,
-    tier: "low",
+    residents: residentialMaxPopulation("residential_zone"),
+    tier: "residential_zone",
     // No providers exist, so this unmet-need complaint persists through settlement.
     complaints: [{ id: "p27-c", type: "no_sewage", buildingId: ZONE_ID, createdAt }],
   }

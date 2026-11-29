@@ -5,6 +5,7 @@
  * Pure and three.js-free so it can be tested; the scene renders the returned parts.
  */
 import { HOUSING_UPGRADES, type BuildingDef } from "./config"
+import { residentialDefinition } from "./residential.catalogue"
 import type { Building } from "./types"
 import { variantForBuilding } from "./visuals"
 
@@ -124,10 +125,13 @@ export function generateProceduralModel(
 export function modelForBuilding(def: BuildingDef, b: Pick<Building, "id" | "type" | "tier" | "level" | "evolutionStage">): ModelPart[] {
   if (def.category !== "housing") return generateProceduralModel(def, { level: b.level, seed: b.id })
   const v = variantForBuilding(b)
-  // Residential zones track completed plan stages directly; legacy houses map
-  // their upgrade level onto the same 0..EVOLUTION_STAGE_COUNT-1 range.
+  // Residential zones track completed Evolution_Stages directly (0-based,
+  // clamped to the definition's ladder); legacy houses map their upgrade
+  // level onto the same 0..EVOLUTION_STAGE_COUNT-1 range.
+  const zoneStageCount = b.tier !== undefined ? (residentialDefinition(b.tier)?.stages.length ?? 0) : 0
+  const stageCap = zoneStageCount > 0 ? zoneStageCount : EVOLUTION_STAGE_COUNT
   const stage = Math.min(
-    EVOLUTION_STAGE_COUNT - 1,
+    stageCap - 1,
     b.evolutionStage !== undefined ? Math.max(0, b.evolutionStage) : evolutionStage(b.level),
   )
   const base = generateProceduralModel(def, { level: b.level, seed: def.id, wall: v?.color, roof: v?.roofColor })

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
 import { MATERIAL_IDS } from "../config"
-import { deliverMaterial, placeBuilding, settle } from "../engine"
+import { deliverMaterial, placeBuilding, requestResidentialUpgrade, settle } from "../engine"
 import type { CityState, StorableId } from "../types"
 import { BASE_TIME, freshCity } from "../test-utils"
 
@@ -19,15 +19,19 @@ function mustPlace(city: CityState, type: string, x: number, y: number, now: num
   return res.state
 }
 
-/** City Hall, a connected road along row 14 and a Low-density zone below it. */
+/** City Hall, a connected road along row 14 and a Residential Zone below it with an upgrade plan. */
 const BASE: CityState = (() => {
   let city = mustPlace(freshCity("p4", BASE_TIME), "city_hall", 18, 10, BASE_TIME)
   for (let x = 8; x <= 30; x += 2) city = mustPlace(city, "dirt_road", x, 14, BASE_TIME)
-  city = mustPlace(city, "cottage", 8, 16, BASE_TIME)
+  city = mustPlace(city, "residential_zone", 8, 16, BASE_TIME)
+  const zone = city.buildings.find((b) => b.type === "residential_zone")!
+  const up = requestResidentialUpgrade(city, zone.id, BASE_TIME)
+  if (!up.ok) throw new Error(`upgrade request failed: ${JSON.stringify(up)}`)
+  city = up.state
   return settle(city, BASE_TIME + 1000).state
 })()
 
-const ZONE_ID = BASE.buildings.find((b) => b.type === "cottage")!.id
+const ZONE_ID = BASE.buildings.find((b) => b.type === "residential_zone")!.id
 const NOW = BASE_TIME + 2000
 
 type Needed = [StorableId, number]

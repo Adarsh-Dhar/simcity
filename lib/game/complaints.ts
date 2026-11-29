@@ -3,7 +3,8 @@
 // Pure helpers used by `settle`: evaluate a zone's unmet needs, diff them
 // against its active Complaints, and flip it to / from the abandoned state.
 
-import { ABANDONMENT, COMPLAINT_SETTINGS, COMPLAINT_TYPES, RESIDENTIAL_TIERS, type ComplaintType } from "./config"
+import { ABANDONMENT, COMPLAINT_SETTINGS, COMPLAINT_TYPES, type ComplaintType } from "./config"
+import { residentialDefinition, residentialStageCapacity } from "./residential.catalogue"
 import type { Coverage } from "./coverage"
 import { defFor, footprintTiles } from "./engine"
 import type { Building, Complaint, TrafficState } from "./types"
@@ -85,9 +86,14 @@ export function reconcileComplaints(zone: Building, needs: readonly ComplaintTyp
   }
   let next: Building = { ...zone, complaints: kept }
   if (next.abandoned && kept.length === 0) {
-    const tier = next.tier
+    const defId = next.tier
     const { abandoned: _a, ...rest } = next
-    next = { ...rest, residents: tier ? RESIDENTIAL_TIERS[tier].residentCapacity : (next.residents ?? 0) }
+    next = {
+      ...rest,
+      residents: defId
+        ? residentialStageCapacity(defId, residentialDefinition(defId)!.stages.length - 1)
+        : (next.residents ?? 0),
+    }
   }
   return next
 }

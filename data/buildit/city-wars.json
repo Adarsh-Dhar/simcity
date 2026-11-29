@@ -11,6 +11,146 @@
     "DISASTER_CARDS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.maxMemberDifference": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.preparationMs": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Club_Wars"
+    },
+    "CITY_WARS_CONFIG.attackMs": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Club_Wars"
+    },
+    "CITY_WARS_CONFIG.cooldownMs": {
+      "sourceType": "official",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://help.ea.com"
+    },
+    "CITY_WARS_CONFIG.roundDurationMs": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Club_Wars"
+    },
+    "CITY_WARS_CONFIG.matchmakingPeriodMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.minMembers": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.participationReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.winnerReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.maxRetries": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.retryIntervalMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.defenceReductionPercent": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.repairCostPerDamagePoint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.maxBuildingDamage": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.monsterHealth": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.monsterAttackIntervalMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.monsterMaxStrikesPerSweep": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.monsterStrikeDamage": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_CONFIG.monsterVictoryPool": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ATTACK_ACTIONS.graffiti": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ATTACK_ACTIONS.wrecking_crew": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ATTACK_ACTIONS.air_strike": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ATTACK_ACTIONS.shield_wall": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.blackout": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.recession": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.earthquake": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.graffiti": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.wrecking_crew": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.air_strike": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.shield_wall": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.blackout": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.recession": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.earthquake": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "cityWarsConfig": {

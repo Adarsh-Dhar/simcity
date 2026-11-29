@@ -27,15 +27,20 @@ import {
   EPIC_TIERS,
   EPIC_TOKEN_PERIOD_MS,
 } from "./epicProjects.catalogue"
+import { residentialDefinition } from "./residential.catalogue"
 import type { Building, CityState } from "./types"
 
 const NOW = 1_800_000_000_000
 const DAY = 24 * 3_600_000
 
+/** Residential definition used for fixture zones (fully evolved = last stage). */
+const ZONE_DEF = "residential_zone"
+const ZONE_LAST_STAGE = residentialDefinition(ZONE_DEF)!.stages.length - 1
+
 function zone(id: string, over: Partial<Building> = {}): Building {
   return {
     id,
-    type: "cottage",
+    type: ZONE_DEF,
     x: 4,
     y: 4,
     rotation: 0,
@@ -45,9 +50,9 @@ function zone(id: string, over: Partial<Building> = {}): Building {
     buffer: 0,
     connected: true,
     jobs: [],
-    tier: "low",
+    tier: ZONE_DEF,
     residents: 8,
-    evolutionStage: 3,
+    evolutionStage: ZONE_LAST_STAGE,
     ...over,
   }
 }
@@ -99,7 +104,7 @@ describe("eligibility", () => {
 
   it("a zone mid-plan or already epic is not eligible", () => {
     const city = readyCity()
-    const midPlan = zone("b-zone", { plan: { tier: "low", stage: 1, stages: [] } })
+    const midPlan = zone("b-zone", { plan: { tier: ZONE_DEF, stage: 1, stages: [] } })
     expect(isEpicEligibleZone(midPlan)).toBe(false)
     const epicZone = zone("b-zone", { epic: { tier: 1, specializationId: "education", lastTokenAt: NOW, pendingParts: {} } })
     expect(isEpicEligibleZone(epicZone)).toBe(false)

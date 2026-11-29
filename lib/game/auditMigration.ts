@@ -3,10 +3,16 @@
 // Both steps are pure and guarded by their own marker; they never touch currency balances, buildings, items or
 // stored quantities (Req 2.7, 2.8).
 // A failure in one item leaves that item as it was and the step continues (Req 5.5).
-import { BUILDING_BY_ID } from "./config"
+import { BUILDING_BY_ID, HOUSING_CAPACITY, HOUSING_UPGRADES } from "./config"
 import { OMEGA_RESEARCH_RECIPES } from "./omega.catalogue"
 import { PRESET_HOURS, TIME_SETTING_MAX } from "./lighting"
-import type { CityState, OmegaSlot } from "./types"
+import {
+  residentialDefinition,
+  residentialDefinitionForType,
+  residentialStageCapacity,
+  RESIDENTIAL_DEFINITIONS,
+} from "./residential.catalogue"
+import type { Building, BuildingPlan, CityState, MigrationFailure, OmegaSlot } from "./types"
 
 /** Research duration (seconds) of OMEGA II before task 11.2 changed it to 3 h. */
 export const PREVIOUS_OMEGA_II_RESEARCH_SECONDS = 14_400
@@ -118,6 +124,91 @@ export function migrateManualProduction(
     return { ...b, autoRun: false }
   })
   return { city: { ...city, buildings, manualProductionMigratedAt: now }, entries }
+}
+
+// ---- Residential zone catalogue (Milestone 2) ---------------------------------------------------------
+
+export interface ResidentialMigrationEntry {
+  buildingId: string
+  previousType: string
+  residentialId: string
+  outcome: "converted" | "failed"
+  reason?: string
+}
+
+/** Legacy placeable housing ids replaced by the residential catalogue. */
+const LEGACY_HOUSING_IDS = new Set(["cottage", "small_house", "townhouse", "apartment_block", "highrise"])
+
+function legacyHousingCapacity(b: Building): number {
+  const base = HOUSING_CAPACITY[b.type] ?? 1
+  return base * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, (b.level ?? 1) - 1)
+}
+
+/** Stage index whose capacity first reaches `people` (0 when none does). */
+function stageForCapacity(defId: string, people: number): number {
+  const stages = residentialDefinition(defId)!.stages
+  for (let i = 0; i < stages.length; i++) if (stages[i].populationCapacity >= people) return i
+  return stages.length - 1
+}
+
+/**
+ * Converts saved housing buildings to the per-definition residential catalogue
+ * (Milestone 2). Zone buildings keep their completed stages, residents and
+ * delivered materials; legacy houses become `residential_zone` zones at the
+ * stage matching their former capacity. Guarded by `residentialZonesMigratedAt`.
+ */
+export function migrateResidentialZones(
+  city: CityState,
+  now: number = Date.now(),
+): { city: CityState; entries: ResidentialMigrationEntry[] } {
+  if (city.residentialZonesMigratedAt !== undefined) return { city, entries: [] }
+  const entries: ResidentialMigrationEntry[] = []
+  const buildings = city.buildings.map((b): Building => {
+    const def = BUILDING_BY_ID.get(b.type)
+    if (!def || def.category !== "housing") return b
+    const isZone = b.plan !== undefined || b.tier !== undefined || b.residents !== undefined
+    const known = residentialDefinitionForType(b.type)
+    if (!isZone && !LEGACY_HOUSING_IDS.has(b.type)) return b
+    const defId = known?.id ?? (isZone ? (residentialDefinition(b.tier ?? "") ? b.tier! : "residential_zone") : "residential_zone")
+    const zoneDef = residentialDefinition(defId) ?? RESIDENTIAL_DEFINITIONS.residential_zone
+    const lastIndex = zoneDef.stages.length - 1
+
+    // Stamp absolute stage indexes on plan stages that predate them. Plans
+    // that already carry stageIndex are left untouched.
+    let plan: BuildingPlan | undefined = b.plan
+    if (plan && plan.stages.some((s) => s.stageIndex === undefined)) {
+      const offset = Math.max(0, Math.min(lastIndex, Math.floor(b.evolutionStage ?? 0)))
+      plan = {
+        ...plan,
+        tier: defId,
+        stages: plan.stages.map((s, i) => ({
+          ...s,
+          stageIndex: Math.min(lastIndex, offset + i),
+        })),
+      }
+    }
+
+    const { pendingLevel: _pl, ...rest } = b
+    const preserved = isZone ? (b.residents ?? 0) : legacyHousingCapacity(b)
+    const stageIndex = isZone
+      ? Math.max(0, Math.min(lastIndex, Math.floor(b.evolutionStage ?? 0)))
+      : stageForCapacity(defId, preserved)
+    const residents = Math.min(preserved, residentialStageCapacity(defId, stageIndex))
+    const next: Building = {
+      ...rest,
+      type: defId,
+      tier: defId,
+      evolutionStage: stageIndex,
+      residents,
+      ...(plan ? { plan } : {}),
+      ...(b.pendingLevel !== undefined ? { pendingLevel: undefined } : {}),
+    }
+    if (next.type !== b.type || next.tier !== b.tier) {
+      entries.push({ buildingId: b.id, previousType: b.type, residentialId: defId, outcome: "converted" })
+    }
+    return next
+  })
+  return { city: { ...city, buildings, residentialZonesMigratedAt: now }, entries }
 }
 
 // ---- Mayor's Pass point rescale (task 15.2) -------------------------------------------------------------

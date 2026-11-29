@@ -2,7 +2,7 @@
  * Pure decision logic for visual polish (Req 31.3 - 31.7).
  * The scene components only render what these functions decide.
  */
-import { BUILDING_BY_ID, type ResidentialTierId } from "./config"
+import { BUILDING_BY_ID } from "./config"
 import type { Building } from "./types"
 import { commercialVariants, residentialVariants, variantIndex, type BuildingVariant } from "./variants"
 
@@ -14,7 +14,7 @@ export function variantForBuilding(b: Pick<Building, "id" | "type" | "tier">): B
   const def = BUILDING_BY_ID.get(b.type)
   if (!def) return null
   let list: readonly BuildingVariant[]
-  if (def.category === "housing") list = residentialVariants((b.tier ?? "low") as ResidentialTierId)
+  if (def.category === "housing") list = residentialVariants(b.tier ?? b.type)
   else if (def.category === "commercial") list = commercialVariants(b.type)
   else return null
   return list[variantIndex(b.id, list.length)] ?? null

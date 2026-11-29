@@ -2,7 +2,8 @@
 // **Validates: Requirements 9.1, 9.2, 9.3**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { ABANDONMENT, RESIDENTIAL_TIERS, type ComplaintType } from "../config"
+import { ABANDONMENT, type ComplaintType } from "../config"
+import { residentialMaxPopulation } from "../residential.catalogue"
 import { settle, zoneTaxPerHour } from "../engine"
 import { BASE_TIME, freshCity } from "../test-utils"
 import type { Building, CityState } from "../types"
@@ -21,13 +22,13 @@ const FIXES: readonly { need: ComplaintType; provider: string }[] = [
 ]
 
 const ZONE_ID = "p26-zone"
-const CAPACITY = RESIDENTIAL_TIERS.low.residentCapacity
+const CAPACITY = residentialMaxPopulation("residential_zone")
 
 function baseCity(): CityState {
   const base = freshCity("p26", BASE_TIME)
   const common = { rotation: 0 as const, level: 1, status: "active" as const, endsAt: null, buffer: 0, connected: true, jobs: [] }
   const hall: Building = { id: "p26-hall", type: "city_hall", x: 8, y: 8, ...common }
-  const zone: Building = { id: ZONE_ID, type: RESIDENTIAL_TIERS.low.buildingId, x: 12, y: 8, ...common, residents: CAPACITY, tier: "low" }
+  const zone: Building = { id: ZONE_ID, type: "residential_zone", x: 12, y: 8, ...common, residents: CAPACITY, tier: "residential_zone" }
   const roads: Building[] = Array.from({ length: 12 }, (_, i) => ({ id: `p26-road-${i}`, type: "street", x: i * 2, y: 12, ...common }))
   return { ...base, buildings: [...base.buildings, hall, zone, ...roads] }
 }

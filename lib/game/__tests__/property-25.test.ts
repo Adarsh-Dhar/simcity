@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { COMPLAINT_SETTINGS, COMPLAINT_TYPES, RESIDENTIAL_TIERS, RESIDENTIAL_TIER_ORDER, type ComplaintType } from "../config"
+import { COMPLAINT_SETTINGS, COMPLAINT_TYPES, type ComplaintType } from "../config"
 import { reconcileComplaints, visibleComplaints } from "../complaints"
 import type { Building } from "../types"
 
@@ -9,10 +9,10 @@ import type { Building } from "../types"
 
 const ALL_TYPES = Object.keys(COMPLAINT_TYPES) as ComplaintType[]
 
-function zone(tier: (typeof RESIDENTIAL_TIER_ORDER)[number]): Building {
+function zone(tier: string): Building {
   return {
     id: "zone-1",
-    type: RESIDENTIAL_TIERS[tier].buildingId,
+    type: "residential_zone",
     x: 0,
     y: 0,
     rotation: 0,
@@ -23,12 +23,12 @@ function zone(tier: (typeof RESIDENTIAL_TIER_ORDER)[number]): Building {
     connected: true,
     jobs: [],
     residents: 10,
-    tier,
+    tier: "residential_zone",
     complaints: [],
   }
 }
 
-const tierArb = fc.constantFrom(...RESIDENTIAL_TIER_ORDER)
+const tierArb = fc.constant("residential_zone")
 // More distinct needs than the display cap.
 const needsArb = fc.uniqueArray(fc.constantFrom(...ALL_TYPES), {
   minLength: COMPLAINT_SETTINGS.displayCap + 1,

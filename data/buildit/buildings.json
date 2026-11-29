@@ -80,6 +80,116 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "residential_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "residential_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "residential_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "residential_zone.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "old_town_house.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "old_town_house.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "old_town_house.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "old_town_house.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "latin_america_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "latin_america_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "latin_america_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "latin_america_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "kyoto_house.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "kyoto_house.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "kyoto_house.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "kyoto_house.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "florentine_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "florentine_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "florentine_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "florentine_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "art_nouveau_zone.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "art_nouveau_zone.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "art_nouveau_zone.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
+    },
+    "art_nouveau_zone.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "cottage.cost": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -3305,6 +3415,66 @@
       "unlockLevel": 14
     },
     {
+      "id": "residential_zone",
+      "name": "Residential Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1
+    },
+    {
+      "id": "old_town_house",
+      "name": "Old Town House",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 6
+    },
+    {
+      "id": "latin_america_zone",
+      "name": "Latin America Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 6
+    },
+    {
+      "id": "kyoto_house",
+      "name": "Kyoto House",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 6
+    },
+    {
+      "id": "florentine_zone",
+      "name": "Florentine Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 6
+    },
+    {
+      "id": "art_nouveau_zone",
+      "name": "Art Nouveau Zone",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 6
+    },
+    {
       "id": "cottage",
       "name": "Cottage",
       "category": "housing",
@@ -3315,10 +3485,7 @@
       },
       "buildSeconds": 60,
       "unlockLevel": 1,
-      "needs": {
-        "power": 1,
-        "water": 1
-      }
+      "retired": true
     },
     {
       "id": "small_house",
@@ -3332,10 +3499,7 @@
       },
       "buildSeconds": 180,
       "unlockLevel": 2,
-      "needs": {
-        "power": 2,
-        "water": 2
-      }
+      "retired": true
     },
     {
       "id": "townhouse",
@@ -3350,10 +3514,7 @@
       },
       "buildSeconds": 600,
       "unlockLevel": 4,
-      "needs": {
-        "power": 4,
-        "water": 4
-      }
+      "retired": true
     },
     {
       "id": "apartment_block",
@@ -3368,10 +3529,7 @@
       },
       "buildSeconds": 1800,
       "unlockLevel": 6,
-      "needs": {
-        "power": 10,
-        "water": 10
-      }
+      "retired": true
     },
     {
       "id": "highrise",
@@ -3386,10 +3544,7 @@
       },
       "buildSeconds": 3600,
       "unlockLevel": 9,
-      "needs": {
-        "power": 22,
-        "water": 22
-      }
+      "retired": true
     },
     {
       "id": "farm",

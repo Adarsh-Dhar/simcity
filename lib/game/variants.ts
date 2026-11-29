@@ -3,7 +3,9 @@
  * Variant selection is a pure function of the building id, so the same id
  * renders the same variant across reloads, sessions and devices.
  */
-import { BUILDINGS, RESIDENTIAL_TIER_ORDER, type ResidentialTierId } from "./config"
+import { BUILDINGS } from "./config"
+import { residentialDefinition } from "./residential.catalogue"
+import type { ResidentialServiceDemand } from "./residential.catalogue"
 
 export type RoofStyle = "flat" | "gable" | "hip" | "dome"
 
@@ -19,10 +21,10 @@ export interface BuildingVariant {
   heightScale: number
 }
 
-/** Minimum number of distinct variants per residential tier / commercial type. */
+/** Minimum number of distinct variants per residential demand class / commercial type. */
 export const MIN_VARIANTS = 3
 
-const RESIDENTIAL_VARIANTS: Record<ResidentialTierId, readonly BuildingVariant[]> = {
+const RESIDENTIAL_VARIANTS: Record<ResidentialServiceDemand, readonly BuildingVariant[]> = {
   low: [
     { id: "low-0", color: "#e8d3b0", roofColor: "#b5523b", roofStyle: "gable", heightScale: 1 },
     { id: "low-1", color: "#c9dbe8", roofColor: "#5b6b7a", roofStyle: "hip", heightScale: 0.9 },
@@ -52,18 +54,24 @@ export const COMMERCIAL_TYPE_IDS: readonly string[] = Array.from(
   new Set(BUILDINGS.filter((b) => b.category === "commercial").map((b) => b.id)),
 )
 
-export function residentialVariants(tier: ResidentialTierId): readonly BuildingVariant[] {
-  return RESIDENTIAL_VARIANTS[tier]
+/**
+ * Visual variants for a residential definition id. The original game gives
+ * each building type its own appearance set; until per-type palettes are
+ * captured, variants are grouped by the definition's service-demand class.
+ */
+export function residentialVariants(residentialId: string): readonly BuildingVariant[] {
+  const demand = residentialDefinition(residentialId)?.serviceDemand ?? "low"
+  return RESIDENTIAL_VARIANTS[demand]
 }
 
 export function commercialVariants(_buildingType: string): readonly BuildingVariant[] {
   return COMMERCIAL_VARIANTS
 }
 
-/** Variant count for a residential tier or commercial type (0 if neither). */
-export function variantCountFor(kind: ResidentialTierId | string): number {
-  if ((RESIDENTIAL_TIER_ORDER as readonly string[]).includes(kind)) {
-    return RESIDENTIAL_VARIANTS[kind as ResidentialTierId].length
+/** Variant count for a residential definition or commercial type (0 if neither). */
+export function variantCountFor(kind: string): number {
+  if (residentialDefinition(kind)) {
+    return residentialVariants(kind).length
   }
   return COMMERCIAL_TYPE_IDS.includes(kind) ? COMMERCIAL_VARIANTS.length : 0
 }

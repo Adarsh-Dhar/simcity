@@ -833,6 +833,15 @@ export function buildFromSpec(id: string, w: number, h: number, level: number, e
 }
 
 export const RESIDENCE_IDS = ["cottage", "small_house", "townhouse", "apartment_block", "highrise"] as const
+/** Residential definition buildings; they reuse the residence generator until dedicated per-type models exist. */
+export const ZONE_RESIDENCE_IDS = [
+  "residential_zone",
+  "old_town_house",
+  "latin_america_zone",
+  "kyoto_house",
+  "florentine_zone",
+  "art_nouveau_zone",
+] as const
 export const OMEGA_RESIDENCE_IDS = ["omega_pod", "omega_loft", "omega_spire"] as const
 
 /** Levels that have their own geometry per level-bearing id. */
@@ -853,6 +862,7 @@ export const LEVELLED_IDS: Readonly<Record<string, number>> = {
 export function archetypeParts(id: string, w: number, h: number, level: number, extra?: { wall?: string; roof?: string; heightScale?: number }): Prim[] | null {
   const x = makeCtx(id, w, h, level, extra)
   if ((RESIDENCE_IDS as readonly string[]).includes(id)) residence(x, id as ResidenceKind)
+  else if ((ZONE_RESIDENCE_IDS as readonly string[]).includes(id)) residence(x, "small_house")
   else if ((OMEGA_RESIDENCE_IDS as readonly string[]).includes(id)) omegaResidence(x, id as (typeof OMEGA_RESIDENCE_IDS)[number])
   else if (id === "highway") highway(x)
   else if (id === "warehouse" || id === "neostorage") warehouse(x, id)
@@ -866,6 +876,7 @@ export function archetypeParts(id: string, w: number, h: number, level: number, 
 /** Ids drawn by archetypes. */
 export const ARCHETYPE_IDS: readonly string[] = [
   ...RESIDENCE_IDS,
+  ...ZONE_RESIDENCE_IDS,
   ...OMEGA_RESIDENCE_IDS,
   "highway",
   "warehouse",

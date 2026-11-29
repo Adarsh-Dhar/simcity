@@ -2,6 +2,7 @@
 // **Validates: Requirements 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.10, 32.5**
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest"
 import { SAVE_VERSION } from "../../accounts"
+import { MAX_LEVEL } from "../../game/config"
 import { createInitialCity } from "../../game/engine"
 import { prepareLocalSave } from "../saveMigration"
 
@@ -24,7 +25,7 @@ describe("prepareLocalSave", () => {
     if (!r.ok) return
     expect(r.city.simoleons).toBe(500)
     expect(r.city.cityCash).toBe(999_999_999)
-    expect(r.city.level).toBe(60)
+    expect(r.city.level).toBe(MAX_LEVEL)
     expect(r.city.specialItems.shovel).toBe(99)
     expect("grantCoins" in r.city).toBe(false)
   })

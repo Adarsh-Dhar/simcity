@@ -87,6 +87,74 @@
       "confidence": "verified",
       "observedAt": "2026-11-29",
       "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Epic_Projects"
+    },
+    "EPIC_TIERS[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[0].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[0].pointsRequired": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[0].tokenItemId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[1].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[1].pointsRequired": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[1].tokenItemId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[2].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[2].pointsRequired": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_TIERS[2].tokenItemId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_CAPABLE_SPECIALIZATIONS.education": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_CAPABLE_SPECIALIZATIONS.transportation": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_CAPABLE_SPECIALIZATIONS.entertainment": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_CAPABLE_SPECIALIZATIONS.gambling": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "EPIC_CAPABLE_SPECIALIZATIONS.landmarks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "departmentBuildingId": "epic_department",

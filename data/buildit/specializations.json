@@ -4,6 +4,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "WORSHIP_CATEGORIES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "HOT_SPOT_UPGRADE_COST_BY_LEVEL": {
       "sourceType": "community_reference",
       "confidence": "verified",
@@ -27,6 +31,262 @@
       "confidence": "verified",
       "observedAt": "2026-11-29",
       "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Hot_Spots"
+    },
+    "SPECIALIZATIONS.parks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATIONS.education": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATIONS.entertainment": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATIONS.gambling": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATIONS.landmarks": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATIONS.transportation": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATIONS.worship": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SPECIALIZATIONS.hot_spots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "WORSHIP_CATEGORIES[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "WORSHIP_CATEGORIES[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "WORSHIP_CATEGORIES[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "WORSHIP_CATEGORIES[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "WORSHIP_CATEGORIES[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "WORSHIP_CATEGORIES[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "WORSHIP_CATEGORIES[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_BY_LEVEL[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_COST_2X3_BY_LEVEL[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_BOOST_BY_LEVEL[9]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_AREA_BY_LEVEL.square": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_AREA_BY_LEVEL.wide": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_EPIC_POINTS_BY_LEVEL[9]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_POPULATION.education": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_POPULATION.transportation": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_POPULATION.entertainment": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_UPGRADE_POPULATION.gambling": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.spec_hot_forest_cafe": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.spec_hot_desert_bazaar": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.spec_hot_industrial_pier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.spec_hot_tundra_lodge": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.spec_hot_island_resort": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "specializations": {

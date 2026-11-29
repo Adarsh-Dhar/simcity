@@ -11,6 +11,78 @@
     "VIP_PERMANENT_CONVERSION_DIVISOR": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[0].reward.simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[0].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[1].reward.simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[1].reward.cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[1].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[2].reward.simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[2].reward.cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[2].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[3].reward.simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[3].reward.cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[3].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[4].reward.simoleons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[4].reward.cityCash": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_MONTHLY_TIERS[4].threshold": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_PURCHASE_POINTS.pass_premium": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_PURCHASE_POINTS.pass_premium_plus": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_PURCHASE_POINTS.bundle_starter": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VIP_PURCHASE_POINTS.bundle_explorer": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "monthlyTiers": [

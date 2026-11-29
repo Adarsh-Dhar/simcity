@@ -10,9 +10,825 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "VU_DISASTER_IDS": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://tradenotwarclub.wordpress.com/2020/12/08/vu-tower/"
+    },
     "VU_UPGRADE_POINTS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[0].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[1].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[2].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[3].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[4].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[5].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[6].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[7].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[8].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[9].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[10].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[11].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[12].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[13].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[14].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[15].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[16].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].family": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].tier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].requiredItems": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].requiredTowerLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].radius": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].cooldownMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].recoveryReward": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CATALOGUE[17].recoveryLoop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[9]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[10]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[11]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[12]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[13]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[14]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[15]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_UPGRADE_POINTS[16]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_TOWER.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "VU_TOWER.unlockPopulation": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Vu_Tower"
+    },
+    "VU_TOWER.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Vu_Tower"
+    },
+    "VU_TOWER.maxLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://tradenotwarclub.wordpress.com/2020/12/08/vu-tower/"
     }
   },
   "vuTower": {

@@ -51,6 +51,776 @@
       "confidence": "verified",
       "observedAt": "2026-11-28",
       "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors"
+    },
+    "ASSIGNMENT_CATALOGUE[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[0].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[0].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[0].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[0].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[0].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[0].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[0].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[0].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[1].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[2].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[3].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[4].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[5].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[6].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[7].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[8].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[9].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[10].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[11].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[12].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[13].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[14].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[15].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[16].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[17].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].festival": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].durationMs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].target": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].points": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].passPoints": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].rewards": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ASSIGNMENT_CATALOGUE[18].qualifyingAction": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_REWARD_TABLE[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_REWARD_TABLE[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_REWARD_TABLE[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_REWARD_TABLE[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_REWARD_TABLE[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_REWARD_TABLE[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_PROMOTION_POSITIONS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_PROMOTION_POSITIONS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_PROMOTION_POSITIONS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_PROMOTION_POSITIONS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_PROMOTION_POSITIONS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_PROMOTION_POSITIONS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_DEMOTION_POSITIONS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_DEMOTION_POSITIONS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_DEMOTION_POSITIONS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_DEMOTION_POSITIONS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_DEMOTION_POSITIONS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "LEAGUE_DEMOTION_POSITIONS[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CONTEST.assignmentsPerWeek": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CONTEST.weeklyPassPointCap": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CONTEST.leagueCount": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-28",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Contest_of_Mayors"
     }
   },
   "contest": {

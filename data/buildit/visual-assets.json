@@ -11,6 +11,12 @@
     "roundabout",
     "avenue",
     "highway",
+    "residential_zone",
+    "old_town_house",
+    "latin_america_zone",
+    "kyoto_house",
+    "florentine_zone",
+    "art_nouveau_zone",
     "cottage",
     "small_house",
     "townhouse",
@@ -201,5 +207,5 @@
     "aurora_pavilion",
     "beacon_arch"
   ],
-  "buildingCount": 194
+  "buildingCount": 200
 }

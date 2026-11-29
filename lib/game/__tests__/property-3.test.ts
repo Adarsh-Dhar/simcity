@@ -1,14 +1,33 @@
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { RESIDENTIAL_TIERS, RESIDENTIAL_TIER_ORDER } from "../config"
-import { residentialStage } from "../residential.catalogue"
-import type { ResidentialTierId } from "../config"
-import { deliverMaterial, placeBuilding, settle } from "../engine"
+import {
+  RESIDENTIAL_DEFINITIONS,
+  residentialDefinition,
+  residentialStage,
+} from "../residential.catalogue"
+import type { ResidentialDefinitionId } from "../residential.catalogue"
+import { deliverMaterial, placeBuilding, requestResidentialUpgrade, settle } from "../engine"
 import type { PlaceRequest } from "../engine"
 import { BASE_TIME, freshCity } from "../test-utils"
 import type { CityState, StorableId } from "../types"
 
 const HOUR = 3_600_000
+
+/**
+ * Capital residential definitions that are placeable BUILDINGS (the airport-
+ * gated Parisian/London/Tokyo zones and the five regional zones are
+ * catalogue-only until their unlock gating is modelled).
+ */
+const PLACEABLE = [
+  "residential_zone",
+  "old_town_house",
+  "latin_america_zone",
+  "kyoto_house",
+  "florentine_zone",
+  "art_nouveau_zone",
+] as const satisfies readonly ResidentialDefinitionId[]
+
+const arbDef = fc.constantFrom<ResidentialDefinitionId>(...PLACEABLE)
 
 function mustPlace(city: CityState, req: PlaceRequest, now: number): CityState {
   const r = placeBuilding(city, req, now)
@@ -41,32 +60,46 @@ function readyCity(): { city: CityState; now: number } {
   return { city, now }
 }
 
-const arbTier = fc.constantFrom<ResidentialTierId>(...RESIDENTIAL_TIER_ORDER)
-
 describe("Property 3", () => {
   // Feature: simcity-buildit-parity, Property 3: Building Plan creation and stage progression
   // **Validates: Requirements 2.1, 2.4, 2.5, 2.6**
-  it("creates a plan at stage 1 and advances stages by timers, completing exactly once", () => {
+  it("places active at stage 0, then advances every evolution stage by timer, completing exactly once", () => {
     fc.assert(
-      fc.property(arbTier, fc.array(fc.nat(1000), { minLength: 1, maxLength: 4 }), fc.integer({ min: 0, max: HOUR }), (tier, orderSeeds, gapMs) => {
-        const def = RESIDENTIAL_TIERS[tier]
+      fc.property(arbDef, fc.array(fc.nat(1000), { minLength: 1, maxLength: 4 }), fc.integer({ min: 0, max: HOUR }), (defId, orderSeeds, gapMs) => {
+        const def = residentialDefinition(defId)!
         const { city: base, now: t0 } = readyCity()
         let now = t0 + gapMs
-        let city = mustPlace(base, { type: def.buildingId, x: 14, y: 12 }, now)
-        const zoneId = city.buildings.find((b) => b.type === def.buildingId)!.id
+        let city = mustPlace(base, { type: defId, x: 14, y: 12 }, now)
+        const zoneId = city.buildings.find((b) => b.type === defId)!.id
 
-        // Req 2.1: plan created with 1..10 stages, stage 1 active, nothing delivered or running.
+        // Zones are usable as placed: stage 0 houses its own capacity, no plan.
+        const placed = city.buildings.find((b) => b.id === zoneId)!
+        expect(placed.status).toBe("active")
+        expect(placed.plan).toBeUndefined()
+        expect(placed.evolutionStage).toBe(0)
+        expect(placed.residents).toBe(def.stages[0].populationCapacity)
+
+        // Requesting an upgrade attaches a plan covering every remaining stage,
+        // each stamped with its absolute stageIndex in the definition's ladder.
+        const up = requestResidentialUpgrade(city, zoneId, now)
+        if (!up.ok) throw new Error(`upgrade request failed: ${JSON.stringify(up)}`)
+        city = up.state
         const plan0 = city.buildings.find((b) => b.id === zoneId)!.plan!
-        expect(plan0.tier).toBe(tier)
-        expect(plan0.stages.length).toBe(def.stages.length)
+        expect(plan0.tier).toBe(defId)
+        expect(plan0.stage).toBe(1)
+        expect(plan0.stages).toHaveLength(def.stages.length - 1)
         expect(plan0.stages.length).toBeGreaterThanOrEqual(1)
         expect(plan0.stages.length).toBeLessThanOrEqual(10)
-        expect(plan0.stage).toBe(1)
+        plan0.stages.forEach((s, i) => expect(s.stageIndex).toBe(i + 1))
         expect(plan0.stages[0].startedAt).toBeNull()
-        expect(city.buildings.find((b) => b.id === zoneId)!.residents).toBe(0)
 
-        for (let s = 0; s < def.stages.length; s++) {
-          const required = Object.entries(def.stages[s].materials) as [StorableId, number][]
+        for (let s = 0; s < plan0.stages.length; s++) {
+          const active = city.buildings.find((b) => b.id === zoneId)!
+          expect(active.plan!.stage).toBe(s + 1)
+          const stage = active.plan!.stages[s]
+          const residentsBefore = active.residents ?? 0
+          const required = Object.entries(stage.materials) as [StorableId, number][]
+          expect(required.length).toBeGreaterThan(0)
           // Deliver materials in a seed-dependent order.
           const order = [...required].sort((a, b) => ((orderSeeds[0] + a[0].length) % 7) - ((orderSeeds[0] + b[0].length) % 7) || a[0].localeCompare(b[0]))
           for (let i = 0; i < order.length; i++) {
@@ -82,7 +115,7 @@ describe("Property 3", () => {
               expect(st.endsAt).toBeNull()
             } else {
               expect(st.startedAt).toBe(now)
-              expect(st.endsAt).toBe(now + def.stages[s].durationSeconds * 1000)
+              expect(st.endsAt).toBe(now + stage.durationSeconds * 1000)
             }
           }
           const endsAt = city.buildings.find((b) => b.id === zoneId)!.plan!.stages[s].endsAt!
@@ -95,26 +128,30 @@ describe("Property 3", () => {
           city = settle(city, endsAt).state
           now = endsAt
           const zone = city.buildings.find((b) => b.id === zoneId)!
-          if (s < def.stages.length - 1) {
-            // Req 2.5 + Milestone 2: the next stage is active with reset
-            // deliveries; residents grow to the just-completed stage's
-            // population capacity (never above the final capacity).
+          const completedIndex = stage.stageIndex ?? s + 1
+          const expectedCap =
+            stage.populationCapacity ?? residentialStage(defId, completedIndex)?.populationCapacity ?? 0
+          if (s < plan0.stages.length - 1) {
+            // Req 2.5: the next stage is active with reset deliveries; residents
+            // grow to the just-completed stage's capacity (never reduced).
             expect(zone.plan!.stage).toBe(s + 2)
             expect(zone.plan!.stages[s + 1].delivered).toEqual({})
             expect(zone.plan!.stages[s + 1].startedAt).toBeNull()
-            expect(zone.residents).toBe(residentialStage(tier, s + 1)!.populationCapacity)
-            expect(zone.evolutionStage).toBe(s + 1)
+            expect(zone.residents).toBe(Math.max(residentsBefore, expectedCap))
+            expect(zone.evolutionStage).toBe(completedIndex)
           } else {
-            // Req 2.6: zone complete, capacity added once.
+            // Req 2.6: zone complete at its final stage capacity, added once.
             expect(zone.plan).toBeUndefined()
             expect(zone.status).toBe("active")
-            expect(zone.residents).toBe(def.residentCapacity)
+            expect(zone.residents).toBe(Math.max(residentsBefore, RESIDENTIAL_DEFINITIONS[defId].stages.at(-1)!.populationCapacity))
+            expect(zone.evolutionStage).toBe(def.stages.length - 1)
           }
         }
 
         // Settling again later must not add capacity a second time.
+        const finalResidents = city.buildings.find((b) => b.id === zoneId)!.residents
         const later = settle(city, now + HOUR).state.buildings.find((b) => b.id === zoneId)!
-        expect(later.residents).toBe(def.residentCapacity)
+        expect(later.residents).toBe(finalResidents)
         expect(later.plan).toBeUndefined()
       }),
       { numRuns: 100 },

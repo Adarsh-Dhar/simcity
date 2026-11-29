@@ -2,11 +2,11 @@
 // **Validates: Requirements 31.8**
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
-import { RESIDENTIAL_TIER_ORDER } from "../config"
+import { RESIDENTIAL_DEFINITION_IDS } from "../residential.catalogue"
 import { COMMERCIAL_TYPE_IDS, variantCountFor, variantIndex } from "../variants"
 
 const arbBuildingId = fc.oneof(fc.string({ maxLength: 40 }), fc.uuid(), fc.string({ unit: "binary", maxLength: 40 }))
-const arbKind = fc.constantFrom<string>(...RESIDENTIAL_TIER_ORDER, ...COMMERCIAL_TYPE_IDS)
+const arbKind = fc.constantFrom<string>(...RESIDENTIAL_DEFINITION_IDS, ...COMMERCIAL_TYPE_IDS)
 
 describe("Property 29: Building variant index is always in range", () => {
   it("variantIndex is an integer in [0, count - 1] for any id and tier/type", () => {

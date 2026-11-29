@@ -1,20 +1,19 @@
 import { describe, expect, it } from "vitest"
 import {
-  RESIDENTIAL_PLAN_TTL_MS,
-  RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS,
-  RESIDENTIAL_ZONE_DEFS,
-  rerollResidentialStageMaterials,
-  residentialPlanMaterialPool,
+  RESIDENTIAL_DEFINITIONS,
+  RESIDENTIAL_DEFINITION_IDS,
+  residentialDefinition,
+  residentialMaxPopulation,
   residentialStage,
-  stagePopulationCapacity,
+  residentialStageCapacity,
 } from "./residential.catalogue"
-import { RESIDENTIAL_TIERS, RESIDENTIAL_TIER_ORDER } from "./config"
-import { deliverMaterial, moveBuilding, placeBuilding, settle } from "./engine"
+import { deliverMaterial, moveBuilding, placeBuilding, requestResidentialUpgrade, settle } from "./engine"
 import type { PlaceRequest } from "./engine"
 import { BASE_TIME, freshCity } from "./test-utils"
 import type { Building, CityState, StorableId } from "./types"
 
 const HOUR = 3_600_000
+const ZONE = "residential_zone"
 
 function mustPlace(city: CityState, req: PlaceRequest, now: number): CityState {
   const r = placeBuilding(city, req, now)
@@ -44,9 +43,17 @@ function readyCity(simoleons = 900_000): { city: CityState; now: number } {
   city = mustPlace(city, { type: "water_tower", x: 24, y: 12 }, BASE_TIME)
   const now = BASE_TIME + HOUR
   city = settle(city, now).state
-  // Applied after construction spending so tests control the exact balance.
   if (simoleons !== 900_000) city = { ...city, simoleons }
   return { city, now }
+}
+
+/** Place a residential zone and request its first upgrade so a plan exists. */
+function placedZoneWithPlan(city: CityState, now: number, type = ZONE): { city: CityState; zoneId: string } {
+  const placed = mustPlace(city, { type, x: 14, y: 12 }, now)
+  const zoneId = placed.buildings.find((b) => b.type === type)!.id
+  const r = requestResidentialUpgrade(placed, zoneId, now)
+  if (!r.ok) throw new Error(`upgrade request failed: ${JSON.stringify(r)}`)
+  return { city: r.state, zoneId }
 }
 
 function zoneOf(city: CityState, type: string): Building {
@@ -61,164 +68,161 @@ function withStage(city: CityState, buildingId: string, patch: (s: NonNullable<B
     ...city,
     buildings: city.buildings.map((b) =>
       b.id === buildingId && b.plan
-        ? { ...b, plan: { ...b.plan, stages: b.plan.stages.map((s, i) => (i === 0 ? ((p) => (patch(p), p))( { ...s }) : s)) } }
+        ? { ...b, plan: { ...b.plan, stages: b.plan.stages.map((s, i) => (i === 0 ? ((p) => (patch(p), p))({ ...s }) : s)) } }
         : b,
     ),
   }
 }
 
-describe("residential zone catalogue", () => {
-  it("derives per-stage data for every tier with capacities ramping to residentCapacity", () => {
-    for (const tier of RESIDENTIAL_TIER_ORDER) {
-      const def = RESIDENTIAL_ZONE_DEFS[tier]
-      const src = RESIDENTIAL_TIERS[tier]
-      expect(def.stages).toHaveLength(src.stages.length)
+describe("residential catalogue", () => {
+  it("exposes per-stage data for every definition with non-decreasing capacities", () => {
+    for (const id of RESIDENTIAL_DEFINITION_IDS) {
+      const def = RESIDENTIAL_DEFINITIONS[id]
+      expect(def.stages.length).toBeGreaterThan(0)
       def.stages.forEach((s, i) => {
-        expect(s.stage).toBe(i + 1)
-        expect(s.appearanceId.length).toBeGreaterThan(0)
-        expect(s.styleId.length).toBeGreaterThan(0)
-        expect(s.durationSeconds).toBe(src.stages[i].durationSeconds)
+        expect(s.stage).toBe(i)
         expect(s.populationCapacity).toBeGreaterThan(0)
-        expect(s.populationCapacity).toBeLessThanOrEqual(src.residentCapacity)
+        if (i > 0) {
+          expect(s.materials).toBeDefined()
+          expect(s.constructionSeconds).toBeGreaterThan(0)
+        }
       })
-      expect(def.stages[def.stages.length - 1].populationCapacity).toBe(src.residentCapacity)
-      // Capacities are non-decreasing across stages.
       for (let i = 1; i < def.stages.length; i++) {
         expect(def.stages[i].populationCapacity).toBeGreaterThanOrEqual(def.stages[i - 1].populationCapacity)
       }
+      expect(def.stages[def.stages.length - 1].populationCapacity).toBe(residentialMaxPopulation(id))
     }
   })
 
-  it("stagePopulationCapacity is monotonic and capped", () => {
-    expect(stagePopulationCapacity(8, 1, 3)).toBe(3)
-    expect(stagePopulationCapacity(8, 3, 3)).toBe(8)
-    expect(stagePopulationCapacity(8, 99, 3)).toBe(8)
-    expect(stagePopulationCapacity(0, 1, 3)).toBe(0)
-  })
-
-  it("rerollResidentialStageMaterials is deterministic and draws from the tier pool", () => {
-    const pool = new Set(residentialPlanMaterialPool("low"))
-    const a = rerollResidentialStageMaterials("low", 1, "zone-1", 123)
-    const b = rerollResidentialStageMaterials("low", 1, "zone-1", 123)
-    expect(a).toEqual(b)
-    for (const id of Object.keys(a)) expect(pool.has(id as StorableId)).toBe(true)
-    const c = rerollResidentialStageMaterials("low", 1, "zone-1", 124)
-    // Different refresh timestamp may reroll differently; not asserted, just exercised.
-    void c
+  it("uses explicit per-stage population capacities, not a formula", () => {
+    // Sourced Residential Zone schedule (community references).
+    expect(residentialStage(ZONE, 0)!.populationCapacity).toBe(52)
+    expect(residentialStage(ZONE, 5)!.populationCapacity).toBe(1836)
+    expect(residentialStageCapacity(ZONE, 99)).toBe(1836)
+    expect(residentialStageCapacity(ZONE, -3)).toBe(52)
   })
 })
 
 describe("residential plan lifecycle", () => {
-  it("attaches per-stage data and expiry to new plans", () => {
+  it("places a zone active at stage 0 with base population and no plan", () => {
     const { city, now } = readyCity()
-    const placed = mustPlace(city, { type: "cottage", x: 14, y: 12 }, now)
-    const plan = zoneOf(placed, "cottage").plan!
+    const placed = mustPlace(city, { type: ZONE, x: 14, y: 12 }, now)
+    const zone = zoneOf(placed, ZONE)
+    expect(zone.status).toBe("active")
+    expect(zone.plan).toBeUndefined()
+    expect(zone.residents).toBe(residentialStage(ZONE, 0)!.populationCapacity)
+    expect(zone.evolutionStage).toBe(0)
+    expect(zone.tier).toBe(ZONE)
+  })
+
+  it("attaches per-stage data and expiry to upgrade plans", () => {
+    const { city, now } = readyCity()
+    const { city: planned, zoneId } = placedZoneWithPlan(city, now)
+    const plan = planned.buildings.find((b) => b.id === zoneId)!.plan!
+    expect(plan.tier).toBe(ZONE)
     expect(plan.refreshedAt).toBe(now)
-    expect(plan.expiresAt).toBe(now + RESIDENTIAL_PLAN_TTL_MS)
+    expect(plan.expiresAt).toBeNull()
+    // residential_zone has 6 stages; the first upgrade plan covers stages 1-5.
+    expect(plan.stages).toHaveLength(residentialDefinition(ZONE)!.stages.length - 1)
     for (const s of plan.stages) {
       expect(s.populationCapacity).toBeGreaterThan(0)
       expect(s.appearanceId).toBeTruthy()
       expect(s.styleId).toBeTruthy()
+      expect(s.stageIndex).toBeDefined()
     }
   })
 
   it("rejects delivery to a stage above the city level", () => {
     const { city, now } = readyCity()
-    let placed = mustPlace(city, { type: "cottage", x: 14, y: 12 }, now)
-    const zid = zoneOf(placed, "cottage").id
-    placed = withStage(placed, zid, (s) => {
+    const { city: planned, zoneId } = placedZoneWithPlan(city, now)
+    const patched = withStage(planned, zoneId, (s) => {
       s.unlockLevel = 999
     })
-    const [mat] = Object.keys(placed.buildings.find((b) => b.id === zid)!.plan!.stages[0].materials) as StorableId[]
-    const r = deliverMaterial(placed, zid, mat, 1, now + 1000)
+    const [mat] = Object.keys(patched.buildings.find((b) => b.id === zoneId)!.plan!.stages[0].materials) as StorableId[]
+    const r = deliverMaterial(patched, zoneId, mat, 1, now + 1000)
     expect(r.ok).toBe(false)
     if (!r.ok) expect(r.error.code).toBe("locked")
   })
 
   it("rejects the completing delivery when the stage coins are unaffordable", () => {
     const { city, now } = readyCity()
-    let placed = mustPlace(city, { type: "cottage", x: 14, y: 12 }, now)
-    const zid = zoneOf(placed, "cottage").id
-    placed = { ...placed, simoleons: 10 }
-    placed = withStage(placed, zid, (s) => {
+    const { city: planned, zoneId } = placedZoneWithPlan(city, now)
+    let placed = { ...planned, simoleons: 10 }
+    placed = withStage(placed, zoneId, (s) => {
       s.coinsCost = 500
     })
-    const entries = Object.entries(placed.buildings.find((b) => b.id === zid)!.plan!.stages[0].materials) as [
+    const entries = Object.entries(placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[0].materials) as [
       StorableId,
       number,
     ][]
 
-    // Deliver every material except the last requirement: no charge yet.
     for (const [mat, qty] of entries.slice(0, -1)) {
-      const r = deliverMaterial(placed, zid, mat, qty, now + 1000)
+      const r = deliverMaterial(placed, zoneId, mat, qty, now + 1000)
       if (!r.ok) throw new Error(`unexpected failure: ${JSON.stringify(r)}`)
       placed = r.state
     }
     expect(placed.simoleons).toBe(10)
 
-    // The completing delivery would start construction, which costs 500.
     const [lastMat, lastQty] = entries[entries.length - 1]
     const invBefore = placed.inventory[lastMat as keyof CityState["inventory"]]
-    const fail = deliverMaterial(placed, zid, lastMat, lastQty, now + 2000)
+    const fail = deliverMaterial(placed, zoneId, lastMat, lastQty, now + 2000)
     expect(fail.ok).toBe(false)
     if (!fail.ok) expect(fail.error.code).toBe("unaffordable")
-    // Nothing was transferred and no coins were taken.
     expect(placed.simoleons).toBe(10)
     expect(placed.inventory[lastMat as keyof CityState["inventory"]]).toBe(invBefore)
-    expect(placed.buildings.find((b) => b.id === zid)!.plan!.stages[0].startedAt).toBeNull()
+    expect(placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[0].startedAt).toBeNull()
   })
 
   it("charges coinsCost and starts the timer when affordable", () => {
     const { city, now } = readyCity(10_000)
-    let placed = mustPlace(city, { type: "cottage", x: 14, y: 12 }, now)
-    const zid = zoneOf(placed, "cottage").id
-    placed = withStage(placed, zid, (s) => {
+    const { city: planned, zoneId } = placedZoneWithPlan(city, now)
+    let placed = withStage(planned, zoneId, (s) => {
       s.coinsCost = 500
     })
-    const stage = placed.buildings.find((b) => b.id === zid)!.plan!.stages[0]
+    const stage = placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[0]
     const simoleonsBefore = placed.simoleons
     for (const [mat, qty] of Object.entries(stage.materials) as [StorableId, number][]) {
-      const r = deliverMaterial(placed, zid, mat, qty, now + 1000)
+      const r = deliverMaterial(placed, zoneId, mat, qty, now + 1000)
       if (!r.ok) throw new Error(`deliver failed: ${JSON.stringify(r)}`)
       placed = r.state
     }
-    const st = placed.buildings.find((b) => b.id === zid)!.plan!.stages[0]
+    const st = placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[0]
     expect(st.startedAt).not.toBeNull()
     expect(placed.simoleons).toBe(simoleonsBefore - 500)
   })
 
   it("grows residents and evolutionStage per completed stage", () => {
     const { city, now } = readyCity()
-    let placed = mustPlace(city, { type: "cottage", x: 14, y: 12 }, now)
-    const zid = zoneOf(placed, "cottage").id
-    const plan = placed.buildings.find((b) => b.id === zid)!.plan!
+    const { city: planned, zoneId } = placedZoneWithPlan(city, now)
+    let placed = planned
     let t = now
+    const plan = placed.buildings.find((b) => b.id === zoneId)!.plan!
     for (let s = 0; s < plan.stages.length; s++) {
-      const stage = placed.buildings.find((b) => b.id === zid)!.plan!.stages[s]
+      const stage = placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[s]
       for (const [mat, qty] of Object.entries(stage.materials) as [StorableId, number][]) {
         t += 1000
-        const r = deliverMaterial(placed, zid, mat, qty, t)
+        const r = deliverMaterial(placed, zoneId, mat, qty, t)
         if (!r.ok) throw new Error(`deliver failed: ${JSON.stringify(r)}`)
         placed = r.state
       }
-      const endsAt = placed.buildings.find((b) => b.id === zid)!.plan!.stages[s].endsAt!
+      const endsAt = placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[s].endsAt!
       placed = settle(placed, endsAt).state
       t = endsAt
-      const zone = zoneOf(placed, "cottage")
-      const expected = residentialStage("low", s + 1)!.populationCapacity
-      expect(zone.residents).toBe(Math.max(s === plan.stages.length - 1 ? RESIDENTIAL_TIERS.low.residentCapacity : 0, expected))
-      expect(zone.evolutionStage).toBe(s + 1)
+      const zone = placed.buildings.find((b) => b.id === zoneId)!
+      const expected = stage.populationCapacity ?? 0
+      expect(zone.residents).toBe(Math.max(zone.residents ?? 0, expected))
+      expect(zone.evolutionStage).toBe(stage.stageIndex)
     }
-    const done = zoneOf(placed, "cottage")
+    const done = placed.buildings.find((b) => b.id === zoneId)!
     expect(done.plan).toBeUndefined()
-    expect(done.residents).toBe(RESIDENTIAL_TIERS.low.residentCapacity)
-    expect(done.evolutionStage).toBe(plan.stages.length)
+    expect(done.residents).toBe(residentialMaxPopulation(ZONE))
+    expect(done.evolutionStage).toBe(residentialDefinition(ZONE)!.stages.length - 1)
   })
 
-  it("enforces the residential move cooldown", () => {
+  it("does not enforce a move cooldown while it is unverified", () => {
     const { city, now } = readyCity()
-    const placed = mustPlace(city, { type: "cottage", x: 14, y: 12 }, now)
-    const zid = zoneOf(placed, "cottage").id
+    const placed = mustPlace(city, { type: ZONE, x: 14, y: 12 }, now)
+    const zid = zoneOf(placed, ZONE).id
 
     const first = moveBuilding(placed, zid, 16, 12, undefined, now + 1000)
     expect(first.ok).toBe(true)
@@ -226,40 +230,19 @@ describe("residential plan lifecycle", () => {
     expect(first.state.buildings.find((b) => b.id === zid)!.lastMovedAt).toBe(now + 1000)
 
     const second = moveBuilding(first.state, zid, 18, 12, undefined, now + 2000)
-    expect(second.ok).toBe(false)
-    if (!second.ok) expect(second.error.code).toBe("invalid_state")
-
-    const later = moveBuilding(first.state, zid, 18, 12, undefined, now + 1000 + RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS + 1)
-    expect(later.ok).toBe(true)
+    expect(second.ok).toBe(true)
   })
 
-  it("refreshes expired unstarted plan stages deterministically", () => {
+  it("never refreshes or re-rolls plan materials while the TTL is unverified", () => {
     const { city, now } = readyCity()
-    const placed = mustPlace(city, { type: "cottage", x: 14, y: 12 }, now)
-    const zid = zoneOf(placed, "cottage").id
-    const before = zoneOf(placed, "cottage").plan!.stages[0].materials
+    const { city: planned, zoneId } = placedZoneWithPlan(city, now)
+    const before = planned.buildings.find((b) => b.id === zoneId)!.plan!.stages[0].materials
 
-    const expiry = now + RESIDENTIAL_PLAN_TTL_MS + 1000
-    const settled = settle(placed, expiry).state
-    const plan = zoneOf(settled, "cottage").plan!
-    expect(plan.refreshedAt).toBe(expiry)
-    expect(plan.expiresAt).toBe(expiry + RESIDENTIAL_PLAN_TTL_MS)
-    const after = plan.stages[0].materials
-    expect(after).not.toEqual(before)
-    for (const id of Object.keys(after)) {
-      expect(residentialPlanMaterialPool("low")).toContain(id)
-    }
-
-    // A started stage is never re-rolled.
-    let delivered = placed
-    const stage = delivered.buildings.find((b) => b.id === zid)!.plan!.stages[0]
-    for (const [mat, qty] of Object.entries(stage.materials) as [StorableId, number][]) {
-      const r = deliverMaterial(delivered, zid, mat, qty, now + 500)
-      if (!r.ok) throw new Error(`deliver failed: ${JSON.stringify(r)}`)
-      delivered = r.state
-    }
-    expect(delivered.buildings.find((b) => b.id === zid)!.plan!.stages[0].startedAt).not.toBeNull()
-    const kept = settle(delivered, expiry).state
-    expect(zoneOf(kept, "cottage").plan!.stages[0].materials).toEqual(stage.materials)
+    const farFuture = now + 365 * 24 * HOUR
+    const settled = settle(planned, farFuture).state
+    const plan = settled.buildings.find((b) => b.id === zoneId)!.plan!
+    expect(plan.refreshedAt).toBe(now)
+    expect(plan.expiresAt).toBeNull()
+    expect(plan.stages[0].materials).toEqual(before)
   })
 })

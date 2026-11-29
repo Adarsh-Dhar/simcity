@@ -55,6 +55,160 @@
     "DRONE_RESPONSE_SECONDS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "OMEGA_RESIDENTIAL_TYPES[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESIDENTIAL_TYPES[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESIDENTIAL_TYPES[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_BUILDING_TYPES[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_BUILDING_TYPES[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_BUILDING_TYPES[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_BUILDING_TYPES[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_BUILDING_TYPES[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_BUILDING_TYPES[5]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_BUILDING_TYPES[6]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_BUILDING_TYPES[7]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_COMPONENTS[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_COMPONENTS[0].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_COMPONENTS[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_COMPONENTS[1].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_COMPONENTS[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_COMPONENTS[2].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[0].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[1].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[2].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_LAB_PRODUCTION_COST": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-27",
+      "sourceUrl": "https://simcity-buildit.fandom.com/wiki/OMEGA_Lab"
+    },
+    "OMEGA_LAB_DURATION_SECONDS.omega_material_1": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_LAB_DURATION_SECONDS.omega_material_2": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_LAB_DURATION_SECONDS.omega_material_3": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_RECIPES.omega_material_1.outputId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_RECIPES.omega_material_1.durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_RECIPES.omega_material_2.outputId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_RECIPES.omega_material_2.durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_RECIPES.omega_material_3.outputId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_RECIPES.omega_material_3.durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_UPGRADE_LEVELS[0]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_UPGRADE_LEVELS[1]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_UPGRADE_LEVELS[2]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_UPGRADE_LEVELS[3]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_UPGRADE_LEVELS[4]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "residentialTypes": [
