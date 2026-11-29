@@ -1198,6 +1198,9 @@ export function createInitialCity(id: string, now = Date.now()): CityState {
     event: null,
     lastEventEndedAt: 0,
     population: 0,
+    // New cities start on manual production, so the one-time auto-run migration
+    // must not later reinterpret a deliberate auto-run choice as a legacy default.
+    manualProductionMigratedAt: now,
   }
   state = withConnectivity(state)
   state = ensureObjectives(state, now)

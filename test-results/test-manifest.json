@@ -81,6 +81,7 @@
     "lib/game/__tests__/hotspots.test.ts",
     "lib/game/__tests__/integration.test.ts",
     "lib/game/__tests__/m8-units.test.ts",
+    "lib/game/__tests__/maxis-manor-placement.test.ts",
     "lib/game/__tests__/migrationChain.test.ts",
     "lib/game/__tests__/mn-property-10.test.ts",
     "lib/game/__tests__/mn-property-13.test.ts",
@@ -314,6 +315,7 @@
     "lib/server/__tests__/friends.db.test.ts",
     "lib/server/__tests__/leaderboards.db.test.ts",
     "lib/server/__tests__/m8Actions.test.ts",
+    "lib/server/__tests__/manualProductionMigration.db.test.ts",
     "lib/server/__tests__/market.db.test.ts",
     "lib/server/__tests__/marketStats.db.test.ts",
     "lib/server/__tests__/migrationChain.db.test.ts",
@@ -323,6 +325,7 @@
     "lib/server/__tests__/passPointScale.db.test.ts",
     "lib/server/__tests__/pipeline.db.test.ts",
     "lib/server/__tests__/portProperties.db.test.ts",
+    "lib/server/__tests__/portRequest.db.test.ts",
     "lib/server/__tests__/projects.db.test.ts",
     "lib/server/__tests__/property-1.db.test.ts",
     "lib/server/__tests__/property-11.db.test.ts",
@@ -348,7 +351,7 @@
     "scripts/asset-ledger.test.ts",
     "scripts/test-manifest.test.ts"
   ],
-  "total": 347,
-  "pureCount": 300,
-  "dbCount": 47
+  "total": 350,
+  "pureCount": 301,
+  "dbCount": 49
 }

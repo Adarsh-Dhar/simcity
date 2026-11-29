@@ -1,7 +1,7 @@
 // Task 13.2: migration chain registration.
 // **Validates: Requirements 2.4, 3.10, 3.11, 6.9, 6.10, 14.10**
 import { describe, expect, it } from "vitest"
-import { ALL_MIGRATION_STEPS, MIGRATION_CHAIN_ORDER, migrateCity, runMigrationChain } from "../../accounts"
+import { ALL_MIGRATION_STEPS, MIGRATION_CHAIN_ORDER, SAVE_VERSION, migrateCity, runMigrationChain } from "../../accounts"
 import { createInitialCity } from "../engine"
 import { RETIRED_REGION_MAP } from "../regions.catalogue"
 import type { CityState, TrainState } from "../types"
@@ -79,8 +79,10 @@ describe("runMigrationChain", () => {
       autoRun: true,
     }
     const city = { ...createInitialCity("c", 1000), buildings: [autoBuilding] } as unknown as CityState
+    // A v6 save predates the marker createInitialCity now stamps for new cities.
+    delete city.manualProductionMigratedAt
     const r = migrateCity({ city, v: 6 }, { now: 7000 })
-    expect(r.saved.v).toBe(6)
+    expect(r.saved.v).toBe(SAVE_VERSION)
     expect(r.saved.city.buildings[0].autoRun).toBe(false)
     expect(r.saved.city.manualProductionMigratedAt).toBe(7000)
     expect(r.changeLog?.some((e) => e.step === "manual_production")).toBe(true)

@@ -123,6 +123,7 @@ describe("migrateManualProduction", () => {
 
   it("switches autoRun recipe buildings to manual and sets the marker", () => {
     const city = { ...createInitialCity("c", 1000), buildings: [autoBuilding, manualBuilding, plainBuilding] } as unknown as CityState
+    delete city.manualProductionMigratedAt
     const r = migrateManualProduction(city, NOW)
     expect(r.city.buildings.map((b) => b.autoRun)).toEqual([false, false, undefined])
     expect(r.city.manualProductionMigratedAt).toBe(NOW)
@@ -130,7 +131,8 @@ describe("migrateManualProduction", () => {
   })
 
   it("sets the marker even when no building needs switching, so a later auto-run choice survives", () => {
-    const city = createInitialCity("c", 1000)
+    const city = { ...createInitialCity("c", 1000) }
+    delete city.manualProductionMigratedAt
     const r = migrateManualProduction(city, NOW)
     expect(r.city.manualProductionMigratedAt).toBe(NOW)
     expect(r.entries).toEqual([])
@@ -144,6 +146,15 @@ describe("migrateManualProduction", () => {
     const city = { ...createInitialCity("c", 1000), buildings: [autoBuilding], manualProductionMigratedAt: 1 } as unknown as CityState
     const r = migrateManualProduction(city, NOW)
     expect(r.city).toBe(city)
+    expect(r.entries).toEqual([])
+  })
+
+  it("marks brand-new cities as already migrated so a deliberate auto-run choice survives", () => {
+    const city = createInitialCity("c", 1000)
+    expect(city.manualProductionMigratedAt).toBe(1000)
+    const optedIn = { ...city, buildings: [autoBuilding] } as unknown as CityState
+    const r = migrateManualProduction(optedIn, NOW)
+    expect(r.city.buildings[0].autoRun).toBe(true)
     expect(r.entries).toEqual([])
   })
 })

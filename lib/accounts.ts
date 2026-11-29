@@ -34,7 +34,9 @@ const DAY_MS = 24 * 60 * 60 * 1000
 // first 32x32 cell grid, v4 the 48x48 cell grid; v5 adds the SimCity BuildIt
 // parity state (plots, building plans, trade, achievements, events).
 // v6 adds the mechanics-parity-rebuild fields (steps registered in task 13.2).
-export const SAVE_VERSION = 6
+// v7 is the current release; v6 saves are accepted and upgraded through the
+// same guarded chain below, so saves written by the previous release keep working.
+export const SAVE_VERSION = 7
 const GRID_V1 = 16
 const GRID_V2 = 160
 const GRID_V3 = 32
@@ -365,6 +367,9 @@ export function migrateCity(input: SavedCity, opts: MigrationChainOptions = {}):
     ledger: Array.isArray(legacy.ledger) ? legacy.ledger : [],
     objectives: Array.isArray(legacy.objectives) ? legacy.objectives : [],
   }
+  // createInitialCity stamps manualProductionMigratedAt for brand-new cities; a save
+  // written before that marker existed must still run the one-time migration below.
+  if (legacy.manualProductionMigratedAt === undefined) delete city.manualProductionMigratedAt
   const chain = runMigrationChain(city, opts)
   if (!chain.ok) throw new Error(`${chain.step} migration failed: ${chain.reason}`)
   return { saved: { city: chain.city, v: SAVE_VERSION }, messages, changeLog: chain.log }

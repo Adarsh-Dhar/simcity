@@ -1,6 +1,7 @@
 // Task 6.1: save migration endpoint.
 // **Validates: Requirements 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.10, 32.5**
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest"
+import { SAVE_VERSION } from "../../accounts"
 import { createInitialCity } from "../../game/engine"
 import { prepareLocalSave } from "../saveMigration"
 
@@ -30,10 +31,24 @@ describe("prepareLocalSave", () => {
 
   it("rejects bad shape and newer versions", () => {
     expect(prepareLocalSave({ v: 5, city: { buildings: [] } }, 0)).toMatchObject({ ok: false, error: "invalid_save" })
-    expect(prepareLocalSave({ v: 7, city: base() }, 0)).toMatchObject({ ok: false, error: "newer_version" })
+    expect(prepareLocalSave({ v: SAVE_VERSION + 1, city: base() }, 0)).toMatchObject({ ok: false, error: "newer_version" })
     const bad = base() as any
     bad.buildings = [{ id: "b", type: "nope", x: 1, y: 1 }]
     expect(prepareLocalSave({ v: 5, city: bad }, 0)).toMatchObject({ ok: false, error: "invalid_save" })
+  })
+
+  it("accepts a v6 save, upgrades it and runs the manual-production migration once", () => {
+    const city = base() as any
+    city.buildings = [{ id: "b", type: "brickworks", x: 1, y: 1, autoRun: true, jobs: [] }]
+    // A v6 save predates the marker createInitialCity now stamps for new cities.
+    delete city.manualProductionMigratedAt
+    const r = prepareLocalSave({ v: 6, city }, 0)
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.city.schemaVersion).toBe(SAVE_VERSION)
+    expect(r.city.buildings[0].autoRun).toBe(false)
+    expect(r.city.manualProductionMigratedAt).toBe(0)
+    expect(r.changeLog.some((e) => e.step === "manual_production")).toBe(true)
   })
 })
 
@@ -97,7 +112,7 @@ describe.skipIf(!databaseUrl)("POST /api/city/migrate (DB)", () => {
     const city = (await db.query("SELECT version FROM cities WHERE account_id = $1", [accountId])).rows[0]
     expect(city.version).toBe(0)
     expect((await auditRows(accountId))[0].details.outcome).toBe("failure")
-    const newer = await call(cookie, { save: { v: 7, city: {} } })
+    const newer = await call(cookie, { save: { v: SAVE_VERSION + 1, city: {} } })
     expect(((await newer.json()) as any).error).toBe("newer_version")
   })
 
