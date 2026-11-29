@@ -17,7 +17,7 @@ export interface VisitBuilding {
   readonly rotation: number
   readonly level: number
 }
-/** Read-only view of a City: buildings, level and Population only. No inventory, balances or Session data. */
+/** Read-only view of a City: buildings, level, Population and the owner's lighting preferences. No inventory, balances or Session data. */
 export interface VisitSnapshot {
   readonly cityId: string
   readonly ownerId: string
@@ -25,6 +25,12 @@ export interface VisitSnapshot {
   readonly level: number
   readonly population: number
   readonly buildings: VisitBuilding[]
+  /** Owner's time-of-day setting; visitors see the lighting the owner selected (Meteorology Center). */
+  readonly timeOfDay?: CityState["timeOfDay"]
+  /** Owner's per-Region Time_Setting hours. */
+  readonly regionTimeSettings?: CityState["regionTimeSettings"]
+  /** Owner's Region theme id, used to pick the Region whose lighting applies. */
+  readonly satelliteTheme?: string
 }
 export type VisitResult = { ok: true; snapshot: VisitSnapshot } | { ok: false; error: typeof ERROR_CODES.notFound }
 
@@ -46,6 +52,13 @@ export function toVisitSnapshot(cityId: string, ownerId: string, ownerName: stri
       rotation: b.rotation,
       level: b.level,
     })),
+    // Lighting preferences are public (visitors see the owner's selected time); include them
+    // only when set so the snapshot stays minimal for cities that never used the feature.
+    ...(state.timeOfDay ? { timeOfDay: state.timeOfDay } : {}),
+    ...(state.regionTimeSettings && Object.keys(state.regionTimeSettings).length > 0
+      ? { regionTimeSettings: state.regionTimeSettings }
+      : {}),
+    ...(state.satelliteTheme ? { satelliteTheme: state.satelliteTheme } : {}),
   }
 }
 

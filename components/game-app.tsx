@@ -1086,7 +1086,14 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             ghostOk={sceneGhostOk}
             placeTiles={visitScene ? null : placeTiles}
             now={now}
-            timeOfDay={regionTimeOfDay(city, city.satelliteTheme ?? CAPITAL_REGION_ID)}
+            timeOfDay={
+              visit
+                ? regionTimeOfDay(
+                    { timeOfDay: visit.snapshot.timeOfDay, regionTimeSettings: visit.snapshot.regionTimeSettings },
+                    visit.snapshot.satelliteTheme ?? CAPITAL_REGION_ID,
+                  )
+                : regionTimeOfDay(city, city.satelliteTheme ?? CAPITAL_REGION_ID)
+            }
             coverage={visitScene ? null : cov}
             overlay={visitScene ? null : overlay ?? (selected ? cov.load[selected.id]?.kind ?? null : null)}
             ghostNet={ghostNet}
@@ -1712,7 +1719,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       <div className="mn-grid cols-2">
         <CompetitionsPanel />
         <SeasonPanel onClaimed={() => void api.loadCity().then((r) => r.ok && adoptHeldCity())} />
-        <DesignChallengePanel onGranted={setGrantedDesigns} />
+        <DesignChallengePanel onGranted={setGrantedDesigns} city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />
         <ContestPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />
       </div>
     ),

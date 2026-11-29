@@ -180,6 +180,10 @@ export interface VisitSnapshotView {
   level: number
   population: number
   buildings: VisitBuildingView[]
+  /** Owner's time-of-day setting, so visitors see the owner's selected lighting. */
+  timeOfDay?: { mode: "cycle" | "sunrise" | "noon" | "sunset" | "midnight"; paused: boolean; pausedAt?: number; hour?: number }
+  regionTimeSettings?: Record<string, number>
+  satelliteTheme?: string
 }
 // --- end Visits types ---
 // --- Contracts types (Req 2) ---

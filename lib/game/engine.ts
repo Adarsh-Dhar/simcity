@@ -1847,6 +1847,12 @@ export function settle(city: CityState, now: number): { state: CityState; events
     state = rest as CityState
   }
   state = withConnectivity(state)
+  // Persist the Meteorology Center unlock once one stands finished, so a center placed before
+  // the flag existed — or one whose placement predates this rule — still unlocks time control
+  // permanently, even after the building is stored or demolished (Req 15.3).
+  if (!state.timeControlUnlocked && buildings.some((b) => b.type === "meteorology_center" && b.status === "active")) {
+    state = { ...state, timeControlUnlocked: true }
+  }
   state = settleCraftSales(state, salesUnits, now)
   state = settleOmegaSlots(state, now)
   state = settleMaintenance(state, city, now, windowMs)
@@ -2060,10 +2066,9 @@ export function placeBuilding(
   state = { ...state, buildings: [...state.buildings, building] }
   state = withConnectivity(state)
   if (def.id === GLOBAL_TRADE_HQ_ID) state = refreshGlobalOffers(state, now)
-  // Mechanics parity Req 15.3: a road-connected Meteorology_Center unlocks time control for good.
-  if (def.id === "meteorology_center" && state.buildings.some((b) => b.id === building.id && b.connected)) {
-    state = { ...state, timeControlUnlocked: true }
-  }
+  // Meteorology Center (Req 15.3): placing it unlocks time control permanently — the center can
+  // be stored afterwards and the unlock persists. Road connection is not required.
+  if (def.id === "meteorology_center") state = { ...state, timeControlUnlocked: true }
 
   const xpGain = (def.cost.coins ?? 0) * PROGRESSION.xpPerCoinSpentOnConstruction
   const { state: xpState, events } = gainXp(state, xpGain, now)

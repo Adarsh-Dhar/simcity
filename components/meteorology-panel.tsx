@@ -25,7 +25,7 @@ export default function MeteorologyPanel({ city, act, onClose }: MeteorologyPane
   return (
     <PanelLayout title="Meteorology Center" panelId="meteorology" onClose={onClose}>
       <PanelSection title="Time of day" testId="meteorology-controls">
-        {!unlocked && <p className="mn-muted" data-testid="meteorology-locked">A road-connected Meteorology_Center must be placed first.</p>}
+        {!unlocked && <p className="mn-muted" data-testid="meteorology-locked">Place a Meteorology_Center to unlock time controls.</p>}
         <label>
           Region{" "}
           <select aria-label="Region" value={regionId} onChange={(e) => { setRegionId(e.target.value); setDraft(null) }}>

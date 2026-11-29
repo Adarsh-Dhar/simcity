@@ -1,13 +1,19 @@
 "use client"
 import { useCallback, useEffect, useState } from "react"
 import { api, type DesignChallengeData } from "@/lib/client/api"
+import type { CityState } from "@/lib/game/types"
+import type { TimeOfDayMode } from "@/lib/game/lighting"
 import { RegionSection } from "./region-panel"
+import TimeOfDayControl from "./time-of-day-control"
 import { phaseEErrorMessage } from "./phase-e-logic"
 import { grantedDesignBuildings } from "./ui-logic"
 
 export interface DesignChallengePanelProps {
   /** Called with every reward building id granted so far, so the Build_Menu can list them (Req 14.9). */
   onGranted?: (buildingIds: string[]) => void
+  /** When provided, Time of Day controls are shown here too (Meteorology Center feature). */
+  city?: CityState
+  act?: (kind: "setTimeOfDay", payload: { mode: TimeOfDayMode; paused: boolean }, okMessage?: string) => Promise<boolean>
 }
 
 /** Text for a rejected Design_Challenge request; names the missing Design_Currency on `insufficient_currency`. */
@@ -25,7 +31,7 @@ function formatRemaining(ms: number): string {
 }
 
 /** Design_Challenge: objectives with progress, target and reward, the reward track and Leagues (Req 14.3, 14.4, 14.7). */
-export default function DesignChallengePanel({ onGranted }: DesignChallengePanelProps) {
+export default function DesignChallengePanel({ onGranted, city, act }: DesignChallengePanelProps) {
   const [data, setData] = useState<DesignChallengeData | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -62,6 +68,11 @@ export default function DesignChallengePanel({ onGranted }: DesignChallengePanel
   return (
     <div className="mn-grid">
       {message && <p role="status">{message}</p>}
+      {city && act && (
+        <RegionSection title="Time of day">
+          <TimeOfDayControl city={city} act={act} />
+        </RegionSection>
+      )}
       <RegionSection title="Design Challenge">
         {!data && <p className="mn-muted">Loading…</p>}
         {data && (

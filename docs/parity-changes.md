@@ -285,3 +285,17 @@ Sources: https://simcity-buildit.fandom.com/wiki/Club_Wars, the EA Answers FAQ a
 | Visuals | housing models derived stage from upgrade `level` only | `modelForBuilding` prefers `Building.evolutionStage` (completed plan stages) | implementation plan Milestone 2 |
 
 All new numeric values are unsourced approximations recorded in `docs/parity-sources.md` ("Residential zone catalogue"). Legacy houses (`small_house`, `highrise`, `HOUSING_UPGRADES` level multiplier) are unchanged and remain a known gap.
+
+## Meteorology Center correction (2026-11-29)
+
+Source: EA announcement "See the new Meteorology Center" (https://www.ea.com/games/simcity/simcity-buildit/news/metorology-center, retrieved 2026-11-29): level 7 unlock, free to build, one per Region including the Capital, storable after unlock, per-Region time settings, visitor-visible lighting, controls on the Photo Sharing, Submit Design and Design Challenge screens, lighting-only effect.
+
+| Change | Previous behavior | New behavior | Affected spec |
+|---|---|---|---|
+| Unlock rule | `timeControlUnlocked` required a road-connected center (`connected` flag) | Placing the center sets `timeControlUnlocked` immediately; `settle` persists the flag once a center stands active; the derived check accepts any active or finishing center regardless of `connected` | `lib/game/lighting.ts`, `lib/game/engine.ts`; supersedes mechanics-parity Req 15.3's road-connected wording |
+| Locked message | "A road-connected Meteorology_Center must be placed first." | "Place a Meteorology_Center first." | `lib/game/lighting.ts`, `components/meteorology-panel.tsx` |
+| Sourced values | `meteorology_center.cost` and `.unlockLevel` were unsourced approximations | Both are `sourced`/`verified` in `docs/parity-sources.md` (level 7, free, one per Region; `maxPerCity: 1` maps to one per Region because each Region is a separate city) | `docs/parity-sources.md`, `docs/parity-audit.md`, `data/buildit/buildings.json` |
+| Visitor lighting | `VisitSnapshot` carried buildings, level and population only; visitors always saw their own city's lighting | The snapshot now carries `timeOfDay`, `regionTimeSettings` and `satelliteTheme`; the visit scene renders the owner's selected Region lighting | `lib/server/visits.ts`, `lib/client/api.ts`, `components/game-app.tsx` |
+| Design Challenge controls | The Design Challenge screen had no time controls | `DesignChallengePanel` accepts `city`/`act` and shows `TimeOfDayControl` when provided; Photo Sharing / Submit Design screens do not exist in this client yet | `components/design-challenge-panel.tsx`, `components/game-app.tsx` |
+
+Remaining unsourced: `TIME_SETTING_STEP`, `TIME_SETTING_MAX`, `PRESET_HOURS`, `HOUR_ANCHORS`, the night-light window, `meteorology_center.buildTime` and `.footprint`.

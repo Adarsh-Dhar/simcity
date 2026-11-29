@@ -77,9 +77,38 @@ describe("unlock on placement", () => {
     expect(timeControlUnlocked({ ...center.state, buildings: [] })).toBe(true)
   })
 
-  it("does not unlock for a center with no road", () => {
+  it("unlocks on placement regardless of road connectivity", () => {
     const center = placeBuilding(rich(), { type: METEOROLOGY_CENTER_ID, x: 30, y: 30 }, 0)
-    if (center.ok) expect(center.state.timeControlUnlocked).toBeUndefined()
+    if (center.ok) expect(center.state.timeControlUnlocked).toBe(true)
+  })
+})
+
+describe("timeControlUnlocked", () => {
+  const cityWithCenter = (status: "active" | "under_construction", endsAt: number | null, connected = false): CityState => ({
+    ...base(),
+    buildings: [
+      {
+        id: "m1",
+        type: METEOROLOGY_CENTER_ID,
+        x: 0,
+        y: 0,
+        rotation: 0,
+        level: 1,
+        status,
+        endsAt,
+        buffer: 0,
+        connected,
+        jobs: [],
+      },
+    ],
+  })
+
+  it("needs no road connection: an active or finishing center unlocks", () => {
+    expect(timeControlUnlocked(cityWithCenter("active", null))).toBe(true)
+    expect(timeControlUnlocked(cityWithCenter("under_construction", null))).toBe(true)
+    expect(timeControlUnlocked(cityWithCenter("under_construction", 2_000), 3_000)).toBe(true)
+    expect(timeControlUnlocked(cityWithCenter("under_construction", 2_000), 1_000)).toBe(false)
+    expect(timeControlUnlocked(base())).toBe(false)
   })
 })
 

@@ -1,7 +1,7 @@
 /** Lighting presets and time-of-day resolution (gap-closure Req 13). Pure; no I/O. */
 
 import { duplicateAction, withIdempotencyKey } from "./engine"
-import type { ActionResult, CityState } from "./types"
+import type { ActionResult, Building, CityState } from "./types"
 
 export const METEOROLOGY_CENTER_ID = "meteorology_center"
 
@@ -170,30 +170,44 @@ export function setTimeOfDay(
   if (!TIME_OF_DAY_MODES.includes(mode) || typeof paused !== "boolean" || !Number.isFinite(now)) {
     return { ok: false, error: { code: "invalid_state", message: "Invalid time of day." } }
   }
-  if (!timeControlUnlocked(city)) return { ok: false, error: { code: "invalid_state", message: LOCKED_MESSAGE } }
+  if (!timeControlUnlocked(city, now)) return { ok: false, error: { code: "invalid_state", message: LOCKED_MESSAGE } }
   const timeOfDay: TimeOfDaySetting = paused ? { mode, paused: true, pausedAt: now } : { mode, paused: false }
   return { ok: true, state: withIdempotencyKey({ ...city, timeOfDay }, idempotencyKey) }
 }
 
-const LOCKED_MESSAGE = "A road-connected Meteorology_Center must be placed first."
+const LOCKED_MESSAGE = "Place a Meteorology_Center first."
+
+/** A center counts once it is active or its construction completes by `now`. */
+function meteorologyCenterReady(b: Building, now: number): boolean {
+  if (b.status === "active") return true
+  if (b.status !== "under_construction") return false
+  return b.endsAt === null || b.endsAt <= now
+}
 
 /**
  * Whether time control is unlocked (Req 15.3, 15.5). The persisted flag is the source of truth, so
- * demolishing or moving the center keeps it. A road-connected center also counts, which covers a
- * road built after the center was placed.
+ * storing or demolishing the center keeps it. A finished (or finishing) Meteorology_Center also
+ * counts, which covers cities saved before the flag existed. Road connection is not required:
+ * per the EA announcement the unlock needs only the level-7, one-per-Region building itself.
  */
-export function timeControlUnlocked(city: CityState): boolean {
-  return city.timeControlUnlocked === true || city.buildings.some((b) => b.type === METEOROLOGY_CENTER_ID && b.connected)
+export function timeControlUnlocked(city: CityState, now: number = Date.now()): boolean {
+  return (
+    city.timeControlUnlocked === true ||
+    city.buildings.some((b) => b.type === METEOROLOGY_CENTER_ID && meteorologyCenterReady(b, now))
+  )
 }
 
 /** Time_Setting hour of a Region, or undefined when none was stored (Req 15.2, 15.4). */
-export function regionTimeSetting(city: CityState, regionId: string): number | undefined {
+export function regionTimeSetting(city: Pick<CityState, "regionTimeSettings">, regionId: string): number | undefined {
   const v = city.regionTimeSettings?.[regionId]
   return typeof v === "number" ? v : undefined
 }
 
 /** Scene setting for a Region: its stored hour when present, else the city's legacy setting (Req 15.4, 15.9). */
-export function regionTimeOfDay(city: CityState, regionId: string): TimeOfDaySetting | undefined {
+export function regionTimeOfDay(
+  city: Pick<CityState, "timeOfDay" | "regionTimeSettings">,
+  regionId: string,
+): TimeOfDaySetting | undefined {
   const hour = regionTimeSetting(city, regionId)
   return hour === undefined ? city.timeOfDay : { mode: "cycle", paused: true, hour }
 }

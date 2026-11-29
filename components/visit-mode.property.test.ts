@@ -73,7 +73,13 @@ describe("Visit Mode properties", () => {
             buildings: buildings.map((b) => ({ ...base.buildings[0], ...b, secret: "x" })),
           } as unknown as CityState
           const snap = toVisitSnapshot("city-id", "owner-id", name, state)
-          expect(Object.keys(snap).sort()).toEqual(["buildings", "cityId", "level", "ownerId", "ownerName", "population"])
+          // Public fields: identity, level, population, buildings and — when set — the owner's
+          // lighting preferences (Meteorology Center). Nothing else may appear.
+          const expectedKeys = ["buildings", "cityId", "level", "ownerId", "ownerName", "population"]
+          if (state.timeOfDay) expectedKeys.push("timeOfDay")
+          if (state.regionTimeSettings && Object.keys(state.regionTimeSettings).length > 0) expectedKeys.push("regionTimeSettings")
+          if (state.satelliteTheme) expectedKeys.push("satelliteTheme")
+          expect(Object.keys(snap).sort()).toEqual(expectedKeys.sort())
           expect(snap.level).toBe(level)
           expect(snap.population).toBe(population)
           expect(snap.ownerName).toBe(name)

@@ -1723,8 +1723,10 @@
       "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Vu_Tower"
     },
     "meteorology_center.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "official",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://www.ea.com/games/simcity/simcity-buildit/news/metorology-center"
     },
     "meteorology_center.buildTime": {
       "sourceType": "approximation",
@@ -1735,8 +1737,10 @@
       "confidence": "unverified"
     },
     "meteorology_center.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "official",
+      "confidence": "verified",
+      "observedAt": "2026-11-29",
+      "sourceUrl": "https://www.ea.com/games/simcity/simcity-buildit/news/metorology-center"
     },
     "maxis_manor.cost": {
       "sourceType": "approximation",
