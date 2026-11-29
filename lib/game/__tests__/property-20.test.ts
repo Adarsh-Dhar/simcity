@@ -6,7 +6,11 @@ import { SPECIALIZATIONS, SPECIALIZATION_CAPS, type SpecializationBuildingDef } 
 import { specializationBonusFor, specializationPopulationCapacity } from "../specializations"
 import type { Building } from "../types"
 
-const ALL_DEFS: SpecializationBuildingDef[] = Object.values(SPECIALIZATIONS).flatMap((s) => s.buildings)
+// Hot_Spots are area boosters, not bonus sources: they multiply the bonus of specialization
+// buildings inside their Area and contribute nothing themselves, so they are excluded here.
+const ALL_DEFS: SpecializationBuildingDef[] = Object.values(SPECIALIZATIONS)
+  .filter((s) => s.id !== "hot_spots")
+  .flatMap((s) => s.buildings)
 const AREA_DEFS = ALL_DEFS.filter((d) => d.bonusType !== "populationCapacity" && d.radius > 0)
 const CAPACITY_DEFS = ALL_DEFS.filter((d) => d.bonusType === "populationCapacity")
 

@@ -11,7 +11,7 @@ import {
   type SpecializationDef,
 } from "./config"
 import { footprintTiles } from "./engine"
-import { HOT_SPOT_BONUS_BY_LEVEL } from "./hotspots.catalogue"
+import { HOT_SPOT_AREA_BY_LEVEL, HOT_SPOT_BOOST_BY_LEVEL } from "./hotspots.catalogue"
 import type { Building, CityState, PlacementError } from "./types"
 
 interface Tile {
@@ -24,10 +24,43 @@ for (const spec of Object.values(SPECIALIZATIONS)) {
   for (const def of spec.buildings) SPEC_BY_BUILDING.set(def.id, { spec, def })
 }
 
-/** Hot_Spot bonus multiplier for a building level, read from `HOT_SPOT_BONUS_BY_LEVEL`; strictly increasing, held at the max level. */
+/**
+ * Hot_Spot boost multiplier for a building level: 1 + the sourced Boost fraction
+ * (`HOT_SPOT_BOOST_BY_LEVEL`), so level 1 is 1.15 and level 10 is 1.80. Strictly increasing,
+ * held at the max level. The multiplier is applied to the bonus of specialization buildings
+ * inside the Hot_Spot's Area — a Hot_Spot is an area booster, not a bonus source itself.
+ */
 export function hotSpotBonusFactor(level: number): number {
-  const i = Math.min(Math.max(1, Math.floor(level)), HOT_SPOT_BONUS_BY_LEVEL.length) - 1
-  return HOT_SPOT_BONUS_BY_LEVEL[i]
+  const i = Math.min(Math.max(1, Math.floor(level)), HOT_SPOT_BOOST_BY_LEVEL.length) - 1
+  return 1 + HOT_SPOT_BOOST_BY_LEVEL[i]
+}
+
+/** Boost fraction (0.15 to 0.80) a Hot_Spot building grants at its current level. */
+function hotSpotBoost(b: Building): number {
+  return hotSpotBonusFactor(b.level) - 1
+}
+
+/**
+ * Effect radius in tiles of a Hot_Spot at its current level: half the larger extent of the
+ * sourced Area table (`HOT_SPOT_AREA_BY_LEVEL`). 2x2 Hot_Spots use the square table; any other
+ * footprint uses the wide (2x3/3x2) table as an approximation — the Game has no per-axis area yet.
+ */
+export function hotSpotEffectRadius(b: Building): number {
+  const def = BUILDING_BY_ID.get(b.type)
+  const cls = def && def.width === 2 && def.height === 2 ? "square" : "wide"
+  const table = HOT_SPOT_AREA_BY_LEVEL[cls]
+  const i = Math.min(Math.max(1, Math.floor(b.level)), table.length) - 1
+  const a = table[i]
+  return Math.floor(Math.max(a.w, a.h) / 2)
+}
+
+/** Largest boost fraction among operational Hot_Spots whose Area covers `target`. */
+function hotSpotBoostFor(target: Building, hotSpots: readonly { b: Building; def: SpecializationBuildingDef }[]): number {
+  let best = 0
+  for (const { b } of hotSpots) {
+    if (inRadius(b, target, hotSpotEffectRadius(b))) best = Math.max(best, hotSpotBoost(b))
+  }
+  return best
 }
 
 /** Specialization and bonus definition for a building type, if it is a Specialization building. */
@@ -109,23 +142,31 @@ export function specializationBonusFor(
   type: "happiness" | "taxMultiplier",
 ): number {
   if (zone.status !== "active") return 0
+  const specs = operationalSpecs(buildings)
+  // Req 11.5: a Hot_Spot is an area booster — it multiplies the bonus of specialization
+  // buildings inside its sourced Area, it does not add a bonus of its own. Overlapping
+  // Hot_Spots apply only the largest boost once.
+  const hotSpots = specs.filter(({ b }) => SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots")
   let sum = 0
-  // Req 11.5: overlapping Hot_Spots of the same bonus type apply only the larger bonus once.
-  let hotSpotMax = 0
-  for (const { b, def } of operationalSpecs(buildings)) {
+  for (const { b, def } of specs) {
+    if (SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots") continue
     if (def.bonusType !== type || def.radius <= 0) continue
     if (!inRadius(b, zone, def.radius)) continue
-    if (SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots") hotSpotMax = Math.max(hotSpotMax, def.bonusValue * hotSpotBonusFactor(b.level))
-    else sum += def.bonusValue
+    sum += def.bonusValue * (1 + hotSpotBoostFor(b, hotSpots))
   }
-  return Math.min(sum + hotSpotMax, SPECIALIZATION_CAPS[type])
+  return Math.min(sum, SPECIALIZATION_CAPS[type])
 }
 
 /** Req 7.9: Population capacity bonus, once per operational building, independent of zones in range. */
 export function specializationPopulationCapacity(buildings: readonly Building[]): number {
+  const specs = operationalSpecs(buildings)
+  const hotSpots = specs.filter(({ b }) => SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots")
   let sum = 0
-  for (const { def } of operationalSpecs(buildings)) {
-    if (def.bonusType === ("populationCapacity" satisfies SpecializationBonusType)) sum += def.bonusValue
+  for (const { b, def } of specs) {
+    if (SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots") continue
+    if (def.bonusType === ("populationCapacity" satisfies SpecializationBonusType)) {
+      sum += def.bonusValue * (1 + hotSpotBoostFor(b, hotSpots))
+    }
   }
   return Math.min(sum, SPECIALIZATION_CAPS.populationCapacity)
 }

@@ -7,7 +7,7 @@ import { ESSENTIAL_SERVICE_GROUPS, ESSENTIAL_SERVICES, SPECIALIZATIONS } from ".
 import { OFFICIAL_REGIONS } from "../regions.catalogue"
 import { createInitialCity } from "../engine"
 import { hotSpotPlacementAllowed, hotSpotUpgradeCost, upgradeHotSpot } from "../hotspots"
-import { HOT_SPOT_BONUS_BY_LEVEL, HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_UPGRADE_COST_BY_LEVEL } from "../hotspots.catalogue"
+import { HOT_SPOT_BOOST_BY_LEVEL, HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_UPGRADE_COST_BY_LEVEL } from "../hotspots.catalogue"
 import { specializationBonusFor } from "../specializations"
 import type { Building, CityState } from "../types"
 
@@ -41,13 +41,21 @@ describe("Hot_Spot definitions", () => {
 })
 
 describe("old saved Hot_Spots", () => {
-  it.each(RETIRED_IDS)("%s still resolves and its bonus still applies (Req 10.14)", (id) => {
+  it.each(RETIRED_IDS)("%s still resolves and still boosts a nearby specialization building (Req 10.14)", (id) => {
     const def = hot.find((d) => d.id === id)!
     expect(def.bonusType === "populationCapacity" || def.radius > 0).toBe(true)
     if (def.bonusType === "populationCapacity") return
+    // A Hot_Spot is an area booster: it raises the bonus of specialization buildings inside
+    // its Area. A parks building next to the Hot_Spot gives the zone a larger bonus than
+    // the same building with no Hot_Spot nearby.
+    const spec = Object.values(SPECIALIZATIONS)
+      .filter((s) => s.id !== "hot_spots")
+      .flatMap((s) => s.buildings)
+      .find((d) => (d.bonusType === "happiness" || d.bonusType === "taxMultiplier") && d.bonusType === def.bonusType && d.radius > 0)!
     const zone = mk("z", "cottage", 0)
-    const bonus = specializationBonusFor(zone, [zone, mk("h", id, 1)], def.bonusType)
-    expect(bonus).toBeGreaterThan(0)
+    const boosted = specializationBonusFor(zone, [zone, mk("h", id, 1), mk("p", spec.id, 2)], def.bonusType)
+    const plain = specializationBonusFor(zone, [zone, mk("p", spec.id, 2)], def.bonusType)
+    expect(boosted).toBeGreaterThan(plain)
   })
 })
 
@@ -127,8 +135,8 @@ describe("sourced Hot_Spot values (buildit-mechanics-parity-rebuild Req 16)", ()
   it("upgrade costs and bonus factors strictly increase", () => {
     for (let i = 1; i < HOT_SPOT_UPGRADE_COST_BY_LEVEL.length; i++) expect(HOT_SPOT_UPGRADE_COST_BY_LEVEL[i]).toBeGreaterThan(HOT_SPOT_UPGRADE_COST_BY_LEVEL[i - 1])
     expect(HOT_SPOT_UPGRADE_COST_BY_LEVEL).toHaveLength(HOT_SPOT_MAX_LEVEL - 1)
-    for (let i = 1; i < HOT_SPOT_BONUS_BY_LEVEL.length; i++) expect(HOT_SPOT_BONUS_BY_LEVEL[i]).toBeGreaterThan(HOT_SPOT_BONUS_BY_LEVEL[i - 1])
-    expect(HOT_SPOT_BONUS_BY_LEVEL).toHaveLength(HOT_SPOT_MAX_LEVEL)
+    for (let i = 1; i < HOT_SPOT_BOOST_BY_LEVEL.length; i++) expect(HOT_SPOT_BOOST_BY_LEVEL[i]).toBeGreaterThan(HOT_SPOT_BOOST_BY_LEVEL[i - 1])
+    expect(HOT_SPOT_BOOST_BY_LEVEL).toHaveLength(HOT_SPOT_MAX_LEVEL)
   })
 
   it("upgrade costs are the sourced 2x2 Hot Spots wiki table (levels 2 to 10)", () => {

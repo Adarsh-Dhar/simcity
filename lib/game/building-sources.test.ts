@@ -31,6 +31,67 @@ function expectedAttributes(b: (typeof BUILDINGS)[number]): string[] {
   return attrs
 }
 
+const num = (s: string) => Number(s.replace(/_/g, ""))
+
+/** Parse a ledger cost cell like "1_000 coins, 20 bricks" or "free" into a resource map. */
+function parseCostCell(v: string): Record<string, number> | null {
+  if (/^free\b/.test(v)) return {}
+  const out: Record<string, number> = {}
+  for (const part of v.split(",")) {
+    const m = part.trim().match(/^([\d_]+)\s+([a-z_]+)$/)
+    if (!m) return null
+    out[m[2]] = (out[m[2]] ?? 0) + num(m[1])
+  }
+  return out
+}
+
+function actualCost(b: (typeof BUILDINGS)[number]): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const [k, v] of Object.entries(b.cost)) if (v) out[k] = v
+  return out
+}
+
+function actualCapacity(b: (typeof BUILDINGS)[number]): number | undefined {
+  return HOUSING_CAPACITY[b.id] ?? b.storageCapacity ?? b.service?.capacity
+}
+
+/** Compare one ledger Value cell with the building's real attribute; null means unparseable. */
+function valueMatches(attr: string, cell: string, b: (typeof BUILDINGS)[number]): boolean | null {
+  switch (attr) {
+    case "cost": {
+      const expected = parseCostCell(cell)
+      if (!expected) return null
+      const actual = actualCost(b)
+      const keys = new Set([...Object.keys(expected), ...Object.keys(actual)])
+      for (const k of keys) if ((expected[k] ?? 0) !== (actual[k] ?? 0)) return false
+      return true
+    }
+    case "buildTime": {
+      const m = cell.match(/([\d_]+)\s*s\b/)
+      return m ? num(m[1]) === b.buildSeconds : null
+    }
+    case "footprint": {
+      const m = cell.match(/(\d+)x(\d+)/)
+      return m ? Number(m[1]) === b.width && Number(m[2]) === b.height : null
+    }
+    case "unlockLevel": {
+      const m = cell.match(/level (\d+)/)
+      if (!m || num(m[1]) !== b.unlockLevel) return m ? false : null
+      const pm = cell.match(/population ([\d_]+)/)
+      if (pm) return num(pm[1]) === (b.unlockPopulation ?? -1)
+      return b.unlockPopulation === undefined
+    }
+    case "capacity": {
+      const m = cell.match(/^([\d_]+)$/)
+      if (!m) return null
+      const cap = actualCapacity(b)
+      return cap !== undefined && num(m[1]) === cap
+    }
+    default:
+      return null
+  }
+}
+
 it("has one row per building and attribute for every BUILDINGS key", () => {
   expect(section, "missing '## Base building catalogue' section in docs/parity-sources.md").not.toBe("")
   const missing: string[] = []
@@ -54,6 +115,20 @@ it("gives every row a sourced or unsourced status; sourced rows have a URL and d
     } else bad.push(key)
   }
   expect(bad).toEqual([])
+})
+
+it("ledger values match the actual BUILDINGS attributes (provenance, not just presence)", () => {
+  const problems: string[] = []
+  for (const b of BUILDINGS) {
+    for (const a of expectedAttributes(b)) {
+      const row = ledger.get(`${b.id}.${a}`)
+      if (!row) continue // missing rows are reported by the presence test above
+      const ok = valueMatches(a, row[1], b)
+      if (ok === null) problems.push(`${b.id}.${a}: unparseable ledger value "${row[1]}"`)
+      else if (!ok) problems.push(`${b.id}.${a}: ledger "${row[1]}" does not match the BUILDINGS value`)
+    }
+  }
+  expect(problems).toEqual([])
 })
 
 it("records exactly one matched, changed or not_sourced status per building, consistent with the ledger", () => {

@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest"
 import fc from "fast-check"
-import { BUILDING_BY_ID, SPECIALIZATIONS, type SpecializationBuildingDef } from "../config"
+import { BUILDING_BY_ID, SPECIALIZATIONS, SPECIALIZATION_CAPS } from "../config"
 import { footprintTiles } from "../engine"
+import { HOT_SPOT_AREA_BY_LEVEL, HOT_SPOT_BOOST_BY_LEVEL } from "../hotspots.catalogue"
 import { specializationBonusFor, validateSpecializationPlacement } from "../specializations"
 import { freshCity } from "../test-utils"
 import type { Building } from "../types"
@@ -66,21 +67,42 @@ describe("Property 32: Worship bonus applies only within radius to operational b
 })
 
 // Feature: buildit-parity-completion, Property 33: Overlapping Hot_Spots of the same type do not stack
-describe("Property 33: Overlapping Hot_Spots of the same type do not stack", () => {
+// A Hot_Spot is an area booster: it multiplies the bonus of specialization buildings inside its
+// sourced Area by (1 + Boost). Overlapping Hot_Spots apply only the largest boost once.
+describe("Property 33: Overlapping Hot_Spots apply only the largest boost", () => {
   const hotSpots = SPECIALIZATIONS.hot_spots.buildings
+  const boostable = Object.values(SPECIALIZATIONS)
+    .filter((s) => s.id !== "hot_spots")
+    .flatMap((s) => s.buildings)
+    .filter((d) => d.radius > 0 && (d.bonusType === "happiness" || d.bonusType === "taxMultiplier"))
+  const clampLevel = (level: number) => Math.min(Math.max(1, level), HOT_SPOT_BOOST_BY_LEVEL.length)
+  const boostAt = (level: number) => HOT_SPOT_BOOST_BY_LEVEL[clampLevel(level) - 1]
+  // Independent oracle for the effect radius: half the larger extent of the level's Area (2x2 table).
+  const areaRadius = (level: number) => {
+    const a = HOT_SPOT_AREA_BY_LEVEL.square[clampLevel(level) - 1]
+    return Math.floor(Math.max(a.w, a.h) / 2)
+  }
+
   for (const type of ["happiness", "taxMultiplier"] as const) {
-    it(`effective ${type} bonus equals the maximum of covering Hot_Spot bonuses, not the sum`, () => {
-      const defs: readonly SpecializationBuildingDef[] = hotSpots.filter((d) => d.bonusType === type && d.radius > 0)
+    it(`a covered specialization building gets bonusValue x (1 + max boost), not the sum`, () => {
+      const defs = boostable.filter((d) => d.bonusType === type)
       expect(defs.length).toBeGreaterThan(0)
       fc.assert(
         fc.property(
-          fc.array(fc.record({ def: fc.constantFrom(...defs), off: arbOffset }), { minLength: 1, maxLength: 6 }),
-          (placed) => {
+          fc.constantFrom(...defs),
+          fc.array(fc.record({ def: fc.constantFrom(...hotSpots), level: fc.integer({ min: 1, max: 10 }), off: arbOffset }), { maxLength: 8 }),
+          (specDef, placed) => {
             const zone = mk("zone", "cottage", ZONE_POS.x, ZONE_POS.y)
-            const spots = placed.map(({ def, off }, i) => mk(`h${i}`, def.id, ZONE_POS.x + off.dx, ZONE_POS.y + off.dy))
-            const covering = placed.filter((_, i) => distance(spots[i], zone) <= placed[i].def.radius)
-            const expected = covering.length ? Math.max(...covering.map((c) => c.def.bonusValue)) : 0
-            const actual = specializationBonusFor(zone, [zone, ...spots], type)
+            const spec = mk("s", specDef.id, ZONE_POS.x, ZONE_POS.y)
+            const spots = placed.map(({ def, level, off }, i) =>
+              mk(`h${i}`, def.id, ZONE_POS.x + off.dx, ZONE_POS.y + off.dy, { level }),
+            )
+            const maxBoost = placed.reduce(
+              (m, { level }, i) => (distance(spots[i], spec) <= areaRadius(level) ? Math.max(m, boostAt(level)) : m),
+              0,
+            )
+            const expected = Math.min(specDef.bonusValue * (1 + maxBoost), SPECIALIZATION_CAPS[type])
+            const actual = specializationBonusFor(zone, [zone, spec, ...spots], type)
             expect(actual).toBeCloseTo(expected, 10)
           },
         ),
@@ -92,10 +114,17 @@ describe("Property 33: Overlapping Hot_Spots of the same type do not stack", () 
   it("two identical overlapping Hot_Spots give the same bonus as one", () => {
     for (const def of hotSpots.filter((d) => d.radius > 0 && d.bonusType !== "populationCapacity")) {
       const zone = mk("zone", "cottage", ZONE_POS.x, ZONE_POS.y)
-      const a = mk("a", def.id, ZONE_POS.x + 3, ZONE_POS.y)
-      const b = mk("b", def.id, ZONE_POS.x, ZONE_POS.y + 3)
+      const specDef = boostable.find((d) => d.bonusType === def.bonusType)!
+      const spec = mk("s", specDef.id, ZONE_POS.x, ZONE_POS.y)
       const type = def.bonusType as "happiness" | "taxMultiplier"
-      expect(specializationBonusFor(zone, [zone, a, b], type)).toBe(def.bonusValue)
+      const near = ZONE_POS.x + 3
+      const one = specializationBonusFor(zone, [zone, spec, mk("a", def.id, near, ZONE_POS.y, { level: 5 })], type)
+      const two = specializationBonusFor(
+        zone,
+        [zone, spec, mk("a", def.id, near, ZONE_POS.y, { level: 5 }), mk("b", def.id, ZONE_POS.x, ZONE_POS.y + 3, { level: 5 })],
+        type,
+      )
+      expect(two).toBeCloseTo(one, 10)
     }
   })
 })
