@@ -1375,3 +1375,19 @@ Sourced original-game facts now on record:
 - War Store sells Disaster Cards (SimCash), War Items and Battle Boosters (War Simoleons). V.U.S.P.s appear randomly in the attack phase and pay War Points; only some disasters are effective against them.
 
 Still missing for a faithful port: per-disaster energy cost, War Item cost, War Points and building-damage values (on each card's own page), the War Items/Booster catalogues and drop sources, V.U.S.P. mechanics detail, medal tables, and the Monster Trouble stat block.
+
+## Residential zone catalogue (`lib/game/residential.catalogue.ts`, data-integrity Milestone 2, 2026-11-29)
+
+Per-stage data for the residential Building_Plan lifecycle, derived from `RESIDENTIAL_TIERS`. No published per-stage values were retrieved; every derived field is an approximation.
+
+| Constant | Value | Status | Source | Retrieved | Reason | Placeholder rationale | Area | Confidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `RESIDENTIAL_ZONE_DEFS.stages[].populationCapacity` | `ceil(residentCapacity * stage / stageCount)` per stage, capped at `residentCapacity` | unsourced | none found | 2026-11-29 | No published per-Evolution_Stage population table retrieved. | Linear ramp ending at the tier capacity (TUNE). | — | approximation |
+| `RESIDENTIAL_ZONE_DEFS.stages[].appearanceId` | `<buildingId>_e<stage>` | unsourced | none found | 2026-11-29 | Placeholder ids until per-stage models exist. | Derived placeholder (TUNE). | — | approximation |
+| `RESIDENTIAL_ZONE_DEFS.stages[].styleId` | `res_<tier>` | unsourced | none found | 2026-11-29 | Residential styles are region/architecture driven in the original; no style table retrieved. | Derived placeholder (TUNE). | — | approximation |
+| `RESIDENTIAL_ZONE_DEFS.stages[].coinsCost` | `0` (stage field supported; `ResidentialStageDef.coinsCost` override) | unsourced | none found | 2026-11-29 | No published per-stage Simoleon cost retrieved. | Mechanism implemented, value unset pending capture. | — | approximation |
+| `RESIDENTIAL_ZONE_DEFS.stages[].unlockLevel` | tier `unlockLevel` | unsourced | none found | 2026-11-29 | No published per-stage unlock levels retrieved. | Reuses the tier unlock (TUNE). | — | approximation |
+| `RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS` | `300_000` (5 min) | unsourced | none found | 2026-11-29 | The real move cooldown has not been measured in-game. | Placeholder pending capture (TUNE). | — | approximation |
+| `RESIDENTIAL_PLAN_TTL_MS` | `86_400_000` (24 h) | unsourced | none found | 2026-11-29 | The real plan-refresh interval has not been measured in-game. | Placeholder pending capture (TUNE). | — | approximation |
+| `rerollResidentialStageMaterials` | deterministic re-roll from the tier's material pool, 2-3 materials of qty 1-3 | unsourced | none found | 2026-11-29 | Refresh rules are unmeasured; deterministic seed keeps saves replayable. | Placeholder algorithm (TUNE). | — | approximation |
+| `Building.evolutionStage` / `BuildingPlan.refreshedAt` / `expiresAt` / `lastMovedAt` | new optional save fields | unsourced | n/a | 2026-11-29 | State fields, not game values; old saves lack them and fall back to tier defaults. | Added for the residential lifecycle; no published equivalent values exist. | — | approximation |

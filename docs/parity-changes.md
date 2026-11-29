@@ -270,3 +270,18 @@ Sources: https://simcity-buildit.fandom.com/wiki/Club_Wars, the EA Answers FAQ a
 | `GameDataProvenance` added | No machine-readable provenance type | `lib/game/dataProvenance.ts` defines `sourceType` (`official` / `in_game_capture` / `community_reference` / `approximation`), `confidence` (`verified` / `corroborated` / `unverified`) and evidence fields | implementation plan Milestone 1 |
 | `scripts/validate-buildit-data.ts` added | No catalogue validator | Rejects duplicate building ids, missing attributes, missing recipe inputs, invalid unlock levels, invalid reward/region/visual references, verified-without-provenance and approximation-marked-verified values, and `data/buildit` drift | implementation plan Milestone 1 |
 | Dangling Mayor's Pass reward references removed | Tier-30 rewards on all three tracks granted `season_fountain`, `season_clock_tower`, `season_banner_arch`, `season_grand_gazebo`, `season_gilded_statue` — ids that resolve to no building or decoration anywhere in the catalogues | The three tier-30 rewards are now empty objects; the unsourced placeholder tiers are unchanged otherwise | `buildit-parity-gap-closure` (found by the new validator) |
+
+## Residential zone evolution (data-integrity Milestone 2, 2026-11-29)
+
+| Change | Previous behavior | New behavior | Affected spec |
+|---|---|---|---|
+| Per-stage residential data | `RESIDENTIAL_TIERS` stages carried only `materials` + `durationSeconds`; capacity was a single flat `residentCapacity` applied at plan completion | `lib/game/residential.catalogue.ts` derives `RESIDENTIAL_ZONE_DEFS` with per-stage `appearanceId`, `styleId`, `populationCapacity`, `coinsCost`, `unlockLevel`; plans store them on each `BuildingPlanStage` | implementation plan Milestone 2 |
+| Population growth | `residents` stayed 0 until the whole plan completed, then jumped to `residentCapacity` | Residents grow to each completed stage's `populationCapacity` (never decreasing during upgrade plans); `evolutionStage` tracks completed stages for visuals | Req 2.5 superseded for intermediate stages; final capacity unchanged |
+| Stage coin cost | none | `deliverMaterial` charges `stage.coinsCost` Simoleons when the completing delivery starts construction; fails `unaffordable` before any transfer | implementation plan Milestone 2 |
+| Stage unlock levels | only the tier unlock was checked | `deliverMaterial` rejects stages whose `unlockLevel` exceeds `city.level` | implementation plan Milestone 2 |
+| Plan refresh | plans never expired or re-rolled | `BuildingPlan.expiresAt`/`refreshedAt`; `settle` re-rolls unstarted stage materials deterministically after `RESIDENTIAL_PLAN_TTL_MS`; partial deliveries clamp to new requirements | implementation plan Milestone 2 |
+| Move cooldown | zones could be moved freely | `moveBuilding` enforces `RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS` on residential zones and stamps `lastMovedAt` | implementation plan Milestone 2 |
+| Service demand | `zoneCapacityPeople` always used final `residentCapacity` | mid-plan zones demand the capacity of their last completed stage | implementation plan Milestone 2 |
+| Visuals | housing models derived stage from upgrade `level` only | `modelForBuilding` prefers `Building.evolutionStage` (completed plan stages) | implementation plan Milestone 2 |
+
+All new numeric values are unsourced approximations recorded in `docs/parity-sources.md` ("Residential zone catalogue"). Legacy houses (`small_house`, `highrise`, `HOUSING_UPGRADES` level multiplier) are unchanged and remain a known gap.

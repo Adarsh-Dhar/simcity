@@ -31,6 +31,16 @@ export interface BuildingPlanStage {
   endsAt: number | null
   /** Remaining timer milliseconds while paused (disconnected). */
   remainingMs?: number | null
+  /** Population capacity once this stage completes (residential zones). */
+  populationCapacity?: number
+  /** Simoleons charged when this stage's construction timer starts. */
+  coinsCost?: number
+  /** City level required before this stage can be constructed. */
+  unlockLevel?: number
+  /** Appearance/model id shown once this stage completes. */
+  appearanceId?: string
+  /** Residential style grouping. */
+  styleId?: string
 }
 
 export interface BuildingPlan {
@@ -38,6 +48,10 @@ export interface BuildingPlan {
   /** 1-based index of the active stage. */
   stage: number
   stages: BuildingPlanStage[]
+  /** Epoch ms when the material requirements were last (re)rolled. */
+  refreshedAt?: number
+  /** Epoch ms after which an unstarted stage's requirements refresh. */
+  expiresAt?: number | null
 }
 
 export interface Complaint {
@@ -150,6 +164,10 @@ export interface Building {
   salesCarry?: number
   /** Density tier of a residential zone (set when a plan is created or completes). */
   tier?: ResidentialTierId
+  /** Completed evolution stages of a residential zone (0 = none yet). */
+  evolutionStage?: number
+  /** Epoch ms of the last successful move (residential move cooldown). */
+  lastMovedAt?: number
   /** Disaster damage (Req 28.6); present while the building is in the repair state. */
   damage?: BuildingDamage
 }

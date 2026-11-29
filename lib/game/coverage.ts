@@ -23,6 +23,7 @@ import {
   type NetKind,
 } from "./config"
 import { defFor } from "./engine"
+import { residentialStage } from "./residential.catalogue"
 import type { Building, CityState } from "./types"
 
 export const NET_KINDS: readonly NetKind[] = ["power", "water", "sewage", "garbage", "fire", "police", "clinic", "school", "transport", "control"]
@@ -43,7 +44,16 @@ export function maintenancePerHourFor(type: string): number {
 export function zoneCapacityPeople(b: Building, def: BuildingDef): number {
   const tierId =
     b.tier ?? (b.plan !== undefined || b.residents !== undefined ? RESIDENTIAL_TIER_ORDER.find((t) => RESIDENTIAL_TIERS[t].buildingId === b.type) : undefined)
-  if (tierId) return RESIDENTIAL_TIERS[tierId].residentCapacity
+  if (tierId) {
+    const tierDef = RESIDENTIAL_TIERS[tierId]
+    // A zone mid-plan demands only the capacity of its last completed stage
+    // (or the first stage while none has completed yet).
+    if (b.plan) {
+      const completed = Math.max(0, Math.min(b.plan.stages.length, b.plan.stage - 1))
+      return residentialStage(tierId, Math.max(1, completed))?.populationCapacity ?? tierDef.residentCapacity
+    }
+    return tierDef.residentCapacity
+  }
   const base = HOUSING_CAPACITY[def.id] ?? def.needs?.power ?? 1
   return base * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, b.level - 1)
 }

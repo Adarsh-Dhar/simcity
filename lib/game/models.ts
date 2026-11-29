@@ -121,10 +121,15 @@ export function generateProceduralModel(
 }
 
 /** Model for a placed building, including the residential variant and Evolution_Stage. */
-export function modelForBuilding(def: BuildingDef, b: Pick<Building, "id" | "type" | "tier" | "level">): ModelPart[] {
+export function modelForBuilding(def: BuildingDef, b: Pick<Building, "id" | "type" | "tier" | "level" | "evolutionStage">): ModelPart[] {
   if (def.category !== "housing") return generateProceduralModel(def, { level: b.level, seed: b.id })
   const v = variantForBuilding(b)
-  const stage = evolutionStage(b.level)
+  // Residential zones track completed plan stages directly; legacy houses map
+  // their upgrade level onto the same 0..EVOLUTION_STAGE_COUNT-1 range.
+  const stage = Math.min(
+    EVOLUTION_STAGE_COUNT - 1,
+    b.evolutionStage !== undefined ? Math.max(0, b.evolutionStage) : evolutionStage(b.level),
+  )
   const base = generateProceduralModel(def, { level: b.level, seed: def.id, wall: v?.color, roof: v?.roofColor })
   const bodyH = (base[0]?.size[1] ?? 0.5) * (v?.heightScale ?? 1)
   return [...base, ...evolutionParts(stage, def.width, def.height, bodyH, v?.roofColor ?? "#b5523b")]

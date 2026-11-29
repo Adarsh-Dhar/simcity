@@ -14,6 +14,7 @@ import * as architectCatalogue from "../lib/game/architect.catalogue"
 import * as airportCatalogue from "../lib/game/airport.catalogue"
 import * as epicCatalogue from "../lib/game/epicProjects.catalogue"
 import * as manorCatalogue from "../lib/game/maxisManor.catalogue"
+import * as residentialCatalogue from "../lib/game/residential.catalogue"
 import { DELIVERY } from "../lib/game/railDispatch"
 import { CONTEST_WEEK_MS, CONTEST_EPOCH_MS, MIN_LEAGUE, MAX_LEAGUE } from "../lib/game/contest"
 import { CITY_WARS_POINTS } from "../lib/game/cityWars"
@@ -97,8 +98,12 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
         housingUpgrades: config.HOUSING_UPGRADES,
         residentialTiers: config.RESIDENTIAL_TIERS,
         residentialTierOrder: config.RESIDENTIAL_TIER_ORDER,
+        residentialZoneDefs: residentialCatalogue.RESIDENTIAL_ZONE_DEFS,
+        stagePopulationCapacity: "ceil(residentCapacity * stage / stageCount), capped at residentCapacity",
+        moveCooldownMs: residentialCatalogue.RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS,
+        planTtlMs: residentialCatalogue.RESIDENTIAL_PLAN_TTL_MS,
       },
-      provMap(ledger, ["HOUSING_CAPACITY", "HOUSING_UPGRADES", "RESIDENTIAL_TIERS"]),
+      provMap(ledger, ["HOUSING_CAPACITY", "HOUSING_UPGRADES", "RESIDENTIAL_TIERS", "RESIDENTIAL_ZONE_DEFS", "RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS", "RESIDENTIAL_PLAN_TTL_MS"]),
     ),
   })
 

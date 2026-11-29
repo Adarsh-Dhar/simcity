@@ -61,6 +61,13 @@ import { removeSkyBridgesAnchoredTo } from "./omegaServices"
 import { computeTraffic } from "./traffic"
 import { specializationBonusFor, specializationPopulationCapacity, validateSpecializationPlacement } from "./specializations"
 import { applyAbandonment, capOfflineComplaintAge, evaluateNeeds, happyMultiplier, isCompleteZone, reconcileComplaints } from "./complaints"
+import {
+  RESIDENTIAL_PLAN_TTL_MS,
+  RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS,
+  rerollResidentialStageMaterials,
+  residentialStage,
+  residentialZoneDef,
+} from "./residential.catalogue"
 import { bumpAchievement, raiseAchievementMetric } from "./achievements"
 import { bumpEventTask, settleEvents } from "./events"
 import { applyScheduledDisasters } from "./disasters"
@@ -508,17 +515,25 @@ export function zoneTaxPerHour(b: Building): number {
   return def.taxPerResidentPerHour * residents * def.taxMultiplier
 }
 
-function createBuildingPlan(tier: ResidentialTierId): BuildingPlan {
+function createBuildingPlan(tier: ResidentialTierId, now = Date.now()): BuildingPlan {
+  const zoneDef = residentialZoneDef(tier)
   return {
     tier,
     stage: 1,
-    stages: RESIDENTIAL_TIERS[tier].stages.map((s) => ({
+    refreshedAt: now,
+    expiresAt: now + RESIDENTIAL_PLAN_TTL_MS,
+    stages: zoneDef.stages.map((s) => ({
       materials: { ...s.materials },
       delivered: {},
       durationSeconds: s.durationSeconds,
       startedAt: null,
       endsAt: null,
       remainingMs: null,
+      populationCapacity: s.populationCapacity,
+      coinsCost: s.coinsCost,
+      unlockLevel: s.unlockLevel,
+      appearanceId: s.appearanceId,
+      styleId: s.styleId,
     })),
   }
 }
@@ -545,6 +560,9 @@ export function deliverMaterial(city: CityState, buildingId: string, material: S
   if (!stage) return fail(err("invalid_state", "That zone has no active Building Plan."))
   if (stage.startedAt !== null) return fail(err("invalid_state", "This stage is already under construction."))
   if (!Number.isInteger(qty) || qty < 1) return fail(err("invalid_state", "Deliver a whole quantity of at least 1."))
+  if (stage.unlockLevel !== undefined && city.level < stage.unlockLevel) {
+    return fail(err("locked", `This stage unlocks at city level ${stage.unlockLevel}.`))
+  }
   const required = stage.materials[material] ?? 0
   if (required <= 0) return fail(err("invalid_state", "This stage doesn't need that material."))
   const delivered = stage.delivered[material] ?? 0
@@ -553,6 +571,15 @@ export function deliverMaterial(city: CityState, buildingId: string, material: S
   if (qty > held) return fail(err("insufficient_input", `Not enough ${material}.`))
 
   const transfer = Math.min(qty, required - delivered)
+  const completesStage = (Object.entries(stage.materials) as [StorableId, number][]).every(([m, need]) => {
+    const next = m === material ? delivered + transfer : (stage.delivered[m] ?? 0)
+    return next >= need
+  })
+  const coinsCost = completesStage ? (stage.coinsCost ?? 0) : 0
+  if (coinsCost > 0 && !canAfford(city, { coins: coinsCost })) {
+    return fail(err("unaffordable", `This stage needs ${coinsCost} Simoleons to start construction.`))
+  }
+
   let nextStage = { ...stage, delivered: { ...stage.delivered, [material]: delivered + transfer } }
   if (stageFull(nextStage)) {
     const durationMs = nextStage.durationSeconds * 1000
@@ -566,6 +593,9 @@ export function deliverMaterial(city: CityState, buildingId: string, material: S
     inventory: { ...base.inventory, [material]: held - transfer },
     buildings: base.buildings.map((b) => (b.id === buildingId ? { ...b, plan: nextPlan } : b)),
   }
+  if (coinsCost > 0) {
+    state = payCost(state, { coins: coinsCost }, "construction_cost", `Started ${target.type} stage ${plan.stage} construction`, now, idempotencyKey)
+  }
   state = withEntry(state, makeEntry("production_input", material, -transfer, `Delivered ${material} to ${target.type}`, now, idempotencyKey))
   state = bumpObjective(state, "deliver_material", transfer)
   state = bumpEventTask(state, "deliver_material", now, transfer)
@@ -578,7 +608,6 @@ export function deliverMaterial(city: CityState, buildingId: string, material: S
  * capacity, tier and tax output until the new plan completes.
  */
 export function requestResidentialUpgrade(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
-  void now
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate) return duplicate
   const target = city.buildings.find((b) => b.id === buildingId)
@@ -596,7 +625,7 @@ export function requestResidentialUpgrade(city: CityState, buildingId: string, n
 
   const state: CityState = {
     ...city,
-    buildings: city.buildings.map((b) => (b.id === buildingId ? { ...b, tier, plan: createBuildingPlan(nextTier) } : b)),
+    buildings: city.buildings.map((b) => (b.id === buildingId ? { ...b, tier, plan: createBuildingPlan(nextTier, now) } : b)),
   }
   return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }
@@ -662,9 +691,19 @@ function stepZone(zone: Building, connected: boolean, segStart: number, segEnd: 
     const finishedAt = Math.max(stage.endsAt, cursor)
     earn(finishedAt)
     cursor = finishedAt
+    // Population grows to the completed stage's capacity; an upgrade plan never
+    // reduces residents below what the zone already housed.
+    const completedStage = plan.stages[plan.stage - 1]
+    const stageCapacity =
+      completedStage?.populationCapacity ??
+      residentialStage(plan.tier, plan.stage)?.populationCapacity ??
+      RESIDENTIAL_TIERS[plan.tier].residentCapacity
+    const grownResidents = Math.max(z.residents ?? 0, stageCapacity)
     if (plan.stage < plan.stages.length) {
       z = {
         ...z,
+        residents: grownResidents,
+        evolutionStage: plan.stage,
         plan: {
           ...plan,
           stage: plan.stage + 1,
@@ -673,7 +712,14 @@ function stepZone(zone: Building, connected: boolean, segStart: number, segEnd: 
       }
     } else {
       const { plan: _done, ...rest } = z
-      z = { ...rest, status: "active", endsAt: null, tier: plan.tier, residents: RESIDENTIAL_TIERS[plan.tier].residentCapacity }
+      z = {
+        ...rest,
+        status: "active",
+        endsAt: null,
+        tier: plan.tier,
+        residents: Math.max(grownResidents, RESIDENTIAL_TIERS[plan.tier].residentCapacity),
+        evolutionStage: plan.stages.length,
+      }
       completed = true
     }
   }
@@ -1742,6 +1788,33 @@ export function settle(city: CityState, now: number): { state: CityState; events
     return changed || nextJobs.some((j, idx) => j !== jobs[idx]) ? { ...b, jobs: nextJobs } : b
   })
 
+  // Residential plan refresh: an unstarted stage whose requirements expired
+  // re-rolls its materials deterministically; partial deliveries are clamped
+  // to the new requirements.
+  for (const [id, zone] of zones) {
+    const plan = zone.plan
+    if (!plan || plan.expiresAt == null || now < plan.expiresAt) continue
+    const stage = plan.stages[plan.stage - 1]
+    if (!stage || stage.startedAt !== null) continue
+    const materials = rerollResidentialStageMaterials(plan.tier, plan.stage, id, now)
+    const delivered: typeof stage.delivered = {}
+    for (const [m, qty] of Object.entries(stage.delivered)) {
+      const need = materials[m as StorableId] ?? 0
+      if (need > 0 && qty > 0) delivered[m as StorableId] = Math.min(qty, need)
+    }
+    zones.set(id, {
+      ...zone,
+      plan: {
+        ...plan,
+        refreshedAt: now,
+        expiresAt: now + RESIDENTIAL_PLAN_TTL_MS,
+        stages: plan.stages.map((s, i) =>
+          i === plan.stage - 1 ? { ...s, materials, delivered, startedAt: null, endsAt: null, remainingMs: null } : s,
+        ),
+      },
+    })
+  }
+
   if (zones.size > 0) {
     buildings = buildings.map((b) => {
       const z = zones.get(b.id)
@@ -1753,6 +1826,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
         endsAt: z.endsAt,
         residents: z.residents,
         tier: z.tier,
+        evolutionStage: z.evolutionStage,
         ...(z.plan ? { plan: z.plan } : {}),
         ...(z.abandoned ? { abandoned: true } : {}),
         ...(z.complaints ? { complaints: z.complaints } : {}),
@@ -1964,9 +2038,10 @@ export function placeBuilding(
         connected: false,
         jobs: [],
         autoRun: def.autoRun,
-        plan: createBuildingPlan(tier),
+        plan: createBuildingPlan(tier, now),
         residents: 0,
         tier,
+        evolutionStage: 0,
       }
     : {
         id: uid("b"),
@@ -2321,9 +2396,16 @@ export function moveBuilding(city: CityState, buildingId: string, x: number, y: 
   }
   const problem = validateMove(city, { buildingId, x, y, rotation })
   if (problem) return fail(problem)
+  if (!targetDef) return fail(err("not_found", "Building not found."))
+  if (isTierZone(targetDef) && targetDef.lastMovedAt != null && now - targetDef.lastMovedAt < RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS) {
+    return fail(err("invalid_state", "That residence was moved recently. Try again later."))
+  }
+  const zoneMove = isTierZone(targetDef)
   let state: CityState = {
     ...city,
-    buildings: city.buildings.map((b) => (b.id === buildingId ? { ...b, x, y, rotation: rotation ?? b.rotation } : b)),
+    buildings: city.buildings.map((b) =>
+      b.id === buildingId ? { ...b, x, y, rotation: rotation ?? b.rotation, ...(zoneMove ? { lastMovedAt: now } : {}) } : b,
+    ),
   }
   state = withConnectivity(state)
   return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }

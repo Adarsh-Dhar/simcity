@@ -11,6 +11,18 @@
     "RESIDENTIAL_TIERS": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "RESIDENTIAL_ZONE_DEFS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_PLAN_TTL_MS": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "housingCapacity": {
@@ -188,5 +200,241 @@
     "low",
     "medium",
     "high"
-  ]
+  ],
+  "residentialZoneDefs": {
+    "low": {
+      "tier": "low",
+      "name": "Low density",
+      "buildingId": "cottage",
+      "unlockLevel": 1,
+      "stages": [
+        {
+          "stage": 1,
+          "appearanceId": "cottage_e1",
+          "styleId": "res_low",
+          "materials": {
+            "planks": 2,
+            "tools": 1
+          },
+          "coinsCost": 0,
+          "durationSeconds": 60,
+          "populationCapacity": 3,
+          "unlockLevel": 1
+        },
+        {
+          "stage": 2,
+          "appearanceId": "cottage_e2",
+          "styleId": "res_low",
+          "materials": {
+            "bricks": 2,
+            "cement": 1
+          },
+          "coinsCost": 0,
+          "durationSeconds": 120,
+          "populationCapacity": 6,
+          "unlockLevel": 1
+        },
+        {
+          "stage": 3,
+          "appearanceId": "cottage_e3",
+          "styleId": "res_low",
+          "materials": {
+            "glass": 1,
+            "planks": 2
+          },
+          "coinsCost": 0,
+          "durationSeconds": 240,
+          "populationCapacity": 8,
+          "unlockLevel": 1
+        }
+      ],
+      "residentCapacity": 8,
+      "taxPerResidentPerHour": 1,
+      "taxMultiplier": 1
+    },
+    "medium": {
+      "tier": "medium",
+      "name": "Medium density",
+      "buildingId": "townhouse",
+      "unlockLevel": 8,
+      "stages": [
+        {
+          "stage": 1,
+          "appearanceId": "townhouse_e1",
+          "styleId": "res_medium",
+          "materials": {
+            "planks": 4,
+            "bricks": 3
+          },
+          "coinsCost": 0,
+          "durationSeconds": 300,
+          "populationCapacity": 5,
+          "unlockLevel": 8
+        },
+        {
+          "stage": 2,
+          "appearanceId": "townhouse_e2",
+          "styleId": "res_medium",
+          "materials": {
+            "cement": 3,
+            "tools": 2
+          },
+          "coinsCost": 0,
+          "durationSeconds": 600,
+          "populationCapacity": 10,
+          "unlockLevel": 8
+        },
+        {
+          "stage": 3,
+          "appearanceId": "townhouse_e3",
+          "styleId": "res_medium",
+          "materials": {
+            "glass": 3,
+            "bricks": 4
+          },
+          "coinsCost": 0,
+          "durationSeconds": 1200,
+          "populationCapacity": 15,
+          "unlockLevel": 8
+        },
+        {
+          "stage": 4,
+          "appearanceId": "townhouse_e4",
+          "styleId": "res_medium",
+          "materials": {
+            "cement": 4,
+            "planks": 4,
+            "tools": 2
+          },
+          "coinsCost": 0,
+          "durationSeconds": 1800,
+          "populationCapacity": 20,
+          "unlockLevel": 8
+        },
+        {
+          "stage": 5,
+          "appearanceId": "townhouse_e5",
+          "styleId": "res_medium",
+          "materials": {
+            "glass": 4,
+            "tools": 3
+          },
+          "coinsCost": 0,
+          "durationSeconds": 2700,
+          "populationCapacity": 24,
+          "unlockLevel": 8
+        }
+      ],
+      "residentCapacity": 24,
+      "taxPerResidentPerHour": 1.5,
+      "taxMultiplier": 1.25
+    },
+    "high": {
+      "tier": "high",
+      "name": "High density",
+      "buildingId": "apartment_block",
+      "unlockLevel": 16,
+      "stages": [
+        {
+          "stage": 1,
+          "appearanceId": "apartment_block_e1",
+          "styleId": "res_high",
+          "materials": {
+            "cement": 6,
+            "bricks": 6
+          },
+          "coinsCost": 0,
+          "durationSeconds": 900,
+          "populationCapacity": 9,
+          "unlockLevel": 16
+        },
+        {
+          "stage": 2,
+          "appearanceId": "apartment_block_e2",
+          "styleId": "res_high",
+          "materials": {
+            "planks": 6,
+            "tools": 4
+          },
+          "coinsCost": 0,
+          "durationSeconds": 1800,
+          "populationCapacity": 18,
+          "unlockLevel": 16
+        },
+        {
+          "stage": 3,
+          "appearanceId": "apartment_block_e3",
+          "styleId": "res_high",
+          "materials": {
+            "glass": 6,
+            "cement": 6
+          },
+          "coinsCost": 0,
+          "durationSeconds": 3600,
+          "populationCapacity": 26,
+          "unlockLevel": 16
+        },
+        {
+          "stage": 4,
+          "appearanceId": "apartment_block_e4",
+          "styleId": "res_high",
+          "materials": {
+            "bricks": 8,
+            "tools": 5
+          },
+          "coinsCost": 0,
+          "durationSeconds": 5400,
+          "populationCapacity": 35,
+          "unlockLevel": 16
+        },
+        {
+          "stage": 5,
+          "appearanceId": "apartment_block_e5",
+          "styleId": "res_high",
+          "materials": {
+            "glass": 8,
+            "cement": 8
+          },
+          "coinsCost": 0,
+          "durationSeconds": 7200,
+          "populationCapacity": 43,
+          "unlockLevel": 16
+        },
+        {
+          "stage": 6,
+          "appearanceId": "apartment_block_e6",
+          "styleId": "res_high",
+          "materials": {
+            "planks": 8,
+            "glass": 6,
+            "tools": 6
+          },
+          "coinsCost": 0,
+          "durationSeconds": 10800,
+          "populationCapacity": 52,
+          "unlockLevel": 16
+        },
+        {
+          "stage": 7,
+          "appearanceId": "apartment_block_e7",
+          "styleId": "res_high",
+          "materials": {
+            "cement": 10,
+            "glass": 10,
+            "tools": 8
+          },
+          "coinsCost": 0,
+          "durationSeconds": 14400,
+          "populationCapacity": 60,
+          "unlockLevel": 16
+        }
+      ],
+      "residentCapacity": 60,
+      "taxPerResidentPerHour": 2,
+      "taxMultiplier": 1.5
+    }
+  },
+  "stagePopulationCapacity": "ceil(residentCapacity * stage / stageCount), capped at residentCapacity",
+  "moveCooldownMs": 300000,
+  "planTtlMs": 86400000
 }

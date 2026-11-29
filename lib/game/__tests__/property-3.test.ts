@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import fc from "fast-check"
 import { RESIDENTIAL_TIERS, RESIDENTIAL_TIER_ORDER } from "../config"
+import { residentialStage } from "../residential.catalogue"
 import type { ResidentialTierId } from "../config"
 import { deliverMaterial, placeBuilding, settle } from "../engine"
 import type { PlaceRequest } from "../engine"
@@ -95,11 +96,14 @@ describe("Property 3", () => {
           now = endsAt
           const zone = city.buildings.find((b) => b.id === zoneId)!
           if (s < def.stages.length - 1) {
-            // Req 2.5: next stage active, delivered quantities reset, residents not yet added.
+            // Req 2.5 + Milestone 2: the next stage is active with reset
+            // deliveries; residents grow to the just-completed stage's
+            // population capacity (never above the final capacity).
             expect(zone.plan!.stage).toBe(s + 2)
             expect(zone.plan!.stages[s + 1].delivered).toEqual({})
             expect(zone.plan!.stages[s + 1].startedAt).toBeNull()
-            expect(zone.residents).toBe(0)
+            expect(zone.residents).toBe(residentialStage(tier, s + 1)!.populationCapacity)
+            expect(zone.evolutionStage).toBe(s + 1)
           } else {
             // Req 2.6: zone complete, capacity added once.
             expect(zone.plan).toBeUndefined()

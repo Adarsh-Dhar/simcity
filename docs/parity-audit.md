@@ -599,7 +599,7 @@ This table replaces the 12-item acceptance checklist. It is the status of the 21
 - Sourced before: 37
 - Unsourced before: 222
 - Sourced after: 72
-- Unsourced after: 1016
+- Unsourced after: 1025
 - Drone_Dispatcher call sites: 1 (outside tests: `lib/game/serviceEvents.ts:109`, called from `settleServiceEvents`, which `lib/game/engine.ts:1772` calls from `settle()`)
 
 Counting method for the sourced and unsourced counts (recounted 2026-11-29 under the canonical rule; `lib/game/parity-counts.test.ts` regenerates them): rows of `docs/parity-sources.md` whose cell under the table's `Status` column is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began) recounted under the same rule: 37 sourced and 222 unsourced (the earlier figure of 199 used a literal third-column count that missed rows in tables whose `Status` column is not third). "After" is the ledger now: 72 sourced and 1,016 unsourced. Of the "after" rows, 803 are the per-building base catalogue rows (3 sourced, 800 unsourced); without them the count is 69 sourced and 216 unsourced.

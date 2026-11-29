@@ -1750,6 +1750,10 @@ export const PLOTS: readonly PlotDef[] = buildPlots()
 export interface ResidentialStageDef {
   materials: Partial<Record<MaterialId | ItemId, number>>
   durationSeconds: number
+  /** Simoleons charged when this stage's construction timer starts (unsourced). */
+  coinsCost?: number
+  /** City level required before this stage can be constructed (unsourced). */
+  unlockLevel?: number
 }
 
 export interface ResidentialTierDef {
