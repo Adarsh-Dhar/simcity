@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { CURRENCY_LABELS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, MARKET_REFERENCE_PRICES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
+import { CURRENCY_LABELS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, SIMULATED_RESOURCE_REFERENCE_PRICES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
 import { computeCoverage, computeServiceCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import { simulateVehicles } from "@/lib/game/vehicles"
 import { ownsOmegaBuilding } from "@/lib/game/omega"
@@ -1580,7 +1580,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const marketPrices = useMemo<MarketPrice[]>(
     () =>
       RESOURCES.map((resource) => {
-        const referenceCoins = MARKET_REFERENCE_PRICES[resource]
+        const referenceCoins = SIMULATED_RESOURCE_REFERENCE_PRICES[resource]
         return {
           resource,
           referenceCoins,

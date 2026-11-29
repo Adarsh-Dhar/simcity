@@ -41,8 +41,8 @@ export function lacksServiceCoverage(cov: Coverage, city: Pick<CityState, "build
  * missing, covered, or already has an event of this kind that is unhandled or
  * was raised in the same slot. Pure and deterministic.
  */
-export function raiseServiceEvent(city: CityState, kind: ServiceEventKind, buildingId: string, now: number): CityState {
-  if (!lacksServiceCoverage(computeCoverage(city.buildings), city, kind, buildingId)) return city
+export function raiseServiceEvent(city: CityState, kind: ServiceEventKind, buildingId: string, now: number, cov?: Coverage): CityState {
+  if (!lacksServiceCoverage(cov ?? computeCoverage(city.buildings), city, kind, buildingId)) return city
   const slot = serviceEventSlot(now)
   const events = city.serviceEvents ?? []
   if (events.some((e) => e.kind === kind && e.buildingId === buildingId && (e.handledAt === undefined || serviceEventSlot(e.startedAt) === slot))) return city
@@ -98,7 +98,7 @@ export function settleServiceEvents(city: CityState, now: number): CityState {
   const cov = computeCoverage(state.buildings)
   for (const b of state.buildings) {
     for (const kind of SERVICE_EVENT_KINDS) {
-      if (lacksServiceCoverage(cov, state, kind, b.id)) state = raiseServiceEvent(state, kind, b.id, now)
+      if (lacksServiceCoverage(cov, state, kind, b.id)) state = raiseServiceEvent(state, kind, b.id, now, cov)
     }
   }
 
@@ -106,7 +106,7 @@ export function settleServiceEvents(city: CityState, now: number): CityState {
     if (known.has(e.id)) continue
     const b = state.buildings.find((x) => x.id === e.buildingId)
     if (!b) continue
-    const dispatched = dispatchDroneIfAvailable(state, e.id, centreOf(b), now)
+    const dispatched = dispatchDroneIfAvailable(state, e.id, centreOf(b), now, cov)
     if (dispatched === state) continue
     const drone = dispatched.omega?.drones.find((d) => d.targetEventId === e.id)
     state = {

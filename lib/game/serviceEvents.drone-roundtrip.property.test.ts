@@ -45,30 +45,36 @@ describe("Service_Event drone round trip", () => {
           expect(dispatched.length).toBeGreaterThan(0)
           dispatchedCases++
 
+          // Group drones by their busyUntil boundary: identical whole-city
+          // settlements are run once per distinct boundary, not per drone.
+          const byBoundary = new Map<number, typeof dispatched>()
           for (const d of dispatched) {
             const end = d.busyUntil!
             expect(end).toBe(T + RESPONSE_MS)
-            const ev = after.serviceEvents!.find((e) => e.id === d.targetEventId)!
-            expect(ev.droneId).toBe(d.id)
-            expect(ev.handledAt).toBeUndefined()
-
-            // one ms before the end: still busy, event still open
+            byBoundary.set(end, [...(byBoundary.get(end) ?? []), d])
+          }
+          for (const [end, group] of byBoundary) {
+            // one ms before the end: still busy, events still open
             const early = settleServiceEvents(after, end - 1)
-            expect(early.omega!.drones.find((x) => x.id === d.id)).toEqual(d)
-            expect(early.serviceEvents!.find((e) => e.id === ev.id)!.handledAt).toBeUndefined()
-
-            // exactly at busyUntil: event handled at busyUntil, drone available again
+            // exactly at busyUntil: events handled, drones available again
             const done = settleServiceEvents(after, end)
-            const handled = done.serviceEvents!.find((e) => e.id === ev.id)!
-            expect(handled.handledAt).toBeDefined()
-            expect(handled.handledAt!).toBeGreaterThanOrEqual(end)
-            const now = done.omega!.drones.find((x) => x.id === d.id)!
-            // available (busyUntil <= end) unless re-dispatched in this same pass to a new event
-            if ((now.busyUntil ?? 0) > end) {
-              expect(now.dispatchedAt).toBe(end)
-              expect(now.targetEventId).not.toBe(ev.id)
-            } else {
-              expect(now.busyUntil ?? 0).toBeLessThanOrEqual(end)
+            for (const d of group) {
+              const ev = after.serviceEvents!.find((e) => e.id === d.targetEventId)!
+              expect(ev.droneId).toBe(d.id)
+              expect(ev.handledAt).toBeUndefined()
+              expect(early.omega!.drones.find((x) => x.id === d.id)).toEqual(d)
+              expect(early.serviceEvents!.find((e) => e.id === ev.id)!.handledAt).toBeUndefined()
+              const handled = done.serviceEvents!.find((e) => e.id === ev.id)!
+              expect(handled.handledAt).toBeDefined()
+              expect(handled.handledAt!).toBeGreaterThanOrEqual(end)
+              const now = done.omega!.drones.find((x) => x.id === d.id)!
+              // available (busyUntil <= end) unless re-dispatched in this same pass to a new event
+              if ((now.busyUntil ?? 0) > end) {
+                expect(now.dispatchedAt).toBe(end)
+                expect(now.targetEventId).not.toBe(ev.id)
+              } else {
+                expect(now.busyUntil ?? 0).toBeLessThanOrEqual(end)
+              }
             }
           }
         },

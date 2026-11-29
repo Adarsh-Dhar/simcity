@@ -8,7 +8,7 @@ import { BASE_TIME, freshCity } from "../test-utils"
 import type { Building, CityState } from "../types"
 
 const FACTORY_IDS = Object.keys(FACTORY_RECIPES)
-const SHOPS = Object.entries(ITEM_RECIPES).flatMap(([type, def]) => def.recipes.map((r) => ({ type, recipeId: r.id })))
+const SHOPS = Object.entries(ITEM_RECIPES).filter(([, d]) => !d.retired).flatMap(([type, def]) => def.recipes.map((r) => ({ type, recipeId: r.id })))
 
 function cityWith(type: string, extra: Record<string, number>): CityState {
   const base = freshCity("p9", BASE_TIME)
@@ -18,7 +18,7 @@ function cityWith(type: string, extra: Record<string, number>): CityState {
     x: 8,
     y: 8,
     rotation: 0,
-    level: 1,
+    level: 99,
     status: "active",
     endsAt: null,
     buffer: 0,

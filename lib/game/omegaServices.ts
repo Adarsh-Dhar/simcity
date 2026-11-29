@@ -36,7 +36,7 @@ export function centreOf(b: Building): { x: number; y: number } {
  * The bridge extends coverage from its `fromBuildingId` anchor to its `toBuildingId` anchor. A
  * bridge whose anchor building is gone (demolished) extends nothing (Req 6.8).
  */
-export function tileInControlNetCoverage(city: Pick<CityState, "buildings"> & { omega?: CityState["omega"] }, tile: { x: number; y: number }): boolean {
+export function tileInControlNetCoverage(city: Pick<CityState, "buildings"> & { omega?: CityState["omega"] }, tile: { x: number; y: number }, cov?: ReturnType<typeof computeCoverage>): boolean {
   for (const bridge of city.omega?.skyBridges ?? []) {
     const from = city.buildings.find((b) => b.id === bridge.fromBuildingId)
     const to = city.buildings.find((b) => b.id === bridge.toBuildingId)
@@ -44,7 +44,7 @@ export function tileInControlNetCoverage(city: Pick<CityState, "buildings"> & { 
     const c = centreOf(to)
     if (Math.hypot(c.x - tile.x, c.y - tile.y) <= SKY_BRIDGE_MAX_SPAN) return true
   }
-  const cov = computeCoverage([...city.buildings])
+  cov = cov ?? computeCoverage([...city.buildings])
   for (const [id, load] of Object.entries(cov.load)) {
     if (load.kind !== "control") continue
     const provider = city.buildings.find((b) => b.id === id)
@@ -75,12 +75,12 @@ export function activeDrones(city: Pick<CityState, "omega">, now: number): Emerg
  * and the event resolves successfully. With no coverage or no idle drone the city is returned
  * unchanged, so the event keeps its standard duration and outcome (Req 8.2).
  */
-export function dispatchDroneIfAvailable(city: CityState, eventId: string, eventTile: { x: number; y: number }, now: number): CityState {
+export function dispatchDroneIfAvailable(city: CityState, eventId: string, eventTile: { x: number; y: number }, now: number, cov?: ReturnType<typeof computeCoverage>): CityState {
   if (omegaOf(city).drones.some((d) => d.targetEventId === eventId)) return city
   const fleet = fleetOf(city)
   const idle = fleet.findIndex((d) => (d.busyUntil ?? 0) <= now)
   if (idle < 0) return city
-  if (!tileInControlNetCoverage(city, eventTile)) return city
+  if (!tileInControlNetCoverage(city, eventTile, cov)) return city
   fleet[idle] = { id: fleet[idle].id, busyUntil: now + DRONE_RESPONSE_SECONDS * 1000, targetEventId: eventId, targetTile: { x: eventTile.x, y: eventTile.y }, dispatchedAt: now }
   return { ...city, omega: { ...omegaOf(city), drones: fleet } }
 }

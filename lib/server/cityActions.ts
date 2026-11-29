@@ -65,8 +65,12 @@ const buildingType = z.enum(ids(BUILDINGS.map((b) => b.id)))
 const plotId = z.enum(ids(PLOTS.map((p) => p.id)))
 const storableId = z.enum(ids([...MATERIAL_IDS, ...ITEM_IDS]))
 const discardable = z.enum(ids([...RESOURCES, ...MATERIAL_IDS, ...ITEM_IDS, ...SPECIAL_ITEM_IDS]))
-const itemRecipeId = z.enum(ids(Object.keys(ITEM_RECIPES)))
-const factoryRecipeId = z.enum(ids(Object.keys(FACTORY_RECIPES)))
+const itemRecipeId = z.enum(
+  ids([...new Set(Object.values(ITEM_RECIPES).flatMap((d) => d.recipes.map((r) => r.id)))] as [string, ...string[]]),
+)
+const factoryRecipeId = z.enum(
+  ids([...new Set(Object.values(FACTORY_RECIPES).flatMap((d) => d.recipes.map((r) => r.id)))] as [string, ...string[]]),
+)
 const roadType = z.enum(ids(ROAD_TYPE_ORDER))
 
 const entityId = z.string().min(1).max(64)

@@ -2,13 +2,13 @@
 // **Validates: Requirements 13.19**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { HOUR_MS, RESOURCES, TRADE, TRADE_REFERENCE_PRICES } from "../config"
+import { HOUR_MS, RESOURCES, TRADE, SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES } from "../config"
 import { storageCapacity, storageUsed } from "../engine"
 import { cancelListing, collectReturnQueue, createListing, settleTrade, TRADE_DEPOT_ID } from "../trade"
 import type { Building, CityState, StorableId } from "../types"
 import { BASE_TIME, freshCity } from "../test-utils"
 
-const ITEMS = Object.keys(TRADE_REFERENCE_PRICES) as StorableId[]
+const ITEMS = Object.keys(SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES) as StorableId[]
 const FILLER = RESOURCES[0]
 const DEPOT_ID = "depot-p46"
 
@@ -97,7 +97,7 @@ describe("Property 46: Trade quantity is conserved across every trade operation"
             } else {
               let res
               if (op.kind === "create") {
-                const price = Math.max(1, Math.round(TRADE_REFERENCE_PRICES[op.item] * op.priceFrac))
+                const price = Math.max(1, Math.round(SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[op.item] * op.priceFrac))
                 res = createListing(city, DEPOT_ID, op.item, op.qty, price, now)
               } else if (op.kind === "cancel") {
                 const id = city.tradeListings[op.pick % Math.max(1, city.tradeListings.length)]?.id ?? "missing"

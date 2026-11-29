@@ -10,7 +10,7 @@ import {
   SPECIAL_ITEMS,
   SPECIAL_ITEM_IDS,
   TRADE,
-  TRADE_REFERENCE_PRICES,
+  SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
   type SpecialItemId,
 } from "./config"
 import { bumpAchievement } from "./achievements"
@@ -61,7 +61,7 @@ export function isStorableId(id: string): id is StorableId {
 
 /** Reference (price band centre) per unit. */
 export function referencePrice(itemId: StorableId): number {
-  return TRADE_REFERENCE_PRICES[itemId]
+  return SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[itemId]
 }
 
 /** Inclusive per-unit price band for a listing of `itemId`. */
@@ -116,11 +116,14 @@ export function createListing(
   if (depot.status !== "active") return fail("under_construction", "The Trade Depot is still under construction.")
   if (!isStorableId(itemId)) return fail("not_found", "Unknown item.")
   if (!isPriceInBand(itemId, price)) return fail("invalid_state", "That price is outside the allowed price band.")
-  // Sourced Trade Depot ceiling (supply-data pack): the seller may not ask
-  // more than the published max per unit. Items with conflicted/unresolved
-  // sources have no cap here and stay band-limited only.
+  // Sourced Trade Depot ceiling (supply-data pack): the ONLY authoritative
+  // seller-side maximum. A null ceiling (missing/conflicted/anomalous source)
+  // blocks the listing — it is never treated as unlimited.
   const depotMax = tradeDepotMaxPrice(itemId)
-  if (depotMax !== null && price > depotMax) {
+  if (depotMax === null) {
+    return fail("invalid_state", "No verified maximum price exists for this item, so it cannot be listed.")
+  }
+  if (price > depotMax) {
     return fail("invalid_state", `The maximum listing price for this item is ${depotMax} Simoleons per unit.`)
   }
   const held = city.inventory[itemId] ?? 0

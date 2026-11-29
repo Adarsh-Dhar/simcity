@@ -14,7 +14,7 @@ interface AddedRecipe {
 }
 
 const ADDED_RECIPES: AddedRecipe[] = ADDED_BUILDING_IDS.flatMap((buildingId) =>
-  ITEM_RECIPES[buildingId].recipes.map((recipe) => ({ buildingId, recipe })),
+  (ITEM_RECIPES[buildingId]?.retired ? [] : ITEM_RECIPES[buildingId]?.recipes ?? []).map((recipe) => ({ buildingId, recipe })),
 )
 
 const STORABLES: string[] = [...MATERIAL_IDS, ...ITEM_IDS]
@@ -43,7 +43,7 @@ function setup(c: { added: AddedRecipe; extras: number[]; surplus: number[] }): 
     x: 0,
     y: 0,
     rotation: 0,
-    level: 1,
+    level: 99,
     status: "active",
     endsAt: null,
     buffer: 0,

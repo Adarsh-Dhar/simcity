@@ -6,7 +6,7 @@ import {
   ITEM_IDS,
   ITEM_RECIPES,
   MATERIAL_IDS,
-  TRADE_REFERENCE_PRICES,
+  SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
 } from "../config"
 
 const itemSet = new Set<string>(ITEM_IDS)
@@ -66,7 +66,7 @@ describe("catalogue properties", () => {
       fc.property(fc.constantFrom(...ITEM_IDS), (id) => {
         // No resident sale price exists (supply-data correction); only the
         // trade reference price must be positive.
-        expect(TRADE_REFERENCE_PRICES[id]).toBeGreaterThan(0)
+        expect(SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[id]).toBeGreaterThan(0)
       }),
       { numRuns: 100 },
     )

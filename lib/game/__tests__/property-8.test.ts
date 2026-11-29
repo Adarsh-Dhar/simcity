@@ -9,7 +9,7 @@ import type { Building, CityState, ProductionJob } from "../types"
 
 const BID = "p8-building"
 const FACTORY_IDS = Object.keys(FACTORY_RECIPES)
-const CRAFT_IDS = Object.keys(ITEM_RECIPES)
+const CRAFT_IDS = Object.entries(ITEM_RECIPES).filter(([, d]) => !d.retired).map(([id]) => id)
 
 function makeBuilding(type: string, status: Building["status"], jobs: ProductionJob[]): Building {
   return { id: BID, type, x: 8, y: 8, rotation: 0, level: 1, status, endsAt: null, buffer: 0, connected: true, jobs }

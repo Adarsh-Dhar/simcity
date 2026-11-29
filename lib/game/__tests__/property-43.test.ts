@@ -2,13 +2,13 @@
 // **Validates: Requirements 13.8, 13.9, 13.10, 13.11, 13.12**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { HOUR_MS, RESOURCES, TRADE, TRADE_REFERENCE_PRICES } from "../config"
+import { HOUR_MS, RESOURCES, TRADE, SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES } from "../config"
 import { storageCapacity, storageUsed } from "../engine"
 import { cancelListing, collectListingProceeds, collectReturnQueue, settleTrade } from "../trade"
 import type { CityState, StorableId, TradeListing } from "../types"
 import { BASE_TIME, freshCity } from "../test-utils"
 
-const ITEMS = Object.keys(TRADE_REFERENCE_PRICES) as StorableId[]
+const ITEMS = Object.keys(SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES) as StorableId[]
 const FILLER = RESOURCES[0]
 
 function cityWith(listing: TradeListing, free: number): CityState {
@@ -32,7 +32,7 @@ function mk(p: { itemId: StorableId; qty: number; proceeds: number }): TradeList
     buildingId: "depot",
     itemId: p.itemId,
     qty: p.qty,
-    price: TRADE_REFERENCE_PRICES[p.itemId],
+    price: SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[p.itemId],
     expiresAt: BASE_TIME + TRADE.listingDurationHours * HOUR_MS,
     proceeds: p.proceeds,
   }
@@ -104,7 +104,7 @@ describe("Property 43: Proceeds collection and listing cancellation/expiry round
     fc.assert(
       fc.property(listingArb(), fc.boolean(), (p, fits) => {
         // price above band => no simulated sales, so the full quantity is unsold at expiry
-        const listing = { ...mk(p), price: TRADE_REFERENCE_PRICES[p.itemId] * 10 }
+        const listing = { ...mk(p), price: SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[p.itemId] * 10 }
         const city = cityWith(listing, fits ? p.qty : p.qty - 1)
         const before = city.inventory[p.itemId] ?? 0
         const out = settleTrade(city, BASE_TIME, listing.expiresAt + 1)

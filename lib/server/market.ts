@@ -4,7 +4,8 @@ import { CURRENCY, HOUR_MS, MARKET, TRADE } from "../game/config"
 import { settle, storageFree } from "../game/engine"
 import { matchOrder, type OrderBook } from "../game/matching"
 import type { CityState, MarketOrder, MarketOrderSide, StorableId, TradeExecution } from "../game/types"
-import { isPriceInBand, isStorableId, TRADE_DEPOT_ID } from "../game/trade"
+import { isStorableId, TRADE_DEPOT_ID } from "../game/trade"
+import { tradeDepotMaxPrice } from "../game/supply.catalogue"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity, updateCity, type StoredCity } from "./cities"
@@ -358,7 +359,13 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       return fail(ERROR_CODES.invalidRequest, { quantity: "out_of_range" })
     }
     if (!Number.isFinite(unitPrice) || unitPrice <= 0) return fail(ERROR_CODES.invalidRequest, { unitPrice: "must_be_positive" })
-    if (!isPriceInBand(itemId, unitPrice)) return fail(ERROR_CODES.priceOutOfBand, { unitPrice: "out_of_band" })
+    // Seller orders are capped by the sourced Trade Depot maximum per unit;
+    // a null ceiling (missing/conflicted source) blocks the listing. Buyer
+    // limit prices are not constrained by an invented band.
+    if (side === "sell") {
+      const depotMax = tradeDepotMaxPrice(itemId)
+      if (depotMax === null || unitPrice > depotMax) return fail(ERROR_CODES.priceOutOfBand, { unitPrice: "out_of_band" })
+    }
 
     if (side === "sell") {
       if ((city.inventory[itemId] ?? 0) < quantity) return fail(ERROR_CODES.invalidRequest, { quantity: "insufficient_inventory" })

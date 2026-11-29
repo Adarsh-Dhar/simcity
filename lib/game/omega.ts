@@ -3,7 +3,7 @@
 //
 // Replaces the Future District (`future.ts`). Engine imports are used inside functions only,
 // so the engine -> omega -> engine cycle is safe.
-import { CURRENCY, TRADE_REFERENCE_PRICES } from "./config"
+import { CURRENCY, SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES } from "./config"
 import { computeCoverage } from "./coverage"
 import { duplicateAction, placeBuilding, spendCurrency, storageFree, withIdempotencyKey } from "./engine"
 import {
@@ -258,7 +258,7 @@ export function ownsOmegaBuilding(city: Pick<CityState, "buildings">): boolean {
 
 /** NeoSimoleons paid for one unit of a good (whole units, at least 1). */
 export function neoMallUnitPrice(goodId: string): number | null {
-  const reference = (TRADE_REFERENCE_PRICES as Record<string, number | undefined>)[goodId]
+  const reference = (SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES as Record<string, number | undefined>)[goodId]
   if (reference === undefined) return null
   return Math.max(1, Math.floor(reference * NEO_MALL_PRICE_FACTOR))
 }

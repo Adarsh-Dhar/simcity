@@ -153,7 +153,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
   })
 
   // ---- production.json ----
-  const productionProv = provMap(ledger, ["FACTORY_RECIPES", "ITEM_RECIPES", "ITEM_SALE_PRICES", "MARKET_REFERENCE_PRICES", "TRADE_REFERENCE_PRICES", "STORAGE", "STORAGE_EXPANSION"])
+  const productionProv = provMap(ledger, ["FACTORY_RECIPES", "ITEM_RECIPES", "ITEM_SALE_PRICES", "SIMULATED_RESOURCE_REFERENCE_PRICES", "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES", "STORAGE", "STORAGE_EXPANSION"])
   addEntryProvs(ledger, productionProv, "RESOURCES", config.RESOURCES)
   addEntryProvs(ledger, productionProv, "MATERIAL_IDS", config.MATERIAL_IDS)
   addEntryProvs(ledger, productionProv, "ITEM_IDS", config.ITEM_IDS)
@@ -174,8 +174,8 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
       void r
     })
   }
-  addEntryProvs(ledger, productionProv, "MARKET_REFERENCE_PRICES", config.MARKET_REFERENCE_PRICES)
-  addEntryProvs(ledger, productionProv, "TRADE_REFERENCE_PRICES", config.TRADE_REFERENCE_PRICES)
+  addEntryProvs(ledger, productionProv, "SIMULATED_RESOURCE_REFERENCE_PRICES", config.SIMULATED_RESOURCE_REFERENCE_PRICES)
+  addEntryProvs(ledger, productionProv, "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES", config.SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES)
   addEntryProvs(ledger, productionProv, "STORAGE", config.STORAGE)
   addEntryProvs(ledger, productionProv, "STORAGE_EXPANSION", config.STORAGE_EXPANSION)
   files.push({
@@ -187,8 +187,8 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
         itemIds: config.ITEM_IDS,
         factoryRecipes: config.FACTORY_RECIPES,
         itemRecipes: config.ITEM_RECIPES,
-        marketReferencePrices: config.MARKET_REFERENCE_PRICES,
-        tradeReferencePrices: config.TRADE_REFERENCE_PRICES,
+        marketReferencePrices: config.SIMULATED_RESOURCE_REFERENCE_PRICES,
+        tradeReferencePrices: config.SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
         storage: config.STORAGE,
         storageExpansion: config.STORAGE_EXPANSION,
       },

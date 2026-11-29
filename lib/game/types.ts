@@ -692,6 +692,8 @@ export interface CitizenDeal {
   declinedAt?: number | null
   /** Provenance of the generation rule; "unverified" until measured in-game. */
   generationProvenance?: "unverified" | "measured_model" | "in_game_observation" | "test_fixture"
+  /** Id of the development reward fixture that priced this offer, when simulated. */
+  rewardFixtureId?: string
 }
 
 // ---- Placement / validation ----

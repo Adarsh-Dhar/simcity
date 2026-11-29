@@ -14,7 +14,7 @@ import {
   PLOTS,
   RESOURCES,
   SPECIAL_ITEM_IDS,
-  TRADE_REFERENCE_PRICES,
+  SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
 } from "./config"
 import type { PlotDef } from "./config"
 import {
@@ -101,7 +101,7 @@ export const arbTradeListing: fc.Arbitrary<TradeListing> = fc
   })
   .map(({ priceFactor, ...l }) => ({
     ...l,
-    price: Math.max(1, Math.round(TRADE_REFERENCE_PRICES[l.itemId] * priceFactor)),
+    price: Math.max(1, Math.round(SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[l.itemId] * priceFactor)),
   }))
 
 // ---- cities ----

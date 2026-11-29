@@ -200,11 +200,11 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
   if ("ITEM_SALE_PRICES" in config) {
     problems.push(problem("reward-reference", "ITEM_SALE_PRICES must not exist: resident sale prices are per-offer citizen deals"))
   }
-  for (const id of Object.keys(config.TRADE_REFERENCE_PRICES)) {
-    if (!MATERIAL_IDS.has(id) && !ITEM_IDS.has(id)) problems.push(problem("reward-reference", `TRADE_REFERENCE_PRICES.${id}: not a material/item id`))
+  for (const id of Object.keys(config.SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES)) {
+    if (!MATERIAL_IDS.has(id) && !ITEM_IDS.has(id)) problems.push(problem("reward-reference", `SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.${id}: not a material/item id`))
   }
-  for (const id of Object.keys(config.MARKET_REFERENCE_PRICES)) {
-    if (!RESOURCE_IDS.has(id)) problems.push(problem("reward-reference", `MARKET_REFERENCE_PRICES.${id}: not a resource id`))
+  for (const id of Object.keys(config.SIMULATED_RESOURCE_REFERENCE_PRICES)) {
+    if (!RESOURCE_IDS.has(id)) problems.push(problem("reward-reference", `SIMULATED_RESOURCE_REFERENCE_PRICES.${id}: not a resource id`))
   }
 
   // ---------- reward references ----------

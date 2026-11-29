@@ -50,7 +50,7 @@ import {
   type RoadTypeId,
   CURRENCY_LABELS,
 } from "./config"
-import { COMMERCIAL_BUILDINGS } from "./supply.catalogue"
+import { COMMERCIAL_BUILDINGS, FACTORY_BUILDINGS, FACTORY_COUNT_BY_LEVEL } from "./supply.catalogue"
 import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty, zoneServiceDemandUnits, type Coverage } from "./coverage"
 import { settleOmegaSlots } from "./omega"
 import { removeSkyBridgesAnchoredTo } from "./omegaServices"
@@ -980,6 +980,7 @@ export function startCraftJob(city: CityState, buildingId: string, recipeId: str
   if (!target) return fail(err("not_found", "Building not found."))
   const cdef = ITEM_RECIPES[target.type]
   if (!cdef) return fail(err("invalid_recipe", "That building doesn't craft items."))
+  if (cdef.retired) return fail(err("invalid_state", `${cdef.name} is no longer in production.`))
   const recipe = cdef.recipes.find((r) => r.id === recipeId)
   if (!recipe) return fail(err("invalid_recipe", "Unknown recipe."))
   if (target.status !== "active") return fail(err("invalid_state", "That shop isn't finished yet."))
@@ -987,8 +988,11 @@ export function startCraftJob(city: CityState, buildingId: string, recipeId: str
   if ((recipe.requiredShopLevel ?? 1) > target.level) {
     return fail(err("locked", `That recipe needs a higher-star ${cdef.name}.`))
   }
+  // Star upgrades raise the slot count and shorten the craft time of jobs
+  // started afterwards; already-running jobs keep their stored endsAt.
+  const craftStats = craftProductionStats(target)
   // Running and uncollected (ready) jobs both occupy a slot.
-  if (target.jobs.length >= cdef.slots) return fail(err("slots_full", "All job slots are busy."))
+  if (target.jobs.length >= craftStats.slots) return fail(err("slots_full", "All job slots are busy."))
 
   const inputs = Object.entries(recipe.inputs) as [MaterialId, number][]
   const missingInputs: Partial<Record<string, number>> = {}
@@ -1024,7 +1028,7 @@ export function startCraftJob(city: CityState, buildingId: string, recipeId: str
     inputs: jobInputs,
     outputs: recipeOutputs,
     startedAt: now,
-    endsAt: now + recipe.durationSeconds * 1000,
+    endsAt: now + Math.max(1, Math.round(recipe.durationSeconds * (1 - craftStats.timeReduction))) * 1000,
     status: "running",
     workDone: 0,
   }
@@ -1033,6 +1037,24 @@ export function startCraftJob(city: CityState, buildingId: string, recipeId: str
     buildings: state.buildings.map((b) => (b.id === buildingId ? { ...b, activeRecipeId: recipe.id, jobs: [...b.jobs, job] } : b)),
   }
   return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
+}
+
+/**
+ * Production stats a commercial shop's star level grants to new craft jobs:
+ * the highest purchased upgrade tier supplies `productionSlotCount` and
+ * `productionTimeReduction` (community reference, unverified). Level 1 is
+ * unstarred; upgrades[0] takes the shop to level 2, so tier index is
+ * `level - 2`.
+ */
+export function craftProductionStats(b: Building): { slots: number; timeReduction: number } {
+  const cdef = ITEM_RECIPES[b.type]
+  if (!cdef) return { slots: 0, timeReduction: 0 }
+  const cb = COMMERCIAL_BUILDINGS.find((c) => c.id === b.type)
+  const tier = cb && b.level >= 2 ? cb.upgrades[Math.min(b.level - 2, cb.upgrades.length - 1)] : undefined
+  return {
+    slots: Math.max(1, tier?.productionSlotCount ?? cdef.slots),
+    timeReduction: Math.min(0.9, Math.max(0, tier?.productionTimeReduction ?? 0)),
+  }
 }
 
 /** Move a finished craft job's output into the Inventory and award job-collection XP. */
@@ -1941,6 +1963,24 @@ export function validatePlacement(
     city.buildings.filter((b) => b.type === def.id).length >= def.maxPerCity
   ) {
     return err("occupied", `Your city already has the maximum number of ${def.name} (${def.maxPerCity}).`)
+  }
+  // Tiered factory rules (supply-data pack): a Capital City hosts only
+  // capital factories and a Satellite_City only its own region's factories,
+  // and FACTORY_COUNT_BY_LEVEL caps how many a city may hold. Shared by the
+  // client placement preview and the server action path.
+  const factorySpec = FACTORY_BUILDINGS.find((f) => f.id === def.id)
+  if (factorySpec) {
+    const cityRegion = city.satelliteTheme ?? "capital"
+    if (factorySpec.regionId !== cityRegion) {
+      return err("locked", `${def.name} is not available in this city.`)
+    }
+    const band = [...FACTORY_COUNT_BY_LEVEL].reverse().find((b) => city.level >= b.cityLevel)
+    const maxFactories = band?.maxFactories ?? FACTORY_COUNT_BY_LEVEL[0].maxFactories
+    const regionFactoryIds = new Set(FACTORY_BUILDINGS.filter((f) => f.regionId === cityRegion).map((f) => f.id))
+    const placed = city.buildings.filter((b) => regionFactoryIds.has(b.type)).length
+    if (placed >= maxFactories) {
+      return err("occupied", `Your city already has the maximum number of factories (${maxFactories}).`)
+    }
   }
   // Manor: one placeable building per Manor bought with SimCash, and only once the Manor is
   // unlocked (level + completed Vu Tower — the same gate performMaxisManorAction applies).

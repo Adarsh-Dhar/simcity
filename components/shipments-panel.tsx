@@ -54,14 +54,21 @@ export default function ShipmentsPanel({ city, act, now: nowProp }: ShipmentsPan
       </RegionSection>
       <RegionSection title="Citizen deals">
         {deals.length === 0 && <p className="mn-muted">No deals right now.</p>}
-        {deals.map((d) => (
-          <div key={d.id} className="mn-row">
-            <Row row={d} label="Complete" onGo={() => void act("completeCitizenDeal", { dealId: d.id }, "Deal completed.")} />
-            <button className="mn-btn mn-btn-ghost" onClick={() => void act("declineCitizenDeal", { dealId: d.id }, "Deal declined.")}>
-              Decline
-            </button>
-          </div>
-        ))}
+        {deals.map((d) => {
+          const deal = city.citizenDeals?.find((x) => x.id === d.id)
+          const unverified = !deal?.generationProvenance || !["measured_model", "in_game_observation"].includes(deal.generationProvenance)
+          return (
+            <div key={d.id} className="mn-row">
+              <div>
+                <Row row={d} label="Complete" onGo={() => void act("completeCitizenDeal", { dealId: d.id }, "Deal completed.")} />
+                {unverified && <small className="mn-muted">{deal?.generationProvenance === "test_fixture" ? "SIMULATED OFFER · UNVERIFIED REWARD" : "LEGACY OFFER · UNVERIFIED REWARD"}</small>}
+              </div>
+              <button className="mn-btn mn-btn-ghost" onClick={() => void act("declineCitizenDeal", { dealId: d.id }, "Deal declined.")}>
+                Decline
+              </button>
+            </div>
+          )
+        })}
       </RegionSection>
     </div>
   )

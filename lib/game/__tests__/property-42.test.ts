@@ -2,12 +2,12 @@
 // **Validates: Requirements 13.6, 13.7**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { HOUR_MS, MARKET, TRADE, TRADE_REFERENCE_PRICES } from "../config"
+import { HOUR_MS, MARKET, TRADE, SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES } from "../config"
 import { netOfFee, saleRateMultiplier, settleTrade } from "../trade"
 import type { StorableId, TradeListing } from "../types"
 import { BASE_TIME, freshCity } from "../test-utils"
 
-const ITEMS = Object.keys(TRADE_REFERENCE_PRICES) as StorableId[]
+const ITEMS = Object.keys(SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES) as StorableId[]
 
 describe("Property 42: Simulated listing purchases follow the price-rate curve and conserve accounting", () => {
   it("rate multiplier is non-increasing in price and zero above the band", () => {
@@ -39,7 +39,7 @@ describe("Property 42: Simulated listing purchases follow the price-rate curve a
         fc.integer({ min: 0, max: 23 * HOUR_MS }),
         fc.double({ min: 0, max: 0.99, noNaN: true }),
         (itemId, qty, priceFactor, elapsed, carry) => {
-          const reference = TRADE_REFERENCE_PRICES[itemId]
+          const reference = SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[itemId]
           const price = Math.max(1, Math.round(reference * priceFactor))
           const base = freshCity("p42", BASE_TIME)
           const listing: TradeListing = {

@@ -9,7 +9,7 @@ import {
   ITEM_IDS,
   MATERIAL_IDS,
   SHIPMENTS,
-  TRADE_REFERENCE_PRICES,
+  SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
 } from "./config"
 import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import { bumpAchievement } from "./achievements"
@@ -53,7 +53,7 @@ function itemPool(level: number): StorableId[] {
 
 function referenceValue(items: ItemQuantities): number {
   let total = 0
-  for (const [id, qty] of Object.entries(items)) total += (TRADE_REFERENCE_PRICES[id as keyof typeof TRADE_REFERENCE_PRICES] ?? 1) * (qty ?? 0)
+  for (const [id, qty] of Object.entries(items)) total += (SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[id as keyof typeof SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES] ?? 1) * (qty ?? 0)
   return total
 }
 
@@ -110,9 +110,12 @@ export function generateShipment(accountId: string, level: number, slot: number,
  * captures (citizen_deal_capture_template.csv) establish a repeatable rule.
  * Marked `approximation` — never treat its output as measured/verified.
  */
-export const SIMULATED_DEAL_REWARD_FIXTURE = {
-  provenance: "approximation",
-  /** Fraction of the items' Trade-Depot reference value paid as Simoleons. */
+export const DEVELOPMENT_ONLY_CITIZEN_DEAL_REWARD_FIXTURE = {
+  mode: "development_simulation" as const,
+  provenance: "approximation" as const,
+  authoritative: false as const,
+  id: "dev-citizen-deal-reward-v1",
+  /** Fraction of the items' simulated market reference value paid as Simoleons. */
   fractionOfReferenceValue: 1.0,
 } as const
 
@@ -141,7 +144,7 @@ export function generateDeals(
     const items = pickItems(rng, level, CITIZEN_DEALS.minItems, CITIZEN_DEALS.maxItems, CITIZEN_DEALS.baseMaxQty, CITIZEN_DEALS.levelsPerQty, CITIZEN_DEALS.maxQtyCap, isRegional ? pay.heldItemIds : undefined)
     if (isRegional && Object.keys(items).length === 0) break
     const value = referenceValue(items)
-    const offeredAmount = Math.max(1, Math.floor(value * SIMULATED_DEAL_REWARD_FIXTURE.fractionOfReferenceValue))
+    const offeredAmount = Math.max(1, Math.floor(value * DEVELOPMENT_ONLY_CITIZEN_DEAL_REWARD_FIXTURE.fractionOfReferenceValue))
     const qty = Object.values(items).reduce((a, b) => a + (b ?? 0), 0)
     deals.push({
       id: `deal-${slot}-${index}`,
@@ -151,8 +154,8 @@ export function generateDeals(
       reward: { simoleons: offeredAmount, xp: Math.max(1, Math.floor(value * CITIZEN_DEALS.xpPerValue)) },
       expiresAt: (slot + 1) * CITIZEN_DEALS.slotMs,
       // Offer-instance fields. Reward algorithm status: unknown — the
-      // SIMULATED_DEAL_REWARD_FIXTURE is a development placeholder
-      // (approximation), not the real generation rule.
+      // DEVELOPMENT_ONLY_CITIZEN_DEAL_REWARD_FIXTURE is a development
+      // placeholder (approximation, authoritative: false), not the real rule.
       itemId: Object.keys(items)[0] as StorableId | undefined,
       quantity: qty,
       currency: pay.currency,
@@ -163,6 +166,7 @@ export function generateDeals(
       acceptedAt: null,
       declinedAt: null,
       generationProvenance: "test_fixture",
+      rewardFixtureId: DEVELOPMENT_ONLY_CITIZEN_DEAL_REWARD_FIXTURE.id,
     })
   }
   return deals

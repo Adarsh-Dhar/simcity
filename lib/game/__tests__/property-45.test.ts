@@ -2,13 +2,13 @@
 // **Validates: Requirements 13.15, 13.16, 13.17, 13.18**
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
-import { RESOURCES, TRADE_REFERENCE_PRICES } from "../config"
+import { RESOURCES, SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES } from "../config"
 import { storageCapacity, storageUsed } from "../engine"
 import { buyGlobalOffer } from "../trade"
 import type { CityState, StorableId, TradeOffer } from "../types"
 import { BASE_TIME, freshCity } from "../test-utils"
 
-const ITEMS = Object.keys(TRADE_REFERENCE_PRICES) as StorableId[]
+const ITEMS = Object.keys(SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES) as StorableId[]
 const FILLER = RESOURCES[0]
 
 function cityWith(offer: TradeOffer, free: number, simoleons: number): CityState {

@@ -604,6 +604,9 @@ export const BUILDINGS: readonly BuildingDef[] = [
     produces: { resource: "food", perHour: 12, bufferSize: 24 },
     needs: { water: 1 },
     jobs: 4,
+    // Retired (BuildIt parity): the original game has no farms — food comes
+    // from commercial crafting. Kept so existing saves still resolve.
+    retired: true,
   },
   {
     id: "forestry_camp",
@@ -616,6 +619,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     unlockLevel: 1,
     produces: { resource: "timber", perHour: 10, bufferSize: 20 },
     jobs: 5,
+    retired: true,
   },
   {
     id: "quarry",
@@ -629,6 +633,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     produces: { resource: "stone", perHour: 8, bufferSize: 16 },
     needs: { power: 1 },
     jobs: 5,
+    retired: true,
   },
   {
     id: "iron_mine",
@@ -642,6 +647,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     produces: { resource: "metal", perHour: 6, bufferSize: 12 },
     needs: { power: 1 },
     jobs: 6,
+    retired: true,
   },
   // ---- raw factories (selectable recipes, see FACTORY_RECIPES) ----
   // Retired (Milestone 3): the real game uses tiered factories that host any
@@ -710,6 +716,9 @@ export const BUILDINGS: readonly BuildingDef[] = [
     },
     autoRun: false,
     jobs: 6,
+    // Retired (BuildIt parity): processing happens in Commercial Shops, not
+    // dedicated mills. Kept so existing saves still resolve.
+    retired: true,
   },
   {
     id: "brickworks",
@@ -728,6 +737,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     },
     autoRun: false,
     jobs: 8,
+    retired: true,
   },
   {
     id: "factory",
@@ -746,6 +756,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     },
     autoRun: false,
     jobs: 10,
+    retired: true,
   },
   // ---- commercial ----
   {
@@ -915,6 +926,9 @@ export const BUILDINGS: readonly BuildingDef[] = [
       buildSeconds: s.buildSeconds,
       unlockLevel: s.unlockLevel,
       jobs: 4,
+      // Retired (BuildIt parity): these shops are not part of the original
+      // game's commercial catalogue. Kept so existing saves still resolve.
+      retired: true,
     }),
   ),
   // ---- trade ----
@@ -1630,7 +1644,13 @@ export const MARKET = {
   municipalExchangeSpread: 0.1, // buys ~10% under / sells ~10% over reference
 } as const
 
-export const MARKET_REFERENCE_PRICES: Record<Exclude<ResourceId, "coins">, number> = {
+/**
+ * SIMULATED offline resource reference prices (approximation / unverified).
+ * Used ONLY by the legacy offline municipal-exchange simulator — never by
+ * server-side Marketplace validation, Trade Depot limits, Citizen Deal
+ * rewards or execution statistics.
+ */
+export const SIMULATED_RESOURCE_REFERENCE_PRICES: Record<Exclude<ResourceId, "coins">, number> = {
   timber: 4,
   stone: 3,
   planks: 6,
@@ -2070,6 +2090,8 @@ export interface CommercialCraftDef {
   name: string
   slots: number
   recipes: readonly ItemRecipe[]
+  /** Kept for save compatibility only; retired shops cannot start new craft jobs. */
+  retired?: boolean
 }
 
 /**
@@ -2119,7 +2141,9 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
       { id: "craft_phone", inputs: { circuit: 1, glass: 1, plastic: 1 }, output: "phone", outputQty: 1, durationSeconds: 900, unlockLevel: 14 },
     ],
   },
-  // ---- catalogue growth (Req 18) ----
+  // ---- retired fictional shops (BuildIt parity) ----
+  // These per-material pseudo-factories are not part of the real BuildIt
+  // factory model; kept for save compatibility only.
   ...Object.fromEntries(
     NEW_SHOP_ROWS.map((s): [string, CommercialCraftDef] => [
       s.id,
@@ -2127,6 +2151,7 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
         buildingId: s.id,
         name: s.name,
         slots: s.slots,
+        retired: true,
         recipes: s.recipes.map(([output, inputs, outputQty, durationSeconds, unlockLevel]) => ({
           id: `craft_${output}`,
           inputs,
@@ -2258,8 +2283,14 @@ const LEGACY_ITEM_TRADE_REFERENCE: Partial<Record<ItemId, number>> = {
   drill: 120,
 }
 
-/** Reference trade prices for materials and items (price band center). */
-export const TRADE_REFERENCE_PRICES: Record<MaterialId | ItemId, number> = {
+/**
+ * SIMULATED market reference prices for materials and items — an invented
+ * approximation, NOT original-game pricing and NOT a Global Trade HQ
+ * reference. Seller-side Trade Depot ceilings live in
+ * lib/game/supply.catalogue.ts (`tradeDepotMaxPrice`); this table only feeds
+ * the explicitly-simulated offline market and deal/shipment estimators.
+ */
+export const SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES: Record<MaterialId | ItemId, number> = {
   metal: 10,
   wood: 8,
   plastic: 12,
@@ -3336,6 +3367,22 @@ export function validateConfigContent(c: ConfigContent): string[] {
   }
   const added = new Set(c.addedBuildingIds)
   const addedItemIds = new Set(c.addedItems.map((i) => i.id as string))
+
+  // Catalogue integrity (BuildIt parity): building ids and recipe ids must be
+  // unique, and every craft def must point at a defined building.
+  const seenBuildings = new Set<string>()
+  for (const b of c.buildings) {
+    if (seenBuildings.has(b.id)) errors.push(`building ${b.id}: duplicate id`)
+    seenBuildings.add(b.id)
+  }
+  const seenRecipes = new Set<string>()
+  for (const def of Object.values(c.craftDefs)) {
+    if (!seenBuildings.has(def.buildingId)) errors.push(`craft def ${def.buildingId}: building is not defined`)
+    for (const recipe of def.recipes) {
+      if (seenRecipes.has(recipe.id)) errors.push(`recipe ${recipe.id}: duplicate id`)
+      seenRecipes.add(recipe.id)
+    }
+  }
 
   for (const { buildingId, recipe, outputs } of recipes) {
     const inputs = recipe.inputs as Record<string, number>

@@ -3,7 +3,7 @@
 // carries 3 shipment slots, and loading a Crate is an all-or-nothing inventory
 // transition that happens at most once per Crate.
 
-import { ADDED_ITEMS, ITEM_IDS, TRADE_REFERENCE_PRICES } from "./config"
+import { ADDED_ITEMS, ITEM_IDS, SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES } from "./config"
 import type { StorableId } from "./types"
 
 export type Inventory = Partial<Record<StorableId, number>>
@@ -72,7 +72,7 @@ function itemPool(level: number): StorableId[] {
 }
 
 function unitPrice(itemId: StorableId): number {
-  return TRADE_REFERENCE_PRICES[itemId as keyof typeof TRADE_REFERENCE_PRICES] ?? 1
+  return SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES[itemId as keyof typeof SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES] ?? 1
 }
 
 // ---------------------------------------------------------------------------

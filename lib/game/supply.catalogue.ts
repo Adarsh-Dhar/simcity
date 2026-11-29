@@ -132,6 +132,23 @@ export const REGIONAL_RAW_MATERIAL_IDS: readonly string[] = RAW_MATERIAL_JOBS.fi
 // Commercial buildings and recipes (catalogue data; runtime wiring is a later task)
 // ---------------------------------------------------------------------------
 
+export interface CommercialBuildingUpgrade {
+  price: number | null
+  unlockLevel: number | null
+  /**
+   * Fractional production-time reduction granted to jobs started after this
+   * tier is reached. Community reference describes 10%/15%/20% at successive
+   * star levels — unverified pending in-game captures.
+   */
+  productionTimeReduction?: number
+  /**
+   * Total production slots the shop has once this tier is reached
+   * (community reference: capacity grows from 3 toward 11 slots). Unverified
+   * pending captures; when absent the craft def's base `slots` applies.
+   */
+  productionSlotCount?: number
+}
+
 export interface CommercialBuildingDefinition {
   id: string
   name: string
@@ -139,11 +156,11 @@ export interface CommercialBuildingDefinition {
   priceSimoleons: number
   unlockLevel: number
   /** Star upgrades: price + unlock level; empty cells mean the source did not state them. */
-  upgrades: readonly { price: number | null; unlockLevel: number | null }[]
+  upgrades: readonly CommercialBuildingUpgrade[]
   provenance: SupplyProvenance
 }
 
-export const COMMERCIAL_BUILDINGS: readonly CommercialBuildingDefinition[] = [
+const COMMERCIAL_BUILDING_ROWS: readonly CommercialBuildingDefinition[] = [
   { id: "building_supplies_store", name: "Building Supplies Store", regionId: "capital", priceSimoleons: 100, unlockLevel: 1, upgrades: [{ price: 12000, unlockLevel: 13 }, { price: 24000, unlockLevel: 26 }, { price: 32000, unlockLevel: 33 }], provenance: "community_reference_unverified" },
   { id: "hardware_store", name: "Hardware Store", regionId: "capital", priceSimoleons: 2500, unlockLevel: 4, upgrades: [{ price: 15000, unlockLevel: 16 }, { price: 27000, unlockLevel: 28 }, { price: 35000, unlockLevel: 36 }], provenance: "community_reference_unverified" },
   { id: "farmers_market", name: "Farmers Market", regionId: "capital", priceSimoleons: 5000, unlockLevel: 8, upgrades: [{ price: 19000, unlockLevel: 20 }, { price: 31000, unlockLevel: 32 }, { price: 39000, unlockLevel: 40 }], provenance: "community_reference_unverified" },
@@ -164,6 +181,21 @@ export const COMMERCIAL_BUILDINGS: readonly CommercialBuildingDefinition[] = [
   { id: "tropical_products_store", name: "Tropical Products Store", regionId: "sunny_isles", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], provenance: "community_reference_unverified" },
   { id: "fish_market", name: "Fish Market", regionId: "frosty_fjords", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], provenance: "community_reference_unverified" },
 ]
+
+/**
+ * Community reference (unverified, pending in-game captures): each successive
+ * star tier reduces craft time — 10% at one star, 15% at two, 20% at three.
+ * Applied only where a tier does not already carry an explicit value.
+ */
+const STAR_PRODUCTION_TIME_REDUCTION = [0.1, 0.15, 0.2] as const
+
+export const COMMERCIAL_BUILDINGS: readonly CommercialBuildingDefinition[] = COMMERCIAL_BUILDING_ROWS.map((cb) => ({
+  ...cb,
+  upgrades: cb.upgrades.map((u, i) => ({
+    ...u,
+    productionTimeReduction: u.productionTimeReduction ?? (i < STAR_PRODUCTION_TIME_REDUCTION.length ? STAR_PRODUCTION_TIME_REDUCTION[i] : undefined),
+  })),
+}))
 
 export interface CommercialRecipeDefinition {
   id: string
