@@ -268,23 +268,83 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "HOT_SPOT_NATIVE_REGIONS.spec_hot_forest_cafe": {
+    "HOT_SPOT_NATIVE_REGIONS.contemporary_art_museum": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "HOT_SPOT_NATIVE_REGIONS.spec_hot_desert_bazaar": {
+    "HOT_SPOT_NATIVE_REGIONS.bicycle_rental": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "HOT_SPOT_NATIVE_REGIONS.spec_hot_industrial_pier": {
+    "HOT_SPOT_NATIVE_REGIONS.pet_park": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "HOT_SPOT_NATIVE_REGIONS.spec_hot_tundra_lodge": {
+    "HOT_SPOT_NATIVE_REGIONS.hoverboard_terminal": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "HOT_SPOT_NATIVE_REGIONS.spec_hot_island_resort": {
+    "HOT_SPOT_NATIVE_REGIONS.martial_arts_school": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.tuk_tuk_station": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.tea_house": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.mahjong_hall": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.northern_lights_research_institute": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.quad_bike_station": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.longship_museum": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.ice_casino": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.oceanographic_institute": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.taxi_stop": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.luau_party": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.volcano_casino": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.secret_research_lab": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.big_rig_route": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.ufo_landing_site": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "HOT_SPOT_NATIVE_REGIONS.oasis_casino": {
       "sourceType": "approximation",
       "confidence": "unverified"
     }
@@ -879,6 +939,306 @@
       "unlockPopulation": 1000,
       "buildings": [
         {
+          "id": "contemporary_art_museum",
+          "name": "Contemporary Art Museum",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "green_valley",
+          "maxLevel": 10,
+          "width": 3,
+          "height": 2
+        },
+        {
+          "id": "bicycle_rental",
+          "name": "Bicycle Rental",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "green_valley",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "pet_park",
+          "name": "Pet Park",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "green_valley",
+          "maxLevel": 10,
+          "width": 3,
+          "height": 2
+        },
+        {
+          "id": "hoverboard_terminal",
+          "name": "Hoverboard Terminal",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "green_valley",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "martial_arts_school",
+          "name": "Martial Arts School",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "limestone_cliffs",
+          "maxLevel": 10,
+          "width": 3,
+          "height": 2
+        },
+        {
+          "id": "tuk_tuk_station",
+          "name": "Tuk Tuk Station",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "limestone_cliffs",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "tea_house",
+          "name": "Tea House",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "limestone_cliffs",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "mahjong_hall",
+          "name": "Mahjong Hall",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "limestone_cliffs",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "northern_lights_research_institute",
+          "name": "Northern Lights Research Institute",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "frosty_fjords",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "quad_bike_station",
+          "name": "Quad Bike Station",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "frosty_fjords",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "longship_museum",
+          "name": "Longship Museum",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "frosty_fjords",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 3
+        },
+        {
+          "id": "ice_casino",
+          "name": "Ice Casino",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "frosty_fjords",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "oceanographic_institute",
+          "name": "Oceanographic Institute",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "sunny_isles",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 3
+        },
+        {
+          "id": "taxi_stop",
+          "name": "Taxi Stop",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "sunny_isles",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "id": "luau_party",
+          "name": "Luau Party",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "sunny_isles",
+          "maxLevel": 10,
+          "width": 3,
+          "height": 2
+        },
+        {
+          "id": "volcano_casino",
+          "name": "Volcano Casino",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "sunny_isles",
+          "maxLevel": 10,
+          "width": 3,
+          "height": 2
+        },
+        {
+          "id": "secret_research_lab",
+          "name": "Secret Research Lab",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "cactus_canyon",
+          "maxLevel": 10,
+          "width": 3,
+          "height": 2
+        },
+        {
+          "id": "big_rig_route",
+          "name": "Big Rig Route",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "cactus_canyon",
+          "maxLevel": 10,
+          "width": 3,
+          "height": 2
+        },
+        {
+          "id": "ufo_landing_site",
+          "name": "UFO Landing Site",
+          "unlockLevel": 1,
+          "cost": 1200,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "cactus_canyon",
+          "maxLevel": 10,
+          "width": 3,
+          "height": 2
+        },
+        {
+          "id": "oasis_casino",
+          "name": "Oasis Casino",
+          "unlockLevel": 1,
+          "cost": 1500,
+          "buildSeconds": 1200,
+          "bonusType": "taxMultiplier",
+          "bonusValue": 0.02,
+          "radius": 10,
+          "icon": "🔥",
+          "nativeRegion": "cactus_canyon",
+          "maxLevel": 10,
+          "width": 2,
+          "height": 2
+        },
+        {
           "id": "spec_hot_forest_cafe",
           "name": "Canopy Cafe",
           "unlockLevel": 10,
@@ -889,7 +1249,8 @@
           "radius": 10,
           "icon": "🍃",
           "nativeRegion": "green_valley",
-          "maxLevel": 10
+          "maxLevel": 10,
+          "retired": true
         },
         {
           "id": "spec_hot_desert_bazaar",
@@ -902,7 +1263,8 @@
           "radius": 12,
           "icon": "🏜️",
           "nativeRegion": "cactus_canyon",
-          "maxLevel": 10
+          "maxLevel": 10,
+          "retired": true
         },
         {
           "id": "spec_hot_industrial_pier",
@@ -915,7 +1277,8 @@
           "radius": 12,
           "icon": "⚓",
           "nativeRegion": "limestone_cliffs",
-          "maxLevel": 10
+          "maxLevel": 10,
+          "retired": true
         },
         {
           "id": "spec_hot_tundra_lodge",
@@ -928,7 +1291,8 @@
           "radius": 13,
           "icon": "🏔️",
           "nativeRegion": "frosty_fjords",
-          "maxLevel": 10
+          "maxLevel": 10,
+          "retired": true
         },
         {
           "id": "spec_hot_island_resort",
@@ -941,7 +1305,8 @@
           "radius": 0,
           "icon": "🌴",
           "nativeRegion": "sunny_isles",
-          "maxLevel": 10
+          "maxLevel": 10,
+          "retired": true
         },
         {
           "id": "spec_food_court",
@@ -1060,11 +1425,26 @@
     "placementRule": "any_region",
     "upgradeCurrency": "native_region",
     "nativeRegions": {
-      "spec_hot_forest_cafe": "green_valley",
-      "spec_hot_desert_bazaar": "cactus_canyon",
-      "spec_hot_industrial_pier": "limestone_cliffs",
-      "spec_hot_tundra_lodge": "frosty_fjords",
-      "spec_hot_island_resort": "sunny_isles"
+      "contemporary_art_museum": "green_valley",
+      "bicycle_rental": "green_valley",
+      "pet_park": "green_valley",
+      "hoverboard_terminal": "green_valley",
+      "martial_arts_school": "limestone_cliffs",
+      "tuk_tuk_station": "limestone_cliffs",
+      "tea_house": "limestone_cliffs",
+      "mahjong_hall": "limestone_cliffs",
+      "northern_lights_research_institute": "frosty_fjords",
+      "quad_bike_station": "frosty_fjords",
+      "longship_museum": "frosty_fjords",
+      "ice_casino": "frosty_fjords",
+      "oceanographic_institute": "sunny_isles",
+      "taxi_stop": "sunny_isles",
+      "luau_party": "sunny_isles",
+      "volcano_casino": "sunny_isles",
+      "secret_research_lab": "cactus_canyon",
+      "big_rig_route": "cactus_canyon",
+      "ufo_landing_site": "cactus_canyon",
+      "oasis_casino": "cactus_canyon"
     },
     "upgradeCostByLevel": [
       2300,

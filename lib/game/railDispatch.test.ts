@@ -27,7 +27,7 @@ function withTask(c: CityState, task: Partial<SlotTask> = {}): CityState {
   const t: SlotTask = { slotIndex: 0, requirements: [{ itemId: "passenger", quantity: 80 }], timeLimitMs: 60_000, reward: 500, expiresAt: NOW + 60_000, seed: "x#0", ...task }
   return { ...c, deliverySlots: { [LINE]: [t] } }
 }
-const OK_CARS = ["passenger_standard", "passenger_basic"] // 100 passenger
+const OK_CARS = ["first_class_car", "economy_car"] // 100 passenger
 
 describe("generateDeliveryTask", () => {
   it("is deterministic and within documented ranges", () => {
@@ -70,7 +70,7 @@ describe("dispatchTrain", () => {
     expect((r.state.deliverySlots![LINE][0] as SlotTask).dispatch).toMatchObject({ trainId: "tr", dispatchedAt: NOW })
   })
   it("rejects with the first unmet requirement and leaves state unchanged", () => {
-    const c = withTask(city(["passenger_basic"]), { requirements: [{ itemId: "passenger", quantity: 10 }, { itemId: "cargo", quantity: 30 }] })
+    const c = withTask(city(["economy_car"]), { requirements: [{ itemId: "passenger", quantity: 10 }, { itemId: "cargo", quantity: 30 }] })
     const r = dispatchTrain(c, LINE, "tr", 0, NOW)
     expect(r).toMatchObject({ ok: false, error: { code: "rule_violation", details: { requirementIndex: 1 } } })
   })

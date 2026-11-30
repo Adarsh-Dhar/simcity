@@ -23,11 +23,11 @@ describe("train models", () => {
   it("has one distinct model per catalogue car", () => {
     expect(TRAIN_CAR_MODELS.map((m) => m.id)).toEqual(TRAIN_CARS.map((c) => c.id))
     const sigs = new Set(TRAIN_CAR_MODELS.map((m) => JSON.stringify(m.parts)))
-    expect(sigs.size).toBe(11)
+    expect(sigs.size).toBe(12)
   })
   it("keeps config order and substitutes a placeholder for unknown cars", () => {
-    const r = resolveTrainCars({ trainId: "t", carIds: ["cargo_boxcar", "bogus", "passenger_basic"] })
-    expect(r.cars.map((c) => c.carId)).toEqual(["cargo_boxcar", "bogus", "passenger_basic"])
+    const r = resolveTrainCars({ trainId: "t", carIds: ["materials_car", "bogus", "economy_car"] })
+    expect(r.cars.map((c) => c.carId)).toEqual(["materials_car", "bogus", "economy_car"])
     expect(r.cars[1].model.id).toBe(PLACEHOLDER_CAR_ID)
     expect(r.errors).toEqual(["Missing train car model: bogus"])
   })

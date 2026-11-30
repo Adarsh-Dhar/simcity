@@ -1,0 +1,13 @@
+id,name,kind,cargo_or_passenger_eligibility,mass_transit_unlock_rank,availability,first_copy_granted_on_unlock,source_id,confidence,note
+economy_car,Economy Car,passenger,economy_passengers,1,starter_default,False,COMMUNITY_TRAIN_CARS,community_reference,EA official list says 11 new unlockable cars; Economy Car is starter/default and makes 12 rows including starter.
+first_class_car,1st Class Car,passenger,first_class_passengers,3,EA rank unlock,True,EA_TRAINS,official_community_manager,
+economy_sleeper_car,Economy Sleeper Car,passenger,economy_passengers,10,EA rank unlock,True,EA_TRAINS,official_community_manager,
+first_class_sleeper_car,1st Class Sleeper Car,passenger,first_class_passengers,20,EA rank unlock,True,EA_TRAINS,official_community_manager,
+restaurant_car,Restaurant Car,passenger,economy_and_first_class_passengers,30,EA rank unlock,True,EA_TRAINS,official_community_manager,
+observation_car,Observation Car,passenger,economy_and_first_class_passengers,40,EA rank unlock,True,EA_TRAINS,official_community_manager,
+materials_car,Materials Car,cargo,all_factory_items_including_regional,2,EA rank unlock,True,EA_TRAINS,official_community_manager,
+construction_car,Construction Car,cargo,building_supplies_hardware_bureau_of_restoration_car_parts,5,EA rank unlock,True,EA_TRAINS,official_community_manager,
+rustic_car,Rustic Car,cargo,farmers_market_country_store_tropical_products_fish_marketplace,15,EA rank unlock,True,EA_TRAINS,official_community_manager,
+home_goods_car,Home Goods Car,cargo,furniture_gardening_home_appliances_toy_shop,25,EA rank unlock,True,EA_TRAINS,official_community_manager,
+refrigerated_car,Refrigerated Car,cargo,donut_fast_food_dessert_shops,35,EA rank unlock,True,EA_TRAINS,official_community_manager,
+lifestyle_car,Lifestyle Car,cargo,fashion_sports_eco_silk_store,45,EA rank unlock,True,EA_TRAINS,official_community_manager,

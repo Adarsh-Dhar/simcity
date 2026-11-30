@@ -2,7 +2,7 @@
 
 import { REWARD_TRACK } from "./designChallenges"
 import { FESTIVAL_SEASONAL_BUILDINGS } from "./festival.catalogue"
-import { HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS } from "./hotspots.catalogue"
+import { HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_ROSTER } from "./hotspots.catalogue"
 import { NEO_STORAGE_CAPACITY } from "./omega.catalogue"
 import type { ObjectiveKind, UnlockCondition } from "./types"
 import { RESIDENTIAL_DEFINITIONS } from "./residential.catalogue"
@@ -179,6 +179,8 @@ function sb(
     nativeRegion?: string
     maxLevel?: number
     retired?: boolean
+    width?: number
+    height?: number
   } = {},
 ): { spec: SpecializationId; def: SpecializationBuildingDef } {
   return { spec, def: { id, name, unlockLevel, cost, buildSeconds, bonusType, bonusValue, radius, ...extra } }
@@ -223,12 +225,26 @@ const EXTRA_SPEC_ROWS = [
     sb("worship", `spec_${c.id}_shrine`, `${c.name} Shrine`, 6 + i, 1500 + i * 200, 600, "happiness", 2 + (i % 3), 8, { worshipCategory: c.id, icon: wc(c.id) }),
     sb("worship", `spec_${c.id}_temple`, `Grand ${c.name}`, 12 + i, 6000 + i * 500, 2400, "happiness", 5 + (i % 3), 13, { worshipCategory: c.id, icon: wc(c.id) }),
   ]),
-  // hot spots: one per Official_Region (gap-closure Req 10.4, 10.5). `level` bonus scales via hotSpotBonusFactor.
-  sb("hot_spots", "spec_hot_forest_cafe", "Canopy Cafe", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍃", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_forest_cafe, maxLevel: HOT_SPOT_MAX_LEVEL }),
-  sb("hot_spots", "spec_hot_desert_bazaar", "Mesa Bazaar", 13, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏜️", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_desert_bazaar, maxLevel: HOT_SPOT_MAX_LEVEL }),
-  sb("hot_spots", "spec_hot_industrial_pier", "Harbor Pier Market", 16, 8000, 3000, "happiness", 5, 12, { icon: "⚓", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_industrial_pier, maxLevel: HOT_SPOT_MAX_LEVEL }),
-  sb("hot_spots", "spec_hot_tundra_lodge", "Aurora Lodge", 19, 12000, 4500, "happiness", 7, 13, { icon: "🏔️", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_tundra_lodge, maxLevel: HOT_SPOT_MAX_LEVEL }),
-  sb("hot_spots", "spec_hot_island_resort", "Lagoon Resort", 22, 18000, 6000, "populationCapacity", 450, 0, { icon: "🌴", nativeRegion: HOT_SPOT_NATIVE_REGIONS.spec_hot_island_resort, maxLevel: HOT_SPOT_MAX_LEVEL }),
+  // hot spots: the 20-entry community roster (buildit-supplemental-2026-11-30,
+  // community_reference_user_observations). Purchase price is the observed
+  // native-currency cost approximated as Simoleons until regional-currency
+  // purchase is wired; unlock is population-gated in-game, not level-gated.
+  // `level` bonus scales via hotSpotBonusFactor.
+  ...HOT_SPOT_ROSTER.map((h) =>
+    sb("hot_spots", h.id, h.name, 1, h.initialCostRegional, 1200, "taxMultiplier", 0.02, 10, {
+      icon: "🔥",
+      nativeRegion: h.nativeRegion,
+      maxLevel: HOT_SPOT_MAX_LEVEL,
+      width: h.width,
+      height: h.height,
+    }),
+  ),
+  // retired fictional placeholders kept so existing saves still load.
+  sb("hot_spots", "spec_hot_forest_cafe", "Canopy Cafe", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍃", nativeRegion: "green_valley", maxLevel: HOT_SPOT_MAX_LEVEL, retired: true }),
+  sb("hot_spots", "spec_hot_desert_bazaar", "Mesa Bazaar", 13, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏜️", nativeRegion: "cactus_canyon", maxLevel: HOT_SPOT_MAX_LEVEL, retired: true }),
+  sb("hot_spots", "spec_hot_industrial_pier", "Harbor Pier Market", 16, 8000, 3000, "happiness", 5, 12, { icon: "⚓", nativeRegion: "limestone_cliffs", maxLevel: HOT_SPOT_MAX_LEVEL, retired: true }),
+  sb("hot_spots", "spec_hot_tundra_lodge", "Aurora Lodge", 19, 12000, 4500, "happiness", 7, 13, { icon: "🏔️", nativeRegion: "frosty_fjords", maxLevel: HOT_SPOT_MAX_LEVEL, retired: true }),
+  sb("hot_spots", "spec_hot_island_resort", "Lagoon Resort", 22, 18000, 6000, "populationCapacity", 450, 0, { icon: "🌴", nativeRegion: "sunny_isles", maxLevel: HOT_SPOT_MAX_LEVEL, retired: true }),
   // retired (Req 10.14): kept so saves still load and keep working; not offered for new placement.
   sb("hot_spots", "spec_food_court", "Food Court", 10, 3000, 1200, "taxMultiplier", 0.03, 10, { icon: "🍜", retired: true }),
   sb("hot_spots", "spec_night_market", "Night Market", 14, 5000, 1800, "taxMultiplier", 0.05, 12, { icon: "🏮", retired: true }),
@@ -238,17 +254,20 @@ const EXTRA_SPEC_ROWS = [
   sb("hot_spots", "spec_skyline_lofts", "Skyline Lofts", 21, 18000, 6000, "populationCapacity", 450, 0, { icon: "🏙️", retired: true }),
 ] as const
 
-const EXTRA_SPEC_BUILDINGS: readonly BuildingDef[] = EXTRA_SPEC_ROWS.map(({ def }) => ({
+const EXTRA_SPEC_BUILDINGS: readonly BuildingDef[] = EXTRA_SPEC_ROWS.map(({ def }) => {
+  const fp = def as { width?: number; height?: number }
+  return {
   id: def.id,
   name: def.name,
   category: "park" as const,
-  width: 2,
-  height: 2,
+  width: fp.width ?? 2,
+  height: fp.height ?? 2,
   cost: { coins: def.cost },
   buildSeconds: def.buildSeconds,
   unlockLevel: def.unlockLevel,
   ...(def.retired ? { retired: true } : {}),
-}))
+  }
+})
 
 /** Footprint, cost and happiness radius for each Design_Challenge reward building. */
 const DESIGN_REWARD_STATS: Record<string, { w: number; h: number; coins: number; secs: number; radius?: number }> = {
@@ -685,8 +704,10 @@ export const BUILDINGS: readonly BuildingDef[] = [
       id: fb.id,
       name: fb.name,
       category: "industry",
-      width: 4,
-      height: 4,
+      // Sourced footprints exist for the five regional factories (2026-11-30
+      // supplemental pack); capital tiers keep the 4x4 placeholder.
+      width: fb.footprint?.width ?? 4,
+      height: fb.footprint?.height ?? 4,
       cost: fb.priceSimoleons > 0 ? { coins: fb.priceSimoleons } : {},
       buildSeconds: 60,
       unlockLevel: fb.unlock.type === "city_level" ? fb.unlock.level : fb.regionId === "capital" ? 1 : 25,
@@ -863,8 +884,10 @@ export const BUILDINGS: readonly BuildingDef[] = [
       id: cb.id,
       name: cb.name,
       category: "commercial",
-      width: 2,
-      height: 2,
+      // The supplemental pack lists every regional shop as 2x2; capital
+      // shops keep the 2x2 placeholder.
+      width: cb.footprint?.width ?? 2,
+      height: cb.footprint?.height ?? 2,
       cost: { coins: cb.priceSimoleons },
       buildSeconds: 120,
       unlockLevel: cb.unlockLevel,

@@ -26,7 +26,8 @@ import type { CityState, OmegaSlot } from "../types"
 const NOW = 5000
 const OLD_MS = PREVIOUS_OMEGA_II_RESEARCH_SECONDS * 1000
 const NEW_MS = OMEGA_RESEARCH_RECIPES.omega_material_2.durationSeconds * 1000
-const OUT2 = OMEGA_RESEARCH_RECIPES.omega_material_2.outputId
+// Research slot outputs are random named items now; any named id works for the fixture.
+const OUT2 = "jet_pack"
 
 function slot(id: string, over: Partial<OmegaSlot> = {}): OmegaSlot {
   return { id, buildingId: "rc1", kind: "research", index: 0, outputId: OUT2, startedAt: 1000, endsAt: 1000 + OLD_MS, ...over }
@@ -47,7 +48,8 @@ describe("migrateOmegaResearch", () => {
   it("re-times only 4 h OMEGA II research slots and keeps every other field", () => {
     const old = slot("a", { blocked: true, index: 2 })
     const fresh = slot("b", { startedAt: 2000, endsAt: 2000 + NEW_MS })
-    const otherOutput = slot("c", { outputId: "omega_item_1" })
+    // A research slot whose stored duration is not the old 4 h value is left alone.
+    const otherOutput = slot("c", { outputId: "omega_item_1", endsAt: 1000 + 3_600_000 })
     const lab = slot("d", { kind: "lab" })
     const city = withSlots([old, fresh, otherOutput, lab])
     const r = migrateOmegaResearch(city, NOW)

@@ -1,0 +1,11 @@
+id,name,stripes,cars_at_level_1,passenger_capacity,dispatch_cooldown_minutes,train_cards_to_upgrade,wallet_level,prerequisite_train,prerequisite_level,acquisition,source_id,confidence,version_sensitive
+flying_sim,Flying Sim,1,1,40,15,0,1,,0,free,COMMUNITY_TRAIN_MODELS,community_reference,True
+llama_line_350,Llama Line 350,1,1,160,30,8,1,,0,4400 RailSimoleons,COMMUNITY_TRAIN_MODELS,community_reference,True
+lm_grade_23,LM Grade 23,2,1,90,30,8,6,Simeo Plus B,3,16250 RailSimoleons,COMMUNITY_TRAIN_MODELS,community_reference,True
+magnificent_mayor,Magnificent Mayor,3,1,900,90,10,14,Northwest Railways,3,75000 RailSimoleons,COMMUNITY_TRAIN_MODELS,community_reference,True
+northwest_railways,Northwest Railways,3,1,330,60,10,12,Quill Railroad OP1,3,52500 RailSimoleons,COMMUNITY_TRAIN_MODELS,community_reference,True
+quill_railroad_op1,Quill Railroad OP1,2,1,80,20,8,10,Sim Rail Grade 00,3,32500 RailSimoleons,COMMUNITY_TRAIN_MODELS,community_reference,True
+sc_line_9001,SC Line9001,3,1,260,40,10,16,Magnificent Mayor,3,97500 RailSimoleons,COMMUNITY_TRAIN_MODELS,community_reference,True
+sim_rail_grade_00,Sim Rail Grade 00,2,1,600,75,8,8,LM Grade 23,3,22750 RailSimoleons,COMMUNITY_TRAIN_MODELS,community_reference,True
+simeo_plus_b,Simeo Plus B,1,1,30,10,8,4,,0,8800 RailSimoleons,COMMUNITY_TRAIN_MODELS,community_reference,True
+e5_super_sim,E5 Super Sim,3,2,400,60,40,1,special,0,168 SimCash,COMMUNITY_TRAIN_MODELS,community_reference,True

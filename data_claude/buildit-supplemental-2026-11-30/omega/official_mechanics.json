@@ -1,0 +1,43 @@
+{
+  "sourceId": "EA_OMEGA",
+  "confidence": "official_help",
+  "unlockLevel": 30,
+  "requiredBuildings": [
+    "OMEGA Lab",
+    "OMEGA Research Center"
+  ],
+  "maximumOmegaLabsPerCity": 6,
+  "labWorkflow": "Pay Simoleons to process OMEGA materials; collect when ready.",
+  "researchWorkflow": "Insert OMEGA material into Research Center slot; processing time varies; collect a random OMEGA item and other rewards.",
+  "namedResearchItems": [
+    "Robopet",
+    "Antigravity Boots",
+    "Ultrawave Oven",
+    "Jet Pack",
+    "Hoverboard",
+    "Solar Panels",
+    "Cryofusion Chamber",
+    "Holoprojector",
+    "Telepod",
+    "4D Printer"
+  ],
+  "storage": "OMEGA items stored in OMEGA Storage under Government/Services; increase capacity uses the Increase Capacity flow.",
+  "saleRules": {
+    "allowed": "sell OMEGA items only to neighboring Mayors via OMEGA advisor deal bubbles",
+    "prohibited": [
+      "Trade Depot",
+      "NeoMall"
+    ]
+  },
+  "sourceIdUpdate83": "EA_UPDATE83",
+  "networkUnification": "OMEGA residences in any owned Region count toward total Neo-Simoleon generation and increase probability of valuable OMEGA Canisters appearing in Capital.",
+  "unresolved": [
+    "Per-item research probabilities",
+    "Other rewards per research box",
+    "exact lab cost/fee and tier durations",
+    "research slot count and per-city building count beyond lab cap",
+    "NeoSimoleon generation formula",
+    "Capital Canister probability function",
+    "NeoBank and NeoStorage exact capacities and upgrade prices"
+  ]
+}

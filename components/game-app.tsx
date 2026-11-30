@@ -7,7 +7,7 @@ import { simulateVehicles } from "@/lib/game/vehicles"
 import { ownsOmegaBuilding } from "@/lib/game/omega"
 import { COMPLAINT_TYPES } from "@/lib/game/config"
 import { nextExpansionCost } from "@/lib/game/plots"
-import { exportHqRegionId, officialRegionById } from "@/lib/game/regions"
+import { exportHqRegionId } from "@/lib/game/regions"
 import { specializationFor } from "@/lib/game/specializations"
 import {
   BUILD_MENU_CATEGORIES,
@@ -66,6 +66,7 @@ import { VisualEffectsLayer, hudEffectClass, useVisualEffects } from "./visual-e
 import type { RegionListingView, VisitSnapshotView } from "@/lib/client/api"
 import RankingsPanel from "./rankings-panel"
 import ShipmentsPanel from "./shipments-panel"
+import ExportHqPanel from "./export-hq-panel"
 import PortPanel from "./port-panel"
 import RailPanel from "./rail-panel"
 import TrainShopPanel from "./train-shop-panel"
@@ -387,6 +388,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [overlay, setOverlay] = useState<NetKind | null>(null)
   const [levelUps, setLevelUps] = useState<{ level: number; unlocked: string[] }[]>([])
   const [openPanel, setOpenPanel] = useState<PanelId | null>(null)
+  const [exportHqOpen, setExportHqOpen] = useState<string | null>(null)
   const [showTraffic, setShowTraffic] = useState(false)
   // Visit_Mode (Req 5): set while another Player's City is shown; every mutating action is refused.
   const [visit, setVisit] = useState<{ snapshot: VisitSnapshotView; listings: RegionListingView[] } | null>(null)
@@ -893,11 +895,6 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       case "global_trade_hq":
         return <GlobalTradeHQPanel
             city={city}
-            onCity={(c) => {
-              cityRef.current = c
-              setCity(c)
-            }}
-            onBuyMunicipal={(itemId) => act("buyMunicipalSpecial", { itemId, qty: 1 }, "Purchased.")}
             onVisitCity={(cityId) => {
               void api.getVisit(cityId).then((r) => {
                 if (r.ok) enterVisit(r.snapshot, r.listings)
@@ -1397,16 +1394,13 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           {(() => {
             const hqRegion = exportHqRegionId(selected.type)
             if (!hqRegion) return null
-            const good = officialRegionById(hqRegion)?.regionalGoods[0]
-            const held = good ? ((city.inventory as Record<string, number | undefined>)[good.id] ?? 0) : 0
             return (
               <button
                 className="mn-btn"
-                disabled={!good || held < 1 || selected.status !== "active"}
-                title={good ? `Sell ${held} × ${good.id.replace(/_/g, " ")} for ${good.price * held} Regional Currency` : "No Regional Good"}
-                onClick={() => act("exportRegionalGood", { buildingId: selected.id, qty: held }, "Goods exported.")}
+                data-testid="open-export-hq"
+                onClick={() => setExportHqOpen(exportHqOpen === selected.id ? null : selected.id)}
               >
-                Export {held}× {good?.id.replace(/_/g, " ") ?? "goods"}
+                {exportHqOpen === selected.id ? "Close Export HQ" : "Open Export HQ"}
               </button>
             )
           })()}
@@ -1450,6 +1444,14 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           depotOpen && <VisitDepotPanel listings={visit.listings} city={city} busy={depotBusy} message={depotMessage} onBuy={(l) => void buyFromVisitedDepot(l)} onClose={() => setDepotOpen(false)} />
         ) : (
           <>
+            {exportHqOpen && selected?.id === exportHqOpen && exportHqRegionId(selected.type) && (
+              <ExportHqPanel
+                city={city}
+                buildingId={selected.id}
+                now={now}
+                act={(kind, payload, msg) => act(kind, payload as never, msg)}
+              />
+            )}
             {openPanel && renderOpenPanel()}
             {renderPlotCard()}
             {renderInspector()}

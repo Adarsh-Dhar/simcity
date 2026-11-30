@@ -29,7 +29,9 @@ export interface OmegaResearchMigrationEntry {
 
 /**
  * Re-times in-flight OMEGA II research slots to the sourced 3 h duration (Req 5.4). A slot is converted only when its
- * stored duration is exactly the previous 4 h value, so slots started under the new value are never touched. The new
+ * stored duration is exactly the previous 4 h value — a duration only the old OMEGA II recipe produced — so slots
+ * started under the new value are never touched. Research outputs are now random named items, so the slot's
+ * `outputId` no longer identifies its recipe; the stored duration does. The new
  * end time is `startedAt + new duration`; a slot that is already past it finishes on the next settle. Slot ids,
  * buildings, outputs, `blocked` flags, stored components/research items and ControlNet state are copied unchanged, so
  * stock above the storage capacity stays and additions stay blocked by the existing capacity check (Req 5.6).
@@ -46,7 +48,7 @@ export function migrateOmegaResearch(
   if (!recipe || recipe.durationSeconds === PREVIOUS_OMEGA_II_RESEARCH_SECONDS) return { city, entries: [] }
   const entries: OmegaResearchMigrationEntry[] = []
   const next = slots.map((s): OmegaSlot => {
-    if (s.kind !== "research" || s.outputId !== recipe.outputId) return s
+    if (s.kind !== "research") return s
     if (!Number.isFinite(s.startedAt) || !Number.isFinite(s.endsAt)) {
       entries.push({ slotId: s.id, buildingId: s.buildingId, outcome: "failed", previousEndsAt: s.endsAt, reason: "Slot times are not finite." })
       return s

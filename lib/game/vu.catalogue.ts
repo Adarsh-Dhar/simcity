@@ -92,3 +92,15 @@ export const VU_DISASTER_IDS: readonly string[] = DISASTER_CATALOGUE.map((d) => 
  * Unsourced placeholder: the source gives upgrade costs in Simoleons (20,000 to 280,000), not Vu_Points.
  */
 export const VU_UPGRADE_POINTS: readonly number[] = Array.from({ length: VU_MAX_LEVEL - 1 }, (_, i) => 10 * (i + 1))
+
+/**
+ * Simoleon cost to reach each tower level 2-18 (index 0 = level 2), from the
+ * community reference pack `vu/tower_upgrade_costs.csv`
+ * (community_reference). Recorded for reference; the live upgrade action
+ * currently charges Vu_Points only — wiring the Simoleon cost needs an
+ * in-game capture of the actual upgrade payment.
+ */
+export const VU_UPGRADE_SIMOLEON_COSTS: readonly number[] = [
+  20_000, 25_000, 30_000, 40_000, 50_000, 60_000, 80_000, 100_000, 120_000,
+  140_000, 160_000, 180_000, 200_000, 220_000, 240_000, 260_000, 280_000,
+]

@@ -340,6 +340,30 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "TRAIN_CARS[11].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[11].kind": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[11].capacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[11].price": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[11].currencyId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "TRAIN_CARS[11].unlock": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "TRAIN_SHOP_TRAIN.id": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -389,6 +413,146 @@
       "confidence": "unverified"
     },
     "RANK_THRESHOLDS[8]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[9]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[10]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[11]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[12]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[13]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[14]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[15]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[16]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[17]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[18]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[19]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[20]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[21]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[22]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[23]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[24]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[25]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[26]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[27]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[28]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[29]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[30]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[31]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[32]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[33]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[34]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[35]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[36]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[37]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[38]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[39]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[40]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[41]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[42]": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RANK_THRESHOLDS[43]": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -513,7 +677,7 @@
   },
   "trainCars": [
     {
-      "id": "passenger_basic",
+      "id": "economy_car",
       "kind": "passenger",
       "capacity": 40,
       "price": 2000,
@@ -521,117 +685,152 @@
       "unlock": {
         "kind": "rank",
         "rank": 1
-      }
+      },
+      "eligibility": "economy_passengers",
+      "availability": "starter"
     },
     {
-      "id": "passenger_standard",
+      "id": "first_class_car",
       "kind": "passenger",
       "capacity": 60,
       "price": 6000,
       "currencyId": "simoleons",
       "unlock": {
         "kind": "rank",
-        "rank": 1
-      }
+        "rank": 3
+      },
+      "eligibility": "first_class_passengers",
+      "availability": "rank_unlock"
     },
     {
-      "id": "passenger_double",
+      "id": "economy_sleeper_car",
       "kind": "passenger",
       "capacity": 90,
       "price": 15000,
       "currencyId": "simoleons",
       "unlock": {
         "kind": "rank",
-        "rank": 2
-      }
+        "rank": 10
+      },
+      "eligibility": "economy_passengers",
+      "availability": "rank_unlock"
     },
     {
-      "id": "passenger_express",
+      "id": "first_class_sleeper_car",
       "kind": "passenger",
       "capacity": 120,
       "price": 30,
       "currencyId": "cityCash",
       "unlock": {
         "kind": "rank",
-        "rank": 3
-      }
+        "rank": 20
+      },
+      "eligibility": "first_class_passengers",
+      "availability": "rank_unlock"
     },
     {
-      "id": "passenger_luxury",
+      "id": "restaurant_car",
       "kind": "passenger",
       "capacity": 160,
       "price": 40,
       "currencyId": "railTokens",
       "unlock": {
         "kind": "rank",
-        "rank": 4
-      }
+        "rank": 30
+      },
+      "eligibility": "economy_and_first_class_passengers",
+      "availability": "rank_unlock"
     },
     {
-      "id": "cargo_boxcar",
+      "id": "observation_car",
+      "kind": "passenger",
+      "capacity": 200,
+      "price": 80,
+      "currencyId": "railTokens",
+      "unlock": {
+        "kind": "rank",
+        "rank": 40
+      },
+      "eligibility": "economy_and_first_class_passengers",
+      "availability": "rank_unlock"
+    },
+    {
+      "id": "materials_car",
       "kind": "cargo",
       "capacity": 30,
       "price": 2500,
       "currencyId": "simoleons",
       "unlock": {
         "kind": "rank",
-        "rank": 1
-      }
+        "rank": 2
+      },
+      "eligibility": "all_factory_items_including_regional",
+      "availability": "rank_unlock"
     },
     {
-      "id": "cargo_hopper",
+      "id": "construction_car",
       "kind": "cargo",
       "capacity": 50,
       "price": 7000,
       "currencyId": "simoleons",
       "unlock": {
         "kind": "rank",
-        "rank": 2
-      }
+        "rank": 5
+      },
+      "eligibility": "building_supplies_hardware_bureau_of_restoration_car_parts",
+      "availability": "rank_unlock"
     },
     {
-      "id": "cargo_tanker",
+      "id": "rustic_car",
       "kind": "cargo",
       "capacity": 70,
       "price": 18000,
       "currencyId": "simoleons",
       "unlock": {
         "kind": "rank",
-        "rank": 2
-      }
+        "rank": 15
+      },
+      "eligibility": "farmers_market_country_store_tropical_products_fish_marketplace",
+      "availability": "rank_unlock"
     },
     {
-      "id": "cargo_refrigerated",
+      "id": "home_goods_car",
       "kind": "cargo",
       "capacity": 100,
-      "price": 25,
-      "currencyId": "railTokens",
+      "price": 25000,
+      "currencyId": "simoleons",
       "unlock": {
         "kind": "rank",
-        "rank": 3
-      }
+        "rank": 25
+      },
+      "eligibility": "furniture_gardening_home_appliances_toy_shop",
+      "availability": "rank_unlock"
     },
     {
-      "id": "cargo_flatbed",
+      "id": "refrigerated_car",
       "kind": "cargo",
       "capacity": 140,
       "price": 40,
       "currencyId": "cityCash",
       "unlock": {
         "kind": "rank",
-        "rank": 4
-      }
+        "rank": 35
+      },
+      "eligibility": "donut_fast_food_dessert_shops",
+      "availability": "rank_unlock"
     },
     {
-      "id": "cargo_armoured",
+      "id": "lifestyle_car",
       "kind": "cargo",
       "capacity": 200,
       "price": 80,
       "currencyId": "railTokens",
       "unlock": {
         "kind": "rank",
-        "rank": 5
-      }
+        "rank": 45
+      },
+      "eligibility": "fashion_sports_eco_silk_store",
+      "availability": "rank_unlock"
     }
   ],
   "maxCarsPerTrain": 6,
@@ -645,17 +844,52 @@
     }
   },
   "rankThresholds": [
-    100,
-    300,
-    700,
-    1400,
-    2500,
+    200,
+    600,
+    1200,
+    1800,
+    2600,
+    3200,
+    3700,
     4200,
-    6600,
-    10000,
-    15000
+    4800,
+    5300,
+    7000,
+    7600,
+    8300,
+    8900,
+    9600,
+    10200,
+    10800,
+    11500,
+    12100,
+    12800,
+    16800,
+    17600,
+    18400,
+    19200,
+    20000,
+    20800,
+    21600,
+    22400,
+    23200,
+    24000,
+    33000,
+    34100,
+    35200,
+    36200,
+    37300,
+    38400,
+    39400,
+    40500,
+    41600,
+    42600,
+    43700,
+    44800,
+    45800,
+    46900
   ],
-  "maxRank": 10,
+  "maxRank": 45,
   "deliveryAwards": {
     "xp": {
       "base": 10,

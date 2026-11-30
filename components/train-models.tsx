@@ -28,17 +28,17 @@ export const TRAIN_MODEL: TrainPartModel = {
 
 /** One model per catalogue car id; each differs in silhouette (height, extras) and colour. */
 const CAR_STYLE: Record<string, { h: number; color: string; extras?: ModelPart[] }> = {
-  passenger_basic: { h: 0.22, color: "#8fb8d8" },
-  passenger_standard: { h: 0.24, color: "#5f9ccf" },
-  passenger_double: { h: 0.4, color: "#4a7fb8", extras: [{ size: [0.27, 0.03, 0.7], position: [0, 0.3, 0], color: "#d9e8f2" }] },
-  passenger_express: { h: 0.2, color: "#d94a4a", extras: [{ size: [0.1, 0.1, 0.1], position: [0, 0.34, 0.35], color: "#a02c2c" }] },
-  passenger_luxury: { h: 0.26, color: "#b8903a", extras: [{ size: [0.28, 0.03, 0.8], position: [0, 0.36, 0], color: "#f2d98a" }] },
-  cargo_boxcar: { h: 0.28, color: "#8a5a3a" },
-  cargo_hopper: { h: 0.2, color: "#6b6b70", extras: [{ size: [0.2, 0.14, 0.5], position: [0, 0.38, 0], color: "#4f4f54" }] },
-  cargo_tanker: { h: 0.14, color: "#d9d9d2", extras: [{ size: [0.24, 0.24, 0.7], position: [0, 0.26, 0], color: "#e8e4c8" }] },
-  cargo_refrigerated: { h: 0.3, color: "#e9f4f8" },
-  cargo_flatbed: { h: 0.06, color: "#7a6a4a", extras: [{ size: [0.2, 0.12, 0.2], position: [0, 0.19, 0.2], color: "#c0803a" }, { size: [0.2, 0.12, 0.2], position: [0, 0.19, -0.2], color: "#3a8a8f" }] },
-  cargo_armoured: { h: 0.3, color: "#3c4a3a", extras: [{ size: [0.1, 0.05, 0.1], position: [0, 0.43, 0], color: "#2a342a" }] },
+  economy_car: { h: 0.22, color: "#8fb8d8" },
+  first_class_car: { h: 0.24, color: "#5f9ccf" },
+  economy_sleeper_car: { h: 0.4, color: "#4a7fb8", extras: [{ size: [0.27, 0.03, 0.7], position: [0, 0.3, 0], color: "#d9e8f2" }] },
+  first_class_sleeper_car: { h: 0.2, color: "#d94a4a", extras: [{ size: [0.1, 0.1, 0.1], position: [0, 0.34, 0.35], color: "#a02c2c" }] },
+  restaurant_car: { h: 0.26, color: "#b8903a", extras: [{ size: [0.28, 0.03, 0.8], position: [0, 0.36, 0], color: "#f2d98a" }] },
+  materials_car: { h: 0.28, color: "#8a5a3a" },
+  construction_car: { h: 0.2, color: "#6b6b70", extras: [{ size: [0.2, 0.14, 0.5], position: [0, 0.38, 0], color: "#4f4f54" }] },
+  rustic_car: { h: 0.14, color: "#d9d9d2", extras: [{ size: [0.24, 0.24, 0.7], position: [0, 0.26, 0], color: "#e8e4c8" }] },
+  home_goods_car: { h: 0.3, color: "#e9f4f8" },
+  refrigerated_car: { h: 0.06, color: "#7a6a4a", extras: [{ size: [0.2, 0.12, 0.2], position: [0, 0.19, 0.2], color: "#c0803a" }, { size: [0.2, 0.12, 0.2], position: [0, 0.19, -0.2], color: "#3a8a8f" }] },
+  lifestyle_car: { h: 0.3, color: "#3c4a3a", extras: [{ size: [0.1, 0.05, 0.1], position: [0, 0.43, 0], color: "#2a342a" }] },
 }
 
 export const TRAIN_CAR_MODELS: readonly TrainPartModel[] = TRAIN_CARS.map((c) => {

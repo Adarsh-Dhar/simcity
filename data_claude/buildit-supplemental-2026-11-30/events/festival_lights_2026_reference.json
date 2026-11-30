@@ -1,0 +1,31 @@
+{
+  "sourceId": "EA_FESTIVAL",
+  "confidence": "documented_official_for_features",
+  "announcementDate": "2026-11-24",
+  "seasonStartDate": "2026-11-24 (announcement/feature rollout; do not assume precise UTC start)",
+  "seasonEndDate": null,
+  "weeklyAssignmentPoolIncludes": [
+    "expanding city storage",
+    "expanding material storage",
+    "upgrading services",
+    "dispatching trains",
+    "other existing seasonal tasks"
+  ],
+  "weeklyChoices": "more choices than previous baseline; exact count not stated in announcement",
+  "weeklyRerolls": "twice as many weekly task rerolls; exact count not stated in announcement",
+  "seasonCurrencyPrice": "EA says the Seasonal Currency boost is now lower priced; exact price not given",
+  "serenityShore": "floating red, orange and golden candle lanterns; exact level costs/rewards not published in announcement",
+  "smallCanal": {
+    "menu": "Landscape",
+    "mechanic": "connected waterways; design bridges; not a single normal park/building footprint"
+  },
+  "radiantLightThemedSpires": "seasonal glowing architecture; complete offer list not in announcement",
+  "unresolved": [
+    "exact end timestamp",
+    "token tier thresholds",
+    "upgrade costs/materials",
+    "reward tables",
+    "new spire IDs/offers",
+    "exact reroll choice counts"
+  ]
+}

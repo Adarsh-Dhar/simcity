@@ -3674,6 +3674,326 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "contemporary_art_museum.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "contemporary_art_museum.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "contemporary_art_museum.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "contemporary_art_museum.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bicycle_rental.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bicycle_rental.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bicycle_rental.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bicycle_rental.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pet_park.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pet_park.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pet_park.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "pet_park.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hoverboard_terminal.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hoverboard_terminal.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hoverboard_terminal.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "hoverboard_terminal.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "martial_arts_school.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "martial_arts_school.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "martial_arts_school.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "martial_arts_school.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tuk_tuk_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tuk_tuk_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tuk_tuk_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tuk_tuk_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tea_house.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tea_house.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tea_house.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "tea_house.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mahjong_hall.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mahjong_hall.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mahjong_hall.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "mahjong_hall.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "northern_lights_research_institute.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "northern_lights_research_institute.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "northern_lights_research_institute.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "northern_lights_research_institute.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "quad_bike_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "quad_bike_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "quad_bike_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "quad_bike_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "longship_museum.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "longship_museum.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "longship_museum.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "longship_museum.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ice_casino.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ice_casino.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ice_casino.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ice_casino.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oceanographic_institute.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oceanographic_institute.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oceanographic_institute.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oceanographic_institute.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "taxi_stop.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "taxi_stop.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "taxi_stop.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "taxi_stop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "luau_party.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "luau_party.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "luau_party.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "luau_party.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "volcano_casino.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "volcano_casino.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "volcano_casino.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "volcano_casino.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "secret_research_lab.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "secret_research_lab.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "secret_research_lab.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "secret_research_lab.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "big_rig_route.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "big_rig_route.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "big_rig_route.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "big_rig_route.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ufo_landing_site.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ufo_landing_site.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ufo_landing_site.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ufo_landing_site.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oasis_casino.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oasis_casino.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oasis_casino.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "oasis_casino.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "spec_hot_forest_cafe.cost": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -4589,8 +4909,8 @@
       "id": "green_factory",
       "name": "Green Factory",
       "category": "industry",
-      "width": 4,
-      "height": 4,
+      "width": 2,
+      "height": 2,
       "cost": {
         "coins": 15000
       },
@@ -4606,8 +4926,8 @@
       "id": "oil_plant",
       "name": "Oil Plant",
       "category": "industry",
-      "width": 4,
-      "height": 4,
+      "width": 2,
+      "height": 2,
       "cost": {
         "coins": 15000
       },
@@ -4623,8 +4943,8 @@
       "id": "mulberry_grove",
       "name": "Mulberry Grove",
       "category": "industry",
-      "width": 4,
-      "height": 4,
+      "width": 2,
+      "height": 2,
       "cost": {
         "coins": 15000
       },
@@ -4640,7 +4960,7 @@
       "id": "coconut_farm",
       "name": "Coconut Farm",
       "category": "industry",
-      "width": 4,
+      "width": 2,
       "height": 4,
       "cost": {
         "coins": 15000
@@ -4657,7 +4977,7 @@
       "id": "fishery",
       "name": "Fishery",
       "category": "industry",
-      "width": 4,
+      "width": 2,
       "height": 4,
       "cost": {
         "coins": 15000
@@ -7226,6 +7546,246 @@
       "unlockLevel": 18
     },
     {
+      "id": "contemporary_art_museum",
+      "name": "Contemporary Art Museum",
+      "category": "park",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "bicycle_rental",
+      "name": "Bicycle Rental",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "pet_park",
+      "name": "Pet Park",
+      "category": "park",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "hoverboard_terminal",
+      "name": "Hoverboard Terminal",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "martial_arts_school",
+      "name": "Martial Arts School",
+      "category": "park",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "tuk_tuk_station",
+      "name": "Tuk Tuk Station",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "tea_house",
+      "name": "Tea House",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "mahjong_hall",
+      "name": "Mahjong Hall",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "northern_lights_research_institute",
+      "name": "Northern Lights Research Institute",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "quad_bike_station",
+      "name": "Quad Bike Station",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "longship_museum",
+      "name": "Longship Museum",
+      "category": "park",
+      "width": 2,
+      "height": 3,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "ice_casino",
+      "name": "Ice Casino",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "oceanographic_institute",
+      "name": "Oceanographic Institute",
+      "category": "park",
+      "width": 2,
+      "height": 3,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "taxi_stop",
+      "name": "Taxi Stop",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "luau_party",
+      "name": "Luau Party",
+      "category": "park",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "volcano_casino",
+      "name": "Volcano Casino",
+      "category": "park",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "secret_research_lab",
+      "name": "Secret Research Lab",
+      "category": "park",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "big_rig_route",
+      "name": "Big Rig Route",
+      "category": "park",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "ufo_landing_site",
+      "name": "UFO Landing Site",
+      "category": "park",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 1200
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
+      "id": "oasis_casino",
+      "name": "Oasis Casino",
+      "category": "park",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1500
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 1
+    },
+    {
       "id": "spec_hot_forest_cafe",
       "name": "Canopy Cafe",
       "category": "park",
@@ -7235,7 +7795,8 @@
         "coins": 3000
       },
       "buildSeconds": 1200,
-      "unlockLevel": 10
+      "unlockLevel": 10,
+      "retired": true
     },
     {
       "id": "spec_hot_desert_bazaar",
@@ -7247,7 +7808,8 @@
         "coins": 5000
       },
       "buildSeconds": 1800,
-      "unlockLevel": 13
+      "unlockLevel": 13,
+      "retired": true
     },
     {
       "id": "spec_hot_industrial_pier",
@@ -7259,7 +7821,8 @@
         "coins": 8000
       },
       "buildSeconds": 3000,
-      "unlockLevel": 16
+      "unlockLevel": 16,
+      "retired": true
     },
     {
       "id": "spec_hot_tundra_lodge",
@@ -7271,7 +7834,8 @@
         "coins": 12000
       },
       "buildSeconds": 4500,
-      "unlockLevel": 19
+      "unlockLevel": 19,
+      "retired": true
     },
     {
       "id": "spec_hot_island_resort",
@@ -7283,7 +7847,8 @@
         "coins": 18000
       },
       "buildSeconds": 6000,
-      "unlockLevel": 22
+      "unlockLevel": 22,
+      "retired": true
     },
     {
       "id": "spec_food_court",

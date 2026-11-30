@@ -1,0 +1,26 @@
+{
+  "sourceId": "COMMUNITY_WAR_ARENAS",
+  "confidence": "community_reference_partial",
+  "reportedTotalArenas": 7,
+  "firstArena": {
+    "id": "mountainous_mayhem",
+    "name": "Mountainous Mayhem",
+    "reportedVictoryReward": {
+      "platinumKeys": 1,
+      "simCash": 10,
+      "warSimoleons": 1000
+    },
+    "activations": 0,
+    "shieldTriggers": 10,
+    "startingEnergy": 6,
+    "energyRegeneration": "1 energy / 15 minutes; last 2 hours 1 / 5 minutes"
+  },
+  "remainingArenas": "not populated because full verified tables were not accessible in sources retrieved",
+  "unresolved": [
+    "Arena Elo thresholds",
+    "all arena-specific supply/energy/shield/reward values",
+    "Monster Trouble rules",
+    "Battle Booster catalog and exact effects"
+  ],
+  "warning": "Do not extrapolate Mountainous Mayhem values to other arenas."
+}

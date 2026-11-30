@@ -1,0 +1,15 @@
+{
+  "sourceId": "EA_UPDATE84",
+  "confidence": "documented_official_for_feature_existence",
+  "feature": "rotating selection of unique buildings",
+  "launchDate": "2026-11-12",
+  "known": "Unique buildings appear in a rotating Architect Shop selection.",
+  "unknown": [
+    "current item pool",
+    "offer slots",
+    "rotation interval",
+    "prices/currencies",
+    "purchase limits",
+    "unlock/availability algorithm"
+  ]
+}

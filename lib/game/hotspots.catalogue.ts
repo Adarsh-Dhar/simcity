@@ -26,16 +26,84 @@ export const HOT_SPOT_PLACEMENT_RULE: HotSpotPlacementRule = "any_region"
 export const HOT_SPOT_UPGRADE_CURRENCY = "native_region" as const
 
 /**
- * Native region (Regional_Currency id) of each Hot_Spot. The region-to-currency tie is sourced (see above);
- * the building names and the region each original building is themed to are original.
+ * Native region (Official_Region id) of each Hot_Spot, keyed by building id.
+ * The 20-entry roster comes from the community reference pack
+ * `buildit-supplemental-2026-11-30/hotspots/regional_hotspot_roster.csv`
+ * (community_reference_user_observations): 5 education, 6 transportation,
+ * 5 entertainment, 4 gambling. Purchase/upgrade currency is tied to this
+ * region wherever the Hot_Spot is placed.
  */
 export const HOT_SPOT_NATIVE_REGIONS: Readonly<Record<string, string>> = {
-  spec_hot_forest_cafe: "green_valley",
-  spec_hot_desert_bazaar: "cactus_canyon",
-  spec_hot_industrial_pier: "limestone_cliffs",
-  spec_hot_tundra_lodge: "frosty_fjords",
-  spec_hot_island_resort: "sunny_isles",
+  // Green Valley
+  contemporary_art_museum: "green_valley",
+  bicycle_rental: "green_valley",
+  pet_park: "green_valley",
+  hoverboard_terminal: "green_valley",
+  // Limestone Cliffs
+  martial_arts_school: "limestone_cliffs",
+  tuk_tuk_station: "limestone_cliffs",
+  tea_house: "limestone_cliffs",
+  mahjong_hall: "limestone_cliffs",
+  // Frosty Fjords
+  northern_lights_research_institute: "frosty_fjords",
+  quad_bike_station: "frosty_fjords",
+  longship_museum: "frosty_fjords",
+  ice_casino: "frosty_fjords",
+  // Sunny Isles
+  oceanographic_institute: "sunny_isles",
+  taxi_stop: "sunny_isles",
+  luau_party: "sunny_isles",
+  volcano_casino: "sunny_isles",
+  // Cactus Canyon
+  secret_research_lab: "cactus_canyon",
+  big_rig_route: "cactus_canyon",
+  ufo_landing_site: "cactus_canyon",
+  oasis_casino: "cactus_canyon",
 }
+
+export type HotSpotSpecialization = "education" | "transportation" | "entertainment" | "gambling"
+
+/** One row of the community Hot_Spot roster (display name -> runtime id already applied). */
+export interface HotSpotRosterEntry {
+  id: string
+  name: string
+  nativeRegion: string
+  specialization: HotSpotSpecialization
+  /** Building footprint in tiles. */
+  width: number
+  height: number
+  /** Observed initial purchase cost in the native Regional_Currency (community observation). */
+  initialCostRegional: number
+}
+
+/**
+ * The 20 regional Hot Spots (community_reference_user_observations). Runtime
+ * ids are the roster ids verbatim; display names are the official building
+ * names. Hoverboard Terminal is Transportation but follows the Gambling
+ * population profile (see HOT_SPOT_UPGRADE_POPULATION note in hotspots.ts).
+ */
+export const HOT_SPOT_ROSTER: readonly HotSpotRosterEntry[] = [
+  { id: "contemporary_art_museum", name: "Contemporary Art Museum", nativeRegion: "green_valley", specialization: "education", width: 3, height: 2, initialCostRegional: 1200 },
+  { id: "bicycle_rental", name: "Bicycle Rental", nativeRegion: "green_valley", specialization: "transportation", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "pet_park", name: "Pet Park", nativeRegion: "green_valley", specialization: "entertainment", width: 3, height: 2, initialCostRegional: 1200 },
+  { id: "hoverboard_terminal", name: "Hoverboard Terminal", nativeRegion: "green_valley", specialization: "transportation", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "martial_arts_school", name: "Martial Arts School", nativeRegion: "limestone_cliffs", specialization: "education", width: 3, height: 2, initialCostRegional: 1200 },
+  { id: "tuk_tuk_station", name: "Tuk Tuk Station", nativeRegion: "limestone_cliffs", specialization: "transportation", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "tea_house", name: "Tea House", nativeRegion: "limestone_cliffs", specialization: "entertainment", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "mahjong_hall", name: "Mahjong Hall", nativeRegion: "limestone_cliffs", specialization: "gambling", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "northern_lights_research_institute", name: "Northern Lights Research Institute", nativeRegion: "frosty_fjords", specialization: "education", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "quad_bike_station", name: "Quad Bike Station", nativeRegion: "frosty_fjords", specialization: "transportation", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "longship_museum", name: "Longship Museum", nativeRegion: "frosty_fjords", specialization: "entertainment", width: 2, height: 3, initialCostRegional: 1200 },
+  { id: "ice_casino", name: "Ice Casino", nativeRegion: "frosty_fjords", specialization: "gambling", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "oceanographic_institute", name: "Oceanographic Institute", nativeRegion: "sunny_isles", specialization: "education", width: 2, height: 3, initialCostRegional: 1200 },
+  { id: "taxi_stop", name: "Taxi Stop", nativeRegion: "sunny_isles", specialization: "transportation", width: 2, height: 2, initialCostRegional: 1500 },
+  { id: "luau_party", name: "Luau Party", nativeRegion: "sunny_isles", specialization: "entertainment", width: 3, height: 2, initialCostRegional: 1200 },
+  { id: "volcano_casino", name: "Volcano Casino", nativeRegion: "sunny_isles", specialization: "gambling", width: 3, height: 2, initialCostRegional: 1500 },
+  { id: "secret_research_lab", name: "Secret Research Lab", nativeRegion: "cactus_canyon", specialization: "education", width: 3, height: 2, initialCostRegional: 1200 },
+  { id: "big_rig_route", name: "Big Rig Route", nativeRegion: "cactus_canyon", specialization: "transportation", width: 3, height: 2, initialCostRegional: 1200 },
+  { id: "ufo_landing_site", name: "UFO Landing Site", nativeRegion: "cactus_canyon", specialization: "entertainment", width: 3, height: 2, initialCostRegional: 1200 },
+  { id: "oasis_casino", name: "Oasis Casino", nativeRegion: "cactus_canyon", specialization: "gambling", width: 2, height: 2, initialCostRegional: 1500 },
+]
 
 /**
  * Regional_Currency cost to raise a 2x2 Hot_Spot from level n to n + 1 (index n - 1), n = 1..9.

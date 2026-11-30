@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { ITEM_IDS, MATERIAL_IDS, TRADE } from "@/lib/game/config"
-import { depotSlotLimit, priceBand, referencePrice } from "@/lib/game/trade"
+import { depotSlotLimit, referencePrice } from "@/lib/game/trade"
 import type { CityState, StorableId, TradeListing } from "@/lib/game/types"
 import { api, type ApiClient, type MarketOrderView } from "@/lib/client/api"
-import PriceStats from "./price-stats"
 import { checkOrderForm, marketErrorMessage, ORDER_FORM_LIMITS } from "./ui-logic"
 
 export interface TradeDepotPanelProps {
@@ -21,7 +20,7 @@ export interface TradeDepotPanelProps {
   onCollectReturn?: (itemId: StorableId) => void
   /** Buys one additional listing slot for this depot (SimCash). */
   onPurchaseSlot?: () => void
-  client?: Pick<ApiClient, "placeOrder" | "cancelOrder" | "listOrders" | "getMarketStats">
+  client?: Pick<ApiClient, "placeOrder" | "cancelOrder" | "listOrders">
 }
 
 const STORABLE: readonly StorableId[] = [...MATERIAL_IDS, ...ITEM_IDS]
@@ -32,7 +31,6 @@ function remaining(ms: number): string {
 }
 
 export default function TradeDepotPanel({ city, buildingId, now, onCity, onCollect, onCancel, onCollectReturn, onPurchaseSlot, client = api }: TradeDepotPanelProps) {
-  const [side, setSide] = useState<"sell" | "buy">("sell")
   const [itemId, setItemId] = useState<StorableId>(STORABLE[0])
   const [qty, setQty] = useState(1)
   const [price, setPrice] = useState(referencePrice(STORABLE[0]))
@@ -48,20 +46,19 @@ export default function TradeDepotPanel({ city, buildingId, now, onCity, onColle
     void refresh()
   }, [refresh])
 
-  const band = priceBand(itemId)
   const slotLimit = depotSlotLimit(city, buildingId)
   const depotListings = city.tradeListings.filter((l: TradeListing) => l.buildingId === buildingId && l.qty > 0)
   const legacy = city.tradeListings.filter((l: TradeListing) => l.buildingId === buildingId || l.proceeds > 0)
   const queued = Object.entries(city.tradeReturnQueue).filter(([, q]) => q > 0) as [StorableId, number][]
 
   const submit = async () => {
-    const check = checkOrderForm({ side, itemId, quantity: qty, unitPrice: price, held: city.inventory[itemId] ?? 0, simoleons: city.simoleons })
+    const check = checkOrderForm({ side: "sell", itemId, quantity: qty, unitPrice: price, held: city.inventory[itemId] ?? 0, simoleons: city.simoleons })
     if (!check.ok) {
       setError(check.message)
       return
     }
     setBusy(true)
-    const r = await client.placeOrder({ side, itemId, quantity: qty, unitPrice: price })
+    const r = await client.placeOrder({ side: "sell", itemId, quantity: qty, unitPrice: price })
     setBusy(false)
     if (!r.ok) {
       setError(marketErrorMessage(r))
@@ -96,10 +93,6 @@ export default function TradeDepotPanel({ city, buildingId, now, onCity, onColle
         ) : null}
       </p>
       <div className="mn-panel-form">
-        <select className="mn-panel-input" aria-label="Order type" value={side} onChange={(e) => setSide(e.target.value as "sell" | "buy")}>
-          <option value="sell">Sell</option>
-          <option value="buy">Buy</option>
-        </select>
         <select
           className="mn-panel-input"
           aria-label="Item"
@@ -117,16 +110,14 @@ export default function TradeDepotPanel({ city, buildingId, now, onCity, onColle
         <input className="mn-panel-input" type="number" min={ORDER_FORM_LIMITS.minQuantity} max={ORDER_FORM_LIMITS.maxQuantity} value={qty} aria-label="Quantity" onChange={(e) => setQty(Math.floor(Number(e.target.value)))} />
         <input className="mn-panel-input" type="number" min={ORDER_FORM_LIMITS.minPrice} max={ORDER_FORM_LIMITS.maxPrice} value={price} aria-label="Price per unit" onChange={(e) => setPrice(Math.floor(Number(e.target.value)))} />
         <button className="mn-panel-btn" disabled={busy} onClick={() => void submit()}>
-          {side === "sell" ? "List for sale" : "Place buy order"}
+          List for sale
         </button>
       </div>
-      <small className="mn-muted">Price band: {Math.ceil(band.min)}–{Math.floor(band.max)} per unit</small>
-      <PriceStats itemId={itemId} client={client} />
       {error ? <p className="mn-error" role="alert" data-testid="depot-error">{error}</p> : null}
       {orders.length === 0 ? <p className="mn-muted">No open orders.</p> : null}
       {orders.map((o) => (
         <div className="mn-panel-row" key={o.id} data-testid={`order-${o.id}`}>
-          <span className="mn-panel-name">{o.side === "sell" ? "Sell" : "Buy"} {o.quantity - o.filledQuantity} × {o.itemId} @ {o.unitPrice}</span>
+          <span className="mn-panel-name">Sell {o.quantity - o.filledQuantity} × {o.itemId} @ {o.unitPrice}</span>
           <small>{remaining(o.expiresAt - now)}</small>
           <button className="mn-panel-btn danger" disabled={busy} onClick={() => void cancel(o.id)}>Cancel</button>
         </div>

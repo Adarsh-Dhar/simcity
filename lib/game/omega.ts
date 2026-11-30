@@ -16,10 +16,14 @@ import {
   OMEGA_LAB_PRODUCTION_COST,
   OMEGA_LAB_SLOTS,
   OMEGA_LAB_TYPE,
+  OMEGA_MAX_LABS_PER_CITY,
   OMEGA_MAX_LEVEL,
   OMEGA_RESEARCH_CENTER_TYPE,
   OMEGA_RESEARCH_RECIPES,
   OMEGA_RESEARCH_SLOTS,
+  OMEGA_RESEARCH_TIER_ITEM_IDS,
+  omegaResearchItemTier,
+  selectOmegaResearchItem,
   OMEGA_RESIDENTIAL_TYPES,
   OMEGA_UPGRADE_LEVELS,
 } from "./omega.catalogue"
@@ -80,6 +84,12 @@ export function placeOmegaBuilding(
   idempotencyKey?: string,
 ): OmegaActionResult {
   if (!OMEGA_BUILDING_TYPES.includes(type)) return fail("not_found", "That is not an OMEGA building.")
+  if (type === OMEGA_LAB_TYPE) {
+    const labs = city.buildings.filter((b) => b.type === OMEGA_LAB_TYPE).length
+    if (labs >= OMEGA_MAX_LABS_PER_CITY) {
+      return fail("limit_reached", `Maximum of ${OMEGA_MAX_LABS_PER_CITY} OMEGA Labs per city.`)
+    }
+  }
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate && duplicate.ok) return { ok: true, state: duplicate.state }
   const known = new Set(city.buildings.map((b) => b.id))
@@ -101,6 +111,28 @@ function subtract(record: Readonly<Record<string, number>> | undefined, need: Re
     const left = (out[id] ?? 0) - qty
     if (left > 0) out[id] = left
     else delete out[id]
+  }
+  return out
+}
+
+/** Total held research items of one container tier (named items and legacy `omega_item_N` ids). */
+export function omegaResearchTierHeld(research: Readonly<Record<string, number>> | undefined, tier: number): number {
+  let total = 0
+  for (const [id, qty] of Object.entries(research ?? {})) if (omegaResearchItemTier(id) === tier) total += qty ?? 0
+  return total
+}
+
+/** Consume `qty` held items of one research tier, taking ids in sorted order so the result is deterministic. */
+function subtractResearchTier(record: Readonly<Record<string, number>> | undefined, tier: number, qty: number): Record<string, number> {
+  const out: Record<string, number> = { ...(record ?? {}) }
+  for (const id of Object.keys(out).sort()) {
+    if (qty <= 0) break
+    if (omegaResearchItemTier(id) !== tier) continue
+    const take = Math.min(out[id] ?? 0, qty)
+    const left = (out[id] ?? 0) - take
+    if (left > 0) out[id] = left
+    else delete out[id]
+    qty -= take
   }
   return out
 }
@@ -127,11 +159,18 @@ export function upgradeOmegaBuilding(city: CityState, buildingId: string, now: n
   for (const [id, qty] of Object.entries(next.components)) {
     if (held(omega.components, id) < qty) missing.push({ itemId: id, required: qty, held: held(omega.components, id) })
   }
-  for (const [id, qty] of Object.entries(next.research)) {
-    if (held(omega.research, id) < qty) missing.push({ itemId: id, required: qty, held: held(omega.research, id) })
+  for (const [key, qty] of Object.entries(next.researchTiers)) {
+    if (qty === undefined) continue
+    const tier = Number(key) as 1 | 2 | 3
+    const heldCount = omegaResearchTierHeld(omega.research, tier)
+    if (heldCount < qty) missing.push({ itemId: OMEGA_RESEARCH_TIER_ITEM_IDS[tier], required: qty, held: heldCount })
   }
   if (missing.length) return fail("unaffordable", "Missing resources for this OMEGA upgrade.", missing)
 
+  let research = { ...(omega.research ?? {}) }
+  for (const [key, qty] of Object.entries(next.researchTiers)) {
+    if (qty !== undefined) research = subtractResearchTier(research, Number(key), qty)
+  }
   const spent = spendCurrency(city, "simoleons", next.simoleonCost, "upgrade_cost", `Upgraded OMEGA building to level ${next.level}`, now, idempotencyKey)
   if (!spent.ok) return fail(spent.error.code, spent.error.message)
   const state = withOmega(
@@ -140,7 +179,7 @@ export function upgradeOmegaBuilding(city: CityState, buildingId: string, now: n
       ...omega,
       buildings: { ...omega.buildings, [buildingId]: { level: next.level } },
       components: subtract(omega.components, next.components),
-      research: subtract(omega.research, next.research),
+      research,
     },
   )
   return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
@@ -199,12 +238,13 @@ export function startResearch(city: CityState, buildingId: string, componentId: 
   if (held(omega.components, componentId) < 1) {
     return fail("insufficient_input", "Not enough OMEGA components.", [{ itemId: componentId, required: 1, held: held(omega.components, componentId) }])
   }
+  const slotIdValue = slotId(buildingId, index, now)
   const slot: OmegaSlot = {
-    id: slotId(buildingId, index, now),
+    id: slotIdValue,
     buildingId,
     kind: "research",
     index,
-    outputId: recipe.outputId,
+    outputId: selectOmegaResearchItem(`${slotIdValue}:${componentId}`),
     startedAt: now,
     endsAt: now + recipe.durationSeconds * 1000,
   }

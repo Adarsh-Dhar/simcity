@@ -15,6 +15,7 @@ const base = (): CityState => ({
   simoleons: 1_000_000,
   lastSettledAt: NOW,
   buildings: [b("a", TRAINS.stationBuildingId, 0), b("t", TRAINS.trackBuildingId, 4), b("s", TRAINS.stationBuildingId, 6)],
+  massTransit: { rankProgress: 0, rank: 2, railTokens: 0, passProgress: 0, passClaims: [] },
 })
 const ok = (r: ReturnType<typeof buyTrain>): CityState => {
   if (!r.ok) throw new Error(r.error.message)
@@ -40,15 +41,15 @@ describe("rank", () => {
 describe("settleTrains credits progression once per delivery", () => {
   it("credits on return and not again on a repeat settle", () => {
     let c = ok(buyTrain(base(), LINE, NOW))
-    c = ok(purchaseTrainCar(c, "cargo_boxcar", NOW))
-    c = ok(setTrainConfig(c, LINE, `${LINE}-train-1`, ["cargo_boxcar"], NOW))
+    c = ok(purchaseTrainCar(c, "materials_car", NOW))
+    c = ok(setTrainConfig(c, LINE, `${LINE}-train-1`, ["materials_car"], NOW))
     const task: SlotTask = { slotIndex: 0, requirements: [{ itemId: "cargo", quantity: 10 }], timeLimitMs: 1e6, reward: 100, expiresAt: NOW + 1e6, seed: "x#0" }
     c = { ...c, deliverySlots: { [LINE]: [task] } }
     const sent = dispatchTrain(c, LINE, `${LINE}-train-1`, 0, NOW)
     if (!sent.ok) throw new Error(sent.error.message)
     const at = sent.state.rail!.lines[LINE].trains[0].awayUntil!
     const done = settleTrains(sent.state, at)
-    const a = deliveryAward(task, 1)
+    const a = deliveryAward(task, 2)
     expect(done.massTransit).toMatchObject({ rankProgress: a.xp, railTokens: a.railTokens, passProgress: a.passProgress })
     expect(settleTrains(done, at).massTransit).toEqual(done.massTransit)
   })

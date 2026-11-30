@@ -1,0 +1,7 @@
+id,name,service,footprint_relation,capacity,coverage_range,construction_cost,unlock,source_id,confidence,runtime_eligible
+compact_fire_station,Compact Fire Station,Fire,compact/central variant of existing area-service footprint; exact footprint requires capture,,,,,EA_AREA_SERVICES,official_announcement_for_name_only,False
+compact_police_station,Compact Police Station,Police,compact/central variant of existing area-service footprint; exact footprint requires capture,,,,,EA_AREA_SERVICES,official_announcement_for_name_only,False
+compact_health_clinic,Compact Health Clinic,Health,compact/central variant of existing area-service footprint; exact footprint requires capture,,,,,EA_AREA_SERVICES,official_announcement_for_name_only,False
+central_fire_station,Central Fire Station,Fire,compact/central variant of existing area-service footprint; exact footprint requires capture,,,,,EA_AREA_SERVICES,official_announcement_for_name_only,False
+central_police_station,Central Police Station,Police,compact/central variant of existing area-service footprint; exact footprint requires capture,,,,,EA_AREA_SERVICES,official_announcement_for_name_only,False
+central_health_clinic,Central Health Clinic,Health,compact/central variant of existing area-service footprint; exact footprint requires capture,,,,,EA_AREA_SERVICES,official_announcement_for_name_only,False

@@ -8,6 +8,8 @@
 /** OMEGA residential building ids (the main-city OMEGA line). */
 export const OMEGA_RESIDENTIAL_TYPES = ["omega_pod", "omega_loft", "omega_spire"] as const
 export const OMEGA_LAB_TYPE = "omega_lab"
+/** Maximum OMEGA Labs per city (EA OMEGA guide; official_help). Counted per city, including under-construction Labs. */
+export const OMEGA_MAX_LABS_PER_CITY = 6
 export const OMEGA_RESEARCH_CENTER_TYPE = "omega_research_center"
 export const NEO_MALL_TYPE = "neomall"
 export const NEO_BANK_TYPE = "neobank"
@@ -44,12 +46,62 @@ export const OMEGA_COMPONENTS: readonly OmegaItemDef[] = [
   { id: "omega_material_3", name: "OMEGA Material III", tier: 3 },
 ]
 
-/** Research items made by the OMEGA_Research_Center from one component each. */
+/**
+ * The ten named OMEGA research items (EA OMEGA guide, official_help; ids from
+ * pack omega/omega_item_names.csv). Replaces the fictional OMEGA Item I-III.
+ * Legacy `omega_item_1..3` ids in old saves remain valid inventory keys but are
+ * no longer produced.
+ */
 export const OMEGA_RESEARCH_ITEMS: readonly OmegaItemDef[] = [
-  { id: "omega_item_1", name: "OMEGA Item I", tier: 1 },
-  { id: "omega_item_2", name: "OMEGA Item II", tier: 2 },
-  { id: "omega_item_3", name: "OMEGA Item III", tier: 3 },
+  { id: "robopet", name: "Robopet", tier: 1 },
+  { id: "antigravity_boots", name: "Antigravity Boots", tier: 1 },
+  { id: "ultrawave_oven", name: "Ultrawave Oven", tier: 2 },
+  { id: "jet_pack", name: "Jet Pack", tier: 2 },
+  { id: "hoverboard", name: "Hoverboard", tier: 2 },
+  { id: "solar_panels", name: "Solar Panels", tier: 3 },
+  { id: "cryofusion_chamber", name: "Cryofusion Chamber", tier: 3 },
+  { id: "holoprojector", name: "Holoprojector", tier: 3 },
+  { id: "telepod", name: "Telepod", tier: 3 },
+  { id: "four_d_printer", name: "4D Printer", tier: 3 },
 ]
+
+/** Ids of research items that research can produce. */
+export const OMEGA_RESEARCH_ITEM_IDS: readonly string[] = OMEGA_RESEARCH_ITEMS.map((i) => i.id)
+
+/**
+ * Container tier (1-3) of a held research item id. Named items carry their own
+ * tier; legacy `omega_item_N` ids map to tier N so items stored by old saves
+ * still satisfy tier-based upgrade requirements. Unknown ids return null.
+ */
+export function omegaResearchItemTier(id: string): number | null {
+  const named = OMEGA_RESEARCH_ITEMS.find((i) => i.id === id)
+  if (named) return named.tier
+  const legacy = /^omega_item_([123])$/.exec(id)
+  return legacy ? Number(legacy[1]) : null
+}
+
+/** Pseudo item ids used in upgrade requirement reports for "any research item of tier N". */
+export const OMEGA_RESEARCH_TIER_ITEM_IDS: Readonly<Record<1 | 2 | 3, string>> = {
+  1: "research_tier_1",
+  2: "research_tier_2",
+  3: "research_tier_3",
+}
+
+/**
+ * Research output weights. The real distribution is unpublished — every weight
+ * is null (unresolved) until in-game captures establish it. `selectOmegaResearchItem`
+ * falls back to a uniform draw explicitly marked as an approximation for testing.
+ */
+export interface OmegaResearchWeight {
+  itemId: string
+  weight: number | null
+  provenance: "unresolved_capture_required"
+}
+export const OMEGA_RESEARCH_WEIGHTS: readonly OmegaResearchWeight[] = OMEGA_RESEARCH_ITEM_IDS.map((itemId) => ({
+  itemId,
+  weight: null,
+  provenance: "unresolved_capture_required" as const,
+}))
 
 /** Simoleons charged to start one Lab production. */
 export const OMEGA_LAB_PRODUCTION_COST = 7_000
@@ -66,14 +118,27 @@ export const OMEGA_LAB_DURATION_SECONDS: Readonly<Record<string, number>> = {
 }
 
 /**
- * Research Center: component consumed -> research item produced, with duration in seconds.
- * Durations are sourced: OMEGA I 1 hour, OMEGA II 3 hours, OMEGA III 8 hours
- * (https://simcity-buildit.fandom.com/wiki/OMEGA_Items and .../OMEGA_Research_Center). The output ids are unsourced.
+ * Research Center: component consumed -> processing duration. The output is a
+ * RANDOM named OMEGA item (EA OMEGA guide: "collect a random OMEGA item and
+ * other rewards"); probabilities and bonus rewards are unpublished, so the
+ * output is chosen by `selectOmegaResearchItem` at slot start (uniform
+ * approximation until captures). Durations are sourced: OMEGA I 1 hour,
+ * OMEGA II 3 hours, OMEGA III 8 hours.
  */
-export const OMEGA_RESEARCH_RECIPES: Readonly<Record<string, { outputId: string; durationSeconds: number }>> = {
-  omega_material_1: { outputId: "omega_item_1", durationSeconds: 3_600 },
-  omega_material_2: { outputId: "omega_item_2", durationSeconds: 10_800 },
-  omega_material_3: { outputId: "omega_item_3", durationSeconds: 28_800 },
+export const OMEGA_RESEARCH_RECIPES: Readonly<Record<string, { durationSeconds: number }>> = {
+  omega_material_1: { durationSeconds: 3_600 },
+  omega_material_2: { durationSeconds: 10_800 },
+  omega_material_3: { durationSeconds: 28_800 },
+}
+
+/** Deterministic pseudo-random research output for a slot seed (FNV-1a hash). */
+export function selectOmegaResearchItem(seed: string): string {
+  let h = 0x811c9dc5
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return OMEGA_RESEARCH_ITEM_IDS[(h >>> 0) % OMEGA_RESEARCH_ITEM_IDS.length]
 }
 
 export interface OmegaUpgradeLevelDef {
@@ -81,7 +146,12 @@ export interface OmegaUpgradeLevelDef {
   level: number
   simoleonCost: number
   components: Readonly<Record<string, number>>
-  research: Readonly<Record<string, number>>
+  /**
+   * Research items required by container tier: any named OMEGA item (or legacy
+   * `omega_item_N`) of that tier counts toward the quantity. The real per-level
+   * item requirements are unpublished, so these keep the previous tier shape.
+   */
+  researchTiers: Readonly<Partial<Record<1 | 2 | 3, number>>>
 }
 
 /** Highest OMEGA residential level (the wiki lists 6 tiers). */
@@ -89,11 +159,11 @@ export const OMEGA_MAX_LEVEL = 6
 
 /** Upgrade requirements for each level above 1. Level 1 is the placement cost. */
 export const OMEGA_UPGRADE_LEVELS: readonly OmegaUpgradeLevelDef[] = [
-  { level: 2, simoleonCost: 10_000, components: {}, research: { omega_item_1: 2 } },
-  { level: 3, simoleonCost: 20_000, components: {}, research: { omega_item_1: 4 } },
-  { level: 4, simoleonCost: 40_000, components: { omega_material_1: 1 }, research: { omega_item_1: 4, omega_item_2: 2 } },
-  { level: 5, simoleonCost: 80_000, components: { omega_material_2: 1 }, research: { omega_item_2: 4, omega_item_3: 2 } },
-  { level: 6, simoleonCost: 160_000, components: { omega_material_3: 1 }, research: { omega_item_2: 4, omega_item_3: 4 } },
+  { level: 2, simoleonCost: 10_000, components: {}, researchTiers: { 1: 2 } },
+  { level: 3, simoleonCost: 20_000, components: {}, researchTiers: { 1: 4 } },
+  { level: 4, simoleonCost: 40_000, components: { omega_material_1: 1 }, researchTiers: { 1: 4, 2: 2 } },
+  { level: 5, simoleonCost: 80_000, components: { omega_material_2: 1 }, researchTiers: { 2: 4, 3: 2 } },
+  { level: 6, simoleonCost: 160_000, components: { omega_material_3: 1 }, researchTiers: { 2: 4, 3: 4 } },
 ]
 
 // ---------------------------------------------------------------------------

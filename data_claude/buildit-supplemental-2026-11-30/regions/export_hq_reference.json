@@ -1,0 +1,42 @@
+{
+  "sourceId": "COMMUNITY_EXPORT_HQ",
+  "confidence": "community_reference",
+  "eaOfficialMechanicPageFound": false,
+  "perRegion": true,
+  "unlockRegionalPopulation": 500,
+  "openCycleDaysMin": 1,
+  "openCycleDaysMax": 4,
+  "openDurationHours": 24,
+  "rowsPerShipment": 3,
+  "itemsPerRow": 3,
+  "rewardModel": "row reward plus full-row bonus; exact values not provided in this pack",
+  "truckAfterAllRows": "departs after all 3 rows are complete",
+  "nextTruckDelayHours": 2,
+  "truckStayHours": 6,
+  "ifOpenPeriodEndsWhileTruckActive": "overtime until truck leaves or rows are completed",
+  "piggyBanks": [
+    {
+      "rowsCompleted": 3,
+      "regionalSimoleons": 2000,
+      "usdPrice": 2.99
+    },
+    {
+      "rowsCompleted": 6,
+      "regionalSimoleons": 4000,
+      "usdPrice": 2.99
+    },
+    {
+      "rowsCompleted": 9,
+      "regionalSimoleons": 8000,
+      "usdPrice": 2.99
+    }
+  ],
+  "unresolved": [
+    "Exact shipment item eligibility and quantity selection",
+    "Per-row regional currency rewards and full-row bonus",
+    "Exact open-cycle randomization",
+    "Ad speedup rules and UI state",
+    "Whether the current live service still uses piggy-bank offers; verify in app before enabling monetization simulation"
+  ],
+  "implementationWarning": "Community source only. Keep as a non-authoritative reference until confirmed in current game."
+}

@@ -6,12 +6,16 @@ import {
   COMMERCIAL_RECIPES,
   FACTORY_BUILDINGS,
   RAW_MATERIAL_JOBS,
+  REGIONAL_PACK_ALIASES,
   REGIONAL_RAW_MATERIAL_IDS,
+  REGIONAL_RECIPE_STAR_TIMES_MINUTES,
   STANDARD_RAW_MATERIAL_IDS,
+  SUPPLEMENTAL_DATA_CONFLICTS,
   TRADE_MAX_PRICE_STATUS,
   tradeDepotMaxPrice,
 } from "./supply.catalogue"
-import { BUILDINGS, FACTORY_RECIPES, ITEM_IDS, MATERIAL_IDS } from "./config"
+import { OFFICIAL_REGIONS } from "./regions.catalogue"
+import { BUILDINGS, FACTORY_RECIPES, ITEM_IDS, ITEM_RECIPES, MATERIAL_IDS } from "./config"
 
 describe("supply catalogue integrity", () => {
   it("has 11 unique standard and 5 unique regional material ids", () => {
@@ -145,5 +149,110 @@ describe("supply catalogue integrity", () => {
     expect(tradeDepotMaxPrice("fruit_and_berries")).toBeNull()
     expect(tradeDepotMaxPrice("car_tire")).toBeNull()
     expect(tradeDepotMaxPrice("clay")).toBeNull() // legacy id, no sourced max
+  })
+})
+
+// Supplemental regional pack (data_claude/buildit-supplemental-2026-11-30):
+// second community reconstruction of the 5 regional factories, 5 shops and 15
+// recipes. Unlock levels, footprints and per-star times are now sourced;
+// conflicts stay unresolved and aliases are reviewed, never derived.
+describe("supplemental regional pack integration", () => {
+  const REGIONAL_SHOPS = ["eco_shop", "car_parts_store", "silk_store", "tropical_products_store", "fish_market"]
+  const REGIONAL_RECIPES = COMMERCIAL_RECIPES.filter((r) => REGIONAL_SHOPS.includes(r.shopId))
+
+  it("covers exactly the 5 regional shops and 15 recipes", () => {
+    expect(COMMERCIAL_BUILDINGS.filter((s) => s.regionId !== "capital")).toHaveLength(5)
+    expect(REGIONAL_RECIPES).toHaveLength(15)
+    for (const shop of REGIONAL_SHOPS) {
+      expect(REGIONAL_RECIPES.filter((r) => r.shopId === shop)).toHaveLength(3)
+    }
+  })
+
+  it("regional recipes carry the pack's 25/30/35 unlock levels and star times", () => {
+    for (const shop of REGIONAL_SHOPS) {
+      const recipes = COMMERCIAL_RECIPES.filter((r) => r.shopId === shop)
+      expect(recipes.map((r) => r.unlockLevel)).toEqual([25, 30, 35])
+    }
+    expect(Object.keys(REGIONAL_RECIPE_STAR_TIMES_MINUTES)).toHaveLength(15)
+    for (const times of Object.values(REGIONAL_RECIPE_STAR_TIMES_MINUTES)) {
+      expect(times).toHaveLength(4) // [base, 1-star, 2-star, 3-star]
+    }
+    // Every star-times entry names a real regional recipe.
+    const ids = new Set(REGIONAL_RECIPES.map((r) => r.id))
+    for (const id of Object.keys(REGIONAL_RECIPE_STAR_TIMES_MINUTES)) expect(ids.has(id), id).toBe(true)
+  })
+
+  it("the 12 unconflicted regional recipes are wired into ITEM_RECIPES", () => {
+    const wired = new Set(Object.values(ITEM_RECIPES).flatMap((d) => d.recipes.map((r) => r.id)))
+    const blocked = new Set(["car_tire", "face_cream", "fish_soup"])
+    for (const r of REGIONAL_RECIPES) {
+      expect(wired.has(r.id), r.id).toBe(!blocked.has(r.id))
+    }
+    // Spot-check unlock levels survive the runtime mapping (shop unlock 25 is the floor).
+    const eco = ITEM_RECIPES.eco_shop
+    expect(eco).toBeDefined()
+    expect(eco!.recipes.map((r) => [r.id, r.unlockLevel])).toEqual([
+      ["reusable_bag", 25],
+      ["eco_shoes", 30],
+      ["yoga_mat", 35],
+    ])
+  })
+
+  it("regional factories and shops carry the pack footprints in BUILDINGS", () => {
+    const expectedFactoryDims: Record<string, [number, number]> = {
+      green_factory: [2, 2],
+      oil_plant: [2, 2],
+      mulberry_grove: [2, 2],
+      fishery: [2, 4],
+      coconut_farm: [2, 4],
+    }
+    for (const fb of FACTORY_BUILDINGS.filter((f) => f.regionId !== "capital")) {
+      const def = BUILDINGS.find((b) => b.id === fb.id)!
+      const [w, h] = expectedFactoryDims[fb.id]
+      expect(fb.footprint).toEqual({ width: w, height: h })
+      expect([def.width, def.height]).toEqual([w, h])
+    }
+    for (const cb of COMMERCIAL_BUILDINGS.filter((s) => s.regionId !== "capital")) {
+      expect(cb.footprint).toEqual({ width: 2, height: 2 })
+      const def = BUILDINGS.find((b) => b.id === cb.id)!
+      expect([def.width, def.height]).toEqual([2, 2])
+    }
+  })
+
+  it("pack aliases resolve to real runtime and regions-catalogue ids", () => {
+    const shopIds = new Set(COMMERCIAL_BUILDINGS.map((s) => s.id))
+    const recipeIds = new Set(COMMERCIAL_RECIPES.map((r) => r.id))
+    const goodIds = new Set(OFFICIAL_REGIONS.flatMap((r) => r.commercialGoods.map((g) => g.id)))
+    for (const alias of REGIONAL_PACK_ALIASES) {
+      expect(shopIds.has(alias.runtimeId) || recipeIds.has(alias.runtimeId), alias.runtimeId).toBe(true)
+      if (alias.regionsCatalogueId) expect(goodIds.has(alias.regionsCatalogueId), alias.regionsCatalogueId).toBe(true)
+    }
+    // The two renamed shops and two renamed products must be covered.
+    const covered = new Set(REGIONAL_PACK_ALIASES.map((a) => a.runtimeId))
+    for (const id of ["car_parts_store", "fish_market", "eco_shoes", "thread"]) {
+      expect(covered.has(id), id).toBe(true)
+    }
+  })
+
+  it("supplemental conflicts stay recorded and blocked rows keep review status", () => {
+    const subjects = new Set(SUPPLEMENTAL_DATA_CONFLICTS.map((c) => c.subject))
+    for (const s of [
+      "factory:mulberry_grove.pollutionArea",
+      "recipe:face_cream.durationSeconds",
+      "recipe:face_cream.inputs.chemicals",
+      "recipe:car_tire.maxTradeDepotPricePerUnit",
+      "recipe:fish_soup.maxTradeDepotPricePerUnit",
+      "recipe:tropical_drink.durationSeconds",
+    ]) {
+      expect(subjects.has(s), s).toBe(true)
+    }
+    const byId = new Map(COMMERCIAL_RECIPES.map((r) => [r.id, r]))
+    expect(byId.get("car_tire")!.provenance).toBe("source_conflict_review_required")
+    expect(byId.get("fish_soup")!.provenance).toBe("source_conflict_review_required")
+    expect(byId.get("face_cream")!.provenance).toBe("source_anomaly_review_required")
+    // Unresolved conflicts must not have been silently resolved.
+    for (const c of SUPPLEMENTAL_DATA_CONFLICTS.filter((x) => x.status === "unresolved")) {
+      expect(c.note ?? c.supplementalValue).toBeTruthy()
+    }
   })
 })

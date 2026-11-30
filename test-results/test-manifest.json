@@ -200,6 +200,7 @@
     "lib/game/disasters.test.ts",
     "lib/game/engine.test.ts",
     "lib/game/epicProjects.test.ts",
+    "lib/game/exportHQ.test.ts",
     "lib/game/festival-expiry.property.test.ts",
     "lib/game/festival-rewards.property.test.ts",
     "lib/game/festival-upgrade.property.test.ts",
@@ -356,7 +357,7 @@
     "scripts/test-manifest.test.ts",
     "scripts/validate-buildit-data.test.ts"
   ],
-  "total": 355,
-  "pureCount": 304,
+  "total": 356,
+  "pureCount": 305,
   "dbCount": 51
 }

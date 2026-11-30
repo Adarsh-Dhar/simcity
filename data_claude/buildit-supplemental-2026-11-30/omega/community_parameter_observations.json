@@ -1,0 +1,34 @@
+{
+  "sourceId": "COMMUNITY_OMEGA_LAB/COMMUNITY_OMEGA_RC",
+  "confidence": "community_reference",
+  "lab": {
+    "reportedUnlockLevel": 30,
+    "reportedFootprint": "2x2",
+    "reportedConstructionCostSimoleons": 7000,
+    "reportedComponentDurationRangeMinutes": [
+      30,
+      120,
+      300,
+      480
+    ],
+    "durationInterpretation": "Community page describes tier ranges; exact tier-to-duration and current-version behavior should be captured."
+  },
+  "researchCenter": {
+    "reportedUnlock": "Level 30, with NeoBank",
+    "reportedFootprint": "2x2",
+    "reportedFirstCopyCost": "free",
+    "reportedSecondCopyLevel": 45,
+    "reportedSecondCopyCostSimCash": 2000,
+    "reportedSlotsPerBuilding": 4,
+    "reportedMaterialProcessingDurationsHours": [
+      1,
+      3,
+      8
+    ]
+  },
+  "conflicts": [
+    "Some community pages report more than six OMEGA Labs; EA Help currently says maximum six. Use EA six as authoritative for target version.",
+    "Research Center slot counts / second center rule are community observations, not EA-published in retrieved source."
+  ],
+  "doNotUseAsVerifiedRuntimeData": true
+}

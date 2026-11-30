@@ -34,6 +34,12 @@ export interface FactoryBuildingDefinition {
   productionSlots: number
   /** Pollution footprint in tiles; null = no pollution listed. */
   pollutionArea: { width: number; height: number } | null
+  /**
+   * Placement footprint in tiles (width x height). Present only where a
+   * source publishes it — the 2026-11-30 supplemental pack gives the five
+   * regional factories; capital tiers stay undefined (4x4 placeholder).
+   */
+  footprint?: { width: number; height: number }
   /** "all-standard-raw-materials" for standard factories, else the single material id produced. */
   allowedProduction: "all-standard-raw-materials" | { materialId: string }
   provenance: SupplyProvenance
@@ -45,11 +51,11 @@ export const FACTORY_BUILDINGS: readonly FactoryBuildingDefinition[] = [
   { id: "mass_production_factory", name: "Mass Production Factory", regionId: "capital", priceSimoleons: 7000, unlock: { type: "population", threshold: 27000 }, productionSlots: 4, pollutionArea: { width: 8, height: 8 }, allowedProduction: "all-standard-raw-materials", provenance: "corroborated_community_reference" },
   { id: "high_tech_factory", name: "High-tech Factory", regionId: "capital", priceSimoleons: 20000, unlock: { type: "population", threshold: 80000 }, productionSlots: 5, pollutionArea: { width: 6, height: 6 }, allowedProduction: "all-standard-raw-materials", provenance: "corroborated_community_reference" },
   { id: "nano_tech_factory", name: "Nano-tech Factory", regionId: "capital", priceSimoleons: 50000, unlock: { type: "population", threshold: 150000 }, productionSlots: 5, pollutionArea: null, allowedProduction: "all-standard-raw-materials", provenance: "corroborated_community_reference" },
-  { id: "green_factory", name: "Green Factory", regionId: "green_valley", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "green_valley" }, productionSlots: 5, pollutionArea: null, allowedProduction: { materialId: "recycled_fabric" }, provenance: "community_reference_unverified" },
-  { id: "oil_plant", name: "Oil Plant", regionId: "cactus_canyon", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "cactus_canyon" }, productionSlots: 5, pollutionArea: { width: 10, height: 10 }, allowedProduction: { materialId: "crude_oil" }, provenance: "community_reference_unverified" },
-  { id: "mulberry_grove", name: "Mulberry Grove", regionId: "limestone_cliffs", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "limestone_cliffs" }, productionSlots: 5, pollutionArea: { width: 6, height: 6 }, allowedProduction: { materialId: "silk" }, provenance: "community_reference_unverified" },
-  { id: "coconut_farm", name: "Coconut Farm", regionId: "sunny_isles", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "sunny_isles" }, productionSlots: 5, pollutionArea: { width: 10, height: 10 }, allowedProduction: { materialId: "coconut" }, provenance: "community_reference_unverified" },
-  { id: "fishery", name: "Fishery", regionId: "frosty_fjords", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "frosty_fjords" }, productionSlots: 5, pollutionArea: { width: 12, height: 8 }, allowedProduction: { materialId: "fish" }, provenance: "community_reference_unverified" },
+  { id: "green_factory", name: "Green Factory", regionId: "green_valley", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "green_valley" }, productionSlots: 5, pollutionArea: null, footprint: { width: 2, height: 2 }, allowedProduction: { materialId: "recycled_fabric" }, provenance: "community_reference_unverified" },
+  { id: "oil_plant", name: "Oil Plant", regionId: "cactus_canyon", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "cactus_canyon" }, productionSlots: 5, pollutionArea: { width: 10, height: 10 }, footprint: { width: 2, height: 2 }, allowedProduction: { materialId: "crude_oil" }, provenance: "community_reference_unverified" },
+  { id: "mulberry_grove", name: "Mulberry Grove", regionId: "limestone_cliffs", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "limestone_cliffs" }, productionSlots: 5, pollutionArea: { width: 6, height: 6 }, footprint: { width: 2, height: 2 }, allowedProduction: { materialId: "silk" }, provenance: "community_reference_unverified" },
+  { id: "coconut_farm", name: "Coconut Farm", regionId: "sunny_isles", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "sunny_isles" }, productionSlots: 5, pollutionArea: { width: 10, height: 10 }, footprint: { width: 2, height: 4 }, allowedProduction: { materialId: "coconut" }, provenance: "community_reference_unverified" },
+  { id: "fishery", name: "Fishery", regionId: "frosty_fjords", priceSimoleons: 15000, unlock: { type: "region_owned", regionId: "frosty_fjords" }, productionSlots: 5, pollutionArea: { width: 12, height: 8 }, footprint: { width: 2, height: 4 }, allowedProduction: { materialId: "fish" }, provenance: "community_reference_unverified" },
 ]
 
 /**
@@ -157,6 +163,12 @@ export interface CommercialBuildingDefinition {
   unlockLevel: number
   /** Star upgrades: price + unlock level; empty cells mean the source did not state them. */
   upgrades: readonly CommercialBuildingUpgrade[]
+  /**
+   * Placement footprint in tiles. Present only where a source publishes it —
+   * the 2026-11-30 supplemental pack lists all five regional shops as 2x2;
+   * capital shops stay undefined (2x2 placeholder).
+   */
+  footprint?: { width: number; height: number }
   provenance: SupplyProvenance
 }
 
@@ -175,11 +187,11 @@ const COMMERCIAL_BUILDING_ROWS: readonly CommercialBuildingDefinition[] = [
   { id: "bureau_of_restoration", name: "Bureau of Restoration", regionId: "capital", priceSimoleons: 250000, unlockLevel: 45, upgrades: [{ price: 450000, unlockLevel: null }, { price: 600000, unlockLevel: null }, { price: 750000, unlockLevel: null }], provenance: "community_reference_unverified" },
   { id: "country_store", name: "Country Store", regionId: "capital", priceSimoleons: 300000, unlockLevel: 50, upgrades: [{ price: 310000, unlockLevel: null }, { price: 400000, unlockLevel: null }, { price: 450000, unlockLevel: null }], provenance: "community_reference_unverified" },
   { id: "dessert_shop", name: "Dessert Shop", regionId: "capital", priceSimoleons: 350000, unlockLevel: 55, upgrades: [{ price: 450000, unlockLevel: null }, { price: 550000, unlockLevel: null }, { price: 870000, unlockLevel: null }], provenance: "community_reference_unverified" },
-  { id: "eco_shop", name: "Eco Shop", regionId: "green_valley", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], provenance: "community_reference_unverified" },
-  { id: "car_parts_store", name: "Car Parts Store", regionId: "cactus_canyon", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], provenance: "community_reference_unverified" },
-  { id: "silk_store", name: "Silk Store", regionId: "limestone_cliffs", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], provenance: "community_reference_unverified" },
-  { id: "tropical_products_store", name: "Tropical Products Store", regionId: "sunny_isles", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], provenance: "community_reference_unverified" },
-  { id: "fish_market", name: "Fish Market", regionId: "frosty_fjords", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], provenance: "community_reference_unverified" },
+  { id: "eco_shop", name: "Eco Shop", regionId: "green_valley", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], footprint: { width: 2, height: 2 }, provenance: "community_reference_unverified" },
+  { id: "car_parts_store", name: "Car Parts Store", regionId: "cactus_canyon", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], footprint: { width: 2, height: 2 }, provenance: "community_reference_unverified" },
+  { id: "silk_store", name: "Silk Store", regionId: "limestone_cliffs", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], footprint: { width: 2, height: 2 }, provenance: "community_reference_unverified" },
+  { id: "tropical_products_store", name: "Tropical Products Store", regionId: "sunny_isles", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], footprint: { width: 2, height: 2 }, provenance: "community_reference_unverified" },
+  { id: "fish_market", name: "Fish Market", regionId: "frosty_fjords", priceSimoleons: 13000, unlockLevel: 25, upgrades: [{ price: 25000, unlockLevel: null }, { price: 37000, unlockLevel: null }, { price: 45000, unlockLevel: 35 }], footprint: { width: 2, height: 2 }, provenance: "community_reference_unverified" },
 ]
 
 /**
@@ -302,21 +314,23 @@ export const COMMERCIAL_RECIPES: readonly CommercialRecipeDefinition[] = [
   RECIPE("profiteroles", "Profiteroles", "dessert_shop", null, null, 71, 0, { donuts: 2, bread_roll: 2, cream: 1 }, 6550, null, "community_reference_unverified", "Time and material cost are missing in source table."),
   RECIPE("mochi", "Mochi", "dessert_shop", null, null, 79, 0, { frozen_yogurt: 1, green_smoothie: 1 }, 3950, null, "community_reference_unverified", "Time and material cost are missing in source table."),
   RECIPE("pavlova", "Pavlova", "dessert_shop", null, null, null, 0, { cooking_utensils: 1, fruit_and_berries: 2, cream: 2 }, 3470, null, "community_reference_unverified", "Time, unlock and material cost are missing in source table."),
-  RECIPE("reusable_bag", "Reusable Bag", "eco_shop", 20, null, null, 0, { recycled_fabric: 2 }, 120, 90, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("eco_shoes", "Eco Shoes", "eco_shop", 120, null, null, 0, { recycled_fabric: 2, glue: 1, measuring_tape: 1 }, 750, 562, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("yoga_mat", "Yoga Mat", "eco_shop", 240, null, null, 0, { recycled_fabric: 3, home_textiles: 2, paint: 1 }, 2000, 1500, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("motor_oil", "Motor Oil", "car_parts_store", 20, null, null, 0, { crude_oil: 2 }, 120, 90, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("car_tire", "Car Tire", "car_parts_store", 120, null, null, 0, { crude_oil: 2, glue: 1, nails: 3 }, null, 950, "source_conflict_review_required", "Source table reports 712 as max value and 950 as material cost. Fandom/other trade reference reports a conflicting max of 950. Leave price unresolved."),
-  RECIPE("engine", "Engine", "car_parts_store", 240, null, null, 0, { electrical_components: 1, drill: 1, nails: 3 }, 2000, 1500, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("thread", "Thread", "silk_store", 20, null, null, 0, { silk: 2 }, 120, 90, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("fan", "Fan", "silk_store", 150, null, null, 0, { silk: 2, wood: 1, glue: 2 }, 1100, 825, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("robe", "Robe", "silk_store", 240, null, null, 0, { silk: 3, paint: 2, home_textiles: 1 }, 2000, 1500, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("coconut_oil", "Coconut Oil", "tropical_products_store", 20, null, null, 0, { coconut: 2 }, 120, 90, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("face_cream", "Face Cream", "tropical_products_store", 120, null, null, 0, { coconut_oil: 2, chemicals: 1 }, null, 950, "source_anomaly_review_required", "Source table reports max value 712 and material cost 950; treat as anomaly and do not use max price pending in-game check."),
-  RECIPE("tropical_drink", "Tropical Drink", "tropical_products_store", 240, null, null, 0, { fruit_and_berries: 2, coconut: 2, sugar_and_spices: 1 }, 2000, 1500, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("canned_fish", "Canned Fish", "fish_market", 20, null, null, 0, { fish: 1, metal: 1 }, 120, 90, "community_reference_unverified", "Unlock level not published in the table."),
-  RECIPE("fish_soup", "Fish Soup", "fish_market", 120, null, null, 0, { vegetables: 1, fish: 2, cooking_utensils: 2 }, 1100, 825, "source_conflict_review_required", "Wikiwiki table says 1,100; Fandom Trade Depot table says 400. Price conflict must be checked in-game."),
-  RECIPE("salmon_sandwich", "Salmon Sandwich", "fish_market", 180, null, null, 0, { bread_roll: 1, fish: 2 }, 2200, 1650, "community_reference_unverified", "Unlock level not published in the table."),
+  // Regional shops (2026-11-30 supplemental pack): unlock levels 25/30/35 per
+  // product tier and per-star shop times are now sourced (community reference).
+  RECIPE("reusable_bag", "Reusable Bag", "eco_shop", 20, null, 25, 0, { recycled_fabric: 2 }, 120, 90),
+  RECIPE("eco_shoes", "Eco Shoes", "eco_shop", 120, null, 30, 0, { recycled_fabric: 2, glue: 1, measuring_tape: 1 }, 750, 562),
+  RECIPE("yoga_mat", "Yoga Mat", "eco_shop", 240, null, 35, 0, { recycled_fabric: 3, home_textiles: 2, paint: 1 }, 2000, 1500),
+  RECIPE("motor_oil", "Motor Oil", "car_parts_store", 20, null, 25, 0, { crude_oil: 2 }, 120, 90),
+  RECIPE("car_tire", "Car Tire", "car_parts_store", 120, null, 30, 0, { crude_oil: 2, glue: 1, nails: 3 }, null, 950, "source_conflict_review_required", "Source table reports 712 as max value and 950 as material cost. Fandom/other trade reference reports a conflicting max of 950. The 2026-11-30 pack lists 712 as the default listing price and 950 as the max — still unresolved."),
+  RECIPE("engine", "Engine", "car_parts_store", 240, null, 35, 0, { electrical_components: 1, drill: 1, nails: 3 }, 2000, 1500),
+  RECIPE("thread", "Thread", "silk_store", 20, null, 25, 0, { silk: 2 }, 120, 90),
+  RECIPE("fan", "Fan", "silk_store", 150, null, 30, 0, { silk: 2, wood: 1, glue: 2 }, 1100, 825),
+  RECIPE("robe", "Robe", "silk_store", 240, null, 35, 0, { silk: 3, paint: 2, home_textiles: 1 }, 2000, 1500),
+  RECIPE("coconut_oil", "Coconut Oil", "tropical_products_store", 20, null, 25, 0, { coconut: 2 }, 120, 90),
+  RECIPE("face_cream", "Face Cream", "tropical_products_store", 120, null, 30, 0, { coconut_oil: 2, chemicals: 1 }, null, 950, "source_anomaly_review_required", "Source table reports max value 712 and material cost 950; treat as anomaly and do not use max price pending in-game check. The 2026-11-30 pack disagrees further: 90 min base time, chemicals:2, max listing 850 — unresolved."),
+  RECIPE("tropical_drink", "Tropical Drink", "tropical_products_store", 240, null, 35, 0, { fruit_and_berries: 2, coconut: 2, sugar_and_spices: 1 }, 2000, 1500, "community_reference_unverified", "The 2026-11-30 pack reports a 250 min base time vs 240 here; minor conflict, 240 kept pending captures."),
+  RECIPE("canned_fish", "Canned Fish", "fish_market", 20, null, 25, 0, { fish: 1, metal: 1 }, 120, 90),
+  RECIPE("fish_soup", "Fish Soup", "fish_market", 120, null, 30, 0, { vegetables: 1, fish: 2, cooking_utensils: 2 }, 1100, 825, "source_conflict_review_required", "Wikiwiki table says 1,100; Fandom Trade Depot table says 400. The 2026-11-30 pack corroborates 400 (default 300 / max 400) — still a 2-vs-1 community conflict, unresolved."),
+  RECIPE("salmon_sandwich", "Salmon Sandwich", "fish_market", 180, null, 35, 0, { bread_roll: 1, fish: 2 }, 2200, 1650),
 ]
 
 /**
@@ -399,3 +413,154 @@ export const CITY_TAX_MODEL = {
   warning:
     "City-level happiness-bracket x piecewise-population formula. Incompatible with per-resident-per-hour zone tax; the accumulation window is unstated and must be validated in-game before wiring.",
 }
+
+// ---------------------------------------------------------------------------
+// Supplemental regional pack (data_claude/buildit-supplemental-2026-11-30)
+//
+// Second independent community reconstruction of the five regional factories,
+// shops and their 15 commercial recipes (sources.csv: COMMUNITY_REGIONAL_*).
+// Per the pack's DEVIN_HANDOFF rules: values are recorded as
+// community_reference, conflicts stay unresolved, and a reviewed alias map
+// connects the pack's display names/ids to the runtime ids — ids are never
+// derived mechanically and saves keep the existing ids.
+// ---------------------------------------------------------------------------
+
+export const REGIONAL_SUPPLEMENTAL_PACK = {
+  retrieved: "2026-11-30",
+  confidence: "community_reference" as const,
+  sourceIds: [
+    "COMMUNITY_REGIONAL_FACTORIES",
+    "COMMUNITY_REGIONAL_SHOPS",
+    "COMMUNITY_REGIONS",
+    "REGP_*",
+  ],
+} as const
+
+/** One reviewed mapping from a supplemental-pack name/id to a runtime id. */
+export interface RegionalPackAlias {
+  /** Pack `building_id` or display `item_name`. */
+  packId: string
+  packName: string
+  /** Runtime catalogue id (FACTORY_BUILDINGS / COMMERCIAL_BUILDINGS / recipe id). */
+  runtimeId: string
+  /** `OFFICIAL_REGIONS.commercialGoods` id when it differs from the runtime id. */
+  regionsCatalogueId?: string
+  note?: string
+}
+
+/**
+ * Reviewed name/id mappings. Only entries whose pack and runtime names differ
+ * are listed; identical ids (eco_shop, silk_store, …) need no alias.
+ */
+export const REGIONAL_PACK_ALIASES: readonly RegionalPackAlias[] = [
+  { packId: "car_parts", packName: "Car Parts", runtimeId: "car_parts_store", note: "Pack drops the 'Store' suffix." },
+  { packId: "fish_marketplace", packName: "Fish Marketplace", runtimeId: "fish_market", note: "Pack uses 'Marketplace'; runtime id keeps 'market'." },
+  { packId: "Ecological Shoes", packName: "Ecological Shoes", runtimeId: "eco_shoes", regionsCatalogueId: "ecological_shoes" },
+  { packId: "String", packName: "String", runtimeId: "thread", regionsCatalogueId: "string", note: "Two community sources name the silk product differently; runtime keeps 'thread'." },
+]
+
+/**
+ * Per-star shop times reported by the supplemental pack, in minutes:
+ * [base, 1-star, 2-star, 3-star]; null = the pack left the cell empty. These
+ * corroborate the fractional 10%/15%/20% reduction model in
+ * `STAR_PRODUCTION_TIME_REDUCTION` (e.g. reusable_bag 20→18/17/16) but are
+ * kept as absolute reference values, not wired into the engine.
+ */
+export const REGIONAL_RECIPE_STAR_TIMES_MINUTES: Readonly<Record<string, readonly (number | null)[]>> = {
+  reusable_bag: [20, 18, 17, 16],
+  eco_shoes: [120, 108, 102, 96],
+  yoga_mat: [240, 216, 204, 192],
+  motor_oil: [20, 18, 17, 16],
+  car_tire: [120, 108, 102, 96],
+  engine: [240, 216, 204, 192],
+  thread: [20, 18, 17, 16],
+  fan: [150, 135, 129, 120],
+  robe: [240, 216, 204, 192],
+  coconut_oil: [20, 18, 17, 16],
+  face_cream: [90, null, null, 72],
+  tropical_drink: [250, null, null, 200],
+  canned_fish: [20, 18, 17, 16],
+  fish_soup: [120, 108, 102, 96],
+  salmon_sandwich: [180, 162, 153, 144],
+}
+
+/** A field where the supplemental pack disagrees with (or fails to confirm) the runtime value. */
+export interface SupplyDataConflict {
+  /** Dotted subject, e.g. "recipe:face_cream.inputs.chemicals". */
+  subject: string
+  runtimeValue: string
+  supplementalValue: string
+  /** "unresolved" blocks promotion; "noted" is a minor discrepancy kept for review. */
+  status: "unresolved" | "noted"
+  note?: string
+}
+
+/**
+ * Conflicts between the runtime catalogue and the 2026-11-30 supplemental
+ * pack. Unresolved rows must not silently pick a side; `noted` rows keep the
+ * runtime value with the discrepancy recorded for in-game capture.
+ */
+export const SUPPLEMENTAL_DATA_CONFLICTS: readonly SupplyDataConflict[] = [
+  {
+    subject: "factory:mulberry_grove.pollutionArea",
+    runtimeValue: "6x6",
+    supplementalValue: "4x4",
+    status: "unresolved",
+    note: "Pollution footprint not consumed at runtime yet; kept at 6x6 pending captures.",
+  },
+  {
+    subject: "recipe:face_cream.durationSeconds",
+    runtimeValue: "7200 (120 min)",
+    supplementalValue: "5400 (90 min)",
+    status: "unresolved",
+    note: "Row already flagged source_anomaly_review_required; stays out of runtime recipes.",
+  },
+  {
+    subject: "recipe:face_cream.inputs.chemicals",
+    runtimeValue: "1",
+    supplementalValue: "2",
+    status: "unresolved",
+  },
+  {
+    subject: "recipe:face_cream.maxTradeDepotPricePerUnit",
+    runtimeValue: "null",
+    supplementalValue: "850",
+    status: "unresolved",
+    note: "Pack lists default listing blank / max 850; prior sources reported an anomalous 712/950 pair.",
+  },
+  {
+    subject: "recipe:tropical_drink.durationSeconds",
+    runtimeValue: "14400 (240 min)",
+    supplementalValue: "15000 (250 min)",
+    status: "noted",
+    note: "Minor 10-minute disagreement between community tables; 240 kept, recorded for captures.",
+  },
+  {
+    subject: "recipe:car_tire.maxTradeDepotPricePerUnit",
+    runtimeValue: "null",
+    supplementalValue: "950 (pack: default listing 712, max 950)",
+    status: "unresolved",
+    note: "Pack reinterprets 712 as the default listing price rather than a max; conflict stands.",
+  },
+  {
+    subject: "recipe:fish_soup.maxTradeDepotPricePerUnit",
+    runtimeValue: "1100",
+    supplementalValue: "400 (pack: default 300, max 400)",
+    status: "unresolved",
+    note: "Second community source corroborates the Fandom 400 side (now 2-vs-1); price stays conflicted.",
+  },
+  {
+    subject: "recipe:yoga_mat.inputs.home_textile",
+    runtimeValue: "home_textiles: 2",
+    supplementalValue: "home_textile: 2",
+    status: "noted",
+    note: "Pack writes the ingredient singular; runtime id is the plural recipe output 'home_textiles'.",
+  },
+  {
+    subject: "recipe:fan.starTimes[1]",
+    runtimeValue: "-15% model → ~127.5 min",
+    supplementalValue: "129 min",
+    status: "noted",
+    note: "Pack's absolute per-star times mostly match the 10/15/20% model; this cell is ~14% off — approximation pending captures.",
+  },
+]

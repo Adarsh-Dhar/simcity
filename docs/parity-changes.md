@@ -316,3 +316,28 @@ Sources: EA Help "Epic Projects" (https://help.ea.com/en/articles/simcity/simcit
 | Saves | `epicProjects` record per project id | Legacy `epicProjects` field kept but unused; new optional `epic` state and `Building.epic` are additive (no migration needed) | `lib/game/types.ts` |
 
 Unsourced approximations: hat move fee curve, cooldown length (24 h), repeat-start cost step (500), tasks per building (6), task quantity bounds (1-5), per-task points (1-6 from building cost), regional Epic Building selection and Speed-Up Token assembly/use.
+
+## OMEGA named research items and Hot Spot roster verification (2026-11-30)
+
+| Change | Previous behavior | New behavior | Affected spec |
+|---|---|---|---|
+| OMEGA upgrade requirements | `OMEGA_UPGRADE_LEVELS` required legacy `omega_item_1..3` ids, so named research output could not satisfy upgrades | `researchTiers` requires any research item of container tier 1-3; `omegaResearchItemTier` maps named items to tiers and legacy `omega_item_N` ids to tier N for old saves | `lib/game/omega.catalogue.ts`, `lib/game/omega.ts`, `components/transit-panels-logic.ts`, `components/omega-panel.tsx` |
+| OMEGA data export | `data/buildit/omega.json` carried `research` item requirements and stale provenance | Regenerated with `researchTiers` and updated field provenance; `scripts/buildit-data.ts`, `scripts/validate-buildit-data.ts` and migration/audit tests updated | `scripts/`, `data/buildit/omega.json` |
+| Hot Spot models | The 20-entry community roster had no Visual_Catalogue models (KNOWN_FALLBACKS) | SPECS entries give each roster building an original archetype model; ledger regenerated | `components/building-archetypes.ts`, `docs/asset-ledger.md` |
+| Hot Spot boost oracle | Property 33 test assumed every Hot_Spot uses the 2x2 (square) Area table | Oracle picks square/wide by footprint, mirroring `hotSpotEffectRadius` | `lib/game/__tests__/bpc-property-32-34-specializations.test.ts` |
+| Specialization roster bound | Test capped every Specialization at 20 buildings including retired placeholders | Cap applies to non-retired buildings (hot_spots has exactly 20 active + 11 retired) | `lib/game/config.test.ts` |
+| Parity counts | Audit/ledger totals predated the research-item and roster additions | Sourced after 192, unsourced after 1,271; `MAX_UNSOURCED` raised to 1271 | `docs/parity-audit.md`, `docs/parity-sources.md`, `lib/game/parity-audit.test.ts` |
+
+## Regional factories/shops/recipes — supplemental pack integration (2026-11-30)
+
+Source: `data_claude/buildit-supplemental-2026-11-30/regions/` (community_reference; independent second reconstruction of the regional supply chain).
+
+| Change | Previous behavior | New behavior | Affected spec |
+|---|---|---|---|
+| Regional recipe unlock levels | All 15 regional `COMMERCIAL_RECIPES` rows had `unlockLevel: null` ("not published"), so none were runtime-wired | Unlock levels 25/30/35 per product tier recorded; the 12 unconflicted recipes now appear in `ITEM_RECIPES` and are craftable | `lib/game/supply.catalogue.ts`, `lib/game/config.ts` |
+| Regional footprints | All factories were 4x4 and shops 2x2 placeholders | `footprint` added to `FACTORY_BUILDINGS`/`COMMERCIAL_BUILDINGS`; BUILDINGS uses it — regional factories 2x2 (fishery/coconut_farm 2x4), regional shops 2x2 | `lib/game/supply.catalogue.ts`, `lib/game/config.ts` |
+| Per-star shop times | Only the fractional 10/15/20% reduction model existed | `REGIONAL_RECIPE_STAR_TIMES_MINUTES` records the pack's absolute [base,1★,2★,3★] minutes as reference data (corroborates the model; not wired) | `lib/game/supply.catalogue.ts` |
+| Name/id mapping | Pack display names/ids differed from runtime ids with no reviewed mapping | `REGIONAL_PACK_ALIASES` maps car_parts→car_parts_store, fish_marketplace→fish_market, "Ecological Shoes"→eco_shoes, "String"→thread (plus regions-catalogue ids) | `lib/game/supply.catalogue.ts` |
+| Source conflicts | Single-source rows only | `SUPPLEMENTAL_DATA_CONFLICTS` records 9 disagreements; unresolved rows (mulberry pollution, face_cream, car_tire, fish_soup price) keep review status and stay out of authoritative fields; fish_soup now has a 2-vs-1 community split for max price 400 vs 1100 | `lib/game/supply.catalogue.ts`, `docs/parity-sources.md` |
+
+No save migration needed: footprint/unlock changes affect placement and recipe availability only; recipe and building ids are unchanged.

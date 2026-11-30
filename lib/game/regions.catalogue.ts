@@ -24,6 +24,14 @@ export interface RegionalGoodDef {
   price: number
 }
 
+/** A regional commercial product (community reference; runtime ids snake_cased). */
+export interface RegionalCommercialGood {
+  id: string
+  name: string
+  /** Regional shop building id that crafts it. */
+  shopId: string
+}
+
 export interface OfficialRegionDef {
   /** "green_valley" | "cactus_canyon" | "limestone_cliffs" | "frosty_fjords" | "sunny_isles" */
   id: string
@@ -39,6 +47,12 @@ export interface OfficialRegionDef {
   resources: readonly string[]
   /** Regional_Goods (>= 1). */
   regionalGoods: readonly RegionalGoodDef[]
+  /** Regional commercial products crafted by the region's shop (community reference, 2026-11-30 pack). */
+  commercialGoods: readonly RegionalCommercialGood[]
+  /** The region's signature service and the service whose demand rises there (community reference). */
+  services: { regionalService: string; increasedDemand: string }
+  /** Residential zone categories the region supports / does not support (community reference). */
+  zoneSupport: { supports: readonly string[]; doesNotSupport: readonly string[] }
   /** Source record per item id in `buildings`, `resources` and `regionalGoods`. */
   sources: Readonly<Record<string, SourceRef>>
 }
@@ -61,6 +75,13 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     buildings: ["green_factory", "eco_shop"],
     resources: ["recycled_fabric"],
     regionalGoods: [{ id: "recycled_fabric", currencyId: "leaf_simoleons", price: REGIONAL_GOOD_PRICE }],
+    commercialGoods: [
+      { id: "reusable_bag", name: "Reusable Bag", shopId: "eco_shop" },
+      { id: "ecological_shoes", name: "Ecological Shoes", shopId: "eco_shop" },
+      { id: "yoga_mat", name: "Yoga Mat", shopId: "eco_shop" },
+    ],
+    services: { regionalService: "Organic Food", increasedDemand: "Waste Management" },
+    zoneSupport: { supports: ["Beach Zones"], doesNotSupport: ["Mountain Zones"] },
     sources: {
       green_factory: src("Recycled_Fabric"),
       eco_shop: src("Eco_Shop"),
@@ -77,6 +98,13 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     buildings: ["oil_plant", "car_parts"],
     resources: ["crude_oil"],
     regionalGoods: [{ id: "crude_oil", currencyId: "cactus_simoleons", price: REGIONAL_GOOD_PRICE }],
+    commercialGoods: [
+      { id: "motor_oil", name: "Motor Oil", shopId: "car_parts" },
+      { id: "car_tire", name: "Car Tire", shopId: "car_parts" },
+      { id: "engine", name: "Engine", shopId: "car_parts" },
+    ],
+    services: { regionalService: "Gas Station", increasedDemand: "Water" },
+    zoneSupport: { supports: [], doesNotSupport: ["Beach Zones", "Mountain Zones"] },
     sources: {
       oil_plant: src("Oil_Plant"),
       car_parts: src("Cactus_Canyon"),
@@ -93,6 +121,13 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     buildings: ["mulberry_grove", "silk_store"],
     resources: ["silk"],
     regionalGoods: [{ id: "silk", currencyId: "lime_simoleons", price: REGIONAL_GOOD_PRICE }],
+    commercialGoods: [
+      { id: "string", name: "String", shopId: "silk_store" },
+      { id: "fan", name: "Fan", shopId: "silk_store" },
+      { id: "robe", name: "Robe", shopId: "silk_store" },
+    ],
+    services: { regionalService: "Street Food", increasedDemand: "Sewage" },
+    zoneSupport: { supports: [], doesNotSupport: ["Beach Zones", "Mountain Zones"] },
     sources: {
       mulberry_grove: src("Silk"),
       silk_store: src("Silk_Store"),
@@ -109,6 +144,13 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     buildings: ["fishery", "fish_marketplace"],
     resources: ["fish"],
     regionalGoods: [{ id: "fish", currencyId: "fish_simoleons", price: REGIONAL_GOOD_PRICE }],
+    commercialGoods: [
+      { id: "canned_fish", name: "Canned Fish", shopId: "fish_marketplace" },
+      { id: "fish_soup", name: "Fish Soup", shopId: "fish_marketplace" },
+      { id: "salmon_sandwich", name: "Salmon Sandwich", shopId: "fish_marketplace" },
+    ],
+    services: { regionalService: "Central Heating", increasedDemand: "Power" },
+    zoneSupport: { supports: ["Mountain Zones"], doesNotSupport: ["Beach Zones"] },
     sources: {
       fishery: src("Fish"),
       fish_marketplace: src("Fish_Marketplace"),
@@ -125,6 +167,13 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     buildings: ["coconut_farm", "tropical_products_store"],
     resources: ["coconut"],
     regionalGoods: [{ id: "coconut", currencyId: "wave_simoleons", price: REGIONAL_GOOD_PRICE }],
+    commercialGoods: [
+      { id: "coconut_oil", name: "Coconut Oil", shopId: "tropical_products_store" },
+      { id: "face_cream", name: "Face Cream", shopId: "tropical_products_store" },
+      { id: "tropical_drink", name: "Tropical Drink", shopId: "tropical_products_store" },
+    ],
+    services: { regionalService: "Tourist Info", increasedDemand: "Power" },
+    zoneSupport: { supports: ["Beach Zones"], doesNotSupport: ["Mountain Zones"] },
     sources: {
       coconut_farm: src("Coconut"),
       tropical_products_store: src("Coconut_Oil"),

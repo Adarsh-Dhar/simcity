@@ -7,7 +7,7 @@ import type { Building, CityState } from "./types"
 
 const NOW = 10_000_000
 const LINE = "rail-a"
-const OK_CARS = ["passenger_standard", "passenger_basic"] // 100 passenger capacity
+const OK_CARS = ["first_class_car", "economy_car"] // 100 passenger capacity
 
 const piece = (id: string, type: string, x: number, y: number): Building => ({
   id,

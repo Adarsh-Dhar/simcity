@@ -1,0 +1,10 @@
+building_id,service,additional_upgrade_levels,description,source_id,confidence
+small_fire_station,Fire,2,2 additional upgrade levels,EA_AREA_SERVICES,official_announcement
+small_police_station,Police,2,2 additional upgrade levels,EA_AREA_SERVICES,official_announcement
+small_clinic,Health,2,2 additional upgrade levels,EA_AREA_SERVICES,official_announcement
+basic_fire_station,Fire,3,3 additional upgrade levels,EA_AREA_SERVICES,official_announcement
+basic_police_station,Police,3,3 additional upgrade levels,EA_AREA_SERVICES,official_announcement
+health_clinic,Health,3,3 additional upgrade levels,EA_AREA_SERVICES,official_announcement
+deluxe_fire_station,Fire,2,2 additional upgrade levels,EA_AREA_SERVICES,official_announcement
+police_precinct,Police,2,2 additional upgrade levels,EA_AREA_SERVICES,official_announcement
+hospital,Health,2,2 additional upgrade levels,EA_AREA_SERVICES,official_announcement

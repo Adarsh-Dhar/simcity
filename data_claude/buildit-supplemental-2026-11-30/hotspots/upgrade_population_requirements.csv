@@ -1,0 +1,11 @@
+level,education,transportation,entertainment,gambling,source_id,confidence,exception
+1,1000,1500,3000,3500,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal initial threshold observed as 1500
+2,2000,3000,6000,7000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades
+3,4000,6000,12000,14000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades
+4,8000,12000,24000,28000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades
+5,12000,18000,36000,42000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades
+6,18000,27000,54000,63000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades
+7,36000,54000,108000,126000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades
+8,72000,108000,216000,252000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades
+9,140000,220000,430000,500000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades
+10,280000,440000,860000,1000000,COMMUNITY_HOTSPOTS,community_reference_user_observations,Hoverboard Terminal: starts using transportation initial threshold but follows gambling profile at later upgrades

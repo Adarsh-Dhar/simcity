@@ -127,7 +127,7 @@ describe("Action idempotency across milestones (Req 1.8)", () => {
     }
 
     const steps: Array<[string, (c: CityState, key: string) => ReturnType<typeof purchaseTrainCar>]> = [
-      ["purchaseTrainCar", (c, k) => purchaseTrainCar(c, "passenger_basic", now, k)],
+      ["purchaseTrainCar", (c, k) => purchaseTrainCar(c, "economy_car", now, k)],
       ["upgradeVuTower", (c, k) => upgradeVuTower(c, now, k)],
       ["buyArchitectOffer", (c, k) => buyArchitectOffer(c, offer.itemId, now, k)],
       ["setTimeOfDay", (c, k) => setTimeOfDay(c, "noon", false, now, k)],
@@ -146,7 +146,7 @@ describe("Action idempotency across milestones (Req 1.8)", () => {
       state = second.state
     }
     // Each effect happened exactly once.
-    expect(state.trainCarInventory?.passenger_basic).toBe(1)
+    expect(state.trainCarInventory?.economy_car).toBe(1)
     expect(state.architectItems?.[offer.itemId]).toBe(1)
     expect(state.vu?.level).toBe(2)
   })

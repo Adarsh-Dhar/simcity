@@ -195,7 +195,8 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 - `omega_pod`, `omega_loft`, `omega_spire` costs and capacities
 - `OMEGA_RESIDENTIAL_TYPES`, `OMEGA_LAB_TYPE`, `OMEGA_RESEARCH_CENTER_TYPE`, `OMEGA_BUILDING_TYPES` (ids)
 - `OMEGA_COMPONENTS`, `OMEGA_RESEARCH_ITEMS` (names), `OMEGA_LAB_SLOTS`, `OMEGA_LAB_DURATION_SECONDS`, `OMEGA_RESEARCH_RECIPES`
-- `OMEGA_UPGRADE_LEVELS` (per-level Simoleon, component and research quantities)
+- `OMEGA_UPGRADE_LEVELS` (per-level Simoleon, component and per-tier research quantities)
+- `OMEGA_RESEARCH_TIER_ITEM_IDS`, `OMEGA_RESEARCH_WEIGHTS`
 - `omega_lab and omega_research_center` costs, footprint and build time; `omega_residences` and `control_hub` (values kept from M4)
 - `CAMERA_CONFIG.zoomMin / zoomMax`
 - `CAMERA_CONFIG.tiltMinDeg / tiltMaxDeg`
@@ -235,6 +236,7 @@ This list covers every `unsourced` row of `docs/parity-sources.md` at the end of
 - `DISASTER_CATALOGUE.cooldownMs`
 - `DISASTER_CATALOGUE.recoveryLoop`
 - `VU_UPGRADE_POINTS`
+- `VU_UPGRADE_SIMOLEON_COSTS`
 
 - `VU_TOWER.disasters.vu_blackout.radius`
 - `VU_TOWER.disasters.vu_tremor.radius`
@@ -384,7 +386,7 @@ Each subsection covers one Omitted_System. This section is the audit as of 2026-
 
 ## Base catalogue diff (Requirement 17, Requirement 14.5)
 
-One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 234 buildings, 3 `changed`, 30 `matched`, 201 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (928 in total: 226 cost, 233 build time, 219 footprint, 224 unlock level, and 31 capacity); the existing catalogue value is kept for each.
+One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 259 buildings, 3 `changed`, 30 `matched`, 226 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (1,028 in total: 251 cost, 258 build time, 244 footprint, 244 unlock level, and 31 capacity); the existing catalogue value is kept for each.
 
 | Building | Category | Status | Sourced attributes | Changed fields |
 | --- | --- | --- | --- | --- |
@@ -610,6 +612,26 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `spec_hot_industrial_pier` | park | not_sourced | 0/4 | none |
 | `spec_hot_tundra_lodge` | park | not_sourced | 0/4 | none |
 | `spec_hot_island_resort` | park | not_sourced | 0/4 | none |
+| `contemporary_art_museum` | park | not_sourced | 0/4 | none |
+| `bicycle_rental` | park | not_sourced | 0/4 | none |
+| `pet_park` | park | not_sourced | 0/4 | none |
+| `hoverboard_terminal` | park | not_sourced | 0/4 | none |
+| `martial_arts_school` | park | not_sourced | 0/4 | none |
+| `tuk_tuk_station` | park | not_sourced | 0/4 | none |
+| `tea_house` | park | not_sourced | 0/4 | none |
+| `mahjong_hall` | park | not_sourced | 0/4 | none |
+| `northern_lights_research_institute` | park | not_sourced | 0/4 | none |
+| `quad_bike_station` | park | not_sourced | 0/4 | none |
+| `longship_museum` | park | not_sourced | 0/4 | none |
+| `ice_casino` | park | not_sourced | 0/4 | none |
+| `oceanographic_institute` | park | not_sourced | 0/4 | none |
+| `taxi_stop` | park | not_sourced | 0/4 | none |
+| `luau_party` | park | not_sourced | 0/4 | none |
+| `volcano_casino` | park | not_sourced | 0/4 | none |
+| `secret_research_lab` | park | not_sourced | 0/4 | none |
+| `big_rig_route` | park | not_sourced | 0/4 | none |
+| `ufo_landing_site` | park | not_sourced | 0/4 | none |
+| `oasis_casino` | park | not_sourced | 0/4 | none |
 | `spec_food_court` | park | not_sourced | 0/4 | none |
 | `spec_night_market` | park | not_sourced | 0/4 | none |
 | `spec_beach_club` | park | not_sourced | 0/4 | none |
@@ -640,15 +662,15 @@ Other entries of the base catalogue (not buildings in `BUILDINGS`):
 
 This table replaces the 12-item acceptance checklist. It is the status of the 21 audited systems at the end of `buildit-parity-audit-remediation`, updated 2026-11-29. `complete` means every listed behavior has a passing automated test **and** no open item is an unsourced gameplay value; a system whose mechanics run on `approximation` (unsourced placeholder) values is `partial` even when its code and tests are complete. `partial` means a listed behavior has a known gap, including unsourced gameplay values. Previous status is the status in the 2026-11-27 checklist (the 12 checklist items were split into these rows); `not audited` means the system had no row. `lib/game/parity-audit.test.ts` checks this table.
 
-- Last updated: 2026-11-29
+- Last updated: 2026-11-30
 - Retrieval date: 2026-11-28
 - Sourced before: 37
 - Unsourced before: 222
-- Sourced after: 189
-- Unsourced after: 1164
+- Sourced after: 192
+- Unsourced after: 1277
 - Drone_Dispatcher call sites: 1 (outside tests: `lib/game/serviceEvents.ts:109`, called from `settleServiceEvents`, which `lib/game/engine.ts:1772` calls from `settle()`)
 
-Counting method for the sourced and unsourced counts (recounted 2026-11-29 under the canonical rule; `lib/game/parity-counts.test.ts` regenerates them): rows of `docs/parity-sources.md` whose cell under the table's `Status` column is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began) recounted under the same rule: 37 sourced and 222 unsourced (the earlier figure of 199 used a literal third-column count that missed rows in tables whose `Status` column is not third). "After" is the ledger now: 148 sourced and 1,046 unsourced. Of the "after" rows, 831 are the per-building base catalogue rows (14 sourced, 817 unsourced); without them the count is 134 sourced and 229 unsourced.
+Counting method for the sourced and unsourced counts (recounted 2026-11-29 under the canonical rule; `lib/game/parity-counts.test.ts` regenerates them): rows of `docs/parity-sources.md` whose cell under the table's `Status` column is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began) recounted under the same rule: 37 sourced and 222 unsourced (the earlier figure of 199 used a literal third-column count that missed rows in tables whose `Status` column is not third). "After" is the ledger now: 192 sourced and 1,271 unsourced (recounted 2026-11-30). Of the "after" rows, 1,072 are the per-building base catalogue rows (40 sourced, 1,032 unsourced); without them the count is 152 sourced and 239 unsourced.
 
 Test names below are test files under `lib/game/` unless a path is given. Run with `pnpm vitest run <file>`. Tests named `*.db.test.ts` and Playwright specs need the test database (`DATABASE_URL` / the e2e database) and are skipped without it.
 

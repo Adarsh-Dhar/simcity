@@ -1,0 +1,23 @@
+{
+  "sourceId": "EA official sources not detailed in retrieved result; see cited EA help source where linked in sources file",
+  "knownCommunityCardCount": 24,
+  "cardClassesReported": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "A+"
+  ],
+  "unresolved": [
+    "war supply consumption",
+    "energy cost per card",
+    "damage distribution",
+    "War Point formula",
+    "Arena and matching thresholds",
+    "boosters",
+    "club eligibility",
+    "knockdown timer",
+    "monster details"
+  ]
+}

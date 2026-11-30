@@ -219,7 +219,8 @@ describe("specializations (Req 7.1, 7.6)", () => {
       expect(s.unlockPopulation).toBeGreaterThanOrEqual(1)
       expect(s.unlockPopulation).toBeLessThanOrEqual(1_000_000)
       expect(s.buildings.length).toBeGreaterThanOrEqual(1)
-      expect(s.buildings.length).toBeLessThanOrEqual(20)
+      // Retired placeholders kept for old saves do not count toward the roster size.
+      expect(s.buildings.filter((b) => !b.retired).length).toBeLessThanOrEqual(20)
     }
   })
 

@@ -1,0 +1,21 @@
+{
+  "sourceId": "COMMUNITY_VU",
+  "confidence": "community_reference",
+  "reportedUnlockPopulation": 90000,
+  "reportedConstructionCostSimoleons": 40000,
+  "reportedConstructionHours": 12,
+  "maxLevel": 18,
+  "repairRewardChoices": [
+    "1 Golden Key",
+    "500 Simoleons"
+  ],
+  "refreshPlanMinutes": 30,
+  "launchRestriction": "Cannot launch another disaster while existing disaster damage remains unrepaired (verify current version).",
+  "unresolved": [
+    "Vu item identities and exact mix",
+    "per-building damage selection distribution",
+    "tower unlock requirements on each tier",
+    "repair quantities and individual repair time",
+    "whether 18-level table unchanged in target version"
+  ]
+}

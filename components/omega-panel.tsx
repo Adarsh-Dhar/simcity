@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import type { CityState } from "@/lib/game/types"
-import { OMEGA_BUILDING_TYPES, OMEGA_COMPONENTS, OMEGA_LAB_PRODUCTION_COST, OMEGA_LAB_TYPE, OMEGA_MAX_LEVEL, OMEGA_RESEARCH_CENTER_TYPE, OMEGA_RESEARCH_ITEMS } from "@/lib/game/omega.catalogue"
+import { OMEGA_BUILDING_TYPES, OMEGA_COMPONENTS, OMEGA_LAB_PRODUCTION_COST, OMEGA_LAB_TYPE, OMEGA_MAX_LEVEL, OMEGA_RESEARCH_CENTER_TYPE, OMEGA_RESEARCH_ITEMS, OMEGA_RESEARCH_TIER_ITEM_IDS } from "@/lib/game/omega.catalogue"
 import { omegaLevelOf, omegaOf } from "@/lib/game/omega"
 import PanelLayout, { PanelSection, type PanelAct } from "./panel-layout"
 import { formatDuration, omegaResidentials, omegaUpgradeView, secondsLeft } from "./transit-panels-logic"
@@ -19,7 +19,8 @@ export interface OmegaPanelProps {
 }
 
 const label = (id: string) => id.replace(/_/g, " ")
-const nameOf = (id: string) => [...OMEGA_COMPONENTS, ...OMEGA_RESEARCH_ITEMS].find((i) => i.id === id)?.name ?? label(id)
+const TIER_NAMES = new Map(Object.entries(OMEGA_RESEARCH_TIER_ITEM_IDS).map(([tier, id]) => [id, `Any tier ${tier} research item`]))
+const nameOf = (id: string) => TIER_NAMES.get(id) ?? [...OMEGA_COMPONENTS, ...OMEGA_RESEARCH_ITEMS].find((i) => i.id === id)?.name ?? label(id)
 
 /** OMEGA: placement, upgrades with their requirements, and Lab / Research Center production. */
 export default function OmegaPanel({ city, act, now, onClose, onOpen }: OmegaPanelProps) {

@@ -1,0 +1,32 @@
+{
+  "sourceId": "COMMUNITY_HOTSPOTS",
+  "confidence": "community_reference_user_observations",
+  "reportedRegionalCount": 20,
+  "reportedDistribution": {
+    "education": 5,
+    "transportation": 6,
+    "entertainment": 5,
+    "gambling": 4
+  },
+  "placementRule": "All regional Hot Spots may be placed in any region or the Capital; purchase/upgrade currency and native eligibility are tied to the associated region.",
+  "levelMax": 10,
+  "appearanceChangesAtLevels": [
+    5,
+    10
+  ],
+  "officialCrossCheck": {
+    "sourceId": "EA_BEGINNER",
+    "facts": [
+      "Hot Spots are in Education, Transportation, Entertainment, Gambling specialization menus.",
+      "Hot Spots can be built in any region or Capital.",
+      "Unlock available once population reaches 1000 in any Region.",
+      "Purchase/upgrade criteria and currency are tied to native Region."
+    ]
+  },
+  "caveats": [
+    "Community observations are approximately seven years old; verify the current target-version availability, especially event-track Hot Spots.",
+    "The original Reddit author explicitly says population thresholds were not fully proven across multiple regions.",
+    "The Hoverboard Terminal is a special case: category Transportation but follows Gambling population profile after initial unlock.",
+    "Do not silently map these IDs to current runtime IDs without a reviewed ID migration."
+  ]
+}

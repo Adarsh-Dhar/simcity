@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "retrieved": "2026-11-30",
+  "regionUnlocks": [
+    {
+      "order": 1,
+      "regionId": "green_valley",
+      "capitalLevelRequired": 25,
+      "totalRegionalPopulationRequired": null,
+      "sourceId": "EA_BEGINNER",
+      "confidence": "documented_official"
+    },
+    {
+      "order": 2,
+      "regionId": "cactus_canyon",
+      "capitalLevelRequired": null,
+      "totalRegionalPopulationRequired": 15000,
+      "sourceId": "EA_BEGINNER",
+      "confidence": "documented_official"
+    },
+    {
+      "order": 3,
+      "regionId": "limestone_cliffs",
+      "capitalLevelRequired": null,
+      "totalRegionalPopulationRequired": 250000,
+      "sourceId": "EA_BEGINNER",
+      "confidence": "documented_official"
+    },
+    {
+      "order": 4,
+      "regionId": "frosty_fjords",
+      "capitalLevelRequired": null,
+      "totalRegionalPopulationRequired": 1000000,
+      "sourceId": "EA_BEGINNER",
+      "confidence": "documented_official"
+    },
+    {
+      "order": 5,
+      "regionId": "sunny_isles",
+      "capitalLevelRequired": null,
+      "totalRegionalPopulationRequired": 10000000,
+      "sourceId": "EA_BEGINNER",
+      "confidence": "documented_official"
+    }
+  ],
+  "regions": [
+    {
+      "id": "green_valley",
+      "name": "Green Valley",
+      "currencyId": "leaf_simoleons",
+      "currencyName": "Leaf Simoleons",
+      "resource": "Recycled Fabric",
+      "commercialGoods": [
+        "Reusable Bag",
+        "Ecological Shoes",
+        "Yoga Mat"
+      ],
+      "regionalService": "Organic Food",
+      "increasedServiceDemand": "Waste Management",
+      "supports": [
+        "Beach Zones"
+      ],
+      "doesNotSupport": [
+        "Mountain Zones"
+      ],
+      "factoryId": "green_factory",
+      "shopId": "eco_shop",
+      "sourceId": "REG_GREEN_VALLEY",
+      "confidence": "community_reference"
+    },
+    {
+      "id": "cactus_canyon",
+      "name": "Cactus Canyon",
+      "currencyId": "cactus_simoleons",
+      "currencyName": "Cactus Simoleons",
+      "resource": "Crude Oil",
+      "commercialGoods": [
+        "Motor Oil",
+        "Car Tire",
+        "Engine"
+      ],
+      "regionalService": "Gas Station",
+      "increasedServiceDemand": "Water",
+      "supports": [],
+      "doesNotSupport": [
+        "Beach Zones",
+        "Mountain Zones"
+      ],
+      "factoryId": "oil_plant",
+      "shopId": "car_parts",
+      "sourceId": "REG_CACTUS_CANYON",
+      "confidence": "community_reference"
+    },
+    {
+      "id": "limestone_cliffs",
+      "name": "Limestone Cliffs",
+      "currencyId": "lime_simoleons",
+      "currencyName": "Lime Simoleons",
+      "resource": "Silk",
+      "commercialGoods": [
+        "String",
+        "Fan",
+        "Robe"
+      ],
+      "regionalService": "Street Food",
+      "increasedServiceDemand": "Sewage",
+      "supports": [],
+      "doesNotSupport": [
+        "Beach Zones",
+        "Mountain Zones"
+      ],
+      "factoryId": "mulberry_grove",
+      "shopId": "silk_store",
+      "sourceId": "REG_LIMESTONE_CLIFFS",
+      "confidence": "community_reference"
+    },
+    {
+      "id": "frosty_fjords",
+      "name": "Frosty Fjords",
+      "currencyId": "fish_simoleons",
+      "currencyName": "Fish Simoleons",
+      "resource": "Fish",
+      "commercialGoods": [
+        "Canned Fish",
+        "Fish Soup",
+        "Salmon Sandwich"
+      ],
+      "regionalService": "Central Heating",
+      "increasedServiceDemand": "Power",
+      "supports": [
+        "Mountain Zones"
+      ],
+      "doesNotSupport": [
+        "Beach Zones"
+      ],
+      "factoryId": "fishery",
+      "shopId": "fish_marketplace",
+      "sourceId": "REG_FROSTY_FJORDS",
+      "confidence": "community_reference"
+    },
+    {
+      "id": "sunny_isles",
+      "name": "Sunny Isles",
+      "currencyId": "wave_simoleons",
+      "currencyName": "Wave Simoleons",
+      "resource": "Coconut",
+      "commercialGoods": [
+        "Coconut Oil",
+        "Face Cream",
+        "Tropical Drink"
+      ],
+      "regionalService": "Tourist Info",
+      "increasedServiceDemand": "Power",
+      "supports": [
+        "Beach Zones"
+      ],
+      "doesNotSupport": [
+        "Mountain Zones"
+      ],
+      "factoryId": "coconut_farm",
+      "shopId": "tropical_products_store",
+      "sourceId": "REG_SUNNY_ISLES",
+      "confidence": "community_reference"
+    }
+  ],
+  "importantNotes": [
+    "EA Help confirms distinct residential zones, factories, crafting shops and crafting materials by region.",
+    "The region unlock thresholds in this file are from EA Help. The regional item/service lists are community references, not official EA-published data.",
+    "Do not use one generic regional-good price; no price is supplied here unless a row in a separate price file has a source.",
+    "Local service effects and terrain/zone compatibility require current-version capture before runtime implementation."
+  ]
+}

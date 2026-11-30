@@ -16,14 +16,14 @@ describe("panel layout", () => {
 })
 
 describe("transit views", () => {
-  it("lists the train and all 11 cars with price, currency and unlock", () => {
+  it("lists the train and all 12 cars with price, currency and unlock", () => {
     const entries = shopEntries(city())
     expect(entries).toHaveLength(1 + TRAIN_CARS.length)
-    expect(TRAIN_CARS).toHaveLength(11)
+    expect(TRAIN_CARS).toHaveLength(12)
     for (const e of entries) expect(e.unlock && e.currency && e.price > 0).toBeTruthy()
   })
   it("marks rank-gated entries locked and Rail_Token entries unaffordable without tokens", () => {
-    const luxury = shopEntries(city()).find((e) => e.id === "passenger_luxury")
+    const luxury = shopEntries(city()).find((e) => e.id === "restaurant_car")
     expect(luxury).toMatchObject({ locked: true, affordable: false })
   })
   it("reports rank, tokens and pass tiers by status", () => {

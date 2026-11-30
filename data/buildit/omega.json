@@ -5,8 +5,10 @@
       "confidence": "unverified"
     },
     "OMEGA_RESEARCH_ITEMS": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "official",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://help.ea.com/en/articles/simcity/simcity-buildit/future-cities-simcity-buildit/"
     },
     "OMEGA_RESEARCH_RECIPES": {
       "sourceType": "approximation",
@@ -148,6 +150,62 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "OMEGA_RESEARCH_ITEMS[3].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[3].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[4].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[4].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[5].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[5].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[6].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[6].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[7].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[7].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[8].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[8].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[9].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "OMEGA_RESEARCH_ITEMS[9].name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "OMEGA_LAB_PRODUCTION_COST": {
       "sourceType": "community_reference",
       "confidence": "verified",
@@ -166,23 +224,11 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "OMEGA_RESEARCH_RECIPES.omega_material_1.outputId": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
     "OMEGA_RESEARCH_RECIPES.omega_material_1.durationSeconds": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "OMEGA_RESEARCH_RECIPES.omega_material_2.outputId": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
     "OMEGA_RESEARCH_RECIPES.omega_material_2.durationSeconds": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "OMEGA_RESEARCH_RECIPES.omega_material_3.outputId": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -254,18 +300,53 @@
   ],
   "researchItems": [
     {
-      "id": "omega_item_1",
-      "name": "OMEGA Item I",
+      "id": "robopet",
+      "name": "Robopet",
       "tier": 1
     },
     {
-      "id": "omega_item_2",
-      "name": "OMEGA Item II",
+      "id": "antigravity_boots",
+      "name": "Antigravity Boots",
+      "tier": 1
+    },
+    {
+      "id": "ultrawave_oven",
+      "name": "Ultrawave Oven",
       "tier": 2
     },
     {
-      "id": "omega_item_3",
-      "name": "OMEGA Item III",
+      "id": "jet_pack",
+      "name": "Jet Pack",
+      "tier": 2
+    },
+    {
+      "id": "hoverboard",
+      "name": "Hoverboard",
+      "tier": 2
+    },
+    {
+      "id": "solar_panels",
+      "name": "Solar Panels",
+      "tier": 3
+    },
+    {
+      "id": "cryofusion_chamber",
+      "name": "Cryofusion Chamber",
+      "tier": 3
+    },
+    {
+      "id": "holoprojector",
+      "name": "Holoprojector",
+      "tier": 3
+    },
+    {
+      "id": "telepod",
+      "name": "Telepod",
+      "tier": 3
+    },
+    {
+      "id": "four_d_printer",
+      "name": "4D Printer",
       "tier": 3
     }
   ],
@@ -279,15 +360,12 @@
   },
   "researchRecipes": {
     "omega_material_1": {
-      "outputId": "omega_item_1",
       "durationSeconds": 3600
     },
     "omega_material_2": {
-      "outputId": "omega_item_2",
       "durationSeconds": 10800
     },
     "omega_material_3": {
-      "outputId": "omega_item_3",
       "durationSeconds": 28800
     }
   },
@@ -297,16 +375,16 @@
       "level": 2,
       "simoleonCost": 10000,
       "components": {},
-      "research": {
-        "omega_item_1": 2
+      "researchTiers": {
+        "1": 2
       }
     },
     {
       "level": 3,
       "simoleonCost": 20000,
       "components": {},
-      "research": {
-        "omega_item_1": 4
+      "researchTiers": {
+        "1": 4
       }
     },
     {
@@ -315,9 +393,9 @@
       "components": {
         "omega_material_1": 1
       },
-      "research": {
-        "omega_item_1": 4,
-        "omega_item_2": 2
+      "researchTiers": {
+        "1": 4,
+        "2": 2
       }
     },
     {
@@ -326,9 +404,9 @@
       "components": {
         "omega_material_2": 1
       },
-      "research": {
-        "omega_item_2": 4,
-        "omega_item_3": 2
+      "researchTiers": {
+        "2": 4,
+        "3": 2
       }
     },
     {
@@ -337,9 +415,9 @@
       "components": {
         "omega_material_3": 1
       },
-      "research": {
-        "omega_item_2": 4,
-        "omega_item_3": 4
+      "researchTiers": {
+        "2": 4,
+        "3": 4
       }
     }
   ],

@@ -1,0 +1,6 @@
+region_id,building_id,name,raw_material_id,construction_cost_simoleons,unlock_level,footprint_width,footprint_height,pollution_width,pollution_height,production_slots,raw_material_production_seconds,trade_depot_max_price_per_unit,source_id,confidence,runtime_eligible
+green_valley,green_factory,Green Factory,recycled_fabric,15000,25,2,2,0,0,5,360,30,COMMUNITY_REGIONAL_FACTORIES/COMMUNITY_REGIONAL_GOODS,community_reference,False
+cactus_canyon,oil_plant,Oil Plant,crude_oil,15000,25,2,2,10,10,5,360,30,COMMUNITY_REGIONAL_FACTORIES/COMMUNITY_REGIONAL_GOODS,community_reference,False
+limestone_cliffs,mulberry_grove,Mulberry Grove,silk,15000,25,2,2,4,4,5,360,30,COMMUNITY_REGIONAL_FACTORIES/COMMUNITY_REGIONAL_GOODS,community_reference,False
+frosty_fjords,fishery,Fishery,fish,15000,25,2,4,12,8,5,360,30,COMMUNITY_REGIONAL_FACTORIES/COMMUNITY_REGIONAL_GOODS,community_reference,False
+sunny_isles,coconut_farm,Coconut Farm,coconut,15000,25,2,4,10,10,5,360,30,COMMUNITY_REGIONAL_FACTORIES/COMMUNITY_REGIONAL_GOODS,community_reference,False

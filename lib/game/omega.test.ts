@@ -5,13 +5,16 @@ import { createInitialCity, placeBuilding, settle, storageCapacity, storageFree,
 import {
   OMEGA_LAB_PRODUCTION_COST,
   OMEGA_LAB_DURATION_SECONDS,
+  OMEGA_MAX_LABS_PER_CITY,
   OMEGA_MAX_LEVEL,
+  OMEGA_RESEARCH_ITEM_IDS,
   OMEGA_RESEARCH_RECIPES,
   OMEGA_RESEARCH_SLOTS,
 } from "./omega.catalogue"
 import {
   OMEGA_UPGRADE_LEVELS,
   omegaOf,
+  omegaResearchTierHeld,
   placeOmegaBuilding,
   settleOmegaSlots,
   startLabProduction,
@@ -49,7 +52,9 @@ describe("OMEGA catalogue (Req 6.3)", () => {
     expect(OMEGA_UPGRADE_LEVELS.map((l) => l.level)).toEqual(Array.from({ length: OMEGA_MAX_LEVEL - 1 }, (_, i) => i + 2))
     for (const l of OMEGA_UPGRADE_LEVELS) {
       expect(l.simoleonCost).toBeGreaterThan(0)
-      for (const q of [...Object.values(l.components), ...Object.values(l.research)]) expect(Number.isInteger(q) && q > 0).toBe(true)
+      for (const q of [...Object.values(l.components), ...Object.values(l.researchTiers).filter((q): q is number => q !== undefined)]) {
+        expect(Number.isInteger(q) && q > 0).toBe(true)
+      }
     }
   })
 })
@@ -105,6 +110,20 @@ describe("placeOmegaBuilding (Req 6.1, 6.2)", () => {
     const poor = placeOmegaBuilding({ ...city, simoleons: 0 }, "omega_pod", spot.x, spot.y, BASE_TIME)
     expect(!poor.ok && poor.error.code).toBe("unaffordable")
   })
+
+  it("allows at most six OMEGA Labs per city (EA OMEGA guide)", () => {
+    let city = servicedCity()
+    for (let i = 0; i < OMEGA_MAX_LABS_PER_CITY; i++) {
+      const spot = findSpot(city, "omega_lab")
+      expect(spot, `no free tile for lab ${i + 1}`).not.toBeNull()
+      const r = placeOmegaBuilding(city, "omega_lab", spot!.x, spot!.y, BASE_TIME)
+      expect(r.ok, `lab ${i + 1} placement failed`).toBe(true)
+      if (r.ok) city = r.state
+    }
+    // The lab-count check runs before tile validation, so any coordinates work here.
+    const seventh = placeOmegaBuilding(city, "omega_lab", 0, 0, BASE_TIME)
+    expect(!seventh.ok && seventh.error.code).toBe("limit_reached")
+  })
 })
 
 describe("upgradeOmegaBuilding (Req 6.4, 6.7)", () => {
@@ -125,6 +144,17 @@ describe("upgradeOmegaBuilding (Req 6.4, 6.7)", () => {
     expect(omegaOf(r.state).research?.omega_item_1).toBe(3)
   })
 
+  it("accepts any named research item of the required tier and consumes deterministically", () => {
+    // Level 2 needs two tier-1 research items; robopet and antigravity_boots are both tier 1.
+    const city = stocked({}, { robopet: 1, antigravity_boots: 1, jet_pack: 4 })
+    const r = upgradeOmegaBuilding(city, "pod1", BASE_TIME)
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    const research = omegaOf(r.state).research!
+    expect(research.jet_pack).toBe(4)
+    expect(omegaResearchTierHeld(research, 1)).toBe(0)
+  })
+
   it("rejects with every missing item and leaves the city unchanged", () => {
     const city = { ...stocked({}, { omega_item_1: 1 }), simoleons: 5 }
     const r = upgradeOmegaBuilding(city, "pod1", BASE_TIME)
@@ -132,7 +162,7 @@ describe("upgradeOmegaBuilding (Req 6.4, 6.7)", () => {
     if (r.ok) return
     expect(r.missing).toEqual([
       { itemId: "simoleons", required: 10_000, held: 5 },
-      { itemId: "omega_item_1", required: 2, held: 1 },
+      { itemId: "research_tier_1", required: 2, held: 1 },
     ])
   })
 
@@ -189,7 +219,7 @@ describe("Lab and Research Center slots (Req 6.5, 6.6, 6.11, 6.12)", () => {
     expect(r.ok).toBe(true)
     if (!r.ok) return
     expect(omegaOf(r.state).components?.omega_material_1).toBeUndefined()
-    expect(omegaOf(r.state).slots![0].outputId).toBe(OMEGA_RESEARCH_RECIPES.omega_material_1.outputId)
+    expect(OMEGA_RESEARCH_ITEM_IDS).toContain(omegaOf(r.state).slots![0].outputId)
     const none = startResearch(city, "rc1", "omega_material_1", BASE_TIME)
     expect(!none.ok && none.error.code).toBe("insufficient_input")
   })

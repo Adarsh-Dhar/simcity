@@ -1,0 +1,53 @@
+{
+  "official": {
+    "sourceId": "EA_EPIC",
+    "oneActiveProjectAtATime": true,
+    "completionWindowLimited": true,
+    "tiers": [
+      {
+        "name": "Bronze",
+        "symbol": "Turtle"
+      },
+      {
+        "name": "Silver",
+        "symbol": "Llama"
+      },
+      {
+        "name": "Gold",
+        "symbol": "Cheetah"
+      }
+    ],
+    "epicBuilding": "converts a regular fully upgraded residential building into Epic Building",
+    "tokenParts": "collected daily on top of Epic Buildings",
+    "cooldownAfterCompletion": true
+  },
+  "community": {
+    "sourceId": "COMMUNITY_EPIC",
+    "projectDurationHoursReported": 24,
+    "cooldownHoursReported": 24,
+    "taskQuantityRange": [
+      1,
+      5
+    ],
+    "taskPointsPerTaskRange": [
+      1,
+      6
+    ],
+    "tierThresholds": {
+      "turtle": 40,
+      "llama": 100,
+      "cheetah": 200
+    },
+    "eligibleTaskGoods": "normal items; special and OMEGA items excluded"
+  },
+  "unresolved": [
+    "task generation per eligible building",
+    "task point value per item/building",
+    "specialization eligibility for all 2026 additions",
+    "project start costs and repeat pricing",
+    "hat move pricing",
+    "Epic Building population capacity bonuses",
+    "daily part rate and token assembly quantities"
+  ],
+  "warning": "Community values only. Official EA help confirms the workflow and tier semantics, but not the numerical thresholds in retrieved page."
+}

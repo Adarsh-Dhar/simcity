@@ -1,0 +1,16 @@
+region_id,item_name,shop_id,unlock_level,base_shop_time_minutes,one_star_time_minutes,two_star_time_minutes,three_star_time_minutes,default_trade_depot_listing_price,max_trade_depot_listing_price,ingredients,source_id,confidence,citizen_deal_reward,runtime_eligible
+green_valley,Reusable Bag,eco_shop,25,20,18,17,16,90,120,"{""recycled_fabric"": 2}",REGP_REUSABLE_BAG/HUBSINFO_ECO_SHOP,community_reference,unknown_not_derived_from_depot_price,False
+green_valley,Ecological Shoes,eco_shop,30,120,108,102,96,562,750,"{""recycled_fabric"": 2, ""glue"": 1, ""measuring_tape"": 1}",REGP_ECOLOGICAL_SHOES/HUBSINFO_ECO_SHOP,community_reference,unknown_not_derived_from_depot_price,False
+green_valley,Yoga Mat,eco_shop,35,240,216,204,192,1500,2000,"{""recycled_fabric"": 3, ""home_textile"": 2, ""paint"": 1}",REGP_YOGA_MAT/HUBSINFO_ECO_SHOP,community_reference,unknown_not_derived_from_depot_price,False
+cactus_canyon,Motor Oil,car_parts,25,20,18,17,16,90,120,"{""crude_oil"": 2}",REGP_MOTOR_OIL/HUBSINFO_CAR_PARTS,community_reference,unknown_not_derived_from_depot_price,False
+cactus_canyon,Car Tire,car_parts,30,120,108,102,96,712,950,"{""crude_oil"": 2, ""nails"": 3, ""glue"": 1}",REGP_CAR_TIRE/HUBSINFO_CAR_PARTS,community_reference,unknown_not_derived_from_depot_price,False
+cactus_canyon,Engine,car_parts,35,240,216,204,192,1500,2000,"{""electrical_components"": 1, ""drill"": 1, ""nails"": 3}",REGP_ENGINE/HUBSINFO_CAR_PARTS,community_reference,unknown_not_derived_from_depot_price,False
+limestone_cliffs,String,silk_store,25,20,18,17,16,90,120,"{""silk"": 2}",REGP_STRING/HUBSINFO_SILK_STORE,community_reference,unknown_not_derived_from_depot_price,False
+limestone_cliffs,Fan,silk_store,30,150,135,129,120,825,1100,"{""silk"": 2, ""wood"": 1, ""glue"": 2}",REGP_FAN/HUBSINFO_SILK_STORE,community_reference,unknown_not_derived_from_depot_price,False
+limestone_cliffs,Robe,silk_store,35,240,216,204,192,1500,2000,"{""textiles"": 1, ""paint"": 2, ""silk"": 3}",REGP_ROBE/HUBSINFO_SILK_STORE,community_reference,unknown_not_derived_from_depot_price,False
+frosty_fjords,Canned Fish,fish_marketplace,25,20,18,17,16,90,120,"{""fish"": 1, ""metal"": 1}",REGP_CANNED_FISH/HUBSINFO_FISH_MARKETPLACE,community_reference,unknown_not_derived_from_depot_price,False
+frosty_fjords,Fish Soup,fish_marketplace,30,120,108,102,96,300,400,"{""vegetables"": 1, ""fish"": 2, ""cooking_utensils"": 2}",REGP_FISH_SOUP/HUBSINFO_FISH_MARKETPLACE,community_reference,unknown_not_derived_from_depot_price,False
+frosty_fjords,Salmon Sandwich,fish_marketplace,35,180,162,153,144,1650,2200,"{""bread_roll"": 1, ""fish"": 2}",REGP_SALMON_SANDWICH/HUBSINFO_FISH_MARKETPLACE,community_reference,unknown_not_derived_from_depot_price,False
+sunny_isles,Coconut Oil,tropical_products_store,25,20,18,17,16,90,120,"{""coconut"": 2}",REGP_COCONUT_OIL/HUBSINFO_TROPICAL_STORE,community_reference,unknown_not_derived_from_depot_price,False
+sunny_isles,Face Cream,tropical_products_store,30,90,,,72,,850,"{""coconut_oil"": 2, ""chemicals"": 2}",REGP_FACE_CREAM/HUBSINFO_TROPICAL_STORE,community_reference,unknown_not_derived_from_depot_price,False
+sunny_isles,Tropical Drink,tropical_products_store,35,250,,,200,,2400,"{""fruit_and_berries"": 2, ""coconut"": 2, ""sugar_and_spices"": 1}",REGP_TROPICAL_DRINK/HUBSINFO_TROPICAL_STORE,community_reference,unknown_not_derived_from_depot_price,False

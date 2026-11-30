@@ -1,0 +1,28 @@
+{
+  "sourceId": "COMMUNITY_MAYORS_PASS",
+  "confidence": "community_reference",
+  "reportedTierCount": 48,
+  "reportedUnlockLevel": 11,
+  "reportedSeasonDurationWeeks": 4,
+  "reportedTracks": [
+    "Free",
+    "Premium",
+    "Premium+"
+  ],
+  "reportedPremiumPricesUsd": {
+    "premium": 4.99,
+    "premium_plus": 8.99
+  },
+  "reportedPremiumPlusBenefits": [
+    "advances 5 tiers at purchase",
+    "one extra factory slot",
+    "40 temporary storage capacity for season"
+  ],
+  "unresolved": [
+    "current season calendar",
+    "current reward at each of 48 tiers",
+    "point threshold per tier in current 2026 season",
+    "exact cap and assignment point awards",
+    "current prices and purchase SKUs"
+  ]
+}

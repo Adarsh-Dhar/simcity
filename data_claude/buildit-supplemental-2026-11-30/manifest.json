@@ -1,0 +1,42 @@
+{
+  "packName": "SimCity BuildIt Supplemental Reference Data Pack",
+  "version": "1.0.0",
+  "createdAt": "2026-11-30",
+  "targetProject": "simcity-main ZIP 10",
+  "intent": "Supplemental structured reference data for gaps in data/buildit/*.json. Not a drop-in runtime patch.",
+  "dataSets": [
+    "regions",
+    "regional_factories",
+    "regional_goods",
+    "regional_commercial_shops",
+    "15 regional commercial recipes with unlocks, ingredients, default/max depot prices and shop-star times",
+    "export_hq",
+    "20 regional Hot Spots and level tables",
+    "train car unlocks and rank ladder",
+    "OMEGA named items and official rules",
+    "Vu Tower upgrade/disaster tables",
+    "24 Disaster Card catalogue",
+    "Epic Project mechanics",
+    "2026 Area Service updates",
+    "Airport/Major Pass/VIP/Festival/Architect current-version references",
+    "capture templates for unreported values and visual references"
+  ],
+  "confidenceLabels": {
+    "documented_official": "Direct EA Help / EA update / EA Community Manager statement. Exact value only for what that source explicitly states.",
+    "community_reference": "Community wiki or guide; useful candidate data but not an official EA confirmation.",
+    "community_reference_user_observations": "User-posted/community observed gameplay table; should remain community evidence until cross-captured.",
+    "conflict": "Two sources disagree; do not use as authoritative until resolved.",
+    "unknown_capture_required": "No reliable exact data found; must be captured in game."
+  },
+  "criticalWarning": "Do not overwrite existing runtime catalogues blindly. Map current project IDs to these names in a reviewed migration. Where confidence is community_reference, store provenance as community_reference, not measured or verified.",
+  "notIncluded": [
+    "Genuine in-game screenshots",
+    "EA proprietary 3D models/textures",
+    "Unknown Citizen Deal reward-generation formula",
+    "Exact complete per-level service capacities/ranges",
+    "Complete current-season Mayor Pass rewards",
+    "Complete Architect Shop offer rotations",
+    "Exact OMEGA probability distribution",
+    "All City Wars energy/supply/damage numbers"
+  ]
+}

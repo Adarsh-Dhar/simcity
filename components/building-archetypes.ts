@@ -842,6 +842,27 @@ export const SPECS: Record<string, Spec> = {
   spec_rooftop_lounge: { arch: "pavilion", c: ["#8a8f96", "#4a5058", "#ff8ac0"], f: ["rooftop"] },
   // kiosks
   spec_lottery_kiosk: { arch: "kiosk", c: ["#f0c24c", "#c94f42", "#4ad9c5"], f: ["ticket"] },
+  // regional Hot Spots (20-entry community roster)
+  contemporary_art_museum: { arch: "hall", c: ["#e8e4d4", "#8a8f96", "#4a9fd0"], f: ["columns", "pediment", "glass"] },
+  bicycle_rental: { arch: "station", c: ["#7fbf6a", "#4c7a3d", "#e8e4d4"], f: ["cars", "bench"] },
+  pet_park: { arch: "garden", c: ["#8fb87a", "#4c7a3d", "#f0c24c"], f: ["beds", "trees", "bench"], n: 4 },
+  hoverboard_terminal: { arch: "station", c: ["#5d6b82", "#3d4a5c", "#7a5cff"], f: ["tram", "bench"] },
+  martial_arts_school: { arch: "hall", c: ["#b9774f", "#8a3b2f", "#f0c24c"], f: ["pediment", "flag", "glass"] },
+  tuk_tuk_station: { arch: "station", c: ["#d98c3a", "#f5f0e0", "#d95f4b"], f: ["cars", "bench"] },
+  tea_house: { arch: "shop", c: ["#a8c98a", "#6d8a4d", "#f5e9c9"], f: ["gable", "awning", "pole"] },
+  mahjong_hall: { arch: "hall", c: ["#2f5a3d", "#1a3a26", "#e8c85a"], f: ["neon", "flag"] },
+  northern_lights_research_institute: { arch: "hall", c: ["#d9def5", "#4a5a9e", "#59d9a0"], n: 2, f: ["rings", "glass", "lights"] },
+  quad_bike_station: { arch: "station", c: ["#8d8578", "#5d5a66", "#e8863a"], f: ["cars", "bench"] },
+  longship_museum: { arch: "hall", c: ["#8a6f4d", "#4a5a68", "#c9b79a"], f: ["shell", "columns"] },
+  ice_casino: { arch: "hall", c: ["#b9d9e8", "#5d7290", "#7a5cff"], f: ["dome", "neon", "lights"] },
+  oceanographic_institute: { arch: "hall", c: ["#cfd6da", "#3d5a75", "#4a9fd0"], n: 2, f: ["dome", "rings", "glass"] },
+  taxi_stop: { arch: "station", c: ["#ffd24c", "#6f6f78", "#f0c24c"], f: ["cars", "bench"] },
+  luau_party: { arch: "pavilion", c: ["#f5e0b8", "#d95f4b", "#4a9fd0"], f: ["beach"] },
+  volcano_casino: { arch: "hall", c: ["#4a4038", "#2e2823", "#ffb347"], f: ["dome", "neon", "lights"] },
+  secret_research_lab: { arch: "hall", c: ["#c9b79a", "#5d5240", "#4ad9c5"], n: 2, f: ["rings", "glass", "lights"] },
+  big_rig_route: { arch: "station", c: ["#8a6f4d", "#5d4a33", "#e8863a"], f: ["depot", "bench"] },
+  ufo_landing_site: { arch: "tower", c: ["#6d7a8a", "#3d4a5c", "#7a5cff"], n: 1, f: ["needle", "dish"] },
+  oasis_casino: { arch: "hall", c: ["#d9e8c9", "#4c7a3d", "#e8c85a"], f: ["dome", "neon", "lights"] },
 }
 
 /** Build the primitives for a spec-driven id. Returns null when the id has no spec. */

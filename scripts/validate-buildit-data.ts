@@ -330,11 +330,22 @@ export function validateBuilditData(root: string = process.cwd()): ValidationPro
     problems.push(problem("reward-reference", `DELIVERY slot bounds ${DELIVERY.minSlots}..${DELIVERY.maxSlots} invalid`))
   }
 
-  // OMEGA research recipes reference real components/items.
+  // OMEGA research recipes consume a real component and produce a random named item.
   const omegaIds = new Set([...omegaCatalogue.OMEGA_COMPONENTS, ...omegaCatalogue.OMEGA_RESEARCH_ITEMS].map((i) => i.id))
+  const componentIds = new Set(omegaCatalogue.OMEGA_COMPONENTS.map((i) => i.id))
   for (const [key, r] of Object.entries(omegaCatalogue.OMEGA_RESEARCH_RECIPES)) {
-    if (!omegaIds.has(r.outputId)) problems.push(problem("reward-reference", `OMEGA_RESEARCH_RECIPES.${key}: output ${r.outputId} unknown`))
+    if (!componentIds.has(key)) problems.push(problem("reward-reference", `OMEGA_RESEARCH_RECIPES.${key}: unknown component`))
     if (!(r.durationSeconds > 0)) problems.push(problem("reward-reference", `OMEGA_RESEARCH_RECIPES.${key}: invalid duration`))
+  }
+  for (const l of omegaCatalogue.OMEGA_UPGRADE_LEVELS) {
+    for (const [id, q] of Object.entries(l.components)) {
+      if (!componentIds.has(id)) problems.push(problem("reward-reference", `OMEGA_UPGRADE_LEVELS.${l.level}: unknown component ${id}`))
+      if (!(q > 0)) problems.push(problem("reward-reference", `OMEGA_UPGRADE_LEVELS.${l.level}: invalid component quantity`))
+    }
+    for (const [tier, q] of Object.entries(l.researchTiers)) {
+      if (!(Number(tier) >= 1 && Number(tier) <= 3)) problems.push(problem("reward-reference", `OMEGA_UPGRADE_LEVELS.${l.level}: invalid research tier ${tier}`))
+      if (q === undefined || !(q > 0)) problems.push(problem("reward-reference", `OMEGA_UPGRADE_LEVELS.${l.level}: invalid research quantity`))
+    }
   }
   for (const [key, seconds] of Object.entries(omegaCatalogue.OMEGA_LAB_DURATION_SECONDS)) {
     if (!omegaIds.has(key)) problems.push(problem("reward-reference", `OMEGA_LAB_DURATION_SECONDS.${key}: unknown item`))

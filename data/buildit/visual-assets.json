@@ -223,6 +223,26 @@
     "spec_grove_temple",
     "spec_ember_shrine",
     "spec_ember_temple",
+    "contemporary_art_museum",
+    "bicycle_rental",
+    "pet_park",
+    "hoverboard_terminal",
+    "martial_arts_school",
+    "tuk_tuk_station",
+    "tea_house",
+    "mahjong_hall",
+    "northern_lights_research_institute",
+    "quad_bike_station",
+    "longship_museum",
+    "ice_casino",
+    "oceanographic_institute",
+    "taxi_stop",
+    "luau_party",
+    "volcano_casino",
+    "secret_research_lab",
+    "big_rig_route",
+    "ufo_landing_site",
+    "oasis_casino",
     "spec_hot_forest_cafe",
     "spec_hot_desert_bazaar",
     "spec_hot_industrial_pier",
@@ -246,5 +266,5 @@
     "aurora_pavilion",
     "beacon_arch"
   ],
-  "buildingCount": 239
+  "buildingCount": 259
 }

@@ -1,0 +1,26 @@
+{
+  "sourceId": "EA_AREA_SERVICES",
+  "sourceDate": "2026-07 (EA forum announcement)",
+  "upgradeAdditions": {
+    "small_fire_police_health": 2,
+    "basic_fire_police_health": 3,
+    "deluxe_fire_police_health": 2
+  },
+  "newBuildingNames": [
+    "Compact Fire Station",
+    "Compact Police Station",
+    "Compact Health Clinic",
+    "Central Fire Station",
+    "Central Police Station",
+    "Central Health Clinic"
+  ],
+  "statedEffect": "Upgrades increase how many homes buildings can support within coverage area. Compact/Central versions provide more capacity while occupying same city space according to EA announcement.",
+  "unresolved": [
+    "exact capacities per level",
+    "exact coverage range",
+    "exact prices",
+    "unlock levels",
+    "footprints of each variation",
+    "current max levels and existing upgrade ladder"
+  ]
+}

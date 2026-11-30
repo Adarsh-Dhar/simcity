@@ -46,7 +46,7 @@ function dispatchedCity(o: { simoleons: number; rank: number; rankProgress: numb
     rail: {
       lines: {
         [LINE]: {
-          trains: [{ id: "tr", lineId: LINE, level: 1, config: { trainId: "tr", carIds: ["passenger_standard"] }, awayUntil: o.returnsAt }],
+          trains: [{ id: "tr", lineId: LINE, level: 1, config: { trainId: "tr", carIds: ["first_class_car"] }, awayUntil: o.returnsAt }],
           pendingRailCurrency: 0,
         },
       },

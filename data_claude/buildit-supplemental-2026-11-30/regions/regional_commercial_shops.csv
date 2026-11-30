@@ -1,0 +1,6 @@
+region_id,building_id,name,construction_cost_simoleons,unlock_level,footprint,star_1_upgrade_cost,star_2_upgrade_cost,star_3_upgrade_cost,star_1_time_reduction_percent,star_2_time_reduction_percent,star_3_time_reduction_percent,products,source_id,confidence,runtime_eligible
+green_valley,eco_shop,Eco Shop,13000,25,2x2,25000,37000,45000,10,15,20,Reusable Bag; Ecological Shoes; Yoga Mat,COMMUNITY_REGIONAL_SHOPS,community_reference,False
+cactus_canyon,car_parts,Car Parts,13000,25,2x2,25000,37000,45000,10,15,20,Motor Oil; Car Tire; Engine,COMMUNITY_REGIONAL_SHOPS,community_reference,False
+limestone_cliffs,silk_store,Silk Store,13000,25,2x2,25000,37000,45000,10,15,20,String; Fan; Robe,COMMUNITY_REGIONAL_SHOPS,community_reference,False
+frosty_fjords,fish_marketplace,Fish Marketplace,13000,25,2x2,25000,37000,45000,10,15,20,Canned Fish; Fish Soup; Salmon Sandwich,COMMUNITY_REGIONAL_SHOPS,community_reference,False
+sunny_isles,tropical_products_store,Tropical Products Store,13000,25,2x2,25000,37000,45000,10,15,20,Coconut Oil; Face Cream; Tropical Drink,COMMUNITY_REGIONAL_SHOPS,community_reference,False

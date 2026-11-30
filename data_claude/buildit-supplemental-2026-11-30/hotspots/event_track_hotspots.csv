@@ -1,0 +1,3 @@
+id,name,track,specialization,native_region,status,source_id,confidence
+golden_goal_stadium,Golden Goal Stadium,event_track,beach,,community_reported_known,COMMUNITY_HOTSPOTS,community_reference
+unknown_event_hotspot_2,,event_track,,,second_event_track_hotspot_unidentified,COMMUNITY_HOTSPOTS,unknown_capture_required

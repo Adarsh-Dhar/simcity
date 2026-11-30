@@ -78,8 +78,11 @@ describe("Property 33: Overlapping Hot_Spots apply only the largest boost", () =
   const clampLevel = (level: number) => Math.min(Math.max(1, level), HOT_SPOT_BOOST_BY_LEVEL.length)
   const boostAt = (level: number) => HOT_SPOT_BOOST_BY_LEVEL[clampLevel(level) - 1]
   // Independent oracle for the effect radius: half the larger extent of the level's Area (2x2 table).
-  const areaRadius = (level: number) => {
-    const a = HOT_SPOT_AREA_BY_LEVEL.square[clampLevel(level) - 1]
+  // Mirrors hotSpotEffectRadius: 2x2 Hot_Spots use the square table, any other footprint the wide table.
+  const areaRadius = (hotSpotDef: (typeof hotSpots)[number], level: number) => {
+    const bdef = BUILDING_BY_ID.get(hotSpotDef.id)
+    const cls = bdef && bdef.width === 2 && bdef.height === 2 ? "square" : "wide"
+    const a = HOT_SPOT_AREA_BY_LEVEL[cls][clampLevel(level) - 1]
     return Math.floor(Math.max(a.w, a.h) / 2)
   }
 
@@ -98,7 +101,7 @@ describe("Property 33: Overlapping Hot_Spots apply only the largest boost", () =
               mk(`h${i}`, def.id, ZONE_POS.x + off.dx, ZONE_POS.y + off.dy, { level }),
             )
             const maxBoost = placed.reduce(
-              (m, { level }, i) => (distance(spots[i], spec) <= areaRadius(level) ? Math.max(m, boostAt(level)) : m),
+              (m, { def, level }, i) => (distance(spots[i], spec) <= areaRadius(def, level) ? Math.max(m, boostAt(level)) : m),
               0,
             )
             const expected = Math.min(specDef.bonusValue * (1 + maxBoost), SPECIALIZATION_CAPS[type])

@@ -1,0 +1,11 @@
+level,cost_regional_simoleons,cost_kind,boost_percent,epic_points,area_width,area_height,footprint_class,source_id,confidence
+1,1500,initial_acquisition_cost,15,1,12,12,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+2,2300,upgrade_cost_to_level,20,1,12,12,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+3,3400,upgrade_cost_to_level,25,2,14,14,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+4,5000,upgrade_cost_to_level,30,2,14,14,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+5,7400,upgrade_cost_to_level,35,2,16,16,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+6,11000,upgrade_cost_to_level,40,3,18,18,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+7,16500,upgrade_cost_to_level,50,3,20,20,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+8,24500,upgrade_cost_to_level,60,4,22,22,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+9,36600,upgrade_cost_to_level,70,4,24,24,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations
+10,54600,upgrade_cost_to_level,80,5,26,26,2x2,COMMUNITY_HOTSPOTS,community_reference_user_observations

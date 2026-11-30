@@ -254,7 +254,21 @@ describe("docs/parity-audit.md status table", () => {
 // Raised to 1161 for the commercial catalogue wiring: the 15 new shop
 // BUILDINGS add 55 unsourced attributes (cost/buildTime/footprint plus
 // standard-shop unlockLevel; regional-shop unlockLevel is sourced).
-const MAX_UNSOURCED = 1164
+// Raised to 1185 for the regional Export HQ work: the five export_hq
+// BUILDINGS add 20 unsourced attributes (cost, buildTime, footprint,
+// unlockLevel each) and the EXPORT_HQ shipment catalogue row adds 1.
+// Raised to 1266 for the 20-entry community Hot_Spot roster: 80 unsourced
+// building attributes plus the HOT_SPOT_ROSTER catalogue row.
+// Raised to 1269 for the City Wars card roster and 2026 Area Services
+// reference rows (CITY_WARS_CARD_ROSTER, NEW_AREA_SERVICE_BUILDINGS,
+// AREA_SERVICE_UPGRADE_EXTENSIONS).
+// Raised to 1271 for the named OMEGA research items: the ten
+// OMEGA_RESEARCH_ITEMS rows and the tier-based upgrade requirements added
+// one net unsourced row.
+// Raised to 1277 for the supplemental regional supply pack overlay:
+// footprints, recipe unlock levels, star times, aliases, conflicts and pack
+// metadata rows (all community_reference approximations).
+const MAX_UNSOURCED = 1277
 
 describe("unsourced parity values", () => {
   it("unsourced parity values never increase", () => {

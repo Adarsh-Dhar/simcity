@@ -17,6 +17,7 @@ import { claimAchievementTier } from "../game/achievements"
 import { claimEventReward } from "../game/events"
 import { completeCitizenDeal, declineCitizenDeal, refreshCargoAndDeals } from "../game/shipments"
 import { exportRegionalGood } from "../game/regions"
+import { loadExportHqCell, refreshExportHq } from "../game/exportHQ"
 import { upgradeHotSpot } from "../game/hotspots"
 import { buyTrain, purchaseTrainCar, setTrainConfig } from "../game/trains"
 import { dispatchTrain } from "../game/railDispatch"
@@ -24,6 +25,7 @@ import { claimTrainPassTier } from "../game/massTransit"
 import { collectNeoBank, placeOmegaBuilding, sellToNeoMall, startLabProduction, startResearch, upgradeOmegaBuilding } from "../game/omega"
 import { OMEGA_BUILDING_TYPES } from "../game/omega.catalogue"
 import { requestSkyBridge } from "../game/omegaServices"
+import { acceptOmegaAdvisorOffer, declineOmegaAdvisorOffer, refreshOmegaAdvisors } from "../game/omegaAdvisors"
 import { claimFestivalTier, upgradeFestivalBuilding } from "../game/festival"
 import { repairBuilding, setDisastersEnabled } from "../game/disasters"
 import { VU_DISASTER_IDS } from "../game/vu.catalogue"
@@ -165,6 +167,15 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("completeCitizenDeal", z.strictObject({ dealId: entityId })),
   action("declineCitizenDeal", z.strictObject({ dealId: entityId })),
   action("exportRegionalGood", z.strictObject({ buildingId: entityId, qty: z.number().int().min(1).max(1000).optional() })),
+  action("refreshExportHq", none),
+  action(
+    "exportHqLoadCell",
+    z.strictObject({
+      buildingId: entityId,
+      row: z.number().int().min(0).max(8),
+      cell: z.number().int().min(0).max(8),
+    }),
+  ),
   action("repairBuilding", building),
   action("setDisastersEnabled", z.strictObject({ enabled: z.boolean() })),
   action(
@@ -194,6 +205,9 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("startResearch", z.strictObject({ buildingId: entityId, componentId: entityId })),
   action("sellToNeoMall", z.strictObject({ buildingId: entityId, goodId: entityId, qty: quantity })),
   action("requestSkyBridge", z.strictObject({ anchorA: entityId, anchorB: entityId })),
+  action("refreshOmegaAdvisors", none),
+  action("acceptOmegaAdvisorOffer", z.strictObject({ offerId: entityId })),
+  action("declineOmegaAdvisorOffer", z.strictObject({ offerId: entityId })),
   action("completeRecoveryAction", z.strictObject({ buildingId: entityId, actionId: entityId })),
   action("setRegionTimeOfDay", z.strictObject({ regionId: entityId, hour })),
   action("upgradeFestivalBuilding", building),
@@ -335,6 +349,12 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
       const p = req.payload
       return (c, _now, k) => exportRegionalGood(c, p.buildingId, p.qty ?? 1, k)
     }
+    case "refreshExportHq":
+      return (c, now, k) => refreshExportHq(c, now, k)
+    case "exportHqLoadCell": {
+      const p = req.payload
+      return (c, now, k) => loadExportHqCell(c, p.buildingId, p.row, p.cell, now, k)
+    }
     case "completeCitizenDeal": {
       const p = req.payload
       return (c, now, k) => completeCitizenDeal(c, p.dealId, now, k)
@@ -424,6 +444,16 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
     case "requestSkyBridge": {
       const p = req.payload
       return (c, now, k) => requestSkyBridge(c, p.anchorA, p.anchorB, now, k)
+    }
+    case "refreshOmegaAdvisors":
+      return (c, now) => ({ ok: true, state: refreshOmegaAdvisors(c, now) })
+    case "acceptOmegaAdvisorOffer": {
+      const p = req.payload
+      return (c, now, k) => acceptOmegaAdvisorOffer(c, p.offerId, now, k)
+    }
+    case "declineOmegaAdvisorOffer": {
+      const p = req.payload
+      return (c, now, k) => declineOmegaAdvisorOffer(c, p.offerId, now, k)
     }
     case "completeRecoveryAction": {
       const p = req.payload

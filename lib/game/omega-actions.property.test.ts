@@ -2,8 +2,8 @@ import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import { BUILDINGS, GRID } from "./config"
 import { createInitialCity, placeBuilding, settle, validatePlacement } from "./engine"
-import { OMEGA_MAX_LEVEL, OMEGA_RESIDENTIAL_TYPES, OMEGA_UPGRADE_LEVELS } from "./omega.catalogue"
-import { omegaOf, placeOmegaBuilding, upgradeOmegaBuilding } from "./omega"
+import { OMEGA_MAX_LEVEL, OMEGA_RESEARCH_ITEMS, OMEGA_RESEARCH_TIER_ITEM_IDS, OMEGA_RESIDENTIAL_TYPES, OMEGA_UPGRADE_LEVELS } from "./omega.catalogue"
+import { omegaOf, omegaResearchTierHeld, placeOmegaBuilding, upgradeOmegaBuilding } from "./omega"
 import { BASE_TIME } from "./test-utils"
 import type { Building, CityState } from "./types"
 
@@ -92,7 +92,14 @@ describe("OMEGA place and upgrade are all-or-nothing", () => {
           const scale = (req: Record<string, number>): Record<string, number> =>
             Object.fromEntries(Object.entries(req).map(([id, q]) => [id, Math.floor(q * factors[i++ % factors.length]) + (factors[0] > 1 ? 1 : 0)]))
           const components = scale(next?.components ?? {})
-          const research = scale(next?.research ?? {})
+          // Stock one concrete named item per required tier; the engine counts any item of the tier.
+          const research: Record<string, number> = {}
+          let j = 0
+          for (const [tierKey, qty] of Object.entries(next?.researchTiers ?? {})) {
+            if (qty === undefined) continue
+            const item = OMEGA_RESEARCH_ITEMS.find((i) => i.tier === Number(tierKey))!
+            research[item.id] = Math.floor(qty * factors[j++ % factors.length]) + (factors[0] > 1 ? 1 : 0)
+          }
           const city: CityState = {
             ...SERVICED,
             simoleons,
@@ -106,7 +113,11 @@ describe("OMEGA place and upgrade are all-or-nothing", () => {
           if (next) {
             if (simoleons < next.simoleonCost) short.push("simoleons")
             for (const [id, q] of Object.entries(next.components)) if ((components[id] ?? 0) < q) short.push(id)
-            for (const [id, q] of Object.entries(next.research)) if ((research[id] ?? 0) < q) short.push(id)
+            for (const [tierKey, q] of Object.entries(next.researchTiers)) {
+              if (q === undefined) continue
+              const tier = Number(tierKey) as 1 | 2 | 3
+              if (omegaResearchTierHeld(research, tier) < q) short.push(OMEGA_RESEARCH_TIER_ITEM_IDS[tier])
+            }
           }
           const expectOk = !!next && level < OMEGA_MAX_LEVEL && short.length === 0
           expect(r.ok).toBe(expectOk)
@@ -116,7 +127,11 @@ describe("OMEGA place and upgrade are all-or-nothing", () => {
             expect(r.state.buildings.find((b) => b.id === "pod1")!.level).toBe(level + 1)
             expect(omegaOf(r.state).buildings.pod1.level).toBe(level + 1)
             for (const [id, q] of Object.entries(next!.components)) expect(omegaOf(r.state).components?.[id] ?? 0).toBe(components[id] - q)
-            for (const [id, q] of Object.entries(next!.research)) expect(omegaOf(r.state).research?.[id] ?? 0).toBe(research[id] - q)
+            for (const [tierKey, q] of Object.entries(next!.researchTiers)) {
+              if (q === undefined) continue
+              const tier = Number(tierKey)
+              expect(omegaResearchTierHeld(omegaOf(r.state).research, tier)).toBe(omegaResearchTierHeld(research, tier) - q)
+            }
           } else if (next) {
             expect(r.error.code).toBe("unaffordable")
             expect((r.missing ?? []).map((m) => m.itemId).sort()).toEqual([...short].sort())

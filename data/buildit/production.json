@@ -6792,6 +6792,402 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "ITEM_RECIPES.eco_shop.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[2].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[2].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.eco_shop.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.car_parts_store.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[2].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[2].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[2].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[2].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[2].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[2].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.silk_store.recipes[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.tropical_products_store.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.slots": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[0].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[0].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[0].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[0].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[0].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[0].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[1].id": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[1].inputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[1].output": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[1].outputs": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[1].outputQty": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[1].durationSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "ITEM_RECIPES.fish_market.recipes[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SIMULATED_RESOURCE_REFERENCE_PRICES.timber": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -10151,6 +10547,175 @@
           "outputQty": 1,
           "durationSeconds": 4500,
           "unlockLevel": 50
+        }
+      ]
+    },
+    "eco_shop": {
+      "buildingId": "eco_shop",
+      "name": "Eco Shop",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "reusable_bag",
+          "inputs": {
+            "recycled_fabric": 2
+          },
+          "output": "reusable_bag",
+          "outputQty": 1,
+          "durationSeconds": 1200,
+          "unlockLevel": 25
+        },
+        {
+          "id": "eco_shoes",
+          "inputs": {
+            "recycled_fabric": 2,
+            "glue": 1,
+            "measuring_tape": 1
+          },
+          "output": "eco_shoes",
+          "outputQty": 1,
+          "durationSeconds": 7200,
+          "unlockLevel": 30
+        },
+        {
+          "id": "yoga_mat",
+          "inputs": {
+            "recycled_fabric": 3,
+            "home_textiles": 2,
+            "paint": 1
+          },
+          "output": "yoga_mat",
+          "outputQty": 1,
+          "durationSeconds": 14400,
+          "unlockLevel": 35
+        }
+      ]
+    },
+    "car_parts_store": {
+      "buildingId": "car_parts_store",
+      "name": "Car Parts Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "motor_oil",
+          "inputs": {
+            "crude_oil": 2
+          },
+          "output": "motor_oil",
+          "outputQty": 1,
+          "durationSeconds": 1200,
+          "unlockLevel": 25
+        },
+        {
+          "id": "engine",
+          "inputs": {
+            "electrical_components": 1,
+            "drill": 1,
+            "nails": 3
+          },
+          "output": "engine",
+          "outputQty": 1,
+          "durationSeconds": 14400,
+          "unlockLevel": 35
+        }
+      ]
+    },
+    "silk_store": {
+      "buildingId": "silk_store",
+      "name": "Silk Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "thread",
+          "inputs": {
+            "silk": 2
+          },
+          "output": "thread",
+          "outputQty": 1,
+          "durationSeconds": 1200,
+          "unlockLevel": 25
+        },
+        {
+          "id": "fan",
+          "inputs": {
+            "silk": 2,
+            "wood": 1,
+            "glue": 2
+          },
+          "output": "fan",
+          "outputQty": 1,
+          "durationSeconds": 9000,
+          "unlockLevel": 30
+        },
+        {
+          "id": "robe",
+          "inputs": {
+            "silk": 3,
+            "paint": 2,
+            "home_textiles": 1
+          },
+          "output": "robe",
+          "outputQty": 1,
+          "durationSeconds": 14400,
+          "unlockLevel": 35
+        }
+      ]
+    },
+    "tropical_products_store": {
+      "buildingId": "tropical_products_store",
+      "name": "Tropical Products Store",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "coconut_oil",
+          "inputs": {
+            "coconut": 2
+          },
+          "output": "coconut_oil",
+          "outputQty": 1,
+          "durationSeconds": 1200,
+          "unlockLevel": 25
+        },
+        {
+          "id": "tropical_drink",
+          "inputs": {
+            "fruit_and_berries": 2,
+            "coconut": 2,
+            "sugar_and_spices": 1
+          },
+          "output": "tropical_drink",
+          "outputQty": 1,
+          "durationSeconds": 14400,
+          "unlockLevel": 35
+        }
+      ]
+    },
+    "fish_market": {
+      "buildingId": "fish_market",
+      "name": "Fish Market",
+      "slots": 3,
+      "recipes": [
+        {
+          "id": "canned_fish",
+          "inputs": {
+            "fish": 1,
+            "metal": 1
+          },
+          "output": "canned_fish",
+          "outputQty": 1,
+          "durationSeconds": 1200,
+          "unlockLevel": 25
+        },
+        {
+          "id": "salmon_sandwich",
+          "inputs": {
+            "bread_roll": 1,
+            "fish": 2
+          },
+          "output": "salmon_sandwich",
+          "outputQty": 1,
+          "durationSeconds": 10800,
+          "unlockLevel": 35
         }
       ]
     }

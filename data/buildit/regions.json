@@ -413,6 +413,35 @@
           "price": 10
         }
       ],
+      "commercialGoods": [
+        {
+          "id": "reusable_bag",
+          "name": "Reusable Bag",
+          "shopId": "eco_shop"
+        },
+        {
+          "id": "ecological_shoes",
+          "name": "Ecological Shoes",
+          "shopId": "eco_shop"
+        },
+        {
+          "id": "yoga_mat",
+          "name": "Yoga Mat",
+          "shopId": "eco_shop"
+        }
+      ],
+      "services": {
+        "regionalService": "Organic Food",
+        "increasedDemand": "Waste Management"
+      },
+      "zoneSupport": {
+        "supports": [
+          "Beach Zones"
+        ],
+        "doesNotSupport": [
+          "Mountain Zones"
+        ]
+      },
       "sources": {
         "green_factory": {
           "url": "https://simcity-buildit.fandom.com/wiki/Recycled_Fabric",
@@ -455,6 +484,34 @@
           "price": 10
         }
       ],
+      "commercialGoods": [
+        {
+          "id": "motor_oil",
+          "name": "Motor Oil",
+          "shopId": "car_parts"
+        },
+        {
+          "id": "car_tire",
+          "name": "Car Tire",
+          "shopId": "car_parts"
+        },
+        {
+          "id": "engine",
+          "name": "Engine",
+          "shopId": "car_parts"
+        }
+      ],
+      "services": {
+        "regionalService": "Gas Station",
+        "increasedDemand": "Water"
+      },
+      "zoneSupport": {
+        "supports": [],
+        "doesNotSupport": [
+          "Beach Zones",
+          "Mountain Zones"
+        ]
+      },
       "sources": {
         "oil_plant": {
           "url": "https://simcity-buildit.fandom.com/wiki/Oil_Plant",
@@ -497,6 +554,34 @@
           "price": 10
         }
       ],
+      "commercialGoods": [
+        {
+          "id": "string",
+          "name": "String",
+          "shopId": "silk_store"
+        },
+        {
+          "id": "fan",
+          "name": "Fan",
+          "shopId": "silk_store"
+        },
+        {
+          "id": "robe",
+          "name": "Robe",
+          "shopId": "silk_store"
+        }
+      ],
+      "services": {
+        "regionalService": "Street Food",
+        "increasedDemand": "Sewage"
+      },
+      "zoneSupport": {
+        "supports": [],
+        "doesNotSupport": [
+          "Beach Zones",
+          "Mountain Zones"
+        ]
+      },
       "sources": {
         "mulberry_grove": {
           "url": "https://simcity-buildit.fandom.com/wiki/Silk",
@@ -539,6 +624,35 @@
           "price": 10
         }
       ],
+      "commercialGoods": [
+        {
+          "id": "canned_fish",
+          "name": "Canned Fish",
+          "shopId": "fish_marketplace"
+        },
+        {
+          "id": "fish_soup",
+          "name": "Fish Soup",
+          "shopId": "fish_marketplace"
+        },
+        {
+          "id": "salmon_sandwich",
+          "name": "Salmon Sandwich",
+          "shopId": "fish_marketplace"
+        }
+      ],
+      "services": {
+        "regionalService": "Central Heating",
+        "increasedDemand": "Power"
+      },
+      "zoneSupport": {
+        "supports": [
+          "Mountain Zones"
+        ],
+        "doesNotSupport": [
+          "Beach Zones"
+        ]
+      },
       "sources": {
         "fishery": {
           "url": "https://simcity-buildit.fandom.com/wiki/Fish",
@@ -581,6 +695,35 @@
           "price": 10
         }
       ],
+      "commercialGoods": [
+        {
+          "id": "coconut_oil",
+          "name": "Coconut Oil",
+          "shopId": "tropical_products_store"
+        },
+        {
+          "id": "face_cream",
+          "name": "Face Cream",
+          "shopId": "tropical_products_store"
+        },
+        {
+          "id": "tropical_drink",
+          "name": "Tropical Drink",
+          "shopId": "tropical_products_store"
+        }
+      ],
+      "services": {
+        "regionalService": "Tourist Info",
+        "increasedDemand": "Power"
+      },
+      "zoneSupport": {
+        "supports": [
+          "Beach Zones"
+        ],
+        "doesNotSupport": [
+          "Mountain Zones"
+        ]
+      },
       "sources": {
         "coconut_farm": {
           "url": "https://simcity-buildit.fandom.com/wiki/Coconut",

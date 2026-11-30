@@ -350,7 +350,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
     void seconds
   }
   for (const [key, r] of Object.entries(omegaCatalogue.OMEGA_RESEARCH_RECIPES)) {
-    addFieldProvs(ledger, omegaProv, `OMEGA_RESEARCH_RECIPES.${key}`, ["outputId", "durationSeconds"])
+    addFieldProvs(ledger, omegaProv, `OMEGA_RESEARCH_RECIPES.${key}`, ["durationSeconds"])
     void r
   }
   addEntryProvs(ledger, omegaProv, "OMEGA_UPGRADE_LEVELS", omegaCatalogue.OMEGA_UPGRADE_LEVELS)

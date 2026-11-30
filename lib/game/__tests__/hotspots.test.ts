@@ -15,15 +15,19 @@ const hot = SPECIALIZATIONS.hot_spots.buildings
 const active = hot.filter((d) => !d.retired)
 const retired = hot.filter((d) => d.retired)
 const RETIRED_IDS = ["spec_food_court", "spec_night_market", "spec_beach_club", "spec_rooftop_lounge", "spec_tech_hub", "spec_skyline_lofts"]
+// Fictional placeholders replaced by the 20-entry community roster; kept retired so old saves load.
+const RETIRED_PLACEHOLDER_IDS = ["spec_hot_forest_cafe", "spec_hot_desert_bazaar", "spec_hot_industrial_pier", "spec_hot_tundra_lodge", "spec_hot_island_resort"]
 
 const mk = (id: string, type: string, x: number, level = 1): Building => ({
   id, type, x, y: 0, rotation: 0, level, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [],
 })
 
 describe("Hot_Spot definitions", () => {
-  it("has exactly one non-retired Hot_Spot per ladder region (Req 10.4)", () => {
-    expect(active).toHaveLength(OFFICIAL_REGIONS.length)
-    expect(active.map((d) => d.nativeRegion).sort()).toEqual(OFFICIAL_REGIONS.map((r) => r.id).sort())
+  it("has the 20 roster Hot_Spots, four per ladder region (community roster 2026-11-30)", () => {
+    expect(active).toHaveLength(20)
+    const perRegion = new Map<string, number>()
+    for (const d of active) perRegion.set(d.nativeRegion!, (perRegion.get(d.nativeRegion!) ?? 0) + 1)
+    expect([...perRegion.entries()].sort()).toEqual(OFFICIAL_REGIONS.map((r) => [r.id, 4]).sort())
   })
 
   it("every nativeRegion id exists in OFFICIAL_REGIONS and has a max level (Req 10.5)", () => {
@@ -34,9 +38,13 @@ describe("Hot_Spot definitions", () => {
     }
   })
 
-  it("keeps the six old Hot_Spot ids as retired definitions without a region (Req 10.14)", () => {
-    expect(retired.map((d) => d.id).sort()).toEqual([...RETIRED_IDS].sort())
-    for (const d of retired) expect(d.nativeRegion).toBeUndefined()
+  it("keeps the retired Hot_Spot ids as retired definitions (Req 10.14)", () => {
+    const expected = [...RETIRED_IDS, ...RETIRED_PLACEHOLDER_IDS].sort()
+    expect(retired.map((d) => d.id).sort()).toEqual(expected)
+    // The six pre-roster ids carry no region; the five placeholders keep their
+    // region so already-placed saves can still be upgraded with the right currency.
+    for (const id of RETIRED_IDS) expect(hot.find((d) => d.id === id)!.nativeRegion).toBeUndefined()
+    for (const id of RETIRED_PLACEHOLDER_IDS) expect(hot.find((d) => d.id === id)!.nativeRegion).toBeTruthy()
   })
 })
 

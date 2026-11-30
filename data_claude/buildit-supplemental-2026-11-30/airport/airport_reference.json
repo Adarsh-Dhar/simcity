@@ -1,0 +1,51 @@
+{
+  "sourceId": "COMMUNITY_AIRPORT",
+  "confidence": "community_reference",
+  "building": {
+    "unlockPopulation": 120000,
+    "constructionCostSimoleons": 80000,
+    "constructionHours": 31
+  },
+  "destinations": [
+    {
+      "id": "paris",
+      "name": "Paris",
+      "unlock": "available when Airport constructed (community report)",
+      "populationGate": null,
+      "arrivalHoursReported": 8,
+      "stayHoursReported": 10,
+      "cargoRequirements": null,
+      "rewards": null
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "unlock": "population threshold",
+      "populationGate": 160000,
+      "arrivalHoursReported": null,
+      "stayHoursReported": null,
+      "cargoRequirements": null,
+      "rewards": null
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "unlock": "population threshold",
+      "populationGate": 260000,
+      "arrivalHoursReported": null,
+      "stayHoursReported": null,
+      "cargoRequirements": null,
+      "rewards": null
+    }
+  ],
+  "shipmentPattern": "community source reports three cargo crates per flight; exact item/quantity generation and imported rewards unresolved",
+  "unresolved": [
+    "current destination availability",
+    "flight departure/return timers per airline",
+    "exact required item pool and quantities",
+    "Simoleon and special imported item rewards",
+    "skip/replace plane cost and behavior",
+    "actual Airport footprint/jobs"
+  ],
+  "doNotUseAsVerifiedRuntimeData": true
+}

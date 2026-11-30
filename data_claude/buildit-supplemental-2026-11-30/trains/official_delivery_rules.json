@@ -1,0 +1,60 @@
+{
+  "sourceId": "EA_TRAINS",
+  "confidence": "official_community_manager",
+  "newTrainCarsCount": 11,
+  "passengerUnlockRanks": [
+    3,
+    10,
+    20,
+    30,
+    40
+  ],
+  "cargoUnlockRanks": [
+    2,
+    5,
+    15,
+    25,
+    35,
+    45
+  ],
+  "newlyUnlockedCar": "one initial copy is granted; car becomes available in Train Shop thereafter",
+  "duplicateCarTypesAllowed": true,
+  "carCountPerTrain": "depends on train model and train level",
+  "deliveries": {
+    "progressionSources": [
+      "Mass Transit rank",
+      "Train Pass"
+    ],
+    "requirementsMayInclude": [
+      "specific train car",
+      "specific item",
+      "specific passenger type",
+      "specific train type"
+    ],
+    "rankScaling": true,
+    "multipleTrainsCanContribute": true,
+    "activeSlotsDependOnRank": true,
+    "rerollCanUse": "advertisement or SimCash",
+    "timeExtensionCanUse": "advertisement or SimCash"
+  },
+  "dispatches": {
+    "rewards": [
+      "RailSimoleons",
+      "Train Pass progress"
+    ],
+    "massTransitRankProgress": false,
+    "cargoPassengerRequirementsDependOnCar": true
+  },
+  "update83UI": [
+    "show Mass Transit progress bar after reward claim",
+    "show original required items after failed delivery",
+    "show Bronze/Silver/Gold Speed-Up Token counts in Factory and Store menus"
+  ],
+  "unresolved": [
+    "Exact capacities per car and train level",
+    "Train Shop purchase prices/currency for each car",
+    "Train-specific maximum composition",
+    "exact delivery template pool, rewards, time limits, reroll pricing",
+    "complete train locomotive catalogue in current version"
+  ]
+}

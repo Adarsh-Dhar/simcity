@@ -1,0 +1,27 @@
+system,field_group,evidence,status,deving_guidance
+Regions,region unlocks,EA Help,documented_official,Can be wired after normal target-version smoke test
+Regions,regional goods/service relationships,Fandom/community,community_reference,Can be seeded as reference; do not label verified
+Regional factories,cost/level/footprint/pollution/slots,Fandom/community,community_reference,Seed candidate values; capture before production authority
+Regional factory jobs,6 min; 30 max depot price,Fandom/community,community_reference,Current-version capture needed
+Regional commercial shops,cost/level/footprint/product families,Fandom/community,community_reference,Need per-product recipe and timer captures
+Hot Spots,20 regional roster/footprints,Reddit observations,community_reference_user_observations,Full roster present; check current availability/ID mapping
+Hot Spots,boost/areas/cost/EP/pop thresholds,Reddit observations,community_reference_user_observations,Full tables present but old and not universal proof
+Trains,"11 unlock ranks, delivery-vs-dispatch rules",EA Community Manager,official_community_manager,Can be wired as official rules
+Trains,Mass Transit 45 rank points/rewards,Reddit observations,community_reference_user_observations,Rank 3 reward conflicts with EA car unlock list
+Trains,locomotive capacities/cooldowns/prices,Wiki/community,community_reference,Version sensitive; must capture
+OMEGA,"max six labs, random research outputs, sell restrictions",EA Help,documented_official,Can be wired
+OMEGA,component durations/costs/research slots,Fandom/community,community_reference,Keep non-authoritative
+OMEGA,10 named items,EA Help and HubsInfo,documented_official/corroborated,Can be wired
+OMEGA Network,cross-region aggregation,EA Update 83,documented_official,"Can be wired, numeric probability function still unknown"
+Export HQ,"population 500, 3×3, timers and Piggy Banks",Fandom/community,community_reference,"Good starting reference, capture before exact parity"
+Vu,18 disaster requirements/tower upgrades,Fandom/community,community_reference,Special item identities/repair quantities unresolved
+City Wars,24 card names/rarities/target class,Fandom/community,community_reference,Energy/supply/damage/war points not present
+Epic Projects,"one project, tiers, task loop/daily parts",EA Help,documented_official,Core workflow can be wired
+Epic Projects,"1–5 items, 1–6 pts, 40/100/200 thresholds",Fandom/community,community_reference,Verify current build
+Area Services,new building names and extra upgrade levels,EA announcement,official_announcement,Capacity/range/cost still need capture
+VIP,Webstore-only purchase points/monthly reset/reward delivery,EA News,documented_official,Tier ladder and points per SKU unknown
+Festival,Small Canal as connected waterway; Serenity lanterns,EA News,documented_official,Numeric season data/rewards missing
+Architect Shop,rotating unique-building offers,EA Update 84,documented_official,Offer pool/slots/prices/rotation unknown
+Airport,airport unlock/cost/build and destination thresholds,Fandom/community,community_reference,Flight cargo/reward data incomplete
+Mayor Pass,48 tiers/prices/benefits,Fandom/community,community_reference,Current 2026 season calendar and reward ladder unknown
+Visuals,reference screenshots and actual buildings,No licensed captures in repository,unknown_capture_required,Cannot synthesize genuine reference captures; user must capture app or provide authorized assets

@@ -436,7 +436,7 @@ export const VEHICLE_REDUCTION_DELAY_SECONDS = FRAME_DROP_WINDOW_SECONDS
 // ---------------------------------------------------------------------------
 // trains (Req 20.4, 20.5, 20.6, 20.9)
 
-const DEFAULT_TRAIN_CARS = ["passenger_basic", "passenger_standard"] as const
+const DEFAULT_TRAIN_CARS = ["economy_car", "first_class_car"] as const
 
 interface TrainInstance {
   key: string

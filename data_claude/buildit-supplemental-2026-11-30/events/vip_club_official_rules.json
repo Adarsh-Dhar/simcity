@@ -1,0 +1,17 @@
+{
+  "sourceId": "EA_VIP",
+  "confidence": "documented_official",
+  "where": "Official SimCity BuildIt Webstore VIP Club tab",
+  "pointsEarnedOn": "eligible Webstore purchases only; Webstore offer displays VIP points",
+  "inAppPurchasesEarnPoints": false,
+  "milestones": "claimable in any order",
+  "delivery": "claimed reward appears in game on next login",
+  "cadence": "monthly accumulation; points expire/reset at end of calendar month",
+  "unclaimedUnlockedRewards": "automatically sent to game at month end and claimed via in-game pop-up",
+  "unknown": [
+    "exact purchase-to-points per offer",
+    "VIP tier thresholds",
+    "current reward ladder",
+    "provider webhook integration details"
+  ]
+}

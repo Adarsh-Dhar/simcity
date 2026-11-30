@@ -1,8 +1,8 @@
 // View models for the Train_Shop, Delivery_Tasks and OMEGA panels. Pure functions only.
-import { NEO_BANK_CAPACITY, OMEGA_MAX_LEVEL, OMEGA_UPGRADE_LEVELS, SKY_BRIDGE_QUALIFYING_LEVEL } from "@/lib/game/omega.catalogue"
+import { NEO_BANK_CAPACITY, OMEGA_MAX_LEVEL, OMEGA_RESEARCH_TIER_ITEM_IDS, OMEGA_UPGRADE_LEVELS, SKY_BRIDGE_QUALIFYING_LEVEL } from "@/lib/game/omega.catalogue"
 import { MAX_RANK, RANK_THRESHOLDS, TRAIN_PASS_TIERS } from "@/lib/game/massTransit.catalogue"
 import { TRAIN_CARS, TRAIN_SHOP_TRAIN, type TrainCurrencyId, type UnlockCondition } from "@/lib/game/trains.catalogue"
-import { omegaLevelOf, omegaOf } from "@/lib/game/omega"
+import { omegaLevelOf, omegaOf, omegaResearchTierHeld } from "@/lib/game/omega"
 import type { Building, CityState } from "@/lib/game/types"
 
 export const CURRENCY_NAMES: Record<TrainCurrencyId, string> = { simoleons: "Simoleons", cityCash: "SimCash", railTokens: "Rail_Tokens" }
@@ -142,7 +142,11 @@ export function omegaUpgradeView(city: CityState, building: Building): OmegaUpgr
   const omega = omegaOf(city)
   const needs = [
     ...Object.entries(def.components).map(([itemId, required]) => ({ itemId, required, held: omega.components?.[itemId] ?? 0 })),
-    ...Object.entries(def.research).map(([itemId, required]) => ({ itemId, required, held: omega.research?.[itemId] ?? 0 })),
+    ...Object.entries(def.researchTiers).flatMap(([key, required]) => {
+      if (required === undefined) return []
+      const tier = Number(key) as 1 | 2 | 3
+      return [{ itemId: OMEGA_RESEARCH_TIER_ITEM_IDS[tier], required, held: omegaResearchTierHeld(omega.research, tier) }]
+    }),
   ]
   return { nextLevel: def.level, simoleonCost: def.simoleonCost, needs, affordable: city.simoleons >= def.simoleonCost && needs.every((n) => n.held >= n.required) }
 }

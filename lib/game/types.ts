@@ -366,6 +366,8 @@ export interface CityState {
 
   // ---- Mayor's Network Online, Requirement 24 (optional; absent means none) ----
   cargoShipments?: CargoShipment[]
+  /** Export HQ shipment state per Export HQ building id (Regional Satellite_Cities). */
+  exportHq?: Record<string, ExportHqState>
   citizenDeals?: CitizenDeal[]
   /** Generation time slot the current `citizenDeals` belong to. */
   citizenDealsSlot?: number
@@ -454,6 +456,10 @@ export interface CityState {
   }
   /** Set once the OMEGA/Future District migration has run (Req 6.9). */
   omegaMigratedAt?: number
+  /** OMEGA advisor bubbles of the current generation slot (Update 83 sale rules). */
+  omegaAdvisorOffers?: import("./omegaAdvisors").OmegaAdvisorOffer[]
+  /** Generation slot the current `omegaAdvisorOffers` belong to. */
+  omegaAdvisorSlot?: number
   festival?: {
     tokens: number
     /** Cumulative Festival_Tokens earned this season; reward tiers compare against it (Req 13.5). Absent means 0. */
@@ -674,6 +680,47 @@ export interface CargoShipment {
   /** Server_Time at which this position is regenerated. */
   replaceAt: number
   fulfilledAt?: number
+}
+
+// ---- Export HQ (regional 3x3 shipment system) ----
+
+export interface ExportHqCell {
+  /** Item id the truck requires for this slot. */
+  goodId: StorableId
+  quantity: number
+  loaded: boolean
+}
+
+export interface ExportHqRow {
+  cells: ExportHqCell[]
+  /** Regional_Currency paid when every cell of the row is loaded. */
+  reward: number
+  completed: boolean
+}
+
+export interface ExportHqTruck {
+  arrivedAt: number
+  /** Server_Time the truck leaves; cells cannot be loaded at or after this. */
+  departsAt: number
+  /** Server_Time the next truck arrives and a new shipment is generated. */
+  nextArrivalAt: number
+}
+
+export interface ExportHqShipment {
+  id: string
+  /** Monotonic shipment counter per Export HQ building. */
+  index: number
+  truck: ExportHqTruck
+  rows: ExportHqRow[]
+  /** Regional_Currency bonus paid when every row completes. */
+  fullBonus: number
+  bonusPaid: boolean
+  /** Rewards are community-reference approximations pending in-game captures. */
+  provenance: "community_reference_unverified"
+}
+
+export interface ExportHqState {
+  shipment: ExportHqShipment | null
 }
 
 export interface CitizenDeal {
