@@ -12,11 +12,11 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "MARKET_REFERENCE_PRICES": {
+    "SIMULATED_RESOURCE_REFERENCE_PRICES": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -5412,34 +5412,6 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "ITEM_RECIPES.hardware_store.recipes[6].id": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.hardware_store.recipes[6].inputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.hardware_store.recipes[6].output": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.hardware_store.recipes[6].outputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.hardware_store.recipes[6].outputQty": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.hardware_store.recipes[6].durationSeconds": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.hardware_store.recipes[6].unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
     "ITEM_RECIPES.farmers_market.buildingId": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -5797,90 +5769,6 @@
       "confidence": "unverified"
     },
     "ITEM_RECIPES.furniture_store.recipes[4].unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[5].id": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[5].inputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[5].output": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[5].outputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[5].outputQty": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[5].durationSeconds": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[5].unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[6].id": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[6].inputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[6].output": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[6].outputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[6].outputQty": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[6].durationSeconds": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[6].unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[7].id": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[7].inputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[7].output": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[7].outputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[7].outputQty": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[7].durationSeconds": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.furniture_store.recipes[7].unlockLevel": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -6396,34 +6284,6 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "ITEM_RECIPES.fashion_store.recipes[5].id": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.fashion_store.recipes[5].inputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.fashion_store.recipes[5].output": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.fashion_store.recipes[5].outputs": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.fashion_store.recipes[5].outputQty": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.fashion_store.recipes[5].durationSeconds": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ITEM_RECIPES.fashion_store.recipes[5].unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
     "ITEM_RECIPES.fast_food_restaurant.buildingId": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -6932,643 +6792,643 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "MARKET_REFERENCE_PRICES.timber": {
+    "SIMULATED_RESOURCE_REFERENCE_PRICES.timber": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "MARKET_REFERENCE_PRICES.stone": {
+    "SIMULATED_RESOURCE_REFERENCE_PRICES.stone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "MARKET_REFERENCE_PRICES.planks": {
+    "SIMULATED_RESOURCE_REFERENCE_PRICES.planks": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "MARKET_REFERENCE_PRICES.bricks": {
+    "SIMULATED_RESOURCE_REFERENCE_PRICES.bricks": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "MARKET_REFERENCE_PRICES.food": {
+    "SIMULATED_RESOURCE_REFERENCE_PRICES.food": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "MARKET_REFERENCE_PRICES.metal": {
+    "SIMULATED_RESOURCE_REFERENCE_PRICES.metal": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "MARKET_REFERENCE_PRICES.goods": {
+    "SIMULATED_RESOURCE_REFERENCE_PRICES.goods": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.metal": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.metal": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.wood": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.wood": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.plastic": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.plastic": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.seeds": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.seeds": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.minerals": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.minerals": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.chemicals": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.chemicals": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.clay": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.clay": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.sand": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.sand": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cotton": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cotton": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.copper": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.copper": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.rubber": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.rubber": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.grain": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.grain": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.sugar": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.sugar": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.salt": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.salt": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.resin": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.resin": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.silica": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.silica": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.fiber": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.fiber": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.dye": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.dye": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.textiles": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.textiles": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.sugar_and_spices": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.sugar_and_spices": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.animal_feed": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.animal_feed": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.electrical_components": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.electrical_components": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.recycled_fabric": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.recycled_fabric": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.crude_oil": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.crude_oil": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.silk": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.silk": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.coconut": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.coconut": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.fish": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.fish": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.planks": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.planks": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.bricks": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.bricks": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cement": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cement": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.glass": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.glass": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.tools": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.tools": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.vegetables": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.vegetables": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.flour_bag": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.flour_bag": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cap": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cap": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.shoes": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.shoes": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.bread": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.bread": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.circuit": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.circuit": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.phone": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.phone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.chair": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.chair": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.sofa": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.sofa": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.furniture_set": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.furniture_set": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.pottery": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.pottery": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.ceramic_tiles": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.ceramic_tiles": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.bottles": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.bottles": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.lenses": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.lenses": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.fabric": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.fabric": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.rope": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.rope": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.shirt": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.shirt": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.jacket": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.jacket": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.copper_wire": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.copper_wire": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cable": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cable": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.tires": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.tires": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.candy": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.candy": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.jam": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.jam": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.soup": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.soup": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.pasta": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.pasta": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.paint": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.paint": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.varnish": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.varnish": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.soap": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.soap": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.toy_blocks": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.toy_blocks": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.toy_car": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.toy_car": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.ball": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.ball": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.toaster": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.toaster": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.lamp": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.lamp": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.necklace": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.necklace": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.paper": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.paper": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.book": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.book": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.medicine": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.medicine": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.fertilizer": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.fertilizer": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.flower_pot": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.flower_pot": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.drill": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.drill": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.nails": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.nails": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.glue": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.glue": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.hammer": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.hammer": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.measuring_tape": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.measuring_tape": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.hand_shovel": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.hand_shovel": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cooking_utensils": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cooking_utensils": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.ladder": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.ladder": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.fruit_and_berries": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.fruit_and_berries": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cream": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cream": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.corn": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.corn": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cheese": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cheese": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.beef": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.beef": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.chairs": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.chairs": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.table": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.table": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.home_textiles": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.home_textiles": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cupboard": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cupboard": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.couch": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.couch": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.grass": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.grass": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.sapling": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.sapling": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.garden_chair": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.garden_chair": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.firepit": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.firepit": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.lawn_mower": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.lawn_mower": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.garden_gnome": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.garden_gnome": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.donuts": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.donuts": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.green_smoothie": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.green_smoothie": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.bread_roll": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.bread_roll": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cherry_cheesecake": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cherry_cheesecake": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.frozen_yogurt": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.frozen_yogurt": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.coffee": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.coffee": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.sneakers": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.sneakers": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.watch": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.watch": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.business_suit": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.business_suit": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.backpack": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.backpack": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.ice_cream_sandwich": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.ice_cream_sandwich": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.pizza": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.pizza": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.burger": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.burger": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.cheese_fries": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.cheese_fries": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.bottled_lemonade": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.bottled_lemonade": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.popcorn": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.popcorn": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.bbq_grill": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.bbq_grill": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.refrigerator": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.refrigerator": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.lighting_system": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.lighting_system": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.tv": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.tv": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.microwave": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.microwave": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.tennis_racket": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.tennis_racket": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.sports_drink": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.sports_drink": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.football_shoes": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.football_shoes": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.protein_bar": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.protein_bar": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.table_tennis_table": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.table_tennis_table": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.letter_blocks": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.letter_blocks": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.kite": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.kite": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.teddy_bear": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.teddy_bear": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.video_game": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.video_game": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.wrought_iron": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.wrought_iron": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.sculpted_wood": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.sculpted_wood": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.carved_stone": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.carved_stone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.tapestry": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.tapestry": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.stained_glass": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.stained_glass": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.wool_shirt": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.wool_shirt": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.picnic_basket": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.picnic_basket": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.apple_jam": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.apple_jam": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.tiramisu": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.tiramisu": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.churros": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.churros": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.profiteroles": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.profiteroles": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.mochi": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.mochi": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.pavlova": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.pavlova": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.reusable_bag": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.reusable_bag": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.eco_shoes": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.eco_shoes": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.yoga_mat": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.yoga_mat": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.motor_oil": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.motor_oil": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.car_tire": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.car_tire": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.engine": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.engine": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.thread": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.thread": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.fan": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.fan": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.robe": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.robe": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.coconut_oil": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.coconut_oil": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.face_cream": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.face_cream": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.tropical_drink": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.tropical_drink": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.canned_fish": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.canned_fish": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.fish_soup": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.fish_soup": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "TRADE_REFERENCE_PRICES.salmon_sandwich": {
+    "SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES.salmon_sandwich": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -9023,6 +8883,7 @@
       "buildingId": "bakery",
       "name": "Bakery",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_bread",
@@ -9041,6 +8902,7 @@
       "buildingId": "electronics_store",
       "name": "Electronics Store",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_circuit",
@@ -9071,6 +8933,7 @@
       "buildingId": "pottery_studio",
       "name": "Pottery Studio",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_pottery",
@@ -9099,6 +8962,7 @@
       "buildingId": "glassworks",
       "name": "Glassworks",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_bottles",
@@ -9127,6 +8991,7 @@
       "buildingId": "textile_shop",
       "name": "Textile Shop",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_fabric",
@@ -9154,6 +9019,7 @@
       "buildingId": "wire_shop",
       "name": "Wire Works",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_copper_wire",
@@ -9182,6 +9048,7 @@
       "buildingId": "tire_shop",
       "name": "Tire Shop",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_tires",
@@ -9200,6 +9067,7 @@
       "buildingId": "tailor",
       "name": "Tailor",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_shirt",
@@ -9229,6 +9097,7 @@
       "buildingId": "pasta_house",
       "name": "Pasta House",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_pasta",
@@ -9246,6 +9115,7 @@
       "buildingId": "garden_center",
       "name": "Garden Center",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_fertilizer",
@@ -9275,6 +9145,7 @@
       "buildingId": "candy_shop",
       "name": "Candy Shop",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_candy",
@@ -9292,6 +9163,7 @@
       "buildingId": "soap_shop",
       "name": "Soap Shop",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_soap",
@@ -9310,6 +9182,7 @@
       "buildingId": "deli",
       "name": "Deli",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_jam",
@@ -9339,6 +9212,7 @@
       "buildingId": "sports_store",
       "name": "Sports Store",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_ball",
@@ -9357,6 +9231,7 @@
       "buildingId": "appliance_store",
       "name": "Appliance Store",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_toaster",
@@ -9375,6 +9250,7 @@
       "buildingId": "lighting_store",
       "name": "Lighting Store",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_lamp",
@@ -9393,6 +9269,7 @@
       "buildingId": "pharmacy",
       "name": "Pharmacy",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_varnish",
@@ -9422,6 +9299,7 @@
       "buildingId": "bookshop",
       "name": "Bookshop",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_paper",
@@ -9450,6 +9328,7 @@
       "buildingId": "paint_shop",
       "name": "Paint Shop",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_paint",
@@ -9468,6 +9347,7 @@
       "buildingId": "toy_store",
       "name": "Toy Store",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_toy_blocks",
@@ -9497,6 +9377,7 @@
       "buildingId": "jewelry_store",
       "name": "Jewelry Store",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_necklace",
@@ -9515,6 +9396,7 @@
       "buildingId": "tool_depot",
       "name": "Tool Depot",
       "slots": 3,
+      "retired": true,
       "recipes": [
         {
           "id": "craft_drill",
@@ -9606,17 +9488,6 @@
       "name": "Hardware Store",
       "slots": 3,
       "recipes": [
-        {
-          "id": "craft_tools",
-          "inputs": {
-            "metal": 1,
-            "wood": 1
-          },
-          "output": "tools",
-          "outputQty": 1,
-          "durationSeconds": 120,
-          "unlockLevel": 1
-        },
         {
           "id": "hammer",
           "inputs": {
@@ -9775,44 +9646,6 @@
       "name": "Furniture Store",
       "slots": 3,
       "recipes": [
-        {
-          "id": "craft_chair",
-          "inputs": {
-            "wood": 2,
-            "tools": 1
-          },
-          "output": "chair",
-          "outputQty": 1,
-          "durationSeconds": 300,
-          "unlockLevel": 15
-        },
-        {
-          "id": "craft_sofa",
-          "inputs": {
-            "wood": 3,
-            "plastic": 1,
-            "tools": 1
-          },
-          "output": "sofa",
-          "outputQty": 1,
-          "durationSeconds": 600,
-          "unlockLevel": 16
-        },
-        {
-          "id": "craft_furniture_set",
-          "inputs": {
-            "chair": 2,
-            "sofa": 1
-          },
-          "output": "furniture_set",
-          "outputQty": 1,
-          "outputs": {
-            "furniture_set": 1,
-            "chair": 1
-          },
-          "durationSeconds": 1800,
-          "unlockLevel": 17
-        },
         {
           "id": "chairs",
           "inputs": {
@@ -10034,17 +9867,6 @@
       "name": "Fashion Store",
       "slots": 3,
       "recipes": [
-        {
-          "id": "craft_shoes",
-          "inputs": {
-            "plastic": 2,
-            "chemicals": 1
-          },
-          "output": "shoes",
-          "outputQty": 1,
-          "durationSeconds": 300,
-          "unlockLevel": 8
-        },
         {
           "id": "cap",
           "inputs": {

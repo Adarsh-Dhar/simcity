@@ -2,7 +2,7 @@
 // transfers, competitions, Season track, Clubs chat, City_Wars). No React, no DOM.
 import { CURRENCY_LABELS } from "@/lib/game/config"
 import { repairCostNow } from "@/lib/game/disasters"
-import type { CargoShipment, CitizenDeal, CityState, ShipmentReward } from "@/lib/game/types"
+import type { CitizenDeal, CityState, ShipmentReward } from "@/lib/game/types"
 
 export function itemName(id: string): string {
   return id.replace(/_/g, " ")
@@ -50,12 +50,6 @@ function rowFor(
     canFulfill: status === "open" && rows.every((r) => r.have >= r.need),
     status,
   }
-}
-
-export function shipmentRows(city: Pick<CityState, "inventory" | "cargoShipments">, now: number): ShipmentRowView[] {
-  return [...(city.cargoShipments ?? [])]
-    .sort((a: CargoShipment, b: CargoShipment) => a.index - b.index)
-    .map((s) => rowFor(city, s.id, s.items, s.reward, s.expiresAt, s.fulfilledAt !== undefined, now))
 }
 
 export function dealRows(city: Pick<CityState, "inventory" | "citizenDeals">, now: number): ShipmentRowView[] {

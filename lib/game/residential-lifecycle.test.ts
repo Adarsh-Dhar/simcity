@@ -31,7 +31,7 @@ function readyCity(simoleons = 900_000): { city: CityState; now: number } {
       ...freshCity("res", BASE_TIME).inventory,
       planks: 500,
       bricks: 500,
-      tools: 500,
+      hammer: 500,
       cement: 500,
       glass: 500,
       metal: 500,

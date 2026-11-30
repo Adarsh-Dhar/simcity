@@ -112,6 +112,12 @@ export interface TradeListing {
   proceeds: number
   /** Fractional simulated sales carried between settle steps. */
   saleCarry?: number
+  /**
+   * End of the current advertisement window (epoch ms). Sales only accrue
+   * while the listing is advertised; absent on listings written before the
+   * advertisement model, which fall back to `expiresAt`.
+   */
+  advertisedUntil?: number
 }
 
 export interface TradeOffer {
@@ -196,6 +202,8 @@ export interface Building {
   /** True while a service building's maintenance is unpaid. */
   suspended?: boolean
   factoryUpgradeLevel?: number
+  /** Extra production slots purchased for a commercial craft shop (SimCash). */
+  craftSlotPurchases?: number
   /** Fractional crafted units sold but not yet settled into a whole sale batch (commercial crafters). */
   salesCarry?: number
   /** Residential definition id of a zone (set when placed or migrated). */
@@ -346,6 +354,8 @@ export interface CityState {
   tradeListings: TradeListing[]
   /** Unsold quantities waiting for storage space, per item id. */
   tradeReturnQueue: Record<string, number>
+  /** Extra Trade Depot listing slots purchased per depot building id (SimCash). */
+  depotSlotPurchases?: Record<string, number>
   globalOffers: TradeOffer[]
   globalOffersRefreshedAt: number
   achievements: Record<string, AchievementProgress>

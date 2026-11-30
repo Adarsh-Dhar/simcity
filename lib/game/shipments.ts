@@ -1,20 +1,20 @@
-// Cargo_Shipments and Citizen_Deals (Req 24). Generation is a pure function of
-// the Account id, the Account level and the generation time slot, and only uses
-// items and rewards defined in the Config.
+// Citizen_Deals (Req 24). Generation is a pure function of the Account id,
+// the Account level and the generation time slot, and only uses items and
+// rewards defined in the Config. The generic multi-shipment Cargo system was
+// removed for BuildIt parity — sea cargo is the Port / Cargo_Ship_Dock
+// (lib/game/port.ts, lib/server/port.ts).
 
 import {
   ADDED_ITEMS,
-  CARGO_DOCK_ID,
   CITIZEN_DEALS,
   ITEM_IDS,
   MATERIAL_IDS,
-  SHIPMENTS,
   SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
 } from "./config"
 import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import { bumpAchievement } from "./achievements"
 import { addCurrency, bumpObjective, duplicateAction, gainXp, withIdempotencyKey } from "./engine"
-import type { ActionResult, CargoShipment, CitizenDeal, CityState, PlacementError, ShipmentReward, StorableId } from "./types"
+import type { ActionResult, CitizenDeal, CityState, PlacementError, ShipmentReward, StorableId } from "./types"
 
 type ItemQuantities = Partial<Record<StorableId, number>>
 
@@ -83,22 +83,8 @@ function pickItems(
 // generation (Req 24.6, 24.8)
 
 /** Generation time slot containing Server_Time `at`. */
-export function shipmentSlot(at: number): number {
-  return Math.floor(at / SHIPMENTS.slotMs)
-}
-
 export function dealSlot(at: number): number {
   return Math.floor(at / CITIZEN_DEALS.slotMs)
-}
-
-/** Required items and reward of the shipment at `index` for these inputs. Pure. */
-export function generateShipment(accountId: string, level: number, slot: number, index: number): { items: ItemQuantities; reward: ShipmentReward } {
-  const rng = rngFor(`cargo|${accountId}|${level}|${slot}|${index}`)
-  const items = pickItems(rng, level, SHIPMENTS.minItems, SHIPMENTS.maxItems, SHIPMENTS.baseMaxQty, SHIPMENTS.levelsPerQty, SHIPMENTS.maxQtyCap)
-  const simoleons = Math.max(1, Math.floor(referenceValue(items) * SHIPMENTS.rewardMultiplier))
-  const reward: ShipmentReward = { simoleons }
-  if (rng() < SHIPMENTS.cityCashChance) reward.cityCash = randInt(rng, SHIPMENTS.cityCashRange[0], SHIPMENTS.cityCashRange[1])
-  return { items, reward }
 }
 
 /**
@@ -172,58 +158,8 @@ export function generateDeals(
   return deals
 }
 
-/** Number of shipment positions kept for a level: 1 to 6. */
-export function shipmentTarget(level: number): number {
-  const n = 1 + Math.floor(Math.max(0, level) / SHIPMENTS.levelsPerSlot)
-  return Math.min(SHIPMENTS.maxActive, Math.max(SHIPMENTS.minActive, n))
-}
-
-function makeShipment(accountId: string, level: number, createdAt: number, index: number): CargoShipment {
-  const slot = shipmentSlot(createdAt)
-  const { items, reward } = generateShipment(accountId, level, slot, index)
-  const expiresAt = createdAt + SHIPMENTS.expiryMs
-  return { id: `cargo-${index}-${createdAt}`, index, items, reward, createdAt, expiresAt, replaceAt: expiresAt + SHIPMENTS.replacementMs }
-}
-
 // ---------------------------------------------------------------------------
-// maintenance (Req 24.1, 24.5)
-
-export function hasCargoDock(city: CityState): boolean {
-  return city.buildings.some((b) => b.type === CARGO_DOCK_ID && b.status === "active")
-}
-
-const MAX_CATCH_UP = 1000
-
-/**
- * While a Cargo dock is built, keeps one shipment per position (1 to 6).
- * A fulfilled or expired shipment is regenerated once its `replaceAt` time has
- * passed. Returns the same object when nothing changes.
- */
-export function refreshShipments(city: CityState, now: number): CityState {
-  if (!hasCargoDock(city)) return city
-  const current = city.cargoShipments ?? []
-  const target = shipmentTarget(city.level)
-  let changed = false
-  const next: CargoShipment[] = []
-  const positions = new Set<number>(current.map((s) => s.index))
-  for (let i = 0; i < target; i++) positions.add(i)
-  for (const index of [...positions].sort((a, b) => a - b)) {
-    let s = current.find((c) => c.index === index)
-    if (!s) {
-      s = makeShipment(city.id, city.level, now, index)
-      changed = true
-    } else {
-      let guard = 0
-      while (s.replaceAt <= now) {
-        s = makeShipment(city.id, city.level, guard++ < MAX_CATCH_UP ? s.replaceAt : now, index)
-        changed = true
-        if (guard > MAX_CATCH_UP) break
-      }
-    }
-    next.push(s)
-  }
-  return changed ? { ...city, cargoShipments: next } : city
-}
+// maintenance (Req 24.6, 24.8)
 
 /** Offers the Citizen_Deals of the current slot; a new slot replaces the previous deals. */
 export function refreshDeals(city: CityState, now: number): CityState {
@@ -270,36 +206,11 @@ function grant(city: CityState, reward: ShipmentReward, reason: string, now: num
   return state
 }
 
-/** Refreshes the Cargo_Shipments and Citizen_Deals of a settled City (idempotent). */
+/** Refreshes the Citizen_Deals of a settled City (idempotent). */
 export function refreshCargoAndDeals(city: CityState, now = Date.now(), idempotencyKey?: string): ActionResult {
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate) return duplicate
-  return { ok: true, state: withIdempotencyKey(refreshDeals(refreshShipments(city, now), now), idempotencyKey) }
-}
-
-export function fulfillCargoShipment(city: CityState, shipmentId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
-  const duplicate = duplicateAction(city, idempotencyKey)
-  if (duplicate) return duplicate
-  if (!hasCargoDock(city)) return fail("invalid_state", "Build a Cargo Dock to fulfill shipments.")
-  const stored = city.cargoShipments?.find((s) => s.id === shipmentId)
-  if (stored && !stored.fulfilledAt && stored.expiresAt <= now) return fail("expired", "That shipment has expired.")
-  const refreshed = refreshShipments(city, now)
-  const shipment = refreshed.cargoShipments?.find((s) => s.id === shipmentId)
-  if (!shipment) return fail("not_found", "Shipment not found.")
-  if (shipment.fulfilledAt !== undefined) return fail("already_settled", "That shipment is already fulfilled.")
-  if (shipment.expiresAt <= now) return fail("expired", "That shipment has expired.")
-  const missing = missingOf(refreshed, shipment.items)
-  if (Object.keys(missing).length > 0) return fail("insufficient_input", "Not enough items for this shipment.", missing)
-
-  let state = consume(refreshed, shipment.items)
-  state = grant(state, shipment.reward, "Cargo shipment reward", now, idempotencyKey)
-  state = {
-    ...state,
-    cargoShipments: (state.cargoShipments ?? []).map((s) =>
-      s.id === shipmentId ? { ...s, fulfilledAt: now, replaceAt: now + SHIPMENTS.replacementMs } : s,
-    ),
-  }
-  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
+  return { ok: true, state: withIdempotencyKey(refreshDeals(city, now), idempotencyKey) }
 }
 
 export function completeCitizenDeal(city: CityState, dealId: string, now = Date.now(), idempotencyKey?: string): ActionResult {

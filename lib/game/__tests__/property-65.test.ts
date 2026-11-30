@@ -18,7 +18,7 @@ import type { ActionResult, CityState, StorableId } from "../types"
 import { BASE_TIME, arbTimestamp, freshCity } from "../test-utils"
 
 function mustPlace(city: CityState, type: string, x: number, y: number): CityState {
-  const rich: CityState = { ...city, level: 99, simoleons: 1_000_000, inventory: { ...city.inventory, planks: 1000 } }
+  const rich: CityState = { ...city, level: 99, simoleons: 1_000_000, population: 100_000, inventory: { ...city.inventory, planks: 1000 } }
   const res = placeBuilding(rich, { type, x, y, rotation: 0 }, BASE_TIME)
   if (!res.ok) throw new Error(`placing ${type} failed: ${res.error.message}`)
   return res.state

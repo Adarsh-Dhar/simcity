@@ -383,9 +383,6 @@ const NEW_SHOP_ROWS: readonly NewShopRow[] = [
   ] },
 ]
 
-/** Shop ids that already have a placeable BuildingDef (kept as approximations). */
-const NEW_COMMERCIAL_SHOP_IDS = new Set(["hardware_store", "farmers_market", "fashion_store", "furniture_store", "electronics_store", "bakery"])
-
 export const BUILDINGS: readonly BuildingDef[] = [
   // ---- roads (2 cells wide, snap to even coordinates) ----
   {
@@ -856,16 +853,52 @@ export const BUILDINGS: readonly BuildingDef[] = [
       consumptionPerHour: { goods: 0.03 },
     },
   },
-  // ---- crafting shops (selectable recipes, see ITEM_RECIPES) ----
+  // ---- commercial catalogue (supply-data pack): every shop definition is
+  // generated from COMMERCIAL_BUILDINGS so there is exactly one definition
+  // per shop. Cost/unlock level come from the catalogue; regional shops are
+  // gated to their Satellite_City. Build time is not published — 120s is an
+  // unsourced placeholder.
+  ...COMMERCIAL_BUILDINGS.map(
+    (cb): BuildingDef => ({
+      id: cb.id,
+      name: cb.name,
+      category: "commercial",
+      width: 2,
+      height: 2,
+      cost: { coins: cb.priceSimoleons },
+      buildSeconds: 120,
+      unlockLevel: cb.unlockLevel,
+      ...(cb.regionId !== "capital" ? { unlockCondition: { type: "region_owned" as const, regionId: cb.regionId } } : {}),
+      jobs: 4,
+    }),
+  ),
+  // ---- regional Export HQs (one per Official_Region) ----
+  // Sells the region's Regional_Good for its Regional_Currency
+  // (lib/game/regions.ts exportRegionalGood). Costs/dimensions are unsourced
+  // placeholders pending in-game captures.
+  ...OFFICIAL_REGIONS.map(
+    (r): BuildingDef => ({
+      id: `${r.id}_export_hq`,
+      name: `${r.name} Export HQ`,
+      category: "commercial",
+      width: 3,
+      height: 2,
+      cost: { coins: 5000 },
+      buildSeconds: 300,
+      unlockLevel: 1,
+      unlockCondition: { type: "region_owned", regionId: r.id },
+      jobs: 2,
+    }),
+  ),
+  // ---- retired fictional shops (BuildIt parity) ----
+  // `bakery` and `electronics_store` are not part of the original game's
+  // commercial catalogue; their recipes produced invented outputs. Kept so
+  // existing saves still resolve, but never offered for new placement and
+  // unable to start new craft jobs (ITEM_RECIPES marks them retired).
   ...(
     [
-      ["hardware_store", "Hardware Store", 1, 400, 120],
-      ["farmers_market", "Farmers Market", 4, 700, 180],
-      ["fashion_store", "Fashion Store", 6, 1000, 240],
-      // added content (Req 25)
       ["bakery", "Bakery", 11, 1800, 300],
       ["electronics_store", "Electronics Store", 13, 3000, 420],
-      ["furniture_store", "Furniture Store", 15, 4000, 480],
     ] as const
   ).map(
     ([id, name, unlockLevel, coins, buildSeconds]): BuildingDef => ({
@@ -878,24 +911,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
       buildSeconds,
       unlockLevel,
       jobs: 4,
-    }),
-  ),
-  // ---- commercial catalogue (supply-data pack): shops with no existing
-  // BuildingDef. Cost/unlock level come from COMMERCIAL_BUILDINGS; regional
-  // shops are gated to their Satellite_City. Build time is not published —
-  // 120s is an unsourced placeholder.
-  ...COMMERCIAL_BUILDINGS.filter((cb) => !NEW_COMMERCIAL_SHOP_IDS.has(cb.id)).map(
-    (cb): BuildingDef => ({
-      id: cb.id,
-      name: cb.name,
-      category: "commercial",
-      width: 2,
-      height: 2,
-      cost: { coins: cb.priceSimoleons },
-      buildSeconds: 120,
-      unlockLevel: cb.unlockLevel,
-      ...(cb.regionId !== "capital" ? { unlockCondition: { type: "region_owned" as const, regionId: cb.regionId } } : {}),
-      jobs: 4,
+      retired: true,
     }),
   ),
   // ---- catalogue growth (Req 18): raw factories and crafting shops ----
@@ -940,7 +956,9 @@ export const BUILDINGS: readonly BuildingDef[] = [
     height: 2,
     cost: { coins: 1500 },
     buildSeconds: 300,
-    unlockLevel: 3,
+    // Community reference: unlocks at 8,000 population (not a city level).
+    unlockLevel: 1,
+    unlockPopulation: 8000,
     jobs: 6,
   },
   {
@@ -951,10 +969,14 @@ export const BUILDINGS: readonly BuildingDef[] = [
     height: 4,
     cost: { coins: 4000 },
     buildSeconds: 900,
-    unlockLevel: 5,
+    // Community reference: unlocks at 10,000 population (not a city level).
+    unlockLevel: 1,
+    unlockPopulation: 10000,
     jobs: 10,
   },
   // ---- cargo (Req 24.1) ----
+  // Retired (BuildIt parity): the generated multi-shipment cargo system is
+  // not part of the original game; sea cargo is the Port / Cargo_Ship_Dock.
   {
     id: "cargo_dock",
     name: "Cargo Dock",
@@ -965,6 +987,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 600,
     unlockLevel: 8,
     jobs: 6,
+    retired: true,
   },
   // ---- utilities ----
   {
@@ -2094,40 +2117,17 @@ export interface CommercialCraftDef {
   retired?: boolean
 }
 
-/**
- * Legacy recipe aliases kept for save/plan compatibility: these outputs are
- * still required by residential plan stages, quests and older saves, but the
- * supply-data pack has no sourced equivalent (the real items are `hammer`,
- * `sneakers`, `chairs`, `couch`, ...). Values remain unsourced approximations.
- */
-const LEGACY_SHOP_RECIPES: Record<string, readonly ItemRecipe[]> = {
-  hardware_store: [
-    { id: "craft_tools", inputs: { metal: 1, wood: 1 }, output: "tools", outputQty: 1, durationSeconds: 120, unlockLevel: 1 },
-  ],
-  fashion_store: [
-    { id: "craft_shoes", inputs: { plastic: 2, chemicals: 1 }, output: "shoes", outputQty: 1, durationSeconds: 300, unlockLevel: 8 },
-  ],
-  furniture_store: [
-    { id: "craft_chair", inputs: { wood: 2, tools: 1 }, output: "chair", outputQty: 1, durationSeconds: 300, unlockLevel: 15 },
-    { id: "craft_sofa", inputs: { wood: 3, plastic: 1, tools: 1 }, output: "sofa", outputQty: 1, durationSeconds: 600, unlockLevel: 16 },
-    {
-      id: "craft_furniture_set",
-      inputs: { chair: 2, sofa: 1 },
-      output: "furniture_set",
-      outputQty: 1,
-      outputs: { furniture_set: 1, chair: 1 },
-      durationSeconds: 1800,
-      unlockLevel: 17,
-    },
-  ],
-}
-
 export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
-  // ---- added content (Req 25) ----
+  // ---- retired fictional shops (BuildIt parity) ----
+  // `bakery` and `electronics_store` are not part of the original game's
+  // commercial catalogue; their recipes produced invented outputs (`bread`,
+  // `circuit`, `phone`). Kept for save compatibility only — retired defs
+  // cannot start new craft jobs.
   bakery: {
     buildingId: "bakery",
     name: "Bakery",
     slots: 3,
+    retired: true,
     recipes: [
       { id: "craft_bread", inputs: { flour_bag: 1, vegetables: 1 }, output: "bread", outputQty: 2, durationSeconds: 300, unlockLevel: 11 },
     ],
@@ -2136,6 +2136,7 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
     buildingId: "electronics_store",
     name: "Electronics Store",
     slots: 3,
+    retired: true,
     recipes: [
       { id: "craft_circuit", inputs: { metal: 1, plastic: 1 }, output: "circuit", outputQty: 1, durationSeconds: 300, unlockLevel: 13 },
       { id: "craft_phone", inputs: { circuit: 1, glass: 1, plastic: 1 }, output: "phone", outputQty: 1, durationSeconds: 900, unlockLevel: 14 },
@@ -2170,26 +2171,23 @@ export const ITEM_RECIPES: Record<string, CommercialCraftDef> = {
   // counts are not published; 3 is an unsourced placeholder.
   ...Object.fromEntries(
     COMMERCIAL_BUILDINGS.map((cb): [string, CommercialCraftDef | null] => {
-      const recipes = [
-        ...(LEGACY_SHOP_RECIPES[cb.id] ?? []),
-        ...COMMERCIAL_RECIPES.filter(
-          (r) =>
-            r.shopId === cb.id &&
-            r.durationSeconds !== null &&
-            r.unlockLevel !== null &&
-            r.provenance === "community_reference_unverified",
-        ).map((r) => ({
-          id: r.id,
-          inputs: r.inputs as Partial<Record<MaterialId | ItemId, number>>,
-          output: r.id as ItemId,
-          outputQty: 1,
-          durationSeconds: r.durationSeconds as number,
-          unlockLevel: Math.max(r.unlockLevel as number, cb.unlockLevel),
-          // Shop "star" = Building.level; base level 1 is unstarred, so a
-          // 1-star recipe needs level 2 (approximation pending captures).
-          ...(r.requiredShopStarLevel > 0 ? { requiredShopLevel: r.requiredShopStarLevel + 1 } : {}),
-        })),
-      ]
+      const recipes = COMMERCIAL_RECIPES.filter(
+        (r) =>
+          r.shopId === cb.id &&
+          r.durationSeconds !== null &&
+          r.unlockLevel !== null &&
+          r.provenance === "community_reference_unverified",
+      ).map((r) => ({
+        id: r.id,
+        inputs: r.inputs as Partial<Record<MaterialId | ItemId, number>>,
+        output: r.id as ItemId,
+        outputQty: 1,
+        durationSeconds: r.durationSeconds as number,
+        unlockLevel: Math.max(r.unlockLevel as number, cb.unlockLevel),
+        // Shop "star" = Building.level; base level 1 is unstarred, so a
+        // 1-star recipe needs level 2 (approximation pending captures).
+        ...(r.requiredShopStarLevel > 0 ? { requiredShopLevel: r.requiredShopStarLevel + 1 } : {}),
+      }))
       // Shops whose sourced rows are all blocked (unknown time/unlock,
       // anomalies, star gates) offer no runtime recipes yet — omit the def
       // entirely rather than registering an empty craft menu.
@@ -3152,33 +3150,20 @@ export const ACHIEVEMENT_ACTION_AMOUNTS: Record<AchievementMetric, number> = {
   citizen_deals: 1,
 }
 
-// ---- cargo shipments and citizen deals (Req 24) ----
+// ---- citizen deals (Req 24) ----
+// The generic multi-shipment Cargo system was removed for BuildIt parity:
+// sea cargo is handled by the Port / Cargo_Ship_Dock (lib/game/port.ts,
+// lib/server/port.ts), not by generated shipment panels.
 
-export const CARGO_DOCK_ID = "cargo_dock"
-
-export const SHIPMENTS = {
-  /** Active Cargo_Shipments kept while a Cargo dock is built: 1 to maxActive (Req 24.1). */
-  minActive: 1,
-  maxActive: 6,
-  /** Player level per extra shipment slot. */
-  levelsPerSlot: 4,
-  /** Generation time slot length. */
-  slotMs: 30 * 60_000,
-  /** Lifetime of a shipment from creation (Server_Time expiry). */
-  expiryMs: 4 * HOUR_MS,
-  /** Delay before a fulfilled or expired shipment is replaced (Req 24.2, 24.5). */
-  replacementMs: 10 * 60_000,
-  minItems: 1,
-  maxItems: 5,
-  /** Per-item quantity is 1 to `baseMaxQty + floor(level / levelsPerQty)`, at most `maxQtyCap`. */
-  baseMaxQty: 2,
-  levelsPerQty: 3,
-  maxQtyCap: 20,
-  /** Simoleon reward as a multiple of the items' reference trade value. */
-  rewardMultiplier: 1.4,
-  /** Chance of an extra City_Cash reward and its range. */
-  cityCashChance: 0.25,
-  cityCashRange: [1, 3] as readonly [number, number],
+// ---- commercial production slots (community reference, unverified) ----
+// Shops start with 3 production slots and can be expanded toward 11. The
+// real game charges different SimCash prices per slot and per shop class
+// (Building Supplies/Hardware, ordinary commercial, Vu's Random Generator);
+// those prices are not yet captured, so a flat unsourced placeholder is used.
+export const CRAFT_SLOTS = {
+  baseSlots: 3,
+  maxSlots: 11,
+  simCashPerSlot: 10,
 } as const
 
 export const CITIZEN_DEALS = {
@@ -3280,8 +3265,15 @@ export const OBJECTIVE_TEMPLATES: readonly ObjectiveTemplate[] = [
 // ---- trade ----
 
 export const TRADE = {
-  /** Trade_Listing slots per Trade_Depot (1..10). */
-  depotSlots: 4,
+  /** Trade_Listing slots per Trade_Depot before purchased expansions (community reference). */
+  depotSlots: 6,
+  /** Maximum listing slots per Trade_Depot after expansions. */
+  maxDepotSlots: 32,
+  /** SimCash price per additional listing slot. */
+  additionalSlotSimCash: 10,
+  /** Advertisement duration per listing in hours (community reference: 12). */
+  advertisementHours: 12,
+  /** Legacy listing window kept only to settle listings written before the advertisement model. */
   listingDurationHours: 24,
   /** Fraction of listing price band relative to reference (reuses MARKET.priceBandFraction). */
   priceBandFraction: MARKET.priceBandFraction,
@@ -3289,8 +3281,8 @@ export const TRADE = {
   baseSalesPerHour: 4,
   /** Global_Trade_HQ */
   hq: {
-    offerCount: 6,
-    refreshIntervalMinutes: 60,
+    offerCount: 20,
+    refreshIntervalMinutes: 0.5,
     unlockLevel: 5,
   },
   depotUnlockLevel: 3,

@@ -131,6 +131,8 @@ export interface MarketOrderView {
 
 export interface RegionListingView {
   id: string
+  /** Seller's City id (Global_Trade_HQ seller-city navigation). */
+  cityId?: string
   itemId: string
   quantity: number
   unitPrice: number

@@ -938,6 +938,22 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "building_supplies_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "building_supplies_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "building_supplies_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "building_supplies_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "hardware_store.cost": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -970,54 +986,6 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "fashion_store.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fashion_store.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fashion_store.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fashion_store.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "bakery.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "bakery.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "bakery.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "bakery.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "electronics_store.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "electronics_store.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "electronics_store.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "electronics_store.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
     "furniture_store.cost": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -1031,22 +999,6 @@
       "confidence": "unverified"
     },
     "furniture_store.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "building_supplies_store.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "building_supplies_store.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "building_supplies_store.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "building_supplies_store.unlockLevel": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -1079,6 +1031,22 @@
       "confidence": "unverified"
     },
     "donut_shop.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fashion_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fashion_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fashion_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "fashion_store.unlockLevel": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -1283,6 +1251,118 @@
       "confidence": "verified",
       "observedAt": "2026-11-29",
       "sourceUrl": "https://wikiwiki.jp/simcitybuild/"
+    },
+    "green_valley_export_hq.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_valley_export_hq.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_valley_export_hq.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "green_valley_export_hq.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cactus_canyon_export_hq.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cactus_canyon_export_hq.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cactus_canyon_export_hq.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "cactus_canyon_export_hq.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "limestone_cliffs_export_hq.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "limestone_cliffs_export_hq.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "limestone_cliffs_export_hq.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "limestone_cliffs_export_hq.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "frosty_fjords_export_hq.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "frosty_fjords_export_hq.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "frosty_fjords_export_hq.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "frosty_fjords_export_hq.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sunny_isles_export_hq.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sunny_isles_export_hq.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sunny_isles_export_hq.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "sunny_isles_export_hq.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bakery.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bakery.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bakery.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "bakery.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "electronics_store.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "electronics_store.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "electronics_store.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "electronics_store.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     },
     "clay_factory.cost": {
       "sourceType": "approximation",
@@ -4286,7 +4366,8 @@
       "needs": {
         "water": 1
       },
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "forestry_camp",
@@ -4304,7 +4385,8 @@
         "perHour": 10,
         "bufferSize": 20
       },
-      "jobs": 5
+      "jobs": 5,
+      "retired": true
     },
     {
       "id": "quarry",
@@ -4326,7 +4408,8 @@
       "needs": {
         "power": 1
       },
-      "jobs": 5
+      "jobs": 5,
+      "retired": true
     },
     {
       "id": "iron_mine",
@@ -4348,7 +4431,8 @@
       "needs": {
         "power": 1
       },
-      "jobs": 6
+      "jobs": 6,
+      "retired": true
     },
     {
       "id": "metal_factory",
@@ -4608,7 +4692,8 @@
         "jobSlots": 2
       },
       "autoRun": false,
-      "jobs": 6
+      "jobs": 6,
+      "retired": true
     },
     {
       "id": "brickworks",
@@ -4633,7 +4718,8 @@
         "jobSlots": 2
       },
       "autoRun": false,
-      "jobs": 8
+      "jobs": 8,
+      "retired": true
     },
     {
       "id": "factory",
@@ -4660,7 +4746,8 @@
         "jobSlots": 2
       },
       "autoRun": false,
-      "jobs": 10
+      "jobs": 10,
+      "retired": true
     },
     {
       "id": "general_store",
@@ -4798,84 +4885,6 @@
       }
     },
     {
-      "id": "hardware_store",
-      "name": "Hardware Store",
-      "category": "commercial",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 400
-      },
-      "buildSeconds": 120,
-      "unlockLevel": 1,
-      "jobs": 4
-    },
-    {
-      "id": "farmers_market",
-      "name": "Farmers Market",
-      "category": "commercial",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 700
-      },
-      "buildSeconds": 180,
-      "unlockLevel": 4,
-      "jobs": 4
-    },
-    {
-      "id": "fashion_store",
-      "name": "Fashion Store",
-      "category": "commercial",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 1000
-      },
-      "buildSeconds": 240,
-      "unlockLevel": 6,
-      "jobs": 4
-    },
-    {
-      "id": "bakery",
-      "name": "Bakery",
-      "category": "commercial",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 1800
-      },
-      "buildSeconds": 300,
-      "unlockLevel": 11,
-      "jobs": 4
-    },
-    {
-      "id": "electronics_store",
-      "name": "Electronics Store",
-      "category": "commercial",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 3000
-      },
-      "buildSeconds": 420,
-      "unlockLevel": 13,
-      "jobs": 4
-    },
-    {
-      "id": "furniture_store",
-      "name": "Furniture Store",
-      "category": "commercial",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 4000
-      },
-      "buildSeconds": 480,
-      "unlockLevel": 15,
-      "jobs": 4
-    },
-    {
       "id": "building_supplies_store",
       "name": "Building Supplies Store",
       "category": "commercial",
@@ -4886,6 +4895,45 @@
       },
       "buildSeconds": 120,
       "unlockLevel": 1,
+      "jobs": 4
+    },
+    {
+      "id": "hardware_store",
+      "name": "Hardware Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 2500
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 4,
+      "jobs": 4
+    },
+    {
+      "id": "farmers_market",
+      "name": "Farmers Market",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 8,
+      "jobs": 4
+    },
+    {
+      "id": "furniture_store",
+      "name": "Furniture Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 8000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 10,
       "jobs": 4
     },
     {
@@ -4912,6 +4960,19 @@
       },
       "buildSeconds": 120,
       "unlockLevel": 18,
+      "jobs": 4
+    },
+    {
+      "id": "fashion_store",
+      "name": "Fashion Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 22000
+      },
+      "buildSeconds": 120,
+      "unlockLevel": 19,
       "jobs": 4
     },
     {
@@ -5089,6 +5150,119 @@
         "regionId": "frosty_fjords"
       },
       "jobs": 4
+    },
+    {
+      "id": "green_valley_export_hq",
+      "name": "Green Valley Export HQ",
+      "category": "commercial",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "green_valley"
+      },
+      "jobs": 2
+    },
+    {
+      "id": "cactus_canyon_export_hq",
+      "name": "Cactus Canyon Export HQ",
+      "category": "commercial",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "cactus_canyon"
+      },
+      "jobs": 2
+    },
+    {
+      "id": "limestone_cliffs_export_hq",
+      "name": "Limestone Cliffs Export HQ",
+      "category": "commercial",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "limestone_cliffs"
+      },
+      "jobs": 2
+    },
+    {
+      "id": "frosty_fjords_export_hq",
+      "name": "Frosty Fjords Export HQ",
+      "category": "commercial",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "frosty_fjords"
+      },
+      "jobs": 2
+    },
+    {
+      "id": "sunny_isles_export_hq",
+      "name": "Sunny Isles Export HQ",
+      "category": "commercial",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 5000
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "region_owned",
+        "regionId": "sunny_isles"
+      },
+      "jobs": 2
+    },
+    {
+      "id": "bakery",
+      "name": "Bakery",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 1800
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 11,
+      "jobs": 4,
+      "retired": true
+    },
+    {
+      "id": "electronics_store",
+      "name": "Electronics Store",
+      "category": "commercial",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3000
+      },
+      "buildSeconds": 420,
+      "unlockLevel": 13,
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "clay_factory",
@@ -5269,7 +5443,8 @@
       },
       "buildSeconds": 240,
       "unlockLevel": 8,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "glassworks",
@@ -5282,7 +5457,8 @@
       },
       "buildSeconds": 270,
       "unlockLevel": 9,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "textile_shop",
@@ -5295,7 +5471,8 @@
       },
       "buildSeconds": 300,
       "unlockLevel": 10,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "wire_shop",
@@ -5308,7 +5485,8 @@
       },
       "buildSeconds": 300,
       "unlockLevel": 11,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "tire_shop",
@@ -5321,7 +5499,8 @@
       },
       "buildSeconds": 330,
       "unlockLevel": 12,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "tailor",
@@ -5334,7 +5513,8 @@
       },
       "buildSeconds": 360,
       "unlockLevel": 13,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "pasta_house",
@@ -5347,7 +5527,8 @@
       },
       "buildSeconds": 360,
       "unlockLevel": 14,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "garden_center",
@@ -5360,7 +5541,8 @@
       },
       "buildSeconds": 390,
       "unlockLevel": 15,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "candy_shop",
@@ -5373,7 +5555,8 @@
       },
       "buildSeconds": 390,
       "unlockLevel": 16,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "soap_shop",
@@ -5386,7 +5569,8 @@
       },
       "buildSeconds": 420,
       "unlockLevel": 17,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "deli",
@@ -5399,7 +5583,8 @@
       },
       "buildSeconds": 420,
       "unlockLevel": 18,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "sports_store",
@@ -5412,7 +5597,8 @@
       },
       "buildSeconds": 450,
       "unlockLevel": 19,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "appliance_store",
@@ -5425,7 +5611,8 @@
       },
       "buildSeconds": 480,
       "unlockLevel": 21,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "lighting_store",
@@ -5438,7 +5625,8 @@
       },
       "buildSeconds": 510,
       "unlockLevel": 22,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "pharmacy",
@@ -5451,7 +5639,8 @@
       },
       "buildSeconds": 540,
       "unlockLevel": 23,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "bookshop",
@@ -5464,7 +5653,8 @@
       },
       "buildSeconds": 540,
       "unlockLevel": 24,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "paint_shop",
@@ -5477,7 +5667,8 @@
       },
       "buildSeconds": 570,
       "unlockLevel": 26,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "toy_store",
@@ -5490,7 +5681,8 @@
       },
       "buildSeconds": 600,
       "unlockLevel": 27,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "jewelry_store",
@@ -5503,7 +5695,8 @@
       },
       "buildSeconds": 630,
       "unlockLevel": 28,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "tool_depot",
@@ -5516,7 +5709,8 @@
       },
       "buildSeconds": 660,
       "unlockLevel": 30,
-      "jobs": 4
+      "jobs": 4,
+      "retired": true
     },
     {
       "id": "trade_depot",
@@ -5528,7 +5722,8 @@
         "coins": 1500
       },
       "buildSeconds": 300,
-      "unlockLevel": 3,
+      "unlockLevel": 1,
+      "unlockPopulation": 8000,
       "jobs": 6
     },
     {
@@ -5541,7 +5736,8 @@
         "coins": 4000
       },
       "buildSeconds": 900,
-      "unlockLevel": 5,
+      "unlockLevel": 1,
+      "unlockPopulation": 10000,
       "jobs": 10
     },
     {
@@ -5555,7 +5751,8 @@
       },
       "buildSeconds": 600,
       "unlockLevel": 8,
-      "jobs": 6
+      "jobs": 6,
+      "retired": true
     },
     {
       "id": "wind_turbine",

@@ -14,7 +14,7 @@ import type { Coverage } from "@/lib/game/coverage"
 import type { Building, CityState, Complaint } from "@/lib/game/types"
 import { OmegaServicesLayer } from "./city-scene-omega"
 import type { Vehicle } from "@/lib/game/vehicles"
-import { AbandonedMarker, LockedPlots, OpinionBubbles, QualityGovernor, RoadPreviewOverlay, ServiceCoverageOverlay, CongestionHeatOverlay, VuDisasterEffects, useReducedMotion, type RoadPreview } from "./city-scene-overlays"
+import { AbandonedMarker, DealBubbles, LockedPlots, OpinionBubbles, QualityGovernor, RoadPreviewOverlay, ServiceCoverageOverlay, CongestionHeatOverlay, VuDisasterEffects, useReducedMotion, type RoadPreview } from "./city-scene-overlays"
 import { constructionVisual, effectsEnabled, variantForBuilding } from "@/lib/game/visuals"
 import type { BuildingDef } from "@/lib/game/config"
 import { RoadVisual, StreetcarLayer, StreetcarPieceVisual } from "./city-scene-transit"
@@ -92,6 +92,10 @@ interface Props {
   roadPreview?: RoadPreview | null
   onPlotSelect?: (plotId: string) => void
   onBubbleTap?: (buildingId: string, complaint: Complaint) => void
+  /** Pending Citizen_Deal ids anchored to each building (deal bubbles). */
+  dealBubbles?: ReadonlyMap<string, readonly string[]>
+  /** Tap on a deal bubble — opens the deals UI. */
+  onDealTap?: (dealId: string) => void
   onTileClick: (tile: SceneTile) => void
   onTileHover: (tile: SceneTile | null) => void
   onTilePaint?: (tile: SceneTile) => void
@@ -370,6 +374,8 @@ const BuildingMesh = memo(function BuildingMesh({
   now,
   reducedMotion,
   onBubbleTap,
+  dealIds,
+  onDealTap,
   dirMask,
 }: {
   building: Building
@@ -381,6 +387,8 @@ const BuildingMesh = memo(function BuildingMesh({
   now: number
   reducedMotion: boolean
   onBubbleTap?: (buildingId: string, complaint: Complaint) => void
+  dealIds?: readonly string[]
+  onDealTap?: (dealId: string) => void
 }) {
   const completedAt = useRef<number | null>(null)
   const wasUnder = useRef(building.status === "under_construction")
@@ -484,6 +492,7 @@ const BuildingMesh = memo(function BuildingMesh({
       </group>
       {building.abandoned && <AbandonedMarker w={w} h={h} height={bodyHeight} />}
       {def.category === "housing" && <OpinionBubbles zone={building} height={bodyHeight + 0.9} onTap={onBubbleTap} />}
+      {dealIds && dealIds.length > 0 && <DealBubbles dealIds={dealIds} height={bodyHeight + 1.5} onTap={onDealTap} />}
       {selected && (
         <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
           <ringGeometry args={[Math.max(w, h) * 0.55, Math.max(w, h) * 0.65, 28]} />
@@ -641,6 +650,8 @@ export default function CityScene3D({
   roadPreview = null,
   onPlotSelect,
   onBubbleTap,
+  dealBubbles,
+  onDealTap,
   onTileClick,
   onTileHover,
   onTilePaint,
@@ -816,7 +827,7 @@ export default function CityScene3D({
         </mesh>
       ))}
       {buildings.map((building) => (
-        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} dirMask={dirMasks.get(building.id) ?? 0} coverage={coverage} overlay={overlay} now={now} reducedMotion={reducedMotion} onBubbleTap={onBubbleTap} />
+        <BuildingMesh key={building.id} building={building} selected={building.id === selectedId} dirMask={dirMasks.get(building.id) ?? 0} coverage={coverage} overlay={overlay} now={now} reducedMotion={reducedMotion} onBubbleTap={onBubbleTap} dealIds={dealBubbles?.get(building.id)} onDealTap={onDealTap} />
       ))}
       <NightBloom buildings={buildings} timeOfDay={timeOfDay} now={now} reducedMotion={reducedMotion} />
       <StreetcarLayer buildings={buildings} reducedMotion={reducedMotion} />

@@ -15,7 +15,8 @@ import * as engine from "../game/engine"
 import * as trade from "../game/trade"
 import { claimAchievementTier } from "../game/achievements"
 import { claimEventReward } from "../game/events"
-import { completeCitizenDeal, declineCitizenDeal, fulfillCargoShipment, refreshCargoAndDeals } from "../game/shipments"
+import { completeCitizenDeal, declineCitizenDeal, refreshCargoAndDeals } from "../game/shipments"
+import { exportRegionalGood } from "../game/regions"
 import { upgradeHotSpot } from "../game/hotspots"
 import { buyTrain, purchaseTrainCar, setTrainConfig } from "../game/trains"
 import { dispatchTrain } from "../game/railDispatch"
@@ -138,6 +139,7 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("cancelFactoryJob", z.strictObject({ buildingId: entityId, jobId: entityId })),
   action("startCraftJob", buildingRecipe.extend({ recipeId: itemRecipeId })),
   action("collectCraftJob", z.strictObject({ buildingId: entityId, jobId: entityId })),
+  action("purchaseCraftSlot", building),
   action("cancelCraftJob", z.strictObject({ buildingId: entityId, jobId: entityId })),
   action("deliverMaterial", z.strictObject({ buildingId: entityId, material: storableId, qty: quantity })),
   action("requestResidentialUpgrade", building),
@@ -160,9 +162,9 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("claimAchievementTier", z.strictObject({ achievementId: entityId, tierIndex: z.number().int().min(0).max(50) })),
   action("claimEventReward", none),
   action("refreshCargoAndDeals", none),
-  action("fulfillCargoShipment", z.strictObject({ shipmentId: entityId })),
   action("completeCitizenDeal", z.strictObject({ dealId: entityId })),
   action("declineCitizenDeal", z.strictObject({ dealId: entityId })),
+  action("exportRegionalGood", z.strictObject({ buildingId: entityId, qty: z.number().int().min(1).max(1000).optional() })),
   action("repairBuilding", building),
   action("setDisastersEnabled", z.strictObject({ enabled: z.boolean() })),
   action(
@@ -177,6 +179,7 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("collectListingProceeds", z.strictObject({ listingId: entityId })),
   action("cancelListing", z.strictObject({ listingId: entityId })),
   action("collectReturnQueue", z.strictObject({ itemId: storableId })),
+  action("purchaseDepotSlot", building),
   action("buyGlobalOffer", z.strictObject({ offerId: entityId })),
   action("buyMunicipalSpecial", z.strictObject({ itemId: z.enum(trade.MUNICIPAL_SPECIAL_IDS as [string, ...string[]]), qty: quantity })),
   action("buyTrain", z.strictObject({ lineId: entityId })),
@@ -288,6 +291,10 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
       const p = req.payload
       return (c, now, k) => engine.collectCraftJob(c, p.buildingId, p.jobId, now, k)
     }
+    case "purchaseCraftSlot": {
+      const p = req.payload
+      return (c, now, k) => engine.purchaseCraftSlot(c, p.buildingId, now, k)
+    }
     case "cancelCraftJob": {
       const p = req.payload
       return (c, now, k) => engine.cancelCraftJob(c, p.buildingId, p.jobId, now, k)
@@ -324,9 +331,9 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
       return (c, now, k) => claimEventReward(c, now, k)
     case "refreshCargoAndDeals":
       return (c, now, k) => refreshCargoAndDeals(c, now, k)
-    case "fulfillCargoShipment": {
+    case "exportRegionalGood": {
       const p = req.payload
-      return (c, now, k) => fulfillCargoShipment(c, p.shipmentId, now, k)
+      return (c, _now, k) => exportRegionalGood(c, p.buildingId, p.qty ?? 1, k)
     }
     case "completeCitizenDeal": {
       const p = req.payload
@@ -359,6 +366,10 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
     case "collectReturnQueue": {
       const p = req.payload
       return (c, now, k) => trade.collectReturnQueue(c, p.itemId as never, now, k)
+    }
+    case "purchaseDepotSlot": {
+      const p = req.payload
+      return (c, now, k) => trade.purchaseDepotSlot(c, p.buildingId, now, k)
     }
     case "buyGlobalOffer": {
       const p = req.payload

@@ -159,6 +159,73 @@ export const OpinionBubbles = memo(function OpinionBubbles({
 
 // ---------------------------------------------------------------------------
 // abandoned zone state (Req 9.5)
+// ---------------------------------------------------------------------------
+// Citizen_Deal bubbles (BuildIt parity): pending offers float over the
+// commercial buildings they are anchored to. Tapping opens the deals panel.
+
+let dealBubbleTex: CanvasTexture | null = null
+function dealBubbleTexture(): CanvasTexture {
+  if (dealBubbleTex) return dealBubbleTex
+  const size = 96
+  const canvas = document.createElement("canvas")
+  canvas.width = canvas.height = size
+  const ctx = canvas.getContext("2d")!
+  ctx.beginPath()
+  ctx.arc(size / 2, size / 2 - 4, size / 2 - 6, 0, Math.PI * 2)
+  ctx.moveTo(size / 2 - 8, size - 12)
+  ctx.lineTo(size / 2, size - 2)
+  ctx.lineTo(size / 2 + 8, size - 12)
+  ctx.fillStyle = "#fff6d8"
+  ctx.fill()
+  ctx.lineWidth = 4
+  ctx.strokeStyle = "#d9a521"
+  ctx.stroke()
+  ctx.font = "44px serif"
+  ctx.textAlign = "center"
+  ctx.textBaseline = "middle"
+  ctx.fillText("💬", size / 2, size / 2 - 4)
+  const tex = new CanvasTexture(canvas)
+  tex.colorSpace = SRGBColorSpace
+  dealBubbleTex = tex
+  return tex
+}
+
+/** Floating deal bubbles anchored to one building; each bubble is one pending Citizen_Deal. */
+export const DealBubbles = memo(function DealBubbles({
+  dealIds,
+  height,
+  onTap,
+}: {
+  dealIds: readonly string[]
+  height: number
+  onTap?: (dealId: string) => void
+}) {
+  if (dealIds.length === 0) return null
+  const spacing = 0.62
+  return (
+    <group position={[0, height, 0]}>
+      {dealIds.map((id, i) => (
+        <sprite
+          key={id}
+          position={[(i - (dealIds.length - 1) / 2) * spacing, 0, 0]}
+          scale={[0.58, 0.58, 1]}
+          raycast={onTap ? undefined : () => null}
+          onClick={
+            onTap
+              ? (e: ThreeEvent<MouseEvent>) => {
+                  e.stopPropagation()
+                  onTap(id)
+                }
+              : undefined
+          }
+        >
+          <spriteMaterial map={dealBubbleTexture()} transparent depthWrite={false} />
+        </sprite>
+      ))}
+    </group>
+  )
+})
+
 export function AbandonedMarker({ w, h, height }: { w: number; h: number; height: number }) {
   return (
     <group>

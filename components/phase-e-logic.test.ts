@@ -8,31 +8,7 @@ import {
   parseTransferItems,
   seasonProgressFraction,
   seasonTierState,
-  shipmentRows,
 } from "./phase-e-logic"
-
-const inv = (o: Record<string, number>) => o as never
-
-describe("shipmentRows", () => {
-  const ship = (id: string, index: number, items: Record<string, number>, expiresAt: number, fulfilledAt?: number) =>
-    ({ id, index, items, reward: { simoleons: 10, xp: 2 }, createdAt: 0, expiresAt, replaceAt: expiresAt, fulfilledAt }) as never
-  it("marks fulfillable, expired and fulfilled rows", () => {
-    const rows = shipmentRows(
-      { inventory: inv({ wood: 5 }), cargoShipments: [ship("a", 0, { wood: 5 }, 10_000), ship("b", 1, { wood: 6 }, 10_000), ship("c", 2, { wood: 1 }, 500), ship("d", 3, { wood: 1 }, 10_000, 1)] },
-      1000,
-    )
-    expect(rows.map((r) => [r.id, r.status, r.canFulfill])).toEqual([
-      ["a", "open", true],
-      ["b", "open", false],
-      ["c", "expired", false],
-      ["d", "fulfilled", false],
-    ])
-    expect(rows[0].rewardText).toBe("10 Simoleons, 2 XP")
-  })
-  it("handles a city without shipments", () => {
-    expect(shipmentRows({ inventory: inv({}) }, 0)).toEqual([])
-  })
-})
 
 describe("damagedBuildings", () => {
   it("lists only damaged buildings with affordability", () => {

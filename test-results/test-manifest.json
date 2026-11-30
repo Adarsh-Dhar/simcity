@@ -181,6 +181,7 @@
     "lib/game/architect.test.ts",
     "lib/game/building-sources.test.ts",
     "lib/game/city-fixture.test.ts",
+    "lib/game/cityTax.test.ts",
     "lib/game/cityWars.test.ts",
     "lib/game/clubs.test.ts",
     "lib/game/competitions.test.ts",
@@ -355,7 +356,7 @@
     "scripts/test-manifest.test.ts",
     "scripts/validate-buildit-data.test.ts"
   ],
-  "total": 354,
-  "pureCount": 303,
+  "total": 355,
+  "pureCount": 304,
   "dbCount": 51
 }

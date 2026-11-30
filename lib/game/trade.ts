@@ -92,6 +92,46 @@ export function netOfFee(sale: number): number {
   return Math.floor(sale * (1 - MARKET.sellFeeFraction))
 }
 
+/**
+ * Listing slots one Trade Depot offers: the base count plus any SimCash
+ * expansions purchased for that depot, capped at TRADE.maxDepotSlots.
+ */
+export function depotSlotLimit(city: CityState, buildingId: string): number {
+  const extra = city.depotSlotPurchases?.[buildingId] ?? 0
+  return Math.min(TRADE.maxDepotSlots, TRADE.depotSlots + Math.max(0, extra))
+}
+
+/** Total listing slots across all active Trade Depots in the city. */
+export function totalDepotSlots(city: CityState): number {
+  return city.buildings
+    .filter((b) => b.type === TRADE_DEPOT_ID && b.status === "active")
+    .reduce((n, b) => n + depotSlotLimit(city, b.id), 0)
+}
+
+/**
+ * Buys one additional listing slot for a Trade Depot (10 SimCash each,
+ * community reference; unverified pending in-game captures).
+ */
+export function purchaseDepotSlot(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  const depot = city.buildings.find((b) => b.id === buildingId)
+  if (!depot) return fail("not_found", "Trade Depot not found.")
+  if (depot.type !== TRADE_DEPOT_ID) return fail("invalid_state", "Slots can only be expanded on a Trade Depot.")
+  if (depot.status !== "active") return fail("under_construction", "The Trade Depot is still under construction.")
+  if (depotSlotLimit(city, buildingId) >= TRADE.maxDepotSlots) {
+    return fail("limit_reached", `A Trade Depot holds at most ${TRADE.maxDepotSlots} listings.`)
+  }
+  const spent = spendCurrency(city, "cityCash", TRADE.additionalSlotSimCash, "market_trade", `Expanded ${depot.type} listing slots`, now, idempotencyKey)
+  if (!spent.ok) return { ok: false, error: spent.error }
+  const extra = (spent.state.depotSlotPurchases?.[buildingId] ?? 0) + 1
+  const state: CityState = {
+    ...spent.state,
+    depotSlotPurchases: { ...(spent.state.depotSlotPurchases ?? {}), [buildingId]: extra },
+  }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
+}
+
 function isActive(l: TradeListing): boolean {
   return l.qty > 0
 }
@@ -115,10 +155,9 @@ export function createListing(
   if (depot.type !== TRADE_DEPOT_ID) return fail("invalid_state", "Listings can only be created in a Trade Depot.")
   if (depot.status !== "active") return fail("under_construction", "The Trade Depot is still under construction.")
   if (!isStorableId(itemId)) return fail("not_found", "Unknown item.")
-  if (!isPriceInBand(itemId, price)) return fail("invalid_state", "That price is outside the allowed price band.")
-  // Sourced Trade Depot ceiling (supply-data pack): the ONLY authoritative
-  // seller-side maximum. A null ceiling (missing/conflicted/anomalous source)
-  // blocks the listing — it is never treated as unlimited.
+  // The seller chooses any positive whole price; the only authoritative cap
+  // is the sourced Trade Depot maximum per unit (null blocks the listing).
+  if (!Number.isInteger(price) || price < 1) return fail("invalid_state", "Choose a whole price of at least 1 Simoleon per unit.")
   const depotMax = tradeDepotMaxPrice(itemId)
   if (depotMax === null) {
     return fail("invalid_state", "No verified maximum price exists for this item, so it cannot be listed.")
@@ -131,16 +170,18 @@ export function createListing(
     return fail("insufficient_input", "Choose a whole quantity between 1 and the amount you hold.")
   }
   const used = city.tradeListings.filter((l) => l.buildingId === buildingId && isActive(l)).length
-  if (used >= TRADE.depotSlots) return fail("slots_full", "Every listing slot is in use.")
+  if (used >= depotSlotLimit(city, buildingId)) return fail("slots_full", "Every listing slot is in use.")
   if (marketplaceEnabled) return fail("invalid_state", "Listings are created on the Marketplace.")
 
+  const advertisedUntil = now + TRADE.advertisementHours * HOUR_MS
   const listing: TradeListing = {
     id: listingId(now),
     buildingId,
     itemId,
     qty,
     price,
-    expiresAt: now + TRADE.listingDurationHours * HOUR_MS,
+    expiresAt: advertisedUntil,
+    advertisedUntil,
     proceeds: 0,
   }
   const state: CityState = {
@@ -257,6 +298,10 @@ export function refreshGlobalOffers(city: CityState, now: number): CityState {
 export function buyGlobalOffer(city: CityState, offerId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate) return duplicate
+  // On the Game_Server the Marketplace is enabled and Global_Trade_HQ shows
+  // real Player Sell_Listings (lib/server/market.ts listRegionListings); the
+  // simulated offer list is an offline-only fallback and is never sold here.
+  if (marketplaceEnabled) return fail("invalid_state", "Global Trade HQ listings are handled by the Marketplace.")
   const offer = city.globalOffers.find((o) => o.id === offerId)
   if (!offer || offer.sold || offer.expired) return fail("already_settled", "That offer is no longer available.")
   if (city.simoleons < offer.price) return fail("unaffordable", "Not enough Simoleons.")
@@ -307,7 +352,10 @@ export function settleTrade(city: CityState, from: number, to: number): CityStat
         replaced.set(l.id, l)
         continue
       }
-      const start = Math.max(from, l.expiresAt - TRADE.listingDurationHours * HOUR_MS)
+      // Listings written before the advertisement model used the legacy
+      // listing window; new listings advertise for TRADE.advertisementHours.
+      const windowHours = l.advertisedUntil !== undefined ? TRADE.advertisementHours : TRADE.listingDurationHours
+      const start = Math.max(from, l.expiresAt - windowHours * HOUR_MS)
       const end = Math.min(to, l.expiresAt)
       let next = l
       if (end > start) {

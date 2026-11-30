@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { ITEM_IDS, MATERIAL_IDS, TRADE } from "@/lib/game/config"
-import { priceBand, referencePrice } from "@/lib/game/trade"
+import { depotSlotLimit, priceBand, referencePrice } from "@/lib/game/trade"
 import type { CityState, StorableId, TradeListing } from "@/lib/game/types"
 import { api, type ApiClient, type MarketOrderView } from "@/lib/client/api"
 import PriceStats from "./price-stats"
@@ -19,6 +19,8 @@ export interface TradeDepotPanelProps {
   /** Cancels a Trade_Listing that has not been moved to the Marketplace yet. */
   onCancel: (listingId: string) => void
   onCollectReturn?: (itemId: StorableId) => void
+  /** Buys one additional listing slot for this depot (SimCash). */
+  onPurchaseSlot?: () => void
   client?: Pick<ApiClient, "placeOrder" | "cancelOrder" | "listOrders" | "getMarketStats">
 }
 
@@ -29,7 +31,7 @@ function remaining(ms: number): string {
   return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`
 }
 
-export default function TradeDepotPanel({ city, buildingId, now, onCity, onCollect, onCancel, onCollectReturn, client = api }: TradeDepotPanelProps) {
+export default function TradeDepotPanel({ city, buildingId, now, onCity, onCollect, onCancel, onCollectReturn, onPurchaseSlot, client = api }: TradeDepotPanelProps) {
   const [side, setSide] = useState<"sell" | "buy">("sell")
   const [itemId, setItemId] = useState<StorableId>(STORABLE[0])
   const [qty, setQty] = useState(1)
@@ -47,6 +49,8 @@ export default function TradeDepotPanel({ city, buildingId, now, onCity, onColle
   }, [refresh])
 
   const band = priceBand(itemId)
+  const slotLimit = depotSlotLimit(city, buildingId)
+  const depotListings = city.tradeListings.filter((l: TradeListing) => l.buildingId === buildingId && l.qty > 0)
   const legacy = city.tradeListings.filter((l: TradeListing) => l.buildingId === buildingId || l.proceeds > 0)
   const queued = Object.entries(city.tradeReturnQueue).filter(([, q]) => q > 0) as [StorableId, number][]
 
@@ -83,7 +87,14 @@ export default function TradeDepotPanel({ city, buildingId, now, onCity, onColle
   return (
     <section className="mn-card mn-panel" aria-label="Trade Depot">
       <h3 className="mn-card-title">Trade Depot</h3>
-      <p className="mn-muted" data-testid="depot-slots">Open orders: {orders.length} / {TRADE.depotSlots}</p>
+      <p className="mn-muted" data-testid="depot-slots">
+        Depot listings: {depotListings.length} / {slotLimit} · Open orders: {orders.length}
+        {onPurchaseSlot && slotLimit < TRADE.maxDepotSlots ? (
+          <button className="mn-panel-btn" data-testid="buy-depot-slot" onClick={onPurchaseSlot}>
+            Buy slot ({TRADE.additionalSlotSimCash} SimCash)
+          </button>
+        ) : null}
+      </p>
       <div className="mn-panel-form">
         <select className="mn-panel-input" aria-label="Order type" value={side} onChange={(e) => setSide(e.target.value as "sell" | "buy")}>
           <option value="sell">Sell</option>

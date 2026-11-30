@@ -4,8 +4,7 @@ import { CURRENCY, HOUR_MS, MARKET, TRADE } from "../game/config"
 import { settle, storageFree } from "../game/engine"
 import { matchOrder, type OrderBook } from "../game/matching"
 import type { CityState, MarketOrder, MarketOrderSide, StorableId, TradeExecution } from "../game/types"
-import { isStorableId, TRADE_DEPOT_ID } from "../game/trade"
-import { tradeDepotMaxPrice } from "../game/supply.catalogue"
+import { isStorableId, totalDepotSlots, TRADE_DEPOT_ID } from "../game/trade"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity, updateCity, type StoredCity } from "./cities"
@@ -359,13 +358,9 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       return fail(ERROR_CODES.invalidRequest, { quantity: "out_of_range" })
     }
     if (!Number.isFinite(unitPrice) || unitPrice <= 0) return fail(ERROR_CODES.invalidRequest, { unitPrice: "must_be_positive" })
-    // Seller orders are capped by the sourced Trade Depot maximum per unit;
-    // a null ceiling (missing/conflicted source) blocks the listing. Buyer
-    // limit prices are not constrained by an invented band.
-    if (side === "sell") {
-      const depotMax = tradeDepotMaxPrice(itemId)
-      if (depotMax === null || unitPrice > depotMax) return fail(ERROR_CODES.priceOutOfBand, { unitPrice: "out_of_band" })
-    }
+    // Order-book prices are player-chosen; the sourced Trade Depot maximum
+    // applies to Trade_Depot listings (lib/game/trade.ts createListing),
+    // not to Market_Orders.
 
     if (side === "sell") {
       if ((city.inventory[itemId] ?? 0) < quantity) return fail(ERROR_CODES.invalidRequest, { quantity: "insufficient_inventory" })
@@ -376,7 +371,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     const open = await client.query("SELECT count(*)::int AS n FROM market_orders WHERE account_id = $1 AND status = 'open'", [accountId])
     const openCount: number = open.rows[0].n
     if (openCount >= OPEN_ORDER_LIMIT) return fail(ERROR_CODES.openOrderLimit)
-    if (openCount >= TRADE.depotSlots * depots) return fail(ERROR_CODES.slotsFull)
+    if (openCount >= totalDepotSlots(city)) return fail(ERROR_CODES.slotsFull)
 
     // Self-trade: an own opposite order that this order would cross (Req 13.8, 18.3).
     const self = await client.query(
@@ -574,6 +569,8 @@ export async function listOrders(
 
 export interface RegionListing {
   id: string
+  /** Seller's City id — the Global_Trade_HQ "visit the seller's city" target. */
+  cityId: string
   itemId: StorableId
   /** Units still for sale. */
   quantity: number
@@ -581,7 +578,7 @@ export interface RegionListing {
   expiresAt: number
 }
 
-/** Open Sell_Listings of other Players in the Account's Region, cheapest first (Req 15.4). */
+/** Open Sell_Listings of other Players in the Account's Region (Global_Trade_HQ). */
 export async function listRegionListings(accountId: string, opts: { clock?: () => number; limit?: number } = {}): Promise<RegionListing[]> {
   const now = (opts.clock ?? Date.now)()
   const regionId = await regionOf(accountId)
@@ -593,13 +590,23 @@ export async function listRegionListings(accountId: string, opts: { clock?: () =
       ORDER BY unit_price, created_at, id LIMIT $3`,
     [regionId, accountId, opts.limit ?? 200],
   )
-  return res.rows.map(toOrder).map((o) => ({
+  const all = res.rows.map(toOrder).map((o) => ({
     id: o.id,
+    cityId: o.cityId,
     itemId: o.itemId,
     quantity: remaining(o),
     unitPrice: o.unitPrice,
     expiresAt: o.expiresAt,
   }))
+  // Global_Trade_HQ shows TRADE.hq.offerCount listings at a time, rotating the
+  // window every TRADE.hq.refreshIntervalMinutes (community reference: 20
+  // offers, 30-second rotation — unverified pending captures). With 20 or
+  // fewer listings everything is shown in price order, unchanged.
+  const shown = TRADE.hq.offerCount
+  if (all.length <= shown) return all
+  const slot = Math.floor(now / (TRADE.hq.refreshIntervalMinutes * 60_000))
+  const offset = (slot * shown) % all.length
+  return [...all.slice(offset), ...all.slice(0, offset)].slice(0, shown)
 }
 
 /** Up to `depth` price levels per side, best price outward (Req 13.11). */

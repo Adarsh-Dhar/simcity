@@ -56,12 +56,13 @@ describe("added content in the Engine (Req 25.5, 25.6, 25.8)", () => {
     expect(ADDED_BUILDING_IDS.length).toBeGreaterThan(0)
   })
 
-  it("rejects a multi-output run lacking inputs and leaves inventory unchanged", () => {
+  it("rejects new craft jobs at retired shops and leaves inventory unchanged", () => {
     const base0 = city()
-    const shop = { ...base0.buildings[0], id: "shop", type: "furniture_store", status: "active" as const, jobs: [] }
-    const state: CityState = { ...base0, level: 20, buildings: [...base0.buildings, shop] }
-    const r = startCraftJob(state, "shop", "craft_furniture_set", 0)
+    const shop = { ...base0.buildings[0], id: "shop", type: "electronics_store", status: "active" as const, jobs: [] }
+    const state: CityState = { ...base0, level: 20, buildings: [...base0.buildings, shop], inventory: { ...base0.inventory, metal: 5, plastic: 5 } }
+    const r = startCraftJob(state, "shop", "craft_circuit", 0)
     expect(r.ok).toBe(false)
-    if (!r.ok) expect(r.error.code).toBe("insufficient_input")
+    if (!r.ok) expect(r.error.code).toBe("invalid_state")
+    expect(state.inventory.metal).toBe(5)
   })
 })

@@ -60,15 +60,13 @@
     "market_square",
     "bank",
     "mall",
+    "building_supplies_store",
     "hardware_store",
     "farmers_market",
-    "fashion_store",
-    "bakery",
-    "electronics_store",
     "furniture_store",
-    "building_supplies_store",
     "gardening_supplies_store",
     "donut_shop",
+    "fashion_store",
     "fast_food_restaurant",
     "home_appliances_store",
     "sports_shop",
@@ -81,6 +79,13 @@
     "silk_store",
     "tropical_products_store",
     "fish_market",
+    "green_valley_export_hq",
+    "cactus_canyon_export_hq",
+    "limestone_cliffs_export_hq",
+    "frosty_fjords_export_hq",
+    "sunny_isles_export_hq",
+    "bakery",
+    "electronics_store",
     "clay_factory",
     "sand_factory",
     "cotton_factory",
@@ -241,5 +246,5 @@
     "aurora_pavilion",
     "beacon_arch"
   ],
-  "buildingCount": 234
+  "buildingCount": 239
 }

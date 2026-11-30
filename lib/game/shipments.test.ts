@@ -1,100 +1,31 @@
 import { describe, expect, it } from "vitest"
-import { CARGO_DOCK_ID, SHIPMENTS, CITIZEN_DEALS } from "./config"
+import { CITIZEN_DEALS } from "./config"
 import { createInitialCity } from "./engine"
 import {
   completeCitizenDeal,
-  fulfillCargoShipment,
   generateDeals,
-  generateShipment,
   refreshDeals,
-  refreshShipments,
-  shipmentTarget,
 } from "./shipments"
-import type { Building, CityState, StorableId } from "./types"
+import type { CityState, StorableId } from "./types"
 
 const NOW = 1_700_000_000_000
-
-function dock(): Building {
-  return { id: "dock-1", type: CARGO_DOCK_ID, x: 0, y: 0, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] }
-}
-
-function cityWithDock(level = 10): CityState {
-  const base = createInitialCity("acc-1", NOW)
-  return refreshShipments({ ...base, level, buildings: [...base.buildings, dock()] }, NOW)
-}
 
 function stock(city: CityState, items: Partial<Record<StorableId, number>>): CityState {
   return { ...city, inventory: { ...city.inventory, ...items } }
 }
 
 describe("generation (Req 24.6, 24.8)", () => {
-  it("is deterministic and produces positive quantities and rewards", () => {
+  it("is deterministic and produces positive rewards", () => {
     for (let slot = 0; slot < 50; slot++) {
-      for (let index = 0; index < 6; index++) {
-        const a = generateShipment("acc-1", 12, slot, index)
-        expect(generateShipment("acc-1", 12, slot, index)).toEqual(a)
-        const entries = Object.entries(a.items)
-        expect(entries.length).toBeGreaterThanOrEqual(1)
-        expect(entries.length).toBeLessThanOrEqual(5)
-        for (const [, q] of entries) expect(Number.isInteger(q) && (q as number) > 0).toBe(true)
-        expect(a.reward.simoleons).toBeGreaterThan(0)
+      const deals = generateDeals("acc-1", 12, slot)
+      expect(generateDeals("acc-1", 12, slot)).toEqual(deals)
+      for (const d of deals) {
+        expect(d.items && Object.values(d.items).every((q) => Number.isInteger(q) && (q as number) > 0)).toBe(true)
+        expect(d.offeredAmount).toBeGreaterThan(0)
       }
     }
     expect(generateDeals("acc-1", 5, 3)).toEqual(generateDeals("acc-1", 5, 3))
     expect(generateDeals("acc-1", 5, 3)).not.toEqual(generateDeals("acc-2", 5, 3))
-  })
-})
-
-describe("Cargo_Shipments (Req 24.1-24.5)", () => {
-  it("keeps 1 to 6 shipments only while a Cargo dock is built", () => {
-    const base = createInitialCity("acc-1", NOW)
-    expect(refreshShipments(base, NOW).cargoShipments).toBeUndefined()
-    for (const level of [1, 10, 100]) {
-      const city = cityWithDock(level)
-      const n = city.cargoShipments?.length ?? 0
-      expect(n).toBe(shipmentTarget(level))
-      expect(n).toBeGreaterThanOrEqual(1)
-      expect(n).toBeLessThanOrEqual(6)
-    }
-  })
-
-  it("fulfills: removes items, grants the reward, replaces after the interval", () => {
-    const city0 = cityWithDock()
-    const s = city0.cargoShipments![0]
-    const city = stock(city0, Object.fromEntries(Object.entries(s.items).map(([id, q]) => [id, (q as number) + 1])) as never)
-    const res = fulfillCargoShipment(city, s.id, NOW + 1000, "k-fulfill-1")
-    expect(res.ok).toBe(true)
-    if (!res.ok) return
-    for (const [id, q] of Object.entries(s.items)) expect(res.state.inventory[id as StorableId]).toBe(1 + 0 * (q as number))
-    expect(res.state.simoleons).toBeGreaterThanOrEqual(city.simoleons + s.reward.simoleons - 0)
-    const again = fulfillCargoShipment(res.state, s.id, NOW + 2000)
-    expect(again.ok).toBe(false)
-    const later = refreshShipments(res.state, NOW + 1000 + SHIPMENTS.replacementMs)
-    const replaced = later.cargoShipments!.find((x) => x.index === s.index)!
-    expect(replaced.id).not.toBe(s.id)
-    expect(replaced.fulfilledAt).toBeUndefined()
-  })
-
-  it("rejects with insufficient_input and leaves the state unchanged", () => {
-    const city = cityWithDock()
-    const s = city.cargoShipments![0]
-    const res = fulfillCargoShipment(city, s.id, NOW + 1000)
-    expect(res.ok).toBe(false)
-    if (!res.ok) {
-      expect(res.error.code).toBe("insufficient_input")
-      expect(Object.keys(res.error.missingInputs ?? {}).length).toBeGreaterThan(0)
-    }
-  })
-
-  it("rejects an expired shipment, then replaces it after the interval", () => {
-    const city0 = cityWithDock()
-    const s = city0.cargoShipments![0]
-    const city = stock(city0, Object.fromEntries(Object.entries(s.items).map(([id, q]) => [id, q])) as never)
-    const res = fulfillCargoShipment(city, s.id, s.expiresAt)
-    expect(res.ok).toBe(false)
-    if (!res.ok) expect(res.error.code).toBe("expired")
-    const replaced = refreshShipments(city, s.expiresAt + SHIPMENTS.replacementMs)
-    expect(replaced.cargoShipments!.find((x) => x.index === s.index)!.id).not.toBe(s.id)
   })
 })
 

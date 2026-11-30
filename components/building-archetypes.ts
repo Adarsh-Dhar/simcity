@@ -736,6 +736,12 @@ export const SPECS: Record<string, Spec> = {
   silk_store: { arch: "shop", c: ["#c9a0d9", "#8a5a9e", "#f5d0e8"], f: ["flat", "banner", "display"] },
   tropical_products_store: { arch: "shop", c: ["#e8a04a", "#8a5a2e", "#7fbf6a"], f: ["flat", "canopy", "crates"] },
   fish_market: { arch: "shop", c: ["#4a90b8", "#2e5a7a", "#9ad0e8"], f: ["flat", "canopy", "crates"] },
+  // regional Export HQs (supply-data pack)
+  green_valley_export_hq: { arch: "shop", c: ["#7fbf6a", "#4c7a3d", "#e8e4d4"], n: 2, f: ["flat", "banner", "sign"] },
+  cactus_canyon_export_hq: { arch: "shop", c: ["#d9a05b", "#8a5a2e", "#f0c050"], n: 2, f: ["flat", "banner", "sign"] },
+  limestone_cliffs_export_hq: { arch: "shop", c: ["#c9c2b4", "#7a7a8a", "#e8d9a0"], n: 2, f: ["flat", "banner", "sign"] },
+  frosty_fjords_export_hq: { arch: "shop", c: ["#9ad0f5", "#4c7a9e", "#e8eef0"], n: 2, f: ["flat", "banner", "sign"] },
+  sunny_isles_export_hq: { arch: "shop", c: ["#f0c050", "#b97a3a", "#59d9a0"], n: 2, f: ["flat", "banner", "sign"] },
   pottery_studio: { arch: "shop", c: ["#c9805a", "#7a4f35", "#e8b896"], f: ["dome", "chimney"] },
   glassworks: { arch: "shop", c: ["#9ad0f5", "#4c7a9e", "#e8f4ff"], f: ["saw", "chimney", "display"] },
   textile_shop: { arch: "shop", c: ["#c9a0d9", "#6d4f8a", "#f5d0e8"], f: ["flat", "awning", "banner"] },

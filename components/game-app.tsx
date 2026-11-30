@@ -1,12 +1,13 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { CURRENCY_LABELS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, SIMULATED_RESOURCE_REFERENCE_PRICES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
+import { CURRENCY_LABELS, CRAFT_SLOTS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, SIMULATED_RESOURCE_REFERENCE_PRICES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
 import { computeCoverage, computeServiceCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import { simulateVehicles } from "@/lib/game/vehicles"
 import { ownsOmegaBuilding } from "@/lib/game/omega"
 import { COMPLAINT_TYPES } from "@/lib/game/config"
 import { nextExpansionCost } from "@/lib/game/plots"
+import { exportHqRegionId, officialRegionById } from "@/lib/game/regions"
 import { specializationFor } from "@/lib/game/specializations"
 import {
   BUILD_MENU_CATEGORIES,
@@ -49,6 +50,7 @@ import {
   validPlacementTiles,
   validateMove,
   validatePlacement,
+  craftProductionStats,
 } from "@/lib/game/engine"
 import type { ActionResult, Building, CityState, Complaint, GameEvent, MarketPrice, Objective } from "@/lib/game/types"
 import type { RoadPathPlan, RoadTile } from "@/lib/game/engine"
@@ -393,6 +395,23 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [depotMessage, setDepotMessage] = useState<string | null>(null)
   const visitedCityId = visit?.snapshot.cityId ?? null
   const visitScene = useMemo(() => (visit ? visitBuildingsToScene(visit.snapshot.buildings) : null), [visit])
+  // Pending Citizen_Deals anchored round-robin to active craft shops; tapping
+  // a bubble opens the Shipments screen's deals section.
+  const dealBubbles = useMemo(() => {
+    const pending = (city.citizenDeals ?? []).filter(
+      (d) => !d.completed && (d.status === undefined || d.status === "pending") && d.expiresAt > now,
+    )
+    const anchors = city.buildings.filter((b) => b.status === "active" && ITEM_RECIPES[b.type] && !ITEM_RECIPES[b.type].retired)
+    if (pending.length === 0 || anchors.length === 0) return undefined
+    const map = new Map<string, string[]>()
+    pending.forEach((d, i) => {
+      const b = anchors[(d.index ?? i) % anchors.length]
+      const list = map.get(b.id) ?? []
+      list.push(d.id)
+      map.set(b.id, list)
+    })
+    return map
+  }, [city, now])
   // Design_Challenge reward buildings (deco_*, bp_*) granted to the Account; listed in the Build_Menu (Req 14.9).
   const [grantedDesigns, setGrantedDesigns] = useState<string[]>([])
   useEffect(() => {
@@ -867,6 +886,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             onCollect={(id) => act("collectListingProceeds", { listingId: id }, "Proceeds collected.")}
             onCancel={(id) => act("cancelListing", { listingId: id }, "Listing cancelled.")}
             onCollectReturn={(itemId) => act("collectReturnQueue", { itemId })}
+            onPurchaseSlot={() => act("purchaseDepotSlot", { buildingId: depot.id }, "Listing slot purchased.")}
           />
         )
       }
@@ -878,6 +898,12 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
               setCity(c)
             }}
             onBuyMunicipal={(itemId) => act("buyMunicipalSpecial", { itemId, qty: 1 }, "Purchased.")}
+            onVisitCity={(cityId) => {
+              void api.getVisit(cityId).then((r) => {
+                if (r.ok) enterVisit(r.snapshot, r.listings)
+                else showToast(visitErrorMessage(r.error, "visit"))
+              })
+            }}
           />
       case "achievements":
         return <AchievementsPanel city={city} onClaim={(id, tier) => act("claimAchievementTier", { achievementId: id, tierIndex: tier }, "Reward claimed.")} />
@@ -1109,6 +1135,8 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             roadPreview={visitScene ? null : roadPreview}
             onPlotSelect={handlePlotSelect}
             onBubbleTap={handleBubbleTap}
+            dealBubbles={visitScene ? undefined : dealBubbles}
+            onDealTap={() => setScreen("shipments")}
             onTileClick={handleTileClick}
             onTileHover={handleTileHover}
             onTilePaint={handleTilePaint}
@@ -1325,6 +1353,15 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                   Start {r.id.replace(/^craft_/, "").replace(/_/g, " ")}
                 </button>
               ))}
+              {craftDef && craftProductionStats(selected).slots < CRAFT_SLOTS.maxSlots && (
+                <button
+                  className="mn-btn small"
+                  title={`Add a production slot (${CRAFT_SLOTS.simCashPerSlot} ${CURRENCY_LABELS.cityCash})`}
+                  onClick={() => act("purchaseCraftSlot", { buildingId: selected.id }, "Production slot added.")}
+                >
+                  + Slot ({CRAFT_SLOTS.simCashPerSlot} {CURRENCY_LABELS.cityCash})
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -1357,6 +1394,22 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
               <ArrowUp size={14} /> Request upgrade
             </button>
           )}
+          {(() => {
+            const hqRegion = exportHqRegionId(selected.type)
+            if (!hqRegion) return null
+            const good = officialRegionById(hqRegion)?.regionalGoods[0]
+            const held = good ? ((city.inventory as Record<string, number | undefined>)[good.id] ?? 0) : 0
+            return (
+              <button
+                className="mn-btn"
+                disabled={!good || held < 1 || selected.status !== "active"}
+                title={good ? `Sell ${held} × ${good.id.replace(/_/g, " ")} for ${good.price * held} Regional Currency` : "No Regional Good"}
+                onClick={() => act("exportRegionalGood", { buildingId: selected.id, qty: held }, "Goods exported.")}
+              >
+                Export {held}× {good?.id.replace(/_/g, " ") ?? "goods"}
+              </button>
+            )
+          })()}
           {selectedDef.category === "road" && (
             <button className="mn-btn" onClick={() => act("upgradeRoad", { segmentId: selected.id }, "Road upgraded.")}>
               <ArrowUp size={14} /> Upgrade road

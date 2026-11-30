@@ -51,14 +51,14 @@ export const AIRLINE_DESTINATIONS: readonly AirlineDestinationDef[] = [
   {
     id: "london",
     name: "London",
-    requirements: { chair: 8, tools: 4 },
+    requirements: { chairs: 8, hammer: 4 },
     durationSeconds: 21_600,
     reward: { resource: "simoleons", amount: 30_000 },
   },
   {
     id: "tokyo",
     name: "Tokyo",
-    requirements: { circuit: 6, phone: 3 },
+    requirements: { tv: 3, microwave: 2 },
     durationSeconds: 28_800,
     reward: { resource: "simoleons", amount: 40_000 },
   },

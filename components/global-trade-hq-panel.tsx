@@ -14,6 +14,8 @@ export interface GlobalTradeHQPanelProps {
   onCity: (city: CityState) => void
   /** Buys one unit of a Special_Item from the municipal exchange. */
   onBuyMunicipal: (itemId: SpecialItemId) => void
+  /** Opens the seller's City in Visit_Mode (Global_Trade_HQ seller-city navigation). */
+  onVisitCity?: (cityId: string) => void
   client?: Pick<ApiClient, "placeOrder" | "listRegionListings" | "getMarketStats">
 }
 
@@ -21,7 +23,7 @@ function label(itemId: string): string {
   return (SPECIAL_ITEM_IDS as readonly string[]).includes(itemId) ? SPECIAL_ITEMS[itemId as SpecialItemId].name : itemId.replace(/_/g, " ")
 }
 
-export default function GlobalTradeHQPanel({ city, onCity, onBuyMunicipal, client = api }: GlobalTradeHQPanelProps) {
+export default function GlobalTradeHQPanel({ city, onCity, onBuyMunicipal, onVisitCity, client = api }: GlobalTradeHQPanelProps) {
   const [listings, setListings] = useState<RegionListingView[]>([])
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -78,6 +80,11 @@ export default function GlobalTradeHQPanel({ city, onCity, onBuyMunicipal, clien
           <div className="mn-panel-row" key={l.id} data-testid={`listing-${l.id}`} onClick={() => setSelected(l.itemId)}>
             <span className="mn-panel-name">{quantity} × {label(l.itemId)} @ {l.unitPrice}</span>
             <b>{total}</b>
+            {l.cityId && onVisitCity ? (
+              <button className="mn-panel-btn" data-testid={`visit-${l.id}`} onClick={(e) => { e.stopPropagation(); onVisitCity(l.cityId!) }}>
+                Visit
+              </button>
+            ) : null}
             <button className="mn-panel-btn" disabled={busy || city.simoleons < total} onClick={() => void buy(l)}>Buy</button>
           </div>
         )

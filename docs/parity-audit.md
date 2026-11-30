@@ -498,6 +498,11 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `trade_depot` | commercial | not_sourced | 0/4 | none |
 | `global_trade_hq` | commercial | not_sourced | 0/4 | none |
 | `cargo_dock` | commercial | not_sourced | 0/4 | none |
+| `green_valley_export_hq` | commercial | not_sourced | 0/4 | none |
+| `cactus_canyon_export_hq` | commercial | not_sourced | 0/4 | none |
+| `limestone_cliffs_export_hq` | commercial | not_sourced | 0/4 | none |
+| `frosty_fjords_export_hq` | commercial | not_sourced | 0/4 | none |
+| `sunny_isles_export_hq` | commercial | not_sourced | 0/4 | none |
 | `wind_turbine` | utility | not_sourced | 0/4 | none |
 | `power_plant` | utility | not_sourced | 0/4 | none |
 | `solar_farm` | utility | not_sourced | 0/4 | none |

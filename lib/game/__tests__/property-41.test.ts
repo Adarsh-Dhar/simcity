@@ -1,10 +1,10 @@
-// Feature: simcity-buildit-parity, Property 41: Trade_Listing creation validates price band, quantity, and slot availability
+// Feature: simcity-buildit-parity, Property 41: Trade_Listing creation validates price, quantity, and slot availability
 // **Validates: Requirements 13.2, 13.3, 13.4, 13.5**
 import fc from "fast-check"
 import { tradeDepotMaxPrice } from "../supply.catalogue"
 import { describe, expect, it } from "vitest"
 import { HOUR_MS, TRADE } from "../config"
-import { createListing, priceBand, TRADE_DEPOT_ID } from "../trade"
+import { createListing, depotSlotLimit, TRADE_DEPOT_ID } from "../trade"
 import type { Building, CityState, StorableId, TradeListing } from "../types"
 import { arbStorableId, BASE_TIME, freshCity } from "../test-utils"
 
@@ -26,7 +26,7 @@ function depot(): Building {
   }
 }
 
-function setup(itemId: StorableId, held: number, usedSlots: number): CityState {
+function setup(itemId: StorableId, held: number, usedSlots: number, extraSlots = 0): CityState {
   const base = freshCity("p41", BASE_TIME)
   const listings: TradeListing[] = Array.from({ length: usedSlots }, (_, i) => ({
     id: `existing-${i}`,
@@ -42,28 +42,31 @@ function setup(itemId: StorableId, held: number, usedSlots: number): CityState {
     buildings: [...base.buildings, depot()],
     inventory: { ...base.inventory, [itemId]: held },
     tradeListings: listings,
+    ...(extraSlots > 0 ? { depotSlotPurchases: { [DEPOT_ID]: extraSlots } } : {}),
   }
 }
 
 const arbCase = fc.record({
   itemId: arbStorableId,
   held: fc.integer({ min: 1, max: 200 }),
-  used: fc.integer({ min: 0, max: TRADE.depotSlots }),
+  used: fc.integer({ min: 0, max: TRADE.maxDepotSlots }),
+  extra: fc.integer({ min: 0, max: TRADE.maxDepotSlots }),
   qtySeed: fc.integer({ min: -5, max: 400 }),
   priceSeed: fc.integer({ min: -10, max: 5000 }),
 })
 
-describe("Property 41: Trade_Listing creation validates price band, quantity, and slot availability", () => {
+describe("Property 41: Trade_Listing creation validates price, quantity, and slot availability", () => {
   it("accepts valid listings, rejects invalid ones with the right code, and leaves state unchanged on rejection", () => {
     fc.assert(
-      fc.property(arbCase, ({ itemId, held, used, qtySeed, priceSeed }) => {
-        const city = setup(itemId, held, used)
-        const { min, max } = priceBand(itemId)
-        // The sourced Trade Depot maximum is a hard ceiling on top of the band.
-        const ceiling = Math.min(max, tradeDepotMaxPrice(itemId) ?? max)
-        const priceOk = Number.isInteger(priceSeed) && priceSeed >= 1 && priceSeed >= min && priceSeed <= ceiling
+      fc.property(arbCase, ({ itemId, held, used, extra, qtySeed, priceSeed }) => {
+        const city = setup(itemId, held, Math.min(used, TRADE.depotSlots + extra), extra)
+        const slotLimit = depotSlotLimit(city, DEPOT_ID)
+        // The seller picks any whole positive price; the sourced Trade Depot
+        // maximum per unit is the only ceiling (null blocks the listing).
+        const ceiling = tradeDepotMaxPrice(itemId)
+        const priceOk = ceiling !== null && Number.isInteger(priceSeed) && priceSeed >= 1 && priceSeed <= ceiling
         const qtyOk = qtySeed >= 1 && qtySeed <= held
-        const slotFree = used < TRADE.depotSlots
+        const slotFree = used < slotLimit
 
         const result = createListing(city, DEPOT_ID, itemId, qtySeed, priceSeed, BASE_TIME)
 
@@ -71,37 +74,41 @@ describe("Property 41: Trade_Listing creation validates price band, quantity, an
           expect(result.ok).toBe(true)
           if (!result.ok) return
           expect(result.state.inventory[itemId]).toBe(held - qtySeed)
-          expect(result.state.tradeListings).toHaveLength(used + 1)
+          expect(result.state.tradeListings).toHaveLength(Math.min(used, slotLimit) + 1)
           const created = result.state.tradeListings.at(-1)!
           expect(created.buildingId).toBe(DEPOT_ID)
           expect(created.itemId).toBe(itemId)
           expect(created.qty).toBe(qtySeed)
           expect(created.price).toBe(priceSeed)
-          expect(created.expiresAt).toBe(BASE_TIME + TRADE.listingDurationHours * HOUR_MS)
+          // Listings advertise for TRADE.advertisementHours, then unsold units return.
+          expect(created.advertisedUntil).toBe(BASE_TIME + TRADE.advertisementHours * HOUR_MS)
+          expect(created.expiresAt).toBe(created.advertisedUntil)
         } else {
           expect(result.ok).toBe(false)
           if (result.ok) return
           const expected = !priceOk ? "invalid_state" : !qtyOk ? "insufficient_input" : "slots_full"
           expect(result.error.code).toBe(expected)
           expect(city.inventory[itemId]).toBe(held)
-          expect(city.tradeListings).toHaveLength(used)
         }
       }),
       { numRuns: 200 },
     )
   })
 
-  it("accepts prices at both band edges and rejects just outside", () => {
+  it("accepts any price up to the depot maximum and rejects just above it", () => {
     fc.assert(
       fc.property(arbStorableId, (itemId) => {
+        const ceiling = tradeDepotMaxPrice(itemId)
+        if (ceiling === null) {
+          // No verified maximum: every price is rejected.
+          const city = setup(itemId, 10, 0)
+          expect(createListing(city, DEPOT_ID, itemId, 1, 1, BASE_TIME).ok).toBe(false)
+          return
+        }
         const city = setup(itemId, 10, 0)
-        const { min, max } = priceBand(itemId)
-        const ceiling = Math.min(max, tradeDepotMaxPrice(itemId) ?? max)
-        const lo = Math.max(1, Math.ceil(min))
-        const hi = Math.floor(ceiling)
-        expect(createListing(city, DEPOT_ID, itemId, 1, lo, BASE_TIME).ok).toBe(true)
-        expect(createListing(city, DEPOT_ID, itemId, 1, hi, BASE_TIME).ok).toBe(true)
-        const above = createListing(city, DEPOT_ID, itemId, 1, hi + Math.ceil(ceiling - hi) + 1, BASE_TIME)
+        expect(createListing(city, DEPOT_ID, itemId, 1, 1, BASE_TIME).ok).toBe(true)
+        expect(createListing(city, DEPOT_ID, itemId, 1, ceiling, BASE_TIME).ok).toBe(true)
+        const above = createListing(city, DEPOT_ID, itemId, 1, ceiling + 1, BASE_TIME)
         expect(above.ok).toBe(false)
         if (!above.ok) expect(above.error.code).toBe("invalid_state")
       }),

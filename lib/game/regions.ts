@@ -6,7 +6,7 @@ import {
   type OfficialRegionDef,
   type RegionalGoodDef,
 } from "./regions.catalogue"
-import { debitRegionalCurrency, regionalCurrencyBalance, type StoreResult } from "./store"
+import { creditRegionalCurrency, debitRegionalCurrency, regionalCurrencyBalance, type StoreResult } from "./store"
 import type { CityState, Inventory } from "./types"
 
 export { OFFICIAL_REGIONS, RETIRED_REGION_MAP }
@@ -250,4 +250,51 @@ export function purchaseRegionalGood(
     state: withIdempotencyKey({ ...debited.state, inventory }, idempotencyKey),
     lines: debited.lines,
   }
+}
+
+// ---------------------------------------------------------------------------
+// Export HQ (regional export of the Regional_Good for Regional_Currency)
+
+const EXPORT_HQ_SUFFIX = "_export_hq"
+
+/** Region id when `type` is that region's Export HQ building id, else null. */
+export function exportHqRegionId(type: string): string | null {
+  if (!type.endsWith(EXPORT_HQ_SUFFIX)) return null
+  const regionId = type.slice(0, -EXPORT_HQ_SUFFIX.length)
+  return OFFICIAL_REGIONS.some((r) => r.id === regionId) ? regionId : null
+}
+
+/**
+ * Sells `qty` units of the region's Regional_Good at the Export HQ for the
+ * region's Regional_Currency (REGIONAL_GOOD_PRICE per unit, unsourced). The
+ * HQ must be active and the City must be that region's Satellite_City. The
+ * Regional_Good leaves the inventory and the currency is credited in the same
+ * state transition; rejections leave the city untouched.
+ */
+export function exportRegionalGood(
+  city: CityState,
+  buildingId: string,
+  qty = 1,
+  idempotencyKey?: string,
+): StoreResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate && duplicate.ok) return { ok: true, state: duplicate.state, lines: [] }
+  const building = city.buildings.find((b) => b.id === buildingId)
+  if (!building) return { ok: false, error: { code: "not_found", message: "Building not found." } }
+  const regionId = exportHqRegionId(building.type)
+  if (!regionId) return { ok: false, error: { code: "invalid_state", message: "That building is not an Export HQ." } }
+  if (building.status !== "active") return { ok: false, error: { code: "under_construction", message: "The Export HQ is still under construction." } }
+  if (city.satelliteTheme !== regionId) {
+    return { ok: false, error: { code: "invalid_state", message: "The Export HQ only operates in its own region." } }
+  }
+  const region = officialRegionById(regionId)!
+  const good = region.regionalGoods[0]
+  if (!good) return { ok: false, error: { code: "invalid_state", message: "This region has no Regional Good." } }
+  if (!Number.isInteger(qty) || qty < 1) return { ok: false, error: { code: "invalid_state", message: "Quantity must be a whole number of at least 1." } }
+  const held = (city.inventory as Record<string, number | undefined>)[good.id] ?? 0
+  if (held < qty) return { ok: false, error: { code: "insufficient_input", message: `Not enough ${good.id}.` } }
+  const inventory = { ...city.inventory, [good.id]: held - qty } as Inventory
+  const credited = creditRegionalCurrency({ ...city, inventory }, regionId, good.price * qty)
+  if (!credited.ok) return credited
+  return { ok: true, state: withIdempotencyKey(credited.state, idempotencyKey), lines: credited.lines }
 }

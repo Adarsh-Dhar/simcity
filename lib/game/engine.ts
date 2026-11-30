@@ -16,6 +16,7 @@ import {
   OBJECTIVE_TEMPLATES,
   type ObjectiveTemplate,
   CITY_SCHEMA_VERSION,
+  CRAFT_SLOTS,
   CURRENCY,
   FACTORY_RECIPES,
   GRID,
@@ -70,7 +71,6 @@ import { bumpEventTask, settleEvents } from "./events"
 import { applyScheduledDisasters } from "./disasters"
 import { settleServiceEvents } from "./serviceEvents"
 import { settleEpic } from "./epicProjects"
-import { refreshShipments } from "./shipments"
 import { settleTrains } from "./railDispatch"
 import { VU_TOWER } from "./tuning"
 import { MAXIS_MANOR_BUILDING_ID, MAXIS_MANOR_REQUIRED_BUILDING, MAXIS_MANOR_UNLOCK_LEVEL } from "./maxisManor.catalogue"
@@ -1052,9 +1052,38 @@ export function craftProductionStats(b: Building): { slots: number; timeReductio
   const cb = COMMERCIAL_BUILDINGS.find((c) => c.id === b.type)
   const tier = cb && b.level >= 2 ? cb.upgrades[Math.min(b.level - 2, cb.upgrades.length - 1)] : undefined
   return {
-    slots: Math.max(1, tier?.productionSlotCount ?? cdef.slots),
+    // Purchased slots (SimCash) stack on the star-tier/base count, capped at
+    // the catalogue maximum of CRAFT_SLOTS.maxSlots.
+    slots: Math.min(CRAFT_SLOTS.maxSlots, Math.max(1, (tier?.productionSlotCount ?? cdef.slots) + (b.craftSlotPurchases ?? 0))),
     timeReduction: Math.min(0.9, Math.max(0, tier?.productionTimeReduction ?? 0)),
   }
+}
+
+/**
+ * Buys one additional production slot for a commercial craft shop
+ * (CRAFT_SLOTS.simCashPerSlot SimCash; prices are an unsourced placeholder
+ * pending in-game captures).
+ */
+export function purchaseCraftSlot(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  const target = city.buildings.find((b) => b.id === buildingId)
+  if (!target) return fail(err("not_found", "Building not found."))
+  const cdef = ITEM_RECIPES[target.type]
+  if (!cdef) return fail(err("invalid_state", "That building doesn't craft items."))
+  if (cdef.retired) return fail(err("invalid_state", `${cdef.name} is no longer in production.`))
+  if (target.status !== "active") return fail(err("under_construction", "The shop is still under construction."))
+  const stats = craftProductionStats(target)
+  if (stats.slots >= CRAFT_SLOTS.maxSlots) return fail(err("limit_reached", `A shop holds at most ${CRAFT_SLOTS.maxSlots} production slots.`))
+  const spent = spendCurrency(city, "cityCash", CRAFT_SLOTS.simCashPerSlot, "speedup", `Expanded ${cdef.name} production slots`, now, idempotencyKey)
+  if (!spent.ok) return { ok: false, error: spent.error }
+  const state: CityState = {
+    ...spent.state,
+    buildings: spent.state.buildings.map((b) =>
+      b.id === buildingId ? { ...b, craftSlotPurchases: (b.craftSlotPurchases ?? 0) + 1 } : b,
+    ),
+  }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
 }
 
 /** Move a finished craft job's output into the Inventory and award job-collection XP. */
@@ -1903,7 +1932,6 @@ export function settle(city: CityState, now: number): { state: CityState; events
     }),
   }
   events.push(...objectiveCompletionEvents(city, state))
-  state = refreshShipments(state, now)
 
   return { state, events, traffic }
 }

@@ -674,18 +674,18 @@ Totals: 234 buildings, 967 rows (234 `cost`, 234 `buildTime`, 234 `footprint`, 2
 | `mall.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `mall.footprint` | 6x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `mall.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `hardware_store.cost` | 400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `hardware_store.cost` | 2_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `hardware_store.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `hardware_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `hardware_store.unlockLevel` | level 1 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `farmers_market.cost` | 700 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `farmers_market.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `hardware_store.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `farmers_market.cost` | 5_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `farmers_market.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `farmers_market.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `farmers_market.unlockLevel` | level 4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fashion_store.cost` | 1_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fashion_store.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `farmers_market.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `fashion_store.cost` | 22_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `fashion_store.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `fashion_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fashion_store.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `fashion_store.unlockLevel` | level 19 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `bakery.cost` | 1_800 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `bakery.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `bakery.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
@@ -694,10 +694,10 @@ Totals: 234 buildings, 967 rows (234 `cost`, 234 `buildTime`, 234 `footprint`, 2
 | `electronics_store.buildTime` | 420 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `electronics_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `electronics_store.unlockLevel` | level 13 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `furniture_store.cost` | 4_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `furniture_store.buildTime` | 480 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `furniture_store.cost` | 8_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `furniture_store.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `furniture_store.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `furniture_store.unlockLevel` | level 15 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `furniture_store.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `clay_factory.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `clay_factory.buildTime` | 90 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `clay_factory.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
@@ -829,11 +829,31 @@ Totals: 234 buildings, 967 rows (234 `cost`, 234 `buildTime`, 234 `footprint`, 2
 | `trade_depot.cost` | 1_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `trade_depot.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `trade_depot.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `trade_depot.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `trade_depot.unlockLevel` | level 1, population 8_000 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `global_trade_hq.cost` | 4_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `global_trade_hq.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `global_trade_hq.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `global_trade_hq.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `global_trade_hq.unlockLevel` | level 1, population 10_000 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `green_valley_export_hq.cost` | 5_000 coins | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `green_valley_export_hq.buildTime` | 300 s | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `green_valley_export_hq.footprint` | 3x2 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `green_valley_export_hq.unlockLevel` | level 1 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `cactus_canyon_export_hq.cost` | 5_000 coins | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `cactus_canyon_export_hq.buildTime` | 300 s | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `cactus_canyon_export_hq.footprint` | 3x2 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `cactus_canyon_export_hq.unlockLevel` | level 1 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `limestone_cliffs_export_hq.cost` | 5_000 coins | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `limestone_cliffs_export_hq.buildTime` | 300 s | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `limestone_cliffs_export_hq.footprint` | 3x2 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `limestone_cliffs_export_hq.unlockLevel` | level 1 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `frosty_fjords_export_hq.cost` | 5_000 coins | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `frosty_fjords_export_hq.buildTime` | 300 s | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `frosty_fjords_export_hq.footprint` | 3x2 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `frosty_fjords_export_hq.unlockLevel` | level 1 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `sunny_isles_export_hq.cost` | 5_000 coins | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `sunny_isles_export_hq.buildTime` | 300 s | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `sunny_isles_export_hq.footprint` | 3x2 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
+| `sunny_isles_export_hq.unlockLevel` | level 1 | unsourced | none found | 2026-11-29 | No source states this value for this building. | Export HQ placeholder pending in-game capture; region_owned gate not expressed in this column. | approximation |
 | `cargo_dock.cost` | 2_500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `cargo_dock.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `cargo_dock.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |

@@ -5,6 +5,7 @@ import { createInitialCity, storageCapacity } from "../../game/engine"
 import type { Building, CityState } from "../../game/types"
 import { createCity, loadCity } from "../cities"
 import { resetConfigCache } from "../config"
+import { TRADE } from "../../game/config"
 import { closePool, query } from "../db"
 import { createTestRegion } from "./testRegion"
 import { cancelOrder, expireDueOrders, getOrderBook, listOrders, placeOrder } from "../market"
@@ -100,13 +101,18 @@ describe.skipIf(!databaseUrl)("Marketplace orders (database)", () => {
     expect(book.sells).toEqual([{ unitPrice: 8, quantity: 6, orders: 1, oldestCreatedAt: T0 }])
   })
 
-  it("rejects: no depot, out-of-band price, bad quantity, untradable item, self trade", async () => {
+  it("rejects: no depot, unaffordable buy, bad quantity, untradable item, self trade", async () => {
     const noDepot = await makeAccount({}, false)
     expect(await place(noDepot, "sell", 1, 10)).toMatchObject({ ok: false, error: "trade_depot_required" })
 
     const a = await makeAccount()
     const before = await state(a)
-    expect(await place(a, "sell", 1, 16)).toMatchObject({ ok: false, error: "price_out_of_band" })
+    // Order-book prices are player-chosen; the sourced Trade Depot maximum
+    // applies to Trade_Depot listings (createListing), not Market_Orders.
+    expect(await placeOrder({ accountId: a, side: "buy", itemId: "metal", quantity: 1, unitPrice: 1e9, clock: () => T0 })).toMatchObject({
+      ok: false,
+      error: "invalid_request",
+    })
     expect(await place(a, "sell", 0, 10)).toMatchObject({ ok: false, error: "invalid_request" })
     expect(await place(a, "sell", 51, 10)).toMatchObject({ ok: false, error: "invalid_request" })
     expect(await placeOrder({ accountId: a, side: "sell", itemId: "coins", quantity: 1, unitPrice: 1, clock: () => T0 })).toMatchObject({
@@ -153,8 +159,9 @@ describe.skipIf(!databaseUrl)("Marketplace orders (database)", () => {
   })
   it("enforces listing slots", async () => {
     const a = await makeAccount()
-    for (let i = 0; i < 4; i++) expect((await place(a, "sell", 1, 10 + i)).ok).toBe(true)
-    expect(await place(a, "sell", 1, 14)).toMatchObject({ ok: false, error: "slots_full" })
+    // One Trade Depot grants TRADE.depotSlots listing slots.
+    for (let i = 0; i < TRADE.depotSlots; i++) expect((await place(a, "sell", 1, 10 + i)).ok).toBe(true)
+    expect(await place(a, "sell", 1, 10 + TRADE.depotSlots)).toMatchObject({ ok: false, error: "slots_full" })
   })
 
   it("cancel returns escrow; expiry returns escrow and overflow items go to the return queue", async () => {

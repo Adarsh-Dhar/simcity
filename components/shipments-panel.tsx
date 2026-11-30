@@ -2,12 +2,12 @@
 import { useEffect, useState } from "react"
 import type { CityState } from "@/lib/game/types"
 import { RegionSection } from "./region-panel"
-import { dealRows, shipmentRows, type ShipmentRowView } from "./phase-e-logic"
+import { dealRows, type ShipmentRowView } from "./phase-e-logic"
 
 export interface ShipmentsPanelProps {
   city: CityState
   /** Sends an Action through the shared `act()` in game-app; resolves true when applied. */
-  act: (kind: "refreshCargoAndDeals" | "fulfillCargoShipment" | "completeCitizenDeal" | "declineCitizenDeal", payload: Record<string, string>, okMessage?: string) => Promise<boolean>
+  act: (kind: "refreshCargoAndDeals" | "completeCitizenDeal" | "declineCitizenDeal", payload: Record<string, string>, okMessage?: string) => Promise<boolean>
   /** Server-synced clock override (tests). */
   now?: number
 }
@@ -39,19 +39,9 @@ export default function ShipmentsPanel({ city, act, now: nowProp }: ShipmentsPan
     return () => clearInterval(id)
   }, [nowProp])
   const now = nowProp ?? tick
-  const shipments = shipmentRows(city, now)
   const deals = dealRows(city, now)
   return (
     <div className="mn-grid">
-      <RegionSection title="Cargo shipments">
-        {shipments.length === 0 && <p className="mn-muted">No shipments yet. Refresh to request some.</p>}
-        {shipments.map((s) => (
-          <Row key={s.id} row={s} label="Fulfill" onGo={() => void act("fulfillCargoShipment", { shipmentId: s.id }, "Shipment fulfilled.")} />
-        ))}
-        <button className="mn-btn" onClick={() => void act("refreshCargoAndDeals", {})}>
-          Refresh shipments and deals
-        </button>
-      </RegionSection>
       <RegionSection title="Citizen deals">
         {deals.length === 0 && <p className="mn-muted">No deals right now.</p>}
         {deals.map((d) => {
@@ -69,6 +59,9 @@ export default function ShipmentsPanel({ city, act, now: nowProp }: ShipmentsPan
             </div>
           )
         })}
+        <button className="mn-btn" onClick={() => void act("refreshCargoAndDeals", {})}>
+          Refresh deals
+        </button>
       </RegionSection>
     </div>
   )
