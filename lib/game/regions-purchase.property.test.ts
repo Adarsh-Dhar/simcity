@@ -22,7 +22,7 @@ describe("Regional_Good purchase", () => {
         (g, qty, extraBalance, balanceMode) => {
           const base = createInitialCity("p", NOW)
           const free = storageFree(base)
-          const cost = g.price * qty
+          const cost = (g.price ?? 0) * qty
           // balanceMode 0: exact cost, 1: one short, else arbitrary balance
           const balance = balanceMode === 0 ? Math.max(0, cost) : balanceMode === 1 ? Math.max(0, cost - 1) : extraBalance
           const city = { ...base, regionalCurrency: { [g.regionId]: balance } }

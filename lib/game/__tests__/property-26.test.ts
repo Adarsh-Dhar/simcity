@@ -29,7 +29,10 @@ function baseCity(): CityState {
   const common = { rotation: 0 as const, level: 1, status: "active" as const, endsAt: null, buffer: 0, connected: true, jobs: [] }
   const hall: Building = { id: "p26-hall", type: "city_hall", x: 8, y: 8, ...common }
   const zone: Building = { id: ZONE_ID, type: "residential_zone", x: 12, y: 8, ...common, residents: CAPACITY, tier: "residential_zone" }
-  const roads: Building[] = Array.from({ length: 12 }, (_, i) => ({ id: `p26-road-${i}`, type: "street", x: i * 2, y: 12, ...common }))
+  const roads: Building[] = [
+    ...Array.from({ length: 12 }, (_, i) => ({ id: `p26-road-${i}`, type: "street", x: i * 2, y: 12, ...common })),
+    { id: "p26-link", type: "street", x: 12, y: 10, ...common },
+  ]
   return { ...base, buildings: [...base.buildings, hall, zone, ...roads] }
 }
 

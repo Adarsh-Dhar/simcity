@@ -9,12 +9,11 @@ import {
   BUILD_MARGIN,
   GRID,
   HOUR_MS,
-  ITEM_IDS,
-  MATERIAL_IDS,
   PLOTS,
   RESOURCES,
   SPECIAL_ITEM_IDS,
   SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
+  STORABLE_IDS,
 } from "./config"
 import type { PlotDef } from "./config"
 import {
@@ -53,7 +52,7 @@ export function arbInventory(maxPerResource = 100): fc.Arbitrary<Inventory> {
     .map((vals) => Object.fromEntries(RESOURCES.map((r, i) => [r, vals[i]])) as Inventory)
 }
 
-export const arbStorableId: fc.Arbitrary<StorableId> = fc.constantFrom<StorableId>(...MATERIAL_IDS, ...ITEM_IDS)
+export const arbStorableId: fc.Arbitrary<StorableId> = fc.constantFrom<StorableId>(...STORABLE_IDS)
 
 /** Materials/items quantity map (Storage_Capacity-counted stock). */
 export function arbStorableStock(maxPerEntry = 50): fc.Arbitrary<Partial<Record<StorableId, number>>> {

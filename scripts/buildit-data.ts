@@ -298,7 +298,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
         allRegionDefs: config.ALL_REGION_DEFS,
         officialRegionPresentation: config.OFFICIAL_REGION_PRESENTATION,
         regionalStoreItems: config.REGIONAL_STORE_ITEMS,
-        regionalGoodPrice: regionsCatalogue.REGIONAL_GOOD_PRICE,
+        regionalGoodPrice: regionsCatalogue.OFFICIAL_REGIONS[0]?.regionalGoods[0]?.price ?? null,
         firstRegionCapitalLevel: tuning.FIRST_REGION_CAPITAL_LEVEL,
         regionPopulationMilestones: tuning.REGION_POPULATION_MILESTONES,
       },

@@ -24,8 +24,22 @@ function cityWithRunningZone(durationMs: number): { city: CityState; zoneId: str
     connected: true,
     jobs: [],
   }
-  const near = { x: hall.x + 4, y: hall.y } // touches the City Hall footprint (connected)
+  const near = { x: hall.x + 4, y: hall.y } // touches the street footprint (connected)
   const far = { x: hall.x + 12, y: hall.y } // no adjacent Road_Segment (disconnected)
+  // A street bridging the City Hall to the zone's "near" spot.
+  const road: Building = {
+    id: "p7-road",
+    type: "street",
+    x: near.x,
+    y: near.y + 2,
+    rotation: 0,
+    level: 1,
+    status: "active",
+    endsAt: null,
+    buffer: 0,
+    connected: true,
+    jobs: [],
+  }
   const zone: Building = {
     id: "p7-zone",
     type: "cottage",
@@ -55,7 +69,7 @@ function cityWithRunningZone(durationMs: number): { city: CityState; zoneId: str
       ],
     },
   }
-  return { city: { ...base, buildings: [...base.buildings, hall, zone] }, zoneId: zone.id, near, far }
+  return { city: { ...base, buildings: [...base.buildings, hall, road, zone] }, zoneId: zone.id, near, far }
 }
 
 function moveZone(city: CityState, id: string, pos: { x: number; y: number }): CityState {

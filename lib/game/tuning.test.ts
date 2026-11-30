@@ -66,11 +66,12 @@ describe("tuning defaults", () => {
       air_strike: ["attack", { cityCash: 3 }, 120, 900_000, 3, 40, 0, undefined],
       shield_wall: ["defence", { simoleons: 500 }, 15, 600_000, 0, 0, 3_600_000, 100],
     })
-    expect(Object.fromEntries(Object.entries(DISASTER_CARDS).map(([k, c]) => [k, [c.points, c.durationMs, c.productionMultiplier, c.incomeMultiplier]]))).toEqual({
-      blackout: [50, 3_600_000, 0.5, 1],
-      recession: [50, 3_600_000, 1, 0.5],
-      earthquake: [100, 7_200_000, 0.5, 0.5],
-    })
+    // All 24 City Wars roster cards share the generic placeholder effect (approximate).
+    expect(Object.keys(DISASTER_CARDS)).toHaveLength(24)
+    for (const c of Object.values(DISASTER_CARDS)) {
+      expect([c.points, c.durationMs, c.productionMultiplier, c.incomeMultiplier]).toEqual([50, 3_600_000, 0.5, 0.5])
+      expect(c.approximate).toBe(true)
+    }
   })
   it("existing modules re-export the same objects", () => {
     expect(config.STREETCARS).toBe(STREETCARS)

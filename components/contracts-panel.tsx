@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { ITEM_IDS, MATERIAL_IDS } from "@/lib/game/config"
+import { STORABLE_IDS } from "@/lib/game/config"
 import type { CityState } from "@/lib/game/types"
 import {
   api,
@@ -34,7 +34,7 @@ export interface ContractsPanelProps {
 
 type Tab = "incoming" | "outgoing" | "history"
 type Action = "accept" | "decline" | "cancel"
-const TRADABLE: readonly string[] = [...MATERIAL_IDS, ...ITEM_IDS]
+const TRADABLE: readonly string[] = STORABLE_IDS
 const label = (id: string) => id.replace(/_/g, " ")
 const whole = (t: string) => (/^\d+$/.test(t.trim()) ? Number(t.trim()) : 0)
 

@@ -1,7 +1,7 @@
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 import { createInitialCity } from "./engine"
-import { HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_UPGRADE_COST_BY_LEVEL } from "./hotspots.catalogue"
+import { HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_ROSTER, HOT_SPOT_UPGRADE_COST_BY_LEVEL } from "./hotspots.catalogue"
 import { hotSpotPlacementAllowed, hotSpotUpgradeCost, upgradeHotSpot } from "./hotspots"
 import type { Building } from "./types"
 
@@ -14,7 +14,14 @@ const REGIONS = ["green_valley", "cactus_canyon", "limestone_cliffs", "frosty_fj
 function cityWith(type: string, level: number, balances: Record<string, number>) {
   const base = createInitialCity("hotspot-prop", 0)
   const building = { id: "hs1", type, x: 0, y: 0, level, builtAt: 0 } as unknown as Building
-  return { ...base, buildings: [...base.buildings, building], regionalCurrency: balances }
+  // Enough residents to satisfy every specialization's Hot_Spot population gate.
+  const home = { id: "home", type: "cottage", x: 8, y: 0, level: 1, residents: 2_000_000 } as unknown as Building
+  return { ...base, buildings: [...base.buildings, building, home], regionalCurrency: balances }
+}
+
+function wideFor(type: string): boolean {
+  const entry = HOT_SPOT_ROSTER.find((h) => h.id === type)
+  return entry !== undefined && entry.width * entry.height === 6
 }
 
 const balancesArb = fc.record({
@@ -36,7 +43,7 @@ describe("Property 1: Hot Spot upgrade and placement are all-or-nothing", () => 
           const native = HOT_SPOT_NATIVE_REGIONS[type]
           const city = cityWith(type, level, balances)
           const before = JSON.parse(JSON.stringify(city))
-          const cost = hotSpotUpgradeCost(level)
+          const cost = hotSpotUpgradeCost(level, wideFor(type))
           const res = upgradeHotSpot(city, "hs1", 0)
           expect(city).toEqual(before)
           const shouldSucceed = level < HOT_SPOT_MAX_LEVEL && balances[native as keyof typeof balances] >= cost

@@ -554,6 +554,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const placingDef = placing ? BUILDING_BY_ID.get(placing) : undefined
   const movingBuilding = moving ? city.buildings.find((b) => b.id === moving.id) ?? null : null
   const movingDef = movingBuilding ? BUILDING_BY_ID.get(movingBuilding.type) : undefined
+  const hasCityHall = city.buildings.some((b) => b.type === "city_hall")
 
   const xpIntoLevel = city.xp
   const xpForNext = xpNeededForLevel(city.level)
@@ -1185,12 +1186,19 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const renderInspector = () => {
     if (!selected || !selectedDef) {
       return (
-        <Card title={city.buildings.length === 0 ? "Found your city" : "City hall"}>
+        <Card title={hasCityHall ? "City hall" : "Found your city"}>
           <p className="mn-muted">
-            {city.buildings.length === 0
-              ? "Blank canvas! Open the Build menu and place your City Hall first — it anchors the road network. Then lay roads and everything else follows."
-              : "Click a building on the map to inspect it. Roads connect your city to City Hall — buildings touching the network work, the rest sit idle."}
+            {hasCityHall
+              ? "Click a building on the map to inspect it. Roads connect your city to City Hall — buildings touching the network work, the rest sit idle."
+              : city.buildings.length === 0
+                ? "Blank canvas! Open the Build menu and place your City Hall first — it anchors the road network. Then lay roads and everything else follows."
+                : "You have roads but no City Hall yet — place City Hall next to the road network; it anchors connectivity."}
           </p>
+          {!hasCityHall && (
+            <button className="mn-btn primary" onClick={() => startPlacing("city_hall")}>
+              <Building2 size={15} /> Place City Hall
+            </button>
+          )}
           <div className="mn-stat-list">
             <div><MapIcon size={15} /><span>Connected</span><b>{stats.connectedBuildings}/{stats.totalBuildings}</b></div>
             <div><Factory size={15} /><span>Buildings</span><b>{city.buildings.length}</b></div>
@@ -1465,6 +1473,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     <div className="mn-build-layout">
       <Card title="Build menu" className={`mn-build-list${compact ? " mn-bottom-sheet" : ""}`}>
         <div className="mn-build-tools">
+          {!hasCityHall && (
+            <button className="mn-btn small primary" onClick={() => startPlacing("city_hall")}>
+              <Building2 size={13} /> Place City Hall
+            </button>
+          )}
           <button className={`mn-btn small ${upgradingRoad ? "primary" : ""}`} onClick={startUpgradingRoad}>
             <ArrowUp size={13} /> Upgrade road
           </button>

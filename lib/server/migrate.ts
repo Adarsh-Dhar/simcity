@@ -96,6 +96,6 @@ export async function migrateOrExit(databaseUrl: string): Promise<void> {
   } catch (err) {
     const version = err instanceof MigrationError ? err.version : undefined
     console.error(`[migrate] FATAL: migration failed${version ? ` at version ${version}` : ""}. Exiting.`)
-    process.exit(1)
+    throw err
   }
 }

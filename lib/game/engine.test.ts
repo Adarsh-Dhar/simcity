@@ -178,6 +178,32 @@ describe("actions", () => {
     expect(validatePlacement(second.state, { type: "cottage", x: 16, y: 14 })?.code ?? "ok").toBe("ok")
   })
 
+  it("rejects buildings that touch only the City Hall — the hall is not a road", () => {
+    const city = seededCity("hall-adjacent")
+    // (8,12) sits directly below the City Hall footprint and far from the street column.
+    expect(validatePlacement(city, { type: "cottage", x: 8, y: 12 })?.code).toBe("no_road")
+    // The same cottage one column east touches the street and is fine.
+    expect(validatePlacement(city, { type: "cottage", x: 14, y: 24 })?.code ?? "ok").toBe("ok")
+  })
+
+  it("keeps pre-laid roads unconnected until City Hall is placed", () => {
+    const city = createInitialCity("roads-first", T0)
+    const road = placeBuilding(city, { type: "street", x: 12, y: 10 }, T0)
+    expect(road.ok).toBe(true)
+    if (!road.ok) return
+
+    const before = validatePlacement(road.state, { type: "cottage", x: 14, y: 10 })
+    expect(before?.code).toBe("no_road")
+    expect(before?.message).toContain("City Hall")
+
+    const hall = placeBuilding(road.state, { type: "city_hall", x: 8, y: 8 }, T0)
+    expect(hall.ok).toBe(true)
+    if (!hall.ok) return
+    const segment = hall.state.buildings.find((b) => b.type === "street")
+    expect(segment?.connected).toBe(true)
+    expect(validatePlacement(hall.state, { type: "cottage", x: 14, y: 10 })?.code ?? "ok").toBe("ok")
+  })
+
   it("snaps roads to even coordinates", () => {
     const city = createInitialCity("snap", T0)
     const placed = placeBuilding(city, { type: "street", x: 21, y: 23 }, T0)

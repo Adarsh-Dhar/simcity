@@ -89,7 +89,7 @@ describe("purchaseRegionalGood", () => {
   const withCurrency = (n: number) => ({ ...createInitialCity("p", NOW), regionalCurrency: { green_valley: n } })
 
   it("debits and grants in one step", () => {
-    const price = gv.regionalGoods[0].price
+    const price = gv.regionalGoods[0].price ?? 0
     const r = purchaseRegionalGood(withCurrency(price * 2), "green_valley", "recycled_fabric", 2)
     expect(r.ok).toBe(true)
     if (!r.ok) return

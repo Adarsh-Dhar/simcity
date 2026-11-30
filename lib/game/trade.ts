@@ -4,11 +4,10 @@
 
 import {
   HOUR_MS,
-  ITEM_IDS,
   MARKET,
-  MATERIAL_IDS,
   SPECIAL_ITEMS,
   SPECIAL_ITEM_IDS,
+  STORABLE_IDS,
   TRADE,
   SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
   type SpecialItemId,
@@ -56,7 +55,7 @@ function listingId(now: number): string {
 // pricing
 
 export function isStorableId(id: string): id is StorableId {
-  return (MATERIAL_IDS as readonly string[]).includes(id) || (ITEM_IDS as readonly string[]).includes(id)
+  return (STORABLE_IDS as readonly string[]).includes(id)
 }
 
 /** Reference (price band centre) per unit. */
@@ -257,7 +256,7 @@ function mulberry32(seed: number): () => number {
 export function generateOffers(at: number): TradeOffer[] {
   const rand = mulberry32(Math.floor(at / 1000))
   const specials = SPECIAL_ITEM_IDS.filter((id) => SPECIAL_ITEMS[id].tradePrice !== undefined)
-  const pool: (StorableId | SpecialItemId)[] = [...specials, ...MATERIAL_IDS, ...ITEM_IDS]
+  const pool: (StorableId | SpecialItemId)[] = [...specials, ...STORABLE_IDS]
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1))
     ;[pool[i], pool[j]] = [pool[j], pool[i]]

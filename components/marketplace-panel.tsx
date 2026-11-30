@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { ITEM_IDS, MATERIAL_IDS } from "@/lib/game/config"
+import { STORABLE_IDS } from "@/lib/game/config"
 import type { CityState } from "@/lib/game/types"
 import {
   api,
@@ -32,7 +32,7 @@ export interface MarketplacePanelProps {
   client?: Pick<ApiClient, "getOrderBook" | "getMarketStats" | "listOrders" | "getTradeHistory" | "placeOrder" | "cancelOrder">
 }
 
-const TRADABLE: readonly string[] = [...MATERIAL_IDS, ...ITEM_IDS]
+const TRADABLE: readonly string[] = STORABLE_IDS
 const label = (id: string) => id.replace(/_/g, " ")
 const fmt = (n: number) => n.toLocaleString("en-US")
 

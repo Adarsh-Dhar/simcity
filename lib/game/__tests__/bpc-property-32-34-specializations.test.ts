@@ -3,6 +3,7 @@ import fc from "fast-check"
 import { BUILDING_BY_ID, SPECIALIZATIONS, SPECIALIZATION_CAPS } from "../config"
 import { footprintTiles } from "../engine"
 import { HOT_SPOT_AREA_BY_LEVEL, HOT_SPOT_BOOST_BY_LEVEL } from "../hotspots.catalogue"
+import { isHotSpotType } from "../hotspots.catalogue"
 import { specializationBonusFor, validateSpecializationPlacement } from "../specializations"
 import { freshCity } from "../test-utils"
 import type { Building } from "../types"
@@ -70,20 +71,29 @@ describe("Property 32: Worship bonus applies only within radius to operational b
 // A Hot_Spot is an area booster: it multiplies the bonus of specialization buildings inside its
 // sourced Area by (1 + Boost). Overlapping Hot_Spots apply only the largest boost once.
 describe("Property 33: Overlapping Hot_Spots apply only the largest boost", () => {
-  const hotSpots = SPECIALIZATIONS.hot_spots.buildings
-  const boostable = Object.values(SPECIALIZATIONS)
-    .filter((s) => s.id !== "hot_spots")
-    .flatMap((s) => s.buildings)
+  const allDefs = Object.values(SPECIALIZATIONS).flatMap((s) => s.buildings)
+  const hotSpots = allDefs.filter((d) => isHotSpotType(d.id))
+  const boostable = allDefs
+    .filter((d) => !isHotSpotType(d.id))
     .filter((d) => d.radius > 0 && (d.bonusType === "happiness" || d.bonusType === "taxMultiplier"))
   const clampLevel = (level: number) => Math.min(Math.max(1, level), HOT_SPOT_BOOST_BY_LEVEL.length)
   const boostAt = (level: number) => HOT_SPOT_BOOST_BY_LEVEL[clampLevel(level) - 1]
-  // Independent oracle for the effect radius: half the larger extent of the level's Area (2x2 table).
-  // Mirrors hotSpotEffectRadius: 2x2 Hot_Spots use the square table, any other footprint the wide table.
-  const areaRadius = (hotSpotDef: (typeof hotSpots)[number], level: number) => {
-    const bdef = BUILDING_BY_ID.get(hotSpotDef.id)
-    const cls = bdef && bdef.width === 2 && bdef.height === 2 ? "square" : "wide"
+  // Independent oracle for the effect Area: the sourced rectangle centred on the Hot_Spot,
+  // square table for 2x2 footprints, wide table otherwise oriented along the long axis.
+  // A spec building is covered when any of its footprint tiles overlaps the rectangle.
+  const coversArea = (spot: Building, level: number, target: Building): boolean => {
+    const bdef = BUILDING_BY_ID.get(spot.type)!
+    const cls = bdef.width === 2 && bdef.height === 2 ? "square" : "wide"
     const a = HOT_SPOT_AREA_BY_LEVEL[cls][clampLevel(level) - 1]
-    return Math.floor(Math.max(a.w, a.h) / 2)
+    const wideAlongX = bdef.width >= bdef.height
+    const w = cls === "wide" && !wideAlongX ? a.h : a.w
+    const h = cls === "wide" && !wideAlongX ? a.w : a.h
+    const cx = spot.x + bdef.width / 2
+    const cy = spot.y + bdef.height / 2
+    const r = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }
+    return footprintTiles(BUILDING_BY_ID.get(target.type)!, target.x, target.y, target.rotation).some(
+      (t) => t.x + 1 > r.x0 && t.x < r.x1 && t.y + 1 > r.y0 && t.y < r.y1,
+    )
   }
 
   for (const type of ["happiness", "taxMultiplier"] as const) {
@@ -101,7 +111,7 @@ describe("Property 33: Overlapping Hot_Spots apply only the largest boost", () =
               mk(`h${i}`, def.id, ZONE_POS.x + off.dx, ZONE_POS.y + off.dy, { level }),
             )
             const maxBoost = placed.reduce(
-              (m, { def, level }, i) => (distance(spots[i], spec) <= areaRadius(def, level) ? Math.max(m, boostAt(level)) : m),
+              (m, { level }, i) => (coversArea(spots[i], level, spec) ? Math.max(m, boostAt(level)) : m),
               0,
             )
             const expected = Math.min(specDef.bonusValue * (1 + maxBoost), SPECIALIZATION_CAPS[type])
@@ -139,7 +149,13 @@ describe("Property 34: Specialization placement is population-gated", () => {
   it("rejects below the unlock Population (reporting it) and allows otherwise", () => {
     fc.assert(
       fc.property(fc.constantFrom(...all), fc.integer({ min: 0, max: 12000 }), ({ spec, def }, population) => {
-        const city = { ...freshCity(), population, level: 99, simoleons: 1e9 }
+        const city = {
+          ...freshCity(),
+          population,
+          level: 99,
+          simoleons: 1e9,
+          regionalCurrency: def.hotSpot && def.nativeRegion ? { [def.nativeRegion]: 1e9 } : {},
+        }
         const err = validateSpecializationPlacement(city, def.id)
         if (population < spec.unlockPopulation) {
           expect(err).not.toBeNull()

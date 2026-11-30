@@ -56,7 +56,8 @@ import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty,
 import { settleOmegaSlots } from "./omega"
 import { removeSkyBridgesAnchoredTo } from "./omegaServices"
 import { computeTraffic } from "./traffic"
-import { specializationBonusFor, specializationPopulationCapacity, validateSpecializationPlacement } from "./specializations"
+import { specializationBonusFor, specializationFor, specializationPopulationCapacity, validateSpecializationPlacement } from "./specializations"
+import { debitRegionalCurrency } from "./store"
 import { applyAbandonment, capOfflineComplaintAge, evaluateNeeds, happyMultiplier, isCompleteZone, reconcileComplaints } from "./complaints"
 import {
   RESIDENTIAL_PLAN_TTL_MS,
@@ -434,11 +435,15 @@ export function computeConnected(buildings: Building[]): Set<string> {
   const connected = new Set<string>()
 
   const hall = buildings.find((b) => b.type === CITY_HALL_ID)
+  const hallTiles: { x: number; y: number }[] = []
   if (hall) {
     const def = defFor(hall)
     if (def) {
       connected.add(hall.id)
-      for (const t of footprintTiles(def, hall.x, hall.y, hall.rotation)) network.add(key(t.x, t.y))
+      for (const t of footprintTiles(def, hall.x, hall.y, hall.rotation)) {
+        network.add(key(t.x, t.y))
+        hallTiles.push(t)
+      }
     }
   }
 
@@ -462,6 +467,10 @@ export function computeConnected(buildings: Building[]): Set<string> {
       }
     }
   }
+
+  // The City Hall seeds the network so roads can connect to it, but its own
+  // tiles are not road — buildings must touch an actual road segment.
+  for (const t of hallTiles) network.delete(key(t.x, t.y))
 
   // Non-road buildings are connected when their footprint touches the network.
   for (const b of buildings) {
@@ -2052,7 +2061,10 @@ export function validatePlacement(
     const touchesRoad = tiles.some((t) =>
       TOUCH_DELTAS.some(([dx, dy]) => networkTiles.has(key(t.x + dx, t.y + dy))),
     )
-    if (!touchesRoad) return err("no_road", `${def.name} must touch a road connected to City Hall.`)
+    if (!touchesRoad) {
+      const hasHall = city.buildings.some((b) => b.type === CITY_HALL_ID)
+      return err("no_road", hasHall ? `${def.name} must touch a road connected to City Hall.` : "Place your City Hall first — it anchors the road network.")
+    }
   }
 
   const providesUtility = (def.provides?.power ?? 0) > 0 || (def.provides?.water ?? 0) > 0
@@ -2082,7 +2094,15 @@ export function placeBuilding(
   const rotation = req.rotation ?? 0
 
   let state = ensureObjectives(city, now)
-  state = payCost(state, def.cost, "construction_cost", `Built ${def.name}`, now, idempotencyKey)
+  // Hot_Spots are bought with the native region's Regional_Currency, not Simoleons.
+  const specDef = specializationFor(req.type)?.def
+  if (specDef?.hotSpot && specDef.nativeRegion && specDef.regionalCost !== undefined) {
+    const debited = debitRegionalCurrency(state, specDef.nativeRegion, specDef.regionalCost)
+    if (!debited.ok) return fail(debited.error)
+    state = debited.state
+  } else {
+    state = payCost(state, def.cost, "construction_cost", `Built ${def.name}`, now, idempotencyKey)
+  }
 
   const residentialDefId = def.category === "housing" ? residentialDefinitionIdForType(def.id) : undefined
   const residentialDef = residentialDefId ? residentialDefinition(residentialDefId) : undefined
@@ -2409,7 +2429,7 @@ function roadNetworkTiles(buildings: Building[], excludeId?: string): Set<string
   for (const b of buildings) {
     if (b.id === excludeId || !connected.has(b.id)) continue
     const bd = defFor(b)
-    if (!bd || (bd.category !== "road" && b.type !== CITY_HALL_ID)) continue
+    if (!bd || bd.category !== "road") continue
     for (const t of footprintTiles(bd, b.x, b.y, b.rotation)) networkTiles.add(key(t.x, t.y))
   }
   return networkTiles
@@ -2440,7 +2460,10 @@ export function validateMove(city: CityState, req: MoveRequest): PlacementError 
     const touchesRoad = tiles.some((t) =>
       TOUCH_DELTAS.some(([dx, dy]) => networkTiles.has(key(t.x + dx, t.y + dy))),
     )
-    if (!touchesRoad) return err("no_road", `${def.name} must touch a road connected to City Hall.`)
+    if (!touchesRoad) {
+      const hasHall = city.buildings.some((b) => b.type === CITY_HALL_ID)
+      return err("no_road", hasHall ? `${def.name} must touch a road connected to City Hall.` : "Place your City Hall first — it anchors the road network.")
+    }
   }
   return null
 }

@@ -23,6 +23,7 @@ import {
   OMEGA_RESEARCH_SLOTS,
   OMEGA_RESEARCH_TIER_ITEM_IDS,
   omegaResearchItemTier,
+  omegaResearchWeightsKnown,
   selectOmegaResearchItem,
   OMEGA_RESIDENTIAL_TYPES,
   OMEGA_UPGRADE_LEVELS,
@@ -247,6 +248,7 @@ export function startResearch(city: CityState, buildingId: string, componentId: 
     outputId: selectOmegaResearchItem(`${slotIdValue}:${componentId}`),
     startedAt: now,
     endsAt: now + recipe.durationSeconds * 1000,
+    approximate: !omegaResearchWeightsKnown(),
   }
   const next = withOmega(city, { ...omega, components: subtract(omega.components, { [componentId]: 1 }), slots: [...slots, slot] })
   return { ok: true, state: withIdempotencyKey(next, idempotencyKey) }

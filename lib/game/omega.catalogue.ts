@@ -131,14 +131,34 @@ export const OMEGA_RESEARCH_RECIPES: Readonly<Record<string, { durationSeconds: 
   omega_material_3: { durationSeconds: 28_800 },
 }
 
-/** Deterministic pseudo-random research output for a slot seed (FNV-1a hash). */
-export function selectOmegaResearchItem(seed: string): string {
+/** True once every research weight has been measured in-game; until then draws are uniform approximations. */
+export function omegaResearchWeightsKnown(): boolean {
+  return OMEGA_RESEARCH_WEIGHTS.every((w) => w.weight != null)
+}
+
+/**
+ * Deterministic weighted research output for a slot seed (FNV-1a hash). `weights`
+ * maps item id -> relative weight; while any weight is null the draw falls back
+ * to uniform and callers should flag the result `approximate`.
+ */
+export function selectOmegaResearchItem(seed: string, weights?: Readonly<Record<string, number | null>>): string {
+  const entries = weights
+    ? Object.keys(weights).map((id) => ({ id, weight: weights[id] ?? null }))
+    : OMEGA_RESEARCH_ITEM_IDS.map((id) => ({ id, weight: null as number | null }))
+  const known = entries.every((e) => e.weight != null)
+  const w = entries.map((e) => (known ? (e.weight as number) : 1))
+  const total = w.reduce((a, b) => a + b, 0)
   let h = 0x811c9dc5
   for (let i = 0; i < seed.length; i++) {
     h ^= seed.charCodeAt(i)
     h = Math.imul(h, 0x01000193)
   }
-  return OMEGA_RESEARCH_ITEM_IDS[(h >>> 0) % OMEGA_RESEARCH_ITEM_IDS.length]
+  let r = ((h >>> 0) / 0x100000000) * total
+  for (let i = 0; i < entries.length; i++) {
+    r -= w[i]
+    if (r < 0) return entries[i].id
+  }
+  return entries[entries.length - 1].id
 }
 
 export interface OmegaUpgradeLevelDef {

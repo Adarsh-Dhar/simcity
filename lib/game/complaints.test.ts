@@ -23,7 +23,8 @@ function cityWithZone(): { city: CityState; zoneId: string } {
     residents: residentialMaxPopulation("residential_zone"),
     tier: "residential_zone",
   }
-  return { city: { ...base, buildings: [...base.buildings, hall, zone] }, zoneId: zone.id }
+  const road: Building = { id: "cmp-road", type: "street", x: 12, y: 10, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] }
+  return { city: { ...base, buildings: [...base.buildings, hall, road, zone] }, zoneId: zone.id }
 }
 
 const zoneOf = (c: CityState, id: string) => c.buildings.find((b) => b.id === id)!

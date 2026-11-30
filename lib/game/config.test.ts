@@ -20,6 +20,7 @@ import {
   SERVICE_NETWORKS,
   SERVICE_NETWORK_IDS,
   SPECIALIZATIONS,
+  STORABLE_IDS,
   STORAGE,
   XP_AWARDS,
   xpNeededForLevel,
@@ -29,6 +30,13 @@ import { RESIDENTIAL_DEFINITIONS, RESIDENTIAL_DEFINITION_IDS } from "./residenti
 import { createInitialCity } from "./engine"
 
 const sum = (o: Record<string, number | undefined>) => Object.values(o).reduce<number>((a, b) => a + (b ?? 0), 0)
+
+describe("storable ids", () => {
+  it("deduplicates the material/item overlap used by tradable UI lists", () => {
+    expect(new Set(STORABLE_IDS).size).toBe(STORABLE_IDS.length)
+    expect(STORABLE_IDS.filter((id) => id === "glass")).toHaveLength(1)
+  })
+})
 
 describe("plots (Req 1.1, 1.8)", () => {
   const starting = PLOTS.filter((p) => p.startsUnlocked)
@@ -238,7 +246,7 @@ describe("specializations (Req 7.1, 7.6)", () => {
     for (const s of Object.values(SPECIALIZATIONS)) {
       for (const b of s.buildings) {
         expect(b.unlockLevel).toBeGreaterThanOrEqual(1)
-        expect(b.cost).toBeGreaterThan(0)
+        expect(b.cost > 0 || b.hotSpot === true).toBe(true)
         expect(b.buildSeconds).toBeGreaterThan(0)
         expect(["happiness", "taxMultiplier", "populationCapacity"]).toContain(b.bonusType)
         expect(b.bonusValue).toBeGreaterThan(0)

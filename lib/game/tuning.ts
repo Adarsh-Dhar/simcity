@@ -3,8 +3,11 @@
  * choice, not derived from rules. See docs/tuning.md for meaning and defaults.
  *
  * This module is a leaf: it must not import from config.ts or any other game
- * module (config.ts imports it), so it stays free of circular imports.
+ * module (config.ts imports it), so it stays free of circular imports. The one
+ * exception is `cityWars.catalogue.ts`, itself a leaf data module.
  */
+
+import { CITY_WARS_CARD_ROSTER } from "./cityWars.catalogue"
 
 // ---- regions (Req 10.3-10.5) ----
 /** Capital_City level that unlocks founding in the first Themed_Region (Req 10.3). */
@@ -189,11 +192,28 @@ export interface DisasterCardDef {
   readonly productionMultiplier: number
   /** Multiplier on the target's income while active (0..1). */
   readonly incomeMultiplier: number
+  /** True while the card's effect is a placeholder pending in-game captures. */
+  readonly approximate?: boolean
 }
 
-export const DISASTER_CARDS: Readonly<Record<string, DisasterCardDef>> = {
-  blackout: { id: "blackout", name: "Blackout", points: 50, durationMs: 3_600_000, productionMultiplier: 0.5, incomeMultiplier: 1 },
-  recession: { id: "recession", name: "Recession", points: 50, durationMs: 3_600_000, productionMultiplier: 1, incomeMultiplier: 0.5 },
-  earthquake: { id: "earthquake", name: "Earthquake", points: 100, durationMs: 7_200_000, productionMultiplier: 0.5, incomeMultiplier: 0.5 },
-}
+/**
+ * Combat Disaster Cards: all 24 reported City Wars cards from
+ * CITY_WARS_CARD_ROSTER. Per-card energy costs, War Supply needs, damage and
+ * durations are unmeasured, so every card keeps the same generic placeholder
+ * effect flagged `approximate` until captures establish the real values.
+ */
+export const DISASTER_CARDS: Readonly<Record<string, DisasterCardDef>> = Object.fromEntries(
+  CITY_WARS_CARD_ROSTER.map((c) => [
+    c.id,
+    {
+      id: c.id,
+      name: c.name,
+      points: 50,
+      durationMs: 3_600_000,
+      productionMultiplier: 0.5,
+      incomeMultiplier: 0.5,
+      approximate: true,
+    } satisfies DisasterCardDef,
+  ]),
+)
 

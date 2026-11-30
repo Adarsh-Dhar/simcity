@@ -721,6 +721,10 @@ export interface ExportHqShipment {
 
 export interface ExportHqState {
   shipment: ExportHqShipment | null
+  /** End of the current open window (community reference: 24 h per cycle). */
+  openUntil?: number
+  /** Start of the next open window, 1-4 days after the previous one closes. */
+  nextOpenAt?: number
 }
 
 export interface CitizenDeal {
@@ -805,6 +809,8 @@ export interface OmegaSlot {
   endsAt: number
   /** True when finished but storage was full; the item waits in the slot (Req 6.12). */
   blocked?: boolean
+  /** True while the research weights are unmeasured, so the UI can mark the draw approximate. */
+  approximate?: boolean
 }
 
 export type ActionResult =

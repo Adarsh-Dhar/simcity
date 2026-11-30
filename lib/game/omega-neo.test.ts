@@ -62,8 +62,8 @@ describe("ControlNet and NeoStorage (Req 7.6-7.8, 7.10)", () => {
     const c = cityWith(active("hall", "city_hall", 40, 40))
     const hall = active("hall", "city_hall", 40, 40)
     const def = BUILDING_BY_ID.get("neostorage")!
-    // Directly left of City Hall, so the footprint touches the connected network.
-    const withStorage = cityWith(hall, active("s", "neostorage", hall.x - def.width, hall.y))
+    // Left of the City Hall, linked to it by a street (buildings must touch a road, not the hall itself).
+    const withStorage = cityWith(hall, active("s", "neostorage", hall.x - def.width, hall.y), active("r", "street", hall.x - 2, hall.y + def.height))
     expect(BUILDING_BY_ID.get("neostorage")?.storageCapacity).toBe(NEO_STORAGE_CAPACITY)
     expect(storageCapacity(withStorage, BASE_TIME) - storageCapacity(c, BASE_TIME)).toBe(NEO_STORAGE_CAPACITY)
   })

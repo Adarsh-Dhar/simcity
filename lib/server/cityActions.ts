@@ -2,13 +2,12 @@ import { z } from "zod"
 import {
   BUILDINGS,
   FACTORY_RECIPES,
-  ITEM_IDS,
   ITEM_RECIPES,
-  MATERIAL_IDS,
   PLOTS,
   RESOURCES,
   ROAD_TYPE_ORDER,
   SPECIAL_ITEM_IDS,
+  STORABLE_IDS,
 } from "../game/config"
 import type { ActionResult, CityState } from "../game/types"
 import * as engine from "../game/engine"
@@ -66,8 +65,8 @@ function ids(values: readonly string[]): [string, ...string[]] {
 
 const buildingType = z.enum(ids(BUILDINGS.map((b) => b.id)))
 const plotId = z.enum(ids(PLOTS.map((p) => p.id)))
-const storableId = z.enum(ids([...MATERIAL_IDS, ...ITEM_IDS]))
-const discardable = z.enum(ids([...RESOURCES, ...MATERIAL_IDS, ...ITEM_IDS, ...SPECIAL_ITEM_IDS]))
+const storableId = z.enum(ids(STORABLE_IDS))
+const discardable = z.enum(ids([...RESOURCES, ...STORABLE_IDS, ...SPECIAL_ITEM_IDS]))
 const itemRecipeId = z.enum(
   ids([...new Set(Object.values(ITEM_RECIPES).flatMap((d) => d.recipes.map((r) => r.id)))] as [string, ...string[]]),
 )

@@ -165,3 +165,16 @@ export const HOT_SPOT_UPGRADE_POPULATION: Readonly<Record<"education" | "transpo
   entertainment: [3000, 6000, 12000, 24000, 36000, 54000, 108000, 216000, 430000, 860000],
   gambling: [3500, 7000, 14000, 28000, 42000, 63000, 126000, 252000, 500000, 1000000],
 }
+
+/**
+ * Building ids that are Hot Spots: the 20-entry community roster plus the
+ * retired `spec_hot_*` placeholders kept in `hot_spots` so old saves still
+ * load and upgrade. The six older retired placeholders (`spec_food_court`,
+ * `spec_night_market`, `spec_beach_club`, `spec_rooftop_lounge`,
+ * `spec_tech_hub`, `spec_skyline_lofts`) predate the roster and are no
+ * longer treated as Hot Spots.
+ */
+export const HOT_SPOT_IDS: ReadonlySet<string> = new Set(HOT_SPOT_ROSTER.map((h) => h.id))
+
+/** True for roster Hot Spots and retired `spec_hot_*` placeholders; false for every other building. */
+export const isHotSpotType = (t: string): boolean => HOT_SPOT_IDS.has(t) || t.startsWith("spec_hot_")

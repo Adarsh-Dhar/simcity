@@ -60,6 +60,7 @@ describe("landmark bonus application (Req 28.2, 28.3)", () => {
       ...base,
       buildings: [
         mk("hall", "city_hall", 10, 10),
+        mk("road", "street", 14, 12),
         mk("mon", monument.id, 14, 10, { status: "under_construction", endsAt }),
       ],
       simoleons: 1_000_000,

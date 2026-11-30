@@ -29,7 +29,9 @@ function cityWithComplaint(createdAt: number): CityState {
     // No providers exist, so this unmet-need complaint persists through settlement.
     complaints: [{ id: "p27-c", type: "no_sewage", buildingId: ZONE_ID, createdAt }],
   }
-  return { ...base, buildings: [...base.buildings, hall, zone], lastSettledAt: BASE_TIME }
+  // A street linking the zone to the City Hall's road connection.
+  const road: Building = { id: "p27-road", type: "street", x: 12, y: 10, ...common }
+  return { ...base, buildings: [...base.buildings, hall, road, zone], lastSettledAt: BASE_TIME }
 }
 
 describe("Property 27: Offline grace-period accrual is capped like other offline settlement", () => {

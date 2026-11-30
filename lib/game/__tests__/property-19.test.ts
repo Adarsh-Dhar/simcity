@@ -13,7 +13,13 @@ const arbEntry = fc.constantFrom(...ALL)
 const arbPos = arbPlaceRequest.map((r) => ({ x: r.x, y: r.y, rotation: r.rotation }))
 
 function withState(population: number, level: number, simoleons: number): CityState {
-  return { ...freshCity("p19", BASE_TIME), population, level, simoleons }
+  return {
+    ...freshCity("p19", BASE_TIME),
+    population,
+    level,
+    simoleons,
+    regionalCurrency: { green_valley: 1e9, limestone_cliffs: 1e9, frosty_fjords: 1e9, sunny_isles: 1e9, cactus_canyon: 1e9 },
+  }
 }
 
 function expectRejected(city: CityState, type: string, pos: { x: number; y: number; rotation?: 0 | 1 | 2 | 3 }, code: string) {
@@ -70,6 +76,8 @@ describe("Property 19: Specialization building placement gating", () => {
         fc.nat(1_000_000),
         arbPos,
         ({ spec, def }, popExtra, lvlExtra, shortPick, pos) => {
+          // Hot_Spots are gated by native-region Regional_Currency, not Simoleons.
+          fc.pre(def.hotSpot !== true)
           const simoleons = shortPick % def.cost
           expectRejected(withState(spec.unlockPopulation + popExtra, def.unlockLevel + lvlExtra, simoleons), def.id, pos, "unaffordable")
         },

@@ -81,7 +81,13 @@ export function sellableOmegaItems(city: CityState): { itemId: string; held: num
   return out.sort((a, b) => a.itemId.localeCompare(b.itemId))
 }
 
+/** True outside production builds; advisor price fixtures are development-only until measured. */
+function advisorFixturesEnabled(): boolean {
+  return process.env.NODE_ENV !== "production"
+}
+
 function unitPriceFor(itemId: string): number | null {
+  if (!advisorFixturesEnabled()) return null
   const tier = omegaResearchItemTier(itemId)
   if (tier === null) return null
   return DEVELOPMENT_ONLY_OMEGA_ADVISOR_PRICE_FIXTURE.unitPriceByTier[tier] ?? null

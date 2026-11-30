@@ -18,7 +18,10 @@ function foundedCity(): CityState {
   for (let y = hallBuilding.y - 4; y < hallBuilding.y + 8; y += 2) {
     for (let x = hallBuilding.x - 4; x < hallBuilding.x + 8; x += 2) {
       const road = placeBuilding(city, { type: "street", x, y }, 1_000)
-      if (road.ok) return road.state
+      if (road.ok) {
+        city = road.state
+        if (city.buildings.some((b) => b.type === "street" && b.connected)) return city
+      }
     }
   }
   throw new Error("road placement failed")

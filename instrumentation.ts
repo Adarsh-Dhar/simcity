@@ -7,7 +7,7 @@ export async function register(): Promise<void> {
     assertProductionConfig()
   } catch (err) {
     console.error(`[config] FATAL: ${err instanceof Error ? err.message : "invalid configuration"}. Exiting.`)
-    process.exit(1)
+    throw err instanceof Error ? err : new Error("invalid configuration")
   }
   // Skip when no database is configured (e.g. the offline client build/dev flow).
   if (!process.env.DATABASE_URL) return

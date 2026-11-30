@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import { ITEM_IDS, MATERIAL_IDS, TRADE } from "@/lib/game/config"
+import { STORABLE_IDS, TRADE } from "@/lib/game/config"
 import { depotSlotLimit, referencePrice } from "@/lib/game/trade"
 import type { CityState, StorableId, TradeListing } from "@/lib/game/types"
 import { api, type ApiClient, type MarketOrderView } from "@/lib/client/api"
@@ -23,7 +23,7 @@ export interface TradeDepotPanelProps {
   client?: Pick<ApiClient, "placeOrder" | "cancelOrder" | "listOrders">
 }
 
-const STORABLE: readonly StorableId[] = [...MATERIAL_IDS, ...ITEM_IDS]
+const STORABLE: readonly StorableId[] = STORABLE_IDS
 
 function remaining(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000))

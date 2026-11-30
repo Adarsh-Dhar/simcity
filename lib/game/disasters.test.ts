@@ -114,7 +114,8 @@ describe("damaged buildings contribute nothing (Req 28.10)", () => {
     expect(zoneTaxPerHour({ ...zone, damage: { disasterId: "d", repairCost: 5 } })).toBe(0)
 
     const farm = mk("farm", "farm", 24, 22)
-    const run = (b: Building) => settle(cityWith([hall, b], { lastSettledAt: T0 }), T0 + 3_600_000).state.buildings.find((x) => x.id === "farm")!.buffer
+    const road = mk("road", "street", 24, 20)
+    const run = (b: Building) => settle(cityWith([hall, road, b], { lastSettledAt: T0 }), T0 + 3_600_000).state.buildings.find((x) => x.id === "farm")!.buffer
     expect(run(farm)).toBeGreaterThan(0)
     expect(run({ ...farm, damage: { disasterId: "d", repairCost: 5 } })).toBe(0)
   })
@@ -155,7 +156,8 @@ describe("repair (Req 28.8, 28.9, 28.11)", () => {
     const fire = mk("fire", "fire_station", 20, 24)
     const cottage = mk("cot", "cottage", 24, 20, { damage: { disasterId: "d", repairCost: 25 } })
     const far = mk("far", "cottage", 44, 44, { damage: { disasterId: "d", repairCost: 25 } })
-    const city = cityWith([hall, fire, cottage, far])
+    const road = mk("road", "street", 24, 22)
+    const city = cityWith([hall, fire, cottage, far, road])
     const discount = Math.floor(25 * DISASTERS.serviceRepairDiscount)
     expect(repairCostNow(city, cottage)).toBe(25 - discount)
     expect(repairCostNow(city, far)).toBe(25)

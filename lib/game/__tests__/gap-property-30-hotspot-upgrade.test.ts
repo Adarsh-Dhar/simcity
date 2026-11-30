@@ -2,24 +2,33 @@ import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 
 import { SPECIALIZATIONS } from "../config"
+import { HOT_SPOT_ROSTER, isHotSpotType } from "../hotspots.catalogue"
 import { hotSpotUpgradeCost, upgradeHotSpot } from "../hotspots"
 import { freshCity } from "../test-utils"
 import type { Building, CityState } from "../types"
 
-const upgradable = SPECIALIZATIONS.hot_spots.buildings.filter((d) => d.nativeRegion && d.maxLevel)
+const allSpecBuildings = Object.values(SPECIALIZATIONS).flatMap((s) => s.buildings)
+const upgradable = allSpecBuildings.filter((d) => isHotSpotType(d.id) && !d.retired)
 const otherTypes = [
   "cottage",
-  ...Object.values(SPECIALIZATIONS)
-    .filter((s) => s.id !== "hot_spots")
-    .flatMap((s) => s.buildings.map((d) => d.id)),
+  ...allSpecBuildings.filter((d) => !isHotSpotType(d.id)).map((d) => d.id),
 ]
+
+function wideFor(type: string): boolean {
+  const entry = HOT_SPOT_ROSTER.find((h) => h.id === type)
+  return entry !== undefined && entry.width * entry.height === 6
+}
 
 function mk(type: string, level: number): Building {
   return { id: "b1", type, x: 0, y: 0, rotation: 0, level, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] } as Building
 }
 
+// A housing building whose residents satisfy every Hot_Spot population gate, so
+// only the currency balance decides the outcome.
+const HOME = { id: "home", type: "cottage", x: 8, y: 0, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [], residents: 2_000_000 } as Building
+
 function cityWith(b: Building, regionalCurrency: Record<string, number>): CityState {
-  return { ...freshCity(), buildings: [b], regionalCurrency }
+  return { ...freshCity(), buildings: [b, HOME], regionalCurrency }
 }
 
 // Feature: buildit-parity-gap-closure, Property 30: Hot Spot upgrade is a target-currency-level gate
@@ -40,7 +49,7 @@ describe("Feature: buildit-parity-gap-closure, Property 30: Hot Spot upgrade is 
   it("rejects when balance < cost, leaving state unchanged", () => {
     fc.assert(
       fc.property(fc.constantFrom(...upgradable), fc.integer({ min: 1, max: 9 }), fc.nat(), (def, level, n) => {
-        const cost = hotSpotUpgradeCost(level)
+        const cost = hotSpotUpgradeCost(level, wideFor(def.id))
         const bal = n % cost
         const city = cityWith(mk(def.id, level), { [def.nativeRegion!]: bal })
         const snapshot = JSON.stringify(city)
@@ -69,7 +78,7 @@ describe("Feature: buildit-parity-gap-closure, Property 30: Hot Spot upgrade is 
         fc.integer({ min: 1, max: 9 }),
         fc.oneof(fc.constant(0), fc.integer({ min: 0, max: 5000 })),
         (def, level, surplus) => {
-          const cost = hotSpotUpgradeCost(level)
+          const cost = hotSpotUpgradeCost(level, wideFor(def.id))
           const native = def.nativeRegion!
           const city = cityWith(mk(def.id, level), { [native]: cost + surplus, other: 777 })
           const r = upgradeHotSpot(city, "b1", 0)

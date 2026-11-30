@@ -1,5 +1,5 @@
-import { MARKET } from "./config"
-import { duplicateAction, storageFree, withIdempotencyKey } from "./engine"
+import { BUILDING_BY_ID, MARKET } from "./config"
+import { duplicateAction, isTierZone, storageFree, withIdempotencyKey } from "./engine"
 import {
   OFFICIAL_REGIONS,
   RETIRED_REGION_MAP,
@@ -45,6 +45,24 @@ export function assignNewCity(
   const regionId = picked ?? newId()
   const base = picked === null ? [...regions, { id: regionId, cityCount: 0 }] : regions
   return { regions: base.map((r) => (r.id === regionId ? { ...r, cityCount: r.cityCount + 1 } : r)), regionId }
+}
+
+/**
+ * Residential population standing in `regionId` within this City, summed over
+ * the residents of its housing buildings. A Satellite_City counts only for its
+ * own themed region (legacy ids are mapped to Official_Region ids first); the
+ * Capital City (no `satelliteTheme`) counts toward every region.
+ */
+export function regionPopulation(city: CityState, regionId: string): number {
+  const theme = city.satelliteTheme
+  if (theme !== undefined) {
+    const mapped = RETIRED_REGION_MAP[theme] ?? theme
+    if (mapped !== (RETIRED_REGION_MAP[regionId] ?? regionId)) return 0
+  }
+  return city.buildings.reduce((sum, b) => {
+    if (!isTierZone(b) || b.abandoned || BUILDING_BY_ID.get(b.type)?.category !== "housing") return sum
+    return sum + (b.residents ?? 0)
+  }, 0)
 }
 
 export type RegionChangeRejection = "region_cooldown" | "region_full" | "not_found" | "same_region"
@@ -236,6 +254,9 @@ export function purchaseRegionalGood(
   const good = region?.regionalGoods.find((g) => g.id === goodId)
   if (!region || !good) return { ok: false, error: { code: "not_found", message: "Unknown region or Regional Good." } }
   if (!Number.isInteger(qty) || qty < 1) return { ok: false, error: { code: "invalid_state", message: "Quantity must be a whole number of at least 1." } }
+  if (good.price === null) {
+    return { ok: false, error: { code: "invalid_state", message: "That Regional Good has no published price." } }
+  }
   const cost = good.price * qty
   if (regionalCurrencyBalance(city, region.id) < cost) {
     return { ok: false, error: { code: "insufficient_funds", message: "Not enough Regional Currency." } }
@@ -266,7 +287,8 @@ export function exportHqRegionId(type: string): string | null {
 
 /**
  * Sells `qty` units of the region's Regional_Good at the Export HQ for the
- * region's Regional_Currency (REGIONAL_GOOD_PRICE per unit, unsourced). The
+ * region's Regional_Currency (per-unit price from the region catalogue; goods
+ * with a null price cannot be exported). The
  * HQ must be active and the City must be that region's Satellite_City. The
  * Regional_Good leaves the inventory and the currency is credited in the same
  * state transition; rejections leave the city untouched.
@@ -294,6 +316,9 @@ export function exportRegionalGood(
   const held = (city.inventory as Record<string, number | undefined>)[good.id] ?? 0
   if (held < qty) return { ok: false, error: { code: "insufficient_input", message: `Not enough ${good.id}.` } }
   const inventory = { ...city.inventory, [good.id]: held - qty } as Inventory
+  if (good.price === null) {
+    return { ok: false, error: { code: "invalid_state", message: "That Regional Good has no published price." } }
+  }
   const credited = creditRegionalCurrency({ ...city, inventory }, regionId, good.price * qty)
   if (!credited.ok) return credited
   return { ok: true, state: withIdempotencyKey(credited.state, idempotencyKey), lines: credited.lines }

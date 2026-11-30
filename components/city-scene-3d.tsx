@@ -1,5 +1,6 @@
 "use client"
 
+import "@/lib/client/three-warning-filter"
 import { lightingAt, type TimeOfDaySetting } from "@/lib/game/lighting"
 import { NightBloom } from "./night-bloom"
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"

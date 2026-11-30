@@ -19,14 +19,15 @@ function mk(id: string, type: string, x: number, y: number): Building {
   return { id, type, x, y, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: false, jobs: [] }
 }
 
-/** City Hall plus one active service building touching its footprint, with a given balance. */
+/** City Hall, a street row connected to it, and one active service building touching the road. */
 function cityWith(type: string, simoleons: number): CityState {
   const base = freshCity("p17", BASE_TIME)
+  const roads = Array.from({ length: 16 }, (_, i) => mk(`b-road-${i}`, "street", 20 + i * 2, 24))
   return {
     ...base,
     simoleons,
     ledger: [],
-    buildings: [mk("a-hall", "city_hall", 20, 20), mk("b-svc", type, 24, 20)],
+    buildings: [mk("a-hall", "city_hall", 20, 20), mk("b-svc", type, 24, 26), ...roads],
   }
 }
 

@@ -181,6 +181,10 @@ function sb(
     retired?: boolean
     width?: number
     height?: number
+    /** Hot_Spots only: purchase and upgrades use the native region's Regional_Currency, not Simoleons. */
+    hotSpot?: boolean
+    /** Hot_Spots only: initial purchase cost in the native region's Regional_Currency. */
+    regionalCost?: number
   } = {},
 ): { spec: SpecializationId; def: SpecializationBuildingDef } {
   return { spec, def: { id, name, unlockLevel, cost, buildSeconds, bonusType, bonusValue, radius, ...extra } }
@@ -226,17 +230,20 @@ const EXTRA_SPEC_ROWS = [
     sb("worship", `spec_${c.id}_temple`, `Grand ${c.name}`, 12 + i, 6000 + i * 500, 2400, "happiness", 5 + (i % 3), 13, { worshipCategory: c.id, icon: wc(c.id) }),
   ]),
   // hot spots: the 20-entry community roster (buildit-supplemental-2026-11-30,
-  // community_reference_user_observations). Purchase price is the observed
-  // native-currency cost approximated as Simoleons until regional-currency
-  // purchase is wired; unlock is population-gated in-game, not level-gated.
-  // `level` bonus scales via hotSpotBonusFactor.
+  // community_reference_user_observations). Each entry sits under its real
+  // specialization (education/transportation/entertainment/gambling) for
+  // unlock gating; purchase and upgrades charge the native region's
+  // Regional_Currency (`regionalCost`), never Simoleons. `level` bonus scales
+  // via hotSpotBonusFactor.
   ...HOT_SPOT_ROSTER.map((h) =>
-    sb("hot_spots", h.id, h.name, 1, h.initialCostRegional, 1200, "taxMultiplier", 0.02, 10, {
+    sb(h.specialization, h.id, h.name, 1, 0, 1200, "taxMultiplier", 0.02, 10, {
       icon: "🔥",
       nativeRegion: h.nativeRegion,
       maxLevel: HOT_SPOT_MAX_LEVEL,
       width: h.width,
       height: h.height,
+      hotSpot: true,
+      regionalCost: h.initialCostRegional,
     }),
   ),
   // retired fictional placeholders kept so existing saves still load.
@@ -1850,6 +1857,9 @@ export const ITEM_IDS: readonly ItemId[] = [
   ...NEW_ITEM_IDS,
 ] as const
 
+/** Unique storable ids; `glass` is intentionally both a MaterialId and a legacy ItemId. */
+export const STORABLE_IDS: readonly (MaterialId | ItemId)[] = [...new Set<MaterialId | ItemId>([...MATERIAL_IDS, ...ITEM_IDS])]
+
 export const SPECIAL_ITEM_ID_LIST = [
   "shovel",
   "plot_marker",
@@ -2535,6 +2545,10 @@ export interface SpecializationBuildingDef {
   nativeRegion?: string
   /** Hot_Spots only: highest upgrade level. */
   maxLevel?: number
+  /** Hot_Spots only: purchase and upgrades use the native region's Regional_Currency, not Simoleons. */
+  hotSpot?: boolean
+  /** Hot_Spots only: initial purchase cost in the native region's Regional_Currency. */
+  regionalCost?: number
   /** Kept so saves still load; not offered for new placement. */
   retired?: boolean
 }

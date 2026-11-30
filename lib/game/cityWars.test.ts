@@ -131,8 +131,8 @@ describe("combat rules (7.4, 7.5, 7.8, 7.9, 7.10, 8.2, 8.5)", () => {
     expect(repairBuilding(city(), id)).toEqual({ ok: false, error: "not_damaged" })
   })
   it("disaster cards need ownership and expire", () => {
-    expect(applyDisasterCard("blackout", 0, 0)).toEqual({ ok: false, error: "not_owned" })
-    const r = applyDisasterCard("blackout", 1, 100)
+    expect(applyDisasterCard("comic-hand", 0, 0)).toEqual({ ok: false, error: "not_owned" })
+    const r = applyDisasterCard("comic-hand", 1, 100)
     if (!r.ok) throw new Error("play failed")
     expect(activeDisasterMultipliers([r.effect], 101).production).toBe(0.5)
     expect(activeDisasterMultipliers([r.effect], r.effect.endsAt)).toEqual({ production: 1, income: 1 })

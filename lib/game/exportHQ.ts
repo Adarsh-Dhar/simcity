@@ -8,8 +8,8 @@
 // exportHQ.catalogue.ts. Generation is deterministic per (account, building,
 // shipment index) so refreshes never reroll an offer.
 
-import { ITEM_IDS, MATERIAL_IDS } from "./config"
-import { EXPORT_HQ, exportHqGoodsPool } from "./exportHQ.catalogue"
+import { HOUR_MS, ITEM_IDS, MATERIAL_IDS } from "./config"
+import { EXPORT_HQ, exportHqGoodsPool, exportHqRewardValues } from "./exportHQ.catalogue"
 import { exportHqRegionId } from "./regions"
 import { creditRegionalCurrency } from "./store"
 import { duplicateAction, withIdempotencyKey } from "./engine"
@@ -75,20 +75,37 @@ function isHqError(v: HqContext | PlacementError): v is PlacementError {
 // ---------------------------------------------------------------------------
 // generation (deterministic)
 
+const DAY_MS = 24 * HOUR_MS
+const OPEN_WINDOW_MS = EXPORT_HQ.openDurationHours * HOUR_MS
+
+/** Deterministic draw of the closed gap (1-4 days) before the next open window. */
+function drawClosedGapMs(seed: string): number {
+  const rng = rngFor(`exporthq-cycle|${seed}`)
+  const days = EXPORT_HQ.openCycleDaysMin + Math.floor(rng() * (EXPORT_HQ.openCycleDaysMax - EXPORT_HQ.openCycleDaysMin + 1))
+  return days * DAY_MS
+}
+
+/** True while the HQ's open window covers `now`. States without window fields count as open. */
+export function exportHqOpen(state: ExportHqState | undefined, now: number): boolean {
+  if (!state || state.openUntil === undefined) return true
+  return now < state.openUntil
+}
+
 function generateShipment(accountId: string, buildingId: string, index: number, arrivedAt: number, regionId: string): ExportHqShipment {
   const rng = rngFor(`exporthq|${accountId}|${buildingId}|${regionId}|${index}`)
+  const rewards = exportHqRewardValues()
   const pool = exportHqGoodsPool(regionId).filter((id): id is StorableId => STORABLE.has(id))
   const departsAt = arrivedAt + (index === 0 ? EXPORT_HQ.firstTruckDelayMs + EXPORT_HQ.truckStayMs : EXPORT_HQ.truckStayMs)
   const rows = Array.from({ length: EXPORT_HQ.rows }, (_, r) => {
     const cells = Array.from({ length: EXPORT_HQ.cellsPerRow }, (_, c) => {
       const goodId = pool.length > 0 ? pool[Math.floor(rng() * pool.length)] : ("metal" as StorableId)
-      const quantity = randInt(rng, EXPORT_HQ.quantityMin, EXPORT_HQ.quantityMax)
+      const quantity = randInt(rng, rewards.quantityMin, rewards.quantityMax)
       return { goodId, quantity, loaded: false }
     })
-    const reward = Math.max(1, cells.reduce((sum, cell) => sum + cell.quantity, 0) * EXPORT_HQ.rewardPerUnit)
+    const reward = Math.max(1, cells.reduce((sum, cell) => sum + cell.quantity, 0) * rewards.rewardPerUnit)
     return { cells, reward, completed: false }
   })
-  const fullBonus = Math.max(1, Math.floor(rows.reduce((sum, row) => sum + row.reward, 0) * EXPORT_HQ.fullBonusFraction))
+  const fullBonus = Math.max(1, Math.floor(rows.reduce((sum, row) => sum + row.reward, 0) * rewards.fullBonusFraction))
   return {
     id: `exp-${buildingId}-${index}`,
     index,
@@ -123,18 +140,50 @@ export function advanceExportHq(city: CityState, now: number): CityState {
   for (const b of city.buildings) {
     const regionId = exportHqRegionId(b.type)
     if (!regionId || b.status !== "active" || city.satelliteTheme !== regionId) continue
-    const prev = exportHq[b.id]
-    const shipment = prev?.shipment ?? null
-    if (!shipment) {
+    let st = exportHq[b.id]
+    if (!st) {
+      // First sighting: open immediately for one 24 h window, then close for 1-4 days.
+      const nextOpenAt = now + OPEN_WINDOW_MS + drawClosedGapMs(`${city.id}|${b.id}|init`)
       exportHq[b.id] = {
         shipment: generateShipment(city.id, b.id, 0, now, regionId),
+        openUntil: now + OPEN_WINDOW_MS,
+        nextOpenAt,
       }
       changed = true
       continue
     }
+    // Backfill the window fields on saves written before the cycle existed.
+    if (st.openUntil === undefined) {
+      st = { ...st, openUntil: now + OPEN_WINDOW_MS, nextOpenAt: now + OPEN_WINDOW_MS + drawClosedGapMs(`${city.id}|${b.id}|${st.shipment?.index ?? 0}`) }
+      exportHq[b.id] = st
+      changed = true
+    }
+    if (now >= (st.nextOpenAt ?? Infinity)) {
+      // Closed gap elapsed: reopen for 24 h and queue the next closed gap.
+      const openUntil = now + OPEN_WINDOW_MS
+      const nextIndex = (st.shipment?.index ?? -1) + 1
+      exportHq[b.id] = {
+        shipment: generateShipment(city.id, b.id, nextIndex, now, regionId),
+        openUntil,
+        nextOpenAt: openUntil + drawClosedGapMs(`${city.id}|${b.id}|${st.nextOpenAt}`),
+      }
+      changed = true
+      continue
+    }
+    if (!exportHqOpen(st, now)) {
+      // Closed window: no truck is present.
+      if (st.shipment !== null) {
+        exportHq[b.id] = { ...st, shipment: null }
+        changed = true
+      }
+      continue
+    }
+    const shipment = st.shipment
+    if (!shipment) continue
     if (now >= shipment.truck.nextArrivalAt) {
       const arrivedAt = shipment.truck.nextArrivalAt
       exportHq[b.id] = {
+        ...st,
         shipment: generateShipment(city.id, b.id, shipment.index + 1, arrivedAt, regionId),
       }
       changed = true
@@ -177,7 +226,9 @@ export function loadExportHqCell(
   const ctx = hqContext(city, buildingId)
   if (isHqError(ctx)) return fail(ctx.code, ctx.message)
   const advanced = advanceExportHq(city, now)
-  const shipment = advanced.exportHq?.[buildingId]?.shipment
+  const hqState = advanced.exportHq?.[buildingId]
+  if (!exportHqOpen(hqState, now)) return fail("invalid_state", "The Export HQ is closed. Wait for its next opening.")
+  const shipment = hqState?.shipment
   if (!shipment) return fail("invalid_state", "No shipment is waiting at the Export HQ.")
   if (!truckPresent(shipment, now)) return fail("invalid_state", "The truck has departed. Wait for the next arrival.")
   const row = shipment.rows[rowIndex]

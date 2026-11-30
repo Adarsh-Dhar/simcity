@@ -1,3 +1,4 @@
+import { REGIONAL_PACK_ALIASES } from "./supply.catalogue"
 import { FIRST_REGION_CAPITAL_LEVEL, REGION_POPULATION_MILESTONES } from "./tuning"
 
 /**
@@ -20,8 +21,8 @@ export interface RegionalGoodDef {
   id: string
   /** Id of the region's currency; must equal `OfficialRegionDef.currency.id`. */
   currencyId: string
-  /** Price of one unit, in the region's currency. */
-  price: number
+  /** Price of one unit, in the region's currency; null = unpriced (purchase/export rejected). 10 is the previous unsourced placeholder pending captures. */
+  price: number | null
 }
 
 /** A regional commercial product (community reference; runtime ids snake_cased). */
@@ -61,8 +62,14 @@ const RETRIEVED = "2026-11-27"
 const WIKI = "https://simcity-buildit.fandom.com/wiki/"
 const src = (page: string): SourceRef => ({ url: `${WIKI}${page}`, retrieved: RETRIEVED })
 
-/** Price of one Regional_Good unit. Unsourced (no published price); see docs/parity-sources.md. */
-export const REGIONAL_GOOD_PRICE = 10
+/**
+ * Maps an `OFFICIAL_REGIONS` catalogue id (regionalGoods / commercialGoods /
+ * buildings / resources) to the runtime id used by the supply catalogue and
+ * inventories. Reviewed alias map lives in `supply.catalogue.ts`; ids without
+ * an alias resolve to themselves.
+ */
+export const canonicalGoodId = (id: string): string =>
+  REGIONAL_PACK_ALIASES.find((a) => a.regionsCatalogueId === id)?.runtimeId ?? id
 
 export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
   {
@@ -74,7 +81,7 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     currency: { id: "leaf_simoleons", name: "Leaf Simoleons" },
     buildings: ["green_factory", "eco_shop"],
     resources: ["recycled_fabric"],
-    regionalGoods: [{ id: "recycled_fabric", currencyId: "leaf_simoleons", price: REGIONAL_GOOD_PRICE }],
+    regionalGoods: [{ id: "recycled_fabric", currencyId: "leaf_simoleons", price: 10 }],
     commercialGoods: [
       { id: "reusable_bag", name: "Reusable Bag", shopId: "eco_shop" },
       { id: "ecological_shoes", name: "Ecological Shoes", shopId: "eco_shop" },
@@ -97,7 +104,7 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     currency: { id: "cactus_simoleons", name: "Cactus Simoleons" },
     buildings: ["oil_plant", "car_parts"],
     resources: ["crude_oil"],
-    regionalGoods: [{ id: "crude_oil", currencyId: "cactus_simoleons", price: REGIONAL_GOOD_PRICE }],
+    regionalGoods: [{ id: "crude_oil", currencyId: "cactus_simoleons", price: 10 }],
     commercialGoods: [
       { id: "motor_oil", name: "Motor Oil", shopId: "car_parts" },
       { id: "car_tire", name: "Car Tire", shopId: "car_parts" },
@@ -120,7 +127,7 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     currency: { id: "lime_simoleons", name: "Lime Simoleons" },
     buildings: ["mulberry_grove", "silk_store"],
     resources: ["silk"],
-    regionalGoods: [{ id: "silk", currencyId: "lime_simoleons", price: REGIONAL_GOOD_PRICE }],
+    regionalGoods: [{ id: "silk", currencyId: "lime_simoleons", price: 10 }],
     commercialGoods: [
       { id: "string", name: "String", shopId: "silk_store" },
       { id: "fan", name: "Fan", shopId: "silk_store" },
@@ -143,7 +150,7 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     currency: { id: "fish_simoleons", name: "Fish Simoleons" },
     buildings: ["fishery", "fish_marketplace"],
     resources: ["fish"],
-    regionalGoods: [{ id: "fish", currencyId: "fish_simoleons", price: REGIONAL_GOOD_PRICE }],
+    regionalGoods: [{ id: "fish", currencyId: "fish_simoleons", price: 10 }],
     commercialGoods: [
       { id: "canned_fish", name: "Canned Fish", shopId: "fish_marketplace" },
       { id: "fish_soup", name: "Fish Soup", shopId: "fish_marketplace" },
@@ -166,7 +173,7 @@ export const OFFICIAL_REGIONS: readonly OfficialRegionDef[] = [
     currency: { id: "wave_simoleons", name: "Wave Simoleons" },
     buildings: ["coconut_farm", "tropical_products_store"],
     resources: ["coconut"],
-    regionalGoods: [{ id: "coconut", currencyId: "wave_simoleons", price: REGIONAL_GOOD_PRICE }],
+    regionalGoods: [{ id: "coconut", currencyId: "wave_simoleons", price: 10 }],
     commercialGoods: [
       { id: "coconut_oil", name: "Coconut Oil", shopId: "tropical_products_store" },
       { id: "face_cream", name: "Face Cream", shopId: "tropical_products_store" },

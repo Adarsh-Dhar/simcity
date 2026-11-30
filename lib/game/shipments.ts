@@ -7,9 +7,8 @@
 import {
   ADDED_ITEMS,
   CITIZEN_DEALS,
-  ITEM_IDS,
-  MATERIAL_IDS,
   SIMULATED_SIMULATED_RESOURCE_REFERENCE_PRICES,
+  STORABLE_IDS,
 } from "./config"
 import { OFFICIAL_REGIONS } from "./regions.catalogue"
 import { bumpAchievement } from "./achievements"
@@ -48,7 +47,7 @@ function randInt(rng: () => number, min: number, max: number): number {
 /** Storable items available at `level` (added items unlock at their level). */
 function itemPool(level: number): StorableId[] {
   const locked = new Set(ADDED_ITEMS.filter((i) => i.unlockLevel > level).map((i) => i.id as string))
-  return [...MATERIAL_IDS, ...ITEM_IDS].filter((id) => !locked.has(id)) as StorableId[]
+  return STORABLE_IDS.filter((id) => !locked.has(id)) as StorableId[]
 }
 
 function referenceValue(items: ItemQuantities): number {
@@ -111,6 +110,11 @@ function dealCurrencyFor(city: CityState): { currency: "simoleons" | "regional_s
   return region ? { currency: "regional_simoleons", regionalCurrencyId: region.currency.id } : { currency: "simoleons", regionalCurrencyId: null }
 }
 
+/** True outside production builds; deal reward fixtures are development-only until measured. */
+function citizenDealFixturesEnabled(): boolean {
+  return process.env.NODE_ENV !== "production"
+}
+
 /** The Citizen_Deals offered in generation slot `slot`. Pure. */
 export function generateDeals(
   accountId: string,
@@ -130,14 +134,18 @@ export function generateDeals(
     const items = pickItems(rng, level, CITIZEN_DEALS.minItems, CITIZEN_DEALS.maxItems, CITIZEN_DEALS.baseMaxQty, CITIZEN_DEALS.levelsPerQty, CITIZEN_DEALS.maxQtyCap, isRegional ? pay.heldItemIds : undefined)
     if (isRegional && Object.keys(items).length === 0) break
     const value = referenceValue(items)
-    const offeredAmount = Math.max(1, Math.floor(value * DEVELOPMENT_ONLY_CITIZEN_DEAL_REWARD_FIXTURE.fractionOfReferenceValue))
+    // Real deal rewards are unmeasured: outside development builds the offer
+    // reports a null reward instead of the approximation fixture.
+    const offeredAmount = citizenDealFixturesEnabled()
+      ? Math.max(1, Math.floor(value * DEVELOPMENT_ONLY_CITIZEN_DEAL_REWARD_FIXTURE.fractionOfReferenceValue))
+      : undefined
     const qty = Object.values(items).reduce((a, b) => a + (b ?? 0), 0)
     deals.push({
       id: `deal-${slot}-${index}`,
       index,
       slot,
       items,
-      reward: { simoleons: offeredAmount, xp: Math.max(1, Math.floor(value * CITIZEN_DEALS.xpPerValue)) },
+      reward: { simoleons: offeredAmount ?? 0, xp: Math.max(1, Math.floor(value * CITIZEN_DEALS.xpPerValue)) },
       expiresAt: (slot + 1) * CITIZEN_DEALS.slotMs,
       // Offer-instance fields. Reward algorithm status: unknown — the
       // DEVELOPMENT_ONLY_CITIZEN_DEAL_REWARD_FIXTURE is a development

@@ -4,14 +4,14 @@
 import { describe, it } from "vitest"
 import fc from "fast-check"
 import { SPECIALIZATIONS, SPECIALIZATION_CAPS } from "../config"
+import { isHotSpotType } from "../hotspots.catalogue"
 import { specializationBonusFor } from "../specializations"
 import type { Building } from "../types"
 
-const hotSpots = SPECIALIZATIONS.hot_spots.buildings.filter((d) => d.radius > 0)
-const otherSpecs = Object.values(SPECIALIZATIONS)
-  .filter((s) => s.id !== "hot_spots")
-  .flatMap((s) => s.buildings)
-  .filter((d) => d.radius > 0)
+const allDefs = Object.values(SPECIALIZATIONS).flatMap((s) => s.buildings)
+const hotSpots = allDefs.filter((d) => isHotSpotType(d.id) && d.radius > 0)
+const otherSpecs = allDefs
+  .filter((d) => !isHotSpotType(d.id) && d.radius > 0)
 
 function mk(id: string, type: string, x: number, y: number, level = 1): Building {
   return { id, type, x, y, rotation: 0, level, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] } as Building

@@ -67,6 +67,9 @@ describe("Property 35: connectivity after road removal", () => {
               }
             }
           }
+          // The City Hall seeds the flood but its own tiles are not road:
+          // buildings must touch an actual road segment.
+          for (const t of tilesOf(HALL.x, HALL.y, HALL.size, HALL.size)) network.delete(t)
           const expected = new Map<string, boolean>([["hall", true]])
           remaining.forEach((r) => expected.set(r.id, reached.has(r.id)))
           houses.forEach((h) => expected.set(h.id, touches(tilesOf(h.x, h.y, house.width, house.height), network)))

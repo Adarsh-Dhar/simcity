@@ -7,13 +7,14 @@ import { ESSENTIAL_SERVICE_GROUPS, ESSENTIAL_SERVICES, SPECIALIZATIONS } from ".
 import { OFFICIAL_REGIONS } from "../regions.catalogue"
 import { createInitialCity } from "../engine"
 import { hotSpotPlacementAllowed, hotSpotUpgradeCost, upgradeHotSpot } from "../hotspots"
-import { HOT_SPOT_BOOST_BY_LEVEL, HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_UPGRADE_COST_BY_LEVEL } from "../hotspots.catalogue"
+import { HOT_SPOT_BOOST_BY_LEVEL, HOT_SPOT_MAX_LEVEL, HOT_SPOT_NATIVE_REGIONS, HOT_SPOT_ROSTER, HOT_SPOT_UPGRADE_COST_BY_LEVEL, isHotSpotType } from "../hotspots.catalogue"
 import { specializationBonusFor } from "../specializations"
 import type { Building, CityState } from "../types"
 
-const hot = SPECIALIZATIONS.hot_spots.buildings
-const active = hot.filter((d) => !d.retired)
-const retired = hot.filter((d) => d.retired)
+const allSpecBuildings = Object.values(SPECIALIZATIONS).flatMap((s) => s.buildings)
+// Roster Hot_Spots now sit under their real specialization; `hot_spots` keeps only retired rows.
+const active = allSpecBuildings.filter((d) => isHotSpotType(d.id) && !d.retired)
+const retired = SPECIALIZATIONS.hot_spots.buildings.filter((d) => d.retired)
 const RETIRED_IDS = ["spec_food_court", "spec_night_market", "spec_beach_club", "spec_rooftop_lounge", "spec_tech_hub", "spec_skyline_lofts"]
 // Fictional placeholders replaced by the 20-entry community roster; kept retired so old saves load.
 const RETIRED_PLACEHOLDER_IDS = ["spec_hot_forest_cafe", "spec_hot_desert_bazaar", "spec_hot_industrial_pier", "spec_hot_tundra_lodge", "spec_hot_island_resort"]
@@ -42,23 +43,22 @@ describe("Hot_Spot definitions", () => {
     const expected = [...RETIRED_IDS, ...RETIRED_PLACEHOLDER_IDS].sort()
     expect(retired.map((d) => d.id).sort()).toEqual(expected)
     // The six pre-roster ids carry no region; the five placeholders keep their
-    // region so already-placed saves can still be upgraded with the right currency.
-    for (const id of RETIRED_IDS) expect(hot.find((d) => d.id === id)!.nativeRegion).toBeUndefined()
-    for (const id of RETIRED_PLACEHOLDER_IDS) expect(hot.find((d) => d.id === id)!.nativeRegion).toBeTruthy()
+    // region so already-placed saves can still be inspected.
+    for (const id of RETIRED_IDS) expect(SPECIALIZATIONS.hot_spots.buildings.find((d) => d.id === id)!.nativeRegion).toBeUndefined()
+    for (const id of RETIRED_PLACEHOLDER_IDS) expect(SPECIALIZATIONS.hot_spots.buildings.find((d) => d.id === id)!.nativeRegion).toBeTruthy()
   })
 })
 
 describe("old saved Hot_Spots", () => {
   it.each(RETIRED_IDS)("%s still resolves and still boosts a nearby specialization building (Req 10.14)", (id) => {
-    const def = hot.find((d) => d.id === id)!
+    const def = SPECIALIZATIONS.hot_spots.buildings.find((d) => d.id === id)!
     expect(def.bonusType === "populationCapacity" || def.radius > 0).toBe(true)
     if (def.bonusType === "populationCapacity") return
     // A Hot_Spot is an area booster: it raises the bonus of specialization buildings inside
     // its Area. A parks building next to the Hot_Spot gives the zone a larger bonus than
     // the same building with no Hot_Spot nearby.
-    const spec = Object.values(SPECIALIZATIONS)
-      .filter((s) => s.id !== "hot_spots")
-      .flatMap((s) => s.buildings)
+    const spec = allSpecBuildings
+      .filter((d) => !isHotSpotType(d.id))
       .find((d) => (d.bonusType === "happiness" || d.bonusType === "taxMultiplier") && d.bonusType === def.bonusType && d.radius > 0)!
     const zone = mk("z", "cottage", 0)
     const boosted = specializationBonusFor(zone, [zone, mk("h", id, 1), mk("p", spec.id, 2)], def.bonusType)
@@ -94,10 +94,12 @@ describe("upgradeHotSpot City_Action contract (Req 1.4)", () => {
   const NOW = 5_000_000
   const base = { cityVersion: 0, idempotencyKey: "key-12345678" }
   const def = active.find((d) => d.nativeRegion === "green_valley")!
+  const rosterEntry = HOT_SPOT_ROSTER.find((h) => h.id === def.id)!
+  const wide = rosterEntry.width * rosterEntry.height === 6
   const city = (): CityState => ({
     ...createInitialCity("hotspot-actions", NOW),
     lastSettledAt: NOW,
-    buildings: [mk("hs1", def.id, 0)],
+    buildings: [mk("hs1", def.id, 0), { ...mk("home", "cottage", 6), residents: 1_000_000 }],
     regionalCurrency: { green_valley: 1_000_000 },
   })
   const run = (raw: unknown, c: CityState) => {
@@ -117,7 +119,7 @@ describe("upgradeHotSpot City_Action contract (Req 1.4)", () => {
     expect(r.ok).toBe(true)
     if (!r.ok) return
     expect(r.state.buildings[0].level).toBe(2)
-    expect(r.state.regionalCurrency?.green_valley).toBe(1_000_000 - hotSpotUpgradeCost(1))
+    expect(r.state.regionalCurrency?.green_valley).toBe(1_000_000 - hotSpotUpgradeCost(1, wide))
   })
 
   it("a repeated idempotency key does not upgrade twice", () => {

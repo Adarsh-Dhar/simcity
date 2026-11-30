@@ -11,7 +11,7 @@ import {
   type SpecializationDef,
 } from "./config"
 import { footprintTiles } from "./engine"
-import { HOT_SPOT_AREA_BY_LEVEL, HOT_SPOT_BOOST_BY_LEVEL } from "./hotspots.catalogue"
+import { HOT_SPOT_AREA_BY_LEVEL, HOT_SPOT_BOOST_BY_LEVEL, isHotSpotType } from "./hotspots.catalogue"
 import type { Building, CityState, PlacementError } from "./types"
 
 interface Tile {
@@ -41,24 +41,35 @@ function hotSpotBoost(b: Building): number {
 }
 
 /**
- * Effect radius in tiles of a Hot_Spot at its current level: half the larger extent of the
- * sourced Area table (`HOT_SPOT_AREA_BY_LEVEL`). 2x2 Hot_Spots use the square table; any other
- * footprint uses the wide (2x3/3x2) table as an approximation — the Game has no per-axis area yet.
+ * Rectangular Hot_Spot effect area in tile coordinates at the building's
+ * current level, centred on the Hot_Spot's footprint. 2x2 Hot_Spots use the
+ * `square` table; any other footprint uses the `wide` (2x3/3x2) table, oriented
+ * along the footprint's long axis. Source: `HOT_SPOT_AREA_BY_LEVEL`.
  */
-export function hotSpotEffectRadius(b: Building): number {
-  const def = BUILDING_BY_ID.get(b.type)
-  const cls = def && def.width === 2 && def.height === 2 ? "square" : "wide"
+export function hotSpotAreaRect(b: Building): { x0: number; x1: number; y0: number; y1: number } {
+  const def = BUILDING_BY_ID.get(b.type)!
+  const cls = def.width === 2 && def.height === 2 ? "square" : "wide"
   const table = HOT_SPOT_AREA_BY_LEVEL[cls]
-  const i = Math.min(Math.max(1, Math.floor(b.level)), table.length) - 1
-  const a = table[i]
-  return Math.floor(Math.max(a.w, a.h) / 2)
+  const a = table[Math.min(Math.max(1, Math.floor(b.level)), table.length) - 1]
+  const wideAlongX = def.width >= def.height
+  const w = cls === "wide" && !wideAlongX ? a.h : a.w
+  const h = cls === "wide" && !wideAlongX ? a.w : a.h
+  const cx = b.x + def.width / 2
+  const cy = b.y + def.height / 2
+  return { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }
+}
+
+/** True when any tile of `target`'s footprint overlaps the Hot_Spot's Area rectangle. */
+function inHotSpotArea(spec: Building, target: Building): boolean {
+  const r = hotSpotAreaRect(spec)
+  return tilesOf(target).some((t) => t.x + 1 > r.x0 && t.x < r.x1 && t.y + 1 > r.y0 && t.y < r.y1)
 }
 
 /** Largest boost fraction among operational Hot_Spots whose Area covers `target`. */
 function hotSpotBoostFor(target: Building, hotSpots: readonly { b: Building; def: SpecializationBuildingDef }[]): number {
   let best = 0
   for (const { b } of hotSpots) {
-    if (inRadius(b, target, hotSpotEffectRadius(b))) best = Math.max(best, hotSpotBoost(b))
+    if (inHotSpotArea(b, target)) best = Math.max(best, hotSpotBoost(b))
   }
   return best
 }
@@ -92,6 +103,16 @@ export function validateSpecializationPlacement(city: CityState, buildingType: s
   }
   if (city.level < def.unlockLevel) {
     return { code: "locked", message: `${def.name} unlocks at city level ${def.unlockLevel}.` }
+  }
+  if (def.hotSpot) {
+    // Hot_Spots are bought with the native region's Regional_Currency, not Simoleons.
+    const region = def.nativeRegion ?? ""
+    const regionalCost = def.regionalCost ?? def.cost
+    const held = Math.max(0, Math.floor(city.regionalCurrency?.[region] ?? 0))
+    if (held < regionalCost) {
+      return { code: "unaffordable", message: `${def.name} costs ${regionalCost} ${region} Regional Currency.` }
+    }
+    return null
   }
   if (city.simoleons < def.cost) {
     return { code: "unaffordable", message: "You can't afford that yet." }
@@ -146,10 +167,10 @@ export function specializationBonusFor(
   // Req 11.5: a Hot_Spot is an area booster — it multiplies the bonus of specialization
   // buildings inside its sourced Area, it does not add a bonus of its own. Overlapping
   // Hot_Spots apply only the largest boost once.
-  const hotSpots = specs.filter(({ b }) => SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots")
+  const hotSpots = specs.filter(({ b }) => isHotSpotType(b.type))
   let sum = 0
   for (const { b, def } of specs) {
-    if (SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots") continue
+    if (isHotSpotType(b.type)) continue
     if (def.bonusType !== type || def.radius <= 0) continue
     if (!inRadius(b, zone, def.radius)) continue
     sum += def.bonusValue * (1 + hotSpotBoostFor(b, hotSpots))
@@ -160,10 +181,10 @@ export function specializationBonusFor(
 /** Req 7.9: Population capacity bonus, once per operational building, independent of zones in range. */
 export function specializationPopulationCapacity(buildings: readonly Building[]): number {
   const specs = operationalSpecs(buildings)
-  const hotSpots = specs.filter(({ b }) => SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots")
+  const hotSpots = specs.filter(({ b }) => isHotSpotType(b.type))
   let sum = 0
   for (const { b, def } of specs) {
-    if (SPEC_BY_BUILDING.get(b.type)?.spec.id === "hot_spots") continue
+    if (isHotSpotType(b.type)) continue
     if (def.bonusType === ("populationCapacity" satisfies SpecializationBonusType)) {
       sum += def.bonusValue * (1 + hotSpotBoostFor(b, hotSpots))
     }
