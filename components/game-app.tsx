@@ -1210,7 +1210,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     const operational = selectedDef ? isOperational(selected, selectedDef, cov) : false
     const diag = selectedDef ? diagnose(selected, selectedDef, cov, city) : null
     const load = cov.load[selected.id]
-    const upgradeCost = selectedDef.category === "housing" && selected.level < HOUSING_UPGRADES.maxLevel ? scaledCost(selectedDef, selected.level + 1) : null
+    const upgradeCost = selectedDef.category === "housing" && !isTierZone(selected) && selected.level < HOUSING_UPGRADES.maxLevel ? scaledCost(selectedDef, selected.level + 1) : null
     const upgradeSeconds = selectedDef.category === "housing" ? selectedDef.buildSeconds * (HOUSING_UPGRADES.timeScale[selected.level + 1] ?? 1) : 0
     const readyJobs = selected.jobs.filter((j) => j.status === "ready").length
     const runningJobs = selected.jobs.filter((j) => j.status === "running").length

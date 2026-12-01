@@ -21,7 +21,7 @@ function findSpot(city: CityState, type: string): { x: number; y: number } | nul
 
 function servicedCity(): CityState {
   let city: CityState = { ...createInitialCity("omega-prop", BASE_TIME), level: 40, simoleons: 5_000_000 }
-  for (const type of ["city_hall", "dirt_road", "power_plant", "water_tower"]) {
+  for (const type of ["dirt_road", "power_plant", "water_tower"]) {
     const spot = findSpot(city, type)
     if (!spot) throw new Error(`no spot for ${type}`)
     const placed = placeBuilding(city, { type, x: spot.x, y: spot.y }, BASE_TIME)

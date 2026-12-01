@@ -10,7 +10,7 @@ const TAG = "Feature: buildit-parity-gap-closure, Property 10: Vu Tower placemen
 
 /** Founds a city (City Hall plus a connecting road) so a Vu Tower can touch the road network. */
 function foundedCity(): CityState {
-  let city: CityState = { ...createInitialCity("gap-p10", 1_000_000), simoleons: 10_000_000, level: 60 }
+  let city: CityState = { ...createInitialCity("gap-p10", 1_000_000), buildings: [], simoleons: 10_000_000, level: 60 }
   const hall = placeBuilding(city, { type: "city_hall", x: 20, y: 20 }, 1_000)
   if (!hall.ok) throw new Error(`city hall placement failed: ${JSON.stringify(hall)}`)
   city = hall.state

@@ -7,7 +7,7 @@ import { CAPITAL_REGION_ID, METEOROLOGY_CENTER_ID, regionTimeSetting, timeContro
 import type { CityState } from "./types"
 
 function cityWithCenter(settings: Record<string, number>): { city: CityState; centerId: string } {
-  let city: CityState = { ...createInitialCity("c", 0), simoleons: 1_000_000, level: 50 }
+  let city: CityState = { ...createInitialCity("c", 0), buildings: [], simoleons: 1_000_000, level: 50 }
   for (const spec of [
     { type: "city_hall", x: 10, y: 10 },
     { type: "street", x: 14, y: 10 },

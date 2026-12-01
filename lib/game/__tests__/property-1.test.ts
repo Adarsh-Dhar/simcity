@@ -35,7 +35,7 @@ function mustPlace(city: CityState, type: string, x: number, y: number): CitySta
 
 // City Hall, a road along row 14 and a movable warehouse, all inside the starting plots.
 const BASE: CityState = (() => {
-  let city = mustPlace(freshCity("p1", BASE_TIME), "city_hall", 18, 10)
+  let city = mustPlace({ ...freshCity("p1", BASE_TIME), buildings: [] }, "city_hall", 18, 10)
   for (let x = 8; x <= 30; x += 2) city = mustPlace(city, "dirt_road", x, 14)
   return mustPlace(city, "warehouse", 8, 16)
 })()

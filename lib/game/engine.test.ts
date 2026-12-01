@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { CURRENCY, HOUR_MS, SPECIAL_ITEMS, STORAGE } from "./config"
+import { BUILDING_BY_ID, CURRENCY, GRID, HOUR_MS, SPECIAL_ITEMS, STORAGE } from "./config"
 import {
   addCurrency,
   addSpecialItem,
@@ -59,17 +59,18 @@ function farm(city: CityState): Building {
 }
 
 describe("settle", () => {
-  it("starts as a blank canvas and founds connectivity via a placed City Hall", () => {
+  it("starts with a connected City Hall in the middle of the grid", () => {
     const city = createInitialCity("blank", T0)
-    expect(city.buildings).toHaveLength(0)
+    expect(city.buildings).toHaveLength(1)
+    const hall = city.buildings[0]
+    expect(hall.type).toBe("city_hall")
+    expect(hall.connected).toBe(true)
+    expect(hall.status).toBe("active")
+    const def = BUILDING_BY_ID.get("city_hall")!
+    expect(hall.x).toBe(Math.floor((GRID.width - def.width) / 2))
+    expect(hall.y).toBe(Math.floor((GRID.height - def.height) / 2))
 
-    const first = placeBuilding(city, { type: "city_hall", x: 8, y: 8 }, T0)
-    expect(first.ok).toBe(true)
-    if (!first.ok) return
-    const hall = first.state.buildings.find((b) => b.type === "city_hall")
-    expect(hall?.connected).toBe(true)
-
-    const second = placeBuilding(first.state, { type: "city_hall", x: 24, y: 24 }, T0)
+    const second = placeBuilding(city, { type: "city_hall", x: 8, y: 8 }, T0)
     expect(second.ok).toBe(false)
   })
 
@@ -163,7 +164,7 @@ describe("actions", () => {
   })
 
   it("connects road segments that only touch at a corner", () => {
-    const city = createInitialCity("corner", T0)
+    const city = { ...createInitialCity("corner", T0), buildings: [] }
     const hall = placeBuilding(city, { type: "city_hall", x: 10, y: 10 }, T0)
     if (!hall.ok) throw new Error("hall placement failed")
     // Street east of the hall (tiles x14-15, y10-11), then a segment that only
@@ -187,7 +188,7 @@ describe("actions", () => {
   })
 
   it("keeps pre-laid roads unconnected until City Hall is placed", () => {
-    const city = createInitialCity("roads-first", T0)
+    const city = { ...createInitialCity("roads-first", T0), buildings: [] }
     const road = placeBuilding(city, { type: "street", x: 12, y: 10 }, T0)
     expect(road.ok).toBe(true)
     if (!road.ok) return
@@ -263,7 +264,7 @@ describe("currency, storage and speed-ups", () => {
   })
 
   it("discards a bounded quantity and rejects invalid quantities", () => {
-    const city = createInitialCity("discard", T0)
+    const city: CityState = { ...createInitialCity("discard", T0), inventory: { ...createInitialCity("discard", T0).inventory, timber: 100 } }
     const held = city.inventory.timber
     for (const bad of [0, -1, 1.5, held + 1]) {
       const r = discardItem(city, "timber", bad, T0)

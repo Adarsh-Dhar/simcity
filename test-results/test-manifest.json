@@ -232,7 +232,9 @@
     "lib/game/omega-neobank.property.test.ts",
     "lib/game/omega-skybridge-demolish.property.test.ts",
     "lib/game/omega.test.ts",
+    "lib/game/omegaAdvisors.test.ts",
     "lib/game/omegaMigration.test.ts",
+    "lib/game/omegaNetwork.test.ts",
     "lib/game/omegaServices.test.ts",
     "lib/game/parity-audit.test.ts",
     "lib/game/parity-counts.test.ts",
@@ -357,7 +359,7 @@
     "scripts/test-manifest.test.ts",
     "scripts/validate-buildit-data.test.ts"
   ],
-  "total": 356,
-  "pureCount": 305,
+  "total": 358,
+  "pureCount": 307,
   "dbCount": 51
 }

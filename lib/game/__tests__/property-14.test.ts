@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest"
 import { RESOURCES } from "../config"
 import { discardItem, storageUsed } from "../engine"
 import type { InventoryKey } from "../types"
-import { arbCityAt } from "../test-utils"
+import { arbCityAt, arbInventory } from "../test-utils"
 
 // RESOURCES already excludes "coins" at the type level.
 const KEYS: InventoryKey[] = [...RESOURCES]
@@ -14,7 +14,7 @@ describe("Property 14: Discard is a bounded, validated inventory reduction", () 
   it("valid integer quantities reduce quantity and used storage by exactly qty", () => {
     fc.assert(
       fc.property(
-        arbCityAt(),
+        arbCityAt().chain(({ city, now }) => arbInventory(50).map((inventory) => ({ city: { ...city, inventory }, now }))),
         fc.constantFrom(...KEYS),
         fc.nat(1_000_000),
         ({ city, now }, key, seed) => {

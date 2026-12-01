@@ -23,7 +23,7 @@ function mk(id: string, type: string, x: number, y: number): Building {
 
 /** Founds a city (City Hall plus a connecting road) so buildings can touch the road network. */
 function foundedCity(): CityState {
-  let city: CityState = { ...createInitialCity("manor-test", 1_000_000), simoleons: 10_000_000, level: 60 }
+  let city: CityState = { ...createInitialCity("manor-test", 1_000_000), buildings: [], simoleons: 10_000_000, level: 60 }
   const hall = placeBuilding(city, { type: "city_hall", x: 20, y: 20 }, 1_000)
   if (!hall.ok) throw new Error(`city hall placement failed: ${JSON.stringify(hall)}`)
   city = hall.state

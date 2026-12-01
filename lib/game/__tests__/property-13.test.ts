@@ -32,7 +32,7 @@ function mustPlace(city: CityState, type: string, x: number, y: number, now: num
 
 /** City Hall plus a road along row 8, so every slot in SLOTS touches the connected network. */
 function roadedCity(now: number): CityState {
-  let city = mustPlace(freshCity("p13", now), "city_hall", 18, 10, now)
+  let city = mustPlace({ ...freshCity("p13", now), buildings: [] }, "city_hall", 18, 10, now)
   for (let x = 8; x <= 30; x += 2) city = mustPlace(city, "dirt_road", x, ROAD_Y, now)
   return settle(city, now + 1000).state
 }

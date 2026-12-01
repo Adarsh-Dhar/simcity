@@ -41,7 +41,7 @@ function baseCity(): CityState {
     ...Array.from({ length: 12 }, (_, i) => ({ id: `p23-road-${i}`, type: "street", x: i * 2, y: 12, ...common })),
     { id: "p23-link", type: "street", x: 12, y: 10, ...common },
   ]
-  return { ...base, buildings: [...base.buildings, hall, zone, ...roads] }
+  return { ...base, buildings: [hall, zone, ...roads] }
 }
 
 /** The city with exactly the providers of the `present` needs. */

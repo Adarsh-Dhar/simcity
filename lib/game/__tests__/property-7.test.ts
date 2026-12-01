@@ -69,7 +69,7 @@ function cityWithRunningZone(durationMs: number): { city: CityState; zoneId: str
       ],
     },
   }
-  return { city: { ...base, buildings: [...base.buildings, hall, road, zone] }, zoneId: zone.id, near, far }
+  return { city: { ...base, buildings: [hall, road, zone] }, zoneId: zone.id, near, far }
 }
 
 function moveZone(city: CityState, id: string, pos: { x: number; y: number }): CityState {

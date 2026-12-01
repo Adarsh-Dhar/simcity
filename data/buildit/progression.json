@@ -236,9 +236,9 @@
     "level": 1,
     "coins": 1000,
     "resources": {
-      "timber": 50,
-      "stone": 50,
-      "planks": 20
+      "timber": 0,
+      "stone": 0,
+      "planks": 0
     },
     "warehouseCapacityPerResource": 100
   },

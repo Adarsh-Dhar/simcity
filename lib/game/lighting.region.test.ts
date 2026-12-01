@@ -63,7 +63,7 @@ describe("setRegionTimeOfDay", () => {
 })
 
 describe("unlock on placement", () => {
-  const rich = (): CityState => ({ ...createInitialCity("c", 0), simoleons: 1_000_000, level: 50 })
+  const rich = (): CityState => ({ ...createInitialCity("c", 0), buildings: [], simoleons: 1_000_000, level: 50 })
 
   it("unlocks on a road-connected center and keeps it after the building is gone", () => {
     const hall = placeBuilding(rich(), { type: "city_hall", x: 10, y: 10 }, 0)

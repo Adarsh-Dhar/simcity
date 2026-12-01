@@ -13,7 +13,7 @@ function mustPlace(city: CityState, type: string, x: number, y: number): CitySta
 }
 
 function cityWith(withHouse: boolean): { city: CityState; storeId: string } {
-  let city = mustPlace(freshCity("craft", BASE_TIME), "city_hall", 18, 10)
+  let city = mustPlace({ ...freshCity("craft", BASE_TIME), buildings: [] }, "city_hall", 18, 10)
   for (let x = 8; x <= 30; x += 2) city = mustPlace(city, "dirt_road", x, 14)
   city = mustPlace(city, "hardware_store", 8, 16)
   if (withHouse) city = mustPlace(city, "cottage", 12, 16)

@@ -90,10 +90,10 @@ describe("Local_Save backup (mayors-network-online Req 12.8, 12.9)", () => {
 function cityWithFactoryJob(jobHours: number): { city: CityState; jobId: string } {
   const seeded = seedDemoFixtures(createInitialCity("offline", BASE_TIME), BASE_TIME)
   const jobId = "demo-job-factory"
-  // Streets linking the demo factory to the road network so it is operational.
-  const link = [22, 24, 26].map(
-    (y): Building => ({ id: `link-${y}`, type: "street", x: 16, y, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: false, jobs: [] }),
-  )
+  // Street linking the demo factory (x8-11, y26-29) to the road network so it is operational.
+  const link = [
+    { id: "link-24", type: "street", x: 10, y: 24, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: false, jobs: [] } as Building,
+  ]
   const city: CityState = {
     ...seeded,
     buildings: [...seeded.buildings, ...link].map(

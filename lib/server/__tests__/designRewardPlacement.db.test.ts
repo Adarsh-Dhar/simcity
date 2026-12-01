@@ -33,7 +33,7 @@ describe.skipIf(!databaseUrl)("Design reward placement (database)", () => {
       [`drp-${n}`, `drp-${n}@example.com`],
     )
     accountId = acct.rows[0].id
-    const hall = placeBuilding({ ...createInitialCity(`drp-${n}`, T0), simoleons: 1_000_000, level: 50 }, { type: "city_hall", x: 10, y: 10 }, T0)
+    const hall = placeBuilding({ ...createInitialCity(`drp-${n}`, T0), buildings: [], simoleons: 1_000_000, level: 50 }, { type: "city_hall", x: 10, y: 10 }, T0)
     if (!hall.ok) throw new Error("hall failed")
     const street = placeBuilding(hall.state, { type: "street", x: 14, y: 10 }, T0)
     if (!street.ok) throw new Error("street failed")

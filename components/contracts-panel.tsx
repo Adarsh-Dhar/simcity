@@ -150,10 +150,12 @@ export default function ContractsPanel({ city, onCity, client = api }: Contracts
     const status: ContractStatusView = effectiveStatus(c, now)
     const incoming = c.recipientAccountId === ownId
     const pending = confirm?.id === c.id
+    const otherId = incoming ? c.proposerAccountId : c.recipientAccountId
+    const otherLevel = incoming ? c.proposerLevel : c.recipientLevel
     const actions: Action[] = t === "incoming" ? ["accept", "decline"] : t === "outgoing" ? ["cancel"] : []
     return (
       <tr key={c.id} data-testid={`contract-${c.id}`}>
-        <td>{incoming ? `From ${partyName(c, c.proposerAccountId)}` : `To ${partyName(c, c.recipientAccountId)}`}</td>
+        <td>{incoming ? "From " : "To "}{partyName(c, otherId)} <small className="mn-muted">· Level {otherLevel}</small></td>
         <td>{describeSide(c.offered)}</td>
         <td>{describeSide(c.requested)}</td>
         <td>
@@ -185,7 +187,7 @@ export default function ContractsPanel({ city, onCity, client = api }: Contracts
     <div className="mn-grid cols-2" data-testid="contracts-panel">
       <section className="mn-card" aria-label="Contracts">
         <h3 className="mn-card-title">Contracts</h3>
-        <div role="tablist">
+        <div role="tablist" className="mn-panel-toggles">
           {(["incoming", "outgoing", "history"] as const).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className={`mn-panel-btn${tab === t ? " active" : ""}`} onClick={() => { setTab(t); setConfirm(null) }}>
               {t[0].toUpperCase() + t.slice(1)} ({tabs[t].length})

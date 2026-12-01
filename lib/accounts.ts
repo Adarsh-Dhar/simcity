@@ -105,18 +105,21 @@ export function seedDemoFixtures(city: CityState, now: number = city.lastSettled
     stageIndex: s.stage,
   }))
   const plan: BuildingPlan = { tier: "residential_zone", stage: 1, stages }
-  const streets = Array.from({ length: 7 }, (_, i) => base(`street-${i}`, "street", 18 + i * 2, 22))
-  const planZone: Building = { ...base("plan", "residential_zone", 18, 24), status: "under_construction", plan, residents: 0, tier: "residential_zone" }
+  // The starting City Hall sits at the grid centre (tiles 22-25). The demo
+  // cluster shifts west so its street row touches the hall's west edge and the
+  // whole layout keeps the same relative geometry as before.
+  const streets = Array.from({ length: 7 }, (_, i) => base(`street-${i}`, "street", 8 + i * 2, 22))
+  const planZone: Building = { ...base("plan", "residential_zone", 8, 24), status: "under_construction", plan, residents: 0, tier: "residential_zone" }
   const maxPop = residentialStageCapacity("residential_zone", zoneDef.stages.length - 1)
   const complaintZone: Building = {
-    ...base("complaint", "residential_zone", 22, 24),
+    ...base("complaint", "residential_zone", 12, 24),
     residents: maxPop,
     tier: "residential_zone",
     evolutionStage: zoneDef.stages.length - 1,
     complaints: [{ id: "demo-complaint-1", type: "no_power", buildingId: "demo-complaint", createdAt: now }],
   }
   const abandonedZone: Building = {
-    ...base("abandoned", "residential_zone", 26, 24),
+    ...base("abandoned", "residential_zone", 16, 24),
     residents: maxPop,
     tier: "residential_zone",
     evolutionStage: zoneDef.stages.length - 1,
@@ -124,7 +127,7 @@ export function seedDemoFixtures(city: CityState, now: number = city.lastSettled
     complaints: [{ id: "demo-complaint-2", type: "no_water", buildingId: "demo-abandoned", createdAt: now - 12 * HOUR_MS }],
   }
   const factory: Building = {
-    ...base("factory", "metal_factory", 18, 26),
+    ...base("factory", "metal_factory", 8, 26),
     activeRecipeId: "metal_small",
     jobs: [
       {
@@ -141,7 +144,7 @@ export function seedDemoFixtures(city: CityState, now: number = city.lastSettled
     ],
   }
   const shop: Building = {
-    ...base("shop", "hardware_store", 24, 26),
+    ...base("shop", "hardware_store", 14, 26),
     activeRecipeId: "craft_planks",
     jobs: [
       {
@@ -157,9 +160,8 @@ export function seedDemoFixtures(city: CityState, now: number = city.lastSettled
       },
     ],
   }
-  const depot = base("depot", TRADE_DEPOT_ID, 28, 26)
-  const hall = base("hall", "city_hall", 18, 18)
-  const buildings = [hall, ...streets, planZone, complaintZone, abandonedZone, factory, shop, depot]
+  const depot = base("depot", TRADE_DEPOT_ID, 18, 26)
+  const buildings = [...streets, planZone, complaintZone, abandonedZone, factory, shop, depot]
   const eventStart = now - HOUR_MS
   return {
     ...city,

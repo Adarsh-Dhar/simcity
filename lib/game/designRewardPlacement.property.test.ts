@@ -23,7 +23,7 @@ function findSpot(city: CityState, type: string): { x: number; y: number } {
 
 /** Rich city with a City Hall and a connected street so buildings can be placed. */
 const rich = (): CityState => {
-  const hall = placeBuilding({ ...createInitialCity("c", 0), simoleons: 1_000_000, level: 50 }, { type: "city_hall", x: 10, y: 10 }, 0)
+  const hall = placeBuilding({ ...createInitialCity("c", 0), buildings: [], simoleons: 1_000_000, level: 50 }, { type: "city_hall", x: 10, y: 10 }, 0)
   if (!hall.ok) throw new Error("hall failed")
   const street = placeBuilding(hall.state, { type: "street", x: 14, y: 10 }, 0)
   if (!street.ok) throw new Error("street failed")

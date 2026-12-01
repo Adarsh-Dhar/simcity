@@ -31,7 +31,7 @@ function cityWithComplaint(createdAt: number): CityState {
   }
   // A street linking the zone to the City Hall's road connection.
   const road: Building = { id: "p27-road", type: "street", x: 12, y: 10, ...common }
-  return { ...base, buildings: [...base.buildings, hall, road, zone], lastSettledAt: BASE_TIME }
+  return { ...base, buildings: [hall, road, zone], lastSettledAt: BASE_TIME }
 }
 
 describe("Property 27: Offline grace-period accrual is capped like other offline settlement", () => {

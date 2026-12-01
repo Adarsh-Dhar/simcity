@@ -206,6 +206,9 @@ export interface ContractView {
   /** Usernames of the parties (Req 3.4). */
   proposerUsername: string
   recipientUsername: string
+  /** City levels of the parties. */
+  proposerLevel: number
+  recipientLevel: number
 }
 export interface ContractProposalInput {
   recipientAccountId: string

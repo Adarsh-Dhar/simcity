@@ -25,6 +25,7 @@ function mustPlace(city: CityState, req: PlaceRequest, now: number): CityState {
 function readyCity(simoleons = 900_000): { city: CityState; now: number } {
   let city: CityState = {
     ...freshCity("res", BASE_TIME),
+    buildings: [],
     level: 20,
     simoleons,
     inventory: {

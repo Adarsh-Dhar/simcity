@@ -36,7 +36,7 @@ function migrateMessage(f: ApiFailure): string {
   switch (f.error) {
     case ERROR_CODES.cityExists:
     case ERROR_CODES.alreadyExists:
-      return "This account already has progress or an earlier upload, so the local save cannot be uploaded. Your local save was kept."
+      return "This account already has progress or an earlier upload, so the local save cannot be uploaded. You can keep a 30-day backup in this browser and stop being asked."
     case ERROR_CODES.invalidSave:
       return "Migration failed: the local save is not valid. Your local save was kept."
     case ERROR_CODES.newerVersion:
@@ -122,6 +122,17 @@ function UploadPrompt({ entries, onUploaded, onSkip }: { entries: LocalSaveEntry
   const [error, setError] = useState("")
   const entry = entries[Math.min(selected, entries.length - 1)]
 
+  /** Moves the local save to the backup key so `findLocalSaves` stops offering it at every login. */
+  const stopAsking = () => {
+    if (busy) return
+    const archived = archiveLocalSave(entry)
+    if (!archived.ok) {
+      setError(archived.error)
+      return
+    }
+    onSkip()
+  }
+
   const accept = async () => {
     if (busy) return
     setBusy(true)
@@ -159,8 +170,11 @@ function UploadPrompt({ entries, onUploaded, onSkip }: { entries: LocalSaveEntry
         <button type="button" className="mn-btn" onClick={onSkip} disabled={busy}>
           {error ? "Continue without uploading" : "Not now"}
         </button>
+        <button type="button" className="mn-btn" onClick={stopAsking} disabled={busy}>
+          Don't ask again
+        </button>
       </div>
-      <small className="mn-muted">If you decline, your local save stays in this browser and you will be asked again at your next login.</small>
+      <small className="mn-muted">If you choose "Not now", you will be asked again at your next login. "Don't ask again" keeps a backup of the local save in this browser for 30 days, then deletes it.</small>
     </div>
   )
 }

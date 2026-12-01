@@ -21,7 +21,7 @@ function mustPlace(city: CityState, type: string, x: number, y: number, now: num
 
 /** City Hall, a connected road along row 14 and a Residential Zone below it with an upgrade plan. */
 const BASE: CityState = (() => {
-  let city = mustPlace(freshCity("p4", BASE_TIME), "city_hall", 18, 10, BASE_TIME)
+  let city = mustPlace({ ...freshCity("p4", BASE_TIME), buildings: [] }, "city_hall", 18, 10, BASE_TIME)
   for (let x = 8; x <= 30; x += 2) city = mustPlace(city, "dirt_road", x, 14, BASE_TIME)
   city = mustPlace(city, "residential_zone", 8, 16, BASE_TIME)
   const zone = city.buildings.find((b) => b.type === "residential_zone")!

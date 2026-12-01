@@ -74,7 +74,7 @@ function findSpot(city: CityState, type: string): { x: number; y: number } | nul
 /** A powered, watered city with a road, built through the engine and settled until construction ends. */
 function servicedCity(): CityState {
   let city = richCity()
-  const plan: string[] = ["city_hall", ...Array.from({ length: 8 }, () => "dirt_road"), "power_plant", "water_tower"]
+  const plan: string[] = [...Array.from({ length: 8 }, () => "dirt_road"), "power_plant", "water_tower"]
   for (const type of plan) {
     const spot = findSpot(city, type)
     if (!spot) throw new Error(`no spot for ${type}`)

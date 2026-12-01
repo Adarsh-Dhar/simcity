@@ -49,7 +49,8 @@ import type { Tap } from "./camera-controller"
 import { WATER_FEATURE_IDS, WaterFeature } from "./water-models"
 import { RegionTerrain, type SceneRegion } from "./regional-props"
 export type { SceneRegion }
-import { evolutionParts, evolutionStage, modelForBuilding, type ModelPart } from "@/lib/game/models"
+import { EVOLUTION_STAGE_COUNT, evolutionParts, evolutionStage, modelForBuilding, type ModelPart } from "@/lib/game/models"
+import { residentialDefinition } from "@/lib/game/residential.catalogue"
 
 const LOT_COLORS: Record<BuildingDef["category"], string> = {
   housing: "#ecd3ac",
@@ -263,8 +264,15 @@ function BuildingVisual({ b, def, w, h, now, reducedMotion }: { b: Building; def
     )
   }
   if (def.category === "housing") {
-    // Req 18.5: the Evolution_Stage follows the upgrade level.
-    const extra = evolutionParts(evolutionStage(b.level), w, h, houseHeight(b), "#b5523b")
+    // Req 18.5: tier zones track completed Evolution_Stages directly; legacy
+    // houses map their upgrade level onto the same 0..EVOLUTION_STAGE_COUNT-1 range.
+    const zoneStageCount = b.tier !== undefined ? (residentialDefinition(b.tier)?.stages.length ?? 0) : 0
+    const stageCap = zoneStageCount > 0 ? zoneStageCount : EVOLUTION_STAGE_COUNT
+    const stage = Math.min(
+      stageCap - 1,
+      b.evolutionStage !== undefined ? Math.max(0, b.evolutionStage) : evolutionStage(b.level),
+    )
+    const extra = evolutionParts(stage, w, h, houseHeight(b), "#b5523b")
     return (
       <>
         {hand}

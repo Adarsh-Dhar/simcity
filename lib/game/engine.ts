@@ -1306,8 +1306,22 @@ function grantResources(state: CityState, outputs: Partial<Record<Exclude<Resour
 // initial city
 
 export function createInitialCity(id: string, now = Date.now()): CityState {
-  // Blank canvas — the player founds the city by placing the City Hall first.
-  const buildings: Building[] = []
+  // Blank canvas except for the City Hall, pre-placed in the middle of the grid.
+  const hallDef = BUILDING_BY_ID.get(CITY_HALL_ID)!
+  const hall: Building = {
+    id: uid("b"),
+    type: CITY_HALL_ID,
+    x: Math.floor((GRID.width - hallDef.width) / 2),
+    y: Math.floor((GRID.height - hallDef.height) / 2),
+    rotation: 0,
+    level: 1,
+    status: "active",
+    endsAt: null,
+    buffer: 0,
+    connected: false,
+    jobs: [],
+  }
+  const buildings: Building[] = [hall]
 
   let state: CityState = {
     id,
@@ -2507,6 +2521,9 @@ export function upgradeBuilding(city: CityState, buildingId: string, now = Date.
   const def = defFor(target)
   if (!def) return fail(err("not_found", "Building not found."))
   const isHousing = def.category === "housing"
+  if (isHousing && isTierZone(target)) {
+    return fail(err("invalid_state", "Residential zones upgrade through their Building Plan — use Request upgrade."))
+  }
   const commercialDef = !isHousing ? COMMERCIAL_BUILDINGS.find((cb) => cb.id === target.type) : undefined
   if (!isHousing && !commercialDef) return fail(err("invalid_state", "Only houses and shops can be upgraded."))
   if (target.status !== "active") return fail(err("under_construction", "That building isn't finished yet."))

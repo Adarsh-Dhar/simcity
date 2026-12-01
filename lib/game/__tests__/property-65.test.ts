@@ -26,7 +26,7 @@ function mustPlace(city: CityState, type: string, x: number, y: number): CitySta
 
 /** City with a factory, a shop, a depot and a zoned residential building with an upgrade plan. */
 function fixture(): CityState {
-  let city = mustPlace(freshCity("p65", BASE_TIME), "city_hall", 18, 10)
+  let city = mustPlace({ ...freshCity("p65", BASE_TIME), buildings: [] }, "city_hall", 18, 10)
   for (let x = 8; x <= 30; x += 2) city = mustPlace(city, "dirt_road", x, 14)
   city = mustPlace(city, "hardware_store", 8, 16)
   city = mustPlace(city, "metal_factory", 20, 16)

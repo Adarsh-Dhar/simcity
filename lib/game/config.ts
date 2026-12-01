@@ -21,7 +21,7 @@ export const BUILD_MARGIN = 2
 export const STARTING_CITY = {
   level: 1,
   coins: 1000,
-  resources: { timber: 50, stone: 50, planks: 20 },
+  resources: { timber: 0, stone: 0, planks: 0 },
   warehouseCapacityPerResource: 100,
 } as const
 

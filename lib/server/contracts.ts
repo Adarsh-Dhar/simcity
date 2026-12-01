@@ -46,6 +46,9 @@ export interface TradeContract {
   /** Usernames of the two parties (Req 3.4). */
   proposerUsername: string
   recipientUsername: string
+  /** City levels of the two parties. */
+  proposerLevel: number
+  recipientLevel: number
   expiresAt: number
 }
 
@@ -158,19 +161,28 @@ const COLUMNS = `id, proposer_account_id, recipient_account_id, offered, request
   floor(extract(epoch FROM created_at) * 1000)::text AS created_ms,
   floor(extract(epoch FROM expires_at) * 1000)::text AS expires_ms,
   (SELECT a.username FROM accounts a WHERE a.id = proposer_account_id) AS proposer_username,
-  (SELECT a.username FROM accounts a WHERE a.id = recipient_account_id) AS recipient_username`
+  (SELECT a.username FROM accounts a WHERE a.id = recipient_account_id) AS recipient_username,
+  (SELECT floor(COALESCE((c.state->>'level')::numeric, 1))::int FROM cities c WHERE c.account_id = proposer_account_id) AS proposer_level,
+  (SELECT floor(COALESCE((c.state->>'level')::numeric, 1))::int FROM cities c WHERE c.account_id = recipient_account_id) AS recipient_level`
 
 interface Row {
   id: string
   proposer_account_id: string
   recipient_account_id: string
-  offered: ContractSide
-  requested: ContractSide
+  offered: ContractSide | null
+  requested: ContractSide | null
   status: ContractStatus
   created_ms: string
   expires_ms: string
   proposer_username: string | null
   recipient_username: string | null
+  proposer_level: number | null
+  recipient_level: number | null
+}
+
+/** jsonb sides may be missing keys (e.g. '{}' rows written outside proposeContract); normalise to ContractSide. */
+function toSide(raw: ContractSide | null | undefined): ContractSide {
+  return { items: raw?.items ?? {}, simoleons: raw?.simoleons ?? 0 }
 }
 
 function toContract(r: Row): TradeContract {
@@ -178,13 +190,15 @@ function toContract(r: Row): TradeContract {
     id: r.id,
     proposerAccountId: r.proposer_account_id,
     recipientAccountId: r.recipient_account_id,
-    offered: r.offered,
-    requested: r.requested,
+    offered: toSide(r.offered),
+    requested: toSide(r.requested),
     status: r.status,
     createdAt: Number(r.created_ms),
     expiresAt: Number(r.expires_ms),
     proposerUsername: r.proposer_username ?? "",
     recipientUsername: r.recipient_username ?? "",
+    proposerLevel: r.proposer_level ?? 1,
+    recipientLevel: r.recipient_level ?? 1,
   }
 }
 
@@ -361,12 +375,17 @@ export async function expireDueContracts(now: number = Date.now(), filter: { acc
   )
   let n = 0
   for (const { id } of due.rows) {
-    n += await withTransaction(async (client) => {
-      const c = await lockContract(client, id)
-      if (!c || c.status !== "pending" || c.expiresAt > now) return 0
-      await returnEscrowAndClose(client, c, "expired", null, "contract_expire")
-      return 1
-    })
+    try {
+      n += await withTransaction(async (client) => {
+        const c = await lockContract(client, id)
+        if (!c || c.status !== "pending" || c.expiresAt > now) return 0
+        await returnEscrowAndClose(client, c, "expired", null, "contract_expire")
+        return 1
+      })
+    } catch (err) {
+      // One bad contract must not block the rest of the sweep.
+      console.warn(`contract expiry failed for ${id}:`, err instanceof Error ? err.message : err)
+    }
   }
   return n
 }

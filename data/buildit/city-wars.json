@@ -112,15 +112,99 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "DISASTER_CARDS.blackout": {
+    "DISASTER_CARDS.comic-hand": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "DISASTER_CARDS.recession": {
+    "DISASTER_CARDS.shrink-ray": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "DISASTER_CARDS.earthquake": {
+    "DISASTER_CARDS.giant-rock-monster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.not-in-kansas": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.magnetism": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.tentacle-vortex": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.flying-vu-robot": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.disco-twister": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.plant-monster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.blizzaster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.fishaster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.ancient-curse": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.hands-of-doom": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.16-tons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.spiders": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.dance-shoes": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.building-portal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.b-movie-monster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.hissy-fit": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.mellow-bellow": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.doomsday-quack": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.electric-deity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.shield-buster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "DISASTER_CARDS.zest-from-above": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -140,15 +224,99 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "CITY_WARS_POINTS.blackout": {
+    "CITY_WARS_POINTS.comic-hand": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "CITY_WARS_POINTS.recession": {
+    "CITY_WARS_POINTS.shrink-ray": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "CITY_WARS_POINTS.earthquake": {
+    "CITY_WARS_POINTS.giant-rock-monster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.not-in-kansas": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.magnetism": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.tentacle-vortex": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.flying-vu-robot": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.disco-twister": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.plant-monster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.blizzaster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.fishaster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.ancient-curse": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.hands-of-doom": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.16-tons": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.spiders": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.dance-shoes": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.building-portal": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.b-movie-monster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.hissy-fit": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.mellow-bellow": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.doomsday-quack": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.electric-deity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.shield-buster": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "CITY_WARS_POINTS.zest-from-above": {
       "sourceType": "approximation",
       "confidence": "unverified"
     }
@@ -230,29 +398,221 @@
     }
   },
   "disasterCards": {
-    "blackout": {
-      "id": "blackout",
-      "name": "Blackout",
+    "comic-hand": {
+      "id": "comic-hand",
+      "name": "Comic Hand",
       "points": 50,
       "durationMs": 3600000,
       "productionMultiplier": 0.5,
-      "incomeMultiplier": 1
+      "incomeMultiplier": 0.5,
+      "approximate": true
     },
-    "recession": {
-      "id": "recession",
-      "name": "Recession",
+    "shrink-ray": {
+      "id": "shrink-ray",
+      "name": "Shrink Ray",
       "points": 50,
       "durationMs": 3600000,
-      "productionMultiplier": 1,
-      "incomeMultiplier": 0.5
-    },
-    "earthquake": {
-      "id": "earthquake",
-      "name": "Earthquake",
-      "points": 100,
-      "durationMs": 7200000,
       "productionMultiplier": 0.5,
-      "incomeMultiplier": 0.5
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "giant-rock-monster": {
+      "id": "giant-rock-monster",
+      "name": "Giant Rock Monster",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "not-in-kansas": {
+      "id": "not-in-kansas",
+      "name": "Not In Kansas",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "magnetism": {
+      "id": "magnetism",
+      "name": "Magnetism",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "tentacle-vortex": {
+      "id": "tentacle-vortex",
+      "name": "Tentacle Vortex",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "flying-vu-robot": {
+      "id": "flying-vu-robot",
+      "name": "Flying Vu Robot",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "disco-twister": {
+      "id": "disco-twister",
+      "name": "Disco Twister",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "plant-monster": {
+      "id": "plant-monster",
+      "name": "Plant Monster",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "blizzaster": {
+      "id": "blizzaster",
+      "name": "Blizzaster",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "fishaster": {
+      "id": "fishaster",
+      "name": "Fishaster",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "ancient-curse": {
+      "id": "ancient-curse",
+      "name": "Ancient Curse",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "hands-of-doom": {
+      "id": "hands-of-doom",
+      "name": "Hands Of Doom",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "16-tons": {
+      "id": "16-tons",
+      "name": "16 Tons",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "spiders": {
+      "id": "spiders",
+      "name": "Spiders",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "dance-shoes": {
+      "id": "dance-shoes",
+      "name": "Dance Shoes",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "building-portal": {
+      "id": "building-portal",
+      "name": "Building Portal",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "b-movie-monster": {
+      "id": "b-movie-monster",
+      "name": "B Movie Monster",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "hissy-fit": {
+      "id": "hissy-fit",
+      "name": "Hissy Fit",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "mellow-bellow": {
+      "id": "mellow-bellow",
+      "name": "Mellow Bellow",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "doomsday-quack": {
+      "id": "doomsday-quack",
+      "name": "Doomsday Quack",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "electric-deity": {
+      "id": "electric-deity",
+      "name": "Electric Deity",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "shield-buster": {
+      "id": "shield-buster",
+      "name": "Shield Buster",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
+    },
+    "zest-from-above": {
+      "id": "zest-from-above",
+      "name": "Zest From Above",
+      "points": 50,
+      "durationMs": 3600000,
+      "productionMultiplier": 0.5,
+      "incomeMultiplier": 0.5,
+      "approximate": true
     }
   },
   "cityWarsPoints": {
@@ -260,8 +620,29 @@
     "wrecking_crew": 40,
     "air_strike": 120,
     "shield_wall": 15,
-    "blackout": 50,
-    "recession": 50,
-    "earthquake": 100
+    "comic-hand": 50,
+    "shrink-ray": 50,
+    "giant-rock-monster": 50,
+    "not-in-kansas": 50,
+    "magnetism": 50,
+    "tentacle-vortex": 50,
+    "flying-vu-robot": 50,
+    "disco-twister": 50,
+    "plant-monster": 50,
+    "blizzaster": 50,
+    "fishaster": 50,
+    "ancient-curse": 50,
+    "hands-of-doom": 50,
+    "16-tons": 50,
+    "spiders": 50,
+    "dance-shoes": 50,
+    "building-portal": 50,
+    "b-movie-monster": 50,
+    "hissy-fit": 50,
+    "mellow-bellow": 50,
+    "doomsday-quack": 50,
+    "electric-deity": 50,
+    "shield-buster": 50,
+    "zest-from-above": 50
   }
 }

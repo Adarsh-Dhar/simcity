@@ -18,7 +18,7 @@ function mustPlace(city: CityState, type: string, x: number, y: number): CitySta
 }
 
 function build(residents: number | null): CityState {
-  let city = mustPlace(freshCity("p11", BASE_TIME), "city_hall", 18, 10)
+  let city = mustPlace({ ...freshCity("p11", BASE_TIME), buildings: [] }, "city_hall", 18, 10)
   for (let x = 8; x <= 30; x += 2) city = mustPlace(city, "dirt_road", x, 14)
   city = mustPlace(city, "building_supplies_store", 8, 16)
   if (residents !== null) city = mustPlace(city, "cottage", 12, 16)

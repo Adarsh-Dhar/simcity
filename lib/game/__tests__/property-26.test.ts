@@ -33,7 +33,7 @@ function baseCity(): CityState {
     ...Array.from({ length: 12 }, (_, i) => ({ id: `p26-road-${i}`, type: "street", x: i * 2, y: 12, ...common })),
     { id: "p26-link", type: "street", x: 12, y: 10, ...common },
   ]
-  return { ...base, buildings: [...base.buildings, hall, zone, ...roads] }
+  return { ...base, buildings: [hall, zone, ...roads] }
 }
 
 function withProviders(city: CityState, present: ReadonlySet<ComplaintType>): CityState {

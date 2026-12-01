@@ -72,6 +72,8 @@ export function createSatelliteCity(id: string, accountId: string, themeId: stri
     simoleons: 0,
     cityCash: 0,
     inventory: Object.fromEntries(Object.keys(base.inventory).map((k) => [k, 0])) as CityState["inventory"],
+    // Satellite_Cities keep their own empty grid — no starting City Hall.
+    buildings: [],
     satelliteOf: accountId,
     satelliteTheme: themeId,
   }

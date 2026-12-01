@@ -11,7 +11,7 @@ function active(id: string, type: string, x: number, y: number): Building {
 }
 function cityWith(...buildings: Building[]): CityState {
   const base = createInitialCity("neo", BASE_TIME)
-  return { ...base, buildings: [...base.buildings, ...buildings], inventory: { ...base.inventory, metal: 20 } }
+  return { ...base, buildings: [...base.buildings.filter((b) => b.type !== "city_hall"), ...buildings], inventory: { ...base.inventory, metal: 20 } }
 }
 
 describe("NeoMall and NeoBank (Req 7.1-7.5, 7.9)", () => {
