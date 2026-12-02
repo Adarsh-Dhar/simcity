@@ -1777,3 +1777,19 @@ Community-reconstructed tax formula and deal mechanics. Classification is `commu
 | `generateDeals` regional path | single offer, regional_simoleons + regionalCurrencyId, held-items-only pool | sourced | https://www.reddit.com/r/SCBuildIt/comments/15gellg/ | 2026-11-29 | single_player_observation, low confidence. | Implemented as documented observation pending captures. | deals | approximation |
 | `refreshDeals` Epic Project suppression | no new deals while an epic project is active | sourced | https://simcity.fandom.com/wiki/Business_deal | 2026-11-29 | community_reference. | — | deals | verified |
 | `data/citizen-deals/capture-template.csv` | capture schema: item, qty, currency, amount, version, screenshot | unsourced | pack citizen_deal_capture_template.csv | 2026-11-29 | Template for measured deal captures; rows become `measured` only with screenshot + game version. | Empty template awaiting in-game captures. | deals | approximation |
+
+## Economic focus, technology and municipal exchange (`lib/game/economy.catalogue.ts`)
+
+These are original game-design values for this project (the Mayor's Network economy), not BuildIt data. Every number is a balancing assumption to be tuned in playtesting.
+
+| Constant | Value | Status | Source note | Confidence |
+| --- | --- | --- | --- | --- |
+| `FOCUS_IDS` | `agriculture, manufacturing, commerce, logistics` | unsourced | Project design (PRD section 9.2 specialization); not a BuildIt feature. | approximation |
+| `ECONOMY` | unlock level 10, 7-day change cooldown, 5,000 Simoleon change fee, research unlock level 12, craft-time cap 50%, maintenance cap 50%, fee floor 2% | unsourced | Initial balancing assumptions. | approximation |
+| `FOCUS_DEFS` | agriculture: seeds/grain/sugar/cotton factories 25% faster; manufacturing: all factories 15% faster; commerce: +10% tax and 1.5 points off the sell fee; logistics: metal/wood/plastic/minerals 15% faster, 1 point off the fee, 25% cheaper links, +2 link slots | unsourced | Initial balancing assumptions. | approximation |
+| `TECH_BRANCHES` | six branches: agriculture, manufacturing, transportation, utilities, commercial, environmental | unsourced | Project design (PRD section 9.3 research). | approximation |
+| `TECH_TIERS` | `3` | unsourced | Initial assumption. | approximation |
+| `TECH_BRANCH_LABELS` | display names and per-tier effect text | unsourced | Presentation text for the effects in `TECH_DEFS`. | approximation |
+| `TECH_DEFS` | cost 2,000 / 8,000 / 25,000 Simoleons; 30 min / 2 h / 8 h; levels 12 / 14 / 16 per tier | unsourced | Initial balancing assumptions. | approximation |
+| `TECH_IDS` | `<branch>_1..3` for each branch | unsourced | Derived from `TECH_DEFS`. | approximation |
+| `MUNICIPAL` | 10% sell fee on top of the price spread; daily limit 2,000 + 250 per level Simoleons | unsourced | Project design (PRD section 10.6 NPC fallback market); the price spread is `MARKET.municipalExchangeSpread`. | approximation |

@@ -209,12 +209,15 @@ export interface ContractView {
   /** City levels of the parties. */
   proposerLevel: number
   recipientLevel: number
+  /** Preset trading message code (lib/game/contractMessages.ts), if any. */
+  messageCode?: string | null
 }
 export interface ContractProposalInput {
   recipientAccountId: string
   offered?: { items?: Record<string, number>; simoleons?: number }
   requested?: { items?: Record<string, number>; simoleons?: number }
   expiresAt: number
+  messageCode?: string | null
 }
 export interface ContractMutationSuccess {
   ok: true
@@ -243,9 +246,60 @@ export interface RegionMapView {
   cities: RegionMapEntryView[]
 }
 // --- end Region_Map types ---
+// --- Region link types (road and rail between Cities) ---
+export type RegionLinkKindView = "road" | "rail"
+export interface RegionLinkView {
+  cityA: string
+  cityB: string
+  kind: RegionLinkKindView
+  builtByMe: boolean
+}
+export interface RegionLinksView {
+  ownCityId: string
+  links: RegionLinkView[]
+  slots: { used: number; max: number }
+  costs: Record<RegionLinkKindView, number>
+  minLevels: Record<RegionLinkKindView, number>
+}
+// --- Social types (follows, reactions, showcase) ---
+export type ReactionKindView = "like" | "wow" | "love"
+export interface CitySocialView {
+  cityId: string
+  ownerId: string
+  reactions: Record<ReactionKindView, number>
+  ownReaction: ReactionKindView | null
+  following: boolean
+  followers: number
+  showcased: boolean
+}
+export interface FollowedMayorView {
+  accountId: string
+  username: string
+  cityId: string | null
+  level: number
+  population: number
+}
+export interface ShowcaseEntryView {
+  accountId: string
+  cityId: string
+  ownerName: string
+  caption: string
+  level: number
+  population: number
+  reactions: number
+  publishedAt: number
+}
 // --- Leaderboards types (Req 21) ---
-export type LeaderboardMetricId = "population" | "level" | "achievements" | "trade_volume"
-export type LeaderboardScope = "all" | "region"
+export type LeaderboardMetricId =
+  | "population"
+  | "level"
+  | "achievements"
+  | "trade_volume"
+  | "exports"
+  | "wealth"
+  | "buildings"
+  | "weekly_trade_volume"
+export type LeaderboardScope = "all" | "region" | "friends"
 export interface LeaderboardEntryView {
   accountId: string
   value: number
@@ -734,6 +788,26 @@ export interface ApiClient {
   /** GET /api/leaderboards/:metric?scope=: top 100 and the Player's own entry. */
   getLeaderboard(metric: LeaderboardMetricId, scope: LeaderboardScope): Promise<({ ok: true } & LeaderboardView) | ApiFailure>
   // --- end Leaderboards ---
+  // --- Region links ---
+  /** GET /api/region/links. */
+  getRegionLinks(): Promise<({ ok: true; links: RegionLinksView }) | ApiFailure>
+  /** POST /api/region/links; `kind` null removes the link. */
+  setRegionLink(targetCityId: string, kind: RegionLinkKindView | null): Promise<({ ok: true }) | ApiFailure>
+  // --- end Region links ---
+  // --- Social ---
+  /** GET /api/social/city/:cityId: reaction counts and follow state for a city. */
+  getCitySocial(cityId: string): Promise<({ ok: true; social: CitySocialView }) | ApiFailure>
+  /** POST /api/social/follow. */
+  setFollow(accountId: string, follow: boolean): Promise<({ ok: true; following: boolean }) | ApiFailure>
+  /** POST /api/social/react; `kind` null removes the caller's reaction. */
+  reactToCity(cityId: string, kind: ReactionKindView | null): Promise<({ ok: true; reactions: Record<ReactionKindView, number>; ownReaction: ReactionKindView | null }) | ApiFailure>
+  /** GET /api/social/following. */
+  getFollowing(): Promise<({ ok: true; following: FollowedMayorView[] }) | ApiFailure>
+  /** GET /api/social/showcase?scope=. */
+  getShowcases(scope: "region" | "all"): Promise<({ ok: true; showcases: ShowcaseEntryView[] }) | ApiFailure>
+  /** POST /api/social/showcase. */
+  setShowcase(publish: boolean, caption?: string): Promise<({ ok: true; published: boolean }) | ApiFailure>
+  // --- end Social ---
   // --- Visits (Req 20) ---
   /** GET /api/visits/:cityId: read-only snapshot of a City. */
   getVisit(cityId: string): Promise<{ ok: true; snapshot: VisitSnapshotView; listings: RegionListingView[] } | ApiFailure>
@@ -1416,6 +1490,60 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       return failure(r)
     },
     // --- end Leaderboards ---
+    // --- Region links ---
+    async getRegionLinks() {
+      const r = await simple("GET", "/api/region/links")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.links && typeof r.json.links === "object") return { ok: true, links: r.json.links as RegionLinksView }
+      return failure(r)
+    },
+    async setRegionLink(targetCityId, kind) {
+      const r = await simple("POST", "/api/region/links", { targetCityId, kind })
+      if (isFailure(r)) return r
+      if (r.json?.ok === true) return { ok: true }
+      return failure(r)
+    },
+    // --- end Region links ---
+    // --- Social ---
+    async getCitySocial(cityId) {
+      const r = await simple("GET", `/api/social/city/${encodeURIComponent(cityId)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.social && typeof r.json.social === "object") return { ok: true, social: r.json.social as CitySocialView }
+      return failure(r)
+    },
+    async setFollow(accountId, follow) {
+      const r = await simple("POST", "/api/social/follow", { accountId, follow })
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && typeof r.json.following === "boolean") return { ok: true, following: r.json.following }
+      return failure(r)
+    },
+    async reactToCity(cityId, kind) {
+      const r = await simple("POST", "/api/social/react", { cityId, kind })
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.reactions && typeof r.json.reactions === "object") {
+        return { ok: true, reactions: r.json.reactions as Record<ReactionKindView, number>, ownReaction: (r.json.ownReaction ?? null) as ReactionKindView | null }
+      }
+      return failure(r)
+    },
+    async getFollowing() {
+      const r = await simple("GET", "/api/social/following")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.following)) return { ok: true, following: r.json.following as FollowedMayorView[] }
+      return failure(r)
+    },
+    async getShowcases(scope) {
+      const r = await simple("GET", `/api/social/showcase?scope=${scope}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.showcases)) return { ok: true, showcases: r.json.showcases as ShowcaseEntryView[] }
+      return failure(r)
+    },
+    async setShowcase(publish, caption) {
+      const r = await simple("POST", "/api/social/showcase", { publish, caption })
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && typeof r.json.published === "boolean") return { ok: true, published: r.json.published }
+      return failure(r)
+    },
+    // --- end Social ---
     // --- Visits (Req 20) ---
     async getVisit(cityId) {
       const r = await simple("GET", `/api/visits/${encodeURIComponent(cityId)}`)

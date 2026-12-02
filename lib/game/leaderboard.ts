@@ -4,7 +4,16 @@
  * current value, then by the lowest Account id. The comparison is a strict
  * total order over distinct Account ids.
  */
-export const LEADERBOARD_METRICS = ["population", "level", "achievements", "trade_volume"] as const
+export const LEADERBOARD_METRICS = [
+  "population",
+  "level",
+  "achievements",
+  "trade_volume",
+  "exports",
+  "wealth",
+  "buildings",
+  "weekly_trade_volume",
+] as const
 export type LeaderboardMetric = (typeof LEADERBOARD_METRICS)[number]
 export const LEADERBOARD_TOP_N = 100
 

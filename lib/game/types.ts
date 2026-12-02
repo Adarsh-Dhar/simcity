@@ -342,6 +342,14 @@ export interface CityState {
   /** YYYY-MM-DD (UTC) the objectives were generated for. */
   objectivesDate: string
   rerollsUsed: number
+  /** Chosen economic focus (specialization); see lib/game/economy.catalogue.ts. */
+  economicFocus?: import("./economy.catalogue").EconomicFocusId
+  /** When the focus was last chosen, for the change cooldown. */
+  focusChangedAt?: number
+  /** Technology tree: completed ids plus at most one running research. */
+  tech?: { done: string[]; active: { id: string; endsAt: number } | null }
+  /** Municipal exchange volume traded on this UTC date. */
+  municipalDaily?: { date: string; volume: number }
   ledger: LedgerEntry[]
   /** Recently applied action keys; retries return the already-mutated state. */
   idempotencyKeys?: string[]

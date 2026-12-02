@@ -1,3 +1,4 @@
+import { isContractMessageCode } from "../game/contractMessages"
 import type { PoolClient } from "pg"
 import { CURRENCY, HOUR_MS, MARKET } from "../game/config"
 import { storageFree } from "../game/engine"
@@ -50,6 +51,8 @@ export interface TradeContract {
   proposerLevel: number
   recipientLevel: number
   expiresAt: number
+  /** Preset trading message code, or null (see lib/game/contractMessages.ts). */
+  messageCode: string | null
 }
 
 export type ContractFailure = { ok: false; error: ErrorCode; fields?: Record<string, string> }
@@ -102,6 +105,8 @@ export interface ProposalInput {
   offered?: { items?: Record<string, number>; simoleons?: number }
   requested?: { items?: Record<string, number>; simoleons?: number }
   expiresAt: number
+  /** Optional preset message code; anything outside the preset list is rejected. */
+  messageCode?: string | null
   /** Optional Idempotency_Key (Req 2.2, 2.6, 2.7, 3.11). */
   idempotencyKey?: string
   clock?: () => number
@@ -157,7 +162,7 @@ export function validateProposal(
 // Rows
 // ---------------------------------------------------------------------------
 
-const COLUMNS = `id, proposer_account_id, recipient_account_id, offered, requested, status,
+const COLUMNS = `id, proposer_account_id, recipient_account_id, offered, requested, status, message_code,
   floor(extract(epoch FROM created_at) * 1000)::text AS created_ms,
   floor(extract(epoch FROM expires_at) * 1000)::text AS expires_ms,
   (SELECT a.username FROM accounts a WHERE a.id = proposer_account_id) AS proposer_username,
@@ -172,6 +177,7 @@ interface Row {
   offered: ContractSide | null
   requested: ContractSide | null
   status: ContractStatus
+  message_code: string | null
   created_ms: string
   expires_ms: string
   proposer_username: string | null
@@ -193,6 +199,7 @@ function toContract(r: Row): TradeContract {
     offered: toSide(r.offered),
     requested: toSide(r.requested),
     status: r.status,
+    messageCode: r.message_code ?? null,
     createdAt: Number(r.created_ms),
     expiresAt: Number(r.expires_ms),
     proposerUsername: r.proposer_username ?? "",
@@ -288,6 +295,8 @@ export async function proposeContract(input: ProposalInput): Promise<ContractRes
   const { accountId, recipientAccountId } = input
   const valid = validateProposal(input, now)
   if (!valid.ok) return fail(ERROR_CODES.invalidRequest, valid.fields)
+  const messageCode = input.messageCode ?? null
+  if (messageCode !== null && !isContractMessageCode(messageCode)) return fail(ERROR_CODES.invalidRequest, { messageCode: "unknown_message" })
   if (recipientAccountId === accountId) return fail(ERROR_CODES.selfTrade, { recipientAccountId: "self" })
 
   return withTransaction(async (client): Promise<ContractResult> => {
@@ -299,6 +308,7 @@ export async function proposeContract(input: ProposalInput): Promise<ContractRes
       offered: valid.offered,
       requested: valid.requested,
       expiresAt: input.expiresAt,
+      messageCode,
     })
     const replay = await replayOf(client, accountId, input.idempotencyKey, requestHash)
     if (replay) return replay
@@ -326,10 +336,10 @@ export async function proposeContract(input: ProposalInput): Promise<ContractRes
     if (lacking) return fail(lacking)
 
     const ins = await client.query<Row>(
-      `INSERT INTO trade_contracts (proposer_account_id, recipient_account_id, offered, requested, status, created_at, expires_at)
-       VALUES ($1, $2, $3::jsonb, $4::jsonb, 'pending', ${ts("$5")}, ${ts("$6")})
+      `INSERT INTO trade_contracts (proposer_account_id, recipient_account_id, offered, requested, status, created_at, expires_at, message_code)
+       VALUES ($1, $2, $3::jsonb, $4::jsonb, 'pending', ${ts("$5")}, ${ts("$6")}, $7)
        RETURNING ${COLUMNS}`,
-      [accountId, recipientAccountId, JSON.stringify(valid.offered), JSON.stringify(valid.requested), now, input.expiresAt],
+      [accountId, recipientAccountId, JSON.stringify(valid.offered), JSON.stringify(valid.requested), now, input.expiresAt, messageCode],
     )
     const contract = toContract(ins.rows[0])
     const written = await saveCity(client, accountId, own, debit(own.state, valid.offered), "contract_propose")

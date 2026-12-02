@@ -40,8 +40,13 @@ export function compareSells(a: MarketOrder, b: MarketOrder): number {
 }
 
 /** Seller fee on a gross sale, rounded down to a whole Simoleon (Req 13.12). */
-export function sellFee(gross: number): number {
-  return Math.floor(gross * MARKET.sellFeeFraction + 1e-9)
+export function sellFee(gross: number, fraction: number = MARKET.sellFeeFraction): number {
+  return Math.floor(gross * fraction + 1e-9)
+}
+
+/** Optional per-trade fee override (focus, technology and Region links). Defaults to MARKET.sellFeeFraction. */
+export interface MatchOptions {
+  sellFeeFractionFor?: (sellerAccountId: string, buyerAccountId: string) => number
 }
 
 const remaining = (o: MarketOrder) => o.quantity - o.filledQuantity
@@ -56,7 +61,7 @@ function reject(book: OrderBook, error: NonNullable<MatchResult["error"]>): Matc
  * resting order stays with its original id and createdAt. An unfilled remainder
  * of the incoming order rests in the book. Inputs are not mutated.
  */
-export function matchOrder(book: OrderBook, incoming: MarketOrder): MatchResult {
+export function matchOrder(book: OrderBook, incoming: MarketOrder, options: MatchOptions = {}): MatchResult {
   if (!Number.isInteger(incoming.quantity) || incoming.quantity <= 0) {
     return reject(book, { code: "invalid_quantity", field: "quantity" })
   }
@@ -94,7 +99,7 @@ export function matchOrder(book: OrderBook, incoming: MarketOrder): MatchResult 
     const sell = isBuy ? maker : taker
     const price = maker.unitPrice
     const gross = price * qty
-    const fee = sellFee(gross)
+    const fee = sellFee(gross, options.sellFeeFractionFor?.(sell.accountId, buy.accountId))
     executions.push({
       id: `${incoming.id}:${maker.id}:${executions.length}`,
       buyOrderId: buy.id,

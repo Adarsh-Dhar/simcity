@@ -32,6 +32,8 @@ import { completeRecoveryAction, launchVuDisaster, upgradeVuTower } from "../gam
 import type { VuDisasterType } from "../game/vu"
 import { CAPITAL_REGION_ID, TIME_SETTING_MAX, setRegionTimeOfDay, setTimeOfDay } from "../game/lighting"
 import { ARCHITECT_POOL, buyArchitectOffer } from "../game/architect"
+import { chooseEconomicFocus, municipalTrade, startTech } from "../game/economy"
+import { FOCUS_IDS, TECH_IDS } from "../game/economy.catalogue"
 
 /**
  * Zod schemas and Engine dispatch for `POST /api/city/action` (Req 7.1, 9.3,
@@ -161,6 +163,9 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("claimObjective", z.strictObject({ objectiveId: entityId })),
   action("rerollObjectives", z.strictObject({ objectiveId: entityId.optional() }).default({})),
   action("claimAchievementTier", z.strictObject({ achievementId: entityId, tierIndex: z.number().int().min(0).max(50) })),
+  action("chooseEconomicFocus", z.strictObject({ focus: z.enum(FOCUS_IDS) })),
+  action("startTech", z.strictObject({ techId: z.enum(TECH_IDS) })),
+  action("municipalTrade", z.strictObject({ side: z.enum(["buy", "sell"]), itemId: z.enum(STORABLE_IDS as unknown as [string, ...string[]]), qty: quantity })),
   action("claimEventReward", none),
   action("refreshCargoAndDeals", none),
   action("completeCitizenDeal", z.strictObject({ dealId: entityId })),
@@ -339,6 +344,18 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
     case "claimAchievementTier": {
       const p = req.payload
       return (c, now, k) => claimAchievementTier(c, p.achievementId, p.tierIndex, now, k)
+    }
+    case "chooseEconomicFocus": {
+      const p = req.payload
+      return (c, now, k) => chooseEconomicFocus(c, p.focus, now, k)
+    }
+    case "startTech": {
+      const p = req.payload
+      return (c, now, k) => startTech(c, p.techId, now, k)
+    }
+    case "municipalTrade": {
+      const p = req.payload
+      return (c, now, k) => municipalTrade(c, p.side, p.itemId, p.qty, now, k)
     }
     case "claimEventReward":
       return (c, now, k) => claimEventReward(c, now, k)

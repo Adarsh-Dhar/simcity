@@ -8,11 +8,11 @@ export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 const QuerySchema = z.object({
   metric: z.enum(LEADERBOARD_METRICS),
-  scope: z.enum(["all", "region"]),
+  scope: z.enum(["all", "region", "friends"]),
   regionId: z.uuid().optional(),
 })
 /**
- * GET /api/leaderboards/:metric?scope=all|region[&regionId=]: the top 100 and the
+ * GET /api/leaderboards/:metric?scope=all|region|friends[&regionId=]: the top 100 and the
  * caller's own rank for one Leaderboard (Req 21.1-21.5). `scope=region` uses the
  * caller's Region; `regionId` selects any Region.
  */
@@ -31,7 +31,7 @@ export const GET = withDatabaseGuard(
       regionId = await accountRegion(ctx.accountId)
       if (!regionId) return errorResponse(404, ERROR_CODES.notFound, { region: "no_region" })
     }
-    const result = await getLeaderboard(parsed.data.metric, regionId, ctx.accountId)
+    const result = await getLeaderboard(parsed.data.metric, regionId, ctx.accountId, parsed.data.scope === "friends")
     return okResponse(result, { headers: { "Cache-Control": "no-store" } })
   }),
 )

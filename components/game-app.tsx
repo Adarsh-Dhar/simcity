@@ -65,6 +65,8 @@ import { useLayoutMode } from "./use-layout-mode"
 import { VisualEffectsLayer, hudEffectClass, useVisualEffects } from "./visual-effects"
 import type { RegionListingView, VisitSnapshotView } from "@/lib/client/api"
 import RankingsPanel from "./rankings-panel"
+import ShowcasePanel from "./showcase-panel"
+import EconomyPanel from "./economy-panel"
 import ShipmentsPanel from "./shipments-panel"
 import ExportHqPanel from "./export-hq-panel"
 import PortPanel from "./port-panel"
@@ -231,7 +233,7 @@ const NET_ICON: Record<NetKind, string> = {
   control: "🛰",
 }
 
-type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "clubs" | "profile"
+type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "showcase" | "economy" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "clubs" | "profile"
 
 const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
@@ -241,6 +243,8 @@ const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "marketplace", label: "Marketplace", icon: Store },
   { id: "region", label: "Region", icon: Globe },
   { id: "rankings", label: "Rankings", icon: Trophy },
+  { id: "showcase", label: "Showcase", icon: Globe },
+  { id: "economy", label: "Economy", icon: Wallet },
   { id: "shipments", label: "Shipments", icon: Package },
   { id: "port", label: "Port", icon: Anchor },
   { id: "rail", label: "Rail", icon: MapIcon },
@@ -1754,6 +1758,8 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     marketplace: renderMarketplace,
     region: () => <RegionPanel onVisit={enterVisit} />,
     rankings: () => <RankingsPanel />,
+    showcase: () => <ShowcasePanel onVisit={enterVisit} />,
+    economy: () => <EconomyPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} />,
     // Phase E panels
     shipments: () => <ShipmentsPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} now={now} />,
     port: () => (

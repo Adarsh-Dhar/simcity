@@ -655,11 +655,16 @@ export const RANKINGS_METRICS = [
   { id: "level", label: "Level" },
   { id: "achievements", label: "Achievements" },
   { id: "trade_volume", label: "Trade volume" },
+  { id: "exports", label: "Exports" },
+  { id: "wealth", label: "Wealth (Simoleons)" },
+  { id: "buildings", label: "Buildings" },
+  { id: "weekly_trade_volume", label: "Trade volume (this week)" },
 ] as const
 export type RankingsMetric = (typeof RANKINGS_METRICS)[number]["id"]
 export const RANKINGS_SCOPES = [
   { id: "region", label: "My region" },
   { id: "all", label: "All regions" },
+  { id: "friends", label: "Friends" },
 ] as const
 export type RankingsScope = (typeof RANKINGS_SCOPES)[number]["id"]
 export const RANKINGS_TOP_N = 100

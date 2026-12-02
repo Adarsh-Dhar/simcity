@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { CONTRACT_MESSAGE_CODES } from "@/lib/game/contractMessages"
 import { checkCsrf } from "@/lib/server/auth"
 import { isDatabaseUnavailable, withDatabaseGuard } from "@/lib/server/availability"
 import { listContracts, proposeContract } from "@/lib/server/contracts"
@@ -17,6 +18,7 @@ const ProposeSchema = z
     offered: SideSchema.optional(),
     requested: SideSchema.optional(),
     expiresAt: z.number(),
+    messageCode: z.enum(CONTRACT_MESSAGE_CODES).nullable().optional(),
     idempotencyKey: idempotencyKeyField,
   })
   .strict()

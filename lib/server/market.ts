@@ -11,6 +11,7 @@ import { loadCity, updateCity, type StoredCity } from "./cities"
 import { query, withTransaction } from "./db"
 import { checkReplay, hashRequest, IdempotencyMismatchError, recordApplied } from "./idempotency"
 import { writeLedger } from "./ledger"
+import { loadSellFeeResolver } from "./marketFees"
 
 /**
  * Marketplace order placement, matching, cancel and expiry
@@ -429,7 +430,8 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       createdAt: now,
       expiresAt: now + MARKET.defaultListingHours * HOUR_MS,
     }
-    const result = matchOrder(book, incoming)
+    const feeResolver = await loadSellFeeResolver(client, [accountId, ...book.buys.map((o) => o.accountId), ...book.sells.map((o) => o.accountId)], now)
+    const result = matchOrder(book, incoming, { sellFeeFractionFor: feeResolver })
     if (result.error) throw new Error(`matching rejected a validated order: ${result.error.code}`)
 
     const filled = result.executions.reduce((n, e) => n + e.quantity, 0)

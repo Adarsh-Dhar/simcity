@@ -52,6 +52,7 @@ import {
   CURRENCY_LABELS,
 } from "./config"
 import { COMMERCIAL_BUILDINGS, FACTORY_BUILDINGS, FACTORY_COUNT_BY_LEVEL } from "./supply.catalogue"
+import { economyModifiers } from "./economyModifiers"
 import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty, zoneServiceDemandUnits, type Coverage } from "./coverage"
 import { settleOmegaSlots } from "./omega"
 import { removeSkyBridgesAnchoredTo } from "./omegaServices"
@@ -1037,7 +1038,7 @@ export function startCraftJob(city: CityState, buildingId: string, recipeId: str
     inputs: jobInputs,
     outputs: recipeOutputs,
     startedAt: now,
-    endsAt: now + Math.max(1, Math.round(recipe.durationSeconds * (1 - craftStats.timeReduction))) * 1000,
+    endsAt: now + Math.max(1, Math.round(recipe.durationSeconds * (1 - Math.min(0.9, craftStats.timeReduction + economyModifiers(city, now).craftTime)))) * 1000,
     status: "running",
     workDone: 0,
   }
@@ -1658,11 +1659,12 @@ function settleMaintenance(state: CityState, prev: CityState, now: number, windo
     }
     return fullHours
   }
+  const maintenanceCut = economyModifiers(prev, now).maintenance
   const hoursFor = new Map(maintained.map((b) => [b.id, paidHours(b)]))
   for (let hour = 1; hour <= fullHours; hour++) {
     for (const b of maintained) {
       if (suspended.has(b.id) || hour <= fullHours - (hoursFor.get(b.id) ?? 0)) continue
-      const cost = maintenancePerHourFor(b.type)
+      const cost = Math.max(1, Math.round(maintenancePerHourFor(b.type) * (1 - maintenanceCut)))
       const spent = spendCurrency(next, "simoleons", cost, "maintenance", `${defFor(b)?.name ?? b.type} maintenance`, now)
       if (spent.ok) next = spent.state
       else suspended.add(b.id)
@@ -1685,6 +1687,7 @@ export function settle(city: CityState, now: number): { state: CityState; events
   const capMs = SIMULATION.settleCapHours * HOUR_MS
   const settleStart = Math.max(city.lastSettledAt, now - capMs)
   const windowMs = Math.max(0, now - settleStart)
+  const eco = economyModifiers(city, now)
 
   // 1. finish construction / upgrades that are due by `now`.
   let buildings = city.buildings.map((b) => {
@@ -1917,11 +1920,12 @@ export function settle(city: CityState, now: number): { state: CityState; events
   if (windowMs > 0) {
     const stats = simulate(state)
     const residentialRate = state.buildings.reduce((sum, b) => sum + zoneTaxPerHour(b), 0)
-    const cap = (stats.taxPerHour + residentialRate) * SIMULATION.pendingTaxesCapHours
+    const taxMult = 1 + eco.tax
+    const cap = (stats.taxPerHour + residentialRate) * SIMULATION.pendingTaxesCapHours * taxMult
     // Residential tax is whole Simoleons; the fractional part carries to the next settle.
-    const exact = (city.taxCarry ?? 0) + zoneTaxRaw
+    const exact = (city.taxCarry ?? 0) + zoneTaxRaw * taxMult
     const whole = Math.floor(exact)
-    state = { ...state, taxCarry: exact - whole, pendingTaxes: Math.min(cap, state.pendingTaxes + taxAccrual + whole) }
+    state = { ...state, taxCarry: exact - whole, pendingTaxes: Math.min(cap, state.pendingTaxes + taxAccrual * taxMult + whole) }
   }
 
   state = ensureObjectives(state, now)
@@ -2783,7 +2787,8 @@ export function startFactoryJob(city: CityState, buildingId: string, recipeId: s
   const running = target.jobs.filter((j) => j.status === "running").length
   if (running >= factorySlots(target)) return fail(err("slots_full", "All job slots are busy."))
 
-  const reduction = factoryUpgrade(target, fdef.upgrades)?.timeReduction ?? 0
+  const mods = economyModifiers(city, now)
+  const reduction = Math.min(0.9, (factoryUpgrade(target, fdef.upgrades)?.timeReduction ?? 0) + mods.craftTime + (mods.speed[recipe.output] ?? 0))
   const durationMs = Math.max(1000, Math.round(recipe.durationSeconds * (1 - reduction)) * 1000)
   const job: ProductionJob = {
     id: uid("job"),

@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
+import { CONTRACT_MESSAGES, contractMessageLabel } from "@/lib/game/contractMessages"
 import { STORABLE_IDS } from "@/lib/game/config"
 import type { CityState } from "@/lib/game/types"
 import {
@@ -60,6 +61,7 @@ export default function ContractsPanel({ city, onCity, client = api }: Contracts
   const [reqQty, setReqQty] = useState("")
   const [reqCoins, setReqCoins] = useState("")
   const [expiryMs, setExpiryMs] = useState<number | null>(null)
+  const [messageCode, setMessageCode] = useState("")
   const [showErrors, setShowErrors] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
 
@@ -114,7 +116,7 @@ export default function ContractsPanel({ city, onCity, client = api }: Contracts
     if (!check.ok || expiryMs === null || !recipient) return
     setBusy(true)
     const r = await client
-      .createContract({ recipientAccountId: recipient.id, offered, requested, expiresAt: Date.now() + expiryMs }, defaultIdempotencyKey())
+      .createContract({ recipientAccountId: recipient.id, offered, requested, expiresAt: Date.now() + expiryMs, messageCode: messageCode || null }, defaultIdempotencyKey())
       .catch((): ContractMutationResult => ({ ok: false, error: "network_error" }))
     setBusy(false)
     if (!r.ok) return setFormError(rejectionMessage(r))
@@ -155,7 +157,7 @@ export default function ContractsPanel({ city, onCity, client = api }: Contracts
     const actions: Action[] = t === "incoming" ? ["accept", "decline"] : t === "outgoing" ? ["cancel"] : []
     return (
       <tr key={c.id} data-testid={`contract-${c.id}`}>
-        <td>{incoming ? "From " : "To "}{partyName(c, otherId)} <small className="mn-muted">· Level {otherLevel}</small></td>
+        <td>{incoming ? "From " : "To "}{partyName(c, otherId)} <small className="mn-muted">· Level {otherLevel}</small>{contractMessageLabel(c.messageCode) ? <div className="mn-muted"><small>“{contractMessageLabel(c.messageCode)}”</small></div> : null}</td>
         <td>{describeSide(c.offered)}</td>
         <td>{describeSide(c.requested)}</td>
         <td>
@@ -239,6 +241,12 @@ export default function ContractsPanel({ city, onCity, client = api }: Contracts
           <select value={expiryMs ?? ""} onChange={(e) => setExpiryMs(e.target.value ? Number(e.target.value) : null)} aria-label="Expiry">
             <option value="">Choose…</option>
             {CONTRACT_EXPIRY_OPTIONS.map((o) => <option key={o.ms} value={o.ms}>{o.label}</option>)}
+          </select>
+        </label>
+        <label className="mn-muted">Message{" "}
+          <select value={messageCode} onChange={(e) => setMessageCode(e.target.value)} aria-label="Message">
+            <option value="">No message</option>
+            {CONTRACT_MESSAGES.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
           </select>
         </label>
         {showErrors && check.errors.expiry ? <p className="mn-error" role="alert">{check.errors.expiry}</p> : null}
