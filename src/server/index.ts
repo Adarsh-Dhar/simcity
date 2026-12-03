@@ -1,6 +1,6 @@
 import { Hono } from "hono"
-import { setSessionVerifier } from "../lib/server/http"
-import { devvitSessionVerifier } from "../lib/server/auth"
+import { setSessionVerifier } from "../../lib/server/http"
+import { devvitSessionVerifier } from "../../lib/server/auth"
 import { createServer } from "@devvit/web/server"
 
 /**
@@ -52,12 +52,12 @@ app.post("/internal/menu/create-post", async (c) => {
 
 app.post("/internal/scheduler/daily", async (c) => {
   // Daily rollover: expire orders, settle events/seasons/city wars, refresh leaderboards.
-  const { expireDueOrders } = await import("../lib/server/market")
-  const { expireDueContracts } = await import("../lib/server/contracts")
-  const { settleDueProjects } = await import("../lib/server/projects")
-  const { settleDueEvents } = await import("../lib/server/regionEvents")
-  const { settleDueRounds, processDueRewards, processMonsterStrikes, sweepCityWars } = await import("../lib/server/cityWars")
-  const { refreshLeaderboards } = await import("../lib/server/leaderboards")
+  const { expireDueOrders } = await import("../../lib/server/market")
+  const { expireDueContracts } = await import("../../lib/server/contracts")
+  const { settleDueProjects } = await import("../../lib/server/projects")
+  const { settleDueEvents } = await import("../../lib/server/regionEvents")
+  const { settleDueRounds, processDueRewards, processMonsterStrikes, sweepCityWars } = await import("../../lib/server/cityWars")
+  const { refreshLeaderboards } = await import("../../lib/server/leaderboards")
   const now = Date.now()
   const results = await Promise.allSettled([
     expireDueOrders(now),

@@ -1,4 +1,5 @@
 {
+  "name": "simcity-adrs23",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -27,19 +28,17 @@
       {
         "label": "Create daily post",
         "location": "subreddit",
-        "endpoint": "/internal/menu/create-post",
-        "moderatorOnly": true
+        "endpoint": "/internal/menu/create-post"
       }
     ]
   },
   "scheduler": {
-    "tasks": [
-      {
-        "name": "daily-rollover",
+    "tasks": {
+      "daily-rollover": {
         "cron": "0 0 * * *",
         "endpoint": "/internal/scheduler/daily"
       }
-    ]
+    }
   },
   "scripts": {
     "build": "vite build && vite build --config vite.server.config.ts",

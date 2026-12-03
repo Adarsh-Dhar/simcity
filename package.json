@@ -5,6 +5,8 @@
   "packageManager": "pnpm@12.3.4",
   "scripts": {
     "dev": "vite build --watch",
+    "dev:ui": "vite --port 3000",
+    "build:server-dev": "node scripts/build-server-dev.mjs",
     "build": "vite build && vite build --config vite.server.config.ts",
     "start": "node scripts/start.mjs",
     "test": "vitest run",

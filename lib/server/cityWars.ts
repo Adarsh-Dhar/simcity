@@ -29,7 +29,7 @@ import {
   type RewardGrant,
   type WarRound,
 } from "../game/cityWars"
-import { CITY_WARS_CONFIG } from "../game/cityWars.catalogue"
+import { CITY_WARS_CONFIG } from "../game/tuning"
 import { CURRENCY } from "../game/config"
 import { settle } from "../game/engine"
 import type { CityState, DisasterEffect } from "../game/types"
