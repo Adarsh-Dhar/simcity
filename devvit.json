@@ -1,0 +1,48 @@
+{
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html",
+        "height": "short"
+      },
+      "game": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "entry": "dist/server/index.js"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": true
+  },
+  "triggers": {
+    "onAppInstall": "/internal/install"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create daily post",
+        "location": "subreddit",
+        "endpoint": "/internal/menu/create-post",
+        "moderatorOnly": true
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": [
+      {
+        "name": "daily-rollover",
+        "cron": "0 0 * * *",
+        "endpoint": "/internal/scheduler/daily"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "vite build && vite build --config vite.server.config.ts",
+    "dev": "vite build --watch"
+  }
+}

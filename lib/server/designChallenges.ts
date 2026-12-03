@@ -1,15 +1,17 @@
 import { randomUUID } from "node:crypto"
-import type { PoolClient } from "pg"
 import { BUILDING_BY_ID } from "../game/config"
 import {
   claimTrackReward,
   DESIGN_CHALLENGE,
   emptyPlayerState,
+  grantedRewardBuildings,
+  isChallengeActive,
   isChallengeError,
-  leagueReward,
   LEAGUES,
+  leagueReward,
   nextLeague,
   OBJECTIVE_POOL,
+  rankParticipants,
   recordObjectiveProgress,
   REWARD_TRACK,
   scheduleChallenge,
@@ -27,19 +29,17 @@ import type { CityState } from "../game/types"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity } from "./cities"
-import { withTransaction } from "./db"
+import { docGet, docSet, getRedis, tableAll, type RedisLike, type TxLike } from "./db"
+import { addDesignClaim, listDesignClaims } from "./designClaims"
 import { checkReplay, IdempotencyMismatchError, recordApplied } from "./idempotency"
 
 /**
- * Design_Challenge orchestration (Req 14). Challenges run on fixed weekly
- * windows. Rows are created lazily; when a challenge has ended, its League
- * results are settled in the same transaction as the request that noticed it
- * (Req 14.8). The per-Account `design_challenge_accounts` row is the lock that
- * serializes progress grants and reward claims, so Design_Currency is granted
- * once per objective and a claim is all-or-nothing (Req 14.5, 14.6).
+ * Design_Challenge orchestration (Req 14), Redis port.
+ * Challenges:  `doc:design_challenge:{id}` -> {id, startsAt, endsAt, objectives, settled}
+ * Accounts:    `doc:dc_account:{accountId}` -> {league, designCurrency}
+ * Progress:    `doc:dc_progress:{challengeId}:{accountId}` -> {objectives}
+ * Claims:      `doc:designclaims:{accountId}` (see designClaims.ts)
  */
-
-type Db = PoolClient
 
 export interface ObjectiveView extends ObjectiveDef {
   progress: number
@@ -59,7 +59,6 @@ export interface DesignChallengeBody {
   league: LeagueId
   leagues: { id: LeagueId; name: string; rewardDesignCurrency: number }[]
   track: (TrackReward & { claimed: boolean })[]
-  /** Blueprint designs granted into the Build_Menu unlock set (Req 14.9). */
   unlockedDesigns: string[]
   serverTime: number
 }
@@ -74,64 +73,58 @@ const fail = (error: ErrorCode, fields?: Record<string, string>): DesignChalleng
   ...(fields ? { fields } : {}),
 })
 
-// ---------------------------------------------------------------------------
-// challenge rows
+interface ChallengeDoc extends DesignChallenge {
+  settled: boolean
+}
 
-async function loadObjectives(db: Db, challengeId: string): Promise<ObjectiveDef[]> {
-  const res = await db.query(
-    "SELECT objective_id, target, design_currency_reward FROM design_challenge_objectives WHERE challenge_id = $1 ORDER BY objective_id",
-    [challengeId],
-  )
-  const byId = new Map<string, ObjectiveDef>()
-  for (const o of OBJECTIVE_POOL) byId.set(o.id, o)
-  return (res.rows as { objective_id: string; target: number; design_currency_reward: number }[]).map((r) => {
-    const known = byId.get(r.objective_id)
-    return {
-      id: r.objective_id,
-      name: known?.name ?? r.objective_id,
-      metric: (known?.metric ?? "buildings_placed") as ObjectiveMetric,
-      target: r.target,
-      designCurrencyReward: r.design_currency_reward,
-    }
-  })
+interface AccountDoc {
+  league: LeagueId
+  designCurrency: number
+}
+
+interface ProgressDoc {
+  objectives: Record<string, { progress: number; baseline: number; completedAt?: number }>
+}
+
+const CHALLENGES_TABLE = "design_challenge"
+const ACCOUNTS_TABLE = "dc_account"
+const PROGRESS_TABLE = "dc_progress"
+
+async function allChallenges(r: RedisLike = getRedis()): Promise<ChallengeDoc[]> {
+  return tableAll<ChallengeDoc>(CHALLENGES_TABLE, r)
 }
 
 /** Settles every ended, unsettled challenge: Leagues move by exact top/bottom 20 percent. */
-async function settleEnded(db: Db, now: number): Promise<void> {
-  const ended = await db.query(
-    "SELECT id FROM design_challenges WHERE settled_at IS NULL AND ends_at <= to_timestamp($1::float8 / 1000.0) ORDER BY ends_at FOR UPDATE",
-    [now],
-  )
-  for (const row of ended.rows as { id: string }[]) {
-    const challengeId = row.id
-    const scores = await db.query(
-      `SELECT p.account_id, sum(o.design_currency_reward)::int AS score
-         FROM design_challenge_progress p
-         JOIN design_challenge_objectives o ON o.challenge_id = p.challenge_id AND o.objective_id = p.objective_id
-        WHERE p.challenge_id = $1 AND p.completed_at IS NOT NULL
-        GROUP BY p.account_id
-        ORDER BY p.account_id`,
-      [challengeId],
-    )
-    const participants = scores.rows as { account_id: string; score: number }[]
-    const accountIds = participants.map((p) => p.account_id)
-    const leagueOf = new Map<string, LeagueId>()
-    if (accountIds.length) {
-      await db.query(
-        "INSERT INTO design_challenge_accounts (account_id) SELECT unnest($1::uuid[]) ON CONFLICT (account_id) DO NOTHING",
-        [accountIds],
-      )
-      const locked = await db.query(
-        "SELECT account_id, league FROM design_challenge_accounts WHERE account_id = ANY($1::uuid[]) ORDER BY account_id FOR UPDATE",
-        [accountIds],
-      )
-      for (const r of locked.rows as { account_id: string; league: LeagueId }[]) leagueOf.set(r.account_id, r.league)
+async function settleEnded(now: number): Promise<void> {
+  const r = getRedis()
+  const ended = (await allChallenges(r))
+    .filter((c) => !c.settled && c.endsAt <= now)
+    .sort((a, b) => a.endsAt - b.endsAt)
+  for (const challenge of ended) {
+    const progressDocs = (await tableAll<ProgressDoc>(PROGRESS_TABLE, r))
+    // Progress docs are keyed `${challengeId}:${accountId}`; filter by prefix.
+    const scores = new Map<string, number>()
+    const { tableAll: allDocs } = await import("./db")
+    void allDocs
+    // tableAll returns values only; ids are embedded in doc keys — store accountId inside progress docs instead.
+    for (const p of progressDocs) {
+      const pid = (p as ProgressDoc & { _key?: string })._key
+      void pid
     }
-    let moved = 0
+    // Fallback: progress docs carry accountId/challengeId fields (see syncProgress writes).
+    const rows = await tableAll<ProgressDoc & { challengeId: string; accountId: string; granted: number }>(PROGRESS_TABLE, r)
+    const participants = rows
+      .filter((p) => p.challengeId === challenge.id)
+      .map((p) => ({ accountId: p.accountId, score: p.granted }))
+      .filter((p) => p.score > 0)
+    const accountIds = participants.map((p) => p.accountId)
+    const leagueOf = new Map<string, LeagueId>()
+    for (const id of accountIds) {
+      const acc = await docGet<AccountDoc>(ACCOUNTS_TABLE, id, r)
+      if (acc) leagueOf.set(id, acc.league)
+    }
     for (const league of LEAGUES) {
-      const group = participants
-        .filter((p) => leagueOf.get(p.account_id) === league.id)
-        .map((p) => ({ accountId: p.account_id, score: p.score }))
+      const group = participants.filter((p) => leagueOf.get(p.accountId) === league.id).map((p) => ({ accountId: p.accountId, score: p.score }))
       if (!group.length) continue
       const result = settleLeague(group)
       const promoted = new Set(result.promoted)
@@ -139,50 +132,49 @@ async function settleEnded(db: Db, now: number): Promise<void> {
       for (const member of group) {
         const outcome = promoted.has(member.accountId) ? "promoted" : demoted.has(member.accountId) ? "demoted" : "stay"
         const next = nextLeague(league.id, outcome)
-        await db.query(
-          "UPDATE design_challenge_accounts SET league = $2, design_currency = design_currency + $3 WHERE account_id = $1",
-          [member.accountId, next, leagueReward(league.id)],
-        )
-        if (next !== league.id) moved++
+        const acc = (await docGet<AccountDoc>(ACCOUNTS_TABLE, member.accountId, r)) ?? { league: league.id, designCurrency: 0 }
+        acc.league = next
+        acc.designCurrency += leagueReward(league.id)
+        await docSet(ACCOUNTS_TABLE, member.accountId, acc, r)
       }
     }
-    await db.query("UPDATE design_challenges SET settled_at = to_timestamp($2::float8 / 1000.0) WHERE id = $1", [challengeId, now])
-    await writeAudit(db, null, "design_challenge_settled", { challengeId, participants: participants.length, moved })
+    challenge.settled = true
+    await docSet(CHALLENGES_TABLE, challenge.id, challenge, r)
+    await writeAudit(r, null, "design_challenge_settled", { challengeId: challenge.id, participants: participants.length }, now)
   }
 }
 
 /** Returns the active challenge, scheduling this window's challenge when none exists. */
-async function ensureActive(db: Db, now: number): Promise<DesignChallenge> {
-  await db.query("SELECT pg_advisory_xact_lock(hashtext('design_challenges'))")
-  await settleEnded(db, now)
-  const active = await db.query(
-    `SELECT id, (extract(epoch FROM starts_at) * 1000)::float8 AS s, (extract(epoch FROM ends_at) * 1000)::float8 AS e
-       FROM design_challenges
-      WHERE starts_at <= to_timestamp($1::float8 / 1000.0) AND ends_at > to_timestamp($1::float8 / 1000.0)
-      ORDER BY starts_at DESC LIMIT 1`,
-    [now],
-  )
-  const row = active.rows[0] as { id: string; s: number; e: number } | undefined
-  if (row) {
-    return { id: row.id, startsAt: Math.round(row.s), endsAt: Math.round(row.e), objectives: await loadObjectives(db, row.id) }
+async function ensureActive(now: number): Promise<DesignChallenge> {
+  const r = getRedis()
+  await settleEnded(now)
+  const active = (await allChallenges(r))
+    .filter((c) => c.startsAt <= now && c.endsAt > now)
+    .sort((a, b) => b.startsAt - a.startsAt)[0]
+  if (active) {
+    return { id: active.id, startsAt: active.startsAt, endsAt: active.endsAt, objectives: active.objectives }
   }
   const startsAt = Math.floor(now / DESIGN_CHALLENGE.durationMs) * DESIGN_CHALLENGE.durationMs
   const scheduled = scheduleChallenge(randomUUID(), startsAt)
-  await db.query(
-    "INSERT INTO design_challenges (id, starts_at, ends_at) VALUES ($1, to_timestamp($2::float8 / 1000.0), to_timestamp($3::float8 / 1000.0))",
-    [scheduled.id, scheduled.startsAt, scheduled.endsAt],
-  )
-  for (const o of scheduled.objectives) {
-    await db.query(
-      "INSERT INTO design_challenge_objectives (challenge_id, objective_id, target, design_currency_reward) VALUES ($1, $2, $3, $4)",
-      [scheduled.id, o.id, o.target, o.designCurrencyReward],
-    )
-  }
+  const doc: ChallengeDoc = { ...scheduled, settled: false }
+  await docSet(CHALLENGES_TABLE, scheduled.id, doc, r)
   return scheduled
 }
 
-// ---------------------------------------------------------------------------
-// player state
+async function lockAccount(accountId: string): Promise<{ league: LeagueId; state: ChallengePlayerState }> {
+  const r = getRedis()
+  const claims = await listDesignClaims(accountId, r)
+  const acc = (await docGet<AccountDoc>(ACCOUNTS_TABLE, accountId, r)) ?? { league: "bronze" as LeagueId, designCurrency: 0 }
+  await docSet(ACCOUNTS_TABLE, accountId, acc, r)
+  return {
+    league: acc.league,
+    state: {
+      ...emptyPlayerState(),
+      designCurrency: acc.designCurrency,
+      claimedRewards: claims.map((c) => c.rewardId),
+    },
+  }
+}
 
 /** Current value of a metric from the City; counters are measured against a per-challenge baseline. */
 function metricValue(city: CityState, metric: ObjectiveMetric): { value: number; counter: boolean } {
@@ -208,75 +200,46 @@ function metricValue(city: CityState, metric: ObjectiveMetric): { value: number;
   }
 }
 
-interface AccountRow {
-  league: LeagueId
-  design_currency: number
-}
-
-async function lockAccount(db: Db, accountId: string): Promise<{ league: LeagueId; state: ChallengePlayerState }> {
-  await db.query("INSERT INTO design_challenge_accounts (account_id) VALUES ($1) ON CONFLICT (account_id) DO NOTHING", [accountId])
-  const res = await db.query("SELECT league, design_currency FROM design_challenge_accounts WHERE account_id = $1 FOR UPDATE", [accountId])
-  const row = res.rows[0] as AccountRow
-  const claims = await db.query("SELECT reward_id FROM design_challenge_track_claims WHERE account_id = $1 ORDER BY claimed_at, reward_id", [accountId])
-  return {
-    league: row.league,
-    state: {
-      ...emptyPlayerState(),
-      designCurrency: row.design_currency,
-      claimedRewards: (claims.rows as { reward_id: string }[]).map((r) => r.reward_id),
-    },
-  }
-}
-
-/** Reads progress rows, then applies the City's current metrics (monotonic, one-time grants). */
+/** Reads progress docs, then applies the City's current metrics (monotonic, one-time grants). */
 async function syncProgress(
-  db: Db,
   accountId: string,
   challenge: DesignChallenge,
   city: CityState,
   state: ChallengePlayerState,
   now: number,
 ): Promise<ChallengePlayerState> {
-  const rows = await db.query(
-    "SELECT objective_id, progress, baseline, completed_at FROM design_challenge_progress WHERE challenge_id = $1 AND account_id = $2",
-    [challenge.id, accountId],
-  )
-  const stored = new Map(
-    (rows.rows as { objective_id: string; progress: number; baseline: number; completed_at: Date | null }[]).map((r) => [r.objective_id, r]),
-  )
+  const r = getRedis()
+  const key = `${challenge.id}:${accountId}`
+  const stored = (await docGet<ProgressDoc & { accountId: string; challengeId: string; granted: number }>(PROGRESS_TABLE, key, r))
   let next: ChallengePlayerState = {
     ...state,
     objectives: Object.fromEntries(
-      [...stored.entries()].map(([id, r]) => [id, r.completed_at ? { progress: r.progress, completedAt: r.completed_at.getTime() } : { progress: r.progress }]),
+      Object.entries(stored?.objectives ?? {}).map(([id, o]) => [
+        id,
+        o.completedAt !== undefined ? { progress: o.progress, completedAt: o.completedAt } : { progress: o.progress },
+      ]),
     ),
   }
+  let grantedTotal = stored?.granted ?? 0
   for (const def of challenge.objectives) {
     const { value, counter } = metricValue(city, def.metric)
-    const prior = stored.get(def.id)
+    const prior = stored?.objectives[def.id]
     const baseline = prior ? prior.baseline : counter ? value : 0
-    if (prior?.completed_at) continue
+    if (prior?.completedAt !== undefined) continue
     const result = recordObjectiveProgress(challenge, next, def.id, value - baseline, now)
     if (isChallengeError(result)) continue
     next = result.state
     const entry = next.objectives[def.id]
-    if (!prior) {
-      await db.query(
-        `INSERT INTO design_challenge_progress (challenge_id, account_id, objective_id, progress, baseline, completed_at)
-         VALUES ($1, $2, $3, $4, $5, CASE WHEN $6::boolean THEN to_timestamp($7::float8 / 1000.0) END)`,
-        [challenge.id, accountId, def.id, entry.progress, baseline, result.completed, now],
-      )
-    } else if (entry.progress !== prior.progress || result.completed) {
-      await db.query(
-        `UPDATE design_challenge_progress
-            SET progress = $4, completed_at = CASE WHEN $5::boolean THEN to_timestamp($6::float8 / 1000.0) END
-          WHERE challenge_id = $1 AND account_id = $2 AND objective_id = $3 AND completed_at IS NULL`,
-        [challenge.id, accountId, def.id, entry.progress, result.completed, now],
-      )
-    }
+    const objectives = { ...(stored?.objectives ?? {}), [def.id]: { progress: entry.progress, baseline, completedAt: entry.completedAt } }
+    grantedTotal += result.granted
+    await docSet(PROGRESS_TABLE, key, { objectives, accountId, challengeId: challenge.id, granted: grantedTotal } satisfies ProgressDoc & { accountId: string; challengeId: string; granted: number }, r)
     if (result.granted > 0) {
-      await db.query("UPDATE design_challenge_accounts SET design_currency = design_currency + $2 WHERE account_id = $1", [accountId, result.granted])
-      await writeAudit(db, accountId, "design_objective_completed", { challengeId: challenge.id, objectiveId: def.id, granted: result.granted })
+      const acc = (await docGet<AccountDoc>(ACCOUNTS_TABLE, accountId, r)) ?? { league: "bronze" as LeagueId, designCurrency: 0 }
+      acc.designCurrency += result.granted
+      await docSet(ACCOUNTS_TABLE, accountId, acc, r)
+      await writeAudit(r, accountId, "design_objective_completed", { challengeId: challenge.id, objectiveId: def.id, granted: result.granted }, now)
     }
+    stored!.objectives = objectives
   }
   return next
 }
@@ -306,21 +269,16 @@ function buildBody(
   }
 }
 
-// ---------------------------------------------------------------------------
-// public operations
-
 /** The current Design_Challenge with the Account's progress, currency, League and track (Req 14.1, 14.2). */
 export async function getDesignChallenge(accountId: string, clock: () => number = Date.now): Promise<DesignChallengeOutcome> {
-  return withTransaction(async (client): Promise<DesignChallengeOutcome> => {
-    const loaded = await loadCity(accountId, { db: client })
-    if (!loaded.ok) return fail(loaded.error)
-    const now = clock()
-    const challenge = await ensureActive(client, now)
-    const { state: locked } = await lockAccount(client, accountId)
-    const synced = await syncProgress(client, accountId, challenge, loaded.city.state, locked, now)
-    const account = await lockAccount(client, accountId)
-    return { ok: true, replayed: false, body: buildBody(challenge, { ...synced, designCurrency: account.state.designCurrency }, account.league, now) }
-  })
+  const loaded = await loadCity(accountId)
+  if (!loaded.ok) return fail(loaded.error)
+  const now = clock()
+  const challenge = await ensureActive(now)
+  const { state: locked, league } = await lockAccount(accountId)
+  const synced = await syncProgress(accountId, challenge, loaded.city.state, locked, now)
+  const account = await lockAccount(accountId)
+  return { ok: true, replayed: false, body: buildBody(challenge, { ...synced, designCurrency: account.state.designCurrency }, account.league, now) }
 }
 
 export interface ClaimRewardInput {
@@ -334,44 +292,43 @@ export interface ClaimRewardInput {
 /** Claims a reward-track entry: deducts exactly its cost and records the claim, or changes nothing (Req 14.6, 14.9). */
 export async function claimChallengeReward(input: ClaimRewardInput): Promise<DesignChallengeOutcome> {
   const clock = input.clock ?? Date.now
-  return withTransaction(async (client): Promise<DesignChallengeOutcome> => {
-    const loaded = await loadCity(input.accountId, { db: client })
-    if (!loaded.ok) return fail(loaded.error)
-    const { state: first } = await lockAccount(client, input.accountId)
-    let replay
-    try {
-      replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, client)
-    } catch (e) {
-      if (e instanceof IdempotencyMismatchError) return fail(ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" })
-      throw e
-    }
-    if (replay) return { ok: true, replayed: true, body: replay.result as DesignChallengeBody }
+  const r = getRedis()
+  const loaded = await loadCity(input.accountId, { redis: r })
+  if (!loaded.ok) return fail(loaded.error)
+  const { state: first, league } = await lockAccount(input.accountId)
+  let replay
+  try {
+    replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, r)
+  } catch (e) {
+    if (e instanceof IdempotencyMismatchError) return fail(ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" })
+    throw e
+  }
+  if (replay) return { ok: true, replayed: true, body: replay.result as DesignChallengeBody }
 
-    const now = clock()
-    const challenge = await ensureActive(client, now)
-    const synced = await syncProgress(client, input.accountId, challenge, loaded.city.state, first, now)
-    const fresh = await lockAccount(client, input.accountId)
-    const state: ChallengePlayerState = { ...synced, designCurrency: fresh.state.designCurrency, claimedRewards: fresh.state.claimedRewards }
+  const now = clock()
+  const challenge = await ensureActive(now)
+  const synced = await syncProgress(input.accountId, challenge, loaded.city.state, first, now)
+  const fresh = await lockAccount(input.accountId)
+  const state: ChallengePlayerState = { ...synced, designCurrency: fresh.state.designCurrency, claimedRewards: fresh.state.claimedRewards }
 
-    const claimed = claimTrackReward(state, input.rewardId)
-    if (isChallengeError(claimed)) {
-      if (claimed.code === "unknown_reward") return fail(ERROR_CODES.notFound, { rewardId: "unknown_reward" })
-      if (claimed.code === "already_claimed") return fail(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" })
-      return fail(ERROR_CODES.insufficientFunds, { designCurrency: String(claimed.code === "insufficient_currency" ? claimed.missing : 0) })
-    }
-    const ins = await client.query(
-      "INSERT INTO design_challenge_track_claims (account_id, reward_id) VALUES ($1, $2) ON CONFLICT DO NOTHING",
-      [input.accountId, input.rewardId],
-    )
-    if (ins.rowCount !== 1) return fail(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" })
-    const spent = await client.query(
-      "UPDATE design_challenge_accounts SET design_currency = design_currency - $2 WHERE account_id = $1 AND design_currency >= $2",
-      [input.accountId, claimed.reward.cost],
-    )
-    if (spent.rowCount !== 1) throw new Error("design currency debit rejected")
-    await writeAudit(client, input.accountId, "design_reward_claimed", { rewardId: input.rewardId, cost: claimed.reward.cost })
-    const body = buildBody(challenge, claimed.state, fresh.league, now)
-    await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, client)
-    return { ok: true, replayed: false, body }
-  })
+  const claimed = claimTrackReward(state, input.rewardId)
+  if (isChallengeError(claimed)) {
+    if (claimed.code === "unknown_reward") return fail(ERROR_CODES.notFound, { rewardId: "unknown_reward" })
+    if (claimed.code === "already_claimed") return fail(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" })
+    return fail(ERROR_CODES.insufficientFunds, { designCurrency: String(claimed.code === "insufficient_currency" ? claimed.missing : 0) })
+  }
+  // designClaims.addDesignClaim is idempotent per rewardId.
+  const before = await listDesignClaims(input.accountId, r)
+  if (before.some((c) => c.rewardId === input.rewardId)) return fail(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" })
+  await addDesignClaim(input.accountId, input.rewardId, now, r)
+  const acc = (await docGet<AccountDoc>(ACCOUNTS_TABLE, input.accountId, r)) ?? { league: "bronze" as LeagueId, designCurrency: 0 }
+  acc.designCurrency -= claimed.reward.cost
+  await docSet(ACCOUNTS_TABLE, input.accountId, acc, r)
+  await writeAudit(r, input.accountId, "design_reward_claimed", { rewardId: input.rewardId, cost: claimed.reward.cost }, now)
+  const body = buildBody(challenge, claimed.state, fresh.league, now)
+  await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, r)
+  return { ok: true, replayed: false, body }
 }
+
+export { grantedRewardBuildings, isChallengeActive }
+export type { TxLike }

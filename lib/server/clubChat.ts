@@ -1,92 +1,75 @@
-import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
-import { query } from "./db"
-import { sanitizePlayerText } from "./http"
+import { ERROR_CODES } from "../shared/errorCodes"
 import { checkAndIncrement } from "./rateLimit"
+import { docGet, docSet, getRedis, tableAll, type RedisLike } from "./db"
+import { getOwnClub } from "./clubs"
+import { getAccount } from "./accounts"
 
-/** Club_Chat (Req 29.7-29.10, 29.16, 29.17). Delivery is by polling `listClubMessages` with a `since` cursor. */
+/** Club chat (Redis port): messages in `tbl:club_chat` rows, capped history. */
+
 export const CHAT_MAX_LENGTH = 280
 export const CHAT_HISTORY_LIMIT = 100
 export const CHAT_RATE = { limit: 10, windowSeconds: 10 } as const
 
 export interface ClubMessageView {
-  /** Monotonic cursor, as a decimal string. */
-  readonly id: string
-  readonly accountId: string
-  readonly username: string
-  /** Escaped player text. */
-  readonly text: string
-  readonly sentAt: string
+  id: string
+  accountId: string
+  username: string
+  text: string
+  at: number
 }
+
 export type ChatFailure = { ok: false; error: ErrorCode; fields?: Record<string, string>; retryAfterSeconds?: number }
 export type ChatOutcome<T = object> = ({ ok: true } & T) | ChatFailure
 
-const fail = (error: ErrorCode, extra: Partial<ChatFailure> = {}): ChatFailure => ({ ok: false, error, ...extra })
-
-interface MessageRow {
+interface ChatRow {
   id: string
-  account_id: string
-  username: string
-  body: string
-  created_at: Date
-}
-const toView = (r: MessageRow): ClubMessageView => ({
-  id: r.id,
-  accountId: r.account_id,
-  username: r.username,
-  text: r.body,
-  sentAt: r.created_at.toISOString(),
-})
-
-async function clubIdOf(accountId: string): Promise<string | null> {
-  const r = await query<{ club_id: string }>("SELECT club_id FROM club_members WHERE account_id = $1", [accountId])
-  return r.rows[0]?.club_id ?? null
+  clubId: string
+  accountId: string
+  text: string
+  at: number
 }
 
-/** Stores a message from a Club member (1 to 280 characters, escaped). */
+const CHAT_TABLE = "club_chat"
+
+function cleanText(raw: unknown): string | null {
+  if (typeof raw !== "string") return null
+  const text = raw.trim()
+  if (text.length === 0 || text.length > CHAT_MAX_LENGTH) return null
+  return text
+}
+
 export async function sendClubMessage(accountId: string, rawText: unknown): Promise<ChatOutcome<{ message: ClubMessageView }>> {
-  if (typeof rawText !== "string" || rawText.length < 1 || rawText.length > CHAT_MAX_LENGTH) {
-    return fail(ERROR_CODES.invalidMessage, { fields: { text: "length" } })
+  const r: RedisLike = getRedis()
+  const club = await getOwnClub(accountId)
+  if (!club) return { ok: false, error: ERROR_CODES.notFound }
+  const text = cleanText(rawText)
+  if (text === null) return { ok: false, error: ERROR_CODES.invalidRequest, fields: { text: "invalid" } }
+  const rate = await checkAndIncrement(`chat:${accountId}`, CHAT_RATE.limit, CHAT_RATE.windowSeconds, r)
+  if (!rate.allowed) return { ok: false, error: ERROR_CODES.rateLimited, retryAfterSeconds: rate.retryAfterSeconds }
+  const account = await getAccount(accountId, r)
+  const row: ChatRow = { id: `${Date.now()}:${Math.random().toString(36).slice(2, 8)}`, clubId: club.id, accountId, text, at: Date.now() }
+  await docSet(CHAT_TABLE, row.id, row, r)
+  const all = (await tableAll<ChatRow>(CHAT_TABLE, r)).filter((m) => m.clubId === club.id)
+  if (all.length > CHAT_HISTORY_LIMIT * 2) {
+    const stale = all.sort((a, b) => a.at - b.at).slice(0, all.length - CHAT_HISTORY_LIMIT * 2)
+    for (const s of stale) await r.del(`doc:${CHAT_TABLE}:${s.id}`)
   }
-  const clean = sanitizePlayerText(rawText)
-  if (!clean.ok) return fail(ERROR_CODES.invalidMessage, { fields: { text: "invalid" } })
-  const clubId = await clubIdOf(accountId)
-  if (!clubId) return fail(ERROR_CODES.forbidden)
-  const rl = await checkAndIncrement(`chat:${accountId}`, CHAT_RATE.limit, CHAT_RATE.windowSeconds)
-  if (!rl.allowed) return fail(ERROR_CODES.rateLimited, { retryAfterSeconds: rl.retryAfterSeconds })
-  // The membership check is part of the insert so a concurrent leave cannot slip a message in.
-  const r = await query<MessageRow>(
-    `WITH ins AS (
-       INSERT INTO club_messages (club_id, account_id, body)
-       SELECT m.club_id, m.account_id, $2 FROM club_members m WHERE m.account_id = $1 AND m.club_id = $3
-       RETURNING id::text AS id, account_id, body, created_at
-     )
-     SELECT ins.id, ins.account_id, a.username, ins.body, ins.created_at FROM ins JOIN accounts a ON a.id = ins.account_id`,
-    [accountId, clean.text, clubId],
-  )
-  if (r.rows.length === 0) return fail(ERROR_CODES.forbidden)
-  return { ok: true, message: toView(r.rows[0]) }
+  return { ok: true, message: { id: row.id, accountId, username: account?.username ?? accountId, text, at: row.at } }
 }
 
-/**
- * Messages of the caller's own Club, oldest first. Without `since`, the latest 100.
- * With `since`, up to 100 messages newer than that cursor (none are skipped).
- */
 export async function listClubMessages(accountId: string, since?: string): Promise<ChatOutcome<{ messages: ClubMessageView[] }>> {
-  if (since !== undefined && !/^\d{1,18}$/.test(since)) return fail(ERROR_CODES.invalidRequest, { fields: { since: "invalid" } })
-  const clubId = await clubIdOf(accountId)
-  if (!clubId) return fail(ERROR_CODES.forbidden)
-  const cols = `m.id::text AS id, m.account_id, a.username, m.body, m.created_at`
-  const r =
-    since === undefined
-      ? await query<MessageRow>(
-          `SELECT * FROM (SELECT ${cols}, m.id AS n FROM club_messages m JOIN accounts a ON a.id = m.account_id
-             WHERE m.club_id = $1 ORDER BY m.id DESC LIMIT $2) t ORDER BY n ASC`,
-          [clubId, CHAT_HISTORY_LIMIT],
-        )
-      : await query<MessageRow>(
-          `SELECT ${cols} FROM club_messages m JOIN accounts a ON a.id = m.account_id
-            WHERE m.club_id = $1 AND m.id > $2::bigint ORDER BY m.id ASC LIMIT $3`,
-          [clubId, since, CHAT_HISTORY_LIMIT],
-        )
-  return { ok: true, messages: r.rows.map(toView) }
+  const club = await getOwnClub(accountId)
+  if (!club) return { ok: false, error: ERROR_CODES.notFound }
+  const r = getRedis()
+  const sinceMs = since ? Number(since) : 0
+  const rows = (await tableAll<ChatRow>(CHAT_TABLE, r))
+    .filter((m) => m.clubId === club.id && m.at > (Number.isFinite(sinceMs) ? sinceMs : 0))
+    .sort((a, b) => a.at - b.at)
+    .slice(-CHAT_HISTORY_LIMIT)
+  const messages: ClubMessageView[] = []
+  for (const m of rows) {
+    const account = await getAccount(m.accountId, r)
+    messages.push({ id: m.id, accountId: m.accountId, username: account?.username ?? m.accountId, text: m.text, at: m.at })
+  }
+  return { ok: true, messages }
 }

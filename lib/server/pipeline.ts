@@ -3,30 +3,22 @@ import { grantedRewardBuildings } from "../game/designChallenges"
 import { settle, storageCapacity, storageUsed } from "../game/engine"
 import type { ActionResult, CityState, GameEvent } from "../game/types"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
-import { loadCity, updateCity } from "./cities"
-import { withTransaction } from "./db"
+import { commitCity, loadCity, type StoredCity } from "./cities"
+import { getRedis } from "./db"
+import { claimedRewardIds } from "./designClaims"
 import { errorResponse, logRejection, type RequestContext } from "./http"
 import { checkReplay, IdempotencyMismatchError, recordApplied } from "./idempotency"
-import { writeLedger } from "./ledger"
-import { recordCityWarAction } from "./cityWars"
-import { recordEventAction } from "./regionEvents"
-import { recordSeasonAction } from "./seasons"
+import { writeLedger, type ZWriter } from "./ledger"
+import { writeAudit, type AuditWriter } from "./audit"
 
 /**
  * The single Action pipeline (Req 9.4, 9.7, 9.10, 10.3, 10.4, 8.11, 8.12).
  *
- *   BEGIN; SELECT city FOR UPDATE;
- *   replay check (Idempotency_Key) -> version check -> settle(Server_Time)
- *   -> Engine action -> limit check -> UPDATE city + INSERT ledger + INSERT key;
- *   COMMIT
- *
- * The row lock serializes concurrent Actions for one City. Anything that
- * rejects the Action returns without writing, so the City, Ledger and key are
- * untouched; a thrown error rolls the whole transaction back.
- *
- * The idempotency lookup runs before the version check on purpose: a client
- * retrying an Action that already committed carries a now-stale version and
- * must receive the stored result (Req 10.7), not `version_conflict`.
+ * Devvit port: instead of a SQL transaction, the City document and its
+ * metadata row are WATCHed; the Engine action, ledger entries, side-table
+ * scoring writes and the idempotency record all commit inside the same
+ * MULTI/EXEC as the City write (see `commitCity`). On a watched-key conflict
+ * the whole attempt is retried.
  */
 
 /** Successful body, also what is stored against the Idempotency_Key. */
@@ -84,18 +76,21 @@ export function findLimitViolation(
   return null
 }
 
-/** Applies one Action to an Account's City inside a single transaction. */
+const MAX_ATTEMPTS = 4
+
+/** Applies one Action to an Account's City with optimistic concurrency. */
 export async function runAction(input: ActionInput): Promise<PipelineResult> {
   const clock = input.clock ?? Date.now
-  return withTransaction(async (client) => {
-    const loaded = await loadCity(input.accountId, { db: client, forUpdate: true })
+  const r = getRedis()
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const loaded = await loadCity(input.accountId, { redis: r })
     if (!loaded.ok) return loaded.error === ERROR_CODES.newerVersion ? { kind: "newer_version" } : { kind: "not_found" }
     const stored = loaded.city
     const now = clock()
 
     let replay
     try {
-      replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, client)
+      replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, r)
     } catch (e) {
       if (e instanceof IdempotencyMismatchError) return { kind: "key_reuse" }
       throw e
@@ -108,8 +103,8 @@ export async function runAction(input: ActionInput): Promise<PipelineResult> {
     }
 
     const settled = settle(stored.state, now).state
-    const claims = await client.query("SELECT reward_id FROM design_challenge_track_claims WHERE account_id = $1", [input.accountId])
-    const granted = grantedRewardBuildings(claims.rows.map((r: { reward_id: string }) => r.reward_id))
+    const claims = await claimedRewardIds(input.accountId, r)
+    const granted = grantedRewardBuildings(claims)
     const result = input.apply(settled, now, input.idempotencyKey, granted)
     if (!result.ok) {
       return { kind: "engine_rejected", code: result.error.code, message: result.error.message, serverTime: now }
@@ -119,32 +114,44 @@ export async function runAction(input: ActionInput): Promise<PipelineResult> {
     const violation = findLimitViolation(stored.state, next)
     if (violation) return { kind: "limit_exceeded", code: violation, serverTime: now }
 
-    const updated = await updateCity(input.accountId, next, stored.version, {
-      db: client,
+    let body: ActionSuccessBody | undefined
+    const committed = await commitCity(input.accountId, next, stored.version, {
+      redis: r,
       lastSettledAt: new Date(now),
+      extra: async (txn) => {
+        const writer: ZWriter & AuditWriter = txn
+        await writeLedger(writer, input.accountId, stored.id, stored.state, next, input.reason, now)
+        // Regional_Events, Season and City_Wars scoring share the commit (Req 23.2, 27.9, 30.3).
+        const { recordEventAction } = await import("./regionEvents")
+        const { recordSeasonAction } = await import("./seasons")
+        const { recordCityWarAction } = await import("./cityWars")
+        if (stored.regionId) await recordEventAction(txn, input.accountId, stored.regionId, input.reason, now)
+        await recordSeasonAction(txn, input.accountId, input.reason, now)
+        await recordCityWarAction(txn, input.accountId, input.reason, now)
+        body = {
+          city: next,
+          cityVersion: stored.version + 1,
+          serverTime: now,
+          events: result.events ?? [],
+        }
+        await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
+      },
     })
-    if (!updated.ok) {
-      // Cannot happen while the row is locked; roll back rather than guess.
-      throw new Error(`city update rejected: ${updated.error}`)
+    if (committed.ok) {
+      return { kind: "applied", body: body! }
     }
-    await writeLedger(client, input.accountId, stored.id, stored.state, next, input.reason)
-    // Regional_Events scoring in the same transaction as the Action (Req 23.2).
-    if (stored.regionId) await recordEventAction(client, input.accountId, stored.regionId, input.reason, now)
-    // Season progress in the same transaction (Req 27.9).
-    await recordSeasonAction(client, input.accountId, input.reason, now)
-
-    // City_Wars scoring in the same transaction (Req 30.3).
-    await recordCityWarAction(client, input.accountId, input.reason, now)
-
-    const body: ActionSuccessBody = {
-      city: updated.city.state,
-      cityVersion: updated.city.version,
-      serverTime: now,
-      events: result.events ?? [],
-    }
-    await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, client)
-    return { kind: "applied", body }
-  })
+    if (committed.error === ERROR_CODES.versionConflict) continue // concurrent writer; retry
+    return committed.error === ERROR_CODES.notFound ? { kind: "not_found" } : { kind: "version_conflict", city: stored.state, cityVersion: stored.version, serverTime: now }
+  }
+  // Exhausted retries: report a conflict so the client reloads.
+  const loaded = await loadCity(input.accountId, { redis: r })
+  if (!loaded.ok) return { kind: "not_found" }
+  return {
+    kind: "version_conflict",
+    city: settle(loaded.city.state, clock()).state,
+    cityVersion: loaded.city.version,
+    serverTime: clock(),
+  }
 }
 
 /** Maps a pipeline result to the HTTP response (design: Engine rejections are 200 with `ok: false`). */

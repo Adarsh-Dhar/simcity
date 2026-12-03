@@ -1,25 +1,23 @@
 import { isContractMessageCode } from "../game/contractMessages"
-import type { PoolClient } from "pg"
 import { CURRENCY, HOUR_MS, MARKET } from "../game/config"
 import { storageFree } from "../game/engine"
 import type { CityState } from "../game/types"
 import { isStorableId } from "../game/trade"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
-import { loadCity, updateCity, type StoredCity } from "./cities"
-import { query, withTransaction } from "./db"
+import { cityMeta, commitCity, loadCity, allCityMeta } from "./cities"
+import { docGet, docSet, getRedis, tableAll, type RedisLike, type TxLike } from "./db"
 import { checkReplay, hashRequest, IdempotencyMismatchError, recordApplied } from "./idempotency"
 import { writeLedger } from "./ledger"
+import { getAccount } from "./accounts"
 
 /**
- * Trade_Contract lifecycle (Req 16.1-16.13, 32.5).
- *
- * Escrow lives in the contract row: `offered` is the proposer's escrow from
- * the moment of proposal. On accept the recipient's requested goods are
- * escrowed and delivered in the same transaction. Every operation locks the
- * contract row (`FOR UPDATE`) first, re-reads its status, then locks Cities in
- * ascending Account id order, so exactly one of accept, cancel, decline and
- * expiry applies and the others see a non-pending contract (Req 16.9).
+ * Trade_Contract lifecycle (Req 16.1-16.13, 32.5), Redis port.
+ * Each contract is a doc `doc:contract:{id}`. Escrow lives in the contract:
+ * `offered` is debited from the proposer at proposal time and returned on
+ * cancel/decline/expiry. On accept the recipient's requested goods are
+ * escrowed and both sides are credited. Concurrent acts serialize on the
+ * contract doc's optimistic `rev` plus per-City commits.
  */
 
 export const CONTRACT_MIN_EXPIRY_MS = 60_000
@@ -43,16 +41,13 @@ export interface TradeContract {
   offered: ContractSide
   requested: ContractSide
   status: ContractStatus
+  messageCode: string | null
   createdAt: number
-  /** Usernames of the two parties (Req 3.4). */
+  expiresAt: number
   proposerUsername: string
   recipientUsername: string
-  /** City levels of the two parties. */
   proposerLevel: number
   recipientLevel: number
-  expiresAt: number
-  /** Preset trading message code, or null (see lib/game/contractMessages.ts). */
-  messageCode: string | null
 }
 
 export type ContractFailure = { ok: false; error: ErrorCode; fields?: Record<string, string> }
@@ -68,20 +63,15 @@ export type ContractResult = ContractSuccess | ContractFailure
 const fail = (error: ErrorCode, fields?: Record<string, string>): ContractFailure => ({ ok: false, error, fields })
 const KEY_REUSE_FIELDS = { idempotencyKey: "reused_with_different_content" }
 
-/**
- * Replay check on the transaction client. Returns the stored first result for an
- * identical replay, a failure when the key was used with different content, or
- * null for a new (or absent) key.
- */
 async function replayOf(
-  client: PoolClient,
   accountId: string,
   key: string | undefined,
   requestHash: string,
+  r: RedisLike,
 ): Promise<ContractResult | null> {
   if (!key) return null
   try {
-    const found = await checkReplay(accountId, key, requestHash, client)
+    const found = await checkReplay(accountId, key, requestHash, r)
     return found ? (found.result as ContractResult) : null
   } catch (e) {
     if (e instanceof IdempotencyMismatchError) return fail(ERROR_CODES.invalidRequest, KEY_REUSE_FIELDS)
@@ -89,11 +79,9 @@ async function replayOf(
   }
 }
 
-async function recordKey(client: PoolClient, accountId: string, key: string | undefined, requestHash: string, result: ContractSuccess) {
-  if (key) await recordApplied(accountId, key, requestHash, result, client)
+async function recordKey(accountId: string, key: string | undefined, requestHash: string, result: ContractSuccess, r: RedisLike) {
+  if (key) await recordApplied(accountId, key, requestHash, result, r)
 }
-
-const ts = (n: string) => `to_timestamp(${n}::float8 / 1000.0)`
 
 // ---------------------------------------------------------------------------
 // Validation (Req 16.1, 16.2)
@@ -105,9 +93,7 @@ export interface ProposalInput {
   offered?: { items?: Record<string, number>; simoleons?: number }
   requested?: { items?: Record<string, number>; simoleons?: number }
   expiresAt: number
-  /** Optional preset message code; anything outside the preset list is rejected. */
   messageCode?: string | null
-  /** Optional Idempotency_Key (Req 2.2, 2.6, 2.7, 3.11). */
   idempotencyKey?: string
   clock?: () => number
 }
@@ -159,53 +145,50 @@ export function validateProposal(
 }
 
 // ---------------------------------------------------------------------------
-// Rows
+// Storage
 // ---------------------------------------------------------------------------
 
-const COLUMNS = `id, proposer_account_id, recipient_account_id, offered, requested, status, message_code,
-  floor(extract(epoch FROM created_at) * 1000)::text AS created_ms,
-  floor(extract(epoch FROM expires_at) * 1000)::text AS expires_ms,
-  (SELECT a.username FROM accounts a WHERE a.id = proposer_account_id) AS proposer_username,
-  (SELECT a.username FROM accounts a WHERE a.id = recipient_account_id) AS recipient_username,
-  (SELECT floor(COALESCE((c.state->>'level')::numeric, 1))::int FROM cities c WHERE c.account_id = proposer_account_id) AS proposer_level,
-  (SELECT floor(COALESCE((c.state->>'level')::numeric, 1))::int FROM cities c WHERE c.account_id = recipient_account_id) AS recipient_level`
-
-interface Row {
-  id: string
-  proposer_account_id: string
-  recipient_account_id: string
-  offered: ContractSide | null
-  requested: ContractSide | null
-  status: ContractStatus
-  message_code: string | null
-  created_ms: string
-  expires_ms: string
-  proposer_username: string | null
-  recipient_username: string | null
-  proposer_level: number | null
-  recipient_level: number | null
+interface ContractDoc extends TradeContract {
+  rev: number
 }
 
-/** jsonb sides may be missing keys (e.g. '{}' rows written outside proposeContract); normalise to ContractSide. */
-function toSide(raw: ContractSide | null | undefined): ContractSide {
-  return { items: raw?.items ?? {}, simoleons: raw?.simoleons ?? 0 }
+const TABLE = "contract"
+
+async function allContracts(r: RedisLike = getRedis()): Promise<ContractDoc[]> {
+  return tableAll<ContractDoc>(TABLE, r)
 }
 
-function toContract(r: Row): TradeContract {
+function toContract(d: ContractDoc): TradeContract {
   return {
-    id: r.id,
-    proposerAccountId: r.proposer_account_id,
-    recipientAccountId: r.recipient_account_id,
-    offered: toSide(r.offered),
-    requested: toSide(r.requested),
-    status: r.status,
-    messageCode: r.message_code ?? null,
-    createdAt: Number(r.created_ms),
-    expiresAt: Number(r.expires_ms),
-    proposerUsername: r.proposer_username ?? "",
-    recipientUsername: r.recipient_username ?? "",
-    proposerLevel: r.proposer_level ?? 1,
-    recipientLevel: r.recipient_level ?? 1,
+    id: d.id,
+    proposerAccountId: d.proposerAccountId,
+    recipientAccountId: d.recipientAccountId,
+    offered: { items: d.offered.items ?? {}, simoleons: d.offered.simoleons ?? 0 },
+    requested: { items: d.requested.items ?? {}, simoleons: d.requested.simoleons ?? 0 },
+    status: d.status,
+    messageCode: d.messageCode ?? null,
+    createdAt: d.createdAt,
+    expiresAt: d.expiresAt,
+    proposerUsername: d.proposerUsername,
+    recipientUsername: d.recipientUsername,
+    proposerLevel: d.proposerLevel,
+    recipientLevel: d.recipientLevel,
+  }
+}
+
+async function enrich(c: Omit<TradeContract, "proposerUsername" | "recipientUsername" | "proposerLevel" | "recipientLevel">, r: RedisLike): Promise<TradeContract> {
+  const [pa, pb, ma, mb] = await Promise.all([
+    getAccount(c.proposerAccountId, r),
+    getAccount(c.recipientAccountId, r),
+    cityMeta(c.proposerAccountId, r),
+    cityMeta(c.recipientAccountId, r),
+  ])
+  return {
+    ...c,
+    proposerUsername: pa?.username ?? "",
+    recipientUsername: pb?.username ?? "",
+    proposerLevel: ma?.level ?? 1,
+    recipientLevel: mb?.level ?? 1,
   }
 }
 
@@ -230,11 +213,11 @@ function debit(city: CityState, side: ContractSide): CityState {
   return { ...city, simoleons: city.simoleons - side.simoleons, inventory: inventory as CityState["inventory"] }
 }
 
-/** Adds the side's goods; items beyond free storage go to the return queue (as the Marketplace does). */
+/** Adds the side's goods; items beyond free storage go to the return queue. */
 function creditWithOverflow(city: CityState, side: ContractSide): CityState {
   let free = storageFree(city)
   const inventory = { ...city.inventory } as Record<string, number>
-  const queue = { ...(city.tradeReturnQueue ?? {}) }
+  const queue = { ...(city.tradeReturnQueue ?? {}) } as Record<string, number>
   for (const [id, q] of Object.entries(side.items)) {
     const fit = Math.min(q, free)
     free -= fit
@@ -245,7 +228,7 @@ function creditWithOverflow(city: CityState, side: ContractSide): CityState {
     ...city,
     simoleons: Math.min(CURRENCY.cap, city.simoleons + side.simoleons),
     inventory: inventory as CityState["inventory"],
-    tradeReturnQueue: queue,
+    tradeReturnQueue: queue as CityState["tradeReturnQueue"],
   }
 }
 
@@ -256,34 +239,36 @@ function creditStrict(city: CityState, side: ContractSide): CityState | null {
   return creditWithOverflow(city, side)
 }
 
-async function lockCity(client: PoolClient, accountId: string): Promise<StoredCity> {
-  const loaded = await loadCity(accountId, { db: client, forUpdate: true })
-  if (!loaded.ok) throw new Error(`city unavailable for account ${accountId}: ${loaded.error}`)
-  return loaded.city
-}
-
+/** Commits one City's state change with ledger + audit. Returns the new version. */
 async function saveCity(
-  client: PoolClient,
   accountId: string,
-  stored: StoredCity,
+  storedVersion: number,
+  storedState: CityState,
+  cityId: string,
   next: CityState,
   reason: string,
-): Promise<{ city: CityState; version: number }> {
-  const updated = await updateCity(accountId, next, stored.version, { db: client })
-  if (!updated.ok) throw new Error(`city update rejected: ${updated.error}`)
-  await writeLedger(client, accountId, stored.id, stored.state, next, reason)
-  return { city: updated.city.state, version: updated.city.version }
+  now: number,
+  r: RedisLike,
+): Promise<{ city: CityState; version: number } | null> {
+  const committed = await commitCity(accountId, next, storedVersion, {
+    redis: r,
+    extra: async (txn) => {
+      await writeLedger(txn, accountId, cityId, storedState, next, reason, now)
+    },
+  })
+  if (!committed.ok) return null
+  return { city: committed.city.state, version: committed.city.version }
 }
 
-async function audit(client: PoolClient, c: TradeContract, from: ContractStatus | null, to: ContractStatus, actor: string | null) {
-  await writeAudit(client, actor ?? c.proposerAccountId, "trade_contract_status_change", {
+async function audit(c: TradeContract, from: ContractStatus | null, to: ContractStatus, actor: string | null, r: RedisLike, now: number) {
+  await writeAudit(r, actor ?? c.proposerAccountId, "trade_contract_status_change", {
     contractId: c.id,
     from,
     to,
     actor,
     proposer: c.proposerAccountId,
     recipient: c.recipientAccountId,
-  })
+  }, now)
 }
 
 // ---------------------------------------------------------------------------
@@ -299,102 +284,97 @@ export async function proposeContract(input: ProposalInput): Promise<ContractRes
   if (messageCode !== null && !isContractMessageCode(messageCode)) return fail(ERROR_CODES.invalidRequest, { messageCode: "unknown_message" })
   if (recipientAccountId === accountId) return fail(ERROR_CODES.selfTrade, { recipientAccountId: "self" })
 
-  return withTransaction(async (client): Promise<ContractResult> => {
-    // Own City lock serialises this Account's proposals (limit check, Escrow).
-    const own = await lockCity(client, accountId)
-    const requestHash = hashRequest({
-      op: "propose",
-      recipientAccountId,
-      offered: valid.offered,
-      requested: valid.requested,
-      expiresAt: input.expiresAt,
-      messageCode,
-    })
-    const replay = await replayOf(client, accountId, input.idempotencyKey, requestHash)
-    if (replay) return replay
-    const rec = await client.query<{ region_id: string | null }>(
-      "SELECT region_id FROM cities WHERE account_id = $1",
-      [recipientAccountId],
-    )
-    const exists = await client.query("SELECT 1 FROM accounts WHERE id = $1", [recipientAccountId])
-    if (exists.rows.length === 0) return fail(ERROR_CODES.notFound, { recipientAccountId: "not_found" })
-    const friend = await client.query(
-      `SELECT 1 FROM friends WHERE status = 'accepted'
-         AND ((account_id = $1 AND friend_account_id = $2) OR (account_id = $2 AND friend_account_id = $1))`,
-      [accountId, recipientAccountId],
-    )
-    const sameRegion = own.regionId != null && rec.rows[0]?.region_id === own.regionId
-    if (friend.rows.length === 0 && !sameRegion) return fail(ERROR_CODES.forbidden, { recipientAccountId: "not_friend_or_region_member" })
-
-    const pending = await client.query<{ n: number }>(
-      "SELECT count(*)::int AS n FROM trade_contracts WHERE proposer_account_id = $1 AND status = 'pending'",
-      [accountId],
-    )
-    if (pending.rows[0].n >= CONTRACT_PENDING_LIMIT) return fail(ERROR_CODES.limitExceeded, { limit: String(CONTRACT_PENDING_LIMIT) })
-
-    const lacking = shortfall(own.state, valid.offered)
-    if (lacking) return fail(lacking)
-
-    const ins = await client.query<Row>(
-      `INSERT INTO trade_contracts (proposer_account_id, recipient_account_id, offered, requested, status, created_at, expires_at, message_code)
-       VALUES ($1, $2, $3::jsonb, $4::jsonb, 'pending', ${ts("$5")}, ${ts("$6")}, $7)
-       RETURNING ${COLUMNS}`,
-      [accountId, recipientAccountId, JSON.stringify(valid.offered), JSON.stringify(valid.requested), now, input.expiresAt, messageCode],
-    )
-    const contract = toContract(ins.rows[0])
-    const written = await saveCity(client, accountId, own, debit(own.state, valid.offered), "contract_propose")
-    await audit(client, contract, null, "pending", accountId)
-    const result: ContractSuccess = { ok: true, contract, city: written.city, cityVersion: written.version, serverTime: now }
-    await recordKey(client, accountId, input.idempotencyKey, requestHash, result)
-    return result
+  const r = getRedis()
+  const own = await loadCity(accountId, { redis: r })
+  if (!own.ok) return fail(ERROR_CODES.notFound)
+  const requestHash = hashRequest({
+    op: "propose",
+    recipientAccountId,
+    offered: valid.offered,
+    requested: valid.requested,
+    expiresAt: input.expiresAt,
+    messageCode,
   })
+  const replay = await replayOf(accountId, input.idempotencyKey, requestHash, r)
+  if (replay) return replay
+
+  const recipientMeta = await cityMeta(recipientAccountId, r)
+  const recipientAccount = await getAccount(recipientAccountId, r)
+  if (!recipientAccount) return fail(ERROR_CODES.notFound, { recipientAccountId: "not_found" })
+  // Friend-or-same-region gate.
+  const friends = await tableAll<{ a: string; b: string; status: string }>("friends", r)
+  const isFriend = friends.some(
+    (f) => f.status === "accepted" && ((f.a === accountId && f.b === recipientAccountId) || (f.a === recipientAccountId && f.b === accountId)),
+  )
+  const sameRegion = own.city.regionId != null && recipientMeta?.regionId === own.city.regionId
+  if (!isFriend && !sameRegion) return fail(ERROR_CODES.forbidden, { recipientAccountId: "not_friend_or_region_member" })
+
+  const pending = (await allContracts(r)).filter((c) => c.proposerAccountId === accountId && c.status === "pending").length
+  if (pending >= CONTRACT_PENDING_LIMIT) return fail(ERROR_CODES.limitExceeded, { limit: String(CONTRACT_PENDING_LIMIT) })
+
+  const lacking = shortfall(own.city.state, valid.offered)
+  if (lacking) return fail(lacking)
+
+  const id = `ctr:${Date.now()}:${Math.random().toString(36).slice(2, 10)}`
+  const doc: ContractDoc = {
+    id,
+    proposerAccountId: accountId,
+    recipientAccountId,
+    offered: valid.offered,
+    requested: valid.requested,
+    status: "pending",
+    messageCode,
+    createdAt: now,
+    expiresAt: input.expiresAt,
+    proposerUsername: "",
+    recipientUsername: "",
+    proposerLevel: own.city.state.level,
+    recipientLevel: recipientMeta?.level ?? 1,
+    rev: 0,
+  }
+  const written = await saveCity(accountId, own.city.version, own.city.state, own.city.id, debit(own.city.state, valid.offered), "contract_propose", now, r)
+  if (!written) return fail(ERROR_CODES.versionConflict)
+  await docSet(TABLE, id, doc, r)
+  const contract = await enrich(toContract(doc), r)
+  await audit(contract, null, "pending", accountId, r, now)
+  const result: ContractSuccess = { ok: true, contract, city: written.city, cityVersion: written.version, serverTime: now }
+  await recordKey(accountId, input.idempotencyKey, requestHash, result, r)
+  return result
 }
 
 // ---------------------------------------------------------------------------
 // Terminal transitions that only return Escrow (Req 16.7, 16.8)
 // ---------------------------------------------------------------------------
 
-/** Caller holds the contract row lock and the contract is pending. */
-async function returnEscrowAndClose(
-  client: PoolClient,
-  c: TradeContract,
-  to: "cancelled" | "declined" | "expired",
-  actor: string | null,
-  reason: string,
-): Promise<{ city: CityState; version: number }> {
-  const stored = await lockCity(client, c.proposerAccountId)
-  const written = await saveCity(client, c.proposerAccountId, stored, creditWithOverflow(stored.state, c.offered), reason)
-  await client.query("UPDATE trade_contracts SET status = $2 WHERE id = $1 AND status = 'pending'", [c.id, to])
-  await audit(client, c, "pending", to, actor)
+async function returnEscrowAndClose(c: TradeContract, to: "cancelled" | "declined" | "expired", actor: string | null, reason: string, now: number, r: RedisLike): Promise<{ city: CityState; version: number } | null> {
+  const stored = await loadCity(c.proposerAccountId, { redis: r })
+  if (!stored.ok) return null
+  const written = await saveCity(c.proposerAccountId, stored.city.version, stored.city.state, stored.city.id, creditWithOverflow(stored.city.state, c.offered), reason, now, r)
+  if (!written) return null
+  const doc = await docGet<ContractDoc>(TABLE, c.id, r)
+  if (doc && doc.status === "pending") {
+    doc.status = to
+    doc.rev += 1
+    await docSet(TABLE, c.id, doc, r)
+  }
+  await audit(c, "pending", to, actor, r, now)
   return written
-}
-
-async function lockContract(client: PoolClient, id: string): Promise<TradeContract | null> {
-  const res = await client.query<Row>(`SELECT ${COLUMNS} FROM trade_contracts WHERE id = $1 FOR UPDATE`, [id])
-  return res.rows[0] ? toContract(res.rows[0]) : null
 }
 
 /** Expires every due pending contract and returns Escrow; run at least every 60 s (Req 16.8). */
 export async function expireDueContracts(now: number = Date.now(), filter: { accountId?: string } = {}): Promise<number> {
-  const due = await query<{ id: string }>(
-    `SELECT id FROM trade_contracts
-      WHERE status = 'pending' AND expires_at <= ${ts("$1")}
-        AND ($2::uuid IS NULL OR proposer_account_id = $2 OR recipient_account_id = $2)
-      ORDER BY expires_at, id LIMIT 500`,
-    [now, filter.accountId ?? null],
-  )
+  const r = getRedis()
+  const due = (await allContracts(r))
+    .filter((c) => c.status === "pending" && c.expiresAt <= now && (!filter.accountId || c.proposerAccountId === filter.accountId || c.recipientAccountId === filter.accountId))
+    .sort((a, b) => a.expiresAt - b.expiresAt)
+    .slice(0, 500)
   let n = 0
-  for (const { id } of due.rows) {
+  for (const c of due) {
     try {
-      n += await withTransaction(async (client) => {
-        const c = await lockContract(client, id)
-        if (!c || c.status !== "pending" || c.expiresAt > now) return 0
-        await returnEscrowAndClose(client, c, "expired", null, "contract_expire")
-        return 1
-      })
+      const res = await returnEscrowAndClose(toContract(c), "expired", null, "contract_expire", now, r)
+      if (res) n++
     } catch (err) {
-      // One bad contract must not block the rest of the sweep.
-      console.warn(`contract expiry failed for ${id}:`, err instanceof Error ? err.message : err)
+      console.warn(`contract expiry failed for ${c.id}:`, err instanceof Error ? err.message : err)
     }
   }
   return n
@@ -408,60 +388,69 @@ export async function actOnContract(input: {
   accountId: string
   contractId: string
   action: ContractAction
-  /** Optional Idempotency_Key (Req 2.2, 2.6, 2.7, 3.11). */
   idempotencyKey?: string
   clock?: () => number
 }): Promise<ContractResult> {
   const now = (input.clock ?? Date.now)()
   const { accountId, contractId, action } = input
-  return withTransaction(async (client): Promise<ContractResult> => {
-    const c = await lockContract(client, contractId)
-    if (!c) return fail(ERROR_CODES.notFound)
-    // Before the status check: a replay of a committed accept/cancel/decline sees a non-pending contract.
-    const requestHash = hashRequest({ op: "act", contractId, action })
-    const replay = await replayOf(client, accountId, input.idempotencyKey, requestHash)
-    if (replay) return replay
-    const allowed = action === "cancel" ? c.proposerAccountId === accountId : c.recipientAccountId === accountId
-    if (c.proposerAccountId !== accountId && c.recipientAccountId !== accountId) return fail(ERROR_CODES.notFound)
-    if (!allowed) return fail(ERROR_CODES.forbidden, { contract: action === "cancel" ? "not_proposer" : "not_recipient" })
-    if (c.status !== "pending") return fail(ERROR_CODES.invalidRequest, { contract: "not_pending" })
+  const r = getRedis()
+  const doc = await docGet<ContractDoc>(TABLE, contractId, r)
+  if (!doc) return fail(ERROR_CODES.notFound)
+  const c = toContract(doc)
+  const requestHash = hashRequest({ op: "act", contractId, action })
+  const replay = await replayOf(accountId, input.idempotencyKey, requestHash, r)
+  if (replay) return replay
+  const allowed = action === "cancel" ? c.proposerAccountId === accountId : c.recipientAccountId === accountId
+  if (c.proposerAccountId !== accountId && c.recipientAccountId !== accountId) return fail(ERROR_CODES.notFound)
+  if (!allowed) return fail(ERROR_CODES.forbidden, { contract: action === "cancel" ? "not_proposer" : "not_recipient" })
+  if (c.status !== "pending") return fail(ERROR_CODES.invalidRequest, { contract: "not_pending" })
 
-    if (c.expiresAt <= now) {
-      // Past expiry: the expiry wins; accept is rejected, the Escrow is returned.
-      await returnEscrowAndClose(client, c, "expired", null, "contract_expire")
-      return fail(ERROR_CODES.invalidRequest, { contract: "expired" })
-    }
+  if (c.expiresAt <= now) {
+    await returnEscrowAndClose(c, "expired", null, "contract_expire", now, r)
+    return fail(ERROR_CODES.invalidRequest, { contract: "expired" })
+  }
 
-    if (action !== "accept") {
-      const to = action === "cancel" ? "cancelled" : "declined"
-      const written = await returnEscrowAndClose(client, c, to, accountId, action === "cancel" ? "contract_cancel" : "contract_decline")
-      const result: ContractSuccess = { ok: true, contract: { ...c, status: to }, city: written.city, cityVersion: written.version, serverTime: now }
-      await recordKey(client, accountId, input.idempotencyKey, requestHash, result)
-      return result
-    }
-
-    // Accept: lock both Cities in ascending Account id order.
-    const ids = [c.proposerAccountId, c.recipientAccountId].sort()
-    const locked = new Map<string, StoredCity>()
-    for (const id of ids) locked.set(id, await lockCity(client, id))
-    const proposer = locked.get(c.proposerAccountId)!
-    const recipient = locked.get(c.recipientAccountId)!
-
-    const lacking = shortfall(recipient.state, c.requested)
-    if (lacking) return fail(lacking, { recipient: "lacks_requested" })
-    const recipientAfter = creditStrict(debit(recipient.state, c.requested), c.offered)
-    if (!recipientAfter) return fail(ERROR_CODES.storageFull, { recipient: "no_space" })
-    const proposerAfter = creditStrict(proposer.state, c.requested)
-    if (!proposerAfter) return fail(ERROR_CODES.storageFull, { proposer: "no_space" })
-
-    await saveCity(client, c.proposerAccountId, proposer, proposerAfter, "contract_accept")
-    const own = await saveCity(client, c.recipientAccountId, recipient, recipientAfter, "contract_accept")
-    await client.query("UPDATE trade_contracts SET status = 'completed' WHERE id = $1 AND status = 'pending'", [c.id])
-    await audit(client, c, "pending", "completed", accountId)
-    const result: ContractSuccess = { ok: true, contract: { ...c, status: "completed" }, city: own.city, cityVersion: own.version, serverTime: now }
-    await recordKey(client, accountId, input.idempotencyKey, requestHash, result)
+  if (action !== "accept") {
+    const to = action === "cancel" ? "cancelled" : "declined"
+    const written = await returnEscrowAndClose(c, to, accountId, action === "cancel" ? "contract_cancel" : "contract_decline", now, r)
+    if (!written) return fail(ERROR_CODES.versionConflict)
+    const result: ContractSuccess = { ok: true, contract: { ...c, status: to }, city: written.city, cityVersion: written.version, serverTime: now }
+    await recordKey(accountId, input.idempotencyKey, requestHash, result, r)
     return result
-  })
+  }
+
+  // Accept: debit recipient's requested, credit both sides. Two City commits.
+  const proposer = await loadCity(c.proposerAccountId, { redis: r })
+  const recipient = await loadCity(c.recipientAccountId, { redis: r })
+  if (!proposer.ok || !recipient.ok) return fail(ERROR_CODES.notFound)
+
+  const lacking = shortfall(recipient.city.state, c.requested)
+  if (lacking) return fail(lacking, { recipient: "lacks_requested" })
+  const recipientAfterDebit = debit(recipient.city.state, c.requested)
+  const recipientAfter = creditStrict(recipientAfterDebit, c.offered)
+  if (!recipientAfter) return fail(ERROR_CODES.storageFull, { recipient: "no_space" })
+  const proposerAfter = creditStrict(proposer.city.state, c.requested)
+  if (!proposerAfter) return fail(ERROR_CODES.storageFull, { proposer: "no_space" })
+
+  // Recipient first (they pay the requested side), then proposer.
+  const recWritten = await saveCity(c.recipientAccountId, recipient.city.version, recipient.city.state, recipient.city.id, recipientAfter, "contract_accept", now, r)
+  if (!recWritten) return fail(ERROR_CODES.versionConflict)
+  const proWritten = await saveCity(c.proposerAccountId, proposer.city.version, proposer.city.state, proposer.city.id, proposerAfter, "contract_accept", now, r)
+  if (!proWritten) {
+    // Roll back the recipient credit by re-debiting — best-effort compensation.
+    const rec2 = await loadCity(c.recipientAccountId, { redis: r })
+    if (rec2.ok) {
+      await saveCity(c.recipientAccountId, rec2.city.version, rec2.city.state, rec2.city.id, debit(rec2.city.state, c.requested), "contract_accept_rollback", now, r)
+    }
+    return fail(ERROR_CODES.versionConflict)
+  }
+  doc.status = "completed"
+  doc.rev += 1
+  await docSet(TABLE, contractId, doc, r)
+  await audit({ ...c, status: "completed" }, "pending", "completed", accountId, r, now)
+  const result: ContractSuccess = { ok: true, contract: { ...c, status: "completed" }, city: recWritten.city, cityVersion: recWritten.version, serverTime: now }
+  await recordKey(accountId, input.idempotencyKey, requestHash, result, r)
+  return result
 }
 
 // ---------------------------------------------------------------------------
@@ -474,12 +463,11 @@ export async function listContracts(
   opts: { status?: ContractStatus; clock?: () => number } = {},
 ): Promise<TradeContract[]> {
   const now = (opts.clock ?? Date.now)()
+  const r = getRedis()
   await expireDueContracts(now, { accountId })
-  const res = await query<Row>(
-    `SELECT ${COLUMNS} FROM trade_contracts
-      WHERE (proposer_account_id = $1 OR recipient_account_id = $1) AND ($2::text IS NULL OR status = $2)
-      ORDER BY created_at DESC, id LIMIT 200`,
-    [accountId, opts.status ?? null],
-  )
-  return res.rows.map(toContract)
+  const docs = (await allContracts(r))
+    .filter((c) => (c.proposerAccountId === accountId || c.recipientAccountId === accountId) && (!opts.status || c.status === opts.status))
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, 200)
+  return Promise.all(docs.map((d) => enrich(toContract(d), r)))
 }

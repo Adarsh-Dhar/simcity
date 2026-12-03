@@ -1,12 +1,11 @@
 import type { CityState } from "../game/types"
-import type { Queryable } from "./idempotency"
+import { getRedis, tablePut, type RedisLike, type Tx } from "./db"
 
 /**
  * Ledger writing (Req 10.1, 9.11, 9.12). `diffCity` compares the City before
  * and after an Action and yields one entry per changed currency or item.
- * `insertLedgerEntries` writes them with the transaction client so they commit
- * or roll back together with the City update. The table is append-only: this
- * module only ever INSERTs.
+ * Entries are appended to a capped sorted set `ledger:{accountId}` scored by
+ * server time, so the most recent entries are retained.
  */
 
 export interface LedgerDraft {
@@ -18,6 +17,16 @@ export interface LedgerDraft {
   readonly balance: number
 }
 
+export interface LedgerEntry extends LedgerDraft {
+  readonly accountId: string
+  readonly cityId: string
+  readonly reason: string
+  readonly at: number
+}
+
+/** Maximum retained ledger entries per account. */
+export const LEDGER_MAX_ENTRIES = 2000
+
 type Tracked = Pick<CityState, "simoleons" | "cityCash" | "inventory" | "specialItems">
 
 function snapshot(city: Tracked): Map<string, number> {
@@ -26,7 +35,6 @@ function snapshot(city: Tracked): Map<string, number> {
   out.set("cityCash", Math.round(city.cityCash ?? 0))
   for (const [k, v] of Object.entries(city.inventory ?? {})) out.set(k, Math.round(v ?? 0))
   for (const [k, v] of Object.entries(city.specialItems ?? {})) {
-    // Special items share the namespace with inventory ids; no known collisions.
     out.set(k, Math.round(v ?? 0))
   }
   return out
@@ -46,39 +54,65 @@ export function diffCity(before: Tracked, after: Tracked): LedgerDraft[] {
   return drafts
 }
 
-/** Inserts the drafts as one multi-row statement, in order, contiguously. Returns rows written. */
+function ledgerKey(accountId: string): string {
+  return `z:ledger:${accountId}`
+}
+
+/** Anything that can write sorted-set members (Redis client or Tx). */
+export interface ZWriter {
+  zAdd(key: string, ...members: { member: string; score: number }[]): Promise<unknown>
+  zRemRangeByRank(key: string, start: number, stop: number): Promise<number>
+}
+
+/** Appends drafts as ledger entries; returns the number written. */
 export async function insertLedgerEntries(
-  db: Queryable,
+  writer: ZWriter,
   accountId: string,
   cityId: string,
   drafts: readonly LedgerDraft[],
   reason: string,
+  now: number = Date.now(),
 ): Promise<number> {
   if (drafts.length === 0) return 0
-  const params: unknown[] = [accountId, cityId, reason]
-  const rows = drafts.map((d, i) => {
-    params.push(d.resource, d.delta, d.balance)
-    const o = 4 + i * 3
-    return `($1, $2, $${o}, $${o + 1}, $${o + 2}, $3)`
-  })
-  await db.query(
-    `INSERT INTO ledger_entries (account_id, city_id, resource, delta, balance, reason) VALUES ${rows.join(", ")}`,
-    params,
-  )
+  const key = ledgerKey(accountId)
+  const members = drafts.map((d, i) => ({
+    member: JSON.stringify({
+      accountId,
+      cityId,
+      resource: d.resource,
+      delta: d.delta,
+      balance: d.balance,
+      reason,
+      at: now + i / 1000, // keep deterministic order within one Action
+    } satisfies LedgerEntry),
+    score: now + i / 1000,
+  }))
+  await writer.zAdd(key, ...members)
+  const card = await writer.zRemRangeByRank(key, 0, -(LEDGER_MAX_ENTRIES + 1))
+  void card
   return drafts.length
 }
 
 /** Convenience: diff and write in one call. */
 export async function writeLedger(
-  db: Queryable,
+  writer: ZWriter,
   accountId: string,
   cityId: string,
   before: Tracked,
   after: Tracked,
   reason: string,
+  now: number = Date.now(),
 ): Promise<LedgerDraft[]> {
   const drafts = diffCity(before, after)
-  await insertLedgerEntries(db, accountId, cityId, drafts, reason)
-  // VIP points come from Eligible_Purchases only and are awarded in the purchase step (Req 14.1, 14.2).
+  await insertLedgerEntries(writer, accountId, cityId, drafts, reason, now)
   return drafts
+}
+
+/** Reads the most recent ledger entries for an account (newest first). */
+export async function readLedger(accountId: string, limit = 100, r: RedisLike = getRedis()): Promise<LedgerEntry[]> {
+  const key = ledgerKey(accountId)
+  const card = await r.zCard(key)
+  const start = Math.max(0, card - limit)
+  const rows = await r.zRange(key, start, -1, { reverse: true })
+  return rows.map((row) => JSON.parse(row.member) as LedgerEntry)
 }

@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto"
+import { context } from "@devvit/web/server"
 import { z } from "zod"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import {
@@ -232,14 +233,22 @@ export interface VerifiedSession {
 }
 
 /**
- * Resolves the Session from a request (cookie lookup, idle-expiry check).
- * Implemented by `lib/server/auth.ts` (task 4.1) and registered with
- * `setSessionVerifier`. Returns null for missing, malformed, unknown or
- * expired tokens.
+ * Resolves the Session from a request. On Devvit the "session" is the Reddit
+ * user id exposed on the request context; tests may override via
+ * `setSessionVerifier`. Returns null for logged-out requests.
  */
 export type SessionVerifier = (req: Request) => Promise<VerifiedSession | null>
 
-let sessionVerifier: SessionVerifier = async () => null
+const devvitVerifier: SessionVerifier = async () => {
+  try {
+    const userId = context.userId
+    return userId ? { accountId: userId } : null
+  } catch {
+    return null
+  }
+}
+
+let sessionVerifier: SessionVerifier = devvitVerifier
 
 export function setSessionVerifier(fn: SessionVerifier): void {
   sessionVerifier = fn

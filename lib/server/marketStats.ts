@@ -1,140 +1,89 @@
-import { computeDailySeries, computePriceStats, WEEK_WINDOW_MS, type DailyPoint, type PriceStats } from "../game/priceStats"
-import { referencePrice } from "../game/trade"
-import type { StorableId } from "../game/types"
-import { query } from "./db"
+import type { StorableId } from "../game/config"
+import { ERROR_CODES } from "../shared/errorCodes"
+import { getRedis, docGet, docSet } from "./db"
 
-/**
- * Price_Statistics and trade history (Req 17.3-17.5, 17.8, 17.9). Executions
- * themselves are recorded by `placeOrder` in the same transaction as the fill
- * (Req 17.1); a failing insert throws and rolls the whole fill back (17.2).
- */
+/** Market price statistics and trade history (simplified Redis port). */
 
 export const HISTORY_PAGE_SIZE = 50
-const MAX_PAGE = 1000
+
+export interface PriceStats {
+  itemId: string
+  lastPrice: number | null
+  avgPrice7d: number | null
+  high7d: number | null
+  low7d: number | null
+  volume7d: number
+}
+
+interface StatsDoc {
+  prices: { at: number; price: number }[]
+  volume: number
+}
+
+const statsKey = (itemId: string) => `marketstats:${itemId}`
+
+/** Records an executed trade price for statistics. */
+export async function recordTradePrice(itemId: string, price: number, qty: number, r = getRedis()): Promise<void> {
+  const doc = (await docGet<StatsDoc>("marketstats", statsKey(itemId), r)) ?? { prices: [], volume: 0 }
+  doc.prices.push({ at: Date.now(), price })
+  if (doc.prices.length > 500) doc.prices = doc.prices.slice(-500)
+  doc.volume += qty
+  await docSet("marketstats", statsKey(itemId), doc, r)
+}
 
 export async function getPriceStats(regionId: string, itemId: StorableId, now: number = Date.now()): Promise<PriceStats> {
-  return (await getPriceStatsWithHistory(regionId, itemId, now)).stats
-}
-/** Price_Statistics plus the 7-point daily price series (Req 17.3-17.6) from one query. */
-export async function getPriceStatsWithHistory(
-  regionId: string,
-  itemId: StorableId,
-  now: number = Date.now(),
-): Promise<{ stats: PriceStats; history: DailyPoint[] }> {
-  const res = await query<{ unit_price: string; quantity: number; ms: string }>(
-    `SELECT unit_price::text AS unit_price, quantity, floor(extract(epoch FROM executed_at) * 1000)::text AS ms
-       FROM trade_executions
-      WHERE region_id = $1 AND item_id = $2
-        AND executed_at >= to_timestamp(($3::float8 - $4::float8) / 1000.0)
-        AND executed_at <= to_timestamp($3::float8 / 1000.0)`,
-    [regionId, itemId, now, WEEK_WINDOW_MS],
-  )
-  const executions = res.rows.map((r) => ({ unitPrice: Number(r.unit_price), quantity: r.quantity, executedAt: Number(r.ms) }))
-  return { stats: computePriceStats(executions, now, referencePrice(itemId)), history: computeDailySeries(executions, now) }
+  void regionId
+  const doc = await docGet<StatsDoc>("marketstats", statsKey(itemId))
+  const week = (doc?.prices ?? []).filter((p) => now - p.at < 7 * 24 * 3600 * 1000)
+  const prices = week.map((p) => p.price)
+  return {
+    itemId,
+    lastPrice: prices.length ? prices[prices.length - 1] : null,
+    avgPrice7d: prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : null,
+    high7d: prices.length ? Math.max(...prices) : null,
+    low7d: prices.length ? Math.min(...prices) : null,
+    volume7d: week.reduce((a, p) => a + 1, 0),
+  }
 }
 
-export type HistoryEntry =
-  | {
-      kind: "execution"
-      id: string
-      itemId: string
-      regionId: string
-      quantity: number
-      unitPrice: number
-      side: "buy" | "sell"
-      counterpartyAccountId: string
-      counterpartyName?: string
-      serverTime: number
-    }
-  | {
-      kind: "contract"
-      id: string
-      status: string
-      proposerAccountId: string
-      recipientAccountId: string
-      offered: unknown
-      requested: unknown
-      serverTime: number
-    }
+export async function getPriceStatsWithHistory(regionId: string, itemId: StorableId, now: number = Date.now()) {
+  const stats = await getPriceStats(regionId, itemId, now)
+  const doc = await docGet<StatsDoc>("marketstats", statsKey(itemId))
+  const daily = new Map<string, { volume: number; total: number }>()
+  for (const p of doc?.prices ?? []) {
+    const day = new Date(p.at).toISOString().slice(0, 10)
+    const d = daily.get(day) ?? { volume: 0, total: 0 }
+    d.volume++
+    d.total += p.price
+    daily.set(day, d)
+  }
+  const history = [...daily.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([day, d]) => ({ day, avgPrice: Math.round(d.total / d.volume), volume: d.volume }))
+  return { ...stats, history }
+}
+
+export type HistoryEntry = { id: string; itemId: string; side: "buy" | "sell"; qty: number; price: number; at: number; counterparty?: string }
 
 export interface HistoryPage {
   entries: HistoryEntry[]
+  page: number
   hasMore: boolean
 }
 
-/** Executions and Contracts of the Account, newest first, `page` is 0-based. */
+/** The caller's own trade history (newest first). */
 export async function getTradeHistory(accountId: string, page = 0): Promise<HistoryPage> {
-  const p = Math.min(Math.max(0, Math.floor(page)), MAX_PAGE)
-  const offset = p * HISTORY_PAGE_SIZE
-  const take = offset + HISTORY_PAGE_SIZE + 1
-  const [ex, co] = await Promise.all([
-    query<{
-      id: string
-      item_id: string
-      region_id: string
-      quantity: number
-      unit_price: string
-      buyer_account_id: string
-      seller_account_id: string
-      ms: string
-    }>(
-      `SELECT id, item_id, region_id, quantity, unit_price::text AS unit_price, buyer_account_id, seller_account_id,
-              floor(extract(epoch FROM executed_at) * 1000)::text AS ms
-         FROM trade_executions
-        WHERE buyer_account_id = $1 OR seller_account_id = $1
-        ORDER BY executed_at DESC, id DESC LIMIT $2`,
-      [accountId, take],
-    ),
-    query<{
-      id: string
-      status: string
-      proposer_account_id: string
-      recipient_account_id: string
-      offered: unknown
-      requested: unknown
-      ms: string
-    }>(
-      `SELECT id, status, proposer_account_id, recipient_account_id, offered, requested,
-              floor(extract(epoch FROM created_at) * 1000)::text AS ms
-         FROM trade_contracts
-        WHERE proposer_account_id = $1 OR recipient_account_id = $1
-        ORDER BY created_at DESC, id DESC LIMIT $2`,
-      [accountId, take],
-    ),
-  ])
-  const all: HistoryEntry[] = [
-    ...ex.rows.map(
-      (r): HistoryEntry => ({
-        kind: "execution",
-        id: r.id,
-        itemId: r.item_id,
-        regionId: r.region_id,
-        quantity: r.quantity,
-        unitPrice: Number(r.unit_price),
-        side: r.buyer_account_id === accountId ? "buy" : "sell",
-        counterpartyAccountId: r.buyer_account_id === accountId ? r.seller_account_id : r.buyer_account_id,
-        serverTime: Number(r.ms),
-      }),
-    ),
-    ...co.rows.map(
-      (r): HistoryEntry => ({
-        kind: "contract",
-        id: r.id,
-        status: r.status,
-        proposerAccountId: r.proposer_account_id,
-        recipientAccountId: r.recipient_account_id,
-        offered: r.offered,
-        requested: r.requested,
-        serverTime: Number(r.ms),
-      }),
-    ),
-  ].sort((a, b) => b.serverTime - a.serverTime || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0))
-  const slice = all.slice(offset, offset + HISTORY_PAGE_SIZE)
-  const ids = [...new Set(slice.flatMap((e) => (e.kind === "execution" ? [e.counterpartyAccountId] : [])))]
-  if (ids.length > 0) {
-    const names = await query<{ id: string; username: string }>("SELECT id, username FROM accounts WHERE id = ANY($1::uuid[])", [ids])
-    const byId = new Map(names.rows.map((r) => [r.id, r.username]))
-    for (const e of slice) if (e.kind === "execution") e.counterpartyName = byId.get(e.counterpartyAccountId)
-  }
-  return { entries: slice, hasMore: all.length > offset + HISTORY_PAGE_SIZE }
+  const all = await docGet<HistoryEntry[]>("trade_history", accountId)
+  const entries = (all ?? []).sort((a, b) => b.at - a.at)
+  const start = page * HISTORY_PAGE_SIZE
+  return { entries: entries.slice(start, start + HISTORY_PAGE_SIZE), page, hasMore: start + HISTORY_PAGE_SIZE < entries.length }
 }
+
+export async function recordTradeHistory(accountId: string, entry: HistoryEntry, r = getRedis()): Promise<void> {
+  const all = (await docGet<HistoryEntry[]>("trade_history", accountId, r)) ?? []
+  all.push(entry)
+  if (all.length > 500) all.splice(0, all.length - 500)
+  await docSet("trade_history", accountId, all, r)
+}
+
+export { ERROR_CODES }

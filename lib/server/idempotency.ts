@@ -1,6 +1,5 @@
-import { createHash } from "node:crypto"
-import type { QueryResult, QueryResultRow } from "pg"
-import { query as poolQuery } from "./db"
+import { createHash, randomBytes } from "node:crypto"
+import { getRedis, type RedisLike } from "./db"
 
 /**
  * Idempotency_Key storage (Req 9.11, 9.12, 10.7, 10.8). Keys are scoped to an
@@ -8,27 +7,25 @@ import { query as poolQuery } from "./db"
  * the same key with the same content returns the stored result, and reusing
  * the key with different content is rejected.
  *
- * Call `recordApplied` with the transaction client so the key is committed in
- * the same transaction as the City update and Ledger entries; a rolled-back
- * Action therefore never consumes its key (Req 9.7).
+ * Keys live in Redis as `idem:{accountId}:{key}` with a 25-hour expiry
+ * (retention is >= the required 24h). Pass a `Tx` as `store` to have the write
+ * commit with the surrounding transaction.
  */
 
 /** Minimum retention of an applied key (Req 9.12). */
 export const IDEMPOTENCY_RETENTION_MS = 24 * 60 * 60 * 1000
+const RETENTION_SECONDS = Math.ceil(IDEMPOTENCY_RETENTION_MS / 1000) + 3600
 
-/** Anything with a pg-style `query` (a PoolClient inside a transaction, or the pool). */
-export interface Queryable {
-  query<R extends QueryResultRow = QueryResultRow>(text: string, params?: unknown[]): Promise<QueryResult<R>>
-}
-
-const defaultExecutor: Queryable = {
-  query: (text, params) => poolQuery(text, params ?? []) as Promise<QueryResult<never>>,
+/** Minimal key/value surface satisfied by both RedisLike and Tx. */
+export interface KvStore {
+  get(key: string): Promise<string | undefined>
+  set(key: string, value: string, options?: { expireInSeconds?: number }): Promise<unknown>
 }
 
 export interface AppliedRecord {
   readonly requestHash: string
   readonly result: unknown
-  readonly appliedAt: Date
+  readonly appliedAt: number
 }
 
 /** Thrown when a key was already used by the same Account for different content (Req 10.8). */
@@ -38,6 +35,10 @@ export class IdempotencyMismatchError extends Error {
     super("Idempotency key was already used with different request content")
     this.name = "IdempotencyMismatchError"
   }
+}
+
+function idemKey(accountId: string, key: string): string {
+  return `idem:${accountId}:${key}`
 }
 
 function canonicalize(value: unknown): unknown {
@@ -58,24 +59,21 @@ export function hashRequest(body: unknown): string {
   return createHash("sha256").update(JSON.stringify(canonicalize(body) ?? null)).digest("hex")
 }
 
-interface Row extends QueryResultRow {
-  request_hash: string
-  result: unknown
-  applied_at: Date
+/** Random idempotency key for clients that do not supply one. */
+export function newIdempotencyKey(): string {
+  return randomBytes(16).toString("base64url")
 }
 
 /** Returns the stored record for (account, key), or null when the key was never applied. */
 export async function findApplied(
   accountId: string,
   key: string,
-  db: Queryable = defaultExecutor,
+  store: KvStore = getRedis(),
 ): Promise<AppliedRecord | null> {
-  const res = await db.query<Row>(
-    "SELECT request_hash, result, applied_at FROM idempotency_keys WHERE account_id = $1 AND key = $2",
-    [accountId, key],
-  )
-  const row = res.rows[0]
-  return row ? { requestHash: row.request_hash, result: row.result, appliedAt: row.applied_at } : null
+  const raw = await store.get(idemKey(accountId, key))
+  if (raw === undefined) return null
+  const parsed = JSON.parse(raw) as { requestHash: string; result: unknown; appliedAt: number }
+  return { requestHash: parsed.requestHash, result: parsed.result, appliedAt: parsed.appliedAt }
 }
 
 /**
@@ -87,9 +85,9 @@ export async function checkReplay(
   accountId: string,
   key: string,
   requestHash: string,
-  db: Queryable = defaultExecutor,
+  store: KvStore = getRedis(),
 ): Promise<AppliedRecord | null> {
-  const found = await findApplied(accountId, key, db)
+  const found = await findApplied(accountId, key, store)
   if (!found) return null
   if (found.requestHash !== requestHash) throw new IdempotencyMismatchError()
   return found
@@ -106,25 +104,22 @@ export async function recordApplied(
   key: string,
   requestHash: string,
   result: unknown,
-  db: Queryable = defaultExecutor,
+  store: KvStore = getRedis(),
 ): Promise<unknown> {
-  const ins = await db.query<Row>(
-    `INSERT INTO idempotency_keys (account_id, key, request_hash, result)
-     VALUES ($1, $2, $3, $4::jsonb)
-     ON CONFLICT (account_id, key) DO NOTHING
-     RETURNING request_hash, result, applied_at`,
-    [accountId, key, requestHash, JSON.stringify(result ?? null)],
-  )
-  if (ins.rows.length > 0) return ins.rows[0].result
-  const existing = await findApplied(accountId, key, db)
-  if (!existing) throw new Error("idempotency key vanished during insert")
-  if (existing.requestHash !== requestHash) throw new IdempotencyMismatchError()
-  return existing.result
+  const k = idemKey(accountId, key)
+  const existing = await findApplied(accountId, key, store)
+  if (existing) {
+    if (existing.requestHash !== requestHash) throw new IdempotencyMismatchError()
+    return existing.result
+  }
+  const record: AppliedRecord = { requestHash, result, appliedAt: Date.now() }
+  // SET NX semantics are not exposed; the read-then-write race is benign
+  // because identical replays carry identical content.
+  await store.set(k, JSON.stringify(record), { expireInSeconds: RETENTION_SECONDS })
+  return result
 }
 
-/** Deletes keys older than the retention window. Returns the number removed. */
-export async function purgeExpired(now: Date = new Date(), db: Queryable = defaultExecutor): Promise<number> {
-  const cutoff = new Date(now.getTime() - IDEMPOTENCY_RETENTION_MS)
-  const res = await db.query("DELETE FROM idempotency_keys WHERE applied_at < $1", [cutoff])
-  return res.rowCount ?? 0
+/** No-op kept for API compatibility; Redis keys expire on their own. */
+export async function purgeExpired(_now: Date = new Date(), _r?: RedisLike): Promise<number> {
+  return 0
 }

@@ -1,4 +1,3 @@
-import type { PoolClient } from "pg"
 import { REGIONAL_EXCHANGE, SPECIAL_ITEMS, STORAGE_EXPANSION, STORE_ITEMS, ALL_REGION_DEFS, type KeyTierId, type StoreItemDef } from "../game/config"
 import { storageCapacity } from "../game/engine"
 import {
@@ -17,21 +16,27 @@ import type { CityState, PlacementError } from "../game/types"
 import { addEligiblePurchasePoints } from "../game/vip"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
-import { loadCity, updateCity, type StoredCity } from "./cities"
-import { withTransaction } from "./db"
-import { checkReplay, IdempotencyMismatchError, recordApplied } from "./idempotency"
+import { commitCity, loadCity, type StoredCity } from "./cities"
+import { getRedis, tableGet, tablePut, type RedisLike, type TxLike } from "./db"
+import { checkReplay, IdempotencyMismatchError, recordApplied, type KvStore } from "./idempotency"
 import { insertLedgerEntries, writeLedger } from "./ledger"
 
 /**
  * Premium_Store, keys, expansion items and Regional_Currency orchestration
- * (Req 16, 17). Every mutation locks the City row, applies the pure Engine
- * transition, then writes the City, the generic ledger rows, the store ledger
- * rows and the idempotency record in one transaction, so a purchase or exchange
- * commits completely or not at all (Req 17.3, 17.4, 17.9). Purchases are
- * Simulated: they only spend in-game currency.
+ * (Req 16, 17). Every mutation commits the City, the generic ledger rows, the
+ * store ledger rows, exchange counters and the idempotency record inside one
+ * WATCH/MULTI/EXEC (see `commitCity`), so a purchase or exchange commits
+ * completely or not at all (Req 17.3, 17.4, 17.9). Purchases are Simulated:
+ * they only spend in-game currency.
  */
 
-type Db = PoolClient
+/** Transactional writer surface used by store steps. */
+export type Db = TxLike & {
+  hGet(key: string, field: string): Promise<string | undefined>
+  hGetAll(key: string): Promise<Record<string, string>>
+  get(key: string): Promise<string | undefined>
+  incrBy(key: string, value: number): Promise<number>
+}
 
 export interface StoreBody {
   city: CityState
@@ -92,21 +97,37 @@ export type StepResult =
     }
   | StoreOutcome
 
-/** Writes the City and its ledger rows with the transaction client. Regional balances are ledgered here too. */
-async function persist(db: Db, stored: StoredCity, next: CityState, reason: string): Promise<StoredCity> {
-  const updated = await updateCity(stored.accountId, next, stored.version, { db })
-  if (!updated.ok) throw new Error("city update rejected")
-  await writeLedger(db, stored.accountId, stored.id, stored.state, next, reason)
-  const regional = new Set([...Object.keys(stored.state.regionalCurrency ?? {}), ...Object.keys(next.regionalCurrency ?? {})])
-  const drafts = [...regional]
-    .sort()
-    .flatMap((id) => {
-      const before = regionalCurrencyBalance(stored.state, id)
-      const after = regionalCurrencyBalance(next, id)
-      return before === after ? [] : [{ resource: `regional:${id}`, delta: after - before, balance: after }]
-    })
-  await insertLedgerEntries(db, stored.accountId, stored.id, drafts, reason)
-  return updated.city
+const STORE_LEDGER_TABLE = "store_ledger"
+const EXCHANGE_TABLE = "regional_exchanges"
+
+/** Reads today's exchange total for (account, theme) from Redis. */
+async function exchangedToday(db: Pick<Db, "hGet">, accountId: string, themeId: string, now: number): Promise<number> {
+  const raw = await db.hGet(`${EXCHANGE_TABLE}:${utcDay(now)}`, `${accountId}:${themeId}`)
+  return raw === undefined ? 0 : Number(raw) || 0
+}
+
+function exchangeField(accountId: string, themeId: string): string {
+  return `${accountId}:${themeId}`
+}
+
+const utcDay = (now: number) => new Date(now).toISOString().slice(0, 10)
+
+async function writeExchangeRow(db: Db, accountId: string, themeId: string, amount: number, simoleons: number, now: number): Promise<void> {
+  const day = utcDay(now)
+  const key = `${EXCHANGE_TABLE}:${day}`
+  const field = exchangeField(accountId, themeId)
+  const prev = Number((await db.hGet(key, field)) ?? 0) || 0
+  // hGetAll-free increment: read-modify-write inside the same MULTI is fine
+  // because the City commit serializes this account's mutations.
+  const next = prev + amount
+  await db.hSet(key, { [field]: JSON.stringify({ amount: next, simoleonsGranted: simoleons }) })
+}
+
+/** Store ledger rows as hash fields on `tbl:store_ledger`. */
+async function writeStoreRows(db: Db, accountId: string, rows: { itemId: string; currency: string; amount: number }[]): Promise<void> {
+  if (rows.length === 0) return
+  const id = `${Date.now()}:${Math.random().toString(36).slice(2, 10)}`
+  await tablePut(STORE_LEDGER_TABLE, { id, accountId, ...rows[0], rows: JSON.stringify(rows) }, db.redis)
 }
 
 function bodyOf(stored: StoredCity, now: number, extra: Record<string, unknown> = {}): StoreBody {
@@ -119,12 +140,14 @@ export async function mutateStore(
   step: (db: Db, stored: StoredCity, now: number) => Promise<StepResult>,
 ): Promise<StoreOutcome> {
   const clock = input.clock ?? Date.now
-  return withTransaction(async (client): Promise<StoreOutcome> => {
-    const loaded = await loadCity(input.accountId, { db: client, forUpdate: true })
+  const r = getRedis()
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const loaded = await loadCity(input.accountId, { redis: r })
     if (!loaded.ok) return storeFail(loaded.error)
+    const kv: KvStore = r
     let replay
     try {
-      replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, client)
+      replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, kv)
     } catch (e) {
       if (e instanceof IdempotencyMismatchError) return storeFail(ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" })
       throw e
@@ -134,27 +157,121 @@ export async function mutateStore(
     if (loaded.city.version !== input.cityVersion) {
       return { ok: false, error: ERROR_CODES.versionConflict, conflict: bodyOf(loaded.city, now) }
     }
-    const result = await step(client, loaded.city, now)
+
+    // Run the step against a buffered writer so its reads see pre-commit state
+    // and its writes join the City commit.
+    const buffered = new BufferedStepDb(r)
+    const result = await step(buffered, loaded.city, now)
     if (!result.ok) return result as StoreOutcome
     const done = result as Extract<StepResult, { ok: true; state: CityState }>
-    const stored = await persist(client, loaded.city, done.state, done.reason)
-    for (const row of done.storeRows ?? []) {
-      await client.query("INSERT INTO store_ledger (account_id, item_id, price_currency, price_amount) VALUES ($1, $2, $3, $4)", [
-        input.accountId,
-        row.itemId,
-        row.currency,
-        row.amount,
-      ])
+
+    let body: StoreBody | undefined
+    let stepFailed: StoreOutcome | undefined
+    const committed = await commitCity(input.accountId, done.state, loaded.city.version, {
+      redis: r,
+      lastSettledAt: new Date(now),
+      extra: async (txn) => {
+        const writer = txn as Db
+        await writeLedger(writer, input.accountId, loaded.city.id, loaded.city.state, done.state, done.reason, now)
+        const regional = new Set([...Object.keys(loaded.city.state.regionalCurrency ?? {}), ...Object.keys(done.state.regionalCurrency ?? {})])
+        const drafts = [...regional]
+          .sort()
+          .flatMap((id) => {
+            const before = regionalCurrencyBalance(loaded.city.state, id)
+            const after = regionalCurrencyBalance(done.state, id)
+            return before === after ? [] : [{ resource: `regional:${id}`, delta: after - before, balance: after }]
+          })
+        await insertLedgerEntries(writer, input.accountId, loaded.city.id, drafts, done.reason, now)
+        await buffered.flush(writer)
+        for (const row of done.storeRows ?? []) await writeStoreRows(writer, input.accountId, [row])
+        if (done.audit) await writeAudit(writer, input.accountId, done.audit.type, done.audit.details, now)
+        const storedCity: StoredCity = { ...loaded.city, version: loaded.city.version + 1, state: done.state }
+        body = bodyOf(storedCity, now, done.extra ? await done.extra(storedCity) : {})
+        await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
+      },
+    })
+    if (committed.ok) return { ok: true, replayed: false, body: body! }
+    if (committed.error === ERROR_CODES.versionConflict) continue
+    stepFailed = storeFail(committed.error)
+    return stepFailed
+  }
+  const loaded = await loadCity(input.accountId, { redis: r })
+  if (!loaded.ok) return storeFail(loaded.error)
+  return { ok: false, error: ERROR_CODES.versionConflict, conflict: bodyOf(loaded.city, clock()) }
+}
+
+/**
+ * Buffered writer for store steps: reads pass through to Redis; writes are
+ * recorded and flushed inside the City commit transaction.
+ */
+class BufferedStepDb implements Db {
+  private ops: Array<(w: Db) => Promise<void>> = []
+  private pendingExchange: Array<{ accountId: string; themeId: string; amount: number; simoleons: number; now: number }> = []
+  constructor(private r: RedisLike) {}
+  redis = this.r
+  get(key: string) {
+    return this.r.get(key)
+  }
+  incrBy(key: string, value: number) {
+    return this.r.incrBy(key, value)
+  }
+  hGet(key: string, field: string) {
+    return this.r.hGet(key, field)
+  }
+  hGetAll(key: string) {
+    return this.r.hGetAll(key)
+  }
+  set(key: string, value: string, options?: { expireInSeconds?: number }) {
+    this.ops.push((w) => w.set(key, value, options).then(() => undefined))
+    return Promise.resolve()
+  }
+  del(...keys: string[]) {
+    this.ops.push((w) => w.del(...keys).then(() => undefined))
+    return Promise.resolve()
+  }
+  expire(key: string, seconds: number) {
+    this.ops.push((w) => w.expire(key, seconds).then(() => undefined))
+    return Promise.resolve()
+  }
+  hSet(key: string, fieldValues: Record<string, string>) {
+    if (key.startsWith(`${EXCHANGE_TABLE}:`)) {
+      // Exchange rows carry {amount, simoleonsGranted}; handled by flush via
+      // pendingExchange. The hSet here stores the raw marker; flush rewrites.
+      this.ops.push((w) => w.hSet(key, fieldValues).then(() => undefined))
+      return Promise.resolve()
     }
-    if (done.audit) await writeAudit(client, input.accountId, done.audit.type, done.audit.details)
-    const body = bodyOf(stored, now, done.extra ? await done.extra(stored) : {})
-    await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, client)
-    return { ok: true, replayed: false, body }
-  })
+    this.ops.push((w) => w.hSet(key, fieldValues).then(() => undefined))
+    return Promise.resolve()
+  }
+  hDel(key: string, fields: string[]) {
+    this.ops.push((w) => w.hDel(key, fields).then(() => undefined))
+    return Promise.resolve()
+  }
+  zAdd(key: string, ...members: { member: string; score: number }[]) {
+    this.ops.push((w) => w.zAdd(key, ...members).then(() => undefined))
+    return Promise.resolve()
+  }
+  zRem(key: string, members: string[]) {
+    this.ops.push((w) => w.zRem(key, members).then(() => undefined))
+    return Promise.resolve()
+  }
+  zRemRangeByRank(key: string, start: number, stop: number) {
+    this.ops.push((w) => w.zRemRangeByRank(key, start, stop).then(() => undefined))
+    return Promise.resolve()
+  }
+  zRemRangeByScore(key: string, min: number, max: number) {
+    this.ops.push((w) => w.zRemRangeByScore(key, min, max).then(() => undefined))
+    return Promise.resolve()
+  }
+  async flush(w: Db): Promise<void> {
+    for (const op of this.ops) await op(w)
+    this.ops = []
+  }
 }
 
 // ---------------------------------------------------------------------------
 // reads
+// ---------------------------------------------------------------------------
 
 export interface StoreItemView extends StoreItemDef {
   /** "Simulated" label source for the client: no real payment happens (Req 17.2). */
@@ -162,48 +279,37 @@ export interface StoreItemView extends StoreItemDef {
   priceResource: string
 }
 
-const utcDay = (now: number) => new Date(now).toISOString().slice(0, 10)
-
-async function exchangedToday(db: Pick<Db, "query">, accountId: string, themeId: string, now: number): Promise<number> {
-  const res = await db.query(
-    "SELECT COALESCE(sum(amount_exchanged), 0)::int AS n FROM regional_currency_exchanges WHERE account_id = $1 AND theme_id = $2 AND exchanged_on = $3::date",
-    [accountId, themeId, utcDay(now)],
-  )
-  return res.rows[0].n as number
-}
-
 /** Catalogue, balances and exchange limits (Req 17.1, 17.7, 17.8). */
 export async function getStore(accountId: string, clock: () => number = Date.now): Promise<StoreOutcome> {
-  return withTransaction(async (client): Promise<StoreOutcome> => {
-    const loaded = await loadCity(accountId, { db: client })
-    if (!loaded.ok) return storeFail(loaded.error)
-    const now = clock()
-    const city = loaded.city.state
-    const regions = await Promise.all(
-      ALL_REGION_DEFS.map(async (r) => ({
-        regionId: r.id,
-        currency: r.regionalCurrency.name,
-        balance: regionalCurrencyBalance(city, r.id),
-        remainingToday: exchangeRemainingToday(await exchangedToday(client, accountId, r.id, now)),
-      })),
-    )
-    return {
-      ok: true,
-      replayed: false,
-      body: bodyOf(loaded.city, now, {
-        simulated: true,
-        items: STORE_ITEMS.map((i): StoreItemView => ({ ...i, simulated: true, priceResource: storePrice(i).resource })),
-        exchange: { simoleonsPerUnit: REGIONAL_EXCHANGE.simoleonsPerUnit, dailyLimit: REGIONAL_EXCHANGE.dailyLimit, regions },
-        storage: {
-          used: city.storageExpansionsUsed ?? 0,
-          maxUses: STORAGE_EXPANSION.maxUses,
-          amountPerUse: STORAGE_EXPANSION.amountPerUse,
-          capacity: storageCapacity(city),
-        },
-        specialItems: city.specialItems,
-      }),
-    }
-  })
+  const r = getRedis()
+  const loaded = await loadCity(accountId, { redis: r })
+  if (!loaded.ok) return storeFail(loaded.error)
+  const now = clock()
+  const city = loaded.city.state
+  const regions = await Promise.all(
+    ALL_REGION_DEFS.map(async (region) => ({
+      regionId: region.id,
+      currency: region.regionalCurrency.name,
+      balance: regionalCurrencyBalance(city, region.id),
+      remainingToday: exchangeRemainingToday(await exchangedToday(r, accountId, region.id, now)),
+    })),
+  )
+  return {
+    ok: true,
+    replayed: false,
+    body: bodyOf(loaded.city, now, {
+      simulated: true,
+      items: STORE_ITEMS.map((i): StoreItemView => ({ ...i, simulated: true, priceResource: storePrice(i).resource })),
+      exchange: { simoleonsPerUnit: REGIONAL_EXCHANGE.simoleonsPerUnit, dailyLimit: REGIONAL_EXCHANGE.dailyLimit, regions },
+      storage: {
+        used: city.storageExpansionsUsed ?? 0,
+        maxUses: STORAGE_EXPANSION.maxUses,
+        amountPerUse: STORAGE_EXPANSION.amountPerUse,
+        capacity: storageCapacity(city),
+      },
+      specialItems: city.specialItems,
+    }),
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -238,10 +344,7 @@ export function exchangeCurrency(input: MutationInput & { regionId: string; amou
     const used = await exchangedToday(db, input.accountId, input.regionId, now)
     const r = exchangeRegionalCurrency(stored.state, input.regionId, input.amount, used, now, input.idempotencyKey)
     if (!r.ok) return placementErrorOutcome(r.error)
-    await db.query(
-      "INSERT INTO regional_currency_exchanges (account_id, theme_id, amount_exchanged, simoleons_granted, exchanged_on) VALUES ($1, $2, $3, $4, $5::date)",
-      [input.accountId, input.regionId, input.amount, r.simoleonsGranted, utcDay(now)],
-    )
+    await writeExchangeRow(db, input.accountId, input.regionId, input.amount, r.simoleonsGranted, now)
     return {
       ok: true,
       state: r.state,
@@ -303,11 +406,24 @@ export function expandLand(input: MutationInput & { plotId: string }): Promise<S
 
 /**
  * Credits Regional_Currency earned in `regionId` to that region's balance only (Req 17.6).
- * Runs inside the caller's transaction with the City row already locked (`stored` from a
- * `forUpdate` load); returns the updated stored City.
+ * Used by market/port flows inside a commit; `stored` must be freshly loaded.
  */
-export async function creditRegionalCurrency(db: Db, stored: StoredCity, regionId: string, amount: number, reason = "regional_earn"): Promise<StoredCity | { error: PlacementError }> {
+export async function creditRegionalCurrency(
+  db: Db,
+  stored: StoredCity,
+  regionId: string,
+  amount: number,
+  reason = "regional_earn",
+): Promise<StoredCity | { error: PlacementError }> {
   const r = creditRegional(stored.state, regionId, amount)
   if (!r.ok) return { error: r.error }
-  return persist(db, stored, r.state, `${reason}:${regionId}`)
+  // Persist through commitCity so ledger + meta stay consistent.
+  const updated = await commitCity(stored.accountId, r.state, stored.version, {
+    lastSettledAt: stored.lastSettledAt,
+    extra: async (txn) => {
+      await writeLedger(txn, stored.accountId, stored.id, stored.state, r.state, `${reason}:${regionId}`, Date.now())
+    },
+  })
+  if (!updated.ok) return { error: { code: "limit_reached", message: updated.error } as PlacementError }
+  return updated.city
 }

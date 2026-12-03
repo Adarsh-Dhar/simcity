@@ -12,13 +12,12 @@ import {
 } from "../game/epicProjects"
 import { EPIC_COOLDOWN_MS, EPIC_PROJECT_DURATION_MS, EPIC_TIERS } from "../game/epicProjects.catalogue"
 import { loadCity } from "./cities"
-import { withTransaction } from "./db"
+import { getRedis } from "./db"
 import { mutateStore, placementErrorOutcome, storeFail, type MutationInput, type StoreOutcome } from "./store"
 
 /**
  * Epic Projects orchestration (Epic Projects rebuild). Every mutation runs
- * through `mutateStore`, which locks the City row, so concurrent actions
- * serialize.
+ * through `mutateStore`, which commits the City atomically.
  */
 
 export interface EpicProjectsView {
@@ -96,22 +95,20 @@ function epicView(city: import("../game/types").CityState): EpicProjectsView {
 
 /** Current city plus the Epic Projects view (eligibility, project, epic buildings). */
 export async function getEpicProjects(accountId: string, clock: () => number = Date.now): Promise<StoreOutcome> {
-  return withTransaction(async (client): Promise<StoreOutcome> => {
-    const loaded = await loadCity(accountId, { db: client })
-    if (!loaded.ok) return storeFail(loaded.error)
-    return {
-      ok: true,
-      replayed: false,
-      body: {
-        city: loaded.city.state,
-        cityVersion: loaded.city.version,
-        serverTime: clock(),
-        epic: epicView(loaded.city.state),
-        durationMs: EPIC_PROJECT_DURATION_MS,
-        cooldownMs: EPIC_COOLDOWN_MS,
-      },
-    }
-  })
+  const loaded = await loadCity(accountId, { redis: getRedis() })
+  if (!loaded.ok) return storeFail(loaded.error)
+  return {
+    ok: true,
+    replayed: false,
+    body: {
+      city: loaded.city.state,
+      cityVersion: loaded.city.version,
+      serverTime: clock(),
+      epic: epicView(loaded.city.state),
+      durationMs: EPIC_PROJECT_DURATION_MS,
+      cooldownMs: EPIC_COOLDOWN_MS,
+    },
+  }
 }
 
 /** Places or moves the winged helmet onto an eligible zone (charges the move fee). */

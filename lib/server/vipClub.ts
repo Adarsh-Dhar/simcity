@@ -1,15 +1,15 @@
 import { VIP_MONTHLY_TIERS, claimVipTier, currentVip, nextVipTier, vipTimeRemaining } from "../game/vip"
 import { ERROR_CODES } from "../shared/errorCodes"
-import { withTransaction } from "./db"
 import { loadCity } from "./cities"
+import { getRedis } from "./db"
 import { mutateStore, storeFail, type MutationInput, type StoreOutcome } from "./store"
 import type { CityState } from "../game/types"
 
 /**
  * VIP Club orchestration (Req 14.1, 14.4, 14.8, 14.9). Monthly points live in `city.vip`. They are awarded by
  * `addEligiblePurchasePoints` inside the purchase transactions (`purchaseItem`, `purchaseMayorsPass`). A month
- * rollover and a claim run inside `mutateStore`, so the City row lock, the reward grant, the points reset and the
- * ledger rows commit together. `rolloverVipMonth` is idempotent per month, so a repeated call delivers nothing.
+ * rollover and a claim run inside `mutateStore`, so the City commit, the reward grant, the points reset and the
+ * ledger rows commit together. `rolloverVipMonth` is idempotent per month.
  */
 
 const tierId = (i: number) => `tier_${i}`
@@ -34,16 +34,14 @@ export function vipView(city: CityState, now: number) {
 
 /** The Account's monthly VIP points, tier states, next tier and time remaining (Req 14.9). Read only. */
 export async function getVipClub(accountId: string, clock: () => number = Date.now): Promise<StoreOutcome> {
-  return withTransaction(async (client): Promise<StoreOutcome> => {
-    const loaded = await loadCity(accountId, { db: client })
-    if (!loaded.ok) return storeFail(loaded.error)
-    const now = clock()
-    return {
-      ok: true,
-      replayed: false,
-      body: { city: loaded.city.state, cityVersion: loaded.city.version, serverTime: now, vip: vipView(loaded.city.state, now) },
-    }
-  })
+  const loaded = await loadCity(accountId, { redis: getRedis() })
+  if (!loaded.ok) return storeFail(loaded.error)
+  const now = clock()
+  return {
+    ok: true,
+    replayed: false,
+    body: { city: loaded.city.state, cityVersion: loaded.city.version, serverTime: now, vip: vipView(loaded.city.state, now) },
+  }
 }
 
 /**
