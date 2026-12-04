@@ -71,6 +71,7 @@ export interface CityLoaded {
   city: CityState
   cityVersion: number
   serverTime: number
+  username?: string
 }
 
 export interface MigrateSuccess extends CityLoaded {
@@ -1357,7 +1358,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       const j = r.json
       if (j?.ok === true && j.city && typeof j.cityVersion === "number" && typeof j.serverTime === "number") {
         adopt(j.city as CityState, j.cityVersion, j.serverTime)
-        return { ok: true, city: j.city as CityState, cityVersion: j.cityVersion, serverTime: j.serverTime }
+        return { ok: true, city: j.city as CityState, cityVersion: j.cityVersion, serverTime: j.serverTime, username: typeof j.username === "string" ? j.username : undefined }
       }
       return failure(r)
     },

@@ -1,7 +1,7 @@
 import { Hono } from "hono"
 import { setSessionVerifier } from "../../lib/server/http"
 import { devvitSessionVerifier } from "../../lib/server/auth"
-import { createServer } from "@devvit/web/server"
+import { createServer, getServerPort } from "@devvit/web/server"
 
 /**
  * Devvit server entry. Mounts every existing `/api/...` route handler

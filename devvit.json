@@ -14,7 +14,8 @@
     }
   },
   "server": {
-    "entry": "dist/server/index.js"
+    "dir": "dist/server",
+    "entry": "main.js"
   },
   "permissions": {
     "redis": true,
