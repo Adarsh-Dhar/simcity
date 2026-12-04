@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import fc from "fast-check"
 import { BUILDINGS, BUILDING_BY_ID, BUILD_MARGIN, GRID, PLOTS } from "../config"
 import { footprintTiles, moveBuilding, placeBuilding, snapRequest } from "../engine"
+import { specializationFor } from "../specializations"
 import { plotIdForTile } from "../plots"
 import type { CityState } from "../types"
 import { BASE_TIME, arbRotation, freshCity } from "../test-utils"
@@ -16,8 +17,10 @@ import { BASE_TIME, arbRotation, freshCity } from "../test-utils"
 // Buildings with a structured `unlockCondition` (Airport deliveries, region ownership, NeoMall) are
 // excluded for the same reason: their `locked` result does not depend on the plot. Their gating is
 // covered by the unlock-condition tests.
+// Hot_Spots are excluded too: they charge the native region's Regional_Currency (`regionalCost`),
+// not Simoleons, so `unaffordable` can precede the plot check for them.
 const PLACEABLE = BUILDINGS.filter(
-  (b) => !b.fixed && !b.retired && !b.seasonal && !b.unlockCondition && b.id !== "city_hall" && b.id !== "maxis_manor",
+  (b) => !b.fixed && !b.retired && !b.seasonal && !b.unlockCondition && b.id !== "city_hall" && b.id !== "maxis_manor" && !specializationFor(b.id)?.def.hotSpot,
 ).map((b) => b.id)
 const MAX_LEVEL = Math.max(...BUILDINGS.map((b) => b.unlockLevel))
 

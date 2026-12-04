@@ -2,9 +2,9 @@ import { context } from "@devvit/web/server"
 import { MARKET } from "../game/config"
 import { checkRegionChange, REGION_CHANGE_COOLDOWN_MS, type RegionCount } from "../game/regions"
 import { ERROR_CODES } from "../shared/errorCodes"
-import { writeAudit } from "./audit"
+import { writeAudit, type AuditWriter } from "./audit"
 import { allCityMeta, cityMeta, loadCity, setCityRegionChangedAt, setCityRegionId, type CityMeta } from "./cities"
-import { getRedis, type RedisLike, type Tx } from "./db"
+import { getRedis, type RedisLike } from "./db"
 
 /**
  * Region assignment and change (Req 19.1, 19.2, 19.6, 19.7, 19.8).
@@ -142,7 +142,7 @@ export function regionCountsOf(metas: CityMeta[]): RegionCount[] {
 }
 
 /** Transaction writer shim: region writes go through the shared audit log. */
-export async function writeRegionAudit(tx: Tx, accountId: string, type: string, details: Record<string, unknown>) {
+export async function writeRegionAudit(tx: AuditWriter, accountId: string, type: string, details: Record<string, unknown>) {
   await writeAudit(tx, accountId, type, details)
 }
 

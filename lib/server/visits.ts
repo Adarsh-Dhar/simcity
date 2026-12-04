@@ -1,6 +1,9 @@
 import { cityMeta } from "./cities"
 import { docGet, getRedis } from "./db"
-import { loadCity } from "./cities"
+import { loadCity, commitCity } from "./cities"
+import { areFriends } from "./friends"
+import { GIFT_REWARD_SIMOLEONS, utcDay } from "../game/friends"
+import { CURRENCY } from "../game/config"
 import type { CityState } from "../game/types"
 import { ERROR_CODES } from "../shared/errorCodes"
 
@@ -12,6 +15,7 @@ export interface VisitBuilding {
   x: number
   y: number
   level?: number
+  rotation?: number
 }
 
 export interface VisitSnapshot {
@@ -21,8 +25,6 @@ export interface VisitSnapshot {
   level: number
   population: number
   buildings: VisitBuilding[]
-  roads?: unknown[]
-  serverTime: number
 }
 
 export type VisitResult = { ok: true; snapshot: VisitSnapshot } | { ok: false; error: typeof ERROR_CODES.notFound }
@@ -36,9 +38,7 @@ export function toVisitSnapshot(cityId: string, ownerId: string, ownerName: stri
     ownerName,
     level: Math.floor(Number(s.level ?? 1)),
     population: Math.floor(Number(s.population ?? 0)),
-    buildings: buildings.map((b) => ({ id: b.id, type: b.type, x: b.x, y: b.y, level: b.level })),
-    roads: Array.isArray(s.roads) ? (s.roads as unknown[]) : [],
-    serverTime: Date.now(),
+    buildings: buildings.map((b) => ({ id: b.id, type: b.type, x: b.x, y: b.y, level: b.level, rotation: b.rotation })),
   }
 }
 
@@ -67,27 +67,31 @@ export async function getVisitListings(cityId: string, _now: number = Date.now()
 }
 
 export type GiftResult =
-  | { ok: true; gifted: true }
+  | { ok: true; gifted: true; reward: number; city: CityState; cityVersion: number; serverTime: number }
   | { ok: false; error: typeof ERROR_CODES.notFound | typeof ERROR_CODES.invalidRequest | typeof ERROR_CODES.limitExceeded }
 
-/** Friend gift: a small Simoleon gift between accepted friends, rate-limited per day. */
+/** Friend gift: Simoleons to both sides once per UTC day between accepted friends (Req 20.10, 20.11). */
 export async function giftFriend(visitorId: string, hostId: string, now: number = Date.now()): Promise<GiftResult> {
   const r = getRedis()
-  const day = new Date(now).toISOString().slice(0, 10)
-  const key = `gift:${visitorId}:${hostId}:${day}`
+  if (visitorId === hostId) return { ok: false, error: ERROR_CODES.invalidRequest }
+  if (!(await areFriends(visitorId, hostId, r))) return { ok: false, error: ERROR_CODES.notFound }
+  const key = `gift:${visitorId}:${hostId}:${utcDay(now)}`
   if ((await r.get(key)) !== undefined) return { ok: false, error: ERROR_CODES.limitExceeded }
-  const { commitCity, loadCity } = await import("./cities")
+  const visitor = await loadCity(visitorId, { redis: r })
   const host = await loadCity(hostId, { redis: r })
-  if (!host.ok) return { ok: false, error: ERROR_CODES.notFound }
-  const GIFT = 100
-  const next = { ...host.city.state, simoleons: Math.min(999_999_999, host.city.state.simoleons + GIFT) }
-  const committed = await commitCity(hostId, next, host.city.version, {
+  if (!visitor.ok || !host.ok) return { ok: false, error: ERROR_CODES.notFound }
+  const credit = (state: CityState): CityState => ({ ...state, simoleons: Math.min(CURRENCY.cap, state.simoleons + GIFT_REWARD_SIMOLEONS) })
+  const vNext = credit(visitor.city.state)
+  const hNext = credit(host.city.state)
+  // The visitor commit carries the once-per-day marker so a retry cannot double-gift.
+  const vCommitted = await commitCity(visitorId, vNext, visitor.city.version, {
     redis: r,
     extra: async (txn) => {
       await r.set(key, "1", { expireInSeconds: 48 * 3600 })
       void txn
     },
   })
-  if (!committed.ok) return { ok: false, error: ERROR_CODES.invalidRequest }
-  return { ok: true, gifted: true }
+  if (!vCommitted.ok) return { ok: false, error: ERROR_CODES.invalidRequest }
+  await commitCity(hostId, hNext, host.city.version, { redis: r })
+  return { ok: true, gifted: true, reward: GIFT_REWARD_SIMOLEONS, city: vNext, cityVersion: visitor.city.version + 1, serverTime: now }
 }

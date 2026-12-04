@@ -195,8 +195,8 @@ export function claimMayorsPass(input: MutationInput & { track: PassTrackId; tie
     const existing = await docGet<{ claimed: boolean }>("pass_claim", claimKey, db)
     if (existing) return storeFail(ERROR_CODES.invalidRequest, { claim: "already_claimed" })
     await docSet("pass_claim", claimKey, { claimed: true, at: now }, db)
-    claims[input.track].push(input.tier)
-    claims[input.track].sort((a, b) => a - b)
+    const nextClaims: PassClaims = { ...claims, [input.track]: [...claims[input.track], input.tier].sort((a, b) => a - b) }
+    doc.claims = nextClaims
     await saveProgress(season.id, input.accountId, doc)
     return {
       ok: true,
@@ -206,7 +206,7 @@ export function claimMayorsPass(input: MutationInput & { track: PassTrackId; tie
       audit: { type: "mayors_pass_claim", details: { seasonId: season.id, track: input.track, tier: input.tier } },
       extra: async () => ({
         reward: check.reward,
-        pass: passView(season, doc, claims, now),
+        pass: passView(season, doc, nextClaims, now),
       }),
     }
   })

@@ -55,6 +55,13 @@ async function entryFor(accountId: string, r: RedisLike): Promise<FriendEntry> {
   }
 }
 
+/** True when `a` and `b` share an accepted friend link. */
+export async function areFriends(a: string, b: string, r: RedisLike = getRedis()): Promise<boolean> {
+  return (await linksFor(a, r)).some(
+    (f) => f.status === "accepted" && ((f.a === a && f.b === b) || (f.a === b && f.b === a)),
+  )
+}
+
 export async function listFriends(accountId: string): Promise<FriendList> {
   const r = getRedis()
   const rows = await linksFor(accountId, r)

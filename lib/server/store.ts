@@ -17,7 +17,7 @@ import { addEligiblePurchasePoints } from "../game/vip"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { commitCity, loadCity, type StoredCity } from "./cities"
-import { getRedis, tableGet, tablePut, type RedisLike, type TxLike } from "./db"
+import { getRedis, tableRedisKey, type RedisLike, type Writer } from "./db"
 import { checkReplay, IdempotencyMismatchError, recordApplied, type KvStore } from "./idempotency"
 import { insertLedgerEntries, writeLedger } from "./ledger"
 
@@ -31,11 +31,11 @@ import { insertLedgerEntries, writeLedger } from "./ledger"
  */
 
 /** Transactional writer surface used by store steps. */
-export type Db = TxLike & {
-  hGet(key: string, field: string): Promise<string | undefined>
-  hGetAll(key: string): Promise<Record<string, string>>
+export type Db = Writer & {
   get(key: string): Promise<string | undefined>
   incrBy(key: string, value: number): Promise<number>
+  hGet(key: string, field: string): Promise<string | undefined>
+  hGetAll(key: string): Promise<Record<string, string>>
 }
 
 export interface StoreBody {
@@ -127,7 +127,8 @@ async function writeExchangeRow(db: Db, accountId: string, themeId: string, amou
 async function writeStoreRows(db: Db, accountId: string, rows: { itemId: string; currency: string; amount: number }[]): Promise<void> {
   if (rows.length === 0) return
   const id = `${Date.now()}:${Math.random().toString(36).slice(2, 10)}`
-  await tablePut(STORE_LEDGER_TABLE, { id, accountId, ...rows[0], rows: JSON.stringify(rows) }, db.redis)
+  const row = { id, accountId, ...rows[0], rows: JSON.stringify(rows) }
+  await db.hSet(tableRedisKey(STORE_LEDGER_TABLE), { [id]: JSON.stringify(row) })
 }
 
 function bodyOf(stored: StoredCity, now: number, extra: Record<string, unknown> = {}): StoreBody {
@@ -245,7 +246,7 @@ class BufferedStepDb implements Db {
   }
   hDel(key: string, fields: string[]) {
     this.ops.push((w) => w.hDel(key, fields).then(() => undefined))
-    return Promise.resolve()
+    return Promise.resolve(0)
   }
   zAdd(key: string, ...members: { member: string; score: number }[]) {
     this.ops.push((w) => w.zAdd(key, ...members).then(() => undefined))
@@ -253,15 +254,15 @@ class BufferedStepDb implements Db {
   }
   zRem(key: string, members: string[]) {
     this.ops.push((w) => w.zRem(key, members).then(() => undefined))
-    return Promise.resolve()
+    return Promise.resolve(0)
   }
   zRemRangeByRank(key: string, start: number, stop: number) {
     this.ops.push((w) => w.zRemRangeByRank(key, start, stop).then(() => undefined))
-    return Promise.resolve()
+    return Promise.resolve(0)
   }
   zRemRangeByScore(key: string, min: number, max: number) {
     this.ops.push((w) => w.zRemRangeByScore(key, min, max).then(() => undefined))
-    return Promise.resolve()
+    return Promise.resolve(0)
   }
   async flush(w: Db): Promise<void> {
     for (const op of this.ops) await op(w)

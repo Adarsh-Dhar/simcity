@@ -239,7 +239,7 @@ async function syncProgress(
       await docSet(ACCOUNTS_TABLE, accountId, acc, r)
       await writeAudit(r, accountId, "design_objective_completed", { challengeId: challenge.id, objectiveId: def.id, granted: result.granted }, now)
     }
-    stored!.objectives = objectives
+    if (stored) stored.objectives = objectives
   }
   return next
 }

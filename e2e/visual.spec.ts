@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import { test, expect } from "./fixtures"
 import { api } from "./helpers"
 import { openScreen, waitForGame } from "./layout-helpers"
-import { withE2eDb, e2eDatabaseUrl } from "./db"
+import { e2eDatabaseUrl, seedCityState } from "./db"
 import { ALL_REGION_DEFS } from "../lib/game/config"
 import { OFFICIAL_REGIONS, RETIRED_REGION_MAP } from "../lib/game/regions.catalogue"
 
@@ -21,15 +21,7 @@ const FROZEN_TIME = new Date("2025-01-15T12:00:00Z")
 test.use({ colorScheme: "light", reducedMotion: "reduce" })
 
 async function seedFixedCapital(username: string, extra: Record<string, unknown> = {}): Promise<void> {
-  await withE2eDb(async (q) => {
-    await q(
-      `UPDATE cities
-          SET state = state || jsonb_build_object('level', 100, 'population', 10000000) || $2::jsonb,
-              version = version + 1
-        WHERE account_id = (SELECT id FROM accounts WHERE username_lower = lower($1))`,
-      [username, JSON.stringify(extra)],
-    )
-  })
+  await seedCityState(username, { level: 100, population: 10_000_000, ...extra })
 }
 
 /**

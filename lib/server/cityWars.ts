@@ -4,6 +4,7 @@ import {
   applyDisasterCard,
   applyMonsterDamage,
   applyMonsterStrike,
+  ATTACK_ACTIONS,
   chargeAttackCost,
   CITY_WARS_POINTS,
   closeMonsterRound,
@@ -24,6 +25,7 @@ import {
   repairBuilding,
   rewardKey,
   spawnMonster,
+  type DisasterEffect,
   type EligibleClub,
   type MonsterState,
   type RewardGrant,
@@ -32,10 +34,10 @@ import {
 import { CITY_WARS_CONFIG } from "../game/tuning"
 import { CURRENCY } from "../game/config"
 import { settle } from "../game/engine"
-import type { CityState, DisasterEffect } from "../game/types"
+import type { CityState } from "../game/types"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
-import { commitCity, loadCity, allCityMeta } from "./cities"
+import { commitCity, loadCity, allCityMeta, type StoredCity } from "./cities"
 import { docGet, docSet, getRedis, tableAll, type RedisLike } from "./db"
 import { checkReplay, IdempotencyMismatchError, recordApplied } from "./idempotency"
 import { writeLedger } from "./ledger"
@@ -76,7 +78,7 @@ async function saveRound(d: RoundDoc, r: RedisLike): Promise<void> {
   await docSet(ROUND_TABLE, d.id, d, r)
 }
 async function queueOf(accountId: string, r: RedisLike): Promise<QueueDoc | null> {
-  return docGet<QueueDoc>(QUEUE_TABLE, accountId, r)
+  return (await docGet<QueueDoc>(QUEUE_TABLE, accountId, r)) ?? null
 }
 
 /** Pairs queued players into Club-vs-Club rounds (Req 8). */
@@ -93,22 +95,14 @@ export async function runMatchmaking(now: number = Date.now()): Promise<string[]
     list.push(q.accountId)
     byClub.set(club.id, list)
   }
-  const clubs: EligibleClub[] = [...byClub.entries()].map(([clubId, members]) => ({ clubId, members }))
-  const result = matchClubs(clubs, now)
+  const clubs: EligibleClub[] = [...byClub.entries()].map(([id, members]) => ({ id, memberCount: members.length }))
+  const result = matchClubs(clubs)
   const created: string[] = []
-  for (const pair of result.pairs ?? []) {
-    void pair
-  }
-  // matchClubs returns pairings; fall back to adjacent pairing if shape differs.
-  const paired = (result as { pairs?: { a: string; b: string }[] }).pairs ?? []
-  const usedClubs = new Set<string>()
-  for (const p of paired) {
-    usedClubs.add(p.a)
-    usedClubs.add(p.b)
-  }
+  // matchClubs pairs club ids; fall back to adjacent pairing if none matched.
+  const paired = result.pairs.map(([a, b]) => [a, b] as [string, string])
   const clubIds = [...byClub.keys()]
   const roundPairs: [string, string][] = paired.length
-    ? paired.map((p) => [p.a, p.b])
+    ? paired
     : clubIds.length >= 2 ? [[clubIds[0], clubIds[1]]] : []
   for (const [a, b] of roundPairs) {
     const round = newRound(a, b, now)
@@ -120,7 +114,7 @@ export async function runMatchmaking(now: number = Date.now()): Promise<string[]
       memberClub: {},
       rewards: [],
       monster: null,
-      monsterSeed: doc?.id ?? randomUUID(),
+      monsterSeed: randomUUID(),
     }
     doc.monsterSeed = doc.id
     for (const cid of [a, b]) {
@@ -154,7 +148,7 @@ export async function joinMatchmaking(accountId: string): Promise<{ ok: true } |
   }
   const q = await queueOf(accountId, r)
   if (q) return { ok: true }
-  const elig = matchmakingEligibility({ hasClub: true, memberCount: club.members.length, inRound: false, cooldownUntil: 0 }, now)
+  const elig = matchmakingEligibility(club.members.length, false)
   if (!elig.ok) return fail(ERROR_CODES.invalidRequest, { queue: elig.reason ?? "ineligible" })
   await docSet(QUEUE_TABLE, accountId, { accountId, joinedAt: now } satisfies QueueDoc, r)
   return { ok: true }
@@ -169,7 +163,7 @@ export async function cancelMatchmaking(accountId: string): Promise<{ ok: true }
 }
 
 export async function isSearching(accountId: string): Promise<boolean> {
-  return (await queueOf(accountId)) !== null
+  return (await queueOf(accountId, getRedis())) !== null
 }
 
 /** Records Action scoring inside the Action commit (Req 30.3 equivalent). */
@@ -182,7 +176,7 @@ export async function recordCityWarAction(db: unknown, accountId: string, action
     d.scores[accountId] = (d.scores[accountId] ?? 0) + pts
     const clubId = d.memberClub[accountId]
     const others = Object.entries(d.memberClub).filter(([, c]) => c === clubId).map(([a]) => a)
-    d.round.clubScores = { ...(d.round.clubScores ?? {}), [clubId]: others.reduce((n, a) => n + (d.scores[a] ?? 0), 0) }
+    d.round = { ...d.round, clubScores: { ...d.round.clubScores, [clubId]: others.reduce((n, a) => n + (d.scores[a] ?? 0), 0) } }
     await saveRound(d, r)
   }
 }
@@ -193,7 +187,14 @@ export async function settleDueRounds(now: number = Date.now()): Promise<number>
   let n = 0
   for (const d of await allRounds(r)) {
     if (d.round.settled || now < d.round.endsAt) continue
-    const outcome = processRoundEnd(d.round, now)
+    // planRewards reads WarRound.memberScores; derive it from the doc's per-member tracking.
+    const round: WarRound = {
+      ...d.round,
+      memberScores: Object.fromEntries(
+        Object.entries(d.memberClub).map(([a, clubId]) => [a, { clubId, points: d.scores[a] ?? 0 }]),
+      ),
+    }
+    const outcome = processRoundEnd(round, now)
     d.round = outcome.round
     const grants = outcome.grants
     for (const g of grants) {
@@ -262,7 +263,7 @@ export interface CityWarView {
   phase: "preparing" | "attack" | "ended"
   active: boolean
   settled: boolean
-  result: "win" | "tie" | null
+  result: "win" | "tie" | "loss" | null
   winnerClubId: string | null
   clubs: CityWarClubView[]
   ownClubId: string
@@ -270,7 +271,7 @@ export interface CityWarView {
   members: { accountId: string; username: string; clubId: string; points: number }[]
   rivals: { accountId: string; username: string; clubId: string }[]
   rewards: { type: string; simoleons: number; status: "pending" | "granted" | "failed"; attempts: number }[]
-  monster: import("./cityWarsTypes").MonsterView | null
+  monster: MonsterView | null
 }
 export type CityWarResult = { ok: true; war: CityWarView | null; serverTime: number } | CityWarFailure
 
@@ -329,8 +330,17 @@ export async function getCityWar(accountId: string, now: number = Date.now()): P
       phase,
       active: !d.round.settled && now >= attackStartsAt && now < endsAt,
       settled: d.round.settled,
-      result: !d.round.settled ? null : d.round.isTie ? "tie" : "win",
-      winnerClubId: d.round.winnerClubId ?? null,
+      result: (() => {
+        if (!d.round.settled) return null
+        const outcome = decideOutcome(d.round)
+        if (outcome.kind === "tie") return "tie" as const
+        return outcome.winner === ownClubId ? ("win" as const) : ("loss" as const)
+      })(),
+      winnerClubId: (() => {
+        if (!d.round.settled) return null
+        const outcome = decideOutcome(d.round)
+        return outcome.kind === "win" ? outcome.winner : null
+      })(),
       clubs,
       ownClubId,
       ownScore: memberViews.reduce((n, m) => n + m.points, 0),
@@ -378,7 +388,7 @@ export interface RepairInput extends CombatBase {
   buildingId: string
 }
 export interface MonsterAttackInput extends CombatBase {
-  targetAccountId: string
+  actionId: string
 }
 
 interface RoundContext {
@@ -398,7 +408,7 @@ async function loadRoundContext(accountId: string, now: number): Promise<RoundCo
 }
 
 /** Shared replay + version + round checks for combat ops. */
-async function combatGuard(input: CombatBase): Promise<{ ctx: RoundContext; loaded: NonNullable<Awaited<ReturnType<typeof loadCity>>["city"]> extends never ? never : import("./cities").StoredCity } | { error: CombatOutcome }> {
+async function combatGuard(input: CombatBase): Promise<{ ctx: RoundContext; loaded: StoredCity } | { error: CombatOutcome }> {
   const r = getRedis()
   const clock = input.clock ?? Date.now
   const now = clock()
@@ -436,7 +446,7 @@ async function commitCombat(
   const clubId = ctx.clubId
   ctx.doc.scores[input.accountId] = (ctx.doc.scores[input.accountId] ?? 0) + points
   const members = Object.entries(ctx.doc.memberClub).filter(([, c]) => c === clubId).map(([a]) => a)
-  ctx.doc.round.clubScores = { ...(ctx.doc.round.clubScores ?? {}), [clubId]: members.reduce((n, a) => n + (ctx.doc.scores[a] ?? 0), 0) }
+  ctx.doc.round = { ...ctx.doc.round, clubScores: { ...ctx.doc.round.clubScores, [clubId]: members.reduce((n, a) => n + (ctx.doc.scores[a] ?? 0), 0) } }
   let body: CombatSuccess | undefined
   const committed = await commitCity(input.accountId, next, stored.version, {
     redis: r,
@@ -462,22 +472,41 @@ export async function performAttack(input: AttackInput): Promise<CombatOutcome> 
   const now = (input.clock ?? Date.now)()
   if (!isRoundActive(ctx.doc.round, now)) return fail(ERROR_CODES.invalidRequest, { round: "not_active" })
   const settled = settle(loaded.state, now).state
-  // Defence actions have no target.
-  const isDefence = ["bunker", "sandbags", "storm_shelter", "reinforced_walls"].includes(input.actionId)
+  // Defence actions have no target; attack actions need a rival target.
+  const def = ATTACK_ACTIONS[input.actionId]
+  const isDefence = def?.kind === "defence"
   if (isDefence) {
     const remaining_cd = cooldownRemaining(input.actionId, undefined, now)
     if (remaining_cd > 0) return fail(ERROR_CODES.invalidRequest, { cooldown: String(remaining_cd) })
   } else {
+    if (!def || def.kind !== "attack") return fail(ERROR_CODES.invalidRequest, { action: "unknown_action" })
     if (!input.targetAccountId) return fail(ERROR_CODES.invalidRequest, { target: "required" })
     const targetClub = ctx.doc.memberClub[input.targetAccountId]
     if (!targetClub || targetClub === ctx.clubId) return fail(ERROR_CODES.invalidRequest, { target: "invalid" })
   }
   const charged = chargeAttackCost(settled, input.actionId)
   if (!charged.ok) return fail(ERROR_CODES.insufficientFunds)
-  const applied = applyAttackAction(charged.state, input.actionId, input.targetAccountId ?? "", now)
-  if (!applied.ok) return fail(ERROR_CODES.invalidRequest, { action: applied.error?.code ?? "rejected" })
+  // The attack damages the target's City; the actor only pays the cost and scores points.
+  let damaged: string[] | undefined
+  const targetId = input.targetAccountId
+  if (!isDefence && targetId) {
+    const targetLoaded = await loadCity(targetId, { redis: getRedis() })
+    if (targetLoaded.ok) {
+      const targetSettled = settle(targetLoaded.city.state, now).state
+      const applied = applyAttackAction(targetSettled, input.actionId, `${ctx.doc.id}:${input.accountId}:${now}`)
+      if (applied.ok) {
+        damaged = [...applied.damaged]
+        await commitCity(targetId, applied.state, targetLoaded.city.version, {
+          redis: getRedis(),
+          extra: async (txn) => {
+            await writeLedger(txn, targetId, targetLoaded.city.id, targetLoaded.city.state, applied.state, "city_war_attack_received", now)
+          },
+        })
+      }
+    }
+  }
   const points = pointsFor(input.actionId)
-  return commitCombat(input, ctx, loaded, applied.state, points, "city_war_attack", { actionId: input.actionId })
+  return commitCombat(input, ctx, loaded, charged.state, points, "city_war_attack", { actionId: input.actionId, ...(damaged ? { damaged } : {}) })
 }
 
 /** Plays a disaster card on a rival (Req 8.2, 8.3). */
@@ -491,7 +520,7 @@ export async function playDisasterCard(input: DisasterInput): Promise<CombatOutc
   if (!targetClub || targetClub === ctx.clubId) return fail(ERROR_CODES.invalidRequest, { target: "invalid" })
   const owned = (loaded.state.disasterCards?.[input.cardId as keyof typeof loaded.state.disasterCards] ?? 0) as number
   const r = applyDisasterCard(input.cardId, owned, now)
-  if (!r.ok) return fail(ERROR_CODES.invalidRequest, { card: r.error.code })
+  if (!r.ok) return fail(ERROR_CODES.invalidRequest, { card: String(r.error) })
   const points = r.points
   const next = {
     ...loaded.state,
@@ -509,7 +538,7 @@ export async function repairWarDamage(input: RepairInput): Promise<CombatOutcome
   if (!isRoundActive(ctx.doc.round, now)) return fail(ERROR_CODES.invalidRequest, { round: "not_active" })
   const settled = settle(loaded.state, now).state
   const r = repairBuilding(settled, input.buildingId)
-  if (!r.ok) return fail(ERROR_CODES.invalidRequest, { repair: r.error.code })
+  if (!r.ok) return fail(ERROR_CODES.invalidRequest, { repair: String(r.error) })
   return commitCombat(input, ctx, loaded, r.state, 0, "city_war_repair", { repaired: { buildingId: input.buildingId, cost: r.cost } })
 }
 
@@ -524,9 +553,13 @@ export async function attackMonster(input: MonsterAttackInput): Promise<CombatOu
     return fail(ERROR_CODES.invalidRequest, { monster: "none" })
   }
   const settled = settle(loaded.state, now).state
-  const charged = chargeAttackCost(settled, "monster_siege")
+  const def = ATTACK_ACTIONS[input.actionId]
+  if (!def || def.kind !== "defence" || (def.monsterDamage ?? 0) <= 0) {
+    return fail(ERROR_CODES.invalidRequest, { action: "not_a_monster_action" })
+  }
+  const charged = chargeAttackCost(settled, input.actionId)
   if (!charged.ok) return fail(ERROR_CODES.insufficientFunds)
-  const damage = monsterDamageOf("monster_siege")
+  const damage = monsterDamageOf(input.actionId)
   ctx.doc.monster = applyMonsterDamage(ctx.doc.monster, input.accountId, damage)
   if (ctx.doc.monster.status === "defeated") ctx.doc.monster = closeMonsterRound(ctx.doc.monster)
   const points = Math.floor(damage / 10)

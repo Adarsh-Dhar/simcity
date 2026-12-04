@@ -12,7 +12,7 @@ import { context, reddit, createServer, getServerPort } from "@devvit/web/server
 
 setSessionVerifier(devvitSessionVerifier)
 
-const app = new Hono()
+export const app = new Hono()
 
 // Auto-mount all route handlers under app/api/**/route.ts.
 // Vite's import.meta.glob keeps this file free of 79 manual imports.

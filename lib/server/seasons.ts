@@ -118,7 +118,7 @@ export async function claimSeasonTier(
   if (!res.ok) return fail(res.error === "unknown_tier" ? ERROR_CODES.notFound : ERROR_CODES.invalidRequest, { reason: res.error })
   const before = loaded.city.state
   const after = { ...before, simoleons: Math.min(CURRENCY.cap, before.simoleons + res.simoleons) }
-  row.claimed = res.progress.claimed
+  row.claimed = [...res.progress.claimed]
   const updated = await commitCity(accountId, after, loaded.city.version, {
     redis: r,
     extra: async (txn) => {

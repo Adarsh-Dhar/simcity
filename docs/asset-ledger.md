@@ -887,6 +887,7 @@ Every non-test file under `components/`.
 | `components/delivery-tasks-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/design-challenge-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/disaster-panel.tsx` | Adarsh Ayushman Dhar |
+| `components/economy-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/effect-projection.ts` | Adarsh Ayushman Dhar |
 | `components/epic-projects-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/events-panel.tsx` | Adarsh Ayushman Dhar |
@@ -918,6 +919,7 @@ Every non-test file under `components/`.
 | `components/price-stats.tsx` | Adarsh Ayushman Dhar |
 | `components/rail-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/rankings-panel.tsx` | Adarsh Ayushman Dhar |
+| `components/region-links.tsx` | Adarsh Ayushman Dhar |
 | `components/region-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/region-styles.ts` | Adarsh Ayushman Dhar |
 | `components/regional-props.tsx` | Adarsh Ayushman Dhar |
@@ -926,6 +928,7 @@ Every non-test file under `components/`.
 | `components/satellite-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/season-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/shipments-panel.tsx` | Adarsh Ayushman Dhar |
+| `components/showcase-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/special-items-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/store-logic.ts` | Adarsh Ayushman Dhar |
 | `components/time-of-day-control.tsx` | Adarsh Ayushman Dhar |

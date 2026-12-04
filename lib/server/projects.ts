@@ -182,9 +182,9 @@ async function failProject(project: RegionProject, now: number): Promise<void> {
     for (let attempt = 0; attempt < 3; attempt++) {
       const loaded = await loadCity(accountId, { redis: r })
       if (!loaded.ok) break
-      const queue = [...(loaded.city.state.tradeReturnQueue ?? [])]
+      const queue = { ...(loaded.city.state.tradeReturnQueue ?? {}) }
       for (const [itemId, qty] of Object.entries(items)) {
-        queue.push({ itemId: itemId as StorableId, quantity: qty, at: now, reason: "project_failed" } as never)
+        queue[itemId] = (queue[itemId] ?? 0) + qty
       }
       const next = { ...loaded.city.state, tradeReturnQueue: queue }
       const committed = await commitCity(accountId, next, loaded.city.version, {

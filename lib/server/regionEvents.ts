@@ -11,7 +11,7 @@ import {
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity, commitCity, allCityMeta } from "./cities"
-import { docGet, docSet, getRedis, tableAll, type RedisLike, type TxLike } from "./db"
+import { docGet, docSet, getRedis, tableAll, type RedisLike } from "./db"
 import { writeLedger } from "./ledger"
 
 /**
@@ -44,7 +44,7 @@ async function saveEvent(e: EventDoc, r: RedisLike): Promise<void> {
 }
 
 /** Creates the region's active event windows lazily (Req 23.1, 23.2). */
-export async function ensureActiveEvents(_db: TxLike, regionId: string, now: number): Promise<void> {
+export async function ensureActiveEvents(_db: unknown, regionId: string, now: number): Promise<void> {
   const r = getRedis()
   const existing = await allEvents(r)
   for (const t of EVENT_TEMPLATES) {
@@ -59,7 +59,7 @@ export async function ensureActiveEvents(_db: TxLike, regionId: string, now: num
 
 /** Scores one Action against every active event of the region (Req 23.7). Runs inside the Action commit. */
 export async function recordEventAction(
-  db: TxLike,
+  _db: unknown,
   accountId: string,
   regionId: string,
   actionKind: string,
@@ -75,7 +75,7 @@ export async function recordEventAction(
     if (!t) continue
     const pts = t.points[actionKind] ?? 0
     if (pts <= 0) continue
-    e.scores = addScore(e.scores, accountId, pts)
+    e.scores = addScore(e.scores, t, { startsAt: e.startsAt, endsAt: e.endsAt }, accountId, actionKind, now)
     await saveEvent(e, r)
   }
 }
@@ -99,8 +99,7 @@ export async function settleDueEvents(now: number = Date.now(), filter: { region
       await saveEvent(e, r)
       continue
     }
-    const ranked = rankScores(e.scores)
-    const plan = planRewards(t, ranked.map((x) => ({ accountId: x.accountId, score: x.value })))
+    const plan = planRewards(t, e.scores, e.rewarded)
     for (const reward of plan) {
       if (e.rewarded.includes(reward.accountId)) continue
       const loaded = await loadCity(reward.accountId, { redis: r })

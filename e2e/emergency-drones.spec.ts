@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures"
-import { e2eDatabaseUrl, withE2eDb } from "./db"
+import { e2eDatabaseUrl, seedCityState, getCityState } from "./db"
 import { api, idemKey, type Session } from "./helpers"
 
 // Emergency_Drones in normal play (buildit-parity-audit-remediation Req 6.2 to 6.7, 6.12).
@@ -46,13 +46,7 @@ async function seedCity(s: Session, withCoveredHome: boolean) {
     building("e2e-uncovered", "cottage", 40, 40),
   ]
   const omega = { buildings: {}, neoSimoleons: 0, neoBankAccrual: 0, skyBridges: [], drones: [{ id: "drone-1" }] }
-  await withE2eDb((q) =>
-    q("UPDATE cities SET state = state || jsonb_build_object('buildings', $2::jsonb, 'omega', $3::jsonb), version = version + 1 WHERE account_id = $1", [
-      s.accountId,
-      JSON.stringify(buildings),
-      JSON.stringify(omega),
-    ]),
-  )
+  await seedCityState(s.accountId, { buildings, omega })
 }
 
 async function getCity(s: Session) {
@@ -115,12 +109,10 @@ test.describe("Emergency drones", () => {
     expect(persisted.busyUntil!).toBeGreaterThan(act.body.serverTime)
 
     // Let the response duration pass by moving the stored drone's end time into the past.
-    await withE2eDb(async (q) => {
-      const r = await q("SELECT state FROM cities WHERE account_id = $1", [a.accountId])
-      const state = r.rows[0].state as { omega: { drones: Drone[] } }
-      state.omega.drones = state.omega.drones.map((d) => (d.id === "drone-1" ? { ...d, busyUntil: Date.now() - 1000 } : d))
-      await q("UPDATE cities SET state = $2::jsonb, version = version + 1 WHERE account_id = $1", [a.accountId, JSON.stringify(state)])
-    })
+    const { state } = await getCityState(a.accountId)
+    const omega = state.omega as { drones: Drone[] }
+    omega.drones = omega.drones.map((d) => (d.id === "drone-1" ? { ...d, busyUntil: Date.now() - 1000 } : d))
+    await seedCityState(a.accountId, { omega })
 
     const after = await getCity(a)
     const drone = after.city.omega!.drones.find((d) => d.id === "drone-1")!

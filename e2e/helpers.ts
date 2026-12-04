@@ -9,7 +9,7 @@ export interface E2EAccount {
   readonly password: string
 }
 
-/** Unique, valid account credentials (username: 3-16 of [A-Za-z0-9_]). */
+/** Unique account id (also the e2e server's `x-dev-account` session id). */
 export function newAccount(prefix = "e2e"): E2EAccount {
   const id = randomBytes(4).toString("hex")
   const username = `${prefix.slice(0, 6)}_${id}`
@@ -20,53 +20,35 @@ export interface Session {
   readonly account: E2EAccount
   readonly context: BrowserContext
   readonly page: Page
-  /** Server account id (from the register or login response). */
+  /** Server account id — on the e2e stack this is the `x-dev-account` header value. */
   readonly accountId: string
 }
 
-/** Browser contexts are same-origin API callers; the CSRF check needs a matching Origin. */
-function originOf(context: BrowserContext, baseURL: string | undefined): string {
-  if (!baseURL) throw new Error("baseURL is not configured")
-  void context
-  return new URL(baseURL).origin
+/** The e2e server treats the `x-dev-account` header as the Reddit-style session. */
+function sessionHeaders(account: E2EAccount): Record<string, string> {
+  return { "x-dev-account": account.username }
 }
 
-/**
- * POSTs to an unauthenticated endpoint, waiting out the per-address rate limit (20 requests a
- * minute) so a suite that creates many accounts does not fail with 429.
- */
-async function postWithRetry(context: BrowserContext, url: string, data: unknown, headers: Record<string, string>) {
-  for (let attempt = 0; ; attempt++) {
-    const res = await context.request.post(url, { data, headers })
-    if (res.status() !== 429 || attempt >= 4) return res
-    const wait = Number(res.headers()["retry-after"] ?? 15)
-    await new Promise((r) => setTimeout(r, (Number.isFinite(wait) ? wait : 15) * 1000 + 250))
-  }
-}
-
-/** Registers a new account and signs it in on a fresh browser context (cookies live in that context). */
+/** A signed-in session: a fresh browser context carrying the e2e account header. */
 export async function createSession(
   browser: Browser,
   baseURL: string | undefined,
   prefix?: string,
   contextOptions: Parameters<Browser["newContext"]>[0] = {},
 ): Promise<Session> {
-  const context = await browser.newContext({ baseURL, ...contextOptions })
-  const headers = { origin: originOf(context, baseURL) }
   const account = newAccount(prefix)
-  const reg = await postWithRetry(context, "/api/auth/register", account, headers)
-  if (!reg.ok()) throw new Error(`register failed: ${reg.status()} ${await reg.text()}`)
-  const accountId = ((await reg.json()) as { accountId: string }).accountId
-  const login = await postWithRetry(context, "/api/auth/login", { identifier: account.username, password: account.password }, headers)
-  if (!login.ok()) throw new Error(`login failed: ${login.status()} ${await login.text()}`)
-  const page = await context.newPage()
-  return { account, context, page, accountId }
+  const context = await browser.newContext({
+    baseURL,
+    extraHTTPHeaders: sessionHeaders(account),
+    ...contextOptions,
+  })
+  // First API call provisions the Account and its initial City server-side.
+  const res = await context.request.get("/api/city")
+  if (!res.ok()) throw new Error(`session init failed: ${res.status()} ${await res.text()}`)
+  return { account, context, page: await context.newPage(), accountId: account.username }
 }
 
-/**
- * Two independent signed-in sessions (account A and account B), each in its own context.
- * Also usable for the same-account two-device case via `createSignedInDevice`.
- */
+/** Two independent sessions (account A and account B), each in its own context. */
 export async function createTwoAccounts(
   browser: Browser,
   baseURL: string | undefined,
@@ -84,16 +66,14 @@ export async function createSignedInDevice(
   account: E2EAccount,
   contextOptions: Parameters<Browser["newContext"]>[0] = {},
 ): Promise<Session> {
-  const context = await browser.newContext({ baseURL, ...contextOptions })
-  const login = await postWithRetry(
-    context,
-    "/api/auth/login",
-    { identifier: account.username, password: account.password },
-    { origin: originOf(context, baseURL) },
-  )
-  if (!login.ok()) throw new Error(`login failed: ${login.status()} ${await login.text()}`)
-  const accountId = ((await login.json()) as { accountId: string }).accountId
-  return { account, context, page: await context.newPage(), accountId }
+  const context = await browser.newContext({
+    baseURL,
+    extraHTTPHeaders: sessionHeaders(account),
+    ...contextOptions,
+  })
+  const res = await context.request.get("/api/city")
+  if (!res.ok()) throw new Error(`session init failed: ${res.status()} ${await res.text()}`)
+  return { account, context, page: await context.newPage(), accountId: account.username }
 }
 
 /** True when the document is wider than the viewport (horizontal scroll). */
@@ -101,7 +81,7 @@ export async function hasHorizontalOverflow(page: Page): Promise<boolean> {
   return page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
 }
 
-/** Calls the JSON API from a session's context (cookies and Origin included). Returns status and parsed body. */
+/** Calls the JSON API from a session's context (account header and Origin included). */
 export async function api<T = Record<string, unknown>>(
   session: Session,
   method: "GET" | "POST" | "DELETE",
@@ -109,18 +89,13 @@ export async function api<T = Record<string, unknown>>(
   data?: unknown,
 ): Promise<{ status: number; body: T }> {
   const base = session.context.request
-  const headers = { origin: apiOrigin() }
   const res =
     method === "GET"
-      ? await base.get(url, { headers })
+      ? await base.get(url)
       : method === "POST"
-        ? await base.post(url, { data: data ?? {}, headers })
-        : await base.delete(url, { data: data ?? {}, headers })
+        ? await base.post(url, { data: data ?? {} })
+        : await base.delete(url, { data: data ?? {} })
   return { status: res.status(), body: (await res.json().catch(() => ({}))) as T }
-}
-
-function apiOrigin(): string {
-  return `http://127.0.0.1:${process.env.E2E_PORT || "3100"}`
 }
 
 /** A fresh idempotency key matching the server's pattern. */

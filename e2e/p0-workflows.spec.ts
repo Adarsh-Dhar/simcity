@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 import { referencePrice } from "../lib/game/trade"
-import { e2eDatabaseUrl, withE2eDb } from "./db"
+import { e2eDatabaseUrl, seedCityState, patchWarRound, resetCityWars } from "./db"
 import { test, expect } from "./fixtures"
 import { api, createSession, idemKey, type Session } from "./helpers"
 
@@ -27,16 +27,12 @@ async function openScreen(page: Page, name: string) {
 
 /** New Cities hold no tradable goods, so tests that trade seed them directly in the disposable database. */
 async function grantWood(s: Session, amount = 30) {
-  await withE2eDb((q) =>
-    q("UPDATE cities SET state = jsonb_set(state, '{inventory,wood}', to_jsonb($2::int)) WHERE account_id = $1", [s.accountId, amount]),
-  )
+  await seedCityState(s.accountId, {}, { wood: amount })
 }
 /** The Marketplace needs an active Trade_Depot; place one directly rather than driving the build flow. */
 async function giveTradeDepot(s: Session) {
   const depot = { id: "e2e-depot", type: "trade_depot", x: 5, y: 5, rotation: 0, level: 1, status: "active", endsAt: null, buffer: 0, connected: true, jobs: [] }
-  await withE2eDb((q) =>
-    q("UPDATE cities SET state = jsonb_set(state, '{buildings}', $2::jsonb) WHERE account_id = $1", [s.accountId, JSON.stringify([depot])]),
-  )
+  await seedCityState(s.accountId, { buildings: [depot] })
 }
 const needsDb = () => !e2eDatabaseUrl()
 const NEEDS_DB = "needs the disposable database URL (E2E_DATABASE_URL or the e2e server file)"
@@ -227,15 +223,13 @@ test.describe("City Wars (Req 24.5)", () => {
       // Both Clubs enter the pool, then the window marker is cleared so the sweep pairs them.
       expect((await api(a, "POST", "/api/city-wars/matchmake", {})).status).toBe(200)
       expect((await api(b, "POST", "/api/city-wars/matchmake", {})).status).toBe(200)
-      await withE2eDb((q) => q("DELETE FROM city_war_runs"))
+      await resetCityWars()
       type War = { war: { id: string; ownScore: number; settled: boolean; rewards: { status: string }[] } | null }
       const matched = await api<War>(a, "GET", "/api/city-wars")
       expect(matched.body.war).not.toBeNull()
       // The round starts in the 12 h preparation phase; move the attack phase into the past so
       // Attack_Actions and Disaster_Cards are accepted.
-      await withE2eDb((q) =>
-        q("UPDATE city_war_rounds SET attack_starts_at = now() - interval '1 minute' WHERE id = $1", [matched.body.war!.id]),
-      )
+      await patchWarRound(matched.body.war!.id, { attackStartsAt: Date.now() - 60_000 })
 
       await openScreen(a.page, "Clubs")
       await expect(a.page.getByText(`WarB ${tag}`).first()).toBeVisible()
@@ -253,9 +247,7 @@ test.describe("City Wars (Req 24.5)", () => {
       expect(afterAttack.ownScore).toBeGreaterThanOrEqual(10)
 
       // Disaster_Card: grant one, play it from the panel, and the card is consumed.
-      await withE2eDb((q) =>
-        q("UPDATE cities SET state = jsonb_set(state, '{disasterCards}', '{\"blackout\":1}'::jsonb) WHERE account_id = $1", [a.accountId]),
-      )
+      await seedCityState(a.accountId, { disasterCards: { blackout: 1 } })
       const played = await api(a, "POST", "/api/city-wars/disaster", {
         cardId: "blackout",
         targetAccountId: b.accountId,
@@ -267,10 +259,7 @@ test.describe("City Wars (Req 24.5)", () => {
       expect(afterCard.ownScore).toBeGreaterThanOrEqual(afterAttack.ownScore + 50)
 
       // Settlement: the round ends and rewards are granted exactly once.
-      await withE2eDb(async (q) => {
-        await q("UPDATE city_war_rounds SET starts_at = now() - interval '2 hours' WHERE id = $1", [afterCard.id])
-        await q("UPDATE city_war_rounds SET ends_at = now() - interval '1 second' WHERE id = $1", [afterCard.id])
-      })
+      await patchWarRound(afterCard.id, { startsAt: Date.now() - 7_200_000, endsAt: Date.now() - 1_000 })
       await expect
         .poll(async () => (await api<War>(a, "GET", "/api/city-wars")).body.war?.settled)
         .toBe(true)

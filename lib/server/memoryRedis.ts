@@ -124,6 +124,14 @@ export function createMemoryRedis(): RedisLike {
       if (o?.limit) return Promise.resolve(sliced.slice(o.limit.offset, o.limit.offset + o.limit.count))
       return Promise.resolve(sliced)
     },
+    zIncrBy: (k: string, m: string, v: number) => {
+      if (!alive(k)) return Promise.resolve(v)
+      let z = zsets.get(k)
+      if (!z) zsets.set(k, (z = new Map()))
+      const next = (z.get(m) ?? 0) + v
+      z.set(m, next)
+      return Promise.resolve(next)
+    },
     zCard: (k: string) => Promise.resolve(alive(k) ? (zsets.get(k)?.size ?? 0) : 0),
     mGet: (keys: string[]) => Promise.resolve(keys.map((k) => (alive(k) ? strings.get(k) : undefined))),
     mSet: (kv: Record<string, string>) => {

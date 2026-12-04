@@ -11,6 +11,7 @@ import type { Building } from "../types"
 const ALL_DEFS: SpecializationBuildingDef[] = Object.values(SPECIALIZATIONS)
   .filter((s) => s.id !== "hot_spots")
   .flatMap((s) => s.buildings)
+  .filter((d) => !d.hotSpot)
 const AREA_DEFS = ALL_DEFS.filter((d) => d.bonusType !== "populationCapacity" && d.radius > 0)
 const CAPACITY_DEFS = ALL_DEFS.filter((d) => d.bonusType === "populationCapacity")
 

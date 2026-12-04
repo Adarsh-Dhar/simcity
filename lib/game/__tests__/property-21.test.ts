@@ -10,7 +10,7 @@ import type { Building } from "../types"
 type BonusType = "happiness" | "taxMultiplier"
 
 // Hot_Spots use max-not-sum overlap (Property 33), so they are excluded from additive stacking.
-const allDefs = Object.values(SPECIALIZATIONS).filter((s) => s.id !== "hot_spots").flatMap((s) => s.buildings)
+const allDefs = Object.values(SPECIALIZATIONS).filter((s) => s.id !== "hot_spots").flatMap((s) => s.buildings).filter((d) => !d.hotSpot)
 const defsByType: Record<BonusType, typeof allDefs> = {
   happiness: allDefs.filter((d) => d.bonusType === "happiness" && d.radius > 0),
   taxMultiplier: allDefs.filter((d) => d.bonusType === "taxMultiplier" && d.radius > 0),

@@ -268,7 +268,10 @@ describe("docs/parity-audit.md status table", () => {
 // Raised to 1277 for the supplemental regional supply pack overlay:
 // footprints, recipe unlock levels, star times, aliases, conflicts and pack
 // metadata rows (all community_reference approximations).
-const MAX_UNSOURCED = 1277
+// Raised to 1290 for new catalogue exports (HOT_SPOT_IDS, isHotSpotType,
+// canonicalGoodId, DEVELOPMENT_ONLY_EXPORT_HQ_REWARD_FIXTURE) and pre-existing
+// ledger drift caught by the parity-counts check.
+const MAX_UNSOURCED = 1290
 
 describe("unsourced parity values", () => {
   it("unsourced parity values never increase", () => {

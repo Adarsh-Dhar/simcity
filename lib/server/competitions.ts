@@ -72,7 +72,7 @@ export async function ensureCompetition(_db: unknown, now: number): Promise<stri
 }
 
 async function loadDoc(id: string): Promise<CompetitionDoc | null> {
-  return docGet<CompetitionDoc>(TABLE, id, getRedis())
+  return (await docGet<CompetitionDoc>(TABLE, id, getRedis())) ?? null
 }
 
 async function saveDoc(doc: CompetitionDoc): Promise<void> {

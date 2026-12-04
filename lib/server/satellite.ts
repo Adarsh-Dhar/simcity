@@ -172,22 +172,28 @@ export async function transferBetweenCities(input: TransferInput): Promise<Trans
 
   const mainSettled = settle(main.city.state, now).state
   const satSettled = settle(sat.state, now).state
-  const r2 = transferItems(mainSettled, satSettled, input.direction, input.items)
-  if (!r2.ok) return { ok: false, error: r2.error.code === "not_found" ? ERROR_CODES.notFound : ERROR_CODES.invalidRequest, fields: { reason: r2.error.code } }
+  const toSatellite = input.direction === "to_satellite"
+  const r2 = transferItems(toSatellite ? mainSettled : satSettled, toSatellite ? satSettled : mainSettled, input.items)
+  if (!r2.ok) {
+    const error = r2.code === "insufficient_input" ? ERROR_CODES.insufficientFunds : ERROR_CODES.invalidRequest
+    return { ok: false, error, fields: { reason: r2.code } }
+  }
+  const nextMain = toSatellite ? r2.source : r2.destination
+  const nextSat = toSatellite ? r2.destination : r2.source
 
   // Commit the main City first; the satellite doc write follows in the same request.
-  const committed = await commitCity(input.accountId, r2.main, main.city.version, {
+  const committed = await commitCity(input.accountId, nextMain, main.city.version, {
     redis: r,
     lastSettledAt: new Date(now),
     extra: async (txn) => {
-      await writeLedger(txn, input.accountId, main.city.id, main.city.state, r2.main, `satellite_transfer:${input.direction}`, now)
+      await writeLedger(txn, input.accountId, main.city.id, main.city.state, nextMain, `satellite_transfer:${input.direction}`, now)
       const satDoc = (await docGet<SatelliteDoc>(TABLE, sat.id, r)) ?? { id: sat.id, accountId: sat.accountId, theme: sat.theme, version: sat.version, state: sat.state, lastSettledAt: sat.lastSettledAt.getTime() }
-      satDoc.state = r2.satellite
+      satDoc.state = nextSat
       satDoc.version += 1
       satDoc.lastSettledAt = now
       await docSet(TABLE, sat.id, satDoc, r)
       await writeAudit(txn, input.accountId, "satellite_transfer", { direction: input.direction, satelliteId: sat.id }, now)
-      const body: TransferBody = { city: r2.main, cityVersion: main.city.version + 1, satellite: r2.satellite, satelliteVersion: satDoc.version, serverTime: now }
+      const body: TransferBody = { city: nextMain, cityVersion: main.city.version + 1, satellite: nextSat, satelliteVersion: satDoc.version, serverTime: now }
       await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
     },
   })
@@ -197,5 +203,5 @@ export async function transferBetweenCities(input: TransferInput): Promise<Trans
     }
     return { ok: false, error: committed.error }
   }
-  return { ok: true, replayed: false, body: { city: r2.main, cityVersion: main.city.version + 1, satellite: r2.satellite, satelliteVersion: sat.version + 1, serverTime: now } }
+  return { ok: true, replayed: false, body: { city: nextMain, cityVersion: main.city.version + 1, satellite: nextSat, satelliteVersion: sat.version + 1, serverTime: now } }
 }

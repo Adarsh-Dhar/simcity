@@ -2,7 +2,7 @@ import { existsSync } from "node:fs"
 import type { Page } from "@playwright/test"
 import { test, expect } from "./fixtures"
 import { openScreen, waitForGame } from "./layout-helpers"
-import { withE2eDb, e2eDatabaseUrl } from "./db"
+import { e2eDatabaseUrl, seedCityState } from "./db"
 import { FIXTURE_LIGHTING, PERFORMANCE_BUDGET, REFERENCE_ANGLES, baselineName, buildCityFixture, type FixtureLighting, type ReferenceAngle } from "../lib/game/city-fixture"
 
 // Full-city visual regression and performance gate (buildit-mechanics-parity-rebuild Req 25.1-25.7,
@@ -21,15 +21,7 @@ test.use({ colorScheme: "light", reducedMotion: "reduce" })
 async function seedFixture(username: string, lighting: FixtureLighting): Promise<void> {
   const fixture = buildCityFixture()
   const timeOfDay = { mode: lighting === "day" ? "noon" : "midnight", paused: true, pausedAt: FROZEN_TIME.getTime() }
-  await withE2eDb(async (q) => {
-    await q(
-      `UPDATE cities
-          SET state = state || jsonb_build_object('level', 100, 'population', 10000000) || $2::jsonb,
-              version = version + 1
-        WHERE account_id = (SELECT id FROM accounts WHERE username_lower = lower($1))`,
-      [username, JSON.stringify({ buildings: fixture.buildings, rail: fixture.rail, timeOfDay })],
-    )
-  })
+  await seedCityState(username, { level: 100, population: 10_000_000, buildings: fixture.buildings, rail: fixture.rail, timeOfDay })
 }
 
 /** Opens the fixture city, waits for the scene's test hook, and returns the scene canvas. */

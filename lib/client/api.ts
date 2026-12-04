@@ -457,7 +457,7 @@ export interface CityWarData {
   phase: "preparing" | "attack" | "ended"
   active: boolean
   settled: boolean
-  result: "win" | "tie" | null
+  result: "win" | "tie" | "loss" | null
   winnerClubId: string | null
   clubs: { clubId: string; name: string; score: number }[]
   ownClubId: string

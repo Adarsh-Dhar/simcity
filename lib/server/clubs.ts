@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto"
 import { CLUB_NAME_MAX, CLUB_NAME_MIN } from "../game/clubs"
-import { ERROR_CODES } from "../shared/errorCodes"
+import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { docGet, docSet, getRedis, tableAll, tablePut, type RedisLike } from "./db"
 import { getAccount } from "./accounts"
 

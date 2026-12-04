@@ -104,7 +104,7 @@ async function settleEnded(accountId: string, doc: ContestDoc, now: number, r: R
   await docSet(TABLE, docKey(doc.weekIndex, accountId), doc, r)
 }
 
-async function contestView(db: TxLike, accountId: string, doc: ContestDoc, now: number) {
+async function contestView(accountId: string, doc: ContestDoc, now: number) {
   const r = getRedis()
   const week = doc.weekIndex
   const progress = doc.progress
@@ -166,7 +166,7 @@ export function pickContestSlot(input: MutationInput & { slotIndex: number; choi
       reason: `contest_pick:${input.choiceId}`,
       lines: [],
       audit: { type: "contest_pick", details: { weekIndex: week, slotIndex: input.slotIndex, choiceId: input.choiceId } },
-      extra: async () => ({ contest: await contestView(db, input.accountId, doc, now) }),
+      extra: async () => ({ contest: await contestView(input.accountId, doc, now) }),
     }
   })
 }
@@ -198,7 +198,7 @@ export function rerollContestSlot(input: MutationInput & { slotIndex: number }):
       reason: "contest_reroll",
       lines: [],
       audit: { type: "contest_reroll", details: { weekIndex: week, slotIndex: input.slotIndex, cost: REROLL_COST_SIMOLEONS } },
-      extra: async () => ({ contest: await contestView(db, input.accountId, doc, now) }),
+      extra: async () => ({ contest: await contestView(input.accountId, doc, now) }),
     }
   })
 }
@@ -215,7 +215,7 @@ export async function getContest(accountId: string, clock: () => number = Date.n
   return {
     ok: true,
     replayed: false,
-    body: { city: loaded.city.state, cityVersion: loaded.city.version, serverTime: now, contest: await contestView(r, accountId, doc, now) },
+    body: { city: loaded.city.state, cityVersion: loaded.city.version, serverTime: now, contest: await contestView(accountId, doc, now) },
   }
 }
 
@@ -246,8 +246,6 @@ export function claimContestAssignment(input: MutationInput & { templateId: stri
       return storeFail(ERROR_CODES.invalidRequest, { claim: "slot_already_claimed" })
     }
     const granted = doc.passPointsGranted
-    const standing = toStanding(doc)
-    standing.accountId = input.accountId
     const result = claimAssignment(
       {
         pass: { points: 0, premiumUnlocked: false, premiumPlusUnlocked: false },
@@ -279,7 +277,7 @@ export function claimContestAssignment(input: MutationInput & { templateId: stri
       extra: async () => ({
         passPointsGranted: result.passPointsGranted,
         contestPointsGranted: result.contestPointsGranted,
-        contest: await contestView(db, input.accountId, doc, now),
+        contest: await contestView(input.accountId, doc, now),
       }),
     }
   })

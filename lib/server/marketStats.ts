@@ -1,4 +1,4 @@
-import type { StorableId } from "../game/config"
+import type { StorableId } from "../game/types"
 import { ERROR_CODES } from "../shared/errorCodes"
 import { getRedis, docGet, docSet } from "./db"
 

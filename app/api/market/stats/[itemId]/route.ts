@@ -16,7 +16,7 @@ export const GET = withDatabaseGuard(
     const regionId = await regionOf(ctx.accountId)
     if (!regionId) return errorResponse(404, ERROR_CODES.notFound, { region: "no_region" })
     const serverTime = Date.now()
-    const { stats, history } = await getPriceStatsWithHistory(regionId, itemId, serverTime)
+    const { history, ...stats } = await getPriceStatsWithHistory(regionId, itemId, serverTime)
     return okResponse({ itemId, regionId, stats, history, serverTime }, { headers: { "Cache-Control": "no-store" } })
   }),
 )

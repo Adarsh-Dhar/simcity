@@ -55,7 +55,7 @@ export interface TxLike extends Writer {
   hGetAll(key: string): Promise<Record<string, string>>
 }
 
-export interface RedisLike extends Writer, Omit<TxLike, keyof Writer> {
+export interface RedisLike extends Writer {
   get(key: string): Promise<string | undefined>
   exists(...keys: string[]): Promise<number>
   incrBy(key: string, value: number): Promise<number>
@@ -90,7 +90,8 @@ function devvitSetOptions(seconds?: number) {
 
 type DevvitRedis = typeof devvitRedis
 
-function adaptTx(txn: {
+/** Structural view of Devvit's TxClientLike: every command returns Promise<this>. */
+type TxnClient = {
   multi(): Promise<void>
   exec(): Promise<unknown>
   discard(): Promise<void>
@@ -107,7 +108,9 @@ function adaptTx(txn: {
   zRem(key: string, members: string[]): Promise<number>
   zRemRangeByRank(key: string, start: number, stop: number): Promise<number>
   zRemRangeByScore(key: string, min: number, max: number): Promise<number>
-}): TxLike {
+}
+
+function adaptTx(txn: TxnClient): TxLike {
   return {
     multi: () => txn.multi(),
     exec: () => txn.exec(),
@@ -136,7 +139,7 @@ function adaptDevvit(r: DevvitRedis): RedisLike {
     exists: (...k) => r.exists(...k),
     expire: (k, s) => r.expire(k, s),
     incrBy: (k, v) => r.incrBy(k, v),
-    mGet: (keys) => r.mGet(keys),
+    mGet: async (keys) => (await r.mGet(keys)).map((v) => v ?? undefined),
     mSet: (kv) => r.mSet(kv),
     hGet: (k, f) => r.hGet(k, f),
     hSet: (k, fv) => r.hSet(k, fv),
@@ -153,7 +156,7 @@ function adaptDevvit(r: DevvitRedis): RedisLike {
     zRemRangeByRank: (k, s, e) => r.zRemRangeByRank(k, s, e),
     zRemRangeByScore: (k, min, max) => r.zRemRangeByScore(k, min, max),
     zCard: (k) => r.zCard(k),
-    watch: async (...keys) => adaptTx(await r.watch(...keys)),
+    watch: async (...keys) => adaptTx((await r.watch(...keys)) as unknown as TxnClient),
   }
 }
 
@@ -173,16 +176,16 @@ export function docKey(table: string, id: string): string {
   return `doc:${table}:${id}`
 }
 
-export async function docGet<T>(table: string, id: string, r: RedisLike = getRedis()): Promise<T | undefined> {
+export async function docGet<T>(table: string, id: string, r: Pick<RedisLike, "get"> = getRedis()): Promise<T | undefined> {
   const raw = await r.get(docKey(table, id))
   return raw === undefined ? undefined : (JSON.parse(raw) as T)
 }
 
-export async function docSet(table: string, id: string, value: unknown, r: RedisLike = getRedis()): Promise<void> {
+export async function docSet(table: string, id: string, value: unknown, r: Pick<RedisLike, "set"> = getRedis()): Promise<void> {
   await r.set(docKey(table, id), JSON.stringify(value))
 }
 
-export async function docDel(table: string, id: string, r: RedisLike = getRedis()): Promise<void> {
+export async function docDel(table: string, id: string, r: Pick<RedisLike, "del"> = getRedis()): Promise<void> {
   await r.del(docKey(table, id))
 }
 
@@ -236,14 +239,14 @@ export async function tableGet<T>(table: string, id: string, r: RedisLike = getR
   return raw === undefined ? undefined : (JSON.parse(raw) as T)
 }
 
-export async function tablePut<T extends Record<string, unknown>>(table: string, row: T, r: RedisLike = getRedis()): Promise<void> {
-  const id = String(row.id ?? "")
+export async function tablePut<T extends object>(table: string, row: T, r: RedisLike = getRedis()): Promise<void> {
+  const id = String((row as { id?: unknown }).id ?? "")
   await r.hSet(tableRedisKey(table), { [id]: JSON.stringify(row) })
 }
 
-export async function tablePutMany<T extends Record<string, unknown>>(table: string, rows: T[], r: RedisLike = getRedis()): Promise<void> {
+export async function tablePutMany<T extends object>(table: string, rows: T[], r: RedisLike = getRedis()): Promise<void> {
   const fv: Record<string, string> = {}
-  for (const row of rows) fv[String(row.id ?? "")] = JSON.stringify(row)
+  for (const row of rows) fv[String((row as { id?: unknown }).id ?? "")] = JSON.stringify(row)
   if (Object.keys(fv).length > 0) await r.hSet(tableRedisKey(table), fv)
 }
 

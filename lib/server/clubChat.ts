@@ -1,4 +1,4 @@
-import { ERROR_CODES } from "../shared/errorCodes"
+import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { checkAndIncrement } from "./rateLimit"
 import { docGet, docSet, getRedis, tableAll, type RedisLike } from "./db"
 import { getOwnClub } from "./clubs"
