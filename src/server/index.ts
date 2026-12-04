@@ -1,7 +1,7 @@
 import { Hono } from "hono"
 import { setSessionVerifier } from "../../lib/server/http"
 import { devvitSessionVerifier } from "../../lib/server/auth"
-import { createServer, getServerPort } from "@devvit/web/server"
+import { context, reddit, createServer, getServerPort } from "@devvit/web/server"
 
 /**
  * Devvit server entry. Mounts every existing `/api/...` route handler
@@ -22,10 +22,13 @@ const routeModules = import.meta.glob("../../app/api/**/route.ts", { eager: true
 >
 
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] as const
+const DISABLED_API_PREFIXES = ["market", "contracts", "clubs", "city-wars", "region/links"] as const
 
 for (const [file, mod] of Object.entries(routeModules)) {
   const rel = file.split("/api/")[1]?.replace(/\/route\.ts$/, "") ?? ""
   if (!rel) continue
+  const disabled = DISABLED_API_PREFIXES.some((prefix) => rel === prefix || rel.startsWith(`${prefix}/`))
+  if (disabled) continue
   const path = "/api/" + rel.replace(/\[\.\.\.([^\]]+)\]/g, "*$1").replace(/\[([^\]]+)\]/g, ":$1")
   for (const method of METHODS) {
     const handler = mod[method]
@@ -46,8 +49,32 @@ app.post("/internal/install", async (c) => {
 })
 
 app.post("/internal/menu/create-post", async (c) => {
-  // Moderator menu item: create a new daily game post.
-  return c.json({ ok: true })
+  const subredditName = context.subredditName
+
+  if (!subredditName) {
+    return c.json({ showToast: "Could not identify the subreddit." }, 400)
+  }
+
+  try {
+    const post = await reddit.submitCustomPost({
+      subredditName,
+      title: "SimCity — Build Your City",
+      entry: "default",
+      textFallback: {
+        text: "Play SimCity and build your own city!",
+      },
+    })
+
+    console.log("SimCity post created:", post.id)
+
+    return c.json({ showToast: "SimCity game post created successfully!" })
+  } catch (error) {
+    console.error("Failed to create SimCity post:", error)
+
+    return c.json({
+      showToast: "Could not create the game post. Check server logs.",
+    }, 500)
+  }
 })
 
 app.post("/internal/scheduler/daily", async (c) => {

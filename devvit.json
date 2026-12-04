@@ -4,18 +4,18 @@
     "dir": "dist/client",
     "entrypoints": {
       "default": {
-        "entry": "splash.html",
+        "entry": "src/client/splash.html",
         "height": "short"
       },
       "game": {
-        "entry": "index.html",
+        "entry": "src/client/index.html",
         "height": "tall"
       }
     }
   },
   "server": {
     "dir": "dist/server",
-    "entry": "main.js"
+    "entry": "main.cjs"
   },
   "permissions": {
     "redis": true,

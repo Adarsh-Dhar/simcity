@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { CURRENCY_LABELS, CRAFT_SLOTS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, MARKET, SIMULATED_RESOURCE_REFERENCE_PRICES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
+import { CURRENCY_LABELS, CRAFT_SLOTS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
 import { computeCoverage, computeServiceCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import { simulateVehicles } from "@/lib/game/vehicles"
 import { ownsOmegaBuilding } from "@/lib/game/omega"
@@ -52,7 +52,7 @@ import {
   validatePlacement,
   craftProductionStats,
 } from "@/lib/game/engine"
-import type { ActionResult, Building, CityState, Complaint, GameEvent, MarketPrice, Objective } from "@/lib/game/types"
+import type { ActionResult, Building, CityState, Complaint, GameEvent, Objective } from "@/lib/game/types"
 import type { RoadPathPlan, RoadTile } from "@/lib/game/engine"
 import type { RoadTypeId } from "@/lib/game/config"
 import CityScene3D from "./city-scene-3d"
@@ -94,11 +94,6 @@ import MeteorologyPanel from "./meteorology-panel"
 import VipClubPanel from "./vip-club-panel"
 import PremiumStorePanel from "./premium-store-panel"
 import { grantedDesignBuildings } from "./ui-logic"
-import ClubsPanel from "./clubs-panel"
-import FriendsPanel from "./friends-panel"
-import CityWarsPanel from "./city-wars-panel"
-import MarketplacePanel from "./marketplace-panel"
-import ContractsPanel from "./contracts-panel"
 import { api, type ActionKind, type ActionPayload } from "@/lib/client/api"
 import { serverClock } from "@/lib/client/clock"
 import { useConnectionStatus } from "@/lib/client/connection"
@@ -233,14 +228,13 @@ const NET_ICON: Record<NetKind, string> = {
   control: "🛰",
 }
 
-type ScreenId = "overview" | "city" | "build" | "production" | "marketplace" | "region" | "rankings" | "showcase" | "economy" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "clubs" | "profile"
+type ScreenId = "overview" | "city" | "build" | "production" | "region" | "rankings" | "showcase" | "economy" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "profile"
 
 const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
   { id: "city", label: "My City", icon: MapIcon },
   { id: "build", label: "Build", icon: Hammer },
   { id: "production", label: "Production", icon: Factory },
-  { id: "marketplace", label: "Marketplace", icon: Store },
   { id: "region", label: "Region", icon: Globe },
   { id: "rankings", label: "Rankings", icon: Trophy },
   { id: "showcase", label: "Showcase", icon: Globe },
@@ -261,7 +255,6 @@ const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "contests", label: "Contests", icon: Trophy },
   { id: "pass", label: "Mayor's Pass", icon: Trophy },
   { id: "store", label: "Store", icon: Gem },
-  { id: "clubs", label: "Clubs", icon: Users },
   { id: "profile", label: "Profile", icon: User },
 ]
 
@@ -1649,65 +1642,6 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     )
   }
 
-  const marketPrices = useMemo<MarketPrice[]>(
-    () =>
-      RESOURCES.map((resource) => {
-        const referenceCoins = SIMULATED_RESOURCE_REFERENCE_PRICES[resource]
-        return {
-          resource,
-          referenceCoins,
-          lowCoins: Math.floor(referenceCoins * (1 - MARKET.priceBandFraction)),
-          highCoins: Math.ceil(referenceCoins * (1 + MARKET.priceBandFraction)),
-          municipalBuyCoins: Math.ceil(referenceCoins * (1 + MARKET.municipalExchangeSpread)),
-          municipalSellCoins: Math.floor(referenceCoins * (1 - MARKET.municipalExchangeSpread)),
-          lastPriceCoins: referenceCoins,
-          volume24h: 0,
-          updatedAt: now,
-        }
-      }),
-    [now],
-  )
-
-  const renderMarketplace = () => (
-    <>
-    <MarketplacePanel
-      city={city}
-      onCity={(c) => {
-        cityRef.current = c
-        setCity(c)
-      }}
-    />
-    <ContractsPanel
-      city={city}
-      onCity={(c) => {
-        cityRef.current = c
-        setCity(c)
-      }}
-    />
-    <div className="mn-grid cols-2">
-      <Card title="Municipal exchange">
-        <div className="mn-table-wrap">
-          <table className="mn-table">
-            <thead><tr><th>Resource</th><th>Reference</th><th>Band</th><th>Municipal buy</th><th>Municipal sell</th><th>In warehouse</th></tr></thead>
-            <tbody>
-              {marketPrices.map((price) => (
-                <tr key={price.resource}>
-                  <td>{price.resource}</td>
-                  <td>{fmt(price.referenceCoins)}c</td>
-                  <td>{fmt(price.lowCoins)}–{fmt(price.highCoins)}c</td>
-                  <td>{fmt(price.municipalBuyCoins)}c</td>
-                  <td>{fmt(price.municipalSellCoins)}c</td>
-                  <td>{fmt(city.inventory[price.resource])}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Card>
-    </div>
-    </>
-  )
-
   const placeholder = (title: string, body: string) => (
     <Card title={title} className="mn-placeholder">
       <div className="mn-placeholder-icon"><Store size={34} /></div>
@@ -1755,7 +1689,6 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     overview: renderOverview,
     build: renderBuild,
     production: renderProduction,
-    marketplace: renderMarketplace,
     region: () => <RegionPanel onVisit={enterVisit} />,
     rankings: () => <RankingsPanel />,
     showcase: () => <ShowcasePanel onVisit={enterVisit} />,
@@ -1806,13 +1739,6 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         <PremiumStorePanel city={city} onCity={adoptStoreCity} />
         <ArchitectShopPanel city={city} now={now} onClose={() => setScreen("city")} act={(kind, payload, msg) => act(kind, payload as never, msg)} />
         <VipClubPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />
-      </div>
-    ),
-    clubs: () => (
-      <div className="mn-grid cols-2">
-        <ClubsPanel />
-        <FriendsPanel username={username} onVisit={enterVisit} />
-        <CityWarsPanel />
       </div>
     ),
     profile: renderProfile,

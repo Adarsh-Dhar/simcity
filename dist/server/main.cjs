@@ -1,8 +1,7 @@
-import { AsyncLocalStorage } from "node:async_hooks";
-import { createServer as createServer$1 } from "node:http";
-import { gunzipSync, gzipSync } from "node:zlib";
-import { createHash, randomUUID } from "node:crypto";
-import process$1 from "node:process";
+Object.defineProperties(exports, {
+	__esModule: { value: true },
+	[Symbol.toStringTag]: { value: "Module" }
+});
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -36,6 +35,12 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	value: mod,
 	enumerable: true
 }) : target, mod));
+let node_async_hooks = require("node:async_hooks");
+let node_http = require("node:http");
+let node_zlib = require("node:zlib");
+let node_crypto = require("node:crypto");
+let node_process = require("node:process");
+node_process = __toESM(node_process, 1);
 // node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/plugin/redis/redisapi.js
 /**
 * #redisapi.ts
@@ -9688,7 +9693,7 @@ function isSet$44(value) {
 // node_modules/.pnpm/@devvit+server@0.15.6/node_modules/@devvit/server/context.js
 var requestContextStorage;
 try {
-	requestContextStorage = new AsyncLocalStorage();
+	requestContextStorage = new node_async_hooks.AsyncLocalStorage();
 } catch {}
 /**
 * Gets the current Context. This is set by the server when handling a request. If there is no
@@ -10081,7 +10086,7 @@ var createServer = (optionsOrRequestListener, requestListener) => {
 function _createServer(options, requestListener) {
 	globalThis.devvit ?? (globalThis.devvit = {});
 	globalThis.devvit.metadataProvider = getMetadata$1;
-	return createServer$1(options, async (req, res) => {
+	return (0, node_http.createServer)(options, async (req, res) => {
 		return runWithContext(Context$1(req.headers), async () => {
 			setContextCache(userProgressStateHeader, createUserProgressNotifier(res));
 			return requestListener?.(req, res);
@@ -10096,7 +10101,7 @@ function _createServer(options, requestListener) {
 * @returns The port to use for the server.
 */
 function getServerPort() {
-	const envPort = Number(process$1.env.WEBBIT_PORT);
+	const envPort = Number(node_process.default.env.WEBBIT_PORT);
 	if (isNaN(envPort)) return 3e3;
 	return envPort;
 }
@@ -10939,7 +10944,7 @@ var MIN_COMPRESSION_LENGTH = 80;
 var compress = (value) => {
 	if (value.length < MIN_COMPRESSION_LENGTH) return value;
 	try {
-		return `${REDIS_COMPRESSION_PREFIX}${gzipSync(value).toString("base64")}`;
+		return `${REDIS_COMPRESSION_PREFIX}${(0, node_zlib.gzipSync)(value).toString("base64")}`;
 	} catch {
 		return value;
 	}
@@ -10948,7 +10953,7 @@ var decompress = (value) => {
 	if (!value.startsWith("__gz:b64__:")) return value;
 	try {
 		const buffer = Buffer.from(value.slice(REDIS_COMPRESSION_PREFIX.length), "base64");
-		return gunzipSync(buffer).toString("utf-8");
+		return (0, node_zlib.gunzipSync)(buffer).toString("utf-8");
 	} catch {
 		return value;
 	}
@@ -102197,6 +102202,7 @@ var db_exports = /* @__PURE__ */ __exportAll({
 	docSet: () => docSet,
 	tableAll: () => tableAll
 });
+var injected;
 function devvitSetOptions(seconds) {
 	return seconds !== void 0 ? { expiration: new Date(Date.now() + seconds * 1e3) } : void 0;
 }
@@ -102253,6 +102259,7 @@ function adaptDevvit(r) {
 }
 var adapted;
 function getRedis() {
+	if (injected) return injected;
 	if (!adapted) adapted = adaptDevvit(redis);
 	return adapted;
 }
@@ -102521,7 +102528,7 @@ function canonicalize(value) {
 }
 /** SHA-256 over the key-order-independent JSON of the request body. */
 function hashRequest(body) {
-	return createHash("sha256").update(JSON.stringify(canonicalize(body) ?? null)).digest("hex");
+	return (0, node_crypto.createHash)("sha256").update(JSON.stringify(canonicalize(body) ?? null)).digest("hex");
 }
 /** Returns the stored record for (account, key), or null when the key was never applied. */
 async function findApplied(accountId, key, store = getRedis()) {
@@ -103120,7 +103127,7 @@ function reject$1(ctx, status, error, fields, headers) {
 function newContext(req) {
 	const incoming = req.headers.get("x-request-id");
 	return {
-		requestId: incoming && /^[A-Za-z0-9._-]{1,64}$/.test(incoming) ? incoming : randomUUID(),
+		requestId: incoming && /^[A-Za-z0-9._-]{1,64}$/.test(incoming) ? incoming : (0, node_crypto.randomUUID)(),
 		accountId: ""
 	};
 }
@@ -106679,7 +106686,7 @@ async function createSatellite(accountId, themeId, clock = Date.now) {
 		}
 		return fail$12(ERROR_CODES.invalidRequest, { themeId: "unknown_theme" });
 	}
-	const id = randomUUID();
+	const id = (0, node_crypto.randomUUID)();
 	const doc = {
 		id,
 		accountId,
@@ -107349,7 +107356,7 @@ async function createClub(accountId, rawName, open = true) {
 	if (!name) return fail$11(ERROR_CODES.invalidRequest, { name: "invalid" });
 	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$11(ERROR_CODES.invalidRequest, { club: "already_in_club" });
 	const club = {
-		id: randomUUID(),
+		id: (0, node_crypto.randomUUID)(),
 		name,
 		open,
 		ownerId: accountId,
@@ -107513,14 +107520,14 @@ async function runMatchmaking(now = Date.now()) {
 	for (const [a, b] of roundPairs) {
 		const round = newRound(a, b, now);
 		const doc = {
-			id: randomUUID(),
+			id: (0, node_crypto.randomUUID)(),
 			round,
 			clubNames: {},
 			scores: {},
 			memberClub: {},
 			rewards: [],
 			monster: null,
-			monsterSeed: doc?.id ?? randomUUID()
+			monsterSeed: doc?.id ?? (0, node_crypto.randomUUID)()
 		};
 		doc.monsterSeed = doc.id;
 		for (const cid of [a, b]) {
@@ -109241,7 +109248,7 @@ async function ensureSeason(now) {
 	const existing = await docGet(SEASONS_TABLE, key, r);
 	if (existing) return existing;
 	const row = {
-		id: randomUUID(),
+		id: (0, node_crypto.randomUUID)(),
 		...window
 	};
 	await docSet(SEASONS_TABLE, key, row, r);
@@ -110324,7 +110331,7 @@ async function ensureActive(now) {
 		objectives: active.objectives
 	};
 	const startsAt = Math.floor(now / DESIGN_CHALLENGE.durationMs) * DESIGN_CHALLENGE.durationMs;
-	const scheduled = scheduleChallenge(randomUUID(), startsAt);
+	const scheduled = scheduleChallenge((0, node_crypto.randomUUID)(), startsAt);
 	const doc = {
 		...scheduled,
 		settled: false
@@ -111115,22 +111122,16 @@ var GET$21 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	}
 	return okResponse({ results: await searchAccounts(q, 20, ctx.accountId) }, { headers: { "Cache-Control": "no-store" } });
 }));
-// lib/server/migrate.ts
-async function isSchemaCurrent(_databaseUrl) {
-	return true;
-}
 // app/api/health/route.ts
 var route_exports$37 = /* @__PURE__ */ __exportAll({
 	GET: () => GET$20,
 	dynamic: () => dynamic$37
 });
 var dynamic$37 = "force-dynamic";
-/** Health check: Redis ping + schema check (Redis needs no schema). */
 async function GET$20(req) {
 	const ctx = newContext(req);
 	try {
-		await withTimeout(getRedis().ping(), HEALTH_TIMEOUT_MS);
-		if (!await withTimeout(isSchemaCurrent(), 2e3)) return Response.json({ status: "schema_outdated" }, { status: 503 });
+		await withTimeout(getRedis().get("__simcity_health_check__"), HEALTH_TIMEOUT_MS);
 		return okResponse({ status: "ok" });
 	} catch (err) {
 		return databaseUnavailableResponse(ctx, err);
@@ -111897,7 +111898,7 @@ async function placeOrder(input) {
 		simoleons: city.simoleons - quantity * unitPrice
 	};
 	const incoming = {
-		id: randomUUID(),
+		id: (0, node_crypto.randomUUID)(),
 		accountId,
 		cityId: loaded.city.id,
 		regionId,
@@ -116709,9 +116710,17 @@ var METHODS = [
 	"HEAD",
 	"OPTIONS"
 ];
+var DISABLED_API_PREFIXES = [
+	"market",
+	"contracts",
+	"clubs",
+	"city-wars",
+	"region/links"
+];
 for (const [file, mod] of Object.entries(routeModules)) {
 	const rel = file.split("/api/")[1]?.replace(/\/route\.ts$/, "") ?? "";
 	if (!rel) continue;
+	if (DISABLED_API_PREFIXES.some((prefix) => rel === prefix || rel.startsWith(`${prefix}/`))) continue;
 	const path = "/api/" + rel.replace(/\[\.\.\.([^\]]+)\]/g, "*$1").replace(/\[([^\]]+)\]/g, ":$1");
 	for (const method of METHODS) {
 		const handler = mod[method];
@@ -116727,7 +116736,21 @@ app.post("/internal/install", async (c) => {
 	return c.json({ ok: true });
 });
 app.post("/internal/menu/create-post", async (c) => {
-	return c.json({ ok: true });
+	const subredditName = context.subredditName;
+	if (!subredditName) return c.json({ showToast: "Could not identify the subreddit." }, 400);
+	try {
+		const post = await reddit.submitCustomPost({
+			subredditName,
+			title: "SimCity — Build Your City",
+			entry: "default",
+			textFallback: { text: "Play SimCity and build your own city!" }
+		});
+		console.log("SimCity post created:", post.id);
+		return c.json({ showToast: "SimCity game post created successfully!" });
+	} catch (error) {
+		console.error("Failed to create SimCity post:", error);
+		return c.json({ showToast: "Could not create the game post. Check server logs." }, 500);
+	}
 });
 app.post("/internal/scheduler/daily", async (c) => {
 	const { expireDueOrders } = await Promise.resolve().then(() => market_exports);
@@ -116780,4 +116803,5 @@ var server = createServer(async (req, res) => {
 */
 server.listen(getServerPort());
 var main_default = server_default;
-export { main_default as default, server };
+exports.default = main_default;
+exports.server = server;

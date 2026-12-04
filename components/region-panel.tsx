@@ -14,7 +14,6 @@ import {
   type RegionLoadOutcome,
 } from "./ui-logic"
 import { visitActionControls, visitErrorMessage } from "./visit-logic"
-import RegionLinksSection from "./region-links"
 
 type LoadState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; rows: Extract<RegionLoadOutcome, { ok: true }>["rows"] }
 
@@ -281,7 +280,6 @@ export default function RegionPanel({ onVisit }: { onVisit?: (snapshot: VisitSna
   return (
     <div className="mn-screen">
       <RegionMapSection />
-      <RegionLinksSection />
       <VisitSection onVisit={onVisit} />
       <ProjectsSection />
       <EventsSection />
