@@ -110,19 +110,23 @@ type TxnClient = {
   zRemRangeByScore(key: string, min: number, max: number): Promise<number>
 }
 
+const TXN_READ_ERROR =
+  "reads are not supported inside a Devvit transaction (commands resolve to the client until exec); read via RedisLike before multi()"
+
 function adaptTx(txn: TxnClient): TxLike {
+  const noRead = (): Promise<never> => Promise.reject(new Error(TXN_READ_ERROR))
   return {
     multi: () => txn.multi(),
     exec: () => txn.exec(),
     discard: () => txn.discard(),
-    get: (k) => txn.get(k),
+    get: noRead,
     set: (k, v, o) => txn.set(k, v, devvitSetOptions(o?.expireInSeconds)),
     del: (...k) => txn.del(...k),
     expire: (k, s) => txn.expire(k, s),
-    incrBy: (k, v) => txn.incrBy(k, v),
-    hGet: (k, f) => txn.hGet(k, f),
+    incrBy: noRead,
+    hGet: noRead,
     hSet: (k, fv) => txn.hSet(k, fv),
-    hGetAll: (k) => txn.hGetAll(k),
+    hGetAll: noRead,
     hDel: (k, f) => txn.hDel(k, f),
     zAdd: (k, ...m) => txn.zAdd(k, ...m),
     zRem: (k, m) => txn.zRem(k, m),

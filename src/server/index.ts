@@ -78,26 +78,24 @@ app.post("/internal/menu/create-post", async (c) => {
 })
 
 app.post("/internal/scheduler/daily", async (c) => {
-  // Daily rollover: expire orders, settle events/seasons/city wars, refresh leaderboards.
-  const { expireDueOrders } = await import("../../lib/server/market")
-  const { expireDueContracts } = await import("../../lib/server/contracts")
   const { settleDueProjects } = await import("../../lib/server/projects")
   const { settleDueEvents } = await import("../../lib/server/regionEvents")
-  const { settleDueRounds, processDueRewards, processMonsterStrikes, sweepCityWars } = await import("../../lib/server/cityWars")
   const { refreshLeaderboards } = await import("../../lib/server/leaderboards")
+
   const now = Date.now()
+
   const results = await Promise.allSettled([
-    expireDueOrders(now),
-    expireDueContracts(now),
     settleDueProjects(now),
     settleDueEvents(now),
-    settleDueRounds(now),
-    processDueRewards(now),
-    processMonsterStrikes(now),
-    sweepCityWars(now),
     refreshLeaderboards(0),
   ])
-  return c.json({ ok: true, results: results.map((r) => (r.status === "fulfilled" ? r.value : String(r.reason))) })
+
+  return c.json({
+    ok: true,
+    results: results.map((r) =>
+      r.status === "fulfilled" ? r.value : String(r.reason)
+    ),
+  })
 })
 
 // Devvit calls the server entry as a fetch handler for /api and /internal.

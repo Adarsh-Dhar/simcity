@@ -114,6 +114,8 @@ import {
   Map as MapIcon,
   Move,
   Anchor,
+  Maximize2,
+  Minimize2,
   Package,
   RotateCw,
   Store,
@@ -387,6 +389,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [openPanel, setOpenPanel] = useState<PanelId | null>(null)
   const [exportHqOpen, setExportHqOpen] = useState<string | null>(null)
   const [showTraffic, setShowTraffic] = useState(false)
+  const [cityFullscreen, setCityFullscreen] = useState(false)
   // Visit_Mode (Req 5): set while another Player's City is shown; every mutating action is refused.
   const [visit, setVisit] = useState<{ snapshot: VisitSnapshotView; listings: RegionListingView[] } | null>(null)
   const [depotOpen, setDepotOpen] = useState(false)
@@ -438,6 +441,16 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   cityRef.current = city
   // Latest road drag (start/end tiles); the pointer-up commit reads this ref.
   const roadDragRef = useRef<{ start: RoadTile; end: RoadTile } | null>(null)
+
+  // Escape leaves My City full screen.
+  useEffect(() => {
+    if (!cityFullscreen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCityFullscreen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [cityFullscreen])
 
   // Forget paint/demolish progress whenever the tool changes.
   useEffect(() => {
@@ -1035,6 +1048,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         }
       }
     }
+    // Drag-painted road types (dirt/street/avenue/highway) commit on pointer release;
+    // there is no single-tile Confirm for them.
+    const dragRoadPlacing = placing !== null && roadTypeOfDef(placing) !== null
     return (
       <div className="mn-map-wrap">
         {placing && (
@@ -1047,7 +1063,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             <button className="mn-btn small" onClick={() => setPlacingRotation((r) => ((r + 1) % 4) as 0 | 1 | 2 | 3)} title="Rotate footprint">
               <RotateCw size={13} /> Rotate
             </button>
-            {compact && (
+            {compact && !dragRoadPlacing && (
               <button className="mn-btn small primary" disabled={!ghost} onClick={() => ghost && handleTileClick(ghost, true)}>
                 <Check size={13} /> Confirm
               </button>
@@ -1138,6 +1154,15 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             onTilePaintEnd={handleTilePaintEnd}
           />
           {!visitScene && <VisualEffectsLayer effects={visualEffects} buildings={city.buildings} />}
+          <button
+            type="button"
+            className="mn-map-fs"
+            onClick={() => setCityFullscreen((v) => !v)}
+            aria-label={cityFullscreen ? "Exit full screen" : "Full screen"}
+            title={cityFullscreen ? "Exit full screen (Esc)" : "Full screen"}
+          >
+            {cityFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+          </button>
         </div>
         {!visitScene && <TimeOfDayControl city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />}
         <div className="mn-overlay-bar">
@@ -1174,7 +1199,9 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             {placingDef?.category === "road" ? "Drag to paint roads · " : demolishing ? "Drag to demolish · " : ""}{compact ? "Drag pans · pinch zooms · tap selects" : "Left-drag pans · right-drag rotates · scroll zooms"}
           </span>
           {placing && placeTiles && placeTiles.length === 0 && <span className="mn-bad">No valid spots — it must touch a road connected to City Hall.</span>}
-          {(placing || moving) && (sceneGhost ? (sceneGhostOk ? (compact ? "Tap Confirm to place" : "Click to confirm") : "Can't place here") : compact ? "Tap the map" : "Hover the map")}
+          {dragRoadPlacing
+            ? "Drag across the map to lay the road"
+            : (placing || moving) && (sceneGhost ? (sceneGhostOk ? (compact ? "Tap Confirm to place" : "Click to confirm") : "Can't place here") : compact ? "Tap the map" : "Hover the map")}
         </div>
       </div>
     )
@@ -1792,7 +1819,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   )
 
   return (
-    <div className={`mn-shell layout-${layoutMode}`}>
+    <div className={`mn-shell layout-${layoutMode}${screen === "city" && cityFullscreen ? " city-fullscreen" : ""}`}>
       {!connection.online && (
         <div role="alert" data-testid="connection-lost-banner" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, background: "#7a1f1f", color: "#fff", padding: "8px 12px", textAlign: "center" }}>
           {connection.restoring ? "Connection restored. Reloading your city…" : "Connection lost. Actions are paused until the connection returns."}

@@ -7,7 +7,7 @@ import { commitCity, loadCity, type StoredCity } from "./cities"
 import { getRedis } from "./db"
 import { claimedRewardIds } from "./designClaims"
 import { errorResponse, logRejection, type RequestContext } from "./http"
-import { checkReplay, IdempotencyMismatchError, recordApplied } from "./idempotency"
+import { checkReplay, IdempotencyMismatchError, recordAppliedInTxn } from "./idempotency"
 import { writeLedger, type ZWriter } from "./ledger"
 import { writeAudit, type AuditWriter } from "./audit"
 
@@ -134,7 +134,7 @@ export async function runAction(input: ActionInput): Promise<PipelineResult> {
           serverTime: now,
           events: result.events ?? [],
         }
-        await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
+        await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
       },
     })
     if (committed.ok) {

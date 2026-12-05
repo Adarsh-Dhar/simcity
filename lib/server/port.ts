@@ -20,7 +20,7 @@ import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity, commitCity, type StoredCity } from "./cities"
 import { docGet, docSet, getRedis, type RedisLike, type TxLike } from "./db"
-import { checkReplay, IdempotencyMismatchError, recordApplied, type KvStore } from "./idempotency"
+import { checkReplay, IdempotencyMismatchError, recordAppliedInTxn, type KvStore } from "./idempotency"
 import { writeLedger } from "./ledger"
 import { mutateStore, type MutationInput, type StoreBody } from "./store"
 
@@ -169,7 +169,7 @@ async function mutate(input: MutationInput, step: MutationStep): Promise<PortOut
       await saveShipDoc(input.accountId, result.doc, r)
       if (result.audit) await writeAudit(txn, input.accountId, result.reason.split(":")[0], result.audit, now)
       body = { city: result.state, cityVersion: loaded.city.version + 1, serverTime: now, port: viewOf(result.doc, result.state, now), ...result.extra }
-      await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
+      await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
     },
   })
   if (committed.ok) return { ok: true, replayed: false, body: body! }

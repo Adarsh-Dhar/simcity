@@ -18,7 +18,7 @@ import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { commitCity, loadCity, type StoredCity } from "./cities"
 import { getRedis, tableRedisKey, type RedisLike, type Writer } from "./db"
-import { checkReplay, IdempotencyMismatchError, recordApplied, type KvStore } from "./idempotency"
+import { checkReplay, IdempotencyMismatchError, recordAppliedInTxn, type KvStore } from "./idempotency"
 import { insertLedgerEntries, writeLedger } from "./ledger"
 
 /**
@@ -188,7 +188,7 @@ export async function mutateStore(
         if (done.audit) await writeAudit(writer, input.accountId, done.audit.type, done.audit.details, now)
         const storedCity: StoredCity = { ...loaded.city, version: loaded.city.version + 1, state: done.state }
         body = bodyOf(storedCity, now, done.extra ? await done.extra(storedCity) : {})
-        await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
+        await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
       },
     })
     if (committed.ok) return { ok: true, replayed: false, body: body! }

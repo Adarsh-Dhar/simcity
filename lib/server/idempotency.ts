@@ -112,10 +112,36 @@ export async function recordApplied(
     if (existing.requestHash !== requestHash) throw new IdempotencyMismatchError()
     return existing.result
   }
+  return writeApplied(accountId, key, requestHash, result, store)
+}
+
+/**
+ * Write-only variant of `recordApplied` for use inside a commit transaction
+ * (TxLike). Devvit's transaction client queues every command until EXEC and
+ * resolves reads to the client itself, so `findApplied` cannot run there —
+ * callers must have already run `checkReplay` against a RedisLike store.
+ */
+export async function recordAppliedInTxn(
+  accountId: string,
+  key: string,
+  requestHash: string,
+  result: unknown,
+  store: KvStore,
+): Promise<unknown> {
+  return writeApplied(accountId, key, requestHash, result, store)
+}
+
+async function writeApplied(
+  accountId: string,
+  key: string,
+  requestHash: string,
+  result: unknown,
+  store: KvStore,
+): Promise<unknown> {
   const record: AppliedRecord = { requestHash, result, appliedAt: Date.now() }
   // SET NX semantics are not exposed; the read-then-write race is benign
   // because identical replays carry identical content.
-  await store.set(k, JSON.stringify(record), { expireInSeconds: RETENTION_SECONDS })
+  await store.set(idemKey(accountId, key), JSON.stringify(record), { expireInSeconds: RETENTION_SECONDS })
   return result
 }
 

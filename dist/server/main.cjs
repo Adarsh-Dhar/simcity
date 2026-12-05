@@ -41,7 +41,7 @@ let node_zlib = require("node:zlib");
 let node_crypto = require("node:crypto");
 let node_process = require("node:process");
 node_process = __toESM(node_process, 1);
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/plugin/redis/redisapi.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/plugin/redis/redisapi.js
 /**
 * #redisapi.ts
 *
@@ -5164,7 +5164,7 @@ var require_index_minimal = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	configure();
 }));
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/typeRegistry.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/typeRegistry.js
 var import_minimal = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_index_minimal();
 })))(), 1);
@@ -5175,7 +5175,7 @@ var import_minimal = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((ex
 * @packageDocumentation
 */
 var messageTypeRegistry = /* @__PURE__ */ new Map();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/google/protobuf/empty.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/google/protobuf/empty.js
 /**
 * #empty.ts
 *
@@ -5216,7 +5216,7 @@ var Empty = {
 	}
 };
 messageTypeRegistry.set(Empty.$type, Empty);
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/google/protobuf/wrappers.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/google/protobuf/wrappers.js
 /**
 * #wrappers.ts
 *
@@ -5649,7 +5649,7 @@ if (import_minimal.default.util.Long !== Long) {
 function isSet$45(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redis/redisapi.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redis/redisapi.js
 /**
 * #redisapi.ts
 *
@@ -9690,7 +9690,7 @@ function isObject$20(value) {
 function isSet$44(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+server@0.15.6/node_modules/@devvit/server/context.js
+// node_modules/.pnpm/@devvit+server@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/server/context.js
 var requestContextStorage;
 try {
 	requestContextStorage = new node_async_hooks.AsyncLocalStorage();
@@ -9759,10 +9759,10 @@ function getContextCache(key) {
 	if (!context.cache) return;
 	return context.cache[key];
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/user-progress.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/user-progress.js
 /** Carries accepted progress in HTTP headers and identifies its request-context callback. */
 var userProgressStateHeader = "x-devvit-user-progress";
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/Header.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/Header.js
 /**
 * Metadata header key. Every system header should start with "devvit-".
 *
@@ -9870,15 +9870,15 @@ function jwtDecode(token, options) {
 		throw new InvalidTokenError(`Invalid token specified: invalid json for part #${pos + 1} (${e.message})`);
 	}
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/NonNull.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/NonNull.js
 function assertNonNull(val, msg) {
 	if (val == null) throw Error(msg ?? "Expected nonnullish value.");
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/assert.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/assert.js
 function assert(condition, msg) {
 	if (!condition) throw Error(msg);
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/tid.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/tid.js
 /**
 * - **C**omment (T1).
 * - **A**ccount (T2).
@@ -9965,7 +9965,7 @@ function asTid(id) {
 	if (isT6(id)) return T6(id);
 	throw new Error(`Expected thing id to start with ${Object.values(T_PREFIX).join(", ")} got ${id}}`);
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/server/base-context.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/server/base-context.js
 function BaseContextFromMetadata(meta, postId, commentId) {
 	const subredditId = meta[Header.Subreddit]?.values[0];
 	assertNonNull(subredditId, "subreddit is missing from Context");
@@ -10005,7 +10005,7 @@ function decodeSignedRequestContext(token) {
 		throw Error("token decode failure", { cause: err });
 	}
 }
-// node_modules/.pnpm/@devvit+server@0.15.6/node_modules/@devvit/server/server-context.js
+// node_modules/.pnpm/@devvit+server@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/server/server-context.js
 var nonDevvitMetadataHeaders = /* @__PURE__ */ new Set([Header.Traceparent, Header.Tracestate]);
 /** Constructs a new Context. */
 var Context$1 = (headers) => {
@@ -10033,7 +10033,7 @@ function metaFromIncomingMessage(headers) {
 	for (const [key, val] of Object.entries(headers)) if (key.startsWith("devvit-") || nonDevvitMetadataHeaders.has(key)) meta[key] = { values: typeof val === "object" ? val : val == null ? [] : [val] };
 	return meta;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/ui/effects/web_view/v1alpha/user_progress.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/ui/effects/web_view/v1alpha/user_progress.js
 /**
 * #user_progress.ts
 *
@@ -10050,7 +10050,7 @@ var WebViewUserProgressEffect_State;
 	WebViewUserProgressEffect_State[WebViewUserProgressEffect_State["COMPLETED"] = 2] = "COMPLETED";
 	WebViewUserProgressEffect_State[WebViewUserProgressEffect_State["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(WebViewUserProgressEffect_State || (WebViewUserProgressEffect_State = {}));
-// node_modules/.pnpm/@devvit+server@0.15.6/node_modules/@devvit/server/user-progress.js
+// node_modules/.pnpm/@devvit+server@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/server/user-progress.js
 /** Carries server SDK progress in response headers without changing the response body. */
 function createUserProgressNotifier(res) {
 	let state;
@@ -10073,7 +10073,7 @@ function createUserProgressNotifier(res) {
 		if (state !== WebViewUserProgressEffect_State.COMPLETED) state = nextState;
 	};
 }
-// node_modules/.pnpm/@devvit+server@0.15.6/node_modules/@devvit/server/create-server.js
+// node_modules/.pnpm/@devvit+server@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/server/create-server.js
 /**
 * Creates a new Devvit server. This implements the same API as Node.js's `createServer` function,
 * but we do not guarantee that this actually creates an HTTP server of any kind - it may be any
@@ -10093,7 +10093,7 @@ function _createServer(options, requestListener) {
 		});
 	});
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/server/get-server-port.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/server/get-server-port.js
 /**
 * Gets the port the internal server should run on. Call this when starting the server to get the
 * port to use.
@@ -10105,7 +10105,7 @@ function getServerPort() {
 	if (isNaN(envPort)) return 3e3;
 	return envPort;
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/server/get-devvit-config.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/server/get-devvit-config.js
 /**
 * Gets the Config object that the runtime drops on globalThis. For internal use
 * only.
@@ -10114,7 +10114,7 @@ function getDevvitConfig() {
 	if (!globalThis.devvit?.config) throw new Error("Devvit config is not available. Make sure to call getDevvitConfig() after the Devvit runtime has been initialized.");
 	return globalThis.devvit.config;
 }
-// node_modules/.pnpm/@devvit+redis@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/redis/RedisClient.js
+// node_modules/.pnpm/@devvit+redis@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/redis/RedisClient.js
 var __classPrivateFieldSet$14 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -10926,7 +10926,7 @@ function isRedisNilError(e) {
 function assertTxMetadataIsCurrent(metadata) {
 	if (context.metadata !== metadata) throw new Error(`TxClient: Current metadata does not match what was used to start the transaction. Don't pass clients around between calls!`);
 }
-// node_modules/.pnpm/@devvit+redis@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/redis/redisCompression.js
+// node_modules/.pnpm/@devvit+redis@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/redis/redisCompression.js
 var __classPrivateFieldSet$13 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -11108,11 +11108,11 @@ var RedisCompressionProxy = class RedisCompressionProxy {
 	}
 };
 _RedisCompressionProxy_client = /* @__PURE__ */ new WeakMap();
-// node_modules/.pnpm/@devvit+redis@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/redis/index.js
+// node_modules/.pnpm/@devvit+redis@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/redis/index.js
 var redisClientImpl = new RedisClient(RedisKeyScope$1.INSTALLATION);
 var redis = redisClientImpl;
 new RedisCompressionProxy(redisClientImpl);
-// node_modules/.pnpm/@devvit+cache@0.15.6/node_modules/@devvit/cache/PromiseCache.js
+// node_modules/.pnpm/@devvit+cache@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/cache/PromiseCache.js
 var __classPrivateFieldSet$12 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -11310,7 +11310,7 @@ _PromiseCache_redis = /* @__PURE__ */ new WeakMap(), _PromiseCache_localCache = 
 		return entry;
 	}
 };
-// node_modules/.pnpm/@devvit+cache@0.15.6/node_modules/@devvit/cache/cache.js
+// node_modules/.pnpm/@devvit+cache@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/cache/cache.js
 /**
 * @internal
 */
@@ -11319,7 +11319,7 @@ function makeCache(redis, localCache, clock, randomizer) {
 	return pc.cache.bind(pc);
 }
 makeCache(redis, {}, SystemClock, MathRandomizer);
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/externalendpoints/v1alpha/externalendpoints.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/externalendpoints/v1alpha/externalendpoints.js
 /**
 * #externalendpoints.ts
 *
@@ -11565,7 +11565,7 @@ var ExternalEndpointsDefinition = {
 function isSet$43(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+external-endpoints@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/external-endpoints/server/external-endpoints-client.js
+// node_modules/.pnpm/@devvit+external-endpoints@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/external-endpoints/server/external-endpoints-client.js
 /**
 * External endpoints plugin which allows apps to be invoked by outside callers.
 */
@@ -11595,7 +11595,7 @@ var ExternalEndpointsClient = class {
 	}
 };
 new ExternalEndpointsClient();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/media/media.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/media/media.js
 /**
 * #media.ts
 *
@@ -11731,7 +11731,7 @@ var MediaServiceDefinition = {
 function isSet$42(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+media@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/media/MediaClient.js
+// node_modules/.pnpm/@devvit+media@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/media/MediaClient.js
 var __classPrivateFieldGet$20 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -11759,7 +11759,7 @@ _MediaClient_instances = /* @__PURE__ */ new WeakSet(), _MediaClient_metadata_ge
 	return getDevvitConfig().use(MediaServiceDefinition);
 };
 new MediaClient();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/google/protobuf/timestamp.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/google/protobuf/timestamp.js
 /**
 * #timestamp.ts
 *
@@ -11834,7 +11834,7 @@ if (import_minimal.default.util.Long !== Long) {
 function isSet$41(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/notifications/gamesdrawerbadge_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/notifications/gamesdrawerbadge_msg.js
 /**
 * #gamesdrawerbadge_msg.ts
 *
@@ -12320,7 +12320,7 @@ function isObject$19(value) {
 function isSet$40(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/notifications/optin_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/notifications/optin_msg.js
 /**
 * #optin_msg.ts
 *
@@ -12654,7 +12654,7 @@ if (import_minimal.default.util.Long !== Long) {
 function isSet$39(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/google/protobuf/struct.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/google/protobuf/struct.js
 /**
 * #struct.ts
 *
@@ -12989,7 +12989,7 @@ function isObject$18(value) {
 function isSet$38(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/notifications/pushnotif_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/notifications/pushnotif_msg.js
 /**
 * #pushnotif_msg.ts
 *
@@ -13283,7 +13283,7 @@ function isObject$17(value) {
 function isSet$37(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/notifications/notifications_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/notifications/notifications_svc.js
 /**
 * #notifications_svc.ts
 *
@@ -13371,7 +13371,7 @@ var NotificationsDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+notifications@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/notifications/NotificationsClient.js
+// node_modules/.pnpm/@devvit+notifications@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/notifications/NotificationsClient.js
 var __classPrivateFieldGet$19 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -13503,7 +13503,7 @@ _NotificationsClient_instances = /* @__PURE__ */ new WeakSet(), _NotificationsCl
 	return getDevvitConfig().use(NotificationsDefinition);
 };
 new NotificationsClient();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/payments/v1alpha/order.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/payments/v1alpha/order.js
 /**
 * #order.ts
 *
@@ -13521,7 +13521,7 @@ var OrderStatus$1;
 	OrderStatus[OrderStatus["ORDER_STATUS_REVERTED"] = 6] = "ORDER_STATUS_REVERTED";
 	OrderStatus[OrderStatus["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(OrderStatus$1 || (OrderStatus$1 = {}));
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/payments/v1alpha/common.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/payments/v1alpha/common.js
 /**
 * #common.ts
 *
@@ -13556,7 +13556,7 @@ function environmentToJSON(object) {
 		default: return -1;
 	}
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/payments/v1alpha/product.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/payments/v1alpha/product.js
 /**
 * #product.ts
 *
@@ -13966,7 +13966,7 @@ function isObject$16(value) {
 function isSet$36(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/payments/v1alpha/order.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/payments/v1alpha/order.js
 /**
 * #order.ts
 *
@@ -14217,7 +14217,7 @@ function isObject$15(value) {
 function isSet$35(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/payments/v1alpha/payments.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/payments/v1alpha/payments.js
 /**
 * #payments.ts
 *
@@ -14855,7 +14855,7 @@ function isObject$14(value) {
 function isSet$34(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+payments@0.15.6/node_modules/@devvit/payments/server/PaymentsClient.js
+// node_modules/.pnpm/@devvit+payments@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/payments/server/PaymentsClient.js
 var __classPrivateFieldGet$18 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -14909,7 +14909,7 @@ _PaymentsClient_instances = /* @__PURE__ */ new WeakSet(), _PaymentsClient_plugi
 	return getDevvitConfig().use(PaymentsServiceDefinition);
 };
 new PaymentsClient();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/events/v1alpha/realtime.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/events/v1alpha/realtime.js
 /**
 * #realtime.ts
 *
@@ -15045,7 +15045,7 @@ function isObject$13(value) {
 function isSet$33(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+realtime@0.15.6_@devvit+client@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/realtime/server/RealtimeClient.js
+// node_modules/.pnpm/@devvit+realtime@0.15.6_@devvit+client@0.15.6_twirp-ts@2.5.0__@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/realtime/server/RealtimeClient.js
 var __classPrivateFieldGet$17 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -15080,7 +15080,7 @@ _RealtimeClient_instances = /* @__PURE__ */ new WeakSet(), _RealtimeClient_plugi
 	return getDevvitConfig().use(RealtimeDefinition);
 };
 new RealtimeClient();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/reddit/devvit/app_permission/v1/app_permission.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/reddit/devvit/app_permission/v1/app_permission.js
 /**
 * #app_permission.ts
 *
@@ -15111,7 +15111,7 @@ var Scope$1;
 	Scope[Scope["SUBSCRIBE_TO_SUBREDDIT"] = 3] = "SUBSCRIBE_TO_SUBREDDIT";
 	Scope[Scope["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(Scope$1 || (Scope$1 = {}));
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/common.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/common.js
 var RunAs$2 = {
 	APP: 0,
 	USER: 1,
@@ -15121,7 +15121,7 @@ function assertUserScope(scope) {
 	const scopeName = Scope$1[scope];
 	if (!getDevvitConfig().getPermissions().some((permission) => permission.asUserScopes.includes(scope))) throw Error(`To call this API with 'runAs: "USER"', set 'permissions.reddit.asUser: [ "${scopeName}" ]' in your devvit.json file.`);
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/google/protobuf/any.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/google/protobuf/any.js
 /**
 * #any.ts
 *
@@ -15207,7 +15207,7 @@ function base64FromBytes(arr) {
 function isSet$32(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/reddit/devvit/app_permission/v1/app_permission.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/reddit/devvit/app_permission/v1/app_permission.js
 /**
 * #app_permission.ts
 *
@@ -15850,7 +15850,7 @@ function fromJsonTimestamp$2(o) {
 function isSet$31(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/reddit/common.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/reddit/common.js
 /**
 * #common.ts
 *
@@ -16775,7 +16775,7 @@ messageTypeRegistry.set(BanInfo.$type, BanInfo);
 function isSet$30(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/reddit/subreddit.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/reddit/subreddit.js
 /**
 * #subreddit.ts
 *
@@ -17885,7 +17885,7 @@ messageTypeRegistry.set(Subreddit_PostRequirements.$type, Subreddit_PostRequirem
 function isSet$29(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/reddit/user.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/reddit/user.js
 /**
 * #user.ts
 *
@@ -19047,7 +19047,7 @@ messageTypeRegistry.set(UserFeatures_Experiment.$type, UserFeatures_Experiment);
 function isSet$28(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/common/common_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/common/common_msg.js
 /**
 * #common_msg.ts
 *
@@ -22076,7 +22076,7 @@ if (import_minimal.default.util.Long !== Long) {
 function isSet$27(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/flair/flair_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/flair/flair_msg.js
 /**
 * #flair_msg.ts
 *
@@ -23887,7 +23887,7 @@ if (import_minimal.default.util.Long !== Long) {
 function isSet$26(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/flair/flair_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/flair/flair_svc.js
 /**
 * #flair_svc.ts
 *
@@ -25069,7 +25069,7 @@ var FlairDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/graphql/graphql_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/graphql/graphql_msg.js
 /**
 * #graphql_msg.ts
 *
@@ -25328,7 +25328,7 @@ function isObject$12(value) {
 function isSet$25(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/graphql/graphql_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/graphql/graphql_svc.js
 /**
 * #graphql_svc.ts
 *
@@ -25364,7 +25364,7 @@ var GraphQLDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/platform/v1/request_context.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/platform/v1/request_context.js
 /**
 * #request_context.ts
 *
@@ -26044,7 +26044,7 @@ messageTypeRegistry.set(UserContext.$type, UserContext);
 function isSet$24(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/reddit/devvit/common/v1/error_message.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/reddit/devvit/common/v1/error_message.js
 /**
 * #error_message.ts
 *
@@ -26098,7 +26098,7 @@ messageTypeRegistry.set(ErrorMessage.$type, ErrorMessage);
 function isSet$23(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/reddit/devvit/ads/v1/ads.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/reddit/devvit/ads/v1/ads.js
 /**
 * #ads.ts
 *
@@ -26180,7 +26180,7 @@ messageTypeRegistry.set(AdsConfig.$type, AdsConfig);
 function isSet$22(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/reddit/devvit/common/v1/app.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/reddit/devvit/common/v1/app.js
 /**
 * #app.ts
 *
@@ -26731,7 +26731,7 @@ function isObject$11(value) {
 function isSet$21(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/reddit/devvit/common/v1/installation.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/reddit/devvit/common/v1/installation.js
 /**
 * #installation.ts
 *
@@ -26858,7 +26858,7 @@ messageTypeRegistry.set(Installation.$type, Installation);
 function isSet$20(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/reddit/devvit/useractions/v1/useractions.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/reddit/devvit/useractions/v1/useractions.js
 /**
 * #useractions.ts
 *
@@ -26925,7 +26925,7 @@ messageTypeRegistry.set(UserGeneratedContent.$type, UserGeneratedContent);
 function isSet$19(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/reddit/devvit/post/v1/post.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/reddit/devvit/post/v1/post.js
 /**
 * #post.ts
 *
@@ -28437,7 +28437,7 @@ function isObject$10(value) {
 function isSet$18(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/reddit/comment.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/reddit/comment.js
 /**
 * #comment.ts
 *
@@ -29206,7 +29206,7 @@ messageTypeRegistry.set(Comment$1.$type, Comment$1);
 function isSet$17(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/reddit/devvit/common/v1/feature.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/reddit/devvit/common/v1/feature.js
 /**
 * #feature.ts
 *
@@ -29340,7 +29340,7 @@ function isObject$9(value) {
 function isSet$16(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/ui/effects/web_view/v1alpha/immersive_mode.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/ui/effects/web_view/v1alpha/immersive_mode.js
 /**
 * #immersive_mode.ts
 *
@@ -29452,7 +29452,7 @@ messageTypeRegistry.set(WebViewImmersiveModeEffect.$type, WebViewImmersiveModeEf
 function isSet$15(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/ui/effects/web_view/v1alpha/context.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/ui/effects/web_view/v1alpha/context.js
 /**
 * #context.ts
 *
@@ -30516,7 +30516,7 @@ function isObject$8(value) {
 function isSet$14(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/linksandcomments/linksandcomments_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/linksandcomments/linksandcomments_msg.js
 /**
 * #linksandcomments_msg.ts
 *
@@ -32568,7 +32568,7 @@ if (import_minimal.default.util.Long !== Long) {
 function isSet$13(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/linksandcomments/linksandcomments_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/linksandcomments/linksandcomments_svc.js
 /**
 * #linksandcomments_svc.ts
 *
@@ -33898,7 +33898,7 @@ var LinksAndCommentsDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/listings/listings_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/listings/listings_msg.js
 /**
 * #listings_msg.ts
 *
@@ -34848,7 +34848,7 @@ messageTypeRegistry.set(ListingResponse.$type, ListingResponse);
 function isSet$12(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/listings/listings_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/listings/listings_svc.js
 /**
 * #listings_svc.ts
 *
@@ -36041,7 +36041,7 @@ var ListingsDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/moderation/moderation_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/moderation/moderation_msg.js
 /**
 * #moderation_msg.ts
 *
@@ -37071,7 +37071,7 @@ messageTypeRegistry.set(AboutLogResponse_AboutLogListing_WrappedLogObject.$type,
 function isSet$11(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/moderation/moderation_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/moderation/moderation_svc.js
 /**
 * #moderation_svc.ts
 *
@@ -38725,7 +38725,7 @@ var ModerationDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/modnote/modnote_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/modnote/modnote_msg.js
 /**
 * #modnote_msg.ts
 *
@@ -39543,7 +39543,7 @@ messageTypeRegistry.set(PostModNotesResponse.$type, PostModNotesResponse);
 function isSet$10(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/modnote/modnote_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/modnote/modnote_svc.js
 /**
 * #modnote_svc.ts
 *
@@ -40030,7 +40030,7 @@ var ModNoteDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/newmodmail/newmodmail_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/newmodmail/newmodmail_msg.js
 /**
 * #newmodmail_msg.ts
 *
@@ -44815,7 +44815,7 @@ function isObject$7(value) {
 function isSet$9(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/newmodmail/newmodmail_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/newmodmail/newmodmail_svc.js
 /**
 * #newmodmail_svc.ts
 *
@@ -46187,7 +46187,7 @@ var NewModmailDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/privatemessages/privatemessages_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/privatemessages/privatemessages_msg.js
 /**
 * #privatemessages_msg.ts
 *
@@ -46471,7 +46471,7 @@ messageTypeRegistry.set(MessageWhereRequest.$type, MessageWhereRequest);
 function isSet$8(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/privatemessages/privatemessages_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/privatemessages/privatemessages_svc.js
 /**
 * #privatemessages_svc.ts
 *
@@ -47002,7 +47002,7 @@ var PrivateMessagesDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/subreddits/subreddits_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/subreddits/subreddits_msg.js
 /**
 * #subreddits_msg.ts
 *
@@ -56782,7 +56782,7 @@ function isObject$6(value) {
 function isSet$7(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/subreddits/subreddits_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/subreddits/subreddits_svc.js
 /**
 * #subreddits_svc.ts
 *
@@ -59757,7 +59757,7 @@ var SubredditsDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/users/users_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/users/users_msg.js
 /**
 * #users_msg.ts
 *
@@ -61440,7 +61440,7 @@ function isObject$5(value) {
 function isSet$6(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/users/users_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/users/users_svc.js
 /**
 * #users_svc.ts
 *
@@ -62247,7 +62247,7 @@ var UsersDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/widgets/widgets_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/widgets/widgets_msg.js
 /**
 * #widgets_msg.ts
 *
@@ -66256,7 +66256,7 @@ function isObject$4(value) {
 function isSet$5(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/widgets/widgets_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/widgets/widgets_svc.js
 /**
 * #widgets_svc.ts
 *
@@ -67732,7 +67732,7 @@ var WidgetsDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/wiki/wiki_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/wiki/wiki_msg.js
 /**
 * #wiki_msg.ts
 *
@@ -69312,7 +69312,7 @@ if (import_minimal.default.util.Long !== Long) {
 function isSet$4(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/redditapi/wiki/wiki_svc.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/redditapi/wiki/wiki_svc.js
 /**
 * #wiki_svc.ts
 *
@@ -69619,7 +69619,7 @@ var WikiDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/useractions/useractions.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/useractions/useractions.js
 /**
 * #useractions.ts
 *
@@ -69668,7 +69668,7 @@ var UserActionsDefinition = {
 		}
 	}
 };
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/plugin.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/plugin.js
 /**
 * @internal
 */
@@ -69695,7 +69695,7 @@ function getUserActionsPlugin() {
 	if (!getDevvitConfig().uses(UserActionsDefinition)) throw new Error(`UserActions plugin is not enabled. To use 'runAs: "USER"', set 'permissions.reddit.asUser: [ "PERMISSION_SCOPE_NAME" ]' in your devvit.json file.`);
 	return getDevvitConfig().use(UserActionsDefinition);
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/helpers/filterThing.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/helpers/filterThing.js
 /** @internal */
 async function filterThing(id, options, metadata) {
 	const { reason, keep } = options ?? {};
@@ -69705,7 +69705,7 @@ async function filterThing(id, options, metadata) {
 		keep
 	}, metadata);
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/helpers/makeGettersEnumerable.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/helpers/makeGettersEnumerable.js
 function makeGettersEnumerable(obj) {
 	let proto = Object.getPrototypeOf(obj);
 	while (proto !== null && proto !== Object.prototype) {
@@ -69716,7 +69716,7 @@ function makeGettersEnumerable(obj) {
 		proto = Object.getPrototypeOf(proto);
 	}
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/richtext/types.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/richtext/types.js
 var FormattingFlag;
 (function(FormattingFlag) {
 	FormattingFlag[FormattingFlag["bold"] = 1] = "bold";
@@ -69736,7 +69736,7 @@ var LIST_ELEMENT = "list";
 var TABLE_ELEMENT = "table";
 var EMBED_ELEMENT = "embed";
 var VIDEO_ELEMENT = "video";
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/richtext/elements.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/richtext/elements.js
 /**
 *
 * @param opts {@link ImageOptions}
@@ -69963,7 +69963,7 @@ function tableCellTextContext() {
 	Object.assign(context, mixinTextContext(context, content), mixinLinkContext(context, content), mixinSpoilerContext(context, content), mixinImageContext(context, content));
 	return [context, content];
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/richtext/mixins.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/richtext/mixins.js
 function mixinBlockQuoteContext(ctx, c) {
 	return { blockQuote(opts, cb) {
 		c.push(makeBlockQuote(opts, cb));
@@ -70113,7 +70113,7 @@ function mixinVideoContext(ctx, c) {
 		return ctx;
 	} };
 }
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/richtext/RichTextBuilder.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/richtext/RichTextBuilder.js
 var __classPrivateFieldSet$11 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -70186,7 +70186,7 @@ var RichTextBuilder = class {
 	}
 };
 _RichTextBuilder_content = /* @__PURE__ */ new WeakMap();
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/helpers/richtextToString.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/helpers/richtextToString.js
 function richtextToString(richtext) {
 	let richtextString;
 	if (richtext instanceof RichTextBuilder) richtextString = richtext.build();
@@ -70194,7 +70194,7 @@ function richtextToString(richtext) {
 	else richtextString = richtext;
 	return richtextString;
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/Flair.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/Flair.js
 var __classPrivateFieldSet$10 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -70489,7 +70489,7 @@ function asAllowableContent(allowableContent) {
 	if (allowableContent === "all" || allowableContent === "text" || allowableContent === "emoji") return allowableContent;
 	throw new Error(`Invalid allowable content: ${allowableContent}`);
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/Listing.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/Listing.js
 var __classPrivateFieldSet$9 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -70578,7 +70578,7 @@ _Listing_next = async function _Listing_next() {
 	__classPrivateFieldSet$9(this, _Listing_started, true, "f");
 	return children;
 };
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/ModNote.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/ModNote.js
 var __classPrivateFieldGet$13 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -70669,7 +70669,7 @@ _a$8 = ModNote, _ModNote_fromProto = function _ModNote_fromProto(protoModNote) {
 }, _ModNote_metadata_get = function _ModNote_metadata_get() {
 	return context.metadata;
 };
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/graphql/GraphQL.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/graphql/GraphQL.js
 var __classPrivateFieldGet$12 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -70690,7 +70690,7 @@ var GraphQL = class {
 _a$7 = GraphQL, _GraphQL_metadata_get = function _GraphQL_metadata_get() {
 	return context.metadata;
 };
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/helpers/permissions.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/helpers/permissions.js
 var MODERATOR_PERMISSIONS = [
 	"all",
 	"wiki",
@@ -70713,7 +70713,7 @@ function formatModeratorPermissions(permissions) {
 function validModPermissions(permissions) {
 	return permissions.filter((permission) => MODERATOR_PERMISSIONS.includes(permission));
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/plugin/redditapi/common/common_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/plugin/redditapi/common/common_msg.js
 /**
 * #common_msg.ts
 *
@@ -70766,7 +70766,7 @@ var ApiClientConfig_BodyType;
 	ApiClientConfig_BodyType[ApiClientConfig_BodyType["FORM_SNAKE"] = 4] = "FORM_SNAKE";
 	ApiClientConfig_BodyType[ApiClientConfig_BodyType["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(ApiClientConfig_BodyType || (ApiClientConfig_BodyType = {}));
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/plugin/redditapi/linksandcomments/linksandcomments_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/plugin/redditapi/linksandcomments/linksandcomments_msg.js
 /**
 * #linksandcomments_msg.ts
 *
@@ -70781,7 +70781,7 @@ var SetCustomPostPreviewRequest_BodyType;
 	SetCustomPostPreviewRequest_BodyType[SetCustomPostPreviewRequest_BodyType["BLOCKS"] = 1] = "BLOCKS";
 	SetCustomPostPreviewRequest_BodyType[SetCustomPostPreviewRequest_BodyType["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(SetCustomPostPreviewRequest_BodyType || (SetCustomPostPreviewRequest_BodyType = {}));
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/ui/effects/web_view/v1alpha/context.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/ui/effects/web_view/v1alpha/context.js
 /**
 * #context.ts
 *
@@ -70816,7 +70816,7 @@ var ShareParam_Presentation;
 	ShareParam_Presentation[ShareParam_Presentation["EXPANDED"] = 1] = "EXPANDED";
 	ShareParam_Presentation[ShareParam_Presentation["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(ShareParam_Presentation || (ShareParam_Presentation = {}));
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/reddit/devvit/post/v1/post.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/reddit/devvit/post/v1/post.js
 /**
 * #post.ts
 *
@@ -70860,7 +70860,7 @@ var ImageDataMimeType;
 	ImageDataMimeType[ImageDataMimeType["QUICKTIME"] = 5] = "QUICKTIME";
 	ImageDataMimeType[ImageDataMimeType["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(ImageDataMimeType || (ImageDataMimeType = {}));
-// node_modules/.pnpm/@devvit+shared-types@0.15.6/node_modules/@devvit/shared-types/helpers/protoErrorDecoder.js
+// node_modules/.pnpm/@devvit+shared-types@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/shared-types/helpers/protoErrorDecoder.js
 /**
 * Decodes error messages from protobuf Any types wrapping StringValue.
 */
@@ -70872,7 +70872,7 @@ function decodeProtoErrors(errors) {
 		return JSON.stringify(err);
 	});
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/helpers/textFallbackToRichtext.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/helpers/textFallbackToRichtext.js
 /** @internal */
 var getCustomPostRichTextFallback = (textFallbackOptions) => "text" in textFallbackOptions ? textFallbackOptions.text : richTextToTextFallbackString(textFallbackOptions.richtext);
 var richTextToTextFallbackString = (textFallback) => {
@@ -70880,7 +70880,7 @@ var richTextToTextFallbackString = (textFallback) => {
 	else if (typeof textFallback === "object") return JSON.stringify(textFallback);
 	return textFallback;
 };
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/Post.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/Post.js
 var __classPrivateFieldSet$8 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -72351,7 +72351,7 @@ function postFromSubmitResponse(rsp) {
 	}
 	return Post.getById(`t3_${rsp.json.data.id}`);
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/User.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/User.js
 var __classPrivateFieldSet$7 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -73003,7 +73003,7 @@ async function getUsernameById(id) {
 	if (context.username && context.userId === id) return context.username;
 	return (await getRedditApiPlugins().Users.UserDataByAccountIds({ ids: id }, context.metadata))?.users?.[id]?.name;
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/Comment.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/Comment.js
 var __classPrivateFieldSet$6 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -73746,7 +73746,7 @@ _a$5 = Comment, _Comment_id = /* @__PURE__ */ new WeakMap(), _Comment_authorId =
 }, _Comment_metadata_get = function _Comment_metadata_get() {
 	return context.metadata;
 };
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/ModAction.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/ModAction.js
 function getModerationLog(options) {
 	const client = getRedditApiPlugins().Moderation;
 	return new Listing({
@@ -73804,7 +73804,7 @@ function aboutLogResponseToModActions(response) {
 		before: response.data.before
 	};
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/ModMail.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/ModMail.js
 var __classPrivateFieldGet$8 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -74468,7 +74468,7 @@ async function createModmailConversation(params) {
 		conversationType: params.conversationType
 	})).conversationId ?? "";
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/PrivateMessage.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/PrivateMessage.js
 var __classPrivateFieldGet$7 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -74583,7 +74583,7 @@ var PrivateMessage = class {
 _a$4 = PrivateMessage, _PrivateMessage_id = /* @__PURE__ */ new WeakMap(), _PrivateMessage_from = /* @__PURE__ */ new WeakMap(), _PrivateMessage_body = /* @__PURE__ */ new WeakMap(), _PrivateMessage_bodyHtml = /* @__PURE__ */ new WeakMap(), _PrivateMessage_created = /* @__PURE__ */ new WeakMap(), _PrivateMessage_metadata_get = function _PrivateMessage_metadata_get() {
 	return context.metadata;
 };
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/Rule.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/Rule.js
 var __classPrivateFieldSet$4 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -74746,7 +74746,7 @@ var Rule = class Rule {
 	}
 };
 _Rule_shortName = /* @__PURE__ */ new WeakMap(), _Rule_description = /* @__PURE__ */ new WeakMap(), _Rule_kind = /* @__PURE__ */ new WeakMap(), _Rule_violationReason = /* @__PURE__ */ new WeakMap(), _Rule_priority = /* @__PURE__ */ new WeakMap(), _Rule_createdUtc = /* @__PURE__ */ new WeakMap(), _Rule_descriptionHtml = /* @__PURE__ */ new WeakMap(), _Rule_subredditName = /* @__PURE__ */ new WeakMap();
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/ShareUrl.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/ShareUrl.js
 /** @internal */
 async function createShareUrl(url) {
 	let parsedUrl;
@@ -74781,7 +74781,7 @@ async function createShareUrl(url) {
 	if (!response?.data?.createShareUrl?.ok || !shareUrl) throw new Error("Unable to create a share URL. Please try again later.");
 	return shareUrl;
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/Subreddit.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/Subreddit.js
 var __classPrivateFieldSet$3 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -75741,7 +75741,7 @@ async function getSubredditNameById(id) {
 function normalizeSubredditName(name) {
 	return name.startsWith("r/") ? name.slice(2) : name;
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/Vault.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/Vault.js
 async function getVaultByAddress(address) {
 	return getVaultByParams("GetVaultContactByAddress", "3e2f7966a5c120e64fd2795d06a46595c52d988185be98d3ed71c3f81ae80d2e", {
 		provider: "ethereum",
@@ -75764,7 +75764,7 @@ async function getVaultByParams(operationName, queryHash, params) {
 		isActive: contact?.isActive
 	};
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/Widget.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/Widget.js
 var __classPrivateFieldSet$2 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -76451,7 +76451,7 @@ var SubredditRulesWidget = class extends Widget {
 	}
 };
 _SubredditRulesWidget_rules = /* @__PURE__ */ new WeakMap();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/plugin/redditapi/wiki/wiki_msg.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/plugin/redditapi/wiki/wiki_msg.js
 /**
 * #wiki_msg.ts
 *
@@ -76469,7 +76469,7 @@ var WikiVersion;
 	WikiVersion[WikiVersion["WIKI_VERSION_V2"] = 2] = "WIKI_VERSION_V2";
 	WikiVersion[WikiVersion["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(WikiVersion || (WikiVersion = {}));
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/models/WikiPage.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/models/WikiPage.js
 var __classPrivateFieldSet$1 = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -76895,7 +76895,7 @@ function ensureWikiRevisionCursor(token) {
 	if (!token) return void 0;
 	return token.startsWith(WikiPageRevisionPrefix) ? token : `${WikiPageRevisionPrefix}${token}`;
 }
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/RedditClient.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/RedditClient.js
 var __classPrivateFieldSet = function(receiver, state, value, kind, f) {
 	if (kind === "m") throw new TypeError("Private method is not writable");
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -78579,9 +78579,9 @@ var RedditClient = class {
 _RedditClient_modMailService = /* @__PURE__ */ new WeakMap(), _RedditClient_instances = /* @__PURE__ */ new WeakSet(), _RedditClient_metadata_get = function _RedditClient_metadata_get() {
 	return context.metadata;
 };
-// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/reddit/index.js
+// node_modules/.pnpm/@devvit+reddit@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/reddit/index.js
 var reddit = new RedditClient();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/plugin/scheduler/scheduler.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/plugin/scheduler/scheduler.js
 /**
 * #scheduler.ts
 *
@@ -78610,7 +78610,7 @@ var StorableAction_State$1;
 	StorableAction_State[StorableAction_State["DELIVERED"] = 3] = "DELIVERED";
 	StorableAction_State[StorableAction_State["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(StorableAction_State$1 || (StorableAction_State$1 = {}));
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/actor/scheduler/action.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/actor/scheduler/action.js
 /**
 * #action.ts
 *
@@ -78680,7 +78680,7 @@ function isObject$3(value) {
 function isSet$3(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/runtime/runtime_common.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/runtime/runtime_common.js
 /**
 * #runtime_common.ts
 *
@@ -78731,7 +78731,7 @@ var Strings = {
 	}
 };
 messageTypeRegistry.set(Strings.$type, Strings);
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/scheduler/scheduler.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/scheduler/scheduler.js
 /**
 * #scheduler.ts
 *
@@ -79357,7 +79357,7 @@ function isObject$2(value) {
 function isSet$2(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+scheduler@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/scheduler/SchedulerClient.js
+// node_modules/.pnpm/@devvit+scheduler@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/scheduler/SchedulerClient.js
 var __classPrivateFieldGet$1 = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -79440,7 +79440,7 @@ _SchedulerClient_instances = /* @__PURE__ */ new WeakSet(), _SchedulerClient_met
 	return getDevvitConfig().use(SchedulerDefinition);
 };
 new SchedulerClient();
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/json/devvit/ui/form_builder/v1alpha/type.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/json/devvit/ui/form_builder/v1alpha/type.js
 /**
 * #type.ts
 *
@@ -79467,7 +79467,7 @@ var FormFieldType$1;
 	FormFieldType[FormFieldType["IMAGE"] = 7] = "IMAGE";
 	FormFieldType[FormFieldType["UNRECOGNIZED"] = -1] = "UNRECOGNIZED";
 })(FormFieldType$1 || (FormFieldType$1 = {}));
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/ui/form_builder/v1alpha/type.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/ui/form_builder/v1alpha/type.js
 /**
 * #type.ts
 *
@@ -79529,7 +79529,7 @@ function formFieldTypeToJSON(object) {
 		default: return -1;
 	}
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/ui/form_builder/v1alpha/value.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/ui/form_builder/v1alpha/value.js
 /**
 * #value.ts
 *
@@ -79785,7 +79785,7 @@ messageTypeRegistry.set(FormFieldValue_GroupValue.$type, FormFieldValue_GroupVal
 function isSet$1(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+protos@0.15.6/node_modules/@devvit/protos/types/devvit/plugin/settings/v1alpha/settings.js
+// node_modules/.pnpm/@devvit+protos@0.15.6_twirp-ts@2.5.0/node_modules/@devvit/protos/types/devvit/plugin/settings/v1alpha/settings.js
 /**
 * #settings.ts
 *
@@ -80071,7 +80071,7 @@ function isObject$1(value) {
 function isSet(value) {
 	return value !== null && value !== void 0;
 }
-// node_modules/.pnpm/@devvit+settings@0.15.6_@devvit+server@0.15.6/node_modules/@devvit/settings/SettingsClient.js
+// node_modules/.pnpm/@devvit+settings@0.15.6_@devvit+server@0.15.6_twirp-ts@2.5.0__twirp-ts@2.5.0/node_modules/@devvit/settings/SettingsClient.js
 var __classPrivateFieldGet = function(receiver, state, kind, f) {
 	if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
 	if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -102206,19 +102206,21 @@ var injected;
 function devvitSetOptions(seconds) {
 	return seconds !== void 0 ? { expiration: new Date(Date.now() + seconds * 1e3) } : void 0;
 }
+var TXN_READ_ERROR = "reads are not supported inside a Devvit transaction (commands resolve to the client until exec); read via RedisLike before multi()";
 function adaptTx(txn) {
+	const noRead = () => Promise.reject(/* @__PURE__ */ new Error(TXN_READ_ERROR));
 	return {
 		multi: () => txn.multi(),
 		exec: () => txn.exec(),
 		discard: () => txn.discard(),
-		get: (k) => txn.get(k),
+		get: noRead,
 		set: (k, v, o) => txn.set(k, v, devvitSetOptions(o?.expireInSeconds)),
 		del: (...k) => txn.del(...k),
 		expire: (k, s) => txn.expire(k, s),
-		incrBy: (k, v) => txn.incrBy(k, v),
-		hGet: (k, f) => txn.hGet(k, f),
+		incrBy: noRead,
+		hGet: noRead,
 		hSet: (k, fv) => txn.hSet(k, fv),
-		hGetAll: (k) => txn.hGetAll(k),
+		hGetAll: noRead,
 		hDel: (k, f) => txn.hDel(k, f),
 		zAdd: (k, ...m) => txn.zAdd(k, ...m),
 		zRem: (k, m) => txn.zRem(k, m),
@@ -102234,7 +102236,7 @@ function adaptDevvit(r) {
 		exists: (...k) => r.exists(...k),
 		expire: (k, s) => r.expire(k, s),
 		incrBy: (k, v) => r.incrBy(k, v),
-		mGet: (keys) => r.mGet(keys),
+		mGet: async (keys) => (await r.mGet(keys)).map((v) => v ?? void 0),
 		mSet: (kv) => r.mSet(kv),
 		hGet: (k, f) => r.hGet(k, f),
 		hSet: (k, fv) => r.hSet(k, fv),
@@ -102291,7 +102293,6 @@ async function tablePut(table, row, r = getRedis()) {
 // lib/server/cities.ts
 var cities_exports = /* @__PURE__ */ __exportAll({
 	allCityMeta: () => allCityMeta,
-	commitCity: () => commitCity,
 	loadCity: () => loadCity
 });
 setMarketplaceEnabled(true);
@@ -102559,18 +102560,30 @@ async function checkReplay(accountId, key, requestHash, store = getRedis()) {
 * (stored) result.
 */
 async function recordApplied(accountId, key, requestHash, result, store = getRedis()) {
-	const k = idemKey(accountId, key);
+	idemKey(accountId, key);
 	const existing = await findApplied(accountId, key, store);
 	if (existing) {
 		if (existing.requestHash !== requestHash) throw new IdempotencyMismatchError();
 		return existing.result;
 	}
+	return writeApplied(accountId, key, requestHash, result, store);
+}
+/**
+* Write-only variant of `recordApplied` for use inside a commit transaction
+* (TxLike). Devvit's transaction client queues every command until EXEC and
+* resolves reads to the client itself, so `findApplied` cannot run there —
+* callers must have already run `checkReplay` against a RedisLike store.
+*/
+async function recordAppliedInTxn(accountId, key, requestHash, result, store) {
+	return writeApplied(accountId, key, requestHash, result, store);
+}
+async function writeApplied(accountId, key, requestHash, result, store) {
 	const record = {
 		requestHash,
 		result,
 		appliedAt: Date.now()
 	};
-	await store.set(k, JSON.stringify(record), { expireInSeconds: RETENTION_SECONDS });
+	await store.set(idemKey(accountId, key), JSON.stringify(record), { expireInSeconds: RETENTION_SECONDS });
 	return result;
 }
 // lib/server/ledger.ts
@@ -102650,15 +102663,15 @@ var STORE_LEDGER_TABLE = "store_ledger";
 var EXCHANGE_TABLE = "regional_exchanges";
 /** Reads today's exchange total for (account, theme) from Redis. */
 async function exchangedToday(db, accountId, themeId, now) {
-	const raw = await db.hGet(`${EXCHANGE_TABLE}:${utcDay$1(now)}`, `${accountId}:${themeId}`);
+	const raw = await db.hGet(`${EXCHANGE_TABLE}:${utcDay$2(now)}`, `${accountId}:${themeId}`);
 	return raw === void 0 ? 0 : Number(raw) || 0;
 }
 function exchangeField(accountId, themeId) {
 	return `${accountId}:${themeId}`;
 }
-var utcDay$1 = (now) => new Date(now).toISOString().slice(0, 10);
+var utcDay$2 = (now) => new Date(now).toISOString().slice(0, 10);
 async function writeExchangeRow(db, accountId, themeId, amount, simoleons, now) {
-	const key = `${EXCHANGE_TABLE}:${utcDay$1(now)}`;
+	const key = `${EXCHANGE_TABLE}:${utcDay$2(now)}`;
 	const field = exchangeField(accountId, themeId);
 	const next = (Number(await db.hGet(key, field) ?? 0) || 0) + amount;
 	await db.hSet(key, { [field]: JSON.stringify({
@@ -102669,12 +102682,14 @@ async function writeExchangeRow(db, accountId, themeId, amount, simoleons, now) 
 /** Store ledger rows as hash fields on `tbl:store_ledger`. */
 async function writeStoreRows(db, accountId, rows) {
 	if (rows.length === 0) return;
-	await tablePut(STORE_LEDGER_TABLE, {
-		id: `${Date.now()}:${Math.random().toString(36).slice(2, 10)}`,
+	const id = `${Date.now()}:${Math.random().toString(36).slice(2, 10)}`;
+	const row = {
+		id,
 		accountId,
 		...rows[0],
 		rows: JSON.stringify(rows)
-	}, db.redis);
+	};
+	await db.hSet(tableRedisKey(STORE_LEDGER_TABLE), { [id]: JSON.stringify(row) });
 }
 function bodyOf(stored, now, extra = {}) {
 	return {
@@ -102741,7 +102756,7 @@ async function mutateStore(input, step) {
 					state: done.state
 				};
 				body = bodyOf(storedCity, now, done.extra ? await done.extra(storedCity) : {});
-				await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+				await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
 			}
 		});
 		if (committed.ok) return {
@@ -102806,7 +102821,7 @@ var BufferedStepDb = class {
 	}
 	hDel(key, fields) {
 		this.ops.push((w) => w.hDel(key, fields).then(() => void 0));
-		return Promise.resolve();
+		return Promise.resolve(0);
 	}
 	zAdd(key, ...members) {
 		this.ops.push((w) => w.zAdd(key, ...members).then(() => void 0));
@@ -102814,15 +102829,15 @@ var BufferedStepDb = class {
 	}
 	zRem(key, members) {
 		this.ops.push((w) => w.zRem(key, members).then(() => void 0));
-		return Promise.resolve();
+		return Promise.resolve(0);
 	}
 	zRemRangeByRank(key, start, stop) {
 		this.ops.push((w) => w.zRemRangeByRank(key, start, stop).then(() => void 0));
-		return Promise.resolve();
+		return Promise.resolve(0);
 	}
 	zRemRangeByScore(key, min, max) {
 		this.ops.push((w) => w.zRemRangeByScore(key, min, max).then(() => void 0));
-		return Promise.resolve();
+		return Promise.resolve(0);
 	}
 	async flush(w) {
 		for (const op of this.ops) await op(w);
@@ -105403,7 +105418,7 @@ var fail$13 = (code, message) => ({
 		message
 	}
 });
-var utcDay = (now) => new Date(now).toISOString().slice(0, 10);
+var utcDay$1 = (now) => new Date(now).toISOString().slice(0, 10);
 /** The Simoleon fee for choosing `focus` now: free the first time, ECONOMY.focusChangeFee afterwards. */
 var focusChangeCost = (city) => city.economicFocus ? ECONOMY.focusChangeFee : 0;
 /** Choose (or, after the cooldown and for a fee, change) the City's economic focus. */
@@ -105467,7 +105482,7 @@ function startTech(city, techId, now = Date.now(), idempotencyKey) {
 }
 var municipalDailyCap = (level) => MUNICIPAL.dailyCapBase + MUNICIPAL.dailyCapPerLevel * Math.max(1, level);
 /** Simoleon value already traded today (0 once the UTC day has rolled over). */
-var municipalUsedToday = (city, now) => city.municipalDaily && city.municipalDaily.date === utcDay(now) ? city.municipalDaily.volume : 0;
+var municipalUsedToday = (city, now) => city.municipalDaily && city.municipalDaily.date === utcDay$1(now) ? city.municipalDaily.volume : 0;
 var municipalRemainingToday = (city, now) => Math.max(0, municipalDailyCap(city.level) - municipalUsedToday(city, now));
 /** Unit price the exchange pays (sell) or charges (buy), before the sell fee. */
 function municipalUnitPrice(itemId, side) {
@@ -105530,7 +105545,7 @@ function municipalTrade(city, side, itemId, qty, now = Date.now(), idempotencyKe
 	state = {
 		...state,
 		municipalDaily: {
-			date: utcDay(now),
+			date: utcDay$1(now),
 			volume
 		}
 	};
@@ -106186,7 +106201,7 @@ async function runAction(input) {
 					serverTime: now,
 					events: result.events ?? []
 				};
-				await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+				await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
 			}
 		});
 		if (committed.ok) return {
@@ -106291,6 +106306,12 @@ var POST$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
 			}));
 		} catch (err) {
 			if (isDatabaseUnavailable(err)) throw err;
+			console.error("action commit failed", {
+				requestId: ctx.requestId,
+				accountId: ctx.accountId,
+				kind: body.kind,
+				err
+			});
 			logRejection(ctx.requestId, ctx.accountId, "action_not_applied");
 			return errorResponse(503, ERROR_CODES.databaseUnavailable);
 		}
@@ -106776,17 +106797,20 @@ async function transferBetweenCities(input) {
 	};
 	const mainSettled = settle(main.city.state, now).state;
 	const satSettled = settle(sat.state, now).state;
-	const r2 = transferItems(mainSettled, satSettled, input.direction, input.items);
+	const toSatellite = input.direction === "to_satellite";
+	const r2 = transferItems(toSatellite ? mainSettled : satSettled, toSatellite ? satSettled : mainSettled, input.items);
 	if (!r2.ok) return {
 		ok: false,
-		error: r2.error.code === "not_found" ? ERROR_CODES.notFound : ERROR_CODES.invalidRequest,
-		fields: { reason: r2.error.code }
+		error: r2.code === "insufficient_input" ? ERROR_CODES.insufficientFunds : ERROR_CODES.invalidRequest,
+		fields: { reason: r2.code }
 	};
-	const committed = await commitCity(input.accountId, r2.main, main.city.version, {
+	const nextMain = toSatellite ? r2.source : r2.destination;
+	const nextSat = toSatellite ? r2.destination : r2.source;
+	const committed = await commitCity(input.accountId, nextMain, main.city.version, {
 		redis: r,
 		lastSettledAt: new Date(now),
 		extra: async (txn) => {
-			await writeLedger(txn, input.accountId, main.city.id, main.city.state, r2.main, `satellite_transfer:${input.direction}`, now);
+			await writeLedger(txn, input.accountId, main.city.id, main.city.state, nextMain, `satellite_transfer:${input.direction}`, now);
 			const satDoc = await docGet(TABLE$6, sat.id, r) ?? {
 				id: sat.id,
 				accountId: sat.accountId,
@@ -106795,7 +106819,7 @@ async function transferBetweenCities(input) {
 				state: sat.state,
 				lastSettledAt: sat.lastSettledAt.getTime()
 			};
-			satDoc.state = r2.satellite;
+			satDoc.state = nextSat;
 			satDoc.version += 1;
 			satDoc.lastSettledAt = now;
 			await docSet(TABLE$6, sat.id, satDoc, r);
@@ -106804,13 +106828,13 @@ async function transferBetweenCities(input) {
 				satelliteId: sat.id
 			}, now);
 			const body = {
-				city: r2.main,
+				city: nextMain,
 				cityVersion: main.city.version + 1,
-				satellite: r2.satellite,
+				satellite: nextSat,
 				satelliteVersion: satDoc.version,
 				serverTime: now
 			};
-			await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+			await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
 		}
 	});
 	if (!committed.ok) {
@@ -106834,9 +106858,9 @@ async function transferBetweenCities(input) {
 		ok: true,
 		replayed: false,
 		body: {
-			city: r2.main,
+			city: nextMain,
 			cityVersion: main.city.version + 1,
-			satellite: r2.satellite,
+			satellite: nextSat,
 			satelliteVersion: sat.version + 1,
 			serverTime: now
 		}
@@ -107265,36 +107289,6 @@ function closeMonsterRound(m) {
 		status: "undefeated"
 	} : m;
 }
-/** Number of strikes due since `lastAttackAt`, capped per sweep (9.3). */
-function monsterStrikesDue(lastAttackAt, now) {
-	const due = Math.floor((now - lastAttackAt) / CITY_WARS_CONFIG.monsterAttackIntervalMs);
-	return Math.max(0, Math.min(due, CITY_WARS_CONFIG.monsterMaxStrikesPerSweep));
-}
-/** Picks one participating City uniformly at random, deterministic in (seed, ids). */
-function pickMonsterTarget(participants, seed) {
-	if (participants.length === 0) return void 0;
-	const sorted = [...participants].sort();
-	return sorted[Math.floor(rngFor$1(seed)() * sorted.length)];
-}
-/** The monster's damage effect on one City: one random active non-road building gains damage. */
-function applyMonsterStrike(target, seed) {
-	const pool = target.buildings.filter((b) => b.type !== "road" && b.status === "active").map((b) => b.id).sort();
-	if (pool.length === 0) return {
-		ok: false,
-		error: "no_target"
-	};
-	const id = pool[Math.floor(rngFor$1(seed)() * pool.length)];
-	const map = { ...target.damagedBuildings ?? {} };
-	map[id] = Math.min(CITY_WARS_CONFIG.maxBuildingDamage, (map[id] ?? 0) + CITY_WARS_CONFIG.monsterStrikeDamage);
-	return {
-		ok: true,
-		state: {
-			...target,
-			damagedBuildings: map
-		},
-		damaged: id
-	};
-}
 /** Eligibility gate for a matchmaking request: the member minimum and one active round per Club. */
 function matchmakingEligibility(memberCount, inActiveRound, inCooldown = false, minMembers = CITY_WARS_CONFIG.minMembers) {
 	if (inActiveRound) return {
@@ -107467,13 +107461,7 @@ async function listJoinableClubs(accountId, limit = 50) {
 	return await Promise.all(clubs.filter((c) => c.open && c.id !== mine?.clubId).slice(0, limit).map((c) => viewOf$1(c, r)));
 }
 // lib/server/cityWars.ts
-var cityWars_exports = /* @__PURE__ */ __exportAll({
-	processDueRewards: () => processDueRewards,
-	processMonsterStrikes: () => processMonsterStrikes,
-	recordCityWarAction: () => recordCityWarAction,
-	settleDueRounds: () => settleDueRounds,
-	sweepCityWars: () => sweepCityWars
-});
+var cityWars_exports = /* @__PURE__ */ __exportAll({ recordCityWarAction: () => recordCityWarAction });
 var fail$10 = (error, fields) => ({
 	ok: false,
 	error,
@@ -107488,7 +107476,7 @@ async function saveRound(d, r) {
 	await docSet(ROUND_TABLE, d.id, d, r);
 }
 async function queueOf(accountId, r) {
-	return docGet(QUEUE_TABLE, accountId, r);
+	return await docGet(QUEUE_TABLE, accountId, r) ?? null;
 }
 /** Pairs queued players into Club-vs-Club rounds (Req 8). */
 async function runMatchmaking(now = Date.now()) {
@@ -107503,20 +107491,14 @@ async function runMatchmaking(now = Date.now()) {
 		list.push(q.accountId);
 		byClub.set(club.id, list);
 	}
-	const result = matchClubs([...byClub.entries()].map(([clubId, members]) => ({
-		clubId,
-		members
-	})), now);
+	const result = matchClubs([...byClub.entries()].map(([id, members]) => ({
+		id,
+		memberCount: members.length
+	})));
 	const created = [];
-	for (const pair of result.pairs ?? []);
-	const paired = result.pairs ?? [];
-	const usedClubs = /* @__PURE__ */ new Set();
-	for (const p of paired) {
-		usedClubs.add(p.a);
-		usedClubs.add(p.b);
-	}
+	const paired = result.pairs.map(([a, b]) => [a, b]);
 	const clubIds = [...byClub.keys()];
-	const roundPairs = paired.length ? paired.map((p) => [p.a, p.b]) : clubIds.length >= 2 ? [[clubIds[0], clubIds[1]]] : [];
+	const roundPairs = paired.length ? paired : clubIds.length >= 2 ? [[clubIds[0], clubIds[1]]] : [];
 	for (const [a, b] of roundPairs) {
 		const round = newRound(a, b, now);
 		const doc = {
@@ -107527,7 +107509,7 @@ async function runMatchmaking(now = Date.now()) {
 			memberClub: {},
 			rewards: [],
 			monster: null,
-			monsterSeed: doc?.id ?? (0, node_crypto.randomUUID)()
+			monsterSeed: (0, node_crypto.randomUUID)()
 		};
 		doc.monsterSeed = doc.id;
 		for (const cid of [a, b]) {
@@ -107554,12 +107536,7 @@ async function joinMatchmaking(accountId) {
 	const existing = await allRounds(r);
 	for (const d of existing) if (!d.round.settled && d.memberClub[accountId]) return fail$10(ERROR_CODES.invalidRequest, { queue: "already_in_round" });
 	if (await queueOf(accountId, r)) return { ok: true };
-	const elig = matchmakingEligibility({
-		hasClub: true,
-		memberCount: club.members.length,
-		inRound: false,
-		cooldownUntil: 0
-	}, now);
+	const elig = matchmakingEligibility(club.members.length, false);
 	if (!elig.ok) return fail$10(ERROR_CODES.invalidRequest, { queue: elig.reason ?? "ineligible" });
 	await docSet(QUEUE_TABLE, accountId, {
 		accountId,
@@ -107574,7 +107551,7 @@ async function cancelMatchmaking(accountId) {
 	return { ok: true };
 }
 async function isSearching(accountId) {
-	return await queueOf(accountId) !== null;
+	return await queueOf(accountId, getRedis()) !== null;
 }
 /** Records Action scoring inside the Action commit (Req 30.3 equivalent). */
 async function recordCityWarAction(db, accountId, actionKind, now = Date.now()) {
@@ -107586,9 +107563,12 @@ async function recordCityWarAction(db, accountId, actionKind, now = Date.now()) 
 		d.scores[accountId] = (d.scores[accountId] ?? 0) + pts;
 		const clubId = d.memberClub[accountId];
 		const others = Object.entries(d.memberClub).filter(([, c]) => c === clubId).map(([a]) => a);
-		d.round.clubScores = {
-			...d.round.clubScores ?? {},
-			[clubId]: others.reduce((n, a) => n + (d.scores[a] ?? 0), 0)
+		d.round = {
+			...d.round,
+			clubScores: {
+				...d.round.clubScores,
+				[clubId]: others.reduce((n, a) => n + (d.scores[a] ?? 0), 0)
+			}
 		};
 		await saveRound(d, r);
 	}
@@ -107599,7 +107579,13 @@ async function settleDueRounds(now = Date.now()) {
 	let n = 0;
 	for (const d of await allRounds(r)) {
 		if (d.round.settled || now < d.round.endsAt) continue;
-		const outcome = processRoundEnd(d.round, now);
+		const outcome = processRoundEnd({
+			...d.round,
+			memberScores: Object.fromEntries(Object.entries(d.memberClub).map(([a, clubId]) => [a, {
+				clubId,
+				points: d.scores[a] ?? 0
+			}]))
+		}, now);
 		d.round = outcome.round;
 		const grants = outcome.grants;
 		for (const g of grants) d.rewards.push({
@@ -107721,8 +107707,17 @@ async function getCityWar(accountId, now = Date.now()) {
 			phase,
 			active: !d.round.settled && now >= attackStartsAt && now < endsAt,
 			settled: d.round.settled,
-			result: !d.round.settled ? null : d.round.isTie ? "tie" : "win",
-			winnerClubId: d.round.winnerClubId ?? null,
+			result: (() => {
+				if (!d.round.settled) return null;
+				const outcome = decideOutcome(d.round);
+				if (outcome.kind === "tie") return "tie";
+				return outcome.winner === ownClubId ? "win" : "loss";
+			})(),
+			winnerClubId: (() => {
+				if (!d.round.settled) return null;
+				const outcome = decideOutcome(d.round);
+				return outcome.kind === "win" ? outcome.winner : null;
+			})(),
 			clubs,
 			ownClubId,
 			ownScore: memberViews.reduce((n, m) => n + m.points, 0),
@@ -107787,9 +107782,12 @@ async function commitCombat(input, ctx, stored, next, points, reason, extra = {}
 	const clubId = ctx.clubId;
 	ctx.doc.scores[input.accountId] = (ctx.doc.scores[input.accountId] ?? 0) + points;
 	const members = Object.entries(ctx.doc.memberClub).filter(([, c]) => c === clubId).map(([a]) => a);
-	ctx.doc.round.clubScores = {
-		...ctx.doc.round.clubScores ?? {},
-		[clubId]: members.reduce((n, a) => n + (ctx.doc.scores[a] ?? 0), 0)
+	ctx.doc.round = {
+		...ctx.doc.round,
+		clubScores: {
+			...ctx.doc.round.clubScores,
+			[clubId]: members.reduce((n, a) => n + (ctx.doc.scores[a] ?? 0), 0)
+		}
 	};
 	let body;
 	const committed = await commitCity(input.accountId, next, stored.version, {
@@ -107811,7 +107809,7 @@ async function commitCombat(input, ctx, stored, next, points, reason, extra = {}
 				points,
 				...extra
 			};
-			await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+			await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
 		}
 	});
 	if (committed.ok) return body;
@@ -107826,25 +107824,41 @@ async function performAttack(input) {
 	const now = (input.clock ?? Date.now)();
 	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
 	const settled = settle(loaded.state, now).state;
-	if ([
-		"bunker",
-		"sandbags",
-		"storm_shelter",
-		"reinforced_walls"
-	].includes(input.actionId)) {
+	const def = ATTACK_ACTIONS[input.actionId];
+	const isDefence = def?.kind === "defence";
+	if (isDefence) {
 		const remaining_cd = cooldownRemaining(input.actionId, void 0, now);
 		if (remaining_cd > 0) return fail$10(ERROR_CODES.invalidRequest, { cooldown: String(remaining_cd) });
 	} else {
+		if (!def || def.kind !== "attack") return fail$10(ERROR_CODES.invalidRequest, { action: "unknown_action" });
 		if (!input.targetAccountId) return fail$10(ERROR_CODES.invalidRequest, { target: "required" });
 		const targetClub = ctx.doc.memberClub[input.targetAccountId];
 		if (!targetClub || targetClub === ctx.clubId) return fail$10(ERROR_CODES.invalidRequest, { target: "invalid" });
 	}
 	const charged = chargeAttackCost(settled, input.actionId);
 	if (!charged.ok) return fail$10(ERROR_CODES.insufficientFunds);
-	const applied = applyAttackAction(charged.state, input.actionId, input.targetAccountId ?? "", now);
-	if (!applied.ok) return fail$10(ERROR_CODES.invalidRequest, { action: applied.error?.code ?? "rejected" });
+	let damaged;
+	const targetId = input.targetAccountId;
+	if (!isDefence && targetId) {
+		const targetLoaded = await loadCity(targetId, { redis: getRedis() });
+		if (targetLoaded.ok) {
+			const applied = applyAttackAction(settle(targetLoaded.city.state, now).state, input.actionId, `${ctx.doc.id}:${input.accountId}:${now}`);
+			if (applied.ok) {
+				damaged = [...applied.damaged];
+				await commitCity(targetId, applied.state, targetLoaded.city.version, {
+					redis: getRedis(),
+					extra: async (txn) => {
+						await writeLedger(txn, targetId, targetLoaded.city.id, targetLoaded.city.state, applied.state, "city_war_attack_received", now);
+					}
+				});
+			}
+		}
+	}
 	const points = pointsFor$1(input.actionId);
-	return commitCombat(input, ctx, loaded, applied.state, points, "city_war_attack", { actionId: input.actionId });
+	return commitCombat(input, ctx, loaded, charged.state, points, "city_war_attack", {
+		actionId: input.actionId,
+		...damaged ? { damaged } : {}
+	});
 }
 /** Plays a disaster card on a rival (Req 8.2, 8.3). */
 async function playDisasterCard(input) {
@@ -107857,7 +107871,7 @@ async function playDisasterCard(input) {
 	if (!targetClub || targetClub === ctx.clubId) return fail$10(ERROR_CODES.invalidRequest, { target: "invalid" });
 	const owned = loaded.state.disasterCards?.[input.cardId] ?? 0;
 	const r = applyDisasterCard(input.cardId, owned, now);
-	if (!r.ok) return fail$10(ERROR_CODES.invalidRequest, { card: r.error.code });
+	if (!r.ok) return fail$10(ERROR_CODES.invalidRequest, { card: String(r.error) });
 	const points = r.points;
 	return commitCombat(input, ctx, loaded, {
 		...loaded.state,
@@ -107878,7 +107892,7 @@ async function repairWarDamage(input) {
 	const now = (input.clock ?? Date.now)();
 	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
 	const r = repairBuilding(settle(loaded.state, now).state, input.buildingId);
-	if (!r.ok) return fail$10(ERROR_CODES.invalidRequest, { repair: r.error.code });
+	if (!r.ok) return fail$10(ERROR_CODES.invalidRequest, { repair: String(r.error) });
 	return commitCombat(input, ctx, loaded, r.state, 0, "city_war_repair", { repaired: {
 		buildingId: input.buildingId,
 		cost: r.cost
@@ -107892,39 +107906,16 @@ async function attackMonster(input) {
 	const now = (input.clock ?? Date.now)();
 	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
 	if (!ctx.doc.monster || ctx.doc.monster.status !== "alive") return fail$10(ERROR_CODES.invalidRequest, { monster: "none" });
-	const charged = chargeAttackCost(settle(loaded.state, now).state, "monster_siege");
+	const settled = settle(loaded.state, now).state;
+	const def = ATTACK_ACTIONS[input.actionId];
+	if (!def || def.kind !== "defence" || (def.monsterDamage ?? 0) <= 0) return fail$10(ERROR_CODES.invalidRequest, { action: "not_a_monster_action" });
+	const charged = chargeAttackCost(settled, input.actionId);
 	if (!charged.ok) return fail$10(ERROR_CODES.insufficientFunds);
-	const damage = monsterDamageOf("monster_siege");
+	const damage = monsterDamageOf(input.actionId);
 	ctx.doc.monster = applyMonsterDamage(ctx.doc.monster, input.accountId, damage);
 	if (ctx.doc.monster.status === "defeated") ctx.doc.monster = closeMonsterRound(ctx.doc.monster);
 	const points = Math.floor(damage / 10);
 	return commitCombat(input, ctx, loaded, charged.state, points, "city_war_monster", { monster: monsterView(ctx.doc.monster) });
-}
-/** Monster counter-strikes against a random participant (scheduler). */
-async function processMonsterStrikes(now = Date.now()) {
-	const r = getRedis();
-	let n = 0;
-	for (const d of await allRounds(r)) {
-		if (!d.monster || d.monster.status !== "alive" || !isRoundActive(d.round, now)) continue;
-		if (monsterStrikesDue(d.round.startsAt, now) <= 0) continue;
-		const targetId = pickMonsterTarget(Object.keys(d.memberClub), d.monsterSeed);
-		if (!targetId) continue;
-		const loaded = await loadCity(targetId, { redis: r });
-		if (!loaded.ok) continue;
-		const strike = applyMonsterStrike(settle(loaded.city.state, now).state, `${d.monsterSeed}:${now}`);
-		if (!strike.ok) continue;
-		if ((await commitCity(targetId, strike.state, loaded.city.version, {
-			redis: r,
-			extra: async (txn) => {
-				await writeLedger(txn, targetId, loaded.city.id, loaded.city.state, strike.state, "city_war_monster_strike", now);
-				await writeAudit(txn, targetId, "city_war_monster_strike", {
-					roundId: d.id,
-					damaged: strike.damaged
-				}, now);
-			}
-		})).ok) n++;
-	}
-	return n;
 }
 // lib/server/contractsHttp.ts
 /** Maps a contract failure to its HTTP response. */
@@ -108546,7 +108537,7 @@ async function ensureCompetition(_db, now) {
 	return id;
 }
 async function loadDoc$1(id) {
-	return docGet(TABLE$5, id, getRedis());
+	return await docGet(TABLE$5, id, getRedis()) ?? null;
 }
 async function saveDoc(doc) {
 	await docSet(TABLE$5, doc.id, doc, getRedis());
@@ -109410,8 +109401,11 @@ function claimMayorsPass(input) {
 			claimed: true,
 			at: now
 		}, db);
-		claims[input.track].push(input.tier);
-		claims[input.track].sort((a, b) => a - b);
+		const nextClaims = {
+			...claims,
+			[input.track]: [...claims[input.track], input.tier].sort((a, b) => a - b)
+		};
+		doc.claims = nextClaims;
 		await saveProgress(season.id, input.accountId, doc);
 		return {
 			ok: true,
@@ -109428,7 +109422,7 @@ function claimMayorsPass(input) {
 			},
 			extra: async () => ({
 				reward: check.reward,
-				pass: passView(season, doc, claims, now)
+				pass: passView(season, doc, nextClaims, now)
 			})
 		};
 	});
@@ -109521,7 +109515,7 @@ async function settleEnded$1(accountId, doc, now, r) {
 	doc.rewardsGranted = s.rewardsGranted;
 	await docSet(TABLE$4, docKey(doc.weekIndex, accountId), doc, r);
 }
-async function contestView(db, accountId, doc, now) {
+async function contestView(accountId, doc, now) {
 	getRedis();
 	const week = doc.weekIndex;
 	const progress = doc.progress;
@@ -109596,7 +109590,7 @@ function pickContestSlot(input) {
 					choiceId: input.choiceId
 				}
 			},
-			extra: async () => ({ contest: await contestView(db, input.accountId, doc, now) })
+			extra: async () => ({ contest: await contestView(input.accountId, doc, now) })
 		};
 	});
 }
@@ -109630,7 +109624,7 @@ function rerollContestSlot(input) {
 					cost: 500
 				}
 			},
-			extra: async () => ({ contest: await contestView(db, input.accountId, doc, now) })
+			extra: async () => ({ contest: await contestView(input.accountId, doc, now) })
 		};
 	});
 }
@@ -109649,7 +109643,7 @@ async function getContest(accountId, clock = Date.now) {
 			city: loaded.city.state,
 			cityVersion: loaded.city.version,
 			serverTime: now,
-			contest: await contestView(r, accountId, doc, now)
+			contest: await contestView(accountId, doc, now)
 		}
 	};
 }
@@ -109668,8 +109662,6 @@ function claimContestAssignment(input) {
 		const claimedIds = doc.claimed;
 		if (!claimedIds.includes(assignment.templateId) && slot.offered.some((id) => claimedIds.includes(id))) return storeFail(ERROR_CODES.invalidRequest, { claim: "slot_already_claimed" });
 		const granted = doc.passPointsGranted;
-		const standing = toStanding(doc);
-		standing.accountId = input.accountId;
 		const result = claimAssignment({
 			pass: {
 				points: 0,
@@ -109705,7 +109697,7 @@ function claimContestAssignment(input) {
 			extra: async () => ({
 				passPointsGranted: result.passPointsGranted,
 				contestPointsGranted: result.contestPointsGranted,
-				contest: await contestView(db, input.accountId, doc, now)
+				contest: await contestView(input.accountId, doc, now)
 			})
 		};
 	});
@@ -109805,8 +109797,6 @@ var CONTRACT_MESSAGE_CODES = [
 	}
 ].map((m) => m.id);
 var isContractMessageCode = (v) => typeof v === "string" && CONTRACT_MESSAGE_CODES.includes(v);
-// lib/server/contracts.ts
-var contracts_exports = /* @__PURE__ */ __exportAll({ expireDueContracts: () => expireDueContracts });
 var fail$8 = (error, fields) => ({
 	ok: false,
 	error,
@@ -110445,7 +110435,7 @@ async function syncProgress(accountId, challenge, city, state, now) {
 				granted: result.granted
 			}, now);
 		}
-		stored.objectives = objectives;
+		if (stored) stored.objectives = objectives;
 	}
 	return next;
 }
@@ -110835,116 +110825,11 @@ var runtime$40 = "nodejs";
 var dynamic$41 = "force-dynamic";
 /** POST /api/epic-projects/upgrade: converts the finished project's zone into an Epic Building. */
 var POST$23 = storePost(object({ ...mutationFields }).strict(), "epic_upgrade", (base) => upgradeEpicProjectOp(base));
-// lib/server/visits.ts
-function toVisitSnapshot(cityId, ownerId, ownerName, state) {
-	const s = state;
-	const buildings = Array.isArray(s.buildings) ? s.buildings : [];
-	return {
-		cityId,
-		ownerId,
-		ownerName,
-		level: Math.floor(Number(s.level ?? 1)),
-		population: Math.floor(Number(s.population ?? 0)),
-		buildings: buildings.map((b) => ({
-			id: b.id,
-			type: b.type,
-			x: b.x,
-			y: b.y,
-			level: b.level
-		})),
-		roads: Array.isArray(s.roads) ? s.roads : [],
-		serverTime: Date.now()
-	};
+// lib/game/friends.ts
+/** The UTC day (YYYY-MM-DD) containing `now`; a gift resets at 00:00:00 UTC (Req 20.10, 20.11). */
+function utcDay(now) {
+	return new Date(now).toISOString().slice(0, 10);
 }
-async function getVisitSnapshot(cityId) {
-	const r = getRedis();
-	const meta = (await (await Promise.resolve().then(() => cities_exports)).allCityMeta(r)).find((m) => m.id === cityId);
-	if (!meta) return {
-		ok: false,
-		error: ERROR_CODES.notFound
-	};
-	const loaded = await loadCity(meta.accountId, { redis: r });
-	if (!loaded.ok) return {
-		ok: false,
-		error: ERROR_CODES.notFound
-	};
-	const { getAccount } = await Promise.resolve().then(() => accounts_exports);
-	const account = await getAccount(meta.accountId, r);
-	return {
-		ok: true,
-		snapshot: toVisitSnapshot(cityId, meta.accountId, account?.username ?? meta.username, loaded.city.state)
-	};
-}
-async function getVisitListings(cityId, _now = Date.now()) {
-	return [];
-}
-/** Friend gift: a small Simoleon gift between accepted friends, rate-limited per day. */
-async function giftFriend(visitorId, hostId, now = Date.now()) {
-	const r = getRedis();
-	const key = `gift:${visitorId}:${hostId}:${new Date(now).toISOString().slice(0, 10)}`;
-	if (await r.get(key) !== void 0) return {
-		ok: false,
-		error: ERROR_CODES.limitExceeded
-	};
-	const { commitCity, loadCity } = await Promise.resolve().then(() => cities_exports);
-	const host = await loadCity(hostId, { redis: r });
-	if (!host.ok) return {
-		ok: false,
-		error: ERROR_CODES.notFound
-	};
-	const GIFT = 100;
-	if (!(await commitCity(hostId, {
-		...host.city.state,
-		simoleons: Math.min(999999999, host.city.state.simoleons + GIFT)
-	}, host.city.version, {
-		redis: r,
-		extra: async (txn) => {
-			await r.set(key, "1", { expireInSeconds: 172800 });
-		}
-	})).ok) return {
-		ok: false,
-		error: ERROR_CODES.invalidRequest
-	};
-	return {
-		ok: true,
-		gifted: true
-	};
-}
-// app/api/friends/gift/route.ts
-var route_exports$40 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$22,
-	dynamic: () => dynamic$40,
-	runtime: () => runtime$39
-});
-var runtime$39 = "nodejs";
-var dynamic$40 = "force-dynamic";
-var GiftSchema = object({ accountId: uuid() }).strict();
-/** POST /api/friends/gift: `{accountId}` gifts a Friend once per UTC day (Req 20.10, 20.11). */
-var POST$22 = withDatabaseGuard(withAuth(async (req, ctx) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	return withValidation(GiftSchema, async (_req, body) => {
-		try {
-			const r = await giftFriend(ctx.accountId, body.accountId);
-			if (!r.ok) {
-				logRejection(ctx.requestId, ctx.accountId, r.error);
-				return errorResponse(400, r.error);
-			}
-			return okResponse({
-				reward: r.reward,
-				city: r.city,
-				cityVersion: r.cityVersion,
-				serverTime: r.serverTime
-			});
-		} catch (err) {
-			if (isDatabaseUnavailable(err)) throw err;
-			logRejection(ctx.requestId, ctx.accountId, "gift_not_applied");
-			return errorResponse(503, ERROR_CODES.databaseUnavailable);
-		}
-	})(req, ctx);
-}));
 // lib/server/friends.ts
 var fail$6 = (error, fields) => ({
 	ok: false,
@@ -110967,6 +110852,10 @@ async function entryFor(accountId, r) {
 		population: meta?.population ?? 0,
 		lastActiveAt: meta?.lastSettledAt ?? null
 	};
+}
+/** True when `a` and `b` share an accepted friend link. */
+async function areFriends(a, b, r = getRedis()) {
+	return (await linksFor(a, r)).some((f) => f.status === "accepted" && (f.a === a && f.b === b || f.a === b && f.b === a));
 }
 async function listFriends(accountId) {
 	const r = getRedis();
@@ -111048,6 +110937,130 @@ async function removeFriendLink(accountId, otherId) {
 	await r.del(`doc:${FRIENDS_TABLE}:${id}`);
 	return { ok: true };
 }
+// lib/server/visits.ts
+function toVisitSnapshot(cityId, ownerId, ownerName, state) {
+	const s = state;
+	const buildings = Array.isArray(s.buildings) ? s.buildings : [];
+	return {
+		cityId,
+		ownerId,
+		ownerName,
+		level: Math.floor(Number(s.level ?? 1)),
+		population: Math.floor(Number(s.population ?? 0)),
+		buildings: buildings.map((b) => ({
+			id: b.id,
+			type: b.type,
+			x: b.x,
+			y: b.y,
+			level: b.level,
+			rotation: b.rotation
+		}))
+	};
+}
+async function getVisitSnapshot(cityId) {
+	const r = getRedis();
+	const meta = (await (await Promise.resolve().then(() => cities_exports)).allCityMeta(r)).find((m) => m.id === cityId);
+	if (!meta) return {
+		ok: false,
+		error: ERROR_CODES.notFound
+	};
+	const loaded = await loadCity(meta.accountId, { redis: r });
+	if (!loaded.ok) return {
+		ok: false,
+		error: ERROR_CODES.notFound
+	};
+	const { getAccount } = await Promise.resolve().then(() => accounts_exports);
+	const account = await getAccount(meta.accountId, r);
+	return {
+		ok: true,
+		snapshot: toVisitSnapshot(cityId, meta.accountId, account?.username ?? meta.username, loaded.city.state)
+	};
+}
+async function getVisitListings(cityId, _now = Date.now()) {
+	return [];
+}
+/** Friend gift: Simoleons to both sides once per UTC day between accepted friends (Req 20.10, 20.11). */
+async function giftFriend(visitorId, hostId, now = Date.now()) {
+	const r = getRedis();
+	if (visitorId === hostId) return {
+		ok: false,
+		error: ERROR_CODES.invalidRequest
+	};
+	if (!await areFriends(visitorId, hostId, r)) return {
+		ok: false,
+		error: ERROR_CODES.notFound
+	};
+	const key = `gift:${visitorId}:${hostId}:${utcDay(now)}`;
+	if (await r.get(key) !== void 0) return {
+		ok: false,
+		error: ERROR_CODES.limitExceeded
+	};
+	const visitor = await loadCity(visitorId, { redis: r });
+	const host = await loadCity(hostId, { redis: r });
+	if (!visitor.ok || !host.ok) return {
+		ok: false,
+		error: ERROR_CODES.notFound
+	};
+	const credit = (state) => ({
+		...state,
+		simoleons: Math.min(CURRENCY.cap, state.simoleons + 100)
+	});
+	const vNext = credit(visitor.city.state);
+	const hNext = credit(host.city.state);
+	if (!(await commitCity(visitorId, vNext, visitor.city.version, {
+		redis: r,
+		extra: async (txn) => {
+			await r.set(key, "1", { expireInSeconds: 172800 });
+		}
+	})).ok) return {
+		ok: false,
+		error: ERROR_CODES.invalidRequest
+	};
+	await commitCity(hostId, hNext, host.city.version, { redis: r });
+	return {
+		ok: true,
+		gifted: true,
+		reward: 100,
+		city: vNext,
+		cityVersion: visitor.city.version + 1,
+		serverTime: now
+	};
+}
+// app/api/friends/gift/route.ts
+var route_exports$40 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$22,
+	dynamic: () => dynamic$40,
+	runtime: () => runtime$39
+});
+var runtime$39 = "nodejs";
+var dynamic$40 = "force-dynamic";
+var GiftSchema = object({ accountId: uuid() }).strict();
+/** POST /api/friends/gift: `{accountId}` gifts a Friend once per UTC day (Req 20.10, 20.11). */
+var POST$22 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(GiftSchema, async (_req, body) => {
+		try {
+			const r = await giftFriend(ctx.accountId, body.accountId);
+			if (!r.ok) {
+				logRejection(ctx.requestId, ctx.accountId, r.error);
+				return errorResponse(400, r.error);
+			}
+			return okResponse({
+				reward: r.reward,
+				city: r.city,
+				cityVersion: r.cityVersion,
+				serverTime: r.serverTime
+			});
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			logRejection(ctx.requestId, ctx.accountId, "gift_not_applied");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
 // app/api/friends/route.ts
 var route_exports$39 = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE$2,
@@ -111705,8 +111718,6 @@ async function loadSellFeeResolver(_client, accountIds, now) {
 		return linkedFee(base.get(seller) ?? sellFeeFractionFor(economyModifiers({}, now)), links.get(`${a}|${b}`));
 	};
 }
-// lib/server/market.ts
-var market_exports = /* @__PURE__ */ __exportAll({ expireDueOrders: () => expireDueOrders });
 var OPERATION_WINDOW_MS = 6e5;
 var RATE_LIMIT_PERIOD_MS = 6e5;
 var fail$4 = (error, fields) => ({
@@ -112260,7 +112271,7 @@ var GET$15 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const regionId = await regionOf(ctx.accountId);
 	if (!regionId) return errorResponse(404, ERROR_CODES.notFound, { region: "no_region" });
 	const serverTime = Date.now();
-	const { stats, history } = await getPriceStatsWithHistory(regionId, itemId, serverTime);
+	const { history, ...stats } = await getPriceStatsWithHistory(regionId, itemId, serverTime);
 	return okResponse({
 		itemId,
 		regionId,
@@ -112719,7 +112730,7 @@ function skipCost(remainingMs) {
 // lib/server/port.ts
 var shipKey = (accountId) => `cargo_ship:${accountId}`;
 async function loadShipDoc(accountId, r = getRedis()) {
-	return docGet("cargo_ship", shipKey(accountId), r);
+	return await docGet("cargo_ship", shipKey(accountId), r) ?? null;
 }
 async function saveShipDoc(accountId, doc, r = getRedis()) {
 	if (doc === null) await r.del(`doc:cargo_ship:${shipKey(accountId)}`);
@@ -112731,7 +112742,7 @@ async function syncShip(accountId, stored, now, r) {
 	let state = stored.state;
 	if (!doc) {
 		const last = await lastDeparture(accountId, r);
-		if (canRequestNewShip(null) && (last === null || now - last >= PORT.requestCooldownMs)) {
+		if (canRequestNewShip(null) && (last === null || now - last >= PORT.arrivalWaitMs)) {
 			const ship = generateCargoShip(accountId, state.level, 0, now);
 			doc = {
 				ship,
@@ -112750,9 +112761,9 @@ async function syncShip(accountId, stored, now, r) {
 	if (ship.status === "loading" && isExpired(ship, now)) {
 		const t = settleTimeout(ship, now);
 		if (t.departed) {
-			const reward = departureReward(t.ship) + loadedReward(t.ship);
+			const reward = departureReward(t.ship);
 			const keys = departureGoldenKeys(t.ship);
-			state = addSpecialItem(addCurrency(state, "simoleons", reward), "golden_key", keys);
+			state = addSpecialItem(addCurrency(state, "simoleons", reward, "cargo_ship_departure", now).state, "golden_key", keys, "cargo_ship_departure", now).state;
 			doc = null;
 			await saveShipDoc(accountId, doc, r);
 		} else {
@@ -112867,7 +112878,7 @@ async function mutate(input, step) {
 				port: viewOf(result.doc, result.state, now),
 				...result.extra
 			};
-			await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+			await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
 		}
 	});
 	if (committed.ok) return {
@@ -112928,6 +112939,13 @@ function loadCargoCrate(input) {
 				error: ERROR_CODES.invalidRequest
 			};
 		}
+		const nextState = {
+			...stored.state,
+			inventory: {
+				...stored.state.inventory,
+				...res.inventory
+			}
+		};
 		const nextDoc = {
 			...doc,
 			ship: res.ship,
@@ -112937,29 +112955,28 @@ function loadCargoCrate(input) {
 				loadedAt: now
 			} : c)
 		};
-		if (isFullyLoaded(res.ship)) {
+		if (res.departed) {
 			nextDoc.ship = {
 				...res.ship,
 				status: "departed"
 			};
 			nextDoc.departedAt = now;
-			const reward = departureReward(res.ship) + loadedReward(res.ship);
 			const keys = departureGoldenKeys(res.ship);
 			return {
 				ok: true,
-				state: addSpecialItem(addCurrency(res.state ?? stored.state, "simoleons", reward), "golden_key", keys),
+				state: addSpecialItem(addCurrency(nextState, "simoleons", res.reward, "cargo_ship_departure", now).state, "golden_key", keys, "cargo_ship_departure", now).state,
 				doc: nextDoc,
 				reason: "cargo_ship_depart",
 				audit: {
 					shipId: doc.ship.id,
-					reward,
+					reward: res.reward,
 					keys
 				}
 			};
 		}
 		return {
 			ok: true,
-			state: res.state ?? stored.state,
+			state: nextState,
 			doc: nextDoc,
 			reason: "cargo_crate_loaded",
 			audit: { crateId: crate.id }
@@ -112977,10 +112994,10 @@ function requestCargoShip(input) {
 				fields: { ship: "still_loading" }
 			};
 		}
-		if (last !== null && now - last < PORT.requestCooldownMs) return {
+		if (last !== null && now - last < PORT.arrivalWaitMs) return {
 			ok: false,
 			error: ERROR_CODES.limitExceeded,
-			fields: { cooldown: String(PORT.requestCooldownMs - (now - last)) }
+			fields: { cooldown: String(PORT.arrivalWaitMs - (now - last)) }
 		};
 		const ship = generateCargoShip(input.accountId, stored.state.level, 0, now);
 		const nextDoc = {
@@ -113012,7 +113029,7 @@ function skipCargoWait(input) {
 			fields: { ship: "already_departing" }
 		};
 		const cost = skipCost(remaining);
-		const spent = spendCurrency(stored.state, "simoleons", cost, "adjustment", "Port wait skip", now, input.idempotencyKey);
+		const spent = spendCurrency(stored.state, "cityCash", cost, "adjustment", "Port wait skip", now, input.idempotencyKey);
 		if (!spent.ok) return {
 			ok: false,
 			error: ERROR_CODES.insufficientFunds
@@ -113357,16 +113374,18 @@ async function ensureActiveEvents(_db, regionId, now) {
 	}
 }
 /** Scores one Action against every active event of the region (Req 23.7). Runs inside the Action commit. */
-async function recordEventAction(db, accountId, regionId, actionKind, now = Date.now()) {
+async function recordEventAction(_db, accountId, regionId, actionKind, now = Date.now()) {
 	if (!EVENT_TEMPLATES.some((t) => t.points[actionKind] > 0)) return;
 	const r = getRedis();
 	const events = (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now);
 	for (const e of events) {
 		const t = getTemplate(e.templateId);
 		if (!t) continue;
-		const pts = t.points[actionKind] ?? 0;
-		if (pts <= 0) continue;
-		e.scores = addScore(e.scores, accountId, pts);
+		if ((t.points[actionKind] ?? 0) <= 0) continue;
+		e.scores = addScore(e.scores, t, {
+			startsAt: e.startsAt,
+			endsAt: e.endsAt
+		}, accountId, actionKind, now);
 		await saveEvent(e, r);
 	}
 }
@@ -113382,10 +113401,7 @@ async function settleDueEvents(now = Date.now(), filter = {}) {
 			await saveEvent(e, r);
 			continue;
 		}
-		const plan = planRewards(t, rankScores(e.scores).map((x) => ({
-			accountId: x.accountId,
-			score: x.value
-		})));
+		const plan = planRewards(t, e.scores, e.rewarded);
 		for (const reward of plan) {
 			if (e.rewarded.includes(reward.accountId)) continue;
 			const loaded = await loadCity(reward.accountId, { redis: r });
@@ -113654,13 +113670,8 @@ async function failProject(project, now) {
 	for (const [accountId, items] of Object.entries(project.contributors)) for (let attempt = 0; attempt < 3; attempt++) {
 		const loaded = await loadCity(accountId, { redis: r });
 		if (!loaded.ok) break;
-		const queue = [...loaded.city.state.tradeReturnQueue ?? []];
-		for (const [itemId, qty] of Object.entries(items)) queue.push({
-			itemId,
-			quantity: qty,
-			at: now,
-			reason: "project_failed"
-		});
+		const queue = { ...loaded.city.state.tradeReturnQueue ?? {} };
+		for (const [itemId, qty] of Object.entries(items)) queue[itemId] = (queue[itemId] ?? 0) + qty;
 		const next = {
 			...loaded.city.state,
 			tradeReturnQueue: queue
@@ -114023,7 +114034,7 @@ async function claimSeasonTier(accountId, tier, now = Date.now()) {
 		...before,
 		simoleons: Math.min(CURRENCY.cap, before.simoleons + res.simoleons)
 	};
-	row.claimed = res.progress.claimed;
+	row.claimed = [...res.progress.claimed];
 	if (!(await commitCity(accountId, after, loaded.city.version, {
 		redis: r,
 		extra: async (txn) => {
@@ -116753,22 +116764,13 @@ app.post("/internal/menu/create-post", async (c) => {
 	}
 });
 app.post("/internal/scheduler/daily", async (c) => {
-	const { expireDueOrders } = await Promise.resolve().then(() => market_exports);
-	const { expireDueContracts } = await Promise.resolve().then(() => contracts_exports);
 	const { settleDueProjects } = await Promise.resolve().then(() => projects_exports);
 	const { settleDueEvents } = await Promise.resolve().then(() => regionEvents_exports);
-	const { settleDueRounds, processDueRewards, processMonsterStrikes, sweepCityWars } = await Promise.resolve().then(() => cityWars_exports);
 	const { refreshLeaderboards } = await Promise.resolve().then(() => leaderboards_exports);
 	const now = Date.now();
 	const results = await Promise.allSettled([
-		expireDueOrders(now),
-		expireDueContracts(now),
 		settleDueProjects(now),
 		settleDueEvents(now),
-		settleDueRounds(now),
-		processDueRewards(now),
-		processMonsterStrikes(now),
-		sweepCityWars(now),
 		refreshLeaderboards(0)
 	]);
 	return c.json({

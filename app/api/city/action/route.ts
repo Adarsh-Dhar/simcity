@@ -35,6 +35,7 @@ export const POST = withDatabaseGuard(
       } catch (err) {
         if (isDatabaseUnavailable(err)) throw err
         // Commit failure: the transaction rolled back, so nothing was applied (Req 8.12, 11.3).
+        console.error("action commit failed", { requestId: ctx.requestId, accountId: ctx.accountId, kind: body.kind, err })
         logRejection(ctx.requestId, ctx.accountId, "action_not_applied")
         return errorResponse(503, ERROR_CODES.databaseUnavailable)
       }

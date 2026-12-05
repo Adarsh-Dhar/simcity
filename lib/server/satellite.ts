@@ -8,7 +8,7 @@ import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { loadCity } from "./cities"
 import { docGet, docSet, getRedis, tableAll, type RedisLike } from "./db"
-import { checkReplay, IdempotencyMismatchError, recordApplied, type KvStore } from "./idempotency"
+import { checkReplay, IdempotencyMismatchError, recordAppliedInTxn, type KvStore } from "./idempotency"
 import { writeLedger } from "./ledger"
 import { commitCity } from "./cities"
 
@@ -194,7 +194,7 @@ export async function transferBetweenCities(input: TransferInput): Promise<Trans
       await docSet(TABLE, sat.id, satDoc, r)
       await writeAudit(txn, input.accountId, "satellite_transfer", { direction: input.direction, satelliteId: sat.id }, now)
       const body: TransferBody = { city: nextMain, cityVersion: main.city.version + 1, satellite: nextSat, satelliteVersion: satDoc.version, serverTime: now }
-      await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
+      await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
     },
   })
   if (!committed.ok) {

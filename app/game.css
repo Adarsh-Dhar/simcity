@@ -149,6 +149,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-map.is-3d { padding: 0; }
 .mn-map.is-3d > div { height: 100%; }
 .mn-map.is-3d canvas { display: block; }
+.mn-map-fs { position: absolute; top: 10px; right: 10px; z-index: 6; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: #ffffffd9; color: #547083; display: grid; place-items: center; box-shadow: 0 4px 12px #20384d26; }
+.mn-map-fs:hover { background: #fff; color: #2379bd; }
+
+/* ---------- My City full screen ---------- */
+.mn-shell.city-fullscreen .mn-city-body { position: fixed; inset: 0; z-index: 58; padding: 0; background: #fff; }
+.mn-shell.city-fullscreen .mn-city-header,
+.mn-shell.city-fullscreen .mn-side,
+.mn-shell.city-fullscreen .mn-overlay-bar,
+.mn-shell.city-fullscreen .mn-map-foot { display: none; }
+.mn-shell.city-fullscreen .mn-city-layout { grid-template-columns: minmax(0, 1fr); max-width: none; height: 100%; gap: 0; }
+.mn-shell.city-fullscreen .mn-map { border-radius: 0; border: 0; box-shadow: none; min-height: 0; }
+.mn-shell.city-fullscreen .mn-toast { z-index: 70; }
 .mn-placing-bar.move { background: #e8f4ff; border-color: #c8e3f7; color: #2379bd; }
 .mn-placing-bar.demolish { background: #fdeeee; border-color: #f3c8c8; color: #a03d38; }
 .mn-overlay-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -229,6 +241,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .mn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mn-city-layout, .mn-build-layout { grid-template-columns: 1fr; }
   .mn-side { max-height: 380px; }
+}
+/* Stacked city layout (< 1024px): the page scrolls so the side panel below the
+   map stays reachable, and the map gets a real share of the viewport height. */
+@media (max-width: 1023px) {
+  .mn-city-body { overflow-y: auto; }
+  .mn-city-layout { height: auto; min-height: 100%; }
+  .mn-map.is-3d { min-height: 55dvh; }
+  .mn-side { max-height: none; overflow-y: visible; }
 }
 @media (max-width: 720px) {
   .mn-city-header { padding: 10px 12px; gap: 8px; }
@@ -337,7 +357,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Compact_Layout (< 768px): bottom navigation, full-screen panels (Req 21.1, 21.4, 21.8) ---------- */
 @media (max-width: 767px) {
-  .mn-shell { padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
+  .mn-shell { padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)); }
   .mn-header-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; width: 100%; max-width: 100vw;
     display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 2px;
@@ -346,19 +366,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
     order: 0; -webkit-overflow-scrolling: touch;
   }
   .mn-header-nav .mn-nav-btn { flex: 0 0 auto; flex-direction: column; justify-content: center; gap: 2px; min-width: 56px; min-height: 44px; font-size: 10px; }
-  .mn-page { min-height: 100dvh; width: 100%; }
-  .mn-main { min-height: calc(100dvh - 60px); }
+  .mn-page { min-height: 0; width: 100%; }
+  .mn-main { min-height: 0; }
+  .mn-city-header { row-gap: 8px; }
+  .mn-topstats, .mn-panel-toggles {
+    flex: 1 1 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    margin-left: 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .mn-topstats::-webkit-scrollbar, .mn-panel-toggles::-webkit-scrollbar { display: none; }
+  .mn-topstats > *, .mn-panel-toggles > * { flex: none; }
+  .mn-map-wrap { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .mn-side { overflow-y: auto; overscroll-behavior: contain; }
+  .mn-overlay-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .mn-overlay-bar::-webkit-scrollbar { display: none; }
+  .mn-overlay-bar > *, .mn-overlay-group > * { flex: none; }
+  .mn-overlay-group { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
   .mn-toast { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   /* the 3D scene owns touch gestures: drag pans, pinch zooms, tap selects */
   .mn-map.is-3d canvas { touch-action: none; }
   .mn-map { cursor: default; }
-  .mn-panel-toggles { flex-wrap: wrap; }
 }
 
 /* ---------- build menu bottom sheet below 768px (Req 15.9) ---------- */
 @media (max-width: 767px) {
   .mn-build-list.mn-bottom-sheet {
-    position: fixed; left: 0; right: 0; bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+    position: fixed; left: 0; right: 0; bottom: calc(54px + env(safe-area-inset-bottom, 0px));
     max-height: 55dvh; overflow-y: auto; z-index: 40;
     border-radius: 16px 16px 0 0; box-shadow: 0 -6px 20px rgba(0, 0, 0, .18);
     touch-action: pan-y; overscroll-behavior: contain;

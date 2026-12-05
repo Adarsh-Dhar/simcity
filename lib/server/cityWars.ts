@@ -39,7 +39,7 @@ import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { commitCity, loadCity, allCityMeta, type StoredCity } from "./cities"
 import { docGet, docSet, getRedis, tableAll, type RedisLike } from "./db"
-import { checkReplay, IdempotencyMismatchError, recordApplied } from "./idempotency"
+import { checkReplay, IdempotencyMismatchError, recordAppliedInTxn } from "./idempotency"
 import { writeLedger } from "./ledger"
 import { getOwnClub, type ClubView } from "./clubs"
 import { getAccount } from "./accounts"
@@ -456,7 +456,7 @@ async function commitCombat(
       await saveRound(ctx.doc, r)
       await writeAudit(txn, input.accountId, reason, { roundId: ctx.doc.id, points, ...extra }, now)
       body = { ok: true, city: next, cityVersion: stored.version + 1, serverTime: now, points, ...extra }
-      await recordApplied(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
+      await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn)
     },
   })
   if (committed.ok) return body!
