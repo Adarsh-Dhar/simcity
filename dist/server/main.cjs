@@ -102442,7 +102442,7 @@ async function commitCity(accountId, state, expectedVersion, opts = {}) {
 	const r = opts.redis ?? getRedis();
 	const key = cityDocKey(accountId);
 	for (let attempt = 0; attempt < 5; attempt++) {
-		const txn = await r.watch(key, metaKey());
+		const txn = await r.watch(key, metaKey(), ...opts.watchKeys ?? []);
 		if (await r.get(key) === void 0) {
 			await txn.discard().catch(() => void 0);
 			return {
@@ -102453,6 +102453,13 @@ async function commitCity(accountId, state, expectedVersion, opts = {}) {
 		const meta = await metaFor(accountId, r);
 		const currentVersion = meta?.version ?? 0;
 		if (currentVersion !== expectedVersion) {
+			await txn.discard().catch(() => void 0);
+			return {
+				ok: false,
+				error: ERROR_CODES.versionConflict
+			};
+		}
+		if (opts.guard && !await opts.guard(r)) {
 			await txn.discard().catch(() => void 0);
 			return {
 				ok: false,
@@ -103425,25 +103432,25 @@ function storeGet(run) {
 	return withDatabaseGuard(withAuth(async (_req, ctx) => storeOutcomeResponse(await run(ctx.accountId), ctx.requestId, ctx.accountId)));
 }
 // app/api/airport/build/route.ts
-var route_exports$74 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$50,
-	dynamic: () => dynamic$74,
-	runtime: () => runtime$72
+var route_exports$78 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$52,
+	dynamic: () => dynamic$78,
+	runtime: () => runtime$76
 });
-var runtime$72 = "nodejs";
-var dynamic$74 = "force-dynamic";
+var runtime$76 = "nodejs";
+var dynamic$78 = "force-dynamic";
 /** POST /api/airport/build: pays the cost and starts the build timer (Req 15.3, 19.3). */
-var POST$50 = storePost(object({ ...mutationFields }).strict(), "airport_build", (base) => buildAirport(base));
+var POST$52 = storePost(object({ ...mutationFields }).strict(), "airport_build", (base) => buildAirport(base));
 // app/api/airport/claim/route.ts
-var route_exports$73 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$49,
-	dynamic: () => dynamic$73,
-	runtime: () => runtime$71
+var route_exports$77 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$51,
+	dynamic: () => dynamic$77,
+	runtime: () => runtime$75
 });
-var runtime$71 = "nodejs";
-var dynamic$73 = "force-dynamic";
+var runtime$75 = "nodejs";
+var dynamic$77 = "force-dynamic";
 /** POST /api/airport/claim: grants a finished dispatch's reward once (Req 15.9 to 15.11, 19.4). */
-var POST$49 = storePost(object({
+var POST$51 = storePost(object({
 	...mutationFields,
 	planeId: string().min(1).max(64)
 }).strict(), "airport_claim", (base, b) => claimPlaneReward({
@@ -103451,15 +103458,15 @@ var POST$49 = storePost(object({
 	planeId: b.planeId
 }));
 // app/api/airport/dispatch/route.ts
-var route_exports$72 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$48,
-	dynamic: () => dynamic$72,
-	runtime: () => runtime$70
+var route_exports$76 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$50,
+	dynamic: () => dynamic$76,
+	runtime: () => runtime$74
 });
-var runtime$70 = "nodejs";
-var dynamic$72 = "force-dynamic";
+var runtime$74 = "nodejs";
+var dynamic$76 = "force-dynamic";
 /** POST /api/airport/dispatch: sends a plane to an Airline_Destination (Req 15.6 to 15.8, 19.4). */
-var POST$48 = storePost(object({
+var POST$50 = storePost(object({
 	...mutationFields,
 	planeId: string().min(1).max(64),
 	destinationId: string().min(1).max(64)
@@ -103469,25 +103476,25 @@ var POST$48 = storePost(object({
 	destinationId: b.destinationId
 }));
 // app/api/airport/route.ts
-var route_exports$71 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$33,
-	dynamic: () => dynamic$71,
-	runtime: () => runtime$69
+var route_exports$75 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$36,
+	dynamic: () => dynamic$75,
+	runtime: () => runtime$73
 });
-var runtime$69 = "nodejs";
-var dynamic$71 = "force-dynamic";
+var runtime$73 = "nodejs";
+var dynamic$75 = "force-dynamic";
 /** GET /api/airport: Airport state, plane timers and destinations (Req 15.14, 19.2). */
-var GET$33 = storeGet((accountId) => getAirport(accountId));
+var GET$36 = storeGet((accountId) => getAirport(accountId));
 // app/api/airport/skip/route.ts
-var route_exports$70 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$47,
-	dynamic: () => dynamic$70,
-	runtime: () => runtime$68
+var route_exports$74 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$49,
+	dynamic: () => dynamic$74,
+	runtime: () => runtime$72
 });
-var runtime$68 = "nodejs";
-var dynamic$70 = "force-dynamic";
+var runtime$72 = "nodejs";
+var dynamic$74 = "force-dynamic";
 /** POST /api/airport/skip: pays SimCash to finish the build (Req 15.4, 19.3). */
-var POST$47 = storePost(object({ ...mutationFields }).strict(), "airport_skip", (base) => skipAirportTimer(base));
+var POST$49 = storePost(object({ ...mutationFields }).strict(), "airport_skip", (base) => skipAirportTimer(base));
 // lib/game/shipments.ts
 function hashString$3(text) {
 	let h = 0x811c9dc5;
@@ -106140,12 +106147,12 @@ function findLimitViolation(before, after) {
 	if (used > storageCapacity(after) && used > storageUsed(before.inventory)) return ERROR_CODES.storageFull;
 	return null;
 }
-var MAX_ATTEMPTS = 4;
+var MAX_ATTEMPTS$1 = 4;
 /** Applies one Action to an Account's City with optimistic concurrency. */
 async function runAction(input) {
 	const clock = input.clock ?? Date.now;
 	const r = getRedis();
-	for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+	for (let attempt = 0; attempt < MAX_ATTEMPTS$1; attempt++) {
 		const loaded = await loadCity(input.accountId, { redis: r });
 		if (!loaded.ok) return loaded.error === ERROR_CODES.newerVersion ? { kind: "newer_version" } : { kind: "not_found" };
 		const stored = loaded.city;
@@ -106277,21 +106284,21 @@ async function loadSettledCity(accountId, clock = Date.now) {
 	};
 }
 // app/api/city/action/route.ts
-var route_exports$69 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$46,
-	dynamic: () => dynamic$69,
-	runtime: () => runtime$67
+var route_exports$73 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$48,
+	dynamic: () => dynamic$73,
+	runtime: () => runtime$71
 });
-var runtime$67 = "nodejs";
-var dynamic$69 = "force-dynamic";
-var BodySchema$2 = preprocess(stripClientTimestamps, CityActionSchema);
+var runtime$71 = "nodejs";
+var dynamic$73 = "force-dynamic";
+var BodySchema$3 = preprocess(stripClientTimestamps, CityActionSchema);
 /** POST /api/city/action: runs one Engine Action through the pipeline (Req 9.4, 9.7, 9.10, 9.11). */
-var POST$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$48 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(BodySchema$2, async (_req, body) => {
+	return withValidation(BodySchema$3, async (_req, body) => {
 		try {
 			return toActionResponse(ctx, await runAction({
 				accountId: ctx.accountId,
@@ -106331,17 +106338,17 @@ async function migrateStoredCity(_accountId, _clock = Date.now) {
 	};
 }
 // app/api/city/migrate/route.ts
-var route_exports$68 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$45,
-	dynamic: () => dynamic$68
+var route_exports$72 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$47,
+	dynamic: () => dynamic$72
 });
-var dynamic$68 = "force-dynamic";
+var dynamic$72 = "force-dynamic";
 object({ save: object({
 	v: number$1().int().optional(),
 	city: record(string(), unknown())
 }) });
 /** POST /api/city/migrate: Local_Save upload. On Reddit there are no local saves; always invalid_save. */
-var POST$45 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
+var POST$47 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
 	const r = await migrateLocalSave(ctx.accountId, body.save);
 	if (!r.ok) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidSave);
@@ -106508,15 +106515,15 @@ async function convertLegacyTrade(accountId, _clock = Date.now, r = getRedis()) 
 	};
 }
 // app/api/city/route.ts
-var route_exports$67 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$32,
-	dynamic: () => dynamic$67,
-	runtime: () => runtime$66
+var route_exports$71 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$35,
+	dynamic: () => dynamic$71,
+	runtime: () => runtime$70
 });
-var runtime$66 = "nodejs";
-var dynamic$67 = "force-dynamic";
+var runtime$70 = "nodejs";
+var dynamic$71 = "force-dynamic";
 /** GET /api/city: the City settled to Server_Time, with `serverTime` and `cityVersion` (Req 9.5, 11.8). */
-var GET$32 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$35 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const redditUsername = await reddit.getCurrentUsername().catch(() => void 0);
 	const account = await ensureAccount(ctx.accountId, redditUsername);
 	if (!account.ok) return errorResponse(404, account.error);
@@ -106867,17 +106874,17 @@ async function transferBetweenCities(input) {
 	};
 }
 // app/api/city/satellite/route.ts
-var route_exports$66 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$31,
-	POST: () => POST$44,
-	dynamic: () => dynamic$66,
-	runtime: () => runtime$65
+var route_exports$70 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$34,
+	POST: () => POST$46,
+	dynamic: () => dynamic$70,
+	runtime: () => runtime$69
 });
-var runtime$65 = "nodejs";
-var dynamic$66 = "force-dynamic";
+var runtime$69 = "nodejs";
+var dynamic$70 = "force-dynamic";
 var CreateSchema = object({ themeId: string().min(1).max(64) }).strict();
 /** GET /api/city/satellite: the Satellite_City settled to Server_Time, if any (Req 26.4, 26.9). */
-var GET$31 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$34 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getSatellite(ctx.accountId);
 	return okResponse({
 		satellite: r.satellite ? {
@@ -106905,7 +106912,7 @@ var GET$31 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/city/satellite: founds the Account's Satellite_City in a Themed_Region (Req 26.1-26.3). */
-var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -106934,13 +106941,13 @@ var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city/transfer/route.ts
-var route_exports$65 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$43,
-	dynamic: () => dynamic$65,
-	runtime: () => runtime$64
+var route_exports$69 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$45,
+	dynamic: () => dynamic$69,
+	runtime: () => runtime$68
 });
-var runtime$64 = "nodejs";
-var dynamic$65 = "force-dynamic";
+var runtime$68 = "nodejs";
+var dynamic$69 = "force-dynamic";
 var TransferSchema = object({
 	direction: _enum(["to_satellite", "to_main"]),
 	items: record(string().min(1).max(64), number$1()).refine((r) => Object.keys(r).length <= 64),
@@ -106949,7 +106956,7 @@ var TransferSchema = object({
 	idempotencyKey: string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
 }).strict();
 /** POST /api/city/transfer: moves items between the City and its Satellite_City atomically (Req 26.6-26.8). */
-var POST$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -107958,20 +107965,20 @@ function combatFailureResponse(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : f.error === ERROR_CODES.forbidden ? 403 : f.error === ERROR_CODES.versionConflict ? 409 : 400, f.error, f.fields);
 }
 // app/api/city-wars/attack/route.ts
-var route_exports$64 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$42,
-	dynamic: () => dynamic$64,
-	runtime: () => runtime$63
+var route_exports$68 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$44,
+	dynamic: () => dynamic$68,
+	runtime: () => runtime$67
 });
-var runtime$63 = "nodejs";
-var dynamic$64 = "force-dynamic";
+var runtime$67 = "nodejs";
+var dynamic$68 = "force-dynamic";
 var Schema$22 = object({
 	...combatBaseShape,
 	actionId: string().min(1).max(64),
 	targetAccountId: uuid().optional()
 }).strict();
 /** POST /api/city-wars/attack: Attack_Action on a rival member or a defence action (Req 7.4-7.7). */
-var POST$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -107998,20 +108005,20 @@ var POST$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/disaster/route.ts
-var route_exports$63 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$41,
-	dynamic: () => dynamic$63,
-	runtime: () => runtime$62
+var route_exports$67 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$43,
+	dynamic: () => dynamic$67,
+	runtime: () => runtime$66
 });
-var runtime$62 = "nodejs";
-var dynamic$63 = "force-dynamic";
+var runtime$66 = "nodejs";
+var dynamic$67 = "force-dynamic";
 var Schema$21 = object({
 	...combatBaseShape,
 	cardId: string().min(1).max(64),
 	targetAccountId: uuid()
 }).strict();
 /** POST /api/city-wars/disaster: plays an owned Disaster_Card on a rival member (Req 8.2, 8.3). */
-var POST$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108044,14 +108051,14 @@ function competitionFailureResponse(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : f.error === ERROR_CODES.alreadyExists ? 409 : 400, f.error, f.fields);
 }
 // app/api/city-wars/matchmake/route.ts
-var route_exports$62 = /* @__PURE__ */ __exportAll({
+var route_exports$66 = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE$4,
-	POST: () => POST$40,
-	dynamic: () => dynamic$62,
-	runtime: () => runtime$61
+	POST: () => POST$42,
+	dynamic: () => dynamic$66,
+	runtime: () => runtime$65
 });
-var runtime$61 = "nodejs";
-var dynamic$62 = "force-dynamic";
+var runtime$65 = "nodejs";
+var dynamic$66 = "force-dynamic";
 var EmptySchema = object({}).strict();
 /**
 * POST /api/city-wars/matchmake: a Club leader puts the Club into the matching
@@ -108059,7 +108066,7 @@ var EmptySchema = object({}).strict();
 * the sweep runs and the caller's round is returned; `war` is null and
 * `searching` true until the Club is paired (Req 6.2-6.6, 30.1, 30.2).
 */
-var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108088,19 +108095,19 @@ var DELETE$4 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return okResponse({});
 }));
 // app/api/city-wars/monster/attack/route.ts
-var route_exports$61 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$39,
-	dynamic: () => dynamic$61,
-	runtime: () => runtime$60
+var route_exports$65 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$41,
+	dynamic: () => dynamic$65,
+	runtime: () => runtime$64
 });
-var runtime$60 = "nodejs";
-var dynamic$61 = "force-dynamic";
+var runtime$64 = "nodejs";
+var dynamic$65 = "force-dynamic";
 var Schema$20 = object({
 	...combatBaseShape,
 	actionId: string().min(1).max(64)
 }).strict();
 /** POST /api/city-wars/monster/attack: defence action against the round's monster (Req 9.2, 9.4). */
-var POST$39 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108127,19 +108134,19 @@ var POST$39 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/repair/route.ts
-var route_exports$60 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$38,
-	dynamic: () => dynamic$60,
-	runtime: () => runtime$59
+var route_exports$64 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$40,
+	dynamic: () => dynamic$64,
+	runtime: () => runtime$63
 });
-var runtime$59 = "nodejs";
-var dynamic$60 = "force-dynamic";
+var runtime$63 = "nodejs";
+var dynamic$64 = "force-dynamic";
 var Schema$19 = object({
 	...combatBaseShape,
 	buildingId: string().min(1).max(128)
 }).strict();
 /** POST /api/city-wars/repair: repairs a damaged building for a cost (Req 7.9). */
-var POST$38 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108166,15 +108173,15 @@ var POST$38 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/route.ts
-var route_exports$59 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$30,
-	dynamic: () => dynamic$59,
-	runtime: () => runtime$58
+var route_exports$63 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$33,
+	dynamic: () => dynamic$63,
+	runtime: () => runtime$62
 });
-var runtime$58 = "nodejs";
-var dynamic$59 = "force-dynamic";
+var runtime$62 = "nodejs";
+var dynamic$63 = "force-dynamic";
 /** GET /api/city-wars: the caller's Club round (current or latest), scores and reward states (Req 30.3, 30.5-30.8). */
-var GET$30 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$33 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getCityWar(ctx.accountId);
 	if (!r.ok) return competitionFailureResponse(ctx, r);
 	return okResponse({
@@ -108263,14 +108270,14 @@ async function listClubMessages(accountId, since) {
 	};
 }
 // app/api/clubs/chat/route.ts
-var route_exports$58 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$29,
-	POST: () => POST$37,
-	dynamic: () => dynamic$58,
-	runtime: () => runtime$57
+var route_exports$62 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$32,
+	POST: () => POST$39,
+	dynamic: () => dynamic$62,
+	runtime: () => runtime$61
 });
-var runtime$57 = "nodejs";
-var dynamic$58 = "force-dynamic";
+var runtime$61 = "nodejs";
+var dynamic$62 = "force-dynamic";
 var SendSchema = object({ text: string().max(5e3) }).strict();
 function failureResponse$3(ctx, f) {
 	logRejection(ctx.requestId, ctx.accountId, f.error);
@@ -108278,14 +108285,14 @@ function failureResponse$3(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.forbidden ? 403 : 400, f.error, f.fields);
 }
 /** GET /api/clubs/chat[?since=<cursor>]: own-Club history (latest 100, oldest first) or messages after the cursor. */
-var GET$29 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$32 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const since = new URL(req.url).searchParams.get("since") ?? void 0;
 	const r = await listClubMessages(ctx.accountId, since);
 	if (!r.ok) return failureResponse$3(ctx, r);
 	return okResponse({ messages: r.messages }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/clubs/chat: `{text}` sends a message to the caller's Club (Req 29.7-29.10, 29.17). */
-var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$39 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108297,15 +108304,15 @@ var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/clubs/route.ts
-var route_exports$57 = /* @__PURE__ */ __exportAll({
+var route_exports$61 = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE$3,
-	GET: () => GET$28,
-	POST: () => POST$36,
-	dynamic: () => dynamic$57,
-	runtime: () => runtime$56
+	GET: () => GET$31,
+	POST: () => POST$38,
+	dynamic: () => dynamic$61,
+	runtime: () => runtime$60
 });
-var runtime$56 = "nodejs";
-var dynamic$57 = "force-dynamic";
+var runtime$60 = "nodejs";
+var dynamic$61 = "force-dynamic";
 var PostSchema$3 = discriminatedUnion("action", [
 	object({
 		action: literal("create"),
@@ -108342,7 +108349,7 @@ function respond(ctx, r) {
 	return okResponse(rest);
 }
 /** GET /api/clubs: the caller's Club (with members) and Clubs it can join. */
-var GET$28 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$31 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const club = await getOwnClub(ctx.accountId);
 	return okResponse({
 		club,
@@ -108350,7 +108357,7 @@ var GET$28 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/clubs: `{action: create|join|invite|leave|transfer|setRole, ...}` (Req 29.1-29.6, 29.13-29.15). */
-var POST$36 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$38 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108374,6 +108381,652 @@ var DELETE$3 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	}
 	return withValidation(DeleteSchema$1, async (_req, body) => respond(ctx, await removeClubMember(ctx.accountId, body.accountId)))(req, ctx);
 }));
+// lib/shared/community.ts
+/**
+* Types and constants shared by the Community City server and client.
+* Must stay free of server-only imports (this file is bundled into the webview).
+*/
+var COMMUNITY_CITY_ID = "community";
+var COMMUNITY_ROLES = [
+	"builder",
+	"planner",
+	"entrepreneur",
+	"engineer"
+];
+/** Tunable balance settings (the design calls these "initial settings, not permanent"). */
+var COMMUNITY_CONFIG = {
+	/** Wallet every new player starts with. */
+	starterWallet: 1250,
+	/** Treasury the shared city starts with. */
+	starterTreasury: 25e3,
+	/** Work orders per player per UTC day. */
+	dailyWorkOrders: 3,
+	/** Activity feed entries kept. */
+	activityMax: 200
+};
+var COMMUNITY_ERRORS = {
+	actionNotAllowed: "action_not_allowed",
+	notOwner: "not_owner",
+	modOnly: "mod_only",
+	noWorkOrders: "no_work_orders",
+	insufficientWallet: "insufficient_wallet",
+	unsupportedCost: "unsupported_cost",
+	busy: "community_busy"
+};
+// lib/server/community.ts
+var community_exports = /* @__PURE__ */ __exportAll({
+	ensureCommunityCity: () => ensureCommunityCity,
+	recordDailySnapshot: () => recordDailySnapshot
+});
+/**
+* Community City: ONE persistent city per subreddit installation, edited by many players.
+*
+* Design (see the plan):
+*  - The shared city is an ordinary `StoredCity` stored under `COMMUNITY_CITY_ID`, so the whole
+*    existing engine, renderer and settle() logic keep working unchanged.
+*  - Every City Action goes through `runCommunityAction`, which (1) allowlists the action kind,
+*    (2) checks ownership/moderator rules from a before/after diff, (3) bills the PLAYER'S wallet
+*    (not the treasury) from the Simoleon delta, (4) consumes a daily work order, and (5) commits
+*    city + player + activity feed atomically.
+*  - The client's `cityVersion` is NOT used for concurrency. With many players it would conflict
+*    on almost every request. The server retries on fresh state and validates semantically
+*    (plot empty, wallet funded, ownership) instead.
+*/
+var PLAYER_TABLE = "player";
+var playerKey = (id) => docKey$1(PLAYER_TABLE, id);
+var ACTIVITY_KEY = "z:activity";
+var CONTRIB_KEY = "z:contrib";
+var MODS_CACHE_KEY = "key:community:mods";
+var dayKey = (now) => new Date(now).toISOString().slice(0, 10);
+function newPlayer(id, username, now) {
+	return {
+		id,
+		username,
+		role: "builder",
+		wallet: COMMUNITY_CONFIG.starterWallet,
+		rev: 0,
+		workOrders: {
+			date: dayKey(now),
+			used: 0
+		},
+		stats: {
+			built: 0,
+			spent: 0
+		},
+		joinedAt: now
+	};
+}
+/** Creates the player on first use. Atomic: concurrent first requests converge on one document. */
+async function ensurePlayer(id, username, now = Date.now(), r = getRedis()) {
+	const key = playerKey(id);
+	for (let attempt = 0; attempt < 5; attempt++) {
+		const existing = await r.get(key);
+		if (existing !== void 0) return JSON.parse(existing);
+		const txn = await r.watch(key);
+		if (await r.get(key) !== void 0) {
+			await txn.discard().catch(() => void 0);
+			continue;
+		}
+		const doc = newPlayer(id, username, now);
+		await txn.multi();
+		await txn.set(key, JSON.stringify(doc));
+		const res = await txn.exec();
+		if (res !== null && res !== void 0) return doc;
+	}
+	const final = await r.get(key);
+	if (final === void 0) throw new Error("could not create player");
+	return JSON.parse(final);
+}
+async function getPlayer(id, r = getRedis()) {
+	return docGet(PLAYER_TABLE, id, r);
+}
+/** Sets the player's (cosmetic) role. Roles are specialisations, not permissions, in this release. */
+async function setPlayerRole(id, role, r = getRedis()) {
+	if (!COMMUNITY_ROLES.includes(role)) return void 0;
+	const key = playerKey(id);
+	for (let attempt = 0; attempt < 5; attempt++) {
+		const txn = await r.watch(key);
+		const raw = await r.get(key);
+		if (raw === void 0) {
+			await txn.discard().catch(() => void 0);
+			return;
+		}
+		const doc = JSON.parse(raw);
+		const next = {
+			...doc,
+			role,
+			rev: doc.rev + 1
+		};
+		await txn.multi();
+		await txn.set(key, JSON.stringify(next));
+		const res = await txn.exec();
+		if (res !== null && res !== void 0) return next;
+	}
+}
+function toMe(p, isModerator, now) {
+	const used = p.workOrders.date === dayKey(now) ? p.workOrders.used : 0;
+	return {
+		id: p.id,
+		username: p.username,
+		role: p.role,
+		wallet: p.wallet,
+		workOrdersLeft: Math.max(0, COMMUNITY_CONFIG.dailyWorkOrders - used),
+		workOrdersPerDay: COMMUNITY_CONFIG.dailyWorkOrders,
+		isModerator,
+		stats: p.stats
+	};
+}
+async function redditModeratorChecker(_playerId, username) {
+	const r = getRedis();
+	try {
+		const cached = await r.get(MODS_CACHE_KEY);
+		if (cached !== void 0) return JSON.parse(cached).includes(username.toLowerCase());
+		const subredditName = context.subredditName;
+		if (!subredditName) return false;
+		const names = (await reddit.getModerators({ subredditName }).all()).map((m) => m.username.toLowerCase());
+		await r.set(MODS_CACHE_KEY, JSON.stringify(names), { expireInSeconds: 600 });
+		return names.includes(username.toLowerCase());
+	} catch {
+		return false;
+	}
+}
+var moderatorChecker = redditModeratorChecker;
+var isModerator = (playerId, username) => moderatorChecker(playerId, username);
+/** Creates the one shared city if it doesn't exist. Idempotent and race-safe (createCity is atomic). */
+async function ensureCommunityCity(now = Date.now(), r = getRedis()) {
+	await createCity(COMMUNITY_CITY_ID, {
+		...createInitialCity(COMMUNITY_CITY_ID, now),
+		simoleons: COMMUNITY_CONFIG.starterTreasury
+	}, {
+		username: "community",
+		redis: r
+	});
+}
+/**
+* Allowlist. Anything NOT listed is rejected, which keeps the 60+ BuildIt actions (trade, clubs,
+* omega, disasters...) out of the shared city. Edit this table to open or close gameplay.
+*/
+var COMMUNITY_POLICY = {
+	placeBuilding: {
+		payer: "player",
+		workOrder: true
+	},
+	placeRoadPath: {
+		payer: "player",
+		workOrder: true
+	},
+	upgradeRoad: {
+		payer: "player",
+		workOrder: true
+	},
+	upgradeBuilding: {
+		payer: "player",
+		workOrder: true
+	},
+	requestResidentialUpgrade: {
+		payer: "player",
+		workOrder: true
+	},
+	moveBuilding: {
+		payer: "none",
+		workOrder: false
+	},
+	demolishBuilding: {
+		payer: "none",
+		workOrder: false
+	},
+	bulldozeBuilding: {
+		payer: "none",
+		workOrder: false
+	},
+	bulldozeRoadPath: {
+		payer: "none",
+		workOrder: false
+	},
+	collectTaxes: {
+		payer: "none",
+		workOrder: false
+	},
+	expandPlot: {
+		payer: "treasury",
+		workOrder: false,
+		modOnly: true
+	}
+};
+var ROAD_BUILDING_IDS = new Set(Object.values(ROAD_TYPES).map((r) => r.buildingId));
+var isRoadPiece = (b) => ROAD_BUILDING_IDS.has(b.type);
+/**
+* Ownership rule, computed from the before/after diff so it holds for every action kind:
+*  - removing any building requires owning it (or being a moderator);
+*  - moving/rotating a building, or changing its level/tier/plan, requires owning it,
+*    except road pieces, which anyone may upgrade (they pay for it).
+* Pieces without an owner (the starter City Hall, legacy data) can only be touched by moderators.
+*/
+function ownershipViolation(before, after, playerId, isMod) {
+	if (isMod) return null;
+	const afterById = new Map(after.buildings.map((b) => [b.id, b]));
+	for (const b of before.buildings) {
+		const a = afterById.get(b.id);
+		const mine = b.ownerId === playerId;
+		if (!a) {
+			if (!mine) return {
+				code: COMMUNITY_ERRORS.notOwner,
+				message: "You can only remove buildings you built."
+			};
+			continue;
+		}
+		const moved = a.x !== b.x || a.y !== b.y || a.rotation !== b.rotation || a.type !== b.type;
+		const levelled = a.level !== b.level || a.pendingLevel !== b.pendingLevel || a.tier !== b.tier || a.evolutionStage !== b.evolutionStage || a.plan !== b.plan;
+		if (isRoadPiece(b)) {
+			if ((a.x !== b.x || a.y !== b.y || a.rotation !== b.rotation) && !mine) return {
+				code: COMMUNITY_ERRORS.notOwner,
+				message: "You can only move roads you built."
+			};
+			continue;
+		}
+		if ((moved || levelled) && !mine) return {
+			code: COMMUNITY_ERRORS.notOwner,
+			message: "You can only change buildings you built."
+		};
+	}
+	return null;
+}
+/** True when the action took cityCash, inventory or special items. The community game doesn't support that. */
+function nonSimoleonCost(before, after) {
+	if (after.cityCash < before.cityCash) return true;
+	for (const [k, v] of Object.entries(before.inventory ?? {})) if (typeof v === "number" && (after.inventory?.[k] ?? 0) < v) return true;
+	for (const [k, v] of Object.entries(before.specialItems ?? {})) if (typeof v === "number" && (after.specialItems?.[k] ?? 0) < v) return true;
+	return false;
+}
+/** Stamps owner/time on new pieces, and records upgraders as contributors on changed ones. */
+function stampAuthorship(before, after, playerId, username, now) {
+	const beforeById = new Map(before.buildings.map((b) => [b.id, b]));
+	const buildings = after.buildings.map((b) => {
+		const prev = beforeById.get(b.id);
+		if (!prev) return {
+			...b,
+			ownerId: playerId,
+			ownerName: username,
+			builtAt: now
+		};
+		if ((b.level !== prev.level || b.pendingLevel !== prev.pendingLevel) && b.ownerId !== playerId) {
+			const list = b.contributors ?? [];
+			if (!list.includes(playerId) && list.length < 10) return {
+				...b,
+				contributors: [...list, playerId]
+			};
+		}
+		return b;
+	});
+	return {
+		...after,
+		buildings
+	};
+}
+/** "built 2 Cottage, 1 Dirt Road"-style summary of what an action added. */
+function describeChange(before, after, kind) {
+	const beforeIds = new Set(before.buildings.map((b) => b.id));
+	const afterIds = new Set(after.buildings.map((b) => b.id));
+	const added = after.buildings.filter((b) => !beforeIds.has(b.id));
+	const removed = before.buildings.filter((b) => !afterIds.has(b.id));
+	const tally = (list) => {
+		const m = /* @__PURE__ */ new Map();
+		for (const b of list) m.set(b.type, (m.get(b.type) ?? 0) + 1);
+		return [...m.entries()].map(([t, n]) => `${n} ${t}`).join(", ");
+	};
+	if (added.length) return `built ${tally(added)}`;
+	if (removed.length) return `removed ${tally(removed)}`;
+	switch (kind) {
+		case "upgradeBuilding":
+		case "requestResidentialUpgrade":
+		case "upgradeRoad": return "upgraded a building";
+		case "moveBuilding": return "moved a building";
+		case "collectTaxes": return "collected taxes";
+		case "expandPlot": return "expanded the city";
+		default: return kind;
+	}
+}
+var MAX_ATTEMPTS = 8;
+async function runCommunityAction(input) {
+	const clock = input.clock ?? Date.now;
+	const r = input.redis ?? getRedis();
+	const reject = (code, message) => ({
+		kind: "rejected",
+		code,
+		message,
+		serverTime: clock()
+	});
+	const policy = COMMUNITY_POLICY[input.kind];
+	if (!policy) return reject(COMMUNITY_ERRORS.actionNotAllowed, "That action isn't available in the community city.");
+	const mod = await isModerator(input.playerId, input.username);
+	if (policy.modOnly && !mod) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can do that for now.");
+	await ensureCommunityCity(clock(), r);
+	const pKey = playerKey(input.playerId);
+	const scopedKey = `${input.playerId}:${input.idempotencyKey}`;
+	for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID, { redis: r });
+		if (!loaded.ok) return loaded.error === ERROR_CODES.newerVersion ? { kind: "newer_version" } : { kind: "not_found" };
+		const stored = loaded.city;
+		const now = clock();
+		const player = await ensurePlayer(input.playerId, input.username, now, r);
+		try {
+			const replay = await checkReplay(input.playerId, input.idempotencyKey, input.requestHash, r);
+			if (replay) return {
+				kind: "replayed",
+				body: replay.result
+			};
+		} catch (e) {
+			if (e instanceof IdempotencyMismatchError) return { kind: "key_reuse" };
+			throw e;
+		}
+		const settled = settle(stored.state, now).state;
+		const today = dayKey(now);
+		const used = player.workOrders.date === today ? player.workOrders.used : 0;
+		if (policy.workOrder && used >= COMMUNITY_CONFIG.dailyWorkOrders) return reject(COMMUNITY_ERRORS.noWorkOrders, "You're out of work orders for today. They reset at 00:00 UTC.");
+		const result = input.apply(settled, now, scopedKey, /* @__PURE__ */ new Set());
+		if (!result.ok) return reject(result.error.code, result.error.message);
+		let next = result.state;
+		const violation = ownershipViolation(settled, next, input.playerId, mod);
+		if (violation) return reject(violation.code, violation.message);
+		if (nonSimoleonCost(settled, next)) return reject(COMMUNITY_ERRORS.unsupportedCost, "That action needs resources the community city doesn't support yet.");
+		const delta = next.simoleons - settled.simoleons;
+		let wallet = player.wallet;
+		let spent = 0;
+		if (policy.payer === "player") {
+			if (delta < 0) {
+				spent = -delta;
+				if (wallet < spent) return reject(COMMUNITY_ERRORS.insufficientWallet, `You need $${spent - wallet} more in your wallet.`);
+				wallet -= spent;
+				next = {
+					...next,
+					simoleons: settled.simoleons
+				};
+			} else if (delta > 0) {
+				wallet += delta;
+				next = {
+					...next,
+					simoleons: settled.simoleons
+				};
+			}
+		} else if (policy.payer === "none" && delta < 0) return reject(COMMUNITY_ERRORS.unsupportedCost, "That action unexpectedly costs money.");
+		else if (policy.payer === "treasury" && delta < 0 && !mod) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can spend the treasury for now.");
+		next = stampAuthorship(settled, next, input.playerId, player.username, now);
+		const limit = findLimitViolation(stored.state, next);
+		if (limit) return reject(limit, "That would exceed a game limit.");
+		const builtNonRoad = next.buildings.filter((b) => !settled.buildings.some((o) => o.id === b.id)).filter((b) => !isRoadPiece(b)).length;
+		const nextPlayer = {
+			...player,
+			wallet,
+			rev: player.rev + 1,
+			workOrders: {
+				date: today,
+				used: used + (policy.workOrder ? 1 : 0)
+			},
+			stats: {
+				built: player.stats.built + builtNonRoad,
+				spent: player.stats.spent + spent
+			}
+		};
+		const entry = {
+			id: `${now}-${input.playerId}-${input.idempotencyKey}`,
+			at: now,
+			playerId: input.playerId,
+			username: player.username,
+			kind: input.kind,
+			summary: describeChange(settled, next, input.kind),
+			...spent > 0 ? { cost: spent } : {}
+		};
+		let body;
+		const committed = await commitCity(COMMUNITY_CITY_ID, next, stored.version, {
+			redis: r,
+			lastSettledAt: new Date(now),
+			watchKeys: [pKey],
+			guard: async (rr) => {
+				const raw = await rr.get(pKey);
+				return raw !== void 0 && JSON.parse(raw).rev === player.rev;
+			},
+			extra: async (txn) => {
+				await writeLedger(txn, input.playerId, stored.id, stored.state, next, input.kind, now);
+				await txn.set(pKey, JSON.stringify(nextPlayer));
+				if (input.kind !== "collectTaxes") {
+					await txn.zAdd(ACTIVITY_KEY, {
+						member: JSON.stringify(entry),
+						score: now
+					});
+					await txn.zRemRangeByRank(ACTIVITY_KEY, 0, -(COMMUNITY_CONFIG.activityMax + 1));
+				}
+				await txn.zAdd(CONTRIB_KEY, {
+					member: input.playerId,
+					score: nextPlayer.stats.spent
+				});
+				body = {
+					city: next,
+					cityVersion: stored.version + 1,
+					serverTime: now,
+					events: result.events ?? [],
+					me: toMe(nextPlayer, mod, now)
+				};
+				await recordAppliedInTxn(input.playerId, input.idempotencyKey, input.requestHash, {
+					ok: true,
+					...body
+				}, txn);
+			}
+		});
+		if (committed.ok) return {
+			kind: "applied",
+			body
+		};
+		if (committed.error === ERROR_CODES.versionConflict) continue;
+		return { kind: "not_found" };
+	}
+	return {
+		kind: "busy",
+		serverTime: clock()
+	};
+}
+async function getActivity(limit = 50, r = getRedis()) {
+	return (await r.zRange(ACTIVITY_KEY, 0, Math.max(0, limit - 1), {
+		reverse: true,
+		by: "rank"
+	})).map((row) => JSON.parse(row.member));
+}
+async function getContributionLeaderboard(limit = 20, r = getRedis()) {
+	const rows = await r.zRange(CONTRIB_KEY, 0, Math.max(0, limit - 1), {
+		reverse: true,
+		by: "rank"
+	});
+	const out = [];
+	for (const row of rows) {
+		const p = await getPlayer(row.member, r);
+		out.push({
+			playerId: row.member,
+			username: p?.username ?? row.member,
+			spent: row.score
+		});
+	}
+	return out;
+}
+/** Called by the 00:00 scheduler: records a history row and posts a feed entry. Never mutates the city. */
+async function recordDailySnapshot(now = Date.now(), r = getRedis()) {
+	const loaded = await loadCity(COMMUNITY_CITY_ID, { redis: r });
+	if (!loaded.ok) return null;
+	const city = settle(loaded.city.state, now).state;
+	const snap = {
+		date: dayKey(now),
+		population: Math.floor(city.population ?? 0),
+		treasury: Math.floor(city.simoleons),
+		buildings: city.buildings.length,
+		builders: await r.zCard(CONTRIB_KEY)
+	};
+	await r.set(docKey$1("snapshot", snap.date), JSON.stringify(snap));
+	const entry = {
+		id: `daily-${snap.date}`,
+		at: now,
+		playerId: "system",
+		username: "City Hall",
+		kind: "daily",
+		summary: `Daily report: ${snap.population} residents, $${snap.treasury} in the treasury, ${snap.buildings} buildings`
+	};
+	await r.zAdd(ACTIVITY_KEY, {
+		member: JSON.stringify(entry),
+		score: now
+	});
+	await r.zRemRangeByRank(ACTIVITY_KEY, 0, -(COMMUNITY_CONFIG.activityMax + 1));
+	return snap;
+}
+// app/api/community/action/route.ts
+var route_exports$60 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$37,
+	dynamic: () => dynamic$60,
+	runtime: () => runtime$59
+});
+var runtime$59 = "nodejs";
+var dynamic$60 = "force-dynamic";
+var BodySchema$2 = preprocess(stripClientTimestamps, CityActionSchema);
+/** POST /api/community/action: one allowlisted City Action against the shared city, paid from the player's wallet. */
+var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(BodySchema$2, async (_req, body) => {
+		try {
+			const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+			const result = await runCommunityAction({
+				playerId: ctx.accountId,
+				username,
+				kind: body.kind,
+				idempotencyKey: body.idempotencyKey,
+				requestHash: hashRequest({
+					kind: body.kind,
+					payload: body.payload
+				}),
+				apply: engineCallFor(body)
+			});
+			switch (result.kind) {
+				case "applied": return Response.json({
+					ok: true,
+					...result.body
+				});
+				case "replayed": return Response.json(result.body);
+				case "rejected":
+					logRejection(ctx.requestId, ctx.accountId, result.code);
+					return Response.json({
+						ok: false,
+						error: result.code,
+						message: result.message,
+						serverTime: result.serverTime
+					});
+				case "key_reuse":
+					logRejection(ctx.requestId, ctx.accountId, "idempotency_key_reuse");
+					return errorResponse(409, ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
+				case "busy": return Response.json({
+					ok: false,
+					error: COMMUNITY_ERRORS.busy,
+					message: "The city is busy. Try again.",
+					serverTime: result.serverTime
+				}, { status: 503 });
+				case "newer_version": return errorResponse(409, ERROR_CODES.newerVersion);
+				case "not_found": return errorResponse(404, ERROR_CODES.notFound);
+			}
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			console.error("community action failed", {
+				requestId: ctx.requestId,
+				accountId: ctx.accountId,
+				kind: body.kind,
+				err
+			});
+			logRejection(ctx.requestId, ctx.accountId, "action_not_applied");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
+// app/api/community/city/route.ts
+var route_exports$59 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$30,
+	dynamic: () => dynamic$59,
+	runtime: () => runtime$58
+});
+var runtime$58 = "nodejs";
+var dynamic$59 = "force-dynamic";
+/**
+* GET /api/community/city: the ONE shared city, settled to Server_Time, plus the caller's player.
+* `?sinceVersion=N` makes polling cheap: when nothing has been committed since N the response is
+* `{ ok: true, unchanged: true }` without loading or sending the city document.
+*/
+var GET$30 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	const now = Date.now();
+	await ensureCommunityCity(now);
+	const player = await ensurePlayer(ctx.accountId, username, now);
+	const mod = await isModerator(ctx.accountId, player.username);
+	const since = new URL(req.url).searchParams.get("sinceVersion");
+	if (since !== null) {
+		const meta = await cityMeta(COMMUNITY_CITY_ID);
+		const known = Number(since);
+		if (meta && Number.isInteger(known) && meta.version === known) return okResponse({
+			unchanged: true,
+			cityVersion: meta.version,
+			serverTime: now,
+			me: toMe(player, mod, now)
+		}, { headers: { "Cache-Control": "no-store" } });
+	}
+	const r = await loadSettledCity(COMMUNITY_CITY_ID);
+	if (!r.ok) return r.error === ERROR_CODES.newerVersion ? errorResponse(409, ERROR_CODES.newerVersion) : errorResponse(404, ERROR_CODES.notFound);
+	return okResponse({
+		city: r.city,
+		cityVersion: r.cityVersion,
+		serverTime: r.serverTime,
+		username: player.username,
+		me: toMe(player, mod, now)
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+// app/api/community/feed/route.ts
+var route_exports$58 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$29,
+	dynamic: () => dynamic$58,
+	runtime: () => runtime$57
+});
+var runtime$57 = "nodejs";
+var dynamic$58 = "force-dynamic";
+/** GET /api/community/feed: recent activity (newest first) and the contribution leaderboard. */
+var GET$29 = withDatabaseGuard(withAuth(async (req) => {
+	const limit = Math.min(100, Math.max(1, Number(new URL(req.url).searchParams.get("limit")) || 50));
+	const [activity, leaderboard] = await Promise.all([getActivity(limit), getContributionLeaderboard(20)]);
+	return okResponse({
+		activity,
+		leaderboard
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+// app/api/community/me/route.ts
+var route_exports$57 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$28,
+	POST: () => POST$36,
+	dynamic: () => dynamic$57,
+	runtime: () => runtime$56
+});
+var runtime$56 = "nodejs";
+var dynamic$57 = "force-dynamic";
+/** GET /api/community/me: the caller's wallet, work orders, role and stats. */
+var GET$28 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	const now = Date.now();
+	await ensureCommunityCity(now);
+	const player = await ensurePlayer(ctx.accountId, username, now);
+	return okResponse({ me: toMe(player, await isModerator(ctx.accountId, player.username), now) }, { headers: { "Cache-Control": "no-store" } });
+}));
+var RoleBody = strictObject({ role: _enum(COMMUNITY_ROLES) });
+/** POST /api/community/me: choose a role (a specialisation, not a permission). */
+var POST$36 = withDatabaseGuard(withAuth(async (req, ctx) => withValidation(RoleBody, async (_req, body) => {
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	const now = Date.now();
+	await ensureCommunityCity(now);
+	await ensurePlayer(ctx.accountId, username, now);
+	const updated = await setPlayerRole(ctx.accountId, body.role);
+	if (!updated) return errorResponse(404, ERROR_CODES.notFound);
+	return okResponse({ me: toMe(updated, await isModerator(ctx.accountId, updated.username), now) });
+})(req, ctx)));
 // lib/game/competitions.ts
 var DAY$1 = 864e5;
 var COMPETITION_EPOCH_MS = 17e11;
@@ -116636,24 +117289,28 @@ var Hono = class extends Hono$1 {
 setSessionVerifier(devvitSessionVerifier);
 var app = new Hono();
 var routeModules = /* #__PURE__ */ Object.assign({
-	"../../app/api/airport/build/route.ts": route_exports$74,
-	"../../app/api/airport/claim/route.ts": route_exports$73,
-	"../../app/api/airport/dispatch/route.ts": route_exports$72,
-	"../../app/api/airport/route.ts": route_exports$71,
-	"../../app/api/airport/skip/route.ts": route_exports$70,
-	"../../app/api/city/action/route.ts": route_exports$69,
-	"../../app/api/city/migrate/route.ts": route_exports$68,
-	"../../app/api/city/route.ts": route_exports$67,
-	"../../app/api/city/satellite/route.ts": route_exports$66,
-	"../../app/api/city/transfer/route.ts": route_exports$65,
-	"../../app/api/city-wars/attack/route.ts": route_exports$64,
-	"../../app/api/city-wars/disaster/route.ts": route_exports$63,
-	"../../app/api/city-wars/matchmake/route.ts": route_exports$62,
-	"../../app/api/city-wars/monster/attack/route.ts": route_exports$61,
-	"../../app/api/city-wars/repair/route.ts": route_exports$60,
-	"../../app/api/city-wars/route.ts": route_exports$59,
-	"../../app/api/clubs/chat/route.ts": route_exports$58,
-	"../../app/api/clubs/route.ts": route_exports$57,
+	"../../app/api/airport/build/route.ts": route_exports$78,
+	"../../app/api/airport/claim/route.ts": route_exports$77,
+	"../../app/api/airport/dispatch/route.ts": route_exports$76,
+	"../../app/api/airport/route.ts": route_exports$75,
+	"../../app/api/airport/skip/route.ts": route_exports$74,
+	"../../app/api/city/action/route.ts": route_exports$73,
+	"../../app/api/city/migrate/route.ts": route_exports$72,
+	"../../app/api/city/route.ts": route_exports$71,
+	"../../app/api/city/satellite/route.ts": route_exports$70,
+	"../../app/api/city/transfer/route.ts": route_exports$69,
+	"../../app/api/city-wars/attack/route.ts": route_exports$68,
+	"../../app/api/city-wars/disaster/route.ts": route_exports$67,
+	"../../app/api/city-wars/matchmake/route.ts": route_exports$66,
+	"../../app/api/city-wars/monster/attack/route.ts": route_exports$65,
+	"../../app/api/city-wars/repair/route.ts": route_exports$64,
+	"../../app/api/city-wars/route.ts": route_exports$63,
+	"../../app/api/clubs/chat/route.ts": route_exports$62,
+	"../../app/api/clubs/route.ts": route_exports$61,
+	"../../app/api/community/action/route.ts": route_exports$60,
+	"../../app/api/community/city/route.ts": route_exports$59,
+	"../../app/api/community/feed/route.ts": route_exports$58,
+	"../../app/api/community/me/route.ts": route_exports$57,
 	"../../app/api/competitions/route.ts": route_exports$56,
 	"../../app/api/competitions/votes/route.ts": route_exports$55,
 	"../../app/api/contest/claim/route.ts": route_exports$54,
@@ -116744,20 +117401,27 @@ app.post("/internal/health", (c) => c.json({
 	serverTime: Date.now()
 }));
 app.post("/internal/install", async (c) => {
-	return c.json({ ok: true });
+	try {
+		const { ensureCommunityCity } = await Promise.resolve().then(() => community_exports);
+		const { ensureGamePost } = await Promise.resolve().then(() => require("./assets/gamePost-C5Kxswc1.js"));
+		await ensureCommunityCity();
+		const result = await ensureGamePost();
+		return c.json({
+			ok: true,
+			...result
+		});
+	} catch (error) {
+		console.error("install failed:", error);
+		return c.json({ ok: false }, 500);
+	}
 });
 app.post("/internal/menu/create-post", async (c) => {
-	const subredditName = context.subredditName;
-	if (!subredditName) return c.json({ showToast: "Could not identify the subreddit." }, 400);
 	try {
-		const post = await reddit.submitCustomPost({
-			subredditName,
-			title: "SimCity — Build Your City",
-			entry: "default",
-			textFallback: { text: "Play SimCity and build your own city!" }
-		});
-		console.log("SimCity post created:", post.id);
-		return c.json({ showToast: "SimCity game post created successfully!" });
+		const { ensureGamePost } = await Promise.resolve().then(() => require("./assets/gamePost-C5Kxswc1.js"));
+		const result = await ensureGamePost();
+		if (result.created) return c.json({ showToast: "Community city post created and pinned." });
+		if (result.postId) return c.json({ showToast: "The community city post already exists." });
+		return c.json({ showToast: "A post is already being created. Try again in a moment." });
 	} catch (error) {
 		console.error("Failed to create SimCity post:", error);
 		return c.json({ showToast: "Could not create the game post. Check server logs." }, 500);
@@ -116767,11 +117431,13 @@ app.post("/internal/scheduler/daily", async (c) => {
 	const { settleDueProjects } = await Promise.resolve().then(() => projects_exports);
 	const { settleDueEvents } = await Promise.resolve().then(() => regionEvents_exports);
 	const { refreshLeaderboards } = await Promise.resolve().then(() => leaderboards_exports);
+	const { recordDailySnapshot } = await Promise.resolve().then(() => community_exports);
 	const now = Date.now();
 	const results = await Promise.allSettled([
 		settleDueProjects(now),
 		settleDueEvents(now),
-		refreshLeaderboards(0)
+		refreshLeaderboards(0),
+		recordDailySnapshot(now)
 	]);
 	return c.json({
 		ok: true,
@@ -116805,5 +117471,10 @@ var server = createServer(async (req, res) => {
 */
 server.listen(getServerPort());
 var main_default = server_default;
+exports.context = context;
 exports.default = main_default;
+exports.docGet = docGet;
+exports.docSet = docSet;
+exports.getRedis = getRedis;
+exports.reddit = reddit;
 exports.server = server;

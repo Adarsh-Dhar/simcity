@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>SimCity</title>
+    <script>
+      // Reddit's dark mode reaches the webview as prefers-color-scheme; mirror it
+      // onto <html class="dark"> before first paint so the whole app themes at once.
+      (function () {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var apply = function () {
+          document.documentElement.classList.toggle("dark", mq.matches);
+        };
+        apply();
+        if (mq.addEventListener) mq.addEventListener("change", apply);
+        else if (mq.addListener) mq.addListener(apply);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -4,9 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>SimCity</title>
-    <script type="module" crossorigin src="/assets/index-B8SlI5g6.js"></script>
+    <script>
+      // Reddit's dark mode reaches the webview as prefers-color-scheme; mirror it
+      // onto <html class="dark"> before first paint so the whole app themes at once.
+      (function () {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var apply = function () {
+          document.documentElement.classList.toggle("dark", mq.matches);
+        };
+        apply();
+        if (mq.addEventListener) mq.addEventListener("change", apply);
+        else if (mq.addListener) mq.addListener(apply);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-B5B-07Kc.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/client-DqjxAuCf.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DyLjQQdK.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-BmxyLSr0.css">
   </head>
   <body>
     <div id="root"></div>
