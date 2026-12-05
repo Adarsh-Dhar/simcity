@@ -262,6 +262,14 @@ const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "profile", label: "Profile", icon: User },
 ]
 
+const PRIMARY_SCREENS: ScreenId[] = ["overview", "city", "build", "production", "community"]
+const SCREEN_GROUPS: { label: string; ids: ScreenId[] }[] = [
+  { label: "Your city", ids: ["region", "economy", "epic", "manor", "profile"] },
+  { label: "Trade & transport", ids: ["shipments", "port", "rail", "trainShop", "deliveries", "airport"] },
+  { label: "Explore", ids: ["rankings", "showcase", "contests", "pass", "store"] },
+  { label: "Special features", ids: ["omega", "disasters", "vu", "meteorology", "satellite"] },
+]
+
 // ---------------------------------------------------------------------------
 // small components
 
@@ -968,8 +976,8 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   // ---- renderers per screen ----
 
   const renderOverview = () => (
-    <div className="mn-grid cols-3">
-      <Card title="Mayor's standing">
+    <div className="mn-grid cols-3 mn-overview-grid">
+      <Card title="Mayor's standing" className="mn-standing-card">
         <div className="mn-level-row">
           <div>
             <span className="mn-kicker">CITY LEVEL</span>
@@ -1789,14 +1797,28 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
 
   // One screen navigation, shown on whichever page is visible (header on My City, page bar elsewhere;
   // the bottom bar on Compact_Layout, Req 21.1).
+  const renderScreenButton = ({ id, label, icon: ScreenIcon }: (typeof SCREENS)[number]) => (
+    <button key={id} disabled={isVisiting(visitedCityId) && id !== "city"} aria-current={screen === id ? "page" : undefined} className={`mn-nav-btn ${screen === id ? "active" : ""}`} onClick={(event) => { setScreen(id); if (id !== "city") { setPlacing(null); setDemolishing(false) }; event.currentTarget.closest("details")?.removeAttribute("open") }}>
+      <ScreenIcon size={15} />
+      {label}
+    </button>
+  )
   const screenNav = (
-    <nav className="mn-header-nav" data-hud="build-bar">
-      {SCREENS.map(({ id, label, icon: Icon }) => (
-        <button key={id} disabled={isVisiting(visitedCityId) && id !== "city"} className={`mn-nav-btn ${screen === id ? "active" : ""}`} onClick={() => { setScreen(id); if (id !== "city") { setPlacing(null); setDemolishing(false) } }}>
-          <Icon size={15} />
-          {label}
-        </button>
-      ))}
+    <nav className="mn-header-nav" aria-label="City navigation" data-hud="build-bar">
+      {SCREENS.filter((item) => PRIMARY_SCREENS.includes(item.id)).map(renderScreenButton)}
+      <details className="mn-more-nav">
+        <summary className={`mn-nav-btn ${!PRIMARY_SCREENS.includes(screen) ? "active" : ""}`}>
+          <Globe size={15} /> More <ChevronRight size={13} className="mn-more-chevron" />
+        </summary>
+        <div className="mn-more-menu">
+          {SCREEN_GROUPS.map((group) => (
+            <div className="mn-more-group" key={group.label}>
+              <span>{group.label}</span>
+              {SCREENS.filter((item) => group.ids.includes(item.id)).map(renderScreenButton)}
+            </div>
+          ))}
+        </div>
+      </details>
     </nav>
   )
   const header = (
@@ -1849,12 +1871,16 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       {screen !== "city" && (
         <div className="mn-page">
           <div className="mn-page-bar">
-            <button className="mn-btn small" onClick={() => setScreen("city")}>
-              <MapIcon size={14} /> My City
-            </button>
+            <div className="mn-page-brand"><span className="mn-logo"><Home size={19} /></span><span><b>Mayor&apos;s Network</b><small>YOUR CITY, YOUR STORY</small></span></div>
             {screenNav}
           </div>
-          <main className="mn-main">{screens[screen]?.()}</main>
+          <main className="mn-main">
+            <div className="mn-page-heading">
+              <div><span className="mn-page-eyebrow">MAYOR&apos;S NETWORK / {screen === "overview" ? "CITY DASHBOARD" : "CITY DIRECTORY"}</span><h1>{screen === "overview" ? "Your city at a glance" : SCREENS.find((item) => item.id === screen)?.label ?? "City"}</h1><p>{screen === "overview" ? `Welcome back, ${username}. Here’s how your city is doing.` : "Everything you need to keep your city moving."}</p></div>
+              <button className="mn-btn primary mn-heading-city" onClick={() => setScreen("city")}><MapIcon size={15} /> Go to my city <ChevronRight size={15} /></button>
+            </div>
+            {screens[screen]?.()}
+          </main>
         </div>
       )}
       {toast && (
