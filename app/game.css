@@ -383,8 +383,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
   .mn-topstats::-webkit-scrollbar, .mn-panel-toggles::-webkit-scrollbar { display: none; }
   .mn-topstats > *, .mn-panel-toggles > * { flex: none; }
-  .mn-map-wrap { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  .mn-side { overflow-y: auto; overscroll-behavior: contain; }
+  .mn-city-body { overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+  .mn-map-wrap, .mn-side { min-height: 0; overflow: visible; }
+  .mn-map.is-3d { min-height: 45dvh; }
+  .mn-map.is-3d.allows-page-scroll canvas { touch-action: pan-y !important; }
+  .mn-map-touch-mode { position: absolute; top: 10px; left: 10px; z-index: 6; border: 1px solid var(--line); border-radius: 10px; background: #ffffffed; color: #38546a; padding: 8px 12px; font-size: 11px; font-weight: 900; box-shadow: 0 4px 12px #20384d26; }
+  .mn-shell.city-fullscreen .mn-city-body { overflow: hidden; }
+  .mn-shell.city-fullscreen .mn-map.is-3d { min-height: 0; }
   .mn-overlay-bar {
     flex-wrap: nowrap;
     overflow-x: auto;

@@ -400,6 +400,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [exportHqOpen, setExportHqOpen] = useState<string | null>(null)
   const [showTraffic, setShowTraffic] = useState(false)
   const [cityFullscreen, setCityFullscreen] = useState(false)
+  const [mapTouchEnabled, setMapTouchEnabled] = useState(false)
   // Visit_Mode (Req 5): set while another Player's City is shown; every mutating action is refused.
   const [visit, setVisit] = useState<{ snapshot: VisitSnapshotView; listings: RegionListingView[] } | null>(null)
   const [depotOpen, setDepotOpen] = useState(false)
@@ -1136,7 +1137,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           </div>
         )}
         {visit && <VisitBanner snapshot={visit.snapshot} onReturn={leaveVisit} onGift={() => void giftVisited()} />}
-        <div className="mn-map is-3d">
+        <div className={`mn-map is-3d${compact && !cityFullscreen && !mapTouchEnabled && !placing && !moving && !demolishing && !upgradingRoad ? " allows-page-scroll" : ""}`}>
           <CityScene3D
             buildings={visitScene ?? city.buildings}
             visiting={visitScene !== null}
@@ -1177,6 +1178,11 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             onTilePaintEnd={handleTilePaintEnd}
           />
           {!visitScene && <VisualEffectsLayer effects={visualEffects} buildings={city.buildings} />}
+          {compact && !cityFullscreen && !placing && !moving && !demolishing && !upgradingRoad && (
+            <button type="button" className="mn-map-touch-mode" aria-pressed={mapTouchEnabled} onClick={() => setMapTouchEnabled((enabled) => !enabled)}>
+              {mapTouchEnabled ? "Done moving map" : "Move map"}
+            </button>
+          )}
           <button
             type="button"
             className="mn-map-fs"
@@ -1219,7 +1225,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             GRID {GRID.width} × {GRID.height} · {fmt(stats.population)} residents · {stats.happiness}% happy
           </span>
           <span className="mn-muted">
-            {placingDef?.category === "road" ? "Drag to paint roads · " : demolishing ? "Drag to demolish · " : ""}{compact ? "Drag pans · pinch zooms · tap selects" : "Left-drag pans · right-drag rotates · scroll zooms"}
+            {placingDef?.category === "road" ? "Drag to paint roads · " : demolishing ? "Drag to demolish · " : ""}{compact ? (cityFullscreen || mapTouchEnabled || placing || moving || demolishing || upgradingRoad ? "Drag pans · pinch zooms · tap selects" : "Swipe to scroll · tap Move map to pan") : "Left-drag pans · right-drag rotates · scroll zooms"}
           </span>
           {placing && placeTiles && placeTiles.length === 0 && <span className="mn-bad">No valid spots — it must touch a road connected to City Hall.</span>}
           {dragRoadPlacing
