@@ -4,6 +4,9 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 
 export default defineConfig({
+  server: {
+    allowedHosts: [".vercel.run"],
+  },
   plugins: [
     react(),
     {
