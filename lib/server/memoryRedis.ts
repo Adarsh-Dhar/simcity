@@ -22,7 +22,11 @@ export function createMemoryRedis(): RedisLike {
     return true
   }
 
-  const writer: Writer = {
+  // WATCH support: every mutation bumps the key's version; EXEC aborts if a watched key moved.
+  const versions = new Map<string, number>()
+  const bump = (k: string) => versions.set(k, (versions.get(k) ?? 0) + 1)
+
+  const rawWriter: Writer = {
     set: (k, v, o) => {
       strings.set(k, v)
       if (o?.expireInSeconds !== undefined) expirations.set(k, Date.now() + o.expireInSeconds * 1000)
@@ -87,10 +91,22 @@ export function createMemoryRedis(): RedisLike {
     },
   }
 
+  const writer: Writer = Object.fromEntries(
+    Object.entries(rawWriter).map(([name, fn]) => [
+      name,
+      (...args: unknown[]) => {
+        if (name === "del") for (const k of args) bump(String(k))
+        else bump(String(args[0]))
+        return (fn as (...a: unknown[]) => unknown)(...args)
+      },
+    ]),
+  ) as unknown as Writer
+
   const read = {
     get: (k: string) => Promise.resolve(alive(k) ? strings.get(k) : undefined),
     exists: (...keys: string[]) => Promise.resolve(keys.filter((k) => alive(k) && (strings.has(k) || hashes.has(k) || zsets.has(k))).length),
     incrBy: (k: string, v: number) => {
+      bump(k)
       const cur = Number(alive(k) ? strings.get(k) : undefined) || 0
       const next = cur + v
       strings.set(k, String(next))
@@ -112,11 +128,7 @@ export function createMemoryRedis(): RedisLike {
       const z = zsets.get(k)
       if (!z) return Promise.resolve([])
       let items = [...z.entries()].map(([member, score]) => ({ member, score }))
-      if (o?.by === "score" || o?.by === "lex") {
-        items.sort((a, b) => a.score - b.score || a.member.localeCompare(b.member))
-      } else {
-        items.sort((a, b) => b.score - a.score || a.member.localeCompare(b.member))
-      }
+      items.sort((a, b) => a.score - b.score || a.member.localeCompare(b.member))
       if (o?.reverse) items = items.slice().reverse()
       const s = typeof start === "number" ? start : parseInt(start, 10)
       const e = typeof stop === "number" ? stop : parseInt(stop, 10)
@@ -125,6 +137,7 @@ export function createMemoryRedis(): RedisLike {
       return Promise.resolve(sliced)
     },
     zIncrBy: (k: string, m: string, v: number) => {
+      bump(k)
       if (!alive(k)) return Promise.resolve(v)
       let z = zsets.get(k)
       if (!z) zsets.set(k, (z = new Map()))
@@ -135,31 +148,63 @@ export function createMemoryRedis(): RedisLike {
     zCard: (k: string) => Promise.resolve(alive(k) ? (zsets.get(k)?.size ?? 0) : 0),
     mGet: (keys: string[]) => Promise.resolve(keys.map((k) => (alive(k) ? strings.get(k) : undefined))),
     mSet: (kv: Record<string, string>) => {
-      for (const [k, v] of Object.entries(kv)) strings.set(k, v)
+      for (const [k, v] of Object.entries(kv)) {
+        bump(k)
+        strings.set(k, v)
+      }
       return Promise.resolve("OK")
     },
   }
 
-  const makeTx = (): TxLike => ({
-    ...writer,
-    multi: () => Promise.resolve(),
-    exec: () => Promise.resolve([]),
-    discard: () => Promise.resolve(),
-    ...read,
-    set: writer.set,
-    del: writer.del,
-    expire: writer.expire,
-    hSet: writer.hSet,
-    hDel: writer.hDel,
-    zAdd: writer.zAdd,
-    zRem: writer.zRem,
-    zRemRangeByRank: writer.zRemRangeByRank,
-    zRemRangeByScore: writer.zRemRangeByScore,
-  })
+  /**
+   * MULTI/EXEC with WATCH semantics: writes made after multi() are queued and applied
+   * atomically (one synchronous run) by exec(), which returns null, applying nothing, if any
+   * watched key changed since watch(). Writes made outside multi() apply immediately.
+   */
+  const makeTx = (watched: Map<string, number> = new Map()): TxLike => {
+    let queue: (() => void)[] | null = null
+    const w = <A extends unknown[], R>(fn: (...a: A) => Promise<R>) =>
+      (...a: A): Promise<R> => {
+        if (queue) {
+          queue.push(() => void fn(...a))
+          return Promise.resolve(undefined as unknown as R)
+        }
+        return fn(...a)
+      }
+    return {
+      ...read,
+      multi: () => {
+        queue = []
+        return Promise.resolve()
+      },
+      exec: () => {
+        const pending = queue ?? []
+        queue = null
+        for (const [k, v] of watched) {
+          if ((versions.get(k) ?? 0) !== v) return Promise.resolve(null)
+        }
+        for (const run of pending) run()
+        return Promise.resolve([])
+      },
+      discard: () => {
+        queue = null
+        return Promise.resolve()
+      },
+      set: w(writer.set),
+      del: w(writer.del),
+      expire: w(writer.expire),
+      hSet: w(writer.hSet),
+      hDel: w(writer.hDel),
+      zAdd: w(writer.zAdd),
+      zRem: w(writer.zRem),
+      zRemRangeByRank: w(writer.zRemRangeByRank),
+      zRemRangeByScore: w(writer.zRemRangeByScore),
+    }
+  }
 
   return {
     ...writer,
     ...read,
-    watch: () => Promise.resolve(makeTx()),
+    watch: (...keys: string[]) => Promise.resolve(makeTx(new Map(keys.map((k) => [k, versions.get(k) ?? 0])))),
   }
 }

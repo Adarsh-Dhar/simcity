@@ -1,0 +1,64 @@
+/**
+ * Types and constants shared by the Community City server and client.
+ * Must stay free of server-only imports (this file is bundled into the webview).
+ */
+
+export const COMMUNITY_CITY_ID = "community"
+
+export const COMMUNITY_ROLES = ["builder", "planner", "entrepreneur", "engineer"] as const
+export type CommunityRole = (typeof COMMUNITY_ROLES)[number]
+
+/** Tunable balance settings (the design calls these "initial settings, not permanent"). */
+export const COMMUNITY_CONFIG = {
+  /** Wallet every new player starts with. */
+  starterWallet: 1250,
+  /** Treasury the shared city starts with. */
+  starterTreasury: 25_000,
+  /** Work orders per player per UTC day. */
+  dailyWorkOrders: 3,
+  /** Activity feed entries kept. */
+  activityMax: 200,
+} as const
+
+export interface CommunityStats {
+  /** Non-road buildings this player has placed. */
+  built: number
+  /** Total wallet money this player has spent on the city. */
+  spent: number
+}
+
+/** What a player may see about themselves (and, without wallet, about others). */
+export interface CommunityMe {
+  id: string
+  username: string
+  role: CommunityRole
+  wallet: number
+  workOrdersLeft: number
+  workOrdersPerDay: number
+  isModerator: boolean
+  stats: CommunityStats
+}
+
+export interface ActivityEntry {
+  id: string
+  at: number
+  playerId: string
+  username: string
+  /** The City Action kind, e.g. "placeBuilding", or "daily" for the nightly snapshot. */
+  kind: string
+  /** Human-readable summary, e.g. "built Cottage". */
+  summary: string
+  /** Wallet money spent, if any. */
+  cost?: number
+}
+
+export const COMMUNITY_ERRORS = {
+  actionNotAllowed: "action_not_allowed",
+  notOwner: "not_owner",
+  modOnly: "mod_only",
+  noWorkOrders: "no_work_orders",
+  insufficientWallet: "insufficient_wallet",
+  unsupportedCost: "unsupported_cost",
+  busy: "community_busy",
+} as const
+export type CommunityErrorCode = (typeof COMMUNITY_ERRORS)[keyof typeof COMMUNITY_ERRORS]

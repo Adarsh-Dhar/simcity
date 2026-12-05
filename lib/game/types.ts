@@ -199,6 +199,14 @@ export interface Building {
   complaints?: Complaint[]
   /** Selected FactoryRecipe/ItemRecipe id (factory / commercial buildings). */
   activeRecipeId?: string
+  /** Community City: Reddit user id (t2_...) of the player who placed this building or road piece. */
+  ownerId?: string
+  /** Community City: display name of the owner at build time. */
+  ownerName?: string
+  /** Community City: epoch ms the piece was placed. */
+  builtAt?: number
+  /** Community City: other players (user ids) who upgraded or funded this building. Capped at 10. */
+  contributors?: string[]
   /** True while a service building's maintenance is unpaid. */
   suspended?: boolean
   factoryUpgradeLevel?: number

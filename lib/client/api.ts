@@ -4,6 +4,7 @@ import type { PassReward } from "../game/config"
 import type { CityState, GameEvent } from "../game/types"
 import type { CityActionSchema } from "../server/cityActions"
 import type { DesignChallengeBody } from "../server/designChallenges"
+import type { ActivityEntry, CommunityMe, CommunityRole } from "../shared/community"
 import { ERROR_CODES } from "../shared/errorCodes"
 import type { z } from "zod"
 import { CONNECTION_LOST_ACTION_MESSAGE, getConnectionMonitor, type ConnectionMonitor } from "./connection"
@@ -745,8 +746,20 @@ export function defaultIdempotencyKey(): string {
 type Json = Record<string, unknown>
 
 export interface ApiClient {
-  /** GET /api/city. Replaces the held City on success. */
+  /** GET /api/community/city. Replaces the held City on success. */
   loadCity(): Promise<CityLoaded | ApiFailure>
+  /**
+   * Community polling: asks whether anything was committed since the held version. Adopts the new
+   * city only if no action response was adopted while the poll was in flight (so a slow poll can
+   * never roll the screen back). `changed` tells the UI to re-read `getCity()`.
+   */
+  pollCommunity(): Promise<{ ok: true; changed: boolean; me?: CommunityMe } | ApiFailure>
+  /** GET /api/community/me: wallet, work orders, role and stats of the signed-in player. */
+  communityMe(): Promise<{ ok: true; me: CommunityMe } | ApiFailure>
+  /** POST /api/community/me: pick a role. */
+  setCommunityRole(role: CommunityRole): Promise<{ ok: true; me: CommunityMe } | ApiFailure>
+  /** GET /api/community/feed: recent activity and the contribution leaderboard. */
+  communityFeed(limit?: number): Promise<{ ok: true; activity: ActivityEntry[]; leaderboard: { playerId: string; username: string; spent: number }[] } | ApiFailure>
   /** Sends one Action. `idempotencyKey` may be supplied to reuse a key across user-driven retries. */
   sendAction<K extends ActionKind>(kind: K, payload: ActionPayload<K>, idempotencyKey?: string): Promise<ActionResponse>
   /** POST /api/city/migrate. Replaces the held City on success or `city_exists`. */
@@ -1073,12 +1086,12 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
 
     let res: { status: number; json: Json | null; retryAfter?: number }
     try {
-      res = await request("POST", "/api/city/action", body)
+      res = await request("POST", "/api/community/action", body)
     } catch {
       await sleep(retryDelay)
       try {
         // Same body, same key: the server returns the stored result if the first attempt committed (Req 10.7).
-        res = await request("POST", "/api/city/action", body)
+        res = await request("POST", "/api/community/action", body)
       } catch {
         connection.markLost()
         return {
@@ -1353,7 +1366,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
 
   return {
     async loadCity() {
-      const r = await simple("GET", "/api/city")
+      const r = await simple("GET", "/api/community/city")
       if (isFailure(r)) return r
       const j = r.json
       if (j?.ok === true && j.city && typeof j.cityVersion === "number" && typeof j.serverTime === "number") {
@@ -1361,6 +1374,43 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
         return { ok: true, city: j.city as CityState, cityVersion: j.cityVersion, serverTime: j.serverTime, username: typeof j.username === "string" ? j.username : undefined }
       }
       return failure(r)
+    },
+
+    async pollCommunity() {
+      const startVersion = cityVersion
+      const r = await simple("GET", `/api/community/city?sinceVersion=${startVersion ?? -1}`)
+      if (isFailure(r)) return r
+      const j = r.json
+      const me = j?.me as CommunityMe | undefined
+      if (j?.ok === true && j.unchanged === true) return { ok: true as const, changed: false, me }
+      if (j?.ok === true && j.city && typeof j.cityVersion === "number" && typeof j.serverTime === "number") {
+        // An action response was adopted while this poll was in flight: it is newer than this poll.
+        if (cityVersion !== startVersion || (cityVersion !== null && j.cityVersion <= cityVersion)) return { ok: true as const, changed: false, me }
+        adopt(j.city as CityState, j.cityVersion, j.serverTime)
+        return { ok: true as const, changed: true, me }
+      }
+      return failure(r)
+    },
+
+    async communityMe() {
+      const r = await simple("GET", "/api/community/me")
+      if (isFailure(r)) return r
+      return r.json?.ok === true && r.json.me ? { ok: true as const, me: r.json.me as CommunityMe } : failure(r)
+    },
+
+    async setCommunityRole(role) {
+      const r = await simple("POST", "/api/community/me", { role })
+      if (isFailure(r)) return r
+      return r.json?.ok === true && r.json.me ? { ok: true as const, me: r.json.me as CommunityMe } : failure(r)
+    },
+
+    async communityFeed(limit = 50) {
+      const r = await simple("GET", `/api/community/feed?limit=${limit}`)
+      if (isFailure(r)) return r
+      const j = r.json
+      return j?.ok === true && Array.isArray(j.activity)
+        ? { ok: true as const, activity: j.activity as ActivityEntry[], leaderboard: (j.leaderboard ?? []) as { playerId: string; username: string; spent: number }[] }
+        : failure(r)
     },
 
     sendAction(kind, payload, idempotencyKey) {

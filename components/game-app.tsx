@@ -499,6 +499,19 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     },
   })
 
+  // Community city: other players build while this screen is open, so poll cheaply for new commits.
+  // The server answers `unchanged` (no city payload) when nothing was committed since our version.
+  useEffect(() => {
+    const id = window.setInterval(async () => {
+      if (document.visibilityState !== "visible") return
+      const r = await api.pollCommunity()
+      if (r.ok && r.changed) adoptHeldCity()
+    }, 8000)
+    return () => window.clearInterval(id)
+    // adoptHeldCity only touches refs and a state setter, so the first-render closure is safe.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   const notifyEventsRef = useRef<(events: GameEvent[] | undefined, state: CityState) => void>(() => {})
 
   const showToast = (message: string) => {

@@ -44,36 +44,29 @@ for (const [file, mod] of Object.entries(routeModules)) {
 app.post("/internal/health", (c) => c.json({ ok: true, serverTime: Date.now() }))
 
 app.post("/internal/install", async (c) => {
-  // onAppInstall trigger: ensure the install's first game post exists.
-  return c.json({ ok: true })
+  // onAppInstall trigger: create the one permanent game post and the shared city.
+  try {
+    const { ensureCommunityCity } = await import("../../lib/server/community")
+    const { ensureGamePost } = await import("../../lib/server/gamePost")
+    await ensureCommunityCity()
+    const result = await ensureGamePost()
+    return c.json({ ok: true, ...result })
+  } catch (error) {
+    console.error("install failed:", error)
+    return c.json({ ok: false }, 500)
+  }
 })
 
 app.post("/internal/menu/create-post", async (c) => {
-  const subredditName = context.subredditName
-
-  if (!subredditName) {
-    return c.json({ showToast: "Could not identify the subreddit." }, 400)
-  }
-
   try {
-    const post = await reddit.submitCustomPost({
-      subredditName,
-      title: "SimCity — Build Your City",
-      entry: "default",
-      textFallback: {
-        text: "Play SimCity and build your own city!",
-      },
-    })
-
-    console.log("SimCity post created:", post.id)
-
-    return c.json({ showToast: "SimCity game post created successfully!" })
+    const { ensureGamePost } = await import("../../lib/server/gamePost")
+    const result = await ensureGamePost()
+    if (result.created) return c.json({ showToast: "Community city post created and pinned." })
+    if (result.postId) return c.json({ showToast: "The community city post already exists." })
+    return c.json({ showToast: "A post is already being created. Try again in a moment." })
   } catch (error) {
     console.error("Failed to create SimCity post:", error)
-
-    return c.json({
-      showToast: "Could not create the game post. Check server logs.",
-    }, 500)
+    return c.json({ showToast: "Could not create the game post. Check server logs." }, 500)
   }
 })
 
@@ -81,6 +74,7 @@ app.post("/internal/scheduler/daily", async (c) => {
   const { settleDueProjects } = await import("../../lib/server/projects")
   const { settleDueEvents } = await import("../../lib/server/regionEvents")
   const { refreshLeaderboards } = await import("../../lib/server/leaderboards")
+  const { recordDailySnapshot } = await import("../../lib/server/community")
 
   const now = Date.now()
 
@@ -88,6 +82,7 @@ app.post("/internal/scheduler/daily", async (c) => {
     settleDueProjects(now),
     settleDueEvents(now),
     refreshLeaderboards(0),
+    recordDailySnapshot(now),
   ])
 
   return c.json({

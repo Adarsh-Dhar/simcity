@@ -307,12 +307,20 @@ export async function commitCity(
     lastSettledAt?: Date
     redis?: RedisLike
     extra?: (txn: import("./db").TxLike) => Promise<void>
+    /** Extra keys WATCHed together with the City (e.g. a player document written in `extra`). */
+    watchKeys?: string[]
+    /**
+     * Runs after WATCH and the version check, before MULTI. Reads made here are covered by the
+     * watch, so a concurrent write to a watched key aborts the commit. Return false to abort
+     * with `version_conflict` (the caller retries on fresh state).
+     */
+    guard?: (redis: RedisLike) => Promise<boolean>
   } = {},
 ): Promise<CityUpdateResult> {
   const r = opts.redis ?? getRedis()
   const key = cityDocKey(accountId)
   for (let attempt = 0; attempt < 5; attempt++) {
-    const txn = await r.watch(key, metaKey())
+    const txn = await r.watch(key, metaKey(), ...(opts.watchKeys ?? []))
     const raw = await r.get(key)
     if (raw === undefined) {
       await txn.discard().catch(() => undefined)
@@ -321,6 +329,10 @@ export async function commitCity(
     const meta = await metaFor(accountId, r)
     const currentVersion = meta?.version ?? 0
     if (currentVersion !== expectedVersion) {
+      await txn.discard().catch(() => undefined)
+      return { ok: false, error: ERROR_CODES.versionConflict }
+    }
+    if (opts.guard && !(await opts.guard(r))) {
       await txn.discard().catch(() => undefined)
       return { ok: false, error: ERROR_CODES.versionConflict }
     }
