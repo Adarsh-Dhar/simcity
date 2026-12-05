@@ -65,6 +65,7 @@ import { useLayoutMode } from "./use-layout-mode"
 import { VisualEffectsLayer, hudEffectClass, useVisualEffects } from "./visual-effects"
 import type { RegionListingView, VisitSnapshotView } from "@/lib/client/api"
 import RankingsPanel from "./rankings-panel"
+import CommunityPanel from "./community-panel"
 import ShowcasePanel from "./showcase-panel"
 import EconomyPanel from "./economy-panel"
 import ShipmentsPanel from "./shipments-panel"
@@ -230,11 +231,12 @@ const NET_ICON: Record<NetKind, string> = {
   control: "🛰",
 }
 
-type ScreenId = "overview" | "city" | "build" | "production" | "region" | "rankings" | "showcase" | "economy" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "profile"
+type ScreenId = "overview" | "city" | "community" | "build" | "production" | "region" | "rankings" | "showcase" | "economy" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "profile"
 
 const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
   { id: "city", label: "My City", icon: MapIcon },
+  { id: "community", label: "Community", icon: Users },
   { id: "build", label: "Build", icon: Hammer },
   { id: "production", label: "Production", icon: Factory },
   { id: "region", label: "Region", icon: Globe },
@@ -1731,6 +1733,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     production: renderProduction,
     region: () => <RegionPanel onVisit={enterVisit} />,
     rankings: () => <RankingsPanel />,
+    community: () => <CommunityPanel />,
     showcase: () => <ShowcasePanel onVisit={enterVisit} />,
     economy: () => <EconomyPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} />,
     // Phase E panels
