@@ -4,6 +4,9 @@ import path from "node:path"
 import { pathToFileURL } from "node:url"
 
 export default defineConfig({
+  server: {
+    allowedHosts: ["run-simcity-webapp-locally-6c8c20c1eea0571d.v0.build"],
+  },
   plugins: [
     react(),
     {
