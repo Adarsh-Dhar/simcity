@@ -86,6 +86,13 @@ for the announced extension levels, `service_level` rows at the new max levels
 evidence. If the Compact/Central buildings appear in your build, screenshot
 their info panels too (they are announced-only in the app).
 
+`service_coverage_ea.csv` column → scenario map:
+
+- `service_level` + `displayed_capacity` → `service.<feature>.provider-upgrade-capacity` `capacity` (inputs `building`+`level`); `upgrade_cost` → `price_simoleons` on the same scenario. A level-1 capacity also feeds `service.<feature>.provider` `capacity`.
+- `coverage_width_tiles` / `coverage_height_tiles` → `service.<feature>.coverage-rectangle` (fire/police/healthcare only).
+- `target_residential_id` + `target_residential_stage` + `service_units_required` → `service.residential-demand-by-tier` `demand_units`; `covered_or_not` is kept as a note on that observation.
+- `footprint_width`/`footprint_height`/`unlock_level` have no parity scenario yet — they are preserved in observation notes, not dropped.
+
 ### 6. Education & transportation — `service_coverage_ea.csv`
 
 Kindergarten/School/College and Bus Stop/Train Station: capacity, range,

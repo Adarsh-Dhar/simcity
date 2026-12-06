@@ -1,12 +1,12 @@
 # SimCity BuildIt parity report
 
-Generated 2026-12-06T18:56:54.296Z - 1015 checks: **539 PASS**, **6 FAIL**, **9 CONFLICT**, **461 UNVERIFIED**.
+Generated 2026-12-06T20:07:44.283Z - 1015 checks: **535 PASS**, **6 FAIL**, **9 CONFLICT**, **465 UNVERIFIED**.
 
 PASS/FAIL compare the app with a recorded reference; UNVERIFIED means no reference exists yet; CONFLICT means the references disagree with each other. A PASS against a *community* reference is weaker than one against an *ea_capture* reference (see the evidence column).
 
 | Feature | Status | PASS | FAIL | CONFLICT | UNVERIFIED | Best evidence |
 |---|---|---:|---:|---:|---:|---|
-| population | CONFLICT | 134 | 0 | 2 | 60 | ea_official |
+| population | CONFLICT | 130 | 0 | 2 | 64 | ea_official |
 | happiness | UNVERIFIED | 0 | 0 | 0 | 15 | none |
 | occupancy | UNVERIFIED | 0 | 0 | 0 | 5 | none |
 | electricity | PARTIAL | 86 | 0 | 0 | 29 | community |
@@ -60,6 +60,10 @@ One block per scenario that has unverified rows, in collection order.
   2. Open its info panel and note the population capacity at the current stage.
   3. Start the upgrade (hard hat) flow; note the capacity of the next stage before and after completing it.
   4. Repeat until the final stage. Record game version and screenshot for every stage.
+- **service.residential-demand-by-tier** - Residential service-demand units by definition and evolution stage (4 unverified rows; metrics: demand_units)
+  1. For each residential building type, note the service demand shown for the current evolution stage.
+  2. Upgrade through every stage and record the demand at each stage.
+  3. Record game version and screenshot for every stage.
 
 ### happiness
 
@@ -342,6 +346,10 @@ UNVERIFIED rows grouped by feature, building, level, region and metric — the c
 | population | population.stage-capacity | cozy_homes | 1 | - | capacity | 1 |
 | population | population.stage-capacity | cozy_homes | 2 | - | capacity | 1 |
 | population | population.stage-capacity | cozy_homes | 3 | - | capacity | 1 |
+| population | service.residential-demand-by-tier | cozy_homes | 0 | - | demand_units | 1 |
+| population | service.residential-demand-by-tier | cozy_homes | 1 | - | demand_units | 1 |
+| population | service.residential-demand-by-tier | cozy_homes | 2 | - | demand_units | 1 |
+| population | service.residential-demand-by-tier | cozy_homes | 3 | - | demand_units | 1 |
 | happiness | happiness.bounds | - | - | - | base | 1 |
 | happiness | happiness.bounds | - | - | - | max | 1 |
 | happiness | happiness.bounds | - | - | - | min | 1 |

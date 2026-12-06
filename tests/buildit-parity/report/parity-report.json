@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-06T18:56:54.299Z",
+  "generatedAt": "2026-12-06T20:07:44.291Z",
   "summary": {
-    "PASS": 539,
+    "PASS": 535,
     "FAIL": 6,
-    "UNVERIFIED": 461,
+    "UNVERIFIED": 465,
     "CONFLICT": 9,
     "total": 1015
   },
@@ -11744,14 +11744,10 @@
       },
       "metric": "demand_units",
       "actual": 1,
-      "outcome": "PASS",
-      "evidence": "community",
-      "expected": 1,
-      "difference": 0,
-      "observationIds": [
-        "community-services20-demand-cozy_homes-tier1"
-      ],
-      "reason": "matches community reference community-services20-demand-cozy_homes-tier1"
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "population",
@@ -11762,14 +11758,10 @@
       },
       "metric": "demand_units",
       "actual": 2,
-      "outcome": "PASS",
-      "evidence": "community",
-      "expected": 2,
-      "difference": 0,
-      "observationIds": [
-        "community-services20-demand-cozy_homes-tier2"
-      ],
-      "reason": "matches community reference community-services20-demand-cozy_homes-tier2"
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "population",
@@ -11780,14 +11772,10 @@
       },
       "metric": "demand_units",
       "actual": 5,
-      "outcome": "PASS",
-      "evidence": "community",
-      "expected": 5,
-      "difference": 0,
-      "observationIds": [
-        "community-services20-demand-cozy_homes-tier3"
-      ],
-      "reason": "matches community reference community-services20-demand-cozy_homes-tier3"
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "population",
@@ -11798,14 +11786,10 @@
       },
       "metric": "demand_units",
       "actual": 30,
-      "outcome": "PASS",
-      "evidence": "community",
-      "expected": 30,
-      "difference": 0,
-      "observationIds": [
-        "community-services20-demand-cozy_homes-tier4"
-      ],
-      "reason": "matches community reference community-services20-demand-cozy_homes-tier4"
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "fire",
@@ -16537,6 +16521,38 @@
       "building": "cozy_homes",
       "level": 3,
       "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "population",
+      "scenario": "service.residential-demand-by-tier",
+      "building": "cozy_homes",
+      "level": 0,
+      "metric": "demand_units",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "population",
+      "scenario": "service.residential-demand-by-tier",
+      "building": "cozy_homes",
+      "level": 1,
+      "metric": "demand_units",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "population",
+      "scenario": "service.residential-demand-by-tier",
+      "building": "cozy_homes",
+      "level": 2,
+      "metric": "demand_units",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "population",
+      "scenario": "service.residential-demand-by-tier",
+      "building": "cozy_homes",
+      "level": 3,
+      "metric": "demand_units",
       "unverifiedRows": 1
     },
     {

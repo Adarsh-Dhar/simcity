@@ -1,0 +1,55 @@
+{
+  "group": "specializations",
+  "description": "EXAMPLE - replace every value with a real in-game capture before importing. One spec.building-bonus observation per metric (bonus_type, bonus_value, max_reach_tiles) for the same building inputs.",
+  "observations": [
+    {
+      "id": "ea-capture-example-spec-bonus-type",
+      "scenario": "spec.building-bonus",
+      "inputs": { "building": "spec_fountain_park" },
+      "metric": "bonus_type",
+      "expected": "happiness",
+      "evidence": "ea_capture",
+      "source": {
+        "description": "EXAMPLE - direct observation in SimCity BuildIt",
+        "gameVersion": "1.0.0-example",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-01T12:25:00Z",
+        "screenshot": "tests/buildit-parity/captures/examples/screenshots/spec-fountain.png"
+      }
+    },
+    {
+      "id": "ea-capture-example-spec-bonus-value",
+      "scenario": "spec.building-bonus",
+      "inputs": { "building": "spec_fountain_park" },
+      "metric": "bonus_value",
+      "expected": 10,
+      "tolerance": { "abs": 0.5 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "EXAMPLE - direct observation in SimCity BuildIt",
+        "gameVersion": "1.0.0-example",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-01T12:25:00Z",
+        "screenshot": "tests/buildit-parity/captures/examples/screenshots/spec-fountain.png"
+      }
+    },
+    {
+      "id": "ea-capture-example-spec-max-reach",
+      "scenario": "spec.building-bonus",
+      "inputs": { "building": "spec_fountain_park" },
+      "metric": "max_reach_tiles",
+      "expected": 8,
+      "evidence": "ea_capture",
+      "source": {
+        "description": "EXAMPLE - direct observation in SimCity BuildIt",
+        "gameVersion": "1.0.0-example",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-01T12:25:00Z",
+        "screenshot": "tests/buildit-parity/captures/examples/screenshots/spec-fountain.png"
+      }
+    }
+  ]
+}

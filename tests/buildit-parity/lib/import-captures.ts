@@ -4,9 +4,10 @@ import { isAbsolute, join, normalize, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import { SERVICE_NETWORKS } from "@/lib/game/config"
 import { RESIDENTIAL_DEFINITIONS } from "@/lib/game/residential.catalogue"
+import { ANNOUNCED_AREA_SERVICE_BUILDINGS } from "@/lib/game/areaServices.catalogue"
 import { EVIDENCE_RANK } from "./types"
 import { NETWORK_FEATURES } from "../scenarios/services.scenarios"
-import type { Evidence, Observation } from "./types"
+import type { Evidence, Feature, Observation } from "./types"
 
 export type CaptureKind = "service" | "stages" | "tax"
 /** JSON capture families (one per *_capture_template.json.example). */
@@ -77,6 +78,30 @@ function idFor(scenario: string, inputs: object, metric: string, row: Row): stri
 const PLATFORMS = new Set(["ios", "android"])
 
 /**
+ * Parity feature for the six announced Compact/Central area-service buildings.
+ * They are not members of SERVICE_NETWORKS (announced-only, retired
+ * placeholders), but their captures still land on the per-feature
+ * provider-upgrade-capacity and coverage-rectangle scenarios.
+ */
+const ANNOUNCED_SERVICE_FEATURE: Record<string, Feature> = {
+  fire: "fire",
+  police: "police",
+  health: "healthcare",
+}
+
+/** Area-service features that expose a coverage-rectangle scenario. */
+const COVERAGE_RECT_FEATURES = new Set<Feature>(["fire", "police", "healthcare"])
+
+/** Normalise covered_or_not to a stable label; null when the column is empty. */
+function coveredLabel(raw: string | undefined): { label?: string; warning?: string } {
+  const v = raw?.trim().toLowerCase()
+  if (!v) return {}
+  if (["yes", "true", "1", "covered"].includes(v)) return { label: "covered" }
+  if (["no", "false", "0", "not_covered", "not covered", "uncovered"].includes(v)) return { label: "not_covered" }
+  return { warning: `covered_or_not "${raw}" not recognised (expected yes/no)` }
+}
+
+/**
  * Resolve screenshot_file to a real file inside the capture directory.
  * Returns the absolute path, or a human-readable rejection reason.
  */
@@ -129,28 +154,110 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
 
     if (kind === "service") {
       const id = row.service_building_id
+      // Two building classes resolve here: playable SERVICE_NETWORKS members
+      // (provider/unserved-penalty scenarios) and the six announced-only
+      // Compact/Central area-service buildings (upgrade-capacity and
+      // coverage-rectangle scenarios only).
       const net = NETWORK_FEATURES.find((n) => SERVICE_NETWORKS[n.network].buildings.some((b) => b.id === id))
-      if (!net) return void out.warnings.push(`${where}: unknown service_building_id "${id}" (app has no such building)`)
-      const scenario = `service.${net.feature}.provider`
-      const inputs = { building: id }
+      const announced = net ? undefined : ANNOUNCED_AREA_SERVICE_BUILDINGS.find((b) => b.id === id)
+      const feature: Feature | undefined = net?.feature ?? (announced ? ANNOUNCED_SERVICE_FEATURE[announced.service] : undefined)
+      if (!feature) out.warnings.push(`${where}: unknown service_building_id "${id}" (app has no such building)`)
+
+      // Context columns with no dedicated scenario metric are preserved in
+      // observation notes rather than dropped silently.
+      const context: string[] = []
+      const fpW = num(row.footprint_width)
+      const fpH = num(row.footprint_height)
+      if (fpW !== undefined || fpH !== undefined) context.push(`footprint: ${fpW ?? "?"}x${fpH ?? "?"} tiles`)
+      const unlock = num(row.unlock_level)
+      if (unlock !== undefined) context.push(`unlock_level: ${unlock}`)
+      const covered = coveredLabel(row.covered_or_not)
+      if (covered.warning) out.warnings.push(`${where}: ${covered.warning}`)
+
+      const level = num(row.service_level)
       const cap = num(row.displayed_capacity)
       const homes = num(row.homes_supported)
       const radius = num(row.coverage_radius_or_area)
       const maxDist = num(row.max_served_distance_tiles)
-      if (cap !== undefined) add(scenario, inputs, "capacity", cap, "services")
-      if (homes !== undefined) add(scenario, inputs, "homes_supported", homes, "services")
-      if (radius !== undefined) add(scenario, inputs, "range", radius, "services", { notes: [row.coverage_shape && `shape: ${row.coverage_shape}`, row.notes].filter(Boolean).join("; ") || undefined })
-      if (maxDist !== undefined) add(scenario, inputs, "max_served_distance_tiles", maxDist, "services")
-      // Unserved-service penalties belong to the network, not the building row,
-      // so they carry no `building` input and match the scenario's empty case.
-      const penaltyScenario = `service.${net.feature}.unserved-penalty`
-      const penaltyNotes = [row.unserved_context && `context: ${row.unserved_context}`, row.notes].filter(Boolean).join("; ") || undefined
+      const upgradeCost = num(row.upgrade_cost)
+      const covW = num(row.coverage_width_tiles)
+      const covH = num(row.coverage_height_tiles)
       const happyPenalty = num(row.unserved_happiness_penalty)
       const taxMult = num(row.unserved_tax_multiplier)
-      if (happyPenalty !== undefined) add(penaltyScenario, {}, "happiness_penalty", happyPenalty, "services", { notes: penaltyNotes })
-      if (taxMult !== undefined) add(penaltyScenario, {}, "tax_multiplier", taxMult, "services", { notes: penaltyNotes })
-      if (cap === undefined && homes === undefined && radius === undefined && maxDist === undefined && happyPenalty === undefined && taxMult === undefined) {
-        out.warnings.push(`${where}: no numeric capacity / homes / radius / max distance / penalty`)
+      const providerInputs: Observation["inputs"] = level !== undefined ? { building: id, level } : { building: id }
+
+      if (net) {
+        const scenario = `service.${net.feature}.provider`
+        // displayed_capacity feeds the level-less provider scenario when the
+        // capture is at level 1 (or no level was recorded); leveled captures
+        // are per-level evidence for provider-upgrade-capacity instead. A
+        // level-1 row legitimately satisfies both.
+        if (cap !== undefined && (level === undefined || level === 1)) add(scenario, { building: id }, "capacity", cap, "services", { notes: [...context, row.notes].filter(Boolean).join("; ") || undefined })
+        if (homes !== undefined) add(scenario, { building: id }, "homes_supported", homes, "services", { notes: [...context, row.notes].filter(Boolean).join("; ") || undefined })
+        if (radius !== undefined) add(scenario, { building: id }, "range", radius, "services", { notes: [row.coverage_shape && `shape: ${row.coverage_shape}`, ...context, row.notes].filter(Boolean).join("; ") || undefined })
+        if (maxDist !== undefined) add(scenario, { building: id }, "max_served_distance_tiles", maxDist, "services", { notes: [...context, row.notes].filter(Boolean).join("; ") || undefined })
+        // Unserved-service penalties belong to the network, not the building row,
+        // so they carry no `building` input and match the scenario's empty case.
+        const penaltyScenario = `service.${net.feature}.unserved-penalty`
+        const penaltyNotes = [row.unserved_context && `context: ${row.unserved_context}`, ...context, row.notes].filter(Boolean).join("; ") || undefined
+        if (happyPenalty !== undefined) add(penaltyScenario, {}, "happiness_penalty", happyPenalty, "services", { notes: penaltyNotes })
+        if (taxMult !== undefined) add(penaltyScenario, {}, "tax_multiplier", taxMult, "services", { notes: penaltyNotes })
+      }
+
+      if (feature) {
+        // Services 2.0 per-level capacity and Simoleon price. Both metrics
+        // require the upgrade level the capture was taken at.
+        const upgScenario = `service.${feature}.provider-upgrade-capacity`
+        if (level !== undefined) {
+          const upgNotes = [...context, row.notes].filter(Boolean).join("; ") || undefined
+          if (cap !== undefined) add(upgScenario, providerInputs, "capacity", cap, "services", { notes: upgNotes })
+          if (upgradeCost !== undefined) add(upgScenario, providerInputs, "price_simoleons", upgradeCost, "services", { notes: upgNotes })
+        } else if (upgradeCost !== undefined) {
+          out.warnings.push(`${where}: upgrade_cost recorded but service_level is empty - cannot place it on provider-upgrade-capacity`)
+        } else if (announced && cap !== undefined) {
+          out.warnings.push(`${where}: announced building "${id}" needs service_level for its capacity/price capture (no level-less provider scenario exists)`)
+        }
+
+        // Coverage rectangle (width/height in tiles) - area services only.
+        if (covW !== undefined || covH !== undefined) {
+          if (COVERAGE_RECT_FEATURES.has(feature)) {
+            const rectScenario = `service.${feature}.coverage-rectangle`
+            const rectNotes = [...context, row.notes].filter(Boolean).join("; ") || undefined
+            if (covW !== undefined) add(rectScenario, { building: id }, "coverage_width_tiles", covW, "services", { notes: rectNotes })
+            if (covH !== undefined) add(rectScenario, { building: id }, "coverage_height_tiles", covH, "services", { notes: rectNotes })
+          } else {
+            out.warnings.push(`${where}: coverage_width_tiles/coverage_height_tiles only apply to fire/police/healthcare area services (feature "${feature}" has no coverage-rectangle scenario)`)
+          }
+        }
+      }
+
+      // Residential service demand per definition and evolution stage
+      // (service.residential-demand-by-tier). Independent of whether the
+      // service_building_id resolved: the demand belongs to the residential.
+      const targetDef = row.target_residential_id?.trim()
+      const targetStage = num(row.target_residential_stage)
+      const units = num(row.service_units_required)
+      if (targetDef || targetStage !== undefined || units !== undefined) {
+        const demandNotes = [
+          covered.label && `target coverage: ${covered.label}`,
+          ...context,
+          row.notes,
+        ].filter(Boolean).join("; ") || undefined
+        if (!targetDef || !(targetDef in RESIDENTIAL_DEFINITIONS)) {
+          out.warnings.push(`${where}: target_residential_id "${targetDef}" is not a known residential definition`)
+        } else if (targetStage === undefined || units === undefined) {
+          out.warnings.push(`${where}: residential demand capture needs target_residential_stage and service_units_required`)
+        } else {
+          add("service.residential-demand-by-tier", { definition: targetDef, stage: targetStage }, "demand_units", units, "services", { notes: demandNotes })
+        }
+      }
+
+      const anyValue =
+        cap !== undefined || homes !== undefined || radius !== undefined || maxDist !== undefined ||
+        happyPenalty !== undefined || taxMult !== undefined || level !== undefined || upgradeCost !== undefined ||
+        covW !== undefined || covH !== undefined || units !== undefined
+      if (!anyValue) {
+        out.warnings.push(`${where}: no numeric capacity / level+price / coverage / homes / radius / max distance / penalty / demand units`)
       }
     } else if (kind === "stages") {
       const def = row.building_id_if_known

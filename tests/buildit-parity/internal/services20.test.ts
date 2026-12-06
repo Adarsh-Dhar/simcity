@@ -107,6 +107,9 @@ describe("residential catalogue", () => {
     expect(rz.stages.length).not.toBe(4)
     expect(residentialMaxPopulation("cozy_homes")).toBe(1836) // community_reference
     expect(RESIDENTIAL_DEMAND_PROFILES["cozy_homes"]).toBeDefined()
+    // The Services 2.0 chart has no Cozy Homes row (verified 2026-12-07): its
+    // demand profile is an unsourced approximation, not community_reference.
+    expect(RESIDENTIAL_DEMAND_PROFILES["cozy_homes"].source).toBe("unsourced")
   })
 
   it("every residential definition has a demand profile keyed by family", () => {
@@ -120,7 +123,7 @@ describe("residential catalogue", () => {
   it("demand resolves per-stage chart values, falling back to class units only where unpublished", () => {
     expect(residentialServiceDemandUnits("residential_zone", 0)).toBe(1) // chart T1
     expect(residentialServiceDemandUnits("residential_zone", 5)).toBe(35) // chart T6
-    expect(residentialServiceDemandUnits("cozy_homes", 3)).toBe(30) // chart T4
+    expect(residentialServiceDemandUnits("cozy_homes", 3)).toBe(30) // unsourced approximation (not chart data)
     expect(residentialServiceDemandUnits("omega_zone", 5)).toBe(50) // chart T6
     expect(residentialServiceDemandUnits("nonexistent" as never, 0)).toBe(0)
   })

@@ -16,7 +16,7 @@ import { join } from "node:path"
 import { evaluate } from "../tests/buildit-parity/lib/evaluate"
 import { SCENARIO_BY_ID } from "../tests/buildit-parity/lib/registry"
 import { BUILDING_BY_ID, SERVICE_NETWORKS, SPECIALIZATIONS } from "../lib/game/config"
-import { RESIDENTIAL_DEFINITIONS, RESIDENTIAL_DEFINITION_IDS } from "../lib/game/residential.catalogue"
+import { RESIDENTIAL_DEFINITIONS, RESIDENTIAL_DEFINITION_IDS, RESIDENTIAL_DEMAND_PROFILES } from "../lib/game/residential.catalogue"
 import { serviceLevelDataFor, SERVICE_LEVEL_DATA } from "../lib/game/serviceLevels.catalogue"
 import { AREA_SERVICE_BUILDINGS, ANNOUNCED_AREA_SERVICE_BUILDINGS } from "../lib/game/areaServices.catalogue"
 import { OFFICIAL_REGIONS } from "../lib/game/regions.catalogue"
@@ -280,7 +280,12 @@ L.push("")
 // --- Footer ---
 L.push("## Residential demandByStage status")
 L.push("")
-L.push("All 16 residential definitions have a complete per-stage `demandByStage` from the 19 Nov 2026 Services 2.0 chart (`RESIDENTIAL_DEMAND_PROFILES`, provenance `community_reference`; mirrored in `data/buildit/residential.json` → `demandProfiles`). 82 `service.residential-demand-by-tier` community observations back them. No `ea_capture` provenance is used anywhere.")
+const demandObs = rows.filter((r) => r.scenario === "service.residential-demand-by-tier")
+const chartBacked = RESIDENTIAL_DEFINITION_IDS.filter((id) => RESIDENTIAL_DEMAND_PROFILES[id]?.source === "community_reference")
+const totalStages = RESIDENTIAL_DEFINITION_IDS.reduce((n, id) => n + RESIDENTIAL_DEFINITIONS[id].stages.length, 0)
+L.push(`All ${RESIDENTIAL_DEFINITION_IDS.length} residential definitions have a complete per-stage demandByStage (${totalStages} stage values) from the 19 Nov 2026 Services 2.0 chart (RESIDENTIAL_DEMAND_PROFILES, provenance community_reference; mirrored in data/buildit/residential.json -> demandProfiles). ${demandObs.length} service.residential-demand-by-tier observations back the ${chartBacked.length} chart-covered definitions. cozy_homes is NOT in the chart (verified 2026-12-07) - its profile is unsourced and its four former chart references were retracted to evidence "none". No ea_capture provenance is used anywhere.`)
+L.push("")
+L.push("Roster reconciliation (`RESIDENTIAL_ROSTER_RECONCILIATION` in `lib/game/residential.catalogue.ts` → `data/buildit/residential.json`): the chart's Old World family lists a \"Cycladic\" member with no runtime counterpart; EA's Greek Islands season (2026-08) introduced \"Greek Homes\" (4 levels, city-level-6 unlock) — the pair is recorded as `unverified_candidate`, identity NOT asserted, and no definition was added because every numeric field is unpublished. See `docs/parity-sources.md`.")
 L.push("")
 
 const md = L.join("\n") + "\n"

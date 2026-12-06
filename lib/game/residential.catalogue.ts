@@ -504,7 +504,7 @@ RESIDENTIAL_DEFINITIONS["cozy_homes"] = {
   unlockLevel: 1, // UNSOURCED: event-limited in the original; level gate unknown
   unlockCondition: { type: "event_reward", rewardId: "cozy_homes" }, // UNSOURCED approximation
   serviceDemand: "low",
-  demandByStage: [1, 2, 5, 30], // community_reference (Services 2.0 chart); profile table is authoritative
+  demandByStage: [1, 2, 5, 30], // UNSOURCED approximation (assumed Old World curve); the Services 2.0 chart does NOT publish Cozy Homes — profile table is authoritative
   taxPerResidentPerHour: 1, // UNSOURCED
   taxMultiplier: 1, // UNSOURCED
   stages: [
@@ -555,6 +555,12 @@ export function residentialStage(defId: ResidentialDefinitionId, stage: number):
 // prefers a non-null per-stage entry and only falls back to the flat
 // low/medium/high class units for stages the chart does not cover.
 //
+// Verified against the chart's embedded data (2026-12-07): Cozy Homes has NO
+// row in either chart table, so its profile is `unsourced` — the [1,2,5,30]
+// values are an explicit approximation, not chart data. The chart's Old World
+// family also lists a "Cycladic" member with no runtime counterpart; see
+// RESIDENTIAL_ROSTER_RECONCILIATION below.
+//
 // `source` records where the family's demand CLASSIFICATION comes from; the
 // per-stage values stay `unsourced` until captured.
 
@@ -573,10 +579,10 @@ const REGIONAL = "regional" // Green Valley, Cactus Canyon, Sunny Isles, Frosty 
 const OLD_WORLD_STYLES = "old_world_styles" // Florentine, Kyoto, Art Nouveau, Latin America, Cycladic
 
 /**
- * Per-stage Services 2.0 demand units (index = evolutionStage) from the
- * 19 Nov 2026 community chart — community_reference, pending in-game capture.
- * Stage counts match each definition's stage ladder; `old_town_house` has 2
- * stages, the Old World styles and Cozy Homes have 4, everything else 6.
+ * Per-stage Services 2.0 demand units (index = evolutionStage). Chart-backed
+ * families are community_reference; `cozy_homes` is unsourced — the chart has
+ * no Cozy Homes row, so its values are an explicit approximation pending an
+ * in-game capture (see RESIDENTIAL_ROSTER_RECONCILIATION).
  */
 const DEMAND_BY_ID: Record<ResidentialDefinitionId, readonly number[]> = {
   residential_zone: [1, 2, 3, 5, 15, 35],
@@ -597,12 +603,15 @@ const DEMAND_BY_ID: Record<ResidentialDefinitionId, readonly number[]> = {
   omega_zone: [1, 2, 5, 10, 20, 50],
 }
 
+/** Definitions whose demand values are NOT chart-backed (explicit approximations). */
+const UNSOURCED_DEMAND_IDS: ReadonlySet<ResidentialDefinitionId> = new Set(["cozy_homes"])
+
 function demandProfile(id: ResidentialDefinitionId, family: string, stages: number): ResidentialDemandProfile {
   const values = DEMAND_BY_ID[id] ?? []
   return {
     buildingId: id,
     family,
-    source: "community_reference",
+    source: UNSOURCED_DEMAND_IDS.has(id) ? "unsourced" : "community_reference",
     demandByStage: Array.from({ length: stages }, (_, i) => values[i] ?? null),
   }
 }
@@ -623,7 +632,7 @@ const PROFILE_FAMILY: Record<ResidentialDefinitionId, string> = {
   sunny_isles_zone: REGIONAL,
   frosty_fjords_zone: REGIONAL,
   limestone_cliffs_zone: REGIONAL,
-  cozy_homes: "cozy_homes", // shares the 4-tier Old World demand curve, own family label
+  cozy_homes: "cozy_homes", // seasonal building absent from the chart; own family label, values are an approximation
 }
 
 /**
@@ -636,6 +645,72 @@ export const RESIDENTIAL_DEMAND_PROFILES: Record<ResidentialDefinitionId, Reside
     demandProfile(id, PROFILE_FAMILY[id] ?? REGULAR, RESIDENTIAL_DEFINITIONS[id].stages.length),
   ]),
 ) as Record<ResidentialDefinitionId, ResidentialDemandProfile>
+
+// ---------------------------------------------------------------------------
+// Residential roster reconciliation (2026-12-07)
+// ---------------------------------------------------------------------------
+//
+// External sources name residential buildings the runtime catalogue does not
+// model one-for-one. These records document the relationship WITHOUT asserting
+// identity: an unverified alias is a candidate for capture, never a merged
+// definition. Verified against the Services 2.0 chart's embedded data and the
+// EA Greek Islands announcement (EA official news post, 2026-08-18).
+
+export type RosterReconciliationStatus =
+  /** Same building confirmed by an official source. */
+  | "confirmed"
+  /** Names plausibly refer to the same building; not proven. */
+  | "unverified_candidate"
+  /** External name has no counterpart in the chart or the catalogue. */
+  | "no_counterpart"
+
+export interface ResidentialRosterReconciliation {
+  /** Name used by the external source (chart family label, store copy, wiki). */
+  externalLabel: string
+  /** Source the label comes from. */
+  externalSource: string
+  /** Runtime definition the label may correspond to, or null when unmatched. */
+  candidateDefinitionId: ResidentialDefinitionId | null
+  /** A full ResidentialDefinition exists for the candidate in this catalogue. */
+  runtimeDefinitionExists: boolean
+  status: RosterReconciliationStatus
+  note: string
+}
+
+export const RESIDENTIAL_ROSTER_RECONCILIATION: readonly ResidentialRosterReconciliation[] = [
+  {
+    externalLabel: "Cycladic",
+    externalSource: "Services 2.0 community chart demand matrix — Old World family column 'Florentine, Kyoto, Art Nouveau, Latin America, Cycladic' (plasma-boy.github.io/services-chart-2.0)",
+    candidateDefinitionId: null,
+    runtimeDefinitionExists: false,
+    status: "unverified_candidate",
+    note: "The chart's Old World demand family lists 'Cycladic' as a fifth member but no runtime definition carries that label. EA's Greek Islands Mayor's Pass season (announcement 2026-08-18, season 2026-08-19 to 2026-09-16) introduced 'Greek Homes' — a four-level residential building unlocking at city level 6 — and EA's own store copy calls them 'Cycladic Homes'. That is suggestive, NOT proof the chart label and the building are identical. No ResidentialDefinition is added: max population, service-demand class and per-stage populations are unpublished. A definition awaits in-game captures.",
+  },
+  {
+    externalLabel: "Greek Homes",
+    externalSource: "EA Greek Islands season announcement (EA official news post, 2026-08-18)",
+    candidateDefinitionId: null,
+    runtimeDefinitionExists: false,
+    status: "unverified_candidate",
+    note: "Officially announced residential building: four building levels, ten designs, city-level-6 unlock, seasonal (Mayor's Pass) availability. Whether it is the chart's 'Cycladic' family member is unverified — do not merge the names without a capture. All numeric fields (population per stage, max population, service demand) are unpublished.",
+  },
+  {
+    externalLabel: "Cozy Homes",
+    externalSource: "EA Cozy Winter season (App Store 1.73.1 notes, Jan 2026) and EA forums",
+    candidateDefinitionId: "cozy_homes",
+    runtimeDefinitionExists: true,
+    status: "no_counterpart",
+    note: "Cozy Homes IS a runtime definition (4 stages, seasonal/event-gated), but it has NO row in the Services 2.0 chart's demand matrix or max-demand table — verified against the chart's embedded data 2026-12-07. Its demandByStage [1,2,5,30] is therefore an unsourced approximation (assumed Old World curve), NOT community_reference chart data. The four former 'chart' reference observations were retracted to evidence 'none'.",
+  },
+  {
+    externalLabel: "Old Town",
+    externalSource: "Services 2.0 community chart demand matrix — 'Old Town' column (two tiers only)",
+    candidateDefinitionId: "old_town_house",
+    runtimeDefinitionExists: true,
+    status: "confirmed",
+    note: "The chart's two-tier Old Town column matches old_town_house's two-stage ladder and [1,2] demand values; max population 300 is community-sourced.",
+  },
+]
 
 // ---------------------------------------------------------------------------
 // Lifecycle constants — disabled until measured in-game (unsourced).

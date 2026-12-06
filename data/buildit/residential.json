@@ -27,8 +27,10 @@
       "confidence": "unverified"
     },
     "RESIDENTIAL_DEMAND_PROFILES": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "HOUSING_CAPACITY.cottage": {
       "sourceType": "approximation",
@@ -3195,66 +3197,100 @@
       "confidence": "unverified"
     },
     "RESIDENTIAL_DEMAND_PROFILES.residential_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.old_town_house": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.latin_america_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.kyoto_house": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.florentine_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.art_nouveau_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.parisian_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.london_town_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.tokyo_town_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.omega_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.green_valley_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.cactus_canyon_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.sunny_isles_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.frosty_fjords_zone": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
     },
     "RESIDENTIAL_DEMAND_PROFILES.limestone_cliffs_zone": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://plasma-boy.github.io/services-chart-2.0"
+    },
+    "RESIDENTIAL_DEMAND_PROFILES.cozy_homes": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEMAND_PROFILES.cozy_homes": {
+    "RESIDENTIAL_ROSTER_RECONCILIATION": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -4915,7 +4951,7 @@
     "cozy_homes": {
       "buildingId": "cozy_homes",
       "family": "cozy_homes",
-      "source": "community_reference",
+      "source": "unsourced",
       "demandByStage": [
         1,
         2,
@@ -4924,6 +4960,40 @@
       ]
     }
   },
+  "rosterReconciliation": [
+    {
+      "externalLabel": "Cycladic",
+      "externalSource": "Services 2.0 community chart demand matrix — Old World family column 'Florentine, Kyoto, Art Nouveau, Latin America, Cycladic' (plasma-boy.github.io/services-chart-2.0)",
+      "candidateDefinitionId": null,
+      "runtimeDefinitionExists": false,
+      "status": "unverified_candidate",
+      "note": "The chart's Old World demand family lists 'Cycladic' as a fifth member but no runtime definition carries that label. EA's Greek Islands Mayor's Pass season (announcement 2026-08-18, season 2026-08-19 to 2026-09-16) introduced 'Greek Homes' — a four-level residential building unlocking at city level 6 — and EA's own store copy calls them 'Cycladic Homes'. That is suggestive, NOT proof the chart label and the building are identical. No ResidentialDefinition is added: max population, service-demand class and per-stage populations are unpublished. A definition awaits in-game captures."
+    },
+    {
+      "externalLabel": "Greek Homes",
+      "externalSource": "EA Greek Islands season announcement (EA official news post, 2026-08-18)",
+      "candidateDefinitionId": null,
+      "runtimeDefinitionExists": false,
+      "status": "unverified_candidate",
+      "note": "Officially announced residential building: four building levels, ten designs, city-level-6 unlock, seasonal (Mayor's Pass) availability. Whether it is the chart's 'Cycladic' family member is unverified — do not merge the names without a capture. All numeric fields (population per stage, max population, service demand) are unpublished."
+    },
+    {
+      "externalLabel": "Cozy Homes",
+      "externalSource": "EA Cozy Winter season (App Store 1.73.1 notes, Jan 2026) and EA forums",
+      "candidateDefinitionId": "cozy_homes",
+      "runtimeDefinitionExists": true,
+      "status": "no_counterpart",
+      "note": "Cozy Homes IS a runtime definition (4 stages, seasonal/event-gated), but it has NO row in the Services 2.0 chart's demand matrix or max-demand table — verified against the chart's embedded data 2026-12-07. Its demandByStage [1,2,5,30] is therefore an unsourced approximation (assumed Old World curve), NOT community_reference chart data. The four former 'chart' reference observations were retracted to evidence 'none'."
+    },
+    {
+      "externalLabel": "Old Town",
+      "externalSource": "Services 2.0 community chart demand matrix — 'Old Town' column (two tiers only)",
+      "candidateDefinitionId": "old_town_house",
+      "runtimeDefinitionExists": true,
+      "status": "confirmed",
+      "note": "The chart's two-tier Old Town column matches old_town_house's two-stage ladder and [1,2] demand values; max population 300 is community-sourced."
+    }
+  ],
   "moveCooldownMs": null,
   "planTtlMs": null
 }

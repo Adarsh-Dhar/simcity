@@ -3834,68 +3834,68 @@
       "notes": "Published chart tier 4; application stage input is zero-based stage 3. Community-reported Services 2.0 demand, not EA-captured."
     },
     {
-      "id": "community-services20-demand-cozy_homes-tier1",
+      "id": "unverified-assumption-cozy_homes-tier1",
       "scenario": "service.residential-demand-by-tier",
       "metric": "demand_units",
       "expected": 1,
-      "evidence": "community",
+      "evidence": "none",
       "source": {
-        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19; residential demand matrix credited by the author to u/bklyn84. Community reference, not EA-authored and not a direct game capture.",
+        "description": "RETRACTED 2026-12-07: the UWorld/PlasmaBo Services 2.0 chart's residential demand matrix does NOT publish Cozy Homes. Its demand families are Regular, Paris/London/Tokyo, Regional, Florentine/Kyoto/Art Nouveau/Latin America/Cycladic, Old Town and Omega only (verified against the chart's embedded data). The [1,2,5,30] per-stage values are an unsourced assumption retained in the runtime as an explicit approximation pending an EA capture.",
         "url": "https://plasma-boy.github.io/services-chart-2.0/"
       },
       "inputs": {
         "definition": "cozy_homes",
         "stage": 0
       },
-      "notes": "Published chart tier 1; application stage input is zero-based stage 0. Community-reported Services 2.0 demand, not EA-captured."
+      "notes": "Formerly claimed as chart tier 1; retracted - the chart has no Cozy Homes row. Ignored by the comparer (evidence none) until a real capture exists."
     },
     {
-      "id": "community-services20-demand-cozy_homes-tier2",
+      "id": "unverified-assumption-cozy_homes-tier2",
       "scenario": "service.residential-demand-by-tier",
       "metric": "demand_units",
       "expected": 2,
-      "evidence": "community",
+      "evidence": "none",
       "source": {
-        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19; residential demand matrix credited by the author to u/bklyn84. Community reference, not EA-authored and not a direct game capture.",
+        "description": "RETRACTED 2026-12-07: the UWorld/PlasmaBo Services 2.0 chart's residential demand matrix does NOT publish Cozy Homes. Its demand families are Regular, Paris/London/Tokyo, Regional, Florentine/Kyoto/Art Nouveau/Latin America/Cycladic, Old Town and Omega only (verified against the chart's embedded data). The [1,2,5,30] per-stage values are an unsourced assumption retained in the runtime as an explicit approximation pending an EA capture.",
         "url": "https://plasma-boy.github.io/services-chart-2.0/"
       },
       "inputs": {
         "definition": "cozy_homes",
         "stage": 1
       },
-      "notes": "Published chart tier 2; application stage input is zero-based stage 1. Community-reported Services 2.0 demand, not EA-captured."
+      "notes": "Formerly claimed as chart tier 2; retracted - the chart has no Cozy Homes row. Ignored by the comparer (evidence none) until a real capture exists."
     },
     {
-      "id": "community-services20-demand-cozy_homes-tier3",
+      "id": "unverified-assumption-cozy_homes-tier3",
       "scenario": "service.residential-demand-by-tier",
       "metric": "demand_units",
       "expected": 5,
-      "evidence": "community",
+      "evidence": "none",
       "source": {
-        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19; residential demand matrix credited by the author to u/bklyn84. Community reference, not EA-authored and not a direct game capture.",
+        "description": "RETRACTED 2026-12-07: the UWorld/PlasmaBo Services 2.0 chart's residential demand matrix does NOT publish Cozy Homes. Its demand families are Regular, Paris/London/Tokyo, Regional, Florentine/Kyoto/Art Nouveau/Latin America/Cycladic, Old Town and Omega only (verified against the chart's embedded data). The [1,2,5,30] per-stage values are an unsourced assumption retained in the runtime as an explicit approximation pending an EA capture.",
         "url": "https://plasma-boy.github.io/services-chart-2.0/"
       },
       "inputs": {
         "definition": "cozy_homes",
         "stage": 2
       },
-      "notes": "Published chart tier 3; application stage input is zero-based stage 2. Community-reported Services 2.0 demand, not EA-captured."
+      "notes": "Formerly claimed as chart tier 3; retracted - the chart has no Cozy Homes row. Ignored by the comparer (evidence none) until a real capture exists."
     },
     {
-      "id": "community-services20-demand-cozy_homes-tier4",
+      "id": "unverified-assumption-cozy_homes-tier4",
       "scenario": "service.residential-demand-by-tier",
       "metric": "demand_units",
       "expected": 30,
-      "evidence": "community",
+      "evidence": "none",
       "source": {
-        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19; residential demand matrix credited by the author to u/bklyn84. Community reference, not EA-authored and not a direct game capture.",
+        "description": "RETRACTED 2026-12-07: the UWorld/PlasmaBo Services 2.0 chart's residential demand matrix does NOT publish Cozy Homes. Its demand families are Regular, Paris/London/Tokyo, Regional, Florentine/Kyoto/Art Nouveau/Latin America/Cycladic, Old Town and Omega only (verified against the chart's embedded data). The [1,2,5,30] per-stage values are an unsourced assumption retained in the runtime as an explicit approximation pending an EA capture.",
         "url": "https://plasma-boy.github.io/services-chart-2.0/"
       },
       "inputs": {
         "definition": "cozy_homes",
         "stage": 3
       },
-      "notes": "Published chart tier 4; application stage input is zero-based stage 3. Community-reported Services 2.0 demand, not EA-captured."
+      "notes": "Formerly claimed as chart tier 4; retracted - the chart has no Cozy Homes row. Ignored by the comparer (evidence none) until a real capture exists."
     },
     {
       "id": "community-services20-demand-old_town_house-tier1",

@@ -136,7 +136,13 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
       addFieldProvs(ledger, residentialProv, p, ["buildingTypeId", "appearanceId", "materials", "simoleonCost", "constructionSeconds", "populationCapacity", "unlockLevel", "regionalStyleId"])
     })
   }
-  addEntryProvs(ledger, residentialProv, "RESIDENTIAL_DEMAND_PROFILES", residentialCatalogue.RESIDENTIAL_DEMAND_PROFILES)
+  // Demand profiles resolve provenance per definition: a definition-specific
+  // ledger row wins (e.g. RESIDENTIAL_DEMAND_PROFILES.cozy_homes, unsourced),
+  // otherwise the parent RESIDENTIAL_DEMAND_PROFILES row applies.
+  for (const id of residentialCatalogue.RESIDENTIAL_DEFINITION_IDS) {
+    residentialProv[`RESIDENTIAL_DEMAND_PROFILES.${id}`] = namedProv(ledger, `RESIDENTIAL_DEMAND_PROFILES.${id}`, "RESIDENTIAL_DEMAND_PROFILES")
+  }
+  residentialProv["RESIDENTIAL_ROSTER_RECONCILIATION"] = namedProv(ledger, "RESIDENTIAL_ROSTER_RECONCILIATION")
   addFieldProvs(ledger, residentialProv, "RESIDENTIAL_SERVICE_DEMAND_UNITS", ["low", "medium", "high"])
   files.push({
     file: "data/buildit/residential.json",
@@ -148,6 +154,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
         residentialDefinitionIds: residentialCatalogue.RESIDENTIAL_DEFINITION_IDS,
         serviceDemandUnits: residentialCatalogue.RESIDENTIAL_SERVICE_DEMAND_UNITS,
         demandProfiles: residentialCatalogue.RESIDENTIAL_DEMAND_PROFILES,
+        rosterReconciliation: residentialCatalogue.RESIDENTIAL_ROSTER_RECONCILIATION,
         moveCooldownMs: residentialCatalogue.RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS,
         planTtlMs: residentialCatalogue.RESIDENTIAL_PLAN_TTL_MS,
       },

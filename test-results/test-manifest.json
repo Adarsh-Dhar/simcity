@@ -319,6 +319,7 @@
     "scripts/asset-ledger.gen.test.ts",
     "scripts/asset-ledger.test.ts",
     "scripts/buildit-data.gen.test.ts",
+    "scripts/residential-demand-provenance.test.ts",
     "scripts/test-manifest.test.ts",
     "scripts/validate-buildit-data.test.ts",
     "tests/buildit-parity/internal/classify.test.ts",
@@ -341,7 +342,7 @@
     "tests/buildit-parity/parity/transportation.parity.test.ts",
     "tests/buildit-parity/parity/utilities.parity.test.ts"
   ],
-  "total": 340,
-  "pureCount": 340,
+  "total": 341,
+  "pureCount": 341,
   "dbCount": 0
 }
