@@ -206,7 +206,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
   addEntryProvs(ledger, servicesProv, "ESSENTIAL_SERVICES", config.ESSENTIAL_SERVICES)
   addEntryProvs(ledger, servicesProv, "SPECIALIZATION_CAPS", config.SPECIALIZATION_CAPS)
   serviceLevelsCatalogue.SERVICE_LEVEL_DATA.forEach((d, i) => {
-    addFieldProvs(ledger, servicesProv, `SERVICE_LEVEL_DATA[${i}]`, ["buildingId", "displayName", "maxLevel", "source"])
+    addFieldProvs(ledger, servicesProv, `SERVICE_LEVEL_DATA[${i}]`, ["buildingId", "displayName", "maxLevel", "maxLevelSource", "source"])
   })
   files.push({
     file: "data/buildit/services.json",

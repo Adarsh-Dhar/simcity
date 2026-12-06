@@ -93,6 +93,12 @@ export interface AreaServiceBuildingDef {
    * overlay capture supplies the real rectangle.
    */
   coverageAreaTiles?: number | null
+  /**
+   * Maximum capacity reported by a SINGLE community reply (not a per-level
+   * schedule, not EA-authored, not independently corroborated). Recorded for
+   * provenance only — it must not drive gameplay until captures confirm it.
+   */
+  unverifiedCommunityMaxCapacity?: number | null
   /** True when the building is announced but not yet in the runtime BUILDINGS catalogue. */
   announcedOnly: boolean
   /** Evidence class for this record. */
@@ -170,6 +176,12 @@ export const ANNOUNCED_AREA_SERVICE_BUILDINGS: readonly AreaServiceBuildingDef[]
   maintenancePerHour: null,
   maxLevel: null,
   levels: null,
+  // Single-reply community max capacities (reddit r/SCBuildIt, July 14 2026
+  // announcement thread). Low confidence — provenance only, not playable data.
+  unverifiedCommunityMaxCapacity:
+    b.id === "compact_fire_station" ? 450
+    : b.id === "compact_police_station" || b.id === "compact_health_clinic" ? 600
+    : null,
   announcedOnly: true,
   source: "ea_official",
   sourceNote: "EA Area Services announcement (name + improved capacity only); all numeric fields unpublished — pending in-game capture.",

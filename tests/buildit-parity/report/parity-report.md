@@ -1,6 +1,6 @@
 # SimCity BuildIt parity report
 
-Generated 2026-12-06T18:16:49.768Z - 821 checks: **393 PASS**, **6 FAIL**, **9 CONFLICT**, **413 UNVERIFIED**.
+Generated 2026-12-06T18:56:54.296Z - 1015 checks: **539 PASS**, **6 FAIL**, **9 CONFLICT**, **461 UNVERIFIED**.
 
 PASS/FAIL compare the app with a recorded reference; UNVERIFIED means no reference exists yet; CONFLICT means the references disagree with each other. A PASS against a *community* reference is weaker than one against an *ea_capture* reference (see the evidence column).
 
@@ -9,15 +9,15 @@ PASS/FAIL compare the app with a recorded reference; UNVERIFIED means no referen
 | population | CONFLICT | 134 | 0 | 2 | 60 | ea_official |
 | happiness | UNVERIFIED | 0 | 0 | 0 | 15 | none |
 | occupancy | UNVERIFIED | 0 | 0 | 0 | 5 | none |
-| electricity | PARTIAL | 47 | 0 | 0 | 28 | community |
-| water | PARTIAL | 11 | 0 | 0 | 8 | community |
-| sewage | PARTIAL | 26 | 0 | 0 | 11 | community |
-| garbage | PARTIAL | 32 | 0 | 0 | 14 | community |
-| fire | FAIL | 30 | 1 | 0 | 11 | ea_official |
-| police | FAIL | 30 | 1 | 0 | 11 | ea_official |
-| healthcare | FAIL | 30 | 1 | 0 | 11 | ea_official |
-| education | UNVERIFIED | 0 | 0 | 0 | 17 | none |
-| transportation | UNVERIFIED | 0 | 0 | 0 | 12 | none |
+| electricity | PARTIAL | 86 | 0 | 0 | 29 | community |
+| water | PARTIAL | 19 | 0 | 0 | 8 | community |
+| sewage | PARTIAL | 49 | 0 | 0 | 11 | community |
+| garbage | PARTIAL | 60 | 0 | 0 | 14 | community |
+| fire | FAIL | 46 | 1 | 0 | 25 | ea_official |
+| police | FAIL | 46 | 1 | 0 | 25 | ea_official |
+| healthcare | FAIL | 46 | 1 | 0 | 25 | ea_official |
+| education | UNVERIFIED | 0 | 0 | 0 | 20 | none |
+| transportation | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | traffic | UNVERIFIED | 0 | 0 | 0 | 12 | none |
 | pollution | PARTIAL | 8 | 0 | 0 | 32 | community |
 | complaints | UNVERIFIED | 0 | 0 | 0 | 13 | none |
@@ -91,10 +91,11 @@ One block per scenario that has unverified rows, in collection order.
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
-- **service.electricity.provider-upgrade-capacity** - Power: provider capacity at each upgrade level (1 unverified rows; metrics: capacity)
+- **service.electricity.provider-upgrade-capacity** - Power: provider capacity at each upgrade level (2 unverified rows; metrics: capacity, price_simoleons)
   1. Place one provider of the named type at the stated upgrade level in a road-connected area.
   2. Open its info panel and record the displayed capacity number.
-  3. Repeat for every level from 1 to the maximum upgrade.
+  3. Record the Simoleon price shown for that level (level 1 = construction price, level N = upgrade cost into level N).
+  4. Repeat for every level from 1 to the maximum upgrade.
 
 ### water
 
@@ -147,6 +148,11 @@ One block per scenario that has unverified rows, in collection order.
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
+- **service.fire.provider-upgrade-capacity** - Fire: provider capacity at each upgrade level (14 unverified rows; metrics: capacity, price_simoleons)
+  1. Place one provider of the named type at the stated upgrade level in a road-connected area.
+  2. Open its info panel and record the displayed capacity number.
+  3. Record the Simoleon price shown for that level (level 1 = construction price, level N = upgrade cost into level N).
+  4. Repeat for every level from 1 to the maximum upgrade.
 
 ### police
 
@@ -160,6 +166,11 @@ One block per scenario that has unverified rows, in collection order.
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
+- **service.police.provider-upgrade-capacity** - Police: provider capacity at each upgrade level (14 unverified rows; metrics: capacity, price_simoleons)
+  1. Place one provider of the named type at the stated upgrade level in a road-connected area.
+  2. Open its info panel and record the displayed capacity number.
+  3. Record the Simoleon price shown for that level (level 1 = construction price, level N = upgrade cost into level N).
+  4. Repeat for every level from 1 to the maximum upgrade.
 
 ### healthcare
 
@@ -173,6 +184,11 @@ One block per scenario that has unverified rows, in collection order.
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
+- **service.healthcare.provider-upgrade-capacity** - Health: provider capacity at each upgrade level (14 unverified rows; metrics: capacity, price_simoleons)
+  1. Place one provider of the named type at the stated upgrade level in a road-connected area.
+  2. Open its info panel and record the displayed capacity number.
+  3. Record the Simoleon price shown for that level (level 1 = construction price, level N = upgrade cost into level N).
+  4. Repeat for every level from 1 to the maximum upgrade.
 
 ### education
 
@@ -186,10 +202,11 @@ One block per scenario that has unverified rows, in collection order.
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
-- **service.education.provider-upgrade-capacity** - Education: provider capacity at each upgrade level (3 unverified rows; metrics: capacity)
+- **service.education.provider-upgrade-capacity** - Education: provider capacity at each upgrade level (6 unverified rows; metrics: capacity, price_simoleons)
   1. Place one provider of the named type at the stated upgrade level in a road-connected area.
   2. Open its info panel and record the displayed capacity number.
-  3. Repeat for every level from 1 to the maximum upgrade.
+  3. Record the Simoleon price shown for that level (level 1 = construction price, level N = upgrade cost into level N).
+  4. Repeat for every level from 1 to the maximum upgrade.
 
 ### transportation
 
@@ -203,10 +220,11 @@ One block per scenario that has unverified rows, in collection order.
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
-- **service.transportation.provider-upgrade-capacity** - Transport: provider capacity at each upgrade level (2 unverified rows; metrics: capacity)
+- **service.transportation.provider-upgrade-capacity** - Transport: provider capacity at each upgrade level (4 unverified rows; metrics: capacity, price_simoleons)
   1. Place one provider of the named type at the stated upgrade level in a road-connected area.
   2. Open its info panel and record the displayed capacity number.
-  3. Repeat for every level from 1 to the maximum upgrade.
+  3. Record the Simoleon price shown for that level (level 1 = construction price, level N = upgrade cost into level N).
+  4. Repeat for every level from 1 to the maximum upgrade.
 
 ### traffic
 
@@ -359,6 +377,7 @@ UNVERIFIED rows grouped by feature, building, level, region and metric — the c
 | electricity | service.electricity.provider | nuclear_power_plant | - | - | range | 1 |
 | electricity | service.electricity.provider | fusion_power_plant | - | - | range | 1 |
 | electricity | service.electricity.provider-upgrade-capacity | earthday_solar | 1 | - | capacity | 1 |
+| electricity | service.electricity.provider-upgrade-capacity | earthday_solar | 1 | - | price_simoleons | 1 |
 | electricity | service.electricity.unserved-penalty | - | - | - | happiness_penalty | 1 |
 | electricity | service.electricity.unserved-penalty | - | - | - | tax_multiplier | 1 |
 | water | service.water.provider | water_tower | - | - | homes_supported | 1 |
@@ -403,6 +422,20 @@ UNVERIFIED rows grouped by feature, building, level, region and metric — the c
 | fire | service.fire.provider | fire_post | - | - | range | 1 |
 | fire | service.fire.provider | fire_station | - | - | range | 1 |
 | fire | service.fire.provider | fire_hq | - | - | range | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_post | 4 | - | capacity | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_post | 5 | - | capacity | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_station | 6 | - | capacity | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_station | 7 | - | capacity | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_station | 8 | - | capacity | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_hq | 9 | - | capacity | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_hq | 10 | - | capacity | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_post | 4 | - | price_simoleons | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_post | 5 | - | price_simoleons | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_station | 6 | - | price_simoleons | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_station | 7 | - | price_simoleons | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_station | 8 | - | price_simoleons | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_hq | 9 | - | price_simoleons | 1 |
+| fire | service.fire.provider-upgrade-capacity | fire_hq | 10 | - | price_simoleons | 1 |
 | fire | service.fire.unserved-penalty | - | - | - | happiness_penalty | 1 |
 | fire | service.fire.unserved-penalty | - | - | - | tax_multiplier | 1 |
 | police | service.police.provider | police_kiosk | - | - | homes_supported | 1 |
@@ -414,6 +447,20 @@ UNVERIFIED rows grouped by feature, building, level, region and metric — the c
 | police | service.police.provider | police_kiosk | - | - | range | 1 |
 | police | service.police.provider | police_station | - | - | range | 1 |
 | police | service.police.provider | police_hq | - | - | range | 1 |
+| police | service.police.provider-upgrade-capacity | police_kiosk | 4 | - | capacity | 1 |
+| police | service.police.provider-upgrade-capacity | police_kiosk | 5 | - | capacity | 1 |
+| police | service.police.provider-upgrade-capacity | police_station | 6 | - | capacity | 1 |
+| police | service.police.provider-upgrade-capacity | police_station | 7 | - | capacity | 1 |
+| police | service.police.provider-upgrade-capacity | police_station | 8 | - | capacity | 1 |
+| police | service.police.provider-upgrade-capacity | police_hq | 9 | - | capacity | 1 |
+| police | service.police.provider-upgrade-capacity | police_hq | 10 | - | capacity | 1 |
+| police | service.police.provider-upgrade-capacity | police_kiosk | 4 | - | price_simoleons | 1 |
+| police | service.police.provider-upgrade-capacity | police_kiosk | 5 | - | price_simoleons | 1 |
+| police | service.police.provider-upgrade-capacity | police_station | 6 | - | price_simoleons | 1 |
+| police | service.police.provider-upgrade-capacity | police_station | 7 | - | price_simoleons | 1 |
+| police | service.police.provider-upgrade-capacity | police_station | 8 | - | price_simoleons | 1 |
+| police | service.police.provider-upgrade-capacity | police_hq | 9 | - | price_simoleons | 1 |
+| police | service.police.provider-upgrade-capacity | police_hq | 10 | - | price_simoleons | 1 |
 | police | service.police.unserved-penalty | - | - | - | happiness_penalty | 1 |
 | police | service.police.unserved-penalty | - | - | - | tax_multiplier | 1 |
 | healthcare | service.healthcare.provider | first_aid_post | - | - | homes_supported | 1 |
@@ -425,6 +472,20 @@ UNVERIFIED rows grouped by feature, building, level, region and metric — the c
 | healthcare | service.healthcare.provider | first_aid_post | - | - | range | 1 |
 | healthcare | service.healthcare.provider | clinic | - | - | range | 1 |
 | healthcare | service.healthcare.provider | hospital | - | - | range | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | first_aid_post | 4 | - | capacity | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | first_aid_post | 5 | - | capacity | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | clinic | 6 | - | capacity | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | clinic | 7 | - | capacity | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | clinic | 8 | - | capacity | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | hospital | 9 | - | capacity | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | hospital | 10 | - | capacity | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | first_aid_post | 4 | - | price_simoleons | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | first_aid_post | 5 | - | price_simoleons | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | clinic | 6 | - | price_simoleons | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | clinic | 7 | - | price_simoleons | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | clinic | 8 | - | price_simoleons | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | hospital | 9 | - | price_simoleons | 1 |
+| healthcare | service.healthcare.provider-upgrade-capacity | hospital | 10 | - | price_simoleons | 1 |
 | healthcare | service.healthcare.unserved-penalty | - | - | - | happiness_penalty | 1 |
 | healthcare | service.healthcare.unserved-penalty | - | - | - | tax_multiplier | 1 |
 | education | service.education.provider | kindergarten | - | - | capacity | 1 |
@@ -442,6 +503,9 @@ UNVERIFIED rows grouped by feature, building, level, region and metric — the c
 | education | service.education.provider-upgrade-capacity | kindergarten | 1 | - | capacity | 1 |
 | education | service.education.provider-upgrade-capacity | school | 1 | - | capacity | 1 |
 | education | service.education.provider-upgrade-capacity | college | 1 | - | capacity | 1 |
+| education | service.education.provider-upgrade-capacity | kindergarten | 1 | - | price_simoleons | 1 |
+| education | service.education.provider-upgrade-capacity | school | 1 | - | price_simoleons | 1 |
+| education | service.education.provider-upgrade-capacity | college | 1 | - | price_simoleons | 1 |
 | education | service.education.unserved-penalty | - | - | - | happiness_penalty | 1 |
 | education | service.education.unserved-penalty | - | - | - | tax_multiplier | 1 |
 | transportation | service.transportation.provider | bus_stop | - | - | capacity | 1 |
@@ -454,6 +518,8 @@ UNVERIFIED rows grouped by feature, building, level, region and metric — the c
 | transportation | service.transportation.provider | train_station | - | - | range | 1 |
 | transportation | service.transportation.provider-upgrade-capacity | bus_stop | 1 | - | capacity | 1 |
 | transportation | service.transportation.provider-upgrade-capacity | train_station | 1 | - | capacity | 1 |
+| transportation | service.transportation.provider-upgrade-capacity | bus_stop | 1 | - | price_simoleons | 1 |
+| transportation | service.transportation.provider-upgrade-capacity | train_station | 1 | - | price_simoleons | 1 |
 | transportation | service.transportation.unserved-penalty | - | - | - | happiness_penalty | 1 |
 | transportation | service.transportation.unserved-penalty | - | - | - | tax_multiplier | 1 |
 | traffic | traffic.road-capacity | - | - | - | congestion_onset_residents | 4 |

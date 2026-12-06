@@ -2215,7 +2215,7 @@
     "sewage_outlet.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "sewage_plant.cost": {
@@ -2245,7 +2245,7 @@
     "sewage_plant.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "garbage_dump.cost": {
@@ -2275,7 +2275,7 @@
     "garbage_dump.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "garbage_incinerator.cost": {
@@ -2305,7 +2305,7 @@
     "garbage_incinerator.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "recycling_center.cost": {
@@ -2335,7 +2335,7 @@
     "recycling_center.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "septic_tank.cost": {
@@ -2365,7 +2365,7 @@
     "septic_tank.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "compost_site.cost": {
@@ -2395,7 +2395,7 @@
     "compost_site.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "water_works.cost": {
@@ -2529,7 +2529,7 @@
     "fire_post.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "fire_station.cost": {
@@ -2559,7 +2559,7 @@
     "fire_station.capacity": {
       "sourceType": "community_reference",
       "confidence": "verified",
-      "observedAt": "2026-11-30",
+      "observedAt": "2026-12-06",
       "sourceUrl": "https://namu.moe/w/심시티"
     },
     "fire_hq.cost": {

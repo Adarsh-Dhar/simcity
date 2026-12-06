@@ -936,7 +936,8 @@
       "source": {
         "description": "Community wiki tax model prediction for population 336,710 (20% bracket); see TAX_ANOMALY_336710 in lib/game/cityTax.ts"
       },
-      "uncertainty": "Model output, not an observation."
+      "uncertainty": "Model output, not an observation.",
+      "notes": "This is the community MODEL self-prediction, not an independent observation - it exists to document the model side of TAX_ANOMALY_336710. The conflicting value is a single anonymous EA Forum report (community-tax-forum-336710-h99). Unresolved - needs an in-game capture at population 336710 / 99% happiness."
     },
     {
       "id": "community-tax-forum-336710-h99",
@@ -954,7 +955,8 @@
       "source": {
         "description": "EA Forum player observation at population 336,710 / 99% happiness; see TAX_ANOMALY_336710 in lib/game/cityTax.ts"
       },
-      "uncertainty": "Single anonymous report; game version, region and collection window not stated."
+      "uncertainty": "Single anonymous report; game version, region and collection window not stated.",
+      "notes": "Single anonymous EA Forum report; game version, platform and collection window unknown. Conflicts with the model self-prediction. Unresolved - needs an in-game capture at population 336710 / 99% happiness."
     },
     {
       "id": "community-tax-citytaxjson-5000-population_base",
@@ -973,7 +975,8 @@
         "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
         "url": "data_claude/1/city_tax.json"
       },
-      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app.",
+      "notes": "Boundary parse conflict: this file places population 5000 in the LOWER band (min 5001 convention); city_tax_model.json/city_tax_examples.csv place it in the 5000-49999 band. Unresolved - needs an in-game capture at exactly 5000."
     },
     {
       "id": "community-tax-citytaxjson-5000-model_daily",
@@ -992,7 +995,8 @@
         "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
         "url": "data_claude/1/city_tax.json"
       },
-      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app.",
+      "notes": "Boundary parse conflict: see population_base note for this row. Unresolved - needs an in-game capture at exactly 5000."
     },
     {
       "id": "community-tax-citytaxjson-50000-population_base",
@@ -1011,7 +1015,8 @@
         "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
         "url": "data_claude/1/city_tax.json"
       },
-      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app.",
+      "notes": "Boundary parse conflict: this file places population 50000 in the LOWER band; city_tax_model.json/city_tax_examples.csv place it in the 50000-99999 band. Unresolved - needs an in-game capture at exactly 50000."
     },
     {
       "id": "community-tax-citytaxjson-50000-model_daily",
@@ -1030,7 +1035,8 @@
         "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
         "url": "data_claude/1/city_tax.json"
       },
-      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app.",
+      "notes": "Boundary parse conflict: see population_base note for this row. Unresolved - needs an in-game capture at exactly 50000."
     },
     {
       "id": "community-tax-citytaxjson-100000-population_base",
@@ -1049,7 +1055,8 @@
         "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
         "url": "data_claude/1/city_tax.json"
       },
-      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app.",
+      "notes": "Boundary parse conflict: this file places population 100000 in the LOWER band; city_tax_model.json/city_tax_examples.csv place it in the 100000-499999 band. Unresolved - needs an in-game capture at exactly 100000."
     },
     {
       "id": "community-tax-citytaxjson-100000-model_daily",
@@ -1068,7 +1075,8 @@
         "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
         "url": "data_claude/1/city_tax.json"
       },
-      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app.",
+      "notes": "Boundary parse conflict: see population_base note for this row. Unresolved - needs an in-game capture at exactly 100000."
     }
   ]
 }

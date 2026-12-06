@@ -1,6 +1,6 @@
 import { computeCoverage, serviceHappinessPenalty, unservedPenalty } from "@/lib/game/coverage"
 import { BUILDING_BY_ID, SERVICE_NETWORKS, type NetKind, type ServiceNetworkId } from "@/lib/game/config"
-import { serviceCapacityAtLevel, serviceMaxLevel } from "@/lib/game/serviceLevels.catalogue"
+import { serviceCapacityAtLevel, serviceMaxLevel, serviceUpgradeCostAtLevel } from "@/lib/game/serviceLevels.catalogue"
 import { AREA_SERVICE_UPGRADE_EXTENSIONS, ANNOUNCED_AREA_SERVICE_BUILDINGS } from "@/lib/game/areaServices.catalogue"
 import { RESIDENTIAL_DEFINITION_IDS, RESIDENTIAL_DEFINITIONS, residentialServiceDemandUnits } from "@/lib/game/residential.catalogue"
 import type { Building } from "@/lib/game/types"
@@ -159,9 +159,10 @@ const upgradeCapacityScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, fe
   capture: [
     "Place one provider of the named type at the stated upgrade level in a road-connected area.",
     "Open its info panel and record the displayed capacity number.",
+    "Record the Simoleon price shown for that level (level 1 = construction price, level N = upgrade cost into level N).",
     "Repeat for every level from 1 to the maximum upgrade.",
   ],
-  metrics: ["capacity"],
+  metrics: ["capacity", "price_simoleons"],
   cases: SERVICE_NETWORKS[network].buildings.flatMap((b) => {
     const max = serviceMaxLevel(b.id) ?? 1
     return Array.from({ length: max }, (_, i) => ({ label: `${b.name} L${i + 1}`, inputs: { building: b.id, level: i + 1 } }))
@@ -170,12 +171,12 @@ const upgradeCapacityScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, fe
     const id = String(building)
     const lv = Number(level)
     const cap = serviceCapacityAtLevel(id, lv)
-    if (cap != null) return { capacity: cap }
+    const price = serviceUpgradeCostAtLevel(id, lv)
     // No Services 2.0 ladder: fall back to the static level-1 def value so the
     // metric is always produced (UNVERIFIED until a reference names it).
     const def = BUILDING_BY_ID.get(id)
     const staticCap = def?.provides?.power ?? def?.provides?.water ?? def?.service?.capacity
-    return { capacity: staticCap ?? 0 }
+    return { capacity: cap ?? staticCap ?? 0, price_simoleons: price ?? 0 }
   },
 }))
 

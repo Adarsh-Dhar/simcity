@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-06T18:16:49.770Z",
+  "generatedAt": "2026-12-06T18:56:54.299Z",
   "summary": {
-    "PASS": 393,
+    "PASS": 539,
     "FAIL": 6,
-    "UNVERIFIED": 413,
+    "UNVERIFIED": 461,
     "CONFLICT": 9,
-    "total": 821
+    "total": 1015
   },
   "rows": [
     {
@@ -4036,6 +4036,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "wind_turbine",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 1500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 1500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-wind_turbine-L1-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-wind_turbine-L1-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "wind_turbine",
         "level": 2
       },
       "metric": "capacity",
@@ -4054,6 +4072,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "wind_turbine",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 1750,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 1750,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-wind_turbine-L2-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-wind_turbine-L2-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "wind_turbine",
         "level": 3
       },
       "metric": "capacity",
@@ -4066,6 +4102,24 @@
         "community-services20-electricity-wind_turbine-L3"
       ],
       "reason": "matches community reference community-services20-electricity-wind_turbine-L3"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "wind_turbine",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 2000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-wind_turbine-L3-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-wind_turbine-L3-price"
     },
     {
       "feature": "electricity",
@@ -4090,6 +4144,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "power_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 1000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 1000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-power_plant-L1-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-power_plant-L1-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "power_plant",
         "level": 2
       },
       "metric": "capacity",
@@ -4108,6 +4180,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "power_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 1250,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 1250,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-power_plant-L2-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-power_plant-L2-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "power_plant",
         "level": 3
       },
       "metric": "capacity",
@@ -4120,6 +4210,24 @@
         "community-services20-electricity-power_plant-L3"
       ],
       "reason": "matches community reference community-services20-electricity-power_plant-L3"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "power_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 1500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 1500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-power_plant-L3-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-power_plant-L3-price"
     },
     {
       "feature": "electricity",
@@ -4144,6 +4252,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "deluxe_wind_power",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 2000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-deluxe_wind_power-L1-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-deluxe_wind_power-L1-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
         "level": 2
       },
       "metric": "capacity",
@@ -4156,6 +4282,24 @@
         "community-services20-electricity-deluxe_wind_power-L2"
       ],
       "reason": "matches community reference community-services20-electricity-deluxe_wind_power-L2"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 2250,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2250,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-deluxe_wind_power-L2-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-deluxe_wind_power-L2-price"
     },
     {
       "feature": "electricity",
@@ -4180,6 +4324,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "deluxe_wind_power",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 2500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-deluxe_wind_power-L3-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-deluxe_wind_power-L3-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
         "level": 4
       },
       "metric": "capacity",
@@ -4198,6 +4360,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "deluxe_wind_power",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 2750,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2750,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-deluxe_wind_power-L4-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-deluxe_wind_power-L4-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
         "level": 5
       },
       "metric": "capacity",
@@ -4210,6 +4390,24 @@
         "community-services20-electricity-deluxe_wind_power-L5"
       ],
       "reason": "matches community reference community-services20-electricity-deluxe_wind_power-L5"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 3000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-deluxe_wind_power-L5-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-deluxe_wind_power-L5-price"
     },
     {
       "feature": "electricity",
@@ -4234,6 +4432,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "solar_farm",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 3000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-solar_farm-L1-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-solar_farm-L1-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
         "level": 2
       },
       "metric": "capacity",
@@ -4246,6 +4462,24 @@
         "community-services20-electricity-solar_farm-L2"
       ],
       "reason": "matches community reference community-services20-electricity-solar_farm-L2"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 3500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-solar_farm-L2-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-solar_farm-L2-price"
     },
     {
       "feature": "electricity",
@@ -4270,6 +4504,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "solar_farm",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 4000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-solar_farm-L3-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-solar_farm-L3-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
         "level": 4
       },
       "metric": "capacity",
@@ -4282,6 +4534,24 @@
         "community-services20-electricity-solar_farm-L4"
       ],
       "reason": "matches community reference community-services20-electricity-solar_farm-L4"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 4500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-solar_farm-L4-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-solar_farm-L4-price"
     },
     {
       "feature": "electricity",
@@ -4305,11 +4575,43 @@
       "feature": "electricity",
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
+        "building": "solar_farm",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-solar_farm-L5-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-solar_farm-L5-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
         "building": "earthday_solar",
         "level": 1
       },
       "metric": "capacity",
       "actual": 28,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "earthday_solar",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -4338,6 +4640,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "oil_power_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 2500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-oil_power_plant-L1-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-oil_power_plant-L1-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
         "level": 2
       },
       "metric": "capacity",
@@ -4350,6 +4670,24 @@
         "community-services20-electricity-oil_power_plant-L2"
       ],
       "reason": "matches community reference community-services20-electricity-oil_power_plant-L2"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 3000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-oil_power_plant-L2-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-oil_power_plant-L2-price"
     },
     {
       "feature": "electricity",
@@ -4374,6 +4712,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "oil_power_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 3500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-oil_power_plant-L3-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-oil_power_plant-L3-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
         "level": 4
       },
       "metric": "capacity",
@@ -4392,6 +4748,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "oil_power_plant",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 4000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-oil_power_plant-L4-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-oil_power_plant-L4-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
         "level": 5
       },
       "metric": "capacity",
@@ -4404,6 +4778,24 @@
         "community-services20-electricity-oil_power_plant-L5"
       ],
       "reason": "matches community reference community-services20-electricity-oil_power_plant-L5"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 4500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-oil_power_plant-L5-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-oil_power_plant-L5-price"
     },
     {
       "feature": "electricity",
@@ -4428,6 +4820,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "nuclear_power_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-nuclear_power_plant-L1-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L1-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
         "level": 2
       },
       "metric": "capacity",
@@ -4440,6 +4850,24 @@
         "community-services20-electricity-nuclear_power_plant-L2"
       ],
       "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L2"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 6500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-nuclear_power_plant-L2-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L2-price"
     },
     {
       "feature": "electricity",
@@ -4464,6 +4892,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "nuclear_power_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 8000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-nuclear_power_plant-L3-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L3-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
         "level": 4
       },
       "metric": "capacity",
@@ -4476,6 +4922,24 @@
         "community-services20-electricity-nuclear_power_plant-L4"
       ],
       "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L4"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 9500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 9500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-nuclear_power_plant-L4-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L4-price"
     },
     {
       "feature": "electricity",
@@ -4500,6 +4964,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "nuclear_power_plant",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 11000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 11000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-nuclear_power_plant-L5-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L5-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
         "level": 6
       },
       "metric": "capacity",
@@ -4512,6 +4994,24 @@
         "community-services20-electricity-nuclear_power_plant-L6"
       ],
       "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L6"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 12500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 12500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-nuclear_power_plant-L6-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L6-price"
     },
     {
       "feature": "electricity",
@@ -4536,6 +5036,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "nuclear_power_plant",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 14000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 14000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-nuclear_power_plant-L7-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L7-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
         "level": 8
       },
       "metric": "capacity",
@@ -4548,6 +5066,24 @@
         "community-services20-electricity-nuclear_power_plant-L8"
       ],
       "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L8"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 16000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 16000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-nuclear_power_plant-L8-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-nuclear_power_plant-L8-price"
     },
     {
       "feature": "electricity",
@@ -4572,6 +5108,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "fusion_power_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 20000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L1-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L1-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
         "level": 2
       },
       "metric": "capacity",
@@ -4584,6 +5138,24 @@
         "community-services20-electricity-fusion_power_plant-L2"
       ],
       "reason": "matches community reference community-services20-electricity-fusion_power_plant-L2"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 25000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 25000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L2-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L2-price"
     },
     {
       "feature": "electricity",
@@ -4608,6 +5180,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "fusion_power_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 30000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 30000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L3-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L3-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
         "level": 4
       },
       "metric": "capacity",
@@ -4620,6 +5210,24 @@
         "community-services20-electricity-fusion_power_plant-L4"
       ],
       "reason": "matches community reference community-services20-electricity-fusion_power_plant-L4"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 35000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 35000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L4-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L4-price"
     },
     {
       "feature": "electricity",
@@ -4644,6 +5252,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "fusion_power_plant",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 40000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 40000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L5-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L5-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
         "level": 6
       },
       "metric": "capacity",
@@ -4656,6 +5282,24 @@
         "community-services20-electricity-fusion_power_plant-L6"
       ],
       "reason": "matches community reference community-services20-electricity-fusion_power_plant-L6"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 45000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 45000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L6-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L6-price"
     },
     {
       "feature": "electricity",
@@ -4680,6 +5324,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "fusion_power_plant",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 50000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 50000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L7-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L7-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
         "level": 8
       },
       "metric": "capacity",
@@ -4692,6 +5354,24 @@
         "community-services20-electricity-fusion_power_plant-L8"
       ],
       "reason": "matches community reference community-services20-electricity-fusion_power_plant-L8"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 55000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 55000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L8-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L8-price"
     },
     {
       "feature": "electricity",
@@ -4716,6 +5396,24 @@
       "scenario": "service.electricity.provider-upgrade-capacity",
       "inputs": {
         "building": "fusion_power_plant",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "actual": 60000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 60000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L9-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L9-price"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
         "level": 10
       },
       "metric": "capacity",
@@ -4728,6 +5426,24 @@
         "community-services20-electricity-fusion_power_plant-L10"
       ],
       "reason": "matches community reference community-services20-electricity-fusion_power_plant-L10"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "actual": 65000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 65000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-electricity-fusion_power_plant-L10-price"
+      ],
+      "reason": "matches community reference community-services20-electricity-fusion_power_plant-L10-price"
     },
     {
       "feature": "water",
@@ -4752,6 +5468,24 @@
       "scenario": "service.water.provider-upgrade-capacity",
       "inputs": {
         "building": "water_tower",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 4000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-water-water_tower-L1-price"
+      ],
+      "reason": "matches community reference community-services20-water-water_tower-L1-price"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_tower",
         "level": 2
       },
       "metric": "capacity",
@@ -4770,6 +5504,24 @@
       "scenario": "service.water.provider-upgrade-capacity",
       "inputs": {
         "building": "water_tower",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 4500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-water-water_tower-L2-price"
+      ],
+      "reason": "matches community reference community-services20-water-water_tower-L2-price"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_tower",
         "level": 3
       },
       "metric": "capacity",
@@ -4782,6 +5534,24 @@
         "community-services20-water-water_tower-L3"
       ],
       "reason": "matches community reference community-services20-water-water_tower-L3"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_tower",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-water-water_tower-L3-price"
+      ],
+      "reason": "matches community reference community-services20-water-water_tower-L3-price"
     },
     {
       "feature": "water",
@@ -4806,6 +5576,24 @@
       "scenario": "service.water.provider-upgrade-capacity",
       "inputs": {
         "building": "water_pump",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 7500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 7500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-water-water_pump-L1-price"
+      ],
+      "reason": "matches community reference community-services20-water-water_pump-L1-price"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
         "level": 2
       },
       "metric": "capacity",
@@ -4818,6 +5606,24 @@
         "community-services20-water-water_pump-L2"
       ],
       "reason": "matches community reference community-services20-water-water_pump-L2"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 10000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 10000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-water-water_pump-L2-price"
+      ],
+      "reason": "matches community reference community-services20-water-water_pump-L2-price"
     },
     {
       "feature": "water",
@@ -4842,6 +5648,24 @@
       "scenario": "service.water.provider-upgrade-capacity",
       "inputs": {
         "building": "water_pump",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 12500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 12500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-water-water_pump-L3-price"
+      ],
+      "reason": "matches community reference community-services20-water-water_pump-L3-price"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
         "level": 4
       },
       "metric": "capacity",
@@ -4860,6 +5684,24 @@
       "scenario": "service.water.provider-upgrade-capacity",
       "inputs": {
         "building": "water_pump",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 15000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 15000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-water-water_pump-L4-price"
+      ],
+      "reason": "matches community reference community-services20-water-water_pump-L4-price"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
         "level": 5
       },
       "metric": "capacity",
@@ -4872,6 +5714,24 @@
         "community-services20-water-water_pump-L5"
       ],
       "reason": "matches community reference community-services20-water-water_pump-L5"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 20000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-water-water_pump-L5-price"
+      ],
+      "reason": "matches community reference community-services20-water-water_pump-L5-price"
     },
     {
       "feature": "sewage",
@@ -4896,6 +5756,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "septic_tank",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 3000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-septic_tank-L1-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-septic_tank-L1-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
         "level": 2
       },
       "metric": "capacity",
@@ -4908,6 +5786,24 @@
         "community-services20-sewage-septic_tank-L2"
       ],
       "reason": "matches community reference community-services20-sewage-septic_tank-L2"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 3500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-septic_tank-L2-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-septic_tank-L2-price"
     },
     {
       "feature": "sewage",
@@ -4932,6 +5828,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "septic_tank",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 4500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-septic_tank-L3-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-septic_tank-L3-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
         "level": 4
       },
       "metric": "capacity",
@@ -4950,6 +5864,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "septic_tank",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-septic_tank-L4-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-septic_tank-L4-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
         "level": 5
       },
       "metric": "capacity",
@@ -4962,6 +5894,24 @@
         "community-services20-sewage-septic_tank-L5"
       ],
       "reason": "matches community reference community-services20-sewage-septic_tank-L5"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 6000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-septic_tank-L5-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-septic_tank-L5-price"
     },
     {
       "feature": "sewage",
@@ -4986,6 +5936,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_outlet",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 4000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_outlet-L1-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_outlet-L1-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
         "level": 2
       },
       "metric": "capacity",
@@ -4998,6 +5966,24 @@
         "community-services20-sewage-sewage_outlet-L2"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_outlet-L2"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_outlet-L2-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_outlet-L2-price"
     },
     {
       "feature": "sewage",
@@ -5022,6 +6008,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_outlet",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 6500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_outlet-L3-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_outlet-L3-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
         "level": 4
       },
       "metric": "capacity",
@@ -5034,6 +6038,24 @@
         "community-services20-sewage-sewage_outlet-L4"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_outlet-L4"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 8000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_outlet-L4-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_outlet-L4-price"
     },
     {
       "feature": "sewage",
@@ -5058,6 +6080,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_outlet",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 9500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 9500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_outlet-L5-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_outlet-L5-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
         "level": 6
       },
       "metric": "capacity",
@@ -5070,6 +6110,24 @@
         "community-services20-sewage-sewage_outlet-L6"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_outlet-L6"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 11000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 11000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_outlet-L6-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_outlet-L6-price"
     },
     {
       "feature": "sewage",
@@ -5094,6 +6152,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_outlet",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 12500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 12500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_outlet-L7-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_outlet-L7-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
         "level": 8
       },
       "metric": "capacity",
@@ -5106,6 +6182,24 @@
         "community-services20-sewage-sewage_outlet-L8"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_outlet-L8"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 14000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 14000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_outlet-L8-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_outlet-L8-price"
     },
     {
       "feature": "sewage",
@@ -5130,6 +6224,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 16000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 16000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L1-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L1-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
         "level": 2
       },
       "metric": "capacity",
@@ -5142,6 +6254,24 @@
         "community-services20-sewage-sewage_plant-L2"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_plant-L2"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 19500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 19500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L2-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L2-price"
     },
     {
       "feature": "sewage",
@@ -5166,6 +6296,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 23000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 23000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L3-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L3-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
         "level": 4
       },
       "metric": "capacity",
@@ -5178,6 +6326,24 @@
         "community-services20-sewage-sewage_plant-L4"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_plant-L4"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 26500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 26500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L4-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L4-price"
     },
     {
       "feature": "sewage",
@@ -5202,6 +6368,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_plant",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 30000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 30000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L5-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L5-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
         "level": 6
       },
       "metric": "capacity",
@@ -5214,6 +6398,24 @@
         "community-services20-sewage-sewage_plant-L6"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_plant-L6"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 33500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 33500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L6-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L6-price"
     },
     {
       "feature": "sewage",
@@ -5238,6 +6440,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_plant",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 37000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 37000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L7-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L7-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
         "level": 8
       },
       "metric": "capacity",
@@ -5250,6 +6470,24 @@
         "community-services20-sewage-sewage_plant-L8"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_plant-L8"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 40500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 40500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L8-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L8-price"
     },
     {
       "feature": "sewage",
@@ -5274,6 +6512,24 @@
       "scenario": "service.sewage.provider-upgrade-capacity",
       "inputs": {
         "building": "sewage_plant",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "actual": 44000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 44000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L9-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L9-price"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
         "level": 10
       },
       "metric": "capacity",
@@ -5286,6 +6542,24 @@
         "community-services20-sewage-sewage_plant-L10"
       ],
       "reason": "matches community reference community-services20-sewage-sewage_plant-L10"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "actual": 45000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 45000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-sewage-sewage_plant-L10-price"
+      ],
+      "reason": "matches community reference community-services20-sewage-sewage_plant-L10-price"
     },
     {
       "feature": "garbage",
@@ -5310,6 +6584,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "compost_site",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 3000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-compost_site-L1-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-compost_site-L1-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
         "level": 2
       },
       "metric": "capacity",
@@ -5322,6 +6614,24 @@
         "community-services20-garbage-compost_site-L2"
       ],
       "reason": "matches community reference community-services20-garbage-compost_site-L2"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 3500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-compost_site-L2-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-compost_site-L2-price"
     },
     {
       "feature": "garbage",
@@ -5346,6 +6656,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "compost_site",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 4500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-compost_site-L3-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-compost_site-L3-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
         "level": 4
       },
       "metric": "capacity",
@@ -5364,6 +6692,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "compost_site",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-compost_site-L4-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-compost_site-L4-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
         "level": 5
       },
       "metric": "capacity",
@@ -5376,6 +6722,24 @@
         "community-services20-garbage-compost_site-L5"
       ],
       "reason": "matches community reference community-services20-garbage-compost_site-L5"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 6000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-compost_site-L5-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-compost_site-L5-price"
     },
     {
       "feature": "garbage",
@@ -5400,6 +6764,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "garbage_dump",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 8000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_dump-L1-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_dump-L1-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
         "level": 2
       },
       "metric": "capacity",
@@ -5412,6 +6794,24 @@
         "community-services20-garbage-garbage_dump-L2"
       ],
       "reason": "matches community reference community-services20-garbage-garbage_dump-L2"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 11000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 11000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_dump-L2-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_dump-L2-price"
     },
     {
       "feature": "garbage",
@@ -5436,6 +6836,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "garbage_dump",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 14000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 14000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_dump-L3-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_dump-L3-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
         "level": 4
       },
       "metric": "capacity",
@@ -5454,6 +6872,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "garbage_dump",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 17000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 17000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_dump-L4-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_dump-L4-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
         "level": 5
       },
       "metric": "capacity",
@@ -5466,6 +6902,24 @@
         "community-services20-garbage-garbage_dump-L5"
       ],
       "reason": "matches community reference community-services20-garbage-garbage_dump-L5"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 20000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_dump-L5-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_dump-L5-price"
     },
     {
       "feature": "garbage",
@@ -5490,6 +6944,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "garbage_incinerator",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 16000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 16000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_incinerator-L1-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_incinerator-L1-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
         "level": 2
       },
       "metric": "capacity",
@@ -5502,6 +6974,24 @@
         "community-services20-garbage-garbage_incinerator-L2"
       ],
       "reason": "matches community reference community-services20-garbage-garbage_incinerator-L2"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 20000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_incinerator-L2-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_incinerator-L2-price"
     },
     {
       "feature": "garbage",
@@ -5526,6 +7016,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "garbage_incinerator",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 24000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 24000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_incinerator-L3-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_incinerator-L3-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
         "level": 4
       },
       "metric": "capacity",
@@ -5538,6 +7046,24 @@
         "community-services20-garbage-garbage_incinerator-L4"
       ],
       "reason": "matches community reference community-services20-garbage-garbage_incinerator-L4"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 28000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 28000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_incinerator-L4-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_incinerator-L4-price"
     },
     {
       "feature": "garbage",
@@ -5562,6 +7088,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "garbage_incinerator",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 32000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 32000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_incinerator-L5-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_incinerator-L5-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
         "level": 6
       },
       "metric": "capacity",
@@ -5574,6 +7118,24 @@
         "community-services20-garbage-garbage_incinerator-L6"
       ],
       "reason": "matches community reference community-services20-garbage-garbage_incinerator-L6"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 36000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 36000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_incinerator-L6-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_incinerator-L6-price"
     },
     {
       "feature": "garbage",
@@ -5598,6 +7160,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "garbage_incinerator",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 40000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 40000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_incinerator-L7-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_incinerator-L7-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
         "level": 8
       },
       "metric": "capacity",
@@ -5610,6 +7190,24 @@
         "community-services20-garbage-garbage_incinerator-L8"
       ],
       "reason": "matches community reference community-services20-garbage-garbage_incinerator-L8"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 44000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 44000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-garbage_incinerator-L8-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-garbage_incinerator-L8-price"
     },
     {
       "feature": "garbage",
@@ -5634,6 +7232,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "recycling_center",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 35000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 35000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L1-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L1-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
         "level": 2
       },
       "metric": "capacity",
@@ -5646,6 +7262,24 @@
         "community-services20-garbage-recycling_center-L2"
       ],
       "reason": "matches community reference community-services20-garbage-recycling_center-L2"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 40000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 40000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L2-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L2-price"
     },
     {
       "feature": "garbage",
@@ -5670,6 +7304,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "recycling_center",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 45000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 45000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L3-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L3-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
         "level": 4
       },
       "metric": "capacity",
@@ -5682,6 +7334,24 @@
         "community-services20-garbage-recycling_center-L4"
       ],
       "reason": "matches community reference community-services20-garbage-recycling_center-L4"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 50000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 50000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L4-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L4-price"
     },
     {
       "feature": "garbage",
@@ -5706,6 +7376,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "recycling_center",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 55000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 55000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L5-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L5-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
         "level": 6
       },
       "metric": "capacity",
@@ -5718,6 +7406,24 @@
         "community-services20-garbage-recycling_center-L6"
       ],
       "reason": "matches community reference community-services20-garbage-recycling_center-L6"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 60000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 60000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L6-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L6-price"
     },
     {
       "feature": "garbage",
@@ -5742,6 +7448,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "recycling_center",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 65000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 65000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L7-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L7-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
         "level": 8
       },
       "metric": "capacity",
@@ -5754,6 +7478,24 @@
         "community-services20-garbage-recycling_center-L8"
       ],
       "reason": "matches community reference community-services20-garbage-recycling_center-L8"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 70000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 70000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L8-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L8-price"
     },
     {
       "feature": "garbage",
@@ -5778,6 +7520,24 @@
       "scenario": "service.garbage.provider-upgrade-capacity",
       "inputs": {
         "building": "recycling_center",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "actual": 75000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 75000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L9-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L9-price"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
         "level": 10
       },
       "metric": "capacity",
@@ -5790,6 +7550,24 @@
         "community-services20-garbage-recycling_center-L10"
       ],
       "reason": "matches community reference community-services20-garbage-recycling_center-L10"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "actual": 80000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 80000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-garbage-recycling_center-L10-price"
+      ],
+      "reason": "matches community reference community-services20-garbage-recycling_center-L10-price"
     },
     {
       "feature": "fire",
@@ -5814,6 +7592,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_post",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 1700,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 1700,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_post-L1-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_post-L1-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
         "level": 2
       },
       "metric": "capacity",
@@ -5832,6 +7628,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_post",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 2250,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2250,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_post-L2-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_post-L2-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
         "level": 3
       },
       "metric": "capacity",
@@ -5844,6 +7658,80 @@
         "community-services20-fire-fire_post-L3"
       ],
       "reason": "matches community reference community-services20-fire-fire_post-L3"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 2750,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2750,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_post-L3-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_post-L3-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
+        "level": 4
+      },
+      "metric": "capacity",
+      "actual": 50,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
+        "level": 5
+      },
+      "metric": "capacity",
+      "actual": 50,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "fire",
@@ -5868,6 +7756,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_station",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 2250,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2250,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_station-L1-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_station-L1-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
         "level": 2
       },
       "metric": "capacity",
@@ -5880,6 +7786,24 @@
         "community-services20-fire-fire_station-L2"
       ],
       "reason": "matches community reference community-services20-fire-fire_station-L2"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 2500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_station-L2-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_station-L2-price"
     },
     {
       "feature": "fire",
@@ -5904,6 +7828,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_station",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 2750,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 2750,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_station-L3-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_station-L3-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
         "level": 4
       },
       "metric": "capacity",
@@ -5922,6 +7864,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_station",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 3000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_station-L4-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_station-L4-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
         "level": 5
       },
       "metric": "capacity",
@@ -5934,6 +7894,108 @@
         "community-services20-fire-fire_station-L5"
       ],
       "reason": "matches community reference community-services20-fire-fire_station-L5"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 3250,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3250,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_station-L5-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_station-L5-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 6
+      },
+      "metric": "capacity",
+      "actual": 100,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 7
+      },
+      "metric": "capacity",
+      "actual": 100,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 8
+      },
+      "metric": "capacity",
+      "actual": 100,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "fire",
@@ -5958,6 +8020,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_hq",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_hq-L1-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_hq-L1-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
         "level": 2
       },
       "metric": "capacity",
@@ -5970,6 +8050,24 @@
         "community-services20-fire-fire_hq-L2"
       ],
       "reason": "matches community reference community-services20-fire-fire_hq-L2"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 5250,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5250,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_hq-L2-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_hq-L2-price"
     },
     {
       "feature": "fire",
@@ -5994,6 +8092,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_hq",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 5500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_hq-L3-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_hq-L3-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
         "level": 4
       },
       "metric": "capacity",
@@ -6006,6 +8122,24 @@
         "community-services20-fire-fire_hq-L4"
       ],
       "reason": "matches community reference community-services20-fire-fire_hq-L4"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 5750,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5750,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_hq-L4-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_hq-L4-price"
     },
     {
       "feature": "fire",
@@ -6030,6 +8164,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_hq",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 6000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_hq-L5-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_hq-L5-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
         "level": 6
       },
       "metric": "capacity",
@@ -6042,6 +8194,24 @@
         "community-services20-fire-fire_hq-L6"
       ],
       "reason": "matches community reference community-services20-fire-fire_hq-L6"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 6250,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6250,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_hq-L6-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_hq-L6-price"
     },
     {
       "feature": "fire",
@@ -6066,6 +8236,24 @@
       "scenario": "service.fire.provider-upgrade-capacity",
       "inputs": {
         "building": "fire_hq",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 6500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_hq-L7-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_hq-L7-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
         "level": 8
       },
       "metric": "capacity",
@@ -6078,6 +8266,80 @@
         "community-services20-fire-fire_hq-L8"
       ],
       "reason": "matches community reference community-services20-fire-fire_hq-L8"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 7000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 7000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-fire-fire_hq-L8-price"
+      ],
+      "reason": "matches community reference community-services20-fire-fire_hq-L8-price"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 9
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 10
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "police",
@@ -6102,6 +8364,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_kiosk",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 3000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_kiosk-L1-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_kiosk-L1-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
         "level": 2
       },
       "metric": "capacity",
@@ -6120,6 +8400,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_kiosk",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 3500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_kiosk-L2-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_kiosk-L2-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
         "level": 3
       },
       "metric": "capacity",
@@ -6132,6 +8430,80 @@
         "community-services20-police-police_kiosk-L3"
       ],
       "reason": "matches community reference community-services20-police-police_kiosk-L3"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 4500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_kiosk-L3-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_kiosk-L3-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
+        "level": 4
+      },
+      "metric": "capacity",
+      "actual": 100,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
+        "level": 5
+      },
+      "metric": "capacity",
+      "actual": 100,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "police",
@@ -6156,6 +8528,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_station",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 4000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_station-L1-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_station-L1-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
         "level": 2
       },
       "metric": "capacity",
@@ -6168,6 +8558,24 @@
         "community-services20-police-police_station-L2"
       ],
       "reason": "matches community reference community-services20-police-police_station-L2"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 4250,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4250,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_station-L2-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_station-L2-price"
     },
     {
       "feature": "police",
@@ -6192,6 +8600,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_station",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 4500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_station-L3-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_station-L3-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
         "level": 4
       },
       "metric": "capacity",
@@ -6210,6 +8636,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_station",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 4750,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4750,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_station-L4-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_station-L4-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
         "level": 5
       },
       "metric": "capacity",
@@ -6222,6 +8666,108 @@
         "community-services20-police-police_station-L5"
       ],
       "reason": "matches community reference community-services20-police-police_station-L5"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_station-L5-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_station-L5-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 6
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 7
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 8
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "police",
@@ -6246,6 +8792,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_hq",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 8000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_hq-L1-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_hq-L1-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
         "level": 2
       },
       "metric": "capacity",
@@ -6258,6 +8822,24 @@
         "community-services20-police-police_hq-L2"
       ],
       "reason": "matches community reference community-services20-police-police_hq-L2"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 8500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_hq-L2-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_hq-L2-price"
     },
     {
       "feature": "police",
@@ -6282,6 +8864,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_hq",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 9000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 9000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_hq-L3-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_hq-L3-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
         "level": 4
       },
       "metric": "capacity",
@@ -6294,6 +8894,24 @@
         "community-services20-police-police_hq-L4"
       ],
       "reason": "matches community reference community-services20-police-police_hq-L4"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 9500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 9500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_hq-L4-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_hq-L4-price"
     },
     {
       "feature": "police",
@@ -6318,6 +8936,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_hq",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 10000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 10000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_hq-L5-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_hq-L5-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
         "level": 6
       },
       "metric": "capacity",
@@ -6330,6 +8966,24 @@
         "community-services20-police-police_hq-L6"
       ],
       "reason": "matches community reference community-services20-police-police_hq-L6"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 10500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 10500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_hq-L6-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_hq-L6-price"
     },
     {
       "feature": "police",
@@ -6354,6 +9008,24 @@
       "scenario": "service.police.provider-upgrade-capacity",
       "inputs": {
         "building": "police_hq",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 11000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 11000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_hq-L7-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_hq-L7-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
         "level": 8
       },
       "metric": "capacity",
@@ -6366,6 +9038,80 @@
         "community-services20-police-police_hq-L8"
       ],
       "reason": "matches community reference community-services20-police-police_hq-L8"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 12500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 12500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-police-police_hq-L8-price"
+      ],
+      "reason": "matches community reference community-services20-police-police_hq-L8-price"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 9
+      },
+      "metric": "capacity",
+      "actual": 250,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 10
+      },
+      "metric": "capacity",
+      "actual": 250,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "healthcare",
@@ -6390,6 +9136,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "first_aid_post",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 4000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-first_aid_post-L1-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-first_aid_post-L1-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
         "level": 2
       },
       "metric": "capacity",
@@ -6408,6 +9172,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "first_aid_post",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 4600,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 4600,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-first_aid_post-L2-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-first_aid_post-L2-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
         "level": 3
       },
       "metric": "capacity",
@@ -6420,6 +9202,80 @@
         "community-services20-healthcare-first_aid_post-L3"
       ],
       "reason": "matches community reference community-services20-healthcare-first_aid_post-L3"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 5400,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5400,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-first_aid_post-L3-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-first_aid_post-L3-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
+        "level": 4
+      },
+      "metric": "capacity",
+      "actual": 100,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
+        "level": 5
+      },
+      "metric": "capacity",
+      "actual": 100,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "healthcare",
@@ -6444,6 +9300,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "clinic",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 5000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-clinic-L1-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-clinic-L1-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
         "level": 2
       },
       "metric": "capacity",
@@ -6456,6 +9330,24 @@
         "community-services20-healthcare-clinic-L2"
       ],
       "reason": "matches community reference community-services20-healthcare-clinic-L2"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 5200,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5200,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-clinic-L2-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-clinic-L2-price"
     },
     {
       "feature": "healthcare",
@@ -6480,6 +9372,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "clinic",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 5400,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5400,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-clinic-L3-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-clinic-L3-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
         "level": 4
       },
       "metric": "capacity",
@@ -6498,6 +9408,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "clinic",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 5600,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5600,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-clinic-L4-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-clinic-L4-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
         "level": 5
       },
       "metric": "capacity",
@@ -6510,6 +9438,108 @@
         "community-services20-healthcare-clinic-L5"
       ],
       "reason": "matches community reference community-services20-healthcare-clinic-L5"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 6000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-clinic-L5-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-clinic-L5-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 6
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 7
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 8
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
     },
     {
       "feature": "healthcare",
@@ -6534,6 +9564,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "hospital",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 8000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-hospital-L1-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-hospital-L1-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
         "level": 2
       },
       "metric": "capacity",
@@ -6546,6 +9594,24 @@
         "community-services20-healthcare-hospital-L2"
       ],
       "reason": "matches community reference community-services20-healthcare-hospital-L2"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "actual": 8300,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8300,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-hospital-L2-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-hospital-L2-price"
     },
     {
       "feature": "healthcare",
@@ -6570,6 +9636,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "hospital",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "actual": 8600,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8600,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-hospital-L3-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-hospital-L3-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
         "level": 4
       },
       "metric": "capacity",
@@ -6582,6 +9666,24 @@
         "community-services20-healthcare-hospital-L4"
       ],
       "reason": "matches community reference community-services20-healthcare-hospital-L4"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "actual": 8900,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8900,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-hospital-L4-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-hospital-L4-price"
     },
     {
       "feature": "healthcare",
@@ -6606,6 +9708,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "hospital",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "actual": 9200,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 9200,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-hospital-L5-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-hospital-L5-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
         "level": 6
       },
       "metric": "capacity",
@@ -6618,6 +9738,24 @@
         "community-services20-healthcare-hospital-L6"
       ],
       "reason": "matches community reference community-services20-healthcare-hospital-L6"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "actual": 9500,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 9500,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-hospital-L6-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-hospital-L6-price"
     },
     {
       "feature": "healthcare",
@@ -6642,6 +9780,24 @@
       "scenario": "service.healthcare.provider-upgrade-capacity",
       "inputs": {
         "building": "hospital",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "actual": 9800,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 9800,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-hospital-L7-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-hospital-L7-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
         "level": 8
       },
       "metric": "capacity",
@@ -6656,6 +9812,80 @@
       "reason": "matches community reference community-services20-healthcare-hospital-L8"
     },
     {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "actual": 10000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 10000,
+      "difference": 0,
+      "observationIds": [
+        "community-services20-healthcare-hospital-L8-price"
+      ],
+      "reason": "matches community reference community-services20-healthcare-hospital-L8-price"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 9
+      },
+      "metric": "capacity",
+      "actual": 250,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 10
+      },
+      "metric": "capacity",
+      "actual": 250,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
       "feature": "education",
       "scenario": "service.education.provider-upgrade-capacity",
       "inputs": {
@@ -6664,6 +9894,20 @@
       },
       "metric": "capacity",
       "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider-upgrade-capacity",
+      "inputs": {
+        "building": "kindergarten",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -6687,11 +9931,39 @@
       "feature": "education",
       "scenario": "service.education.provider-upgrade-capacity",
       "inputs": {
+        "building": "school",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider-upgrade-capacity",
+      "inputs": {
         "building": "college",
         "level": 1
       },
       "metric": "capacity",
       "actual": 140,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider-upgrade-capacity",
+      "inputs": {
+        "building": "college",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -6715,11 +9987,39 @@
       "feature": "transportation",
       "scenario": "service.transportation.provider-upgrade-capacity",
       "inputs": {
+        "building": "bus_stop",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider-upgrade-capacity",
+      "inputs": {
         "building": "train_station",
         "level": 1
       },
       "metric": "capacity",
       "actual": 150,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider-upgrade-capacity",
+      "inputs": {
+        "building": "train_station",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "actual": 0,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -13482,6 +16782,14 @@
     },
     {
       "feature": "electricity",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "building": "earthday_solar",
+      "level": 1,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "electricity",
       "scenario": "service.electricity.unserved-penalty",
       "metric": "happiness_penalty",
       "unverifiedRows": 1
@@ -13782,6 +17090,118 @@
     },
     {
       "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_post",
+      "level": 4,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_post",
+      "level": 5,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_station",
+      "level": 6,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_station",
+      "level": 7,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_station",
+      "level": 8,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_hq",
+      "level": 9,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_hq",
+      "level": 10,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_post",
+      "level": 4,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_post",
+      "level": 5,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_station",
+      "level": 6,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_station",
+      "level": 7,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_station",
+      "level": 8,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_hq",
+      "level": 9,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "building": "fire_hq",
+      "level": 10,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "fire",
       "scenario": "service.fire.unserved-penalty",
       "metric": "happiness_penalty",
       "unverifiedRows": 1
@@ -13857,6 +17277,118 @@
     },
     {
       "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_kiosk",
+      "level": 4,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_kiosk",
+      "level": 5,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_station",
+      "level": 6,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_station",
+      "level": 7,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_station",
+      "level": 8,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_hq",
+      "level": 9,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_hq",
+      "level": 10,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_kiosk",
+      "level": 4,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_kiosk",
+      "level": 5,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_station",
+      "level": 6,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_station",
+      "level": 7,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_station",
+      "level": 8,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_hq",
+      "level": 9,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "building": "police_hq",
+      "level": 10,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "police",
       "scenario": "service.police.unserved-penalty",
       "metric": "happiness_penalty",
       "unverifiedRows": 1
@@ -13932,6 +17464,118 @@
     },
     {
       "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "first_aid_post",
+      "level": 4,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "first_aid_post",
+      "level": 5,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "clinic",
+      "level": 6,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "clinic",
+      "level": 7,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "clinic",
+      "level": 8,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "hospital",
+      "level": 9,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "hospital",
+      "level": 10,
+      "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "first_aid_post",
+      "level": 4,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "first_aid_post",
+      "level": 5,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "clinic",
+      "level": 6,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "clinic",
+      "level": 7,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "clinic",
+      "level": 8,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "hospital",
+      "level": 9,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "building": "hospital",
+      "level": 10,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "healthcare",
       "scenario": "service.healthcare.unserved-penalty",
       "metric": "happiness_penalty",
       "unverifiedRows": 1
@@ -14052,6 +17696,30 @@
     },
     {
       "feature": "education",
+      "scenario": "service.education.provider-upgrade-capacity",
+      "building": "kindergarten",
+      "level": 1,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider-upgrade-capacity",
+      "building": "school",
+      "level": 1,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider-upgrade-capacity",
+      "building": "college",
+      "level": 1,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "education",
       "scenario": "service.education.unserved-penalty",
       "metric": "happiness_penalty",
       "unverifiedRows": 1
@@ -14132,6 +17800,22 @@
       "building": "train_station",
       "level": 1,
       "metric": "capacity",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider-upgrade-capacity",
+      "building": "bus_stop",
+      "level": 1,
+      "metric": "price_simoleons",
+      "unverifiedRows": 1
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider-upgrade-capacity",
+      "building": "train_station",
+      "level": 1,
+      "metric": "price_simoleons",
       "unverifiedRows": 1
     },
     {

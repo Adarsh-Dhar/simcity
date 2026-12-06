@@ -192,8 +192,9 @@ function isAllocatableZone(b: Building, def: BuildingDef): boolean {
  * Capacity a service provider delivers at its current upgrade level.
  *
  * Services 2.0: when the building has a level ladder (serviceLevels.catalogue),
- * capacity comes from `serviceCapacityAtLevel` — level 1 and max level are
- * community_reference anchors, intermediate levels interpolate (approximation).
+ * capacity comes from `serviceCapacityAtLevel` — exact per-level values from
+ * the community chart; unpublished level slots resolve to null (never
+ * interpolated or treated as unlimited).
  * A building WITH level data whose resolved capacity is null/0 provides
  * nothing — unknown is never treated as unlimited. Buildings without level
  * data fall back to the static BuildingDef values.

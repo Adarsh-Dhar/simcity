@@ -132,6 +132,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[0].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[0].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -145,6 +149,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[1].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[1].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -164,6 +172,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[2].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[2].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -177,6 +189,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[3].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[3].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -196,6 +212,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[4].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[4].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -209,6 +229,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[5].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[5].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -228,6 +252,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[6].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[6].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -241,6 +269,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[7].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[7].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -260,6 +292,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[8].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[8].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -273,6 +309,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[9].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[9].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -292,6 +332,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[10].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[10].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -305,6 +349,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[11].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[11].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -324,6 +372,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[12].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[12].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -337,6 +389,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[13].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[13].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -356,6 +412,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[14].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[14].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -369,6 +429,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[15].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[15].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -388,6 +452,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[16].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[16].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -401,6 +469,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[17].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[17].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -420,6 +492,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[18].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[18].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -433,6 +509,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[19].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[19].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -452,6 +532,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[20].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[20].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -465,6 +549,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[21].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[21].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -484,6 +572,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[22].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[22].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -497,6 +589,10 @@
       "confidence": "unverified"
     },
     "SERVICE_LEVEL_DATA[23].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[23].maxLevelSource": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -516,7 +612,31 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA[24].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_LEVEL_DATA[24].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[25].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[25].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[25].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[25].maxLevelSource": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[25].source": {
       "sourceType": "approximation",
       "confidence": "unverified"
     }
@@ -1034,22 +1154,23 @@
       "buildingId": "wind_turbine",
       "displayName": "Wind Power",
       "maxLevel": 3,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 6,
-          "upgradeCost": null
+          "upgradeCost": 1500
         },
         {
           "level": 2,
           "capacity": 12,
-          "upgradeCost": null
+          "upgradeCost": 1750
         },
         {
           "level": 3,
           "capacity": 20,
-          "upgradeCost": null
+          "upgradeCost": 2000
         }
       ]
     },
@@ -1057,22 +1178,23 @@
       "buildingId": "power_plant",
       "displayName": "Coal Power Plant",
       "maxLevel": 3,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 10,
-          "upgradeCost": null
+          "upgradeCost": 1000
         },
         {
           "level": 2,
           "capacity": 25,
-          "upgradeCost": null
+          "upgradeCost": 1250
         },
         {
           "level": 3,
           "capacity": 35,
-          "upgradeCost": null
+          "upgradeCost": 1500
         }
       ]
     },
@@ -1080,32 +1202,33 @@
       "buildingId": "deluxe_wind_power",
       "displayName": "Deluxe Wind Power Plant",
       "maxLevel": 5,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 15,
-          "upgradeCost": null
+          "upgradeCost": 2000
         },
         {
           "level": 2,
           "capacity": 30,
-          "upgradeCost": null
+          "upgradeCost": 2250
         },
         {
           "level": 3,
           "capacity": 55,
-          "upgradeCost": null
+          "upgradeCost": 2500
         },
         {
           "level": 4,
           "capacity": 75,
-          "upgradeCost": null
+          "upgradeCost": 2750
         },
         {
           "level": 5,
           "capacity": 90,
-          "upgradeCost": null
+          "upgradeCost": 3000
         }
       ]
     },
@@ -1113,32 +1236,33 @@
       "buildingId": "solar_farm",
       "displayName": "Solar Power Plant",
       "maxLevel": 5,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 20,
-          "upgradeCost": null
+          "upgradeCost": 3000
         },
         {
           "level": 2,
           "capacity": 55,
-          "upgradeCost": null
+          "upgradeCost": 3500
         },
         {
           "level": 3,
           "capacity": 70,
-          "upgradeCost": null
+          "upgradeCost": 4000
         },
         {
           "level": 4,
           "capacity": 90,
-          "upgradeCost": null
+          "upgradeCost": 4500
         },
         {
           "level": 5,
           "capacity": 180,
-          "upgradeCost": null
+          "upgradeCost": 5000
         }
       ]
     },
@@ -1146,32 +1270,33 @@
       "buildingId": "oil_power_plant",
       "displayName": "Oil Power Plant",
       "maxLevel": 5,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 35,
-          "upgradeCost": null
+          "upgradeCost": 2500
         },
         {
           "level": 2,
           "capacity": 90,
-          "upgradeCost": null
+          "upgradeCost": 3000
         },
         {
           "level": 3,
           "capacity": 135,
-          "upgradeCost": null
+          "upgradeCost": 3500
         },
         {
           "level": 4,
           "capacity": 180,
-          "upgradeCost": null
+          "upgradeCost": 4000
         },
         {
           "level": 5,
           "capacity": 270,
-          "upgradeCost": null
+          "upgradeCost": 4500
         }
       ]
     },
@@ -1179,47 +1304,48 @@
       "buildingId": "nuclear_power_plant",
       "displayName": "Nuclear Power Plant",
       "maxLevel": 8,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 90,
-          "upgradeCost": null
+          "upgradeCost": 5000
         },
         {
           "level": 2,
           "capacity": 225,
-          "upgradeCost": null
+          "upgradeCost": 6500
         },
         {
           "level": 3,
           "capacity": 315,
-          "upgradeCost": null
+          "upgradeCost": 8000
         },
         {
           "level": 4,
           "capacity": 405,
-          "upgradeCost": null
+          "upgradeCost": 9500
         },
         {
           "level": 5,
           "capacity": 495,
-          "upgradeCost": null
+          "upgradeCost": 11000
         },
         {
           "level": 6,
           "capacity": 585,
-          "upgradeCost": null
+          "upgradeCost": 12500
         },
         {
           "level": 7,
           "capacity": 675,
-          "upgradeCost": null
+          "upgradeCost": 14000
         },
         {
           "level": 8,
           "capacity": 810,
-          "upgradeCost": null
+          "upgradeCost": 16000
         }
       ]
     },
@@ -1227,56 +1353,71 @@
       "buildingId": "fusion_power_plant",
       "displayName": "Fusion Power Plant",
       "maxLevel": 10,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 450,
-          "upgradeCost": null
+          "upgradeCost": 20000
         },
         {
           "level": 2,
           "capacity": 765,
-          "upgradeCost": null
+          "upgradeCost": 25000
         },
         {
           "level": 3,
           "capacity": 1080,
-          "upgradeCost": null
+          "upgradeCost": 30000
         },
         {
           "level": 4,
           "capacity": 1350,
-          "upgradeCost": null
+          "upgradeCost": 35000
         },
         {
           "level": 5,
           "capacity": 1575,
-          "upgradeCost": null
+          "upgradeCost": 40000
         },
         {
           "level": 6,
           "capacity": 1710,
-          "upgradeCost": null
+          "upgradeCost": 45000
         },
         {
           "level": 7,
           "capacity": 1845,
-          "upgradeCost": null
+          "upgradeCost": 50000
         },
         {
           "level": 8,
           "capacity": 1980,
-          "upgradeCost": null
+          "upgradeCost": 55000
         },
         {
           "level": 9,
           "capacity": 2070,
-          "upgradeCost": null
+          "upgradeCost": 60000
         },
         {
           "level": 10,
           "capacity": 2250,
+          "upgradeCost": 65000
+        }
+      ]
+    },
+    {
+      "buildingId": "earthday_solar",
+      "displayName": "Earth Day Solar Plant",
+      "maxLevel": 1,
+      "maxLevelSource": "unsourced",
+      "source": "unsourced",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 28,
           "upgradeCost": null
         }
       ]
@@ -1285,22 +1426,23 @@
       "buildingId": "water_tower",
       "displayName": "Basic Water Tower",
       "maxLevel": 3,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 10,
-          "upgradeCost": null
+          "upgradeCost": 4000
         },
         {
           "level": 2,
           "capacity": 30,
-          "upgradeCost": null
+          "upgradeCost": 4500
         },
         {
           "level": 3,
           "capacity": 70,
-          "upgradeCost": null
+          "upgradeCost": 5000
         }
       ]
     },
@@ -1308,32 +1450,33 @@
       "buildingId": "water_pump",
       "displayName": "Water Pumping Station",
       "maxLevel": 5,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 45,
-          "upgradeCost": null
+          "upgradeCost": 7500
         },
         {
           "level": 2,
           "capacity": 135,
-          "upgradeCost": null
+          "upgradeCost": 10000
         },
         {
           "level": 3,
           "capacity": 225,
-          "upgradeCost": null
+          "upgradeCost": 12500
         },
         {
           "level": 4,
           "capacity": 315,
-          "upgradeCost": null
+          "upgradeCost": 15000
         },
         {
           "level": 5,
           "capacity": 450,
-          "upgradeCost": null
+          "upgradeCost": 20000
         }
       ]
     },
@@ -1341,32 +1484,33 @@
       "buildingId": "septic_tank",
       "displayName": "Small Sewage Outflow Pipe",
       "maxLevel": 5,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 55,
-          "upgradeCost": null
+          "upgradeCost": 3000
         },
         {
           "level": 2,
           "capacity": 90,
-          "upgradeCost": null
+          "upgradeCost": 3500
         },
         {
           "level": 3,
           "capacity": 135,
-          "upgradeCost": null
+          "upgradeCost": 4500
         },
         {
           "level": 4,
           "capacity": 160,
-          "upgradeCost": null
+          "upgradeCost": 5000
         },
         {
           "level": 5,
           "capacity": 180,
-          "upgradeCost": null
+          "upgradeCost": 6000
         }
       ]
     },
@@ -1374,47 +1518,48 @@
       "buildingId": "sewage_outlet",
       "displayName": "Basic Sewage Outflow Pipe",
       "maxLevel": 8,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 90,
-          "upgradeCost": null
+          "upgradeCost": 4000
         },
         {
           "level": 2,
           "capacity": 160,
-          "upgradeCost": null
+          "upgradeCost": 5000
         },
         {
           "level": 3,
           "capacity": 250,
-          "upgradeCost": null
+          "upgradeCost": 6500
         },
         {
           "level": 4,
           "capacity": 360,
-          "upgradeCost": null
+          "upgradeCost": 8000
         },
         {
           "level": 5,
           "capacity": 470,
-          "upgradeCost": null
+          "upgradeCost": 9500
         },
         {
           "level": 6,
           "capacity": 585,
-          "upgradeCost": null
+          "upgradeCost": 11000
         },
         {
           "level": 7,
           "capacity": 700,
-          "upgradeCost": null
+          "upgradeCost": 12500
         },
         {
           "level": 8,
           "capacity": 810,
-          "upgradeCost": null
+          "upgradeCost": 14000
         }
       ]
     },
@@ -1422,57 +1567,58 @@
       "buildingId": "sewage_plant",
       "displayName": "Deluxe Sewage Treatment Plant",
       "maxLevel": 10,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 180,
-          "upgradeCost": null
+          "upgradeCost": 16000
         },
         {
           "level": 2,
           "capacity": 360,
-          "upgradeCost": null
+          "upgradeCost": 19500
         },
         {
           "level": 3,
           "capacity": 490,
-          "upgradeCost": null
+          "upgradeCost": 23000
         },
         {
           "level": 4,
           "capacity": 630,
-          "upgradeCost": null
+          "upgradeCost": 26500
         },
         {
           "level": 5,
           "capacity": 720,
-          "upgradeCost": null
+          "upgradeCost": 30000
         },
         {
           "level": 6,
           "capacity": 800,
-          "upgradeCost": null
+          "upgradeCost": 33500
         },
         {
           "level": 7,
           "capacity": 900,
-          "upgradeCost": null
+          "upgradeCost": 37000
         },
         {
           "level": 8,
           "capacity": 1000,
-          "upgradeCost": null
+          "upgradeCost": 40500
         },
         {
           "level": 9,
           "capacity": 1100,
-          "upgradeCost": null
+          "upgradeCost": 44000
         },
         {
           "level": 10,
           "capacity": 1350,
-          "upgradeCost": null
+          "upgradeCost": 45000
         }
       ]
     },
@@ -1480,32 +1626,33 @@
       "buildingId": "compost_site",
       "displayName": "Small Garbage Dump",
       "maxLevel": 5,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 55,
-          "upgradeCost": null
+          "upgradeCost": 3000
         },
         {
           "level": 2,
           "capacity": 90,
-          "upgradeCost": null
+          "upgradeCost": 3500
         },
         {
           "level": 3,
           "capacity": 135,
-          "upgradeCost": null
+          "upgradeCost": 4500
         },
         {
           "level": 4,
           "capacity": 160,
-          "upgradeCost": null
+          "upgradeCost": 5000
         },
         {
           "level": 5,
           "capacity": 180,
-          "upgradeCost": null
+          "upgradeCost": 6000
         }
       ]
     },
@@ -1513,32 +1660,33 @@
       "buildingId": "garbage_dump",
       "displayName": "Garbage Dump",
       "maxLevel": 5,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 135,
-          "upgradeCost": null
+          "upgradeCost": 8000
         },
         {
           "level": 2,
           "capacity": 315,
-          "upgradeCost": null
+          "upgradeCost": 11000
         },
         {
           "level": 3,
           "capacity": 430,
-          "upgradeCost": null
+          "upgradeCost": 14000
         },
         {
           "level": 4,
           "capacity": 540,
-          "upgradeCost": null
+          "upgradeCost": 17000
         },
         {
           "level": 5,
           "capacity": 675,
-          "upgradeCost": null
+          "upgradeCost": 20000
         }
       ]
     },
@@ -1546,47 +1694,48 @@
       "buildingId": "garbage_incinerator",
       "displayName": "Garbage Incinerator",
       "maxLevel": 8,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 110,
-          "upgradeCost": null
+          "upgradeCost": 16000
         },
         {
           "level": 2,
           "capacity": 340,
-          "upgradeCost": null
+          "upgradeCost": 20000
         },
         {
           "level": 3,
           "capacity": 430,
-          "upgradeCost": null
+          "upgradeCost": 24000
         },
         {
           "level": 4,
           "capacity": 520,
-          "upgradeCost": null
+          "upgradeCost": 28000
         },
         {
           "level": 5,
           "capacity": 610,
-          "upgradeCost": null
+          "upgradeCost": 32000
         },
         {
           "level": 6,
           "capacity": 700,
-          "upgradeCost": null
+          "upgradeCost": 36000
         },
         {
           "level": 7,
           "capacity": 790,
-          "upgradeCost": null
+          "upgradeCost": 40000
         },
         {
           "level": 8,
           "capacity": 900,
-          "upgradeCost": null
+          "upgradeCost": 44000
         }
       ]
     },
@@ -1594,79 +1743,91 @@
       "buildingId": "recycling_center",
       "displayName": "Recycling Center",
       "maxLevel": 10,
+      "maxLevelSource": "community_reference",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 450,
-          "upgradeCost": null
+          "upgradeCost": 35000
         },
         {
           "level": 2,
           "capacity": 765,
-          "upgradeCost": null
+          "upgradeCost": 40000
         },
         {
           "level": 3,
           "capacity": 1080,
-          "upgradeCost": null
+          "upgradeCost": 45000
         },
         {
           "level": 4,
           "capacity": 1350,
-          "upgradeCost": null
+          "upgradeCost": 50000
         },
         {
           "level": 5,
           "capacity": 1575,
-          "upgradeCost": null
+          "upgradeCost": 55000
         },
         {
           "level": 6,
           "capacity": 1710,
-          "upgradeCost": null
+          "upgradeCost": 60000
         },
         {
           "level": 7,
           "capacity": 1845,
-          "upgradeCost": null
+          "upgradeCost": 65000
         },
         {
           "level": 8,
           "capacity": 1980,
-          "upgradeCost": null
+          "upgradeCost": 70000
         },
         {
           "level": 9,
           "capacity": 2070,
-          "upgradeCost": null
+          "upgradeCost": 75000
         },
         {
           "level": 10,
           "capacity": 2250,
-          "upgradeCost": null
+          "upgradeCost": 80000
         }
       ]
     },
     {
       "buildingId": "fire_post",
       "displayName": "Small Fire Station",
-      "maxLevel": 3,
+      "maxLevel": 5,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 50,
-          "upgradeCost": null
+          "upgradeCost": 1700
         },
         {
           "level": 2,
           "capacity": 125,
-          "upgradeCost": null
+          "upgradeCost": 2250
         },
         {
           "level": 3,
           "capacity": 200,
+          "upgradeCost": 2750
+        },
+        {
+          "level": 4,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": null,
           "upgradeCost": null
         }
       ]
@@ -1674,32 +1835,48 @@
     {
       "buildingId": "fire_station",
       "displayName": "Fire Station",
-      "maxLevel": 5,
+      "maxLevel": 8,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 100,
-          "upgradeCost": null
+          "upgradeCost": 2250
         },
         {
           "level": 2,
           "capacity": 175,
-          "upgradeCost": null
+          "upgradeCost": 2500
         },
         {
           "level": 3,
           "capacity": 250,
-          "upgradeCost": null
+          "upgradeCost": 2750
         },
         {
           "level": 4,
           "capacity": 350,
-          "upgradeCost": null
+          "upgradeCost": 3000
         },
         {
           "level": 5,
           "capacity": 500,
+          "upgradeCost": 3250
+        },
+        {
+          "level": 6,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": null,
           "upgradeCost": null
         }
       ]
@@ -1707,47 +1884,58 @@
     {
       "buildingId": "fire_hq",
       "displayName": "Deluxe Fire Station",
-      "maxLevel": 8,
+      "maxLevel": 10,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 200,
-          "upgradeCost": null
+          "upgradeCost": 5000
         },
         {
           "level": 2,
           "capacity": 500,
-          "upgradeCost": null
+          "upgradeCost": 5250
         },
         {
           "level": 3,
           "capacity": 750,
-          "upgradeCost": null
+          "upgradeCost": 5500
         },
         {
           "level": 4,
           "capacity": 1000,
-          "upgradeCost": null
+          "upgradeCost": 5750
         },
         {
           "level": 5,
           "capacity": 1250,
-          "upgradeCost": null
+          "upgradeCost": 6000
         },
         {
           "level": 6,
           "capacity": 1500,
-          "upgradeCost": null
+          "upgradeCost": 6250
         },
         {
           "level": 7,
           "capacity": 1750,
-          "upgradeCost": null
+          "upgradeCost": 6500
         },
         {
           "level": 8,
           "capacity": 2000,
+          "upgradeCost": 7000
+        },
+        {
+          "level": 9,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 10,
+          "capacity": null,
           "upgradeCost": null
         }
       ]
@@ -1755,22 +1943,33 @@
     {
       "buildingId": "police_kiosk",
       "displayName": "Small Police Station",
-      "maxLevel": 3,
+      "maxLevel": 5,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 100,
-          "upgradeCost": null
+          "upgradeCost": 3000
         },
         {
           "level": 2,
           "capacity": 150,
-          "upgradeCost": null
+          "upgradeCost": 3500
         },
         {
           "level": 3,
           "capacity": 200,
+          "upgradeCost": 4500
+        },
+        {
+          "level": 4,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": null,
           "upgradeCost": null
         }
       ]
@@ -1778,32 +1977,48 @@
     {
       "buildingId": "police_station",
       "displayName": "Police Station",
-      "maxLevel": 5,
+      "maxLevel": 8,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 200,
-          "upgradeCost": null
+          "upgradeCost": 4000
         },
         {
           "level": 2,
           "capacity": 300,
-          "upgradeCost": null
+          "upgradeCost": 4250
         },
         {
           "level": 3,
           "capacity": 400,
-          "upgradeCost": null
+          "upgradeCost": 4500
         },
         {
           "level": 4,
           "capacity": 500,
-          "upgradeCost": null
+          "upgradeCost": 4750
         },
         {
           "level": 5,
           "capacity": 600,
+          "upgradeCost": 5000
+        },
+        {
+          "level": 6,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": null,
           "upgradeCost": null
         }
       ]
@@ -1811,47 +2026,58 @@
     {
       "buildingId": "police_hq",
       "displayName": "Police Precinct",
-      "maxLevel": 8,
+      "maxLevel": 10,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 250,
-          "upgradeCost": null
+          "upgradeCost": 8000
         },
         {
           "level": 2,
           "capacity": 750,
-          "upgradeCost": null
+          "upgradeCost": 8500
         },
         {
           "level": 3,
           "capacity": 1000,
-          "upgradeCost": null
+          "upgradeCost": 9000
         },
         {
           "level": 4,
           "capacity": 1250,
-          "upgradeCost": null
+          "upgradeCost": 9500
         },
         {
           "level": 5,
           "capacity": 1500,
-          "upgradeCost": null
+          "upgradeCost": 10000
         },
         {
           "level": 6,
           "capacity": 1750,
-          "upgradeCost": null
+          "upgradeCost": 10500
         },
         {
           "level": 7,
           "capacity": 2000,
-          "upgradeCost": null
+          "upgradeCost": 11000
         },
         {
           "level": 8,
           "capacity": 2500,
+          "upgradeCost": 12500
+        },
+        {
+          "level": 9,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 10,
+          "capacity": null,
           "upgradeCost": null
         }
       ]
@@ -1859,22 +2085,33 @@
     {
       "buildingId": "first_aid_post",
       "displayName": "Small Health Clinic",
-      "maxLevel": 3,
+      "maxLevel": 5,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 100,
-          "upgradeCost": null
+          "upgradeCost": 4000
         },
         {
           "level": 2,
           "capacity": 150,
-          "upgradeCost": null
+          "upgradeCost": 4600
         },
         {
           "level": 3,
           "capacity": 200,
+          "upgradeCost": 5400
+        },
+        {
+          "level": 4,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": null,
           "upgradeCost": null
         }
       ]
@@ -1882,32 +2119,48 @@
     {
       "buildingId": "clinic",
       "displayName": "Health Clinic",
-      "maxLevel": 5,
+      "maxLevel": 8,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 200,
-          "upgradeCost": null
+          "upgradeCost": 5000
         },
         {
           "level": 2,
           "capacity": 300,
-          "upgradeCost": null
+          "upgradeCost": 5200
         },
         {
           "level": 3,
           "capacity": 400,
-          "upgradeCost": null
+          "upgradeCost": 5400
         },
         {
           "level": 4,
           "capacity": 500,
-          "upgradeCost": null
+          "upgradeCost": 5600
         },
         {
           "level": 5,
           "capacity": 600,
+          "upgradeCost": 6000
+        },
+        {
+          "level": 6,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": null,
           "upgradeCost": null
         }
       ]
@@ -1915,47 +2168,58 @@
     {
       "buildingId": "hospital",
       "displayName": "Hospital",
-      "maxLevel": 8,
+      "maxLevel": 10,
+      "maxLevelSource": "ea_official",
       "source": "community_reference",
       "levels": [
         {
           "level": 1,
           "capacity": 250,
-          "upgradeCost": null
+          "upgradeCost": 8000
         },
         {
           "level": 2,
           "capacity": 750,
-          "upgradeCost": null
+          "upgradeCost": 8300
         },
         {
           "level": 3,
           "capacity": 1000,
-          "upgradeCost": null
+          "upgradeCost": 8600
         },
         {
           "level": 4,
           "capacity": 1250,
-          "upgradeCost": null
+          "upgradeCost": 8900
         },
         {
           "level": 5,
           "capacity": 1500,
-          "upgradeCost": null
+          "upgradeCost": 9200
         },
         {
           "level": 6,
           "capacity": 1750,
-          "upgradeCost": null
+          "upgradeCost": 9500
         },
         {
           "level": 7,
           "capacity": 2000,
-          "upgradeCost": null
+          "upgradeCost": 9800
         },
         {
           "level": 8,
           "capacity": 2500,
+          "upgradeCost": 10000
+        },
+        {
+          "level": 9,
+          "capacity": null,
+          "upgradeCost": null
+        },
+        {
+          "level": 10,
+          "capacity": null,
           "upgradeCost": null
         }
       ]

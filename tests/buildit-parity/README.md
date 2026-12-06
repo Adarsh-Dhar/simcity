@@ -5,6 +5,11 @@ See `docs/buildit-parity-test-plan.md`.
     pnpm test:parity           # Layers 1 + 3
     pnpm test:parity:report    # tests/buildit-parity/report/parity-report.md
     pnpm parity:import         # fill captures/*.csv first
+    pnpm ea:manifest           # regenerate docs/ea-verification/missing-ea-observations.md
+
+Capturing in the live game: `docs/ea-verification/COLLECTION-GUIDE.md` is the
+ordered experiment list; `docs/ea-verification/missing-ea-observations.md` is
+the per-observation shopping list (screenshot filename, template, destination).
 
 Layout: `lib/` harness · `scenarios/` experiments the app can run and a person can
 repeat in the game · `references/` recorded values (+ provenance) · `parity/`

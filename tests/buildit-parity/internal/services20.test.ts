@@ -26,13 +26,14 @@ describe("service capacity by level", () => {
     }
   })
 
-  it("capacity interpolates between anchors and unknown levels give 0, not unlimited", () => {
+  it("capacity resolves exact chart levels and out-of-range clamps bounded, never unlimited", () => {
     // wind_turbine: full community chart sequence 6 -> 12 -> 20
     expect(serviceCapacityAtLevel("wind_turbine", 1)).toBe(6)
     expect(serviceCapacityAtLevel("wind_turbine", 2)).toBe(12)
     expect(serviceCapacityAtLevel("wind_turbine", 3)).toBe(20)
     // Levels beyond the published range clamp to the nearest anchor — bounded,
-    // never unlimited. Unknown buildings return null.
+    // never unlimited. Unpublished in-range levels (EA-announced area-service
+    // extensions) return null. Unknown buildings return null.
     expect(serviceCapacityAtLevel("wind_turbine", 99)).toBe(20)
     expect(serviceCapacityAtLevel("nonexistent", 1)).toBeNull()
     const def = BUILDING_BY_ID.get("wind_turbine")!

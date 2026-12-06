@@ -4588,6 +4588,2488 @@
         "building": "hospital"
       },
       "notes": "This verifies only the announced number of additional upgrade levels. It does not verify post-update capacity, footprint, costs, unlock requirements or coverage dimensions."
+    },
+    {
+      "id": "community-services20-electricity-wind_turbine-L1-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "wind_turbine",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 1500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-wind_turbine-L2-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "wind_turbine",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 1750,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-wind_turbine-L3-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "wind_turbine",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 2000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-power_plant-L1-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "power_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 1000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-power_plant-L2-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "power_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 1250,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-power_plant-L3-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "power_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 1500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-deluxe_wind_power-L1-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 2000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-deluxe_wind_power-L2-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 2250,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-deluxe_wind_power-L3-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 2500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-deluxe_wind_power-L4-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 2750,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-deluxe_wind_power-L5-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "deluxe_wind_power",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 3000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-solar_farm-L1-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 3000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-solar_farm-L2-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 3500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-solar_farm-L3-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 4000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-solar_farm-L4-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 4500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-solar_farm-L5-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "solar_farm",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-oil_power_plant-L1-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 2500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-oil_power_plant-L2-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 3000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-oil_power_plant-L3-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 3500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-oil_power_plant-L4-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 4000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-oil_power_plant-L5-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "oil_power_plant",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 4500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-nuclear_power_plant-L1-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-nuclear_power_plant-L2-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 6500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-nuclear_power_plant-L3-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 8000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-nuclear_power_plant-L4-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 9500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-nuclear_power_plant-L5-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 11000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-nuclear_power_plant-L6-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 12500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-nuclear_power_plant-L7-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 14000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-nuclear_power_plant-L8-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "nuclear_power_plant",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 16000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L1-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 20000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L2-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 25000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L3-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 30000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L4-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 35000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L5-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 40000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L6-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 45000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L7-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 50000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L8-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 55000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L9-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "expected": 60000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-electricity-fusion_power_plant-L10-price",
+      "scenario": "service.electricity.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fusion_power_plant",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "expected": 65000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-water-water_tower-L1-price",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_tower",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 4000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-water-water_tower-L2-price",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_tower",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 4500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-water-water_tower-L3-price",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_tower",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-water-water_pump-L1-price",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 7500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-water-water_pump-L2-price",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 10000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-water-water_pump-L3-price",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 12500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-water-water_pump-L4-price",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 15000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-water-water_pump-L5-price",
+      "scenario": "service.water.provider-upgrade-capacity",
+      "inputs": {
+        "building": "water_pump",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 20000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-septic_tank-L1-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 3000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-septic_tank-L2-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 3500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-septic_tank-L3-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 4500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-septic_tank-L4-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-septic_tank-L5-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "septic_tank",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 6000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_outlet-L1-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 4000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_outlet-L2-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_outlet-L3-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 6500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_outlet-L4-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 8000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_outlet-L5-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 9500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_outlet-L6-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 11000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_outlet-L7-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 12500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_outlet-L8-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_outlet",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 14000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L1-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 16000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L2-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 19500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L3-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 23000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L4-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 26500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L5-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 30000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L6-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 33500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L7-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 37000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L8-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 40500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L9-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "expected": 44000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-sewage-sewage_plant-L10-price",
+      "scenario": "service.sewage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "sewage_plant",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "expected": 45000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-compost_site-L1-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 3000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-compost_site-L2-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 3500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-compost_site-L3-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 4500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-compost_site-L4-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-compost_site-L5-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "compost_site",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 6000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_dump-L1-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 8000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_dump-L2-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 11000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_dump-L3-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 14000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_dump-L4-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 17000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_dump-L5-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_dump",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 20000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_incinerator-L1-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 16000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_incinerator-L2-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 20000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_incinerator-L3-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 24000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_incinerator-L4-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 28000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_incinerator-L5-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 32000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_incinerator-L6-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 36000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_incinerator-L7-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 40000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-garbage_incinerator-L8-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "garbage_incinerator",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 44000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L1-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 35000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L2-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 40000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L3-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 45000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L4-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 50000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L5-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 55000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L6-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 60000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L7-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 65000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L8-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 70000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L9-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 9
+      },
+      "metric": "price_simoleons",
+      "expected": 75000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-garbage-recycling_center-L10-price",
+      "scenario": "service.garbage.provider-upgrade-capacity",
+      "inputs": {
+        "building": "recycling_center",
+        "level": 10
+      },
+      "metric": "price_simoleons",
+      "expected": 80000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_post-L1-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 1700,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_post-L2-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 2250,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_post-L3-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_post",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 2750,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_station-L1-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 2250,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_station-L2-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 2500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_station-L3-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 2750,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_station-L4-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 3000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_station-L5-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_station",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 3250,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_hq-L1-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_hq-L2-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 5250,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_hq-L3-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 5500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_hq-L4-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 5750,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_hq-L5-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 6000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_hq-L6-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 6250,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_hq-L7-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 6500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-fire-fire_hq-L8-price",
+      "scenario": "service.fire.provider-upgrade-capacity",
+      "inputs": {
+        "building": "fire_hq",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 7000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_kiosk-L1-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 3000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_kiosk-L2-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 3500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_kiosk-L3-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_kiosk",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 4500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_station-L1-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 4000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_station-L2-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 4250,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_station-L3-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 4500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_station-L4-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 4750,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_station-L5-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_station",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_hq-L1-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 8000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_hq-L2-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 8500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_hq-L3-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 9000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_hq-L4-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 9500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_hq-L5-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 10000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_hq-L6-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 10500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_hq-L7-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 11000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-police-police_hq-L8-price",
+      "scenario": "service.police.provider-upgrade-capacity",
+      "inputs": {
+        "building": "police_hq",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 12500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-first_aid_post-L1-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 4000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-first_aid_post-L2-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 4600,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-first_aid_post-L3-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "first_aid_post",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 5400,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-clinic-L1-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 5000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-clinic-L2-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 5200,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-clinic-L3-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 5400,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-clinic-L4-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 5600,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-clinic-L5-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "clinic",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 6000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-hospital-L1-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 1
+      },
+      "metric": "price_simoleons",
+      "expected": 8000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-hospital-L2-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 2
+      },
+      "metric": "price_simoleons",
+      "expected": 8300,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-hospital-L3-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 3
+      },
+      "metric": "price_simoleons",
+      "expected": 8600,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-hospital-L4-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 4
+      },
+      "metric": "price_simoleons",
+      "expected": 8900,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-hospital-L5-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 5
+      },
+      "metric": "price_simoleons",
+      "expected": 9200,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-hospital-L6-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 6
+      },
+      "metric": "price_simoleons",
+      "expected": 9500,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-hospital-L7-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 7
+      },
+      "metric": "price_simoleons",
+      "expected": 9800,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
+    },
+    {
+      "id": "community-services20-healthcare-hospital-L8-price",
+      "scenario": "service.healthcare.provider-upgrade-capacity",
+      "inputs": {
+        "building": "hospital",
+        "level": 8
+      },
+      "metric": "price_simoleons",
+      "expected": 10000,
+      "evidence": "community",
+      "source": {
+        "description": "UWorld / PlasmaBo Services Update 2.0 interactive community chart, published 2026-11-19 (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt). Price column = Simoleons paid at that level step (level 1 construction, level N upgrade into N); level-1 prices match namu.moe base build prices. Community reference, not EA-authored and not a direct game capture.",
+        "url": "https://plasma-boy.github.io/services-chart-2.0/",
+        "capturedAt": "2026-11-19"
+      },
+      "notes": "Chart per-level Simoleon price; level 1 is the construction price, levels 2+ are upgrade costs into that level. Community reference pending in-game capture."
     }
   ]
 }

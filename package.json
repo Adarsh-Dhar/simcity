@@ -25,6 +25,7 @@
     "test:parity:strict": "PARITY_STRICT=1 vitest run --config vitest.parity.config.mjs",
     "test:parity:report": "tsx scripts/generate-parity-report.ts",
     "parity:import": "tsx scripts/import-parity-captures.ts",
+    "ea:manifest": "tsx scripts/generate-ea-manifest.ts",
     "test:parity:all": "pnpm validate:data && pnpm test && pnpm test:parity"
   },
   "dependencies": {
