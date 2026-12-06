@@ -5,7 +5,7 @@ import { COMMUNITY_CITY_ID } from "../../shared/community"
 import { REPUTATION_CONFIG, WORK_ORDERS_BY_RANK } from "../../shared/reputation"
 import { TREASURY_CONFIG } from "../../shared/treasury"
 import { CityActionSchema, engineCallFor, type CityActionRequest } from "../cityActions"
-import { loadCity } from "../cities"
+import { commitCity, loadCity } from "../cities"
 import { ensureCommunityCity, ensurePlayer, getActivity, runCommunityAction, setModeratorChecker, type CommunityResult } from "../community"
 import { setRedisClient } from "../db"
 import { hashRequest } from "../idempotency"
@@ -82,6 +82,29 @@ async function layRoad() {
     roadType: "dirt",
   })
   expect(res.kind === "rejected" ? res.message : res.kind).toBe("applied")
+}
+
+/**
+ * Places starter power and water service through the engine directly, so the
+ * community city can host more than one finished home. City Hall no longer
+ * provides utilities, and completed homes create demand that blocks further
+ * placement until supply exists. Bypasses the action layer: no work orders,
+ * no verification tasks.
+ */
+async function layUtilities() {
+  const l = await loadCity(COMMUNITY_CITY_ID, { redis })
+  if (!l.ok) throw new Error("no city")
+  let state = l.city.state
+  for (const [type, x, y] of [["wind_turbine", 18, 8], ["water_tower", 18, 12]] as const) {
+    const r = placeBuilding(state, { type: type as never, x, y }, T0)
+    if (!r.ok) throw new Error(`placing ${type} failed: ${r.error.message}`)
+    state = r.state
+  }
+  // The utilities cost more than the starter treasury's spendable share; top
+  // the city back up so member actions stay above the protected reserve.
+  state = { ...state, simoleons: state.simoleons + 200_000 }
+  const committed = await commitCity(COMMUNITY_CITY_ID, state, l.city.version, { redis })
+  if (!committed.ok) throw new Error("utility commit failed")
 }
 
 /** `n` non-overlapping valid cottage anchors, found by asking the engine. */
@@ -269,6 +292,7 @@ describe("activity ranking: capture and verification", () => {
 
   it("promotes a steady player to Resident, announces it, and raises her work orders", async () => {
     await layRoad()
+    await layUtilities()
     const spots = await pickSpots(8)
     expect(spots.length).toBe(8)
     // One building on each of three days across a week (3 active days, 7+ days since the first).

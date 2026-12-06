@@ -1,25 +1,25 @@
 # SimCity BuildIt parity report
 
-Generated 2026-12-06T13:19:47.717Z - 501 checks: **45 PASS**, **0 FAIL**, **7 CONFLICT**, **449 UNVERIFIED**.
+Generated 2026-12-06T15:47:24.209Z - 542 checks: **45 PASS**, **0 FAIL**, **7 CONFLICT**, **490 UNVERIFIED**.
 
 PASS/FAIL compare the app with a recorded reference; UNVERIFIED means no reference exists yet; CONFLICT means the references disagree with each other. A PASS against a *community* reference is weaker than one against an *ea_capture* reference (see the evidence column).
 
 | Feature | Status | PASS | FAIL | CONFLICT | UNVERIFIED | Best evidence |
 |---|---|---:|---:|---:|---:|---|
-| population | UNVERIFIED | 0 | 0 | 0 | 108 | none |
+| population | UNVERIFIED | 0 | 0 | 0 | 116 | none |
 | happiness | UNVERIFIED | 0 | 0 | 0 | 15 | none |
-| occupancy | UNVERIFIED | 0 | 0 | 0 | 8 | none |
-| electricity | UNVERIFIED | 0 | 0 | 0 | 14 | none |
-| water | UNVERIFIED | 0 | 0 | 0 | 14 | none |
+| occupancy | UNVERIFIED | 0 | 0 | 0 | 5 | none |
+| electricity | UNVERIFIED | 0 | 0 | 0 | 35 | none |
+| water | UNVERIFIED | 0 | 0 | 0 | 11 | none |
 | sewage | UNVERIFIED | 0 | 0 | 0 | 14 | none |
-| garbage | UNVERIFIED | 0 | 0 | 0 | 14 | none |
+| garbage | UNVERIFIED | 0 | 0 | 0 | 18 | none |
 | fire | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | police | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | healthcare | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | education | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | transportation | UNVERIFIED | 0 | 0 | 0 | 10 | none |
-| traffic | UNVERIFIED | 0 | 0 | 0 | 20 | none |
-| pollution | UNVERIFIED | 0 | 0 | 0 | 10 | none |
+| traffic | UNVERIFIED | 0 | 0 | 0 | 12 | none |
+| pollution | UNVERIFIED | 0 | 0 | 0 | 32 | none |
 | complaints | UNVERIFIED | 0 | 0 | 0 | 13 | none |
 | taxes | CONFLICT | 45 | 0 | 7 | 20 | community |
 | specialisations | UNVERIFIED | 0 | 0 | 0 | 133 | none |
@@ -42,12 +42,12 @@ One block per scenario that has unverified rows, in collection order.
 
 ### population
 
-- **population.stage-capacity** - Residential population capacity by evolution stage (78 unverified rows; metrics: capacity)
+- **population.stage-capacity** - Residential population capacity by evolution stage (84 unverified rows; metrics: capacity)
   1. Place the residential building (or use an existing one) in the capital city.
   2. Open its info panel and note the population capacity at the current stage.
   3. Start the upgrade (hard hat) flow; note the capacity of the next stage before and after completing it.
   4. Repeat until the final stage. Record game version and screenshot for every stage.
-- **population.stage-count** - Number of evolution stages per residential building (30 unverified rows; metrics: stages, max_capacity)
+- **population.stage-count** - Number of evolution stages per residential building (32 unverified rows; metrics: stages, max_capacity)
   1. For each residential building, count the stages from the placed building to the final upgrade.
 
 ### happiness
@@ -67,12 +67,10 @@ One block per scenario that has unverified rows, in collection order.
   1. Take one residential building and record residents / capacity (occupancy) while fully served.
   2. Cut power, then water, then both; record residents / capacity each time.
   3. Restore utilities but remove all other services; record residents / capacity.
-- **occupancy.constants** - Occupancy formula constants (3 unverified rows; metrics: base_at_zero_happiness, at_full_happiness, unserved)
-  1. At 0% and 100% happiness, record the ratio of residents to capacity (utilities served). Record the ratio with no power or water.
 
 ### electricity
 
-- **service.electricity.provider** - Power: provider capacity, range and homes supported (12 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
+- **service.electricity.provider** - Power: provider capacity, range and homes supported (32 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
   1. Start in an empty, road-connected area so no other provider overlaps.
   2. Place one provider and open its info panel: record displayed capacity and level.
   3. Place residential buildings of the lowest service demand around it until it stops covering new ones: record homes supported.
@@ -82,10 +80,14 @@ One block per scenario that has unverified rows, in collection order.
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
+- **service.electricity.city-hall** - City Hall: does it provide power coverage to an adjacent house? (UNSOURCED fixture) (1 unverified rows; metrics: provides_coverage)
+  1. In an empty area place only the City Hall and one residential building directly beside it, road-connected.
+  2. Open the service coverage display (or the house's complaints) and record whether power/water coverage reaches the house.
+  3. Screenshot the coverage view.
 
 ### water
 
-- **service.water.provider** - Water: provider capacity, range and homes supported (12 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
+- **service.water.provider** - Water: provider capacity, range and homes supported (8 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
   1. Start in an empty, road-connected area so no other provider overlaps.
   2. Place one provider and open its info panel: record displayed capacity and level.
   3. Place residential buildings of the lowest service demand around it until it stops covering new ones: record homes supported.
@@ -95,6 +97,10 @@ One block per scenario that has unverified rows, in collection order.
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
+- **service.water.city-hall** - City Hall: does it provide water coverage to an adjacent house? (UNSOURCED fixture) (1 unverified rows; metrics: provides_coverage)
+  1. In an empty area place only the City Hall and one residential building directly beside it, road-connected.
+  2. Open the service coverage display (or the house's complaints) and record whether power/water coverage reaches the house.
+  3. Screenshot the coverage view.
 
 ### sewage
 
@@ -111,7 +117,7 @@ One block per scenario that has unverified rows, in collection order.
 
 ### garbage
 
-- **service.garbage.provider** - Garbage: provider capacity, range and homes supported (12 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
+- **service.garbage.provider** - Garbage: provider capacity, range and homes supported (16 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
   1. Start in an empty, road-connected area so no other provider overlaps.
   2. Place one provider and open its info panel: record displayed capacity and level.
   3. Place residential buildings of the lowest service demand around it until it stops covering new ones: record homes supported.
@@ -163,47 +169,49 @@ One block per scenario that has unverified rows, in collection order.
 
 ### education
 
-- **service.education.provider** - Education: provider capacity, range and homes supported (12 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
+- **service.education.provider** - Education: provider capacity, range and homes supported (EA classifies this under Specializations - app coverage model, not confirmed EA parity) (12 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
   1. Start in an empty, road-connected area so no other provider overlaps.
   2. Place one provider and open its info panel: record displayed capacity and level.
   3. Place residential buildings of the lowest service demand around it until it stops covering new ones: record homes supported.
   4. Move a single residential building away one tile at a time: record the farthest tile where the service still reaches it.
   5. Repeat for every provider type and every upgrade level.
-- **service.education.unserved-penalty** - Education: penalty for an unserved residential zone (2 unverified rows; metrics: happiness_penalty, tax_multiplier)
+- **service.education.unserved-penalty** - Education: penalty for an unserved residential zone (EA classifies this under Specializations - app coverage model, not confirmed EA parity) (2 unverified rows; metrics: happiness_penalty, tax_multiplier)
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
 
 ### transportation
 
-- **service.transportation.provider** - Transport: provider capacity, range and homes supported (8 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
+- **service.transportation.provider** - Transport: provider capacity, range and homes supported (EA classifies this under Specializations - app coverage model, not confirmed EA parity) (8 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
   1. Start in an empty, road-connected area so no other provider overlaps.
   2. Place one provider and open its info panel: record displayed capacity and level.
   3. Place residential buildings of the lowest service demand around it until it stops covering new ones: record homes supported.
   4. Move a single residential building away one tile at a time: record the farthest tile where the service still reaches it.
   5. Repeat for every provider type and every upgrade level.
-- **service.transportation.unserved-penalty** - Transport: penalty for an unserved residential zone (2 unverified rows; metrics: happiness_penalty, tax_multiplier)
+- **service.transportation.unserved-penalty** - Transport: penalty for an unserved residential zone (EA classifies this under Specializations - app coverage model, not confirmed EA parity) (2 unverified rows; metrics: happiness_penalty, tax_multiplier)
   1. Take a happy, fully served residential building and record its happiness and the city tax per hour.
   2. Demolish (or move out of range) only this service's provider.
   3. Record the happiness and tax change once the service is lost.
 
 ### traffic
 
-- **traffic.road-capacity** - Road capacity by road type (4 unverified rows; metrics: capacity)
-  1. Observe how many vehicles/residents each road type carries before congestion shows (street, avenue, highway).
-- **traffic.single-route** - Peak segment load for one home and one shop on a straight road (16 unverified rows; metrics: peak_load, congested_segments)
+- **traffic.road-capacity** - Population at which each road type first shows congestion (4 unverified rows; metrics: congestion_onset_residents)
+  1. Build one residential area connected to one commercial building by a straight road of the type being tested.
+  2. Grow the residential population (upgrades) until a traffic-jam warning appears on the road.
+  3. Record the population at which congestion first appears. Repeat for dirt road, street, avenue and highway.
+- **traffic.single-route** - Does one home and one shop on a straight road congest at a given population? (8 unverified rows; metrics: congested)
   1. Build a straight street joining one residential building to one shop.
   2. Increase the residents (upgrade stages) and watch for the traffic-jam indicator on the road.
-  3. Record the population at which congestion first appears, for street / avenue / highway.
+  3. Record whether congestion appears at each tested population, for street / avenue / highway.
 
 ### pollution
 
-- **pollution.source-effect** - Happiness lost to one pollution source, and how far the effect reaches (9 unverified rows; metrics: pollution_points, happiness_loss_adjacent, max_gap_with_effect_tiles)
+- **pollution.source-effect** - Happiness lost to one pollution source, and how far the effect reaches (16 unverified rows; metrics: happiness_loss_adjacent, max_gap_with_effect_tiles)
   1. Take a fully served residential building and note its happiness.
   2. Place the polluting building directly beside it (no gap) and note the happiness change.
   3. Move the polluting building one empty tile farther each time until happiness stops changing; record the largest gap that still hurts.
-- **pollution.radius** - Configured pollution radius (1 unverified rows; metrics: radius_tiles)
-  1. Find the farthest tile distance at which a polluting building still lowers a house's happiness.
+- **pollution.dirty-area** - Configured pollution dirty area per source (16 unverified rows; metrics: dirty_area_width_tiles, dirty_area_height_tiles)
+  1. For each polluting building, find the farthest tile distance at which it still lowers a house's happiness and record the rectangle it seems to cover.
 
 ### complaints
 
@@ -230,7 +238,8 @@ One block per scenario that has unverified rows, in collection order.
   2. Place the specialisation building and record the changes.
   3. Move the house away until the bonus disappears; record the farthest tile distance.
 - **spec.stacking-cap** - Stacking several of the same building (bonus caps) (4 unverified rows; metrics: happiness_bonus)
-  1. Place 1, 3, 6, 10 copies of the same building near one house and record the cumulative bonus; find where it stops growing.
-- **spec.caps** - Configured specialisation bonus caps (3 unverified rows; metrics: happiness_cap, tax_multiplier_cap, population_capacity_cap)
-  1. Stack bonuses until they stop increasing; record the maximum happiness, tax multiplier and population capacity bonus.
+  1. Place 1, 3, 6 and 12 copies of the same building near one house and record the cumulative bonus; find where it stops growing.
+- **spec.caps** - Maximum bonus each specialisation type reaches before it stops growing (3 unverified rows; metrics: happiness_cap, tax_multiplier_cap, population_capacity_cap)
+  1. Stack enough copies of happiness, tax-multiplier and population-capacity specialisation buildings near test houses.
+  2. Record the maximum happiness bonus, tax multiplier and population capacity bonus observed - the point where more buildings stop helping.
 

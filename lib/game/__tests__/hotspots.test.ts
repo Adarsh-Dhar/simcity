@@ -79,7 +79,6 @@ describe("Essential_Service groups (Req 11.2-11.4)", () => {
       fire: "emergency",
       police: "emergency",
       health: "emergency",
-      education: "specialization",
     })
   })
 

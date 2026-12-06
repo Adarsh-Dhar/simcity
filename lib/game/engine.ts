@@ -823,13 +823,24 @@ function simulateBuildings(buildings: Building[]): CityStats {
   }
 
   const pollutionFor = (b: Building, def: BuildingDef): number => {
-    const c = buildingCenter(b, def)
+    const f = footprintTiles(def, b.x, b.y, b.rotation)
     let penalty = 0
     for (const p of defs) {
       if (!p.def.pollution) continue
-      if (distance(c, buildingCenter(p.b, p.def)) <= SIMULATION.pollutionRadius) {
-        penalty += p.def.pollution * SIMULATION.pollutionPenaltyPerPointNearHouse
+      // EA 公害範囲: per-building dirty-area rectangle centred on the
+      // polluter footprint. Unsourced rectangles fall back to an
+      // engineering-estimate default (max footprint side + 4 tiles).
+      const pf = footprintTiles(p.def, p.b.x, p.b.y, p.b.rotation)
+      const pcx = pf.reduce((s, t) => s + t.x + 0.5, 0) / pf.length
+      const pcy = pf.reduce((s, t) => s + t.y + 0.5, 0) / pf.length
+      const dirty = p.def.dirtyArea ?? {
+        width: Math.max(p.def.width, p.def.height) + 4,
+        height: Math.max(p.def.width, p.def.height) + 4,
       }
+      const x0 = pcx - dirty.width / 2, x1 = pcx + dirty.width / 2
+      const y0 = pcy - dirty.height / 2, y1 = pcy + dirty.height / 2
+      if (!f.some((t) => t.x + 1 > x0 && t.x < x1 && t.y + 1 > y0 && t.y < y1)) continue
+      penalty += p.def.pollution * SIMULATION.pollutionPenaltyPerPointNearHouse
     }
     return penalty
   }

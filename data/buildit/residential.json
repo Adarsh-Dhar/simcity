@@ -3038,6 +3038,222 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.name": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.regionId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.serviceDemand": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.taxPerResidentPerHour": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.taxMultiplier": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[0].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[0].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[0].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[0].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[0].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[0].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[0].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[0].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[1].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[1].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[1].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[1].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[1].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[1].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[1].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[1].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[2].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[2].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[2].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[2].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[2].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[2].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[2].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[2].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[3].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[3].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[3].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[3].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[3].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[3].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[3].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[3].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].buildingTypeId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].appearanceId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].materials": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].simoleonCost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].constructionSeconds": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].populationCapacity": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].regionalStyleId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "RESIDENTIAL_SERVICE_DEMAND_UNITS.low": {
       "sourceType": "community_reference",
       "confidence": "verified",
@@ -4407,6 +4623,106 @@
           "regionalStyleId": "limestone_cliffs"
         }
       ]
+    },
+    "cozy_homes": {
+      "id": "cozy_homes",
+      "name": "Cozy Homes",
+      "regionId": null,
+      "unlockLevel": 1,
+      "unlockCondition": {
+        "type": "city_level",
+        "level": 1
+      },
+      "serviceDemand": "low",
+      "taxPerResidentPerHour": 1,
+      "taxMultiplier": 1,
+      "stages": [
+        {
+          "stage": 0,
+          "buildingTypeId": "cozy_homes_stage0",
+          "appearanceId": "cozy_homes_e0",
+          "populationCapacity": 52,
+          "materials": {},
+          "simoleonCost": 0,
+          "constructionSeconds": 0,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 1,
+          "buildingTypeId": "cozy_homes_stage1",
+          "appearanceId": "cozy_homes_e1",
+          "populationCapacity": 104,
+          "materials": {
+            "planks": 2,
+            "bricks": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 300,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 2,
+          "buildingTypeId": "cozy_homes_stage2",
+          "appearanceId": "cozy_homes_e2",
+          "populationCapacity": 154,
+          "materials": {
+            "planks": 3,
+            "bricks": 2,
+            "glass": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 900,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 3,
+          "buildingTypeId": "cozy_homes_stage3",
+          "appearanceId": "cozy_homes_e3",
+          "populationCapacity": 313,
+          "materials": {
+            "bricks": 4,
+            "cement": 2,
+            "hammer": 1
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 1800,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 4,
+          "buildingTypeId": "cozy_homes_stage4",
+          "appearanceId": "cozy_homes_e4",
+          "populationCapacity": 752,
+          "materials": {
+            "cement": 4,
+            "glass": 3,
+            "hammer": 2
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 3600,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        },
+        {
+          "stage": 5,
+          "buildingTypeId": "cozy_homes_stage5",
+          "appearanceId": "cozy_homes_e5",
+          "populationCapacity": 1836,
+          "materials": {
+            "glass": 5,
+            "cement": 4,
+            "hammer": 3
+          },
+          "simoleonCost": 0,
+          "constructionSeconds": 7200,
+          "unlockLevel": 1,
+          "regionalStyleId": "capital"
+        }
+      ]
     }
   },
   "residentialDefinitionIds": [
@@ -4424,7 +4740,8 @@
     "cactus_canyon_zone",
     "sunny_isles_zone",
     "frosty_fjords_zone",
-    "limestone_cliffs_zone"
+    "limestone_cliffs_zone",
+    "cozy_homes"
   ],
   "serviceDemandUnits": {
     "low": 1,

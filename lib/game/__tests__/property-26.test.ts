@@ -11,14 +11,16 @@ import type { Building, CityState } from "../types"
 const GRACE_MS = ABANDONMENT.gracePeriodSeconds * 1000
 const T0 = BASE_TIME + 60 * 1000
 
-/** Needs a provider can fix. Power and water come from the City Hall in this fixture. */
-const FIXES: readonly { need: ComplaintType; provider: string }[] = [
-  { need: "no_sewage", provider: "sewage_plant" },
-  { need: "no_garbage", provider: "recycling_center" },
-  { need: "no_fire", provider: "fire_station" },
-  { need: "no_police", provider: "police_station" },
-  { need: "no_health", provider: "clinic" },
-  { need: "no_education", provider: "school" },
+/** Needs a provider can fix. City Hall provides no utilities (EA Services 2.0); area services cover a rectangle, so emergency providers sit close to the zone. */
+const FIXES: readonly { need: ComplaintType; provider: string; pos: [number, number] }[] = [
+  { need: "no_power", provider: "wind_turbine", pos: [2, 14] },
+  { need: "no_water", provider: "water_tower", pos: [4, 14] },
+  { need: "no_sewage", provider: "sewage_plant", pos: [6, 14] },
+  { need: "no_garbage", provider: "recycling_center", pos: [23, 14] },
+  { need: "no_fire", provider: "fire_station", pos: [12, 14] },
+  { need: "no_police", provider: "police_station", pos: [14, 14] },
+  { need: "no_health", provider: "clinic", pos: [16, 14] },
+  { need: "no_education", provider: "school", pos: [18, 14] },
 ]
 
 const ZONE_ID = "p26-zone"
@@ -40,7 +42,7 @@ function withProviders(city: CityState, present: ReadonlySet<ComplaintType>): Ci
   const kept = city.buildings.filter((b) => !b.id.startsWith("p26-prov-"))
   const providers: Building[] = FIXES.flatMap((f, i) =>
     present.has(f.need)
-      ? [{ id: `p26-prov-${f.need}`, type: f.provider, x: i * 4, y: 14, rotation: 0 as const, level: 1, status: "active" as const, endsAt: null, buffer: 0, connected: true, jobs: [] }]
+      ? [{ id: `p26-prov-${f.need}`, type: f.provider, x: f.pos[0], y: f.pos[1], rotation: 0 as const, level: 1, status: "active" as const, endsAt: null, buffer: 0, connected: true, jobs: [] }]
       : [],
   )
   return { ...city, buildings: [...kept, ...providers] }

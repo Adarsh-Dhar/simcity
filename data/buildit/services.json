@@ -76,10 +76,6 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "SERVICE_PENALTIES.education": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
     "ESSENTIAL_SERVICES[0]": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -105,10 +101,6 @@
       "confidence": "unverified"
     },
     "ESSENTIAL_SERVICES[6]": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "ESSENTIAL_SERVICES[7]": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -141,73 +133,125 @@
     "power": {
       "id": "power",
       "name": "Power",
-      "demandPerResident": 0.25,
+      "demandPerResident": 0,
       "buildings": [
         {
           "id": "wind_turbine",
-          "name": "Wind Turbine",
-          "cost": 400,
-          "unlockLevel": 2,
+          "name": "Wind Power",
+          "cost": 6000,
+          "unlockLevel": 1,
           "maintenancePerHour": 4,
           "capacity": 6,
-          "range": 12,
+          "range": 0,
           "buildSeconds": 180
         },
         {
           "id": "power_plant",
-          "name": "Coal Plant",
-          "cost": 1000,
-          "unlockLevel": 2,
+          "name": "Coal Power Plant",
+          "cost": 4500,
+          "unlockLevel": 1,
           "maintenancePerHour": 15,
-          "capacity": 40,
-          "range": 18,
+          "capacity": 12,
+          "range": 0,
+          "dirtyWidth": 10,
+          "dirtyHeight": 10,
+          "buildSeconds": 600
+        },
+        {
+          "id": "deluxe_wind_power",
+          "name": "Deluxe Wind Power Plant",
+          "cost": 15000,
+          "unlockLevel": 1,
+          "unlockPopulation": 2000,
+          "maintenancePerHour": 10,
+          "capacity": 22,
+          "range": 0,
           "buildSeconds": 600
         },
         {
           "id": "solar_farm",
-          "name": "Solar Farm",
-          "cost": 1200,
-          "unlockLevel": 6,
+          "name": "Solar Power Plant",
+          "cost": 22000,
+          "unlockLevel": 1,
+          "unlockPopulation": 23000,
           "maintenancePerHour": 10,
-          "capacity": 16,
-          "range": 16,
+          "capacity": 35,
+          "range": 0,
           "buildSeconds": 600
+        },
+        {
+          "id": "earthday_solar",
+          "name": "Earth Day Solar Plant",
+          "cost": 20000,
+          "unlockLevel": 1,
+          "unlockPopulation": 2000,
+          "maintenancePerHour": 8,
+          "capacity": 28,
+          "range": 0,
+          "buildSeconds": 600
+        },
+        {
+          "id": "oil_power_plant",
+          "name": "Oil Power Plant",
+          "cost": 15000,
+          "unlockLevel": 1,
+          "unlockPopulation": 40000,
+          "maintenancePerHour": 12,
+          "capacity": 40,
+          "range": 0,
+          "dirtyWidth": 8,
+          "dirtyHeight": 8,
+          "buildSeconds": 600
+        },
+        {
+          "id": "nuclear_power_plant",
+          "name": "Nuclear Power Plant",
+          "cost": 35000,
+          "unlockLevel": 1,
+          "unlockPopulation": 70000,
+          "maintenancePerHour": 14,
+          "capacity": 60,
+          "range": 0,
+          "dirtyWidth": 12,
+          "dirtyHeight": 12,
+          "buildSeconds": 900
+        },
+        {
+          "id": "fusion_power_plant",
+          "name": "Fusion Power Plant",
+          "cost": 90000,
+          "unlockLevel": 1,
+          "maintenancePerHour": 18,
+          "capacity": 75,
+          "range": 0,
+          "buildSeconds": 1800
         }
       ]
     },
     "water": {
       "id": "water",
       "name": "Water",
-      "demandPerResident": 0.25,
+      "demandPerResident": 0,
       "buildings": [
         {
           "id": "water_tower",
-          "name": "Water Tower",
-          "cost": 500,
-          "unlockLevel": 2,
+          "name": "Basic Water Tower",
+          "cost": 6000,
+          "unlockLevel": 1,
           "maintenancePerHour": 5,
-          "capacity": 12,
-          "range": 12,
+          "capacity": 9,
+          "range": 0,
           "buildSeconds": 300
         },
         {
           "id": "water_pump",
-          "name": "Pump Station",
-          "cost": 900,
-          "unlockLevel": 5,
+          "name": "Water Pumping Station",
+          "cost": 45000,
+          "unlockLevel": 1,
+          "unlockPopulation": 15000,
           "maintenancePerHour": 12,
-          "capacity": 30,
-          "range": 20,
-          "buildSeconds": 420
-        },
-        {
-          "id": "water_works",
-          "name": "Water Works",
-          "cost": 2400,
-          "unlockLevel": 11,
-          "maintenancePerHour": 30,
-          "capacity": 90,
-          "range": 28,
+          "capacity": 55,
+          "range": 0,
           "buildSeconds": 900
         }
       ]
@@ -215,36 +259,40 @@
     "sewage": {
       "id": "sewage",
       "name": "Sewage",
-      "demandPerResident": 0.25,
+      "demandPerResident": 0,
       "buildings": [
         {
           "id": "septic_tank",
-          "name": "Septic Tank",
-          "cost": 300,
-          "unlockLevel": 2,
+          "name": "Small Sewage Outflow Pipe",
+          "cost": 4000,
+          "unlockLevel": 8,
           "maintenancePerHour": 3,
-          "capacity": 12,
-          "range": 8,
+          "capacity": 7,
+          "range": 0,
+          "dirtyWidth": 10,
+          "dirtyHeight": 10,
           "buildSeconds": 120
         },
         {
           "id": "sewage_outlet",
-          "name": "Sewage Outlet",
-          "cost": 600,
-          "unlockLevel": 3,
+          "name": "Basic Sewage Outflow Pipe",
+          "cost": 12000,
+          "unlockLevel": 8,
           "maintenancePerHour": 6,
-          "capacity": 40,
-          "range": 14,
+          "capacity": 28,
+          "range": 0,
+          "dirtyWidth": 12,
+          "dirtyHeight": 12,
           "buildSeconds": 300
         },
         {
           "id": "sewage_plant",
-          "name": "Sewage Treatment Plant",
-          "cost": 2000,
-          "unlockLevel": 9,
+          "name": "Deluxe Sewage Treatment Plant",
+          "cost": 35000,
+          "unlockLevel": 8,
           "maintenancePerHour": 20,
-          "capacity": 160,
-          "range": 22,
+          "capacity": 55,
+          "range": 0,
           "buildSeconds": 900
         }
       ]
@@ -252,36 +300,52 @@
     "garbage": {
       "id": "garbage",
       "name": "Garbage",
-      "demandPerResident": 0.25,
+      "demandPerResident": 0,
       "buildings": [
         {
           "id": "compost_site",
-          "name": "Compost Site",
-          "cost": 350,
-          "unlockLevel": 2,
+          "name": "Small Garbage Dump",
+          "cost": 6000,
+          "unlockLevel": 14,
           "maintenancePerHour": 3,
-          "capacity": 12,
-          "range": 8,
+          "capacity": 15,
+          "range": 0,
+          "dirtyWidth": 10,
+          "dirtyHeight": 10,
           "buildSeconds": 120
         },
         {
           "id": "garbage_dump",
           "name": "Garbage Dump",
-          "cost": 700,
-          "unlockLevel": 3,
+          "cost": 12000,
+          "unlockLevel": 14,
           "maintenancePerHour": 6,
-          "capacity": 40,
-          "range": 14,
+          "capacity": 31,
+          "range": 0,
+          "dirtyWidth": 12,
+          "dirtyHeight": 12,
           "buildSeconds": 300
+        },
+        {
+          "id": "garbage_incinerator",
+          "name": "Garbage Incinerator",
+          "cost": 15000,
+          "unlockLevel": 14,
+          "maintenancePerHour": 8,
+          "capacity": 40,
+          "range": 0,
+          "dirtyWidth": 16,
+          "dirtyHeight": 16,
+          "buildSeconds": 600
         },
         {
           "id": "recycling_center",
           "name": "Recycling Center",
-          "cost": 2200,
-          "unlockLevel": 10,
+          "cost": 60000,
+          "unlockLevel": 14,
           "maintenancePerHour": 22,
-          "capacity": 160,
-          "range": 22,
+          "capacity": 70,
+          "range": 0,
           "buildSeconds": 900
         }
       ]
@@ -293,32 +357,38 @@
       "buildings": [
         {
           "id": "fire_post",
-          "name": "Fire Post",
-          "cost": 450,
-          "unlockLevel": 3,
+          "name": "Small Fire Station",
+          "cost": 3100,
+          "unlockLevel": 5,
           "maintenancePerHour": 5,
-          "capacity": 12,
-          "range": 8,
+          "capacity": 16,
+          "range": 4,
+          "coverageWidth": 6,
+          "coverageHeight": 8,
           "buildSeconds": 240
         },
         {
           "id": "fire_station",
           "name": "Fire Station",
-          "cost": 900,
+          "cost": 5500,
           "unlockLevel": 5,
           "maintenancePerHour": 10,
-          "capacity": 30,
-          "range": 14,
+          "capacity": 25,
+          "range": 6,
+          "coverageWidth": 10,
+          "coverageHeight": 12,
           "buildSeconds": 600
         },
         {
           "id": "fire_hq",
-          "name": "Fire Headquarters",
-          "cost": 2600,
-          "unlockLevel": 10,
+          "name": "Deluxe Fire Station",
+          "cost": 21000,
+          "unlockLevel": 5,
           "maintenancePerHour": 30,
-          "capacity": 120,
-          "range": 20,
+          "capacity": 0,
+          "range": 11,
+          "coverageWidth": 22,
+          "coverageHeight": 22,
           "buildSeconds": 1200
         }
       ]
@@ -330,32 +400,38 @@
       "buildings": [
         {
           "id": "police_kiosk",
-          "name": "Police Kiosk",
-          "cost": 500,
-          "unlockLevel": 3,
+          "name": "Small Police Station",
+          "cost": 5100,
+          "unlockLevel": 12,
           "maintenancePerHour": 5,
-          "capacity": 12,
-          "range": 8,
+          "capacity": 0,
+          "range": 5,
+          "coverageWidth": 7,
+          "coverageHeight": 9,
           "buildSeconds": 240
         },
         {
           "id": "police_station",
           "name": "Police Station",
-          "cost": 1200,
-          "unlockLevel": 6,
+          "cost": 9400,
+          "unlockLevel": 12,
           "maintenancePerHour": 12,
-          "capacity": 30,
-          "range": 14,
+          "capacity": 0,
+          "range": 6,
+          "coverageWidth": 12,
+          "coverageHeight": 12,
           "buildSeconds": 600
         },
         {
           "id": "police_hq",
-          "name": "Police Headquarters",
-          "cost": 3000,
-          "unlockLevel": 11,
+          "name": "Police Precinct",
+          "cost": 36000,
+          "unlockLevel": 12,
           "maintenancePerHour": 32,
-          "capacity": 120,
-          "range": 20,
+          "capacity": 0,
+          "range": 12,
+          "coverageWidth": 24,
+          "coverageHeight": 24,
           "buildSeconds": 1200
         }
       ]
@@ -367,32 +443,38 @@
       "buildings": [
         {
           "id": "first_aid_post",
-          "name": "First Aid Post",
-          "cost": 450,
-          "unlockLevel": 3,
+          "name": "Small Health Clinic",
+          "cost": 6200,
+          "unlockLevel": 16,
           "maintenancePerHour": 5,
-          "capacity": 12,
-          "range": 10,
+          "capacity": 0,
+          "range": 5,
+          "coverageWidth": 9,
+          "coverageHeight": 9,
           "buildSeconds": 240
         },
         {
           "id": "clinic",
-          "name": "Clinic",
-          "cost": 1000,
-          "unlockLevel": 7,
+          "name": "Health Clinic",
+          "cost": 12000,
+          "unlockLevel": 16,
           "maintenancePerHour": 12,
-          "capacity": 40,
-          "range": 16,
+          "capacity": 0,
+          "range": 6,
+          "coverageWidth": 12,
+          "coverageHeight": 12,
           "buildSeconds": 600
         },
         {
           "id": "hospital",
           "name": "Hospital",
-          "cost": 3200,
-          "unlockLevel": 11,
+          "cost": 32000,
+          "unlockLevel": 16,
           "maintenancePerHour": 35,
-          "capacity": 140,
-          "range": 22,
+          "capacity": 0,
+          "range": 12,
+          "coverageWidth": 24,
+          "coverageHeight": 24,
           "buildSeconds": 1500
         }
       ]
@@ -499,10 +581,6 @@
     "health": {
       "taxMultiplier": 1,
       "happiness": 4
-    },
-    "education": {
-      "taxMultiplier": 1,
-      "happiness": 3
     }
   },
   "essentialServices": [
@@ -540,11 +618,6 @@
       "id": "health",
       "net": "clinic",
       "group": "emergency"
-    },
-    {
-      "id": "education",
-      "net": "school",
-      "group": "specialization"
     }
   ],
   "specializationCaps": {

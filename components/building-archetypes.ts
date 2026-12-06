@@ -863,6 +863,14 @@ export const SPECS: Record<string, Spec> = {
   big_rig_route: { arch: "station", c: ["#8a6f4d", "#5d4a33", "#e8863a"], f: ["depot", "bench"] },
   ufo_landing_site: { arch: "tower", c: ["#6d7a8a", "#3d4a5c", "#7a5cff"], n: 1, f: ["needle", "dish"] },
   oasis_casino: { arch: "hall", c: ["#d9e8c9", "#4c7a3d", "#e8c85a"], f: ["dome", "neon", "lights"] },
+  // service roster additions (SimCity BuildIt parity remediation)
+  cozy_homes: { arch: "pavilion", c: ["#e8d9a8", "#b98d5f", "#7fbf6a"], f: ["lodge", "stalls"] },
+  deluxe_wind_power: { arch: "tower", c: ["#e8eef0", "#8a8f96", "#4a9fd0"], n: 3, f: ["needle", "dish"] },
+  earthday_solar: { arch: "industrial", c: ["#f0e8c8", "#7fae62", "#4ad9c5"], n: 1, f: ["dome", "pipes"] },
+  oil_power_plant: { arch: "industrial", c: ["#4a4038", "#2e2823", "#f0c050"], n: 2, f: ["tank", "kiln"] },
+  nuclear_power_plant: { arch: "hall", c: ["#c9c2b4", "#6d7683", "#59d9a0"], n: 2, f: ["dome", "rings", "lights"] },
+  fusion_power_plant: { arch: "hall", c: ["#2e3a4a", "#5d6b82", "#8ef0c8"], n: 2, f: ["glass", "neon", "rings"] },
+  garbage_incinerator: { arch: "industrial", c: ["#6d6a5f", "#4a463e", "#e8863a"], n: 1, f: ["kiln", "pipes"] },
 }
 
 /** Build the primitives for a spec-driven id. Returns null when the id has no spec. */

@@ -70,33 +70,30 @@ describe("Property 15: Service network capacity allocation is deterministic, dis
     )
   })
 
-  it("single provider serves nearest-first; a zone is skipped only when it no longer fits", () => {
+  it("pools provider capacity per road component; zones are served in id order while demand fits", () => {
     fc.assert(
       fc.property(arbScenario(1), (buildings) => {
         const cov = computeCoverage(buildings)
         const provider = buildings[0]
         const pdef = defFor(provider)!
         const cap = pdef.service!.capacity!
-        const range = pdef.service!.radius
-        const c = (b: Building) => {
-          const d = defFor(b)!
-          return { x: b.x + (d.width - 1) / 2, y: b.y + (d.height - 1) / 2 }
-        }
-        const pc = c(provider)
-        const zones = buildings.slice(1).map((b) => {
-          const d = defFor(b)!
-          const dx = Math.max(b.x - pc.x, 0, pc.x - (b.x + d.width - 1))
-          const dy = Math.max(b.y - pc.y, 0, pc.y - (b.y + d.height - 1))
-          const zc = c(b)
-          return { b, inRange: Math.hypot(dx, dy) <= range, dist: Math.hypot(zc.x - pc.x, zc.y - pc.y), demand: zoneNetDemand(b, d, "sewage") }
-        })
-        for (const z of zones) if (!z.inRange) expect(cov.served.sewage.has(z.b.id)).toBe(false)
-        const order = zones.filter((z) => z.inRange).sort((a, b) => a.dist - b.dist || (a.b.id < b.b.id ? -1 : 1))
+        // EA Services 2.0: capacity nets have no range — every connected zone in
+        // the provider's road component competes for the pooled capacity, in
+        // stable (priority, id) order. With no roads all connected buildings
+        // share one component.
+        const zones = buildings
+          .slice(1)
+          .map((b) => ({ b, demand: zoneNetDemand(b, defFor(b)!, "sewage") }))
+          .sort((a, b2) => (a.b.id < b2.b.id ? -1 : a.b.id > b2.b.id ? 1 : 0))
+        let remaining = cap
         let used = 0
-        for (const z of order) {
-          const fits = used + z.demand <= cap
+        for (const z of zones) {
+          const fits = z.demand <= remaining
           expect(cov.served.sewage.has(z.b.id)).toBe(fits)
-          if (fits) used += z.demand
+          if (fits) {
+            remaining -= z.demand
+            used += z.demand
+          }
         }
         expect(cov.load[provider.id].used).toBe(used)
       }),

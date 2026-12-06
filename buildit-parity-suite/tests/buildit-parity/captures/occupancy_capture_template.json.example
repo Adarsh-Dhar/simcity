@@ -1,0 +1,42 @@
+{
+  "group": "occupancy",
+  "description": "TEMPLATE - copy finished observations into references/occupancy.json. Replace every REPLACE_WITH_ACTUAL_MEASUREMENT with a value read in the live game. IMPORTANT: the app reports occupancy as a FRACTION between 0 and 1 (engine stats.occupancy), while the game shows a percentage - enter percent/100 (e.g. 0.85 for 85%).",
+  "observations": [
+    {
+      "id": "ea-capture-occupancy-all-services-example",
+      "scenario": "occupancy.house",
+      "inputs": { "missing": [] },
+      "metric": "occupancy",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "tolerance": { "abs": 0.05 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T13:00:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/occupancy-full.png"
+      },
+      "notes": "residents / population capacity; power and water available, all other services available"
+    },
+    {
+      "id": "ea-capture-occupancy-no-power-example",
+      "scenario": "occupancy.house",
+      "inputs": { "missing": ["power"] },
+      "metric": "occupancy",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "tolerance": { "abs": 0.05 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T13:05:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/occupancy-no-power.png"
+      },
+      "notes": "Power removed; record residents/capacity after the game updates"
+    }
+  ]
+}

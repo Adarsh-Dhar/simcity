@@ -166,7 +166,7 @@ One row per exported numeric constant that had no row. These are engine and unit
 | `LEVEL_XP_REQUIREMENTS` | 100-entry table; index = current level, value = XP needed to reach the next level (index 99 is the published 84,803,000 XP requirement for the theoretical level 100) | sourced | https://wikiwiki.jp/simcitybuild/%E3%83%AC%E3%83%99%E3%83%AB retrieved 2026-11-29 | verified |
 | `OFFLINE_LIMIT_SECONDS` | `SIMULATION.settleCapHours * 3600` | unsourced | Derived from the invented `SIMULATION.settleCapHours` offline settlement cap. | approximation |
 | `PLOT_SIZE` | `8` | unsourced | Internal grid chunk size, not a published value. | approximation |
-| `UTILITY_ABANDONMENT_DELAY_SECONDS` | `ABANDONMENT.gracePeriodSeconds` | unsourced | Derived from the invented abandonment grace period. | approximation |
+| `UTILITY_ABANDONMENT_DELAY_SECONDS` | `ABANDONMENT.gracePeriodSeconds` | unsourced | Engineering estimate: EA publishes no abandonment delay and community sources only report that abandonment follows persistent complaints. Pending in-game capture via the `complaints.abandonment` parity scenario. | approximation |
 | `BULLDOZE_REFUND_FRACTION` | `0.5` | unsourced | Invented refund fraction. Not a published value. | approximation |
 | `EVENT_EPOCH_MS` | `Date.UTC(2024, 0, 1)` | unsourced | Internal anchor date for event windows, not a published value. | approximation |
 | `CITY_SCHEMA_VERSION` | `5` | unsourced | Internal save format version, not a game value. | approximation |
@@ -401,7 +401,7 @@ Constants of `DELIVERY`. No published Delivery_Task, slot or trip-time data was 
 
 One row per `BUILDINGS` key and attribute (Requirement 14.2), replacing the earlier rows that grouped buildings by category. Attributes: `cost`, `buildTime` (seconds), `footprint` (width x height in tiles), `unlockLevel` and `capacity`. `capacity` has a row only for a building that defines one (`HOUSING_CAPACITY`, `storageCapacity` or `service.capacity`); a building with no capacity has no `capacity` row. `lib/game/building-sources.test.ts` fails and names each `BUILDINGS` key, or key and attribute, that has no row here.
 
-Totals: 259 buildings, 1067 rows (259 `cost`, 259 `buildTime`, 259 `footprint`, 259 `unlockLevel`, 31 `capacity`); 39 `sourced` and 1028 `unsourced`. `vu_tower` has sourced values: `cost`, `buildTime` and the population gate of `unlockLevel` (the `unlockLevel` row is sourced for the population gate; the level 1 value is not stated by the source). `meteorology_center` has sourced `cost` (free) and `unlockLevel` (level 7, one per Region) from the EA announcement of 2026-08-11. `epic_department` has sourced `cost` (free) and `unlockLevel` (level 16) from the Epic Projects sources of 2026-11-29. No page retrieved in this audit states any other per-building value, so those values stay as in `lib/game/config.ts` and appear in the Residual_Gap_List. The per-building status (`matched`, `changed`, `not_sourced`) is in `docs/parity-audit.md`, "Base catalogue diff". The Game values in `config.ts` are unchanged by this task.
+Totals: 266 buildings, 1089 rows (266 `cost`, 266 `buildTime`, 266 `footprint`, 266 `unlockLevel`, 25 `capacity`); 156 `sourced` and 933 `unsourced`. `vu_tower` has sourced values: `cost`, `buildTime` and the population gate of `unlockLevel` (the `unlockLevel` row is sourced for the population gate; the level 1 value is not stated by the source). `meteorology_center` has sourced `cost` (free) and `unlockLevel` (level 7, one per Region) from the EA announcement of 2026-08-11. `epic_department` has sourced `cost` (free) and `unlockLevel` (level 16) from the Epic Projects sources of 2026-11-29. No page retrieved in this audit states any other per-building value, so those values stay as in `lib/game/config.ts` and appear in the Residual_Gap_List. The per-building status (`matched`, `changed`, `not_sourced`) is in `docs/parity-audit.md`, "Base catalogue diff". The Game values in `config.ts` are unchanged by this task.
 
 | Building attribute | Value | Status | Source URL | Retrieved on | Reason | Placeholder rationale | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -950,56 +950,56 @@ Totals: 259 buildings, 1067 rows (259 `cost`, 259 `buildTime`, 259 `footprint`, 
 | `cargo_dock.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `cargo_dock.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `cargo_dock.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `wind_turbine.cost` | 400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `wind_turbine.buildTime` | 180 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `wind_turbine.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `wind_turbine.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `power_plant.cost` | 1_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `power_plant.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `power_plant.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `power_plant.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `solar_farm.cost` | 1_200 coins, 20 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `solar_farm.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `solar_farm.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `solar_farm.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `water_tower.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `water_tower.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `water_tower.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `water_tower.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `water_pump.cost` | 900 coins, 20 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `water_pump.buildTime` | 420 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `water_pump.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `water_pump.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_outlet.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_outlet.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_outlet.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_outlet.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_outlet.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_plant.cost` | 2_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_plant.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_plant.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_plant.unlockLevel` | level 9 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `sewage_plant.capacity` | 160 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `garbage_dump.cost` | 700 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `garbage_dump.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `garbage_dump.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `garbage_dump.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `garbage_dump.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `recycling_center.cost` | 2_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `recycling_center.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `recycling_center.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `recycling_center.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `recycling_center.capacity` | 160 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `septic_tank.cost` | 300 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `septic_tank.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `septic_tank.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `septic_tank.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `septic_tank.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `compost_site.cost` | 350 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `compost_site.buildTime` | 120 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `compost_site.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `compost_site.unlockLevel` | level 2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `compost_site.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `wind_turbine.cost` | 6_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `wind_turbine.buildTime` | 180 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `wind_turbine.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `wind_turbine.unlockLevel` | level 1 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `power_plant.cost` | 4_500 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `power_plant.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `power_plant.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `power_plant.unlockLevel` | level 1 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `solar_farm.cost` | 22_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `solar_farm.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `solar_farm.footprint` | 4x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `solar_farm.unlockLevel` | level 1, population 2_3000 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `water_tower.cost` | 6_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `water_tower.buildTime` | 300 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `water_tower.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `water_tower.unlockLevel` | level 1 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `water_pump.cost` | 45_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `water_pump.buildTime` | 900 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `water_pump.footprint` | 3x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `water_pump.unlockLevel` | level 1, population 15_000 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_outlet.cost` | 12_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_outlet.buildTime` | 300 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_outlet.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_outlet.unlockLevel` | level 8 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_outlet.capacity` | 28 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_plant.cost` | 35_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_plant.buildTime` | 900 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_plant.footprint` | 3x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_plant.unlockLevel` | level 8 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_plant.capacity` | 55 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_dump.cost` | 12_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_dump.buildTime` | 300 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_dump.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_dump.unlockLevel` | level 14 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_dump.capacity` | 31 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `recycling_center.cost` | 60_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `recycling_center.buildTime` | 900 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `recycling_center.footprint` | 4x4 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `recycling_center.unlockLevel` | level 14 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `recycling_center.capacity` | 70 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `septic_tank.cost` | 4_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `septic_tank.buildTime` | 120 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `septic_tank.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `septic_tank.unlockLevel` | level 8 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `septic_tank.capacity` | 7 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `compost_site.cost` | 6_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `compost_site.buildTime` | 120 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `compost_site.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `compost_site.unlockLevel` | level 14 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `compost_site.capacity` | 15 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `water_works.cost` | 2_400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `water_works.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `water_works.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
@@ -1026,56 +1026,49 @@ Totals: 259 buildings, 1067 rows (259 `cost`, 259 `buildTime`, 259 `footprint`, 
 | `train_station.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `train_station.unlockLevel` | level 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `train_station.capacity` | 150 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_station.cost` | 900 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_station.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_station.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_station.unlockLevel` | level 5 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_station.capacity` | 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_station.cost` | 1_200 coins, 10 bricks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_station.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_station.footprint` | 4x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_station.unlockLevel` | level 6 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_station.capacity` | 30 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `clinic.cost` | 1_000 coins, 20 bricks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `clinic.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `clinic.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `clinic.unlockLevel` | level 7 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `clinic.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `fire_station.cost` | 5_500 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_station.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_station.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_station.unlockLevel` | level 5 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_station.capacity` | 25 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_station.cost` | 9_400 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_station.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_station.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_station.unlockLevel` | level 12 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `clinic.cost` | 12_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `clinic.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `clinic.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `clinic.unlockLevel` | level 16 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `school.cost` | 1_500 coins, 30 bricks, 10 planks | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `school.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `school.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `school.unlockLevel` | level 8 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `school.capacity` | 40 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_post.cost` | 450 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_post.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_post.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_post.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_post.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_hq.cost` | 2_600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_hq.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_hq.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_hq.unlockLevel` | level 10 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `fire_hq.capacity` | 120 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_kiosk.cost` | 500 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_kiosk.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_kiosk.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_kiosk.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_kiosk.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_hq.cost` | 3_000 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_hq.buildTime` | 1_200 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_hq.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_hq.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `police_hq.capacity` | 120 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `first_aid_post.cost` | 450 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `first_aid_post.buildTime` | 240 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `first_aid_post.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `first_aid_post.unlockLevel` | level 3 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `first_aid_post.capacity` | 12 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `hospital.cost` | 3_200 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `hospital.buildTime` | 1_500 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `hospital.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `hospital.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
-| `hospital.capacity` | 140 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `fire_post.cost` | 3_100 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_post.buildTime` | 240 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_post.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_post.unlockLevel` | level 5 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_post.capacity` | 16 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_hq.cost` | 21_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_hq.buildTime` | 1200 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_hq.footprint` | 4x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_hq.unlockLevel` | level 5 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_kiosk.cost` | 5_100 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_kiosk.buildTime` | 240 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_kiosk.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_kiosk.unlockLevel` | level 12 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_hq.cost` | 36_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_hq.buildTime` | 1200 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_hq.footprint` | 4x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `police_hq.unlockLevel` | level 12 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `first_aid_post.cost` | 6_200 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `first_aid_post.buildTime` | 240 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `first_aid_post.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `first_aid_post.unlockLevel` | level 16 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `hospital.cost` | 32_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `hospital.buildTime` | 1500 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `hospital.footprint` | 4x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `hospital.unlockLevel` | level 16 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `kindergarten.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `kindergarten.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `kindergarten.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
@@ -1472,6 +1465,35 @@ Totals: 259 buildings, 1067 rows (259 `cost`, 259 `buildTime`, 259 `footprint`, 
 | `beacon_arch.buildTime` | 600 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `beacon_arch.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `beacon_arch.unlockLevel` | level 11 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
+| `cozy_homes.cost` | free | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `cozy_homes.buildTime` | 0 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `cozy_homes.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `cozy_homes.unlockLevel` | level 1 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `deluxe_wind_power.cost` | 15_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `deluxe_wind_power.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `deluxe_wind_power.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `deluxe_wind_power.unlockLevel` | level 1, population 2_000 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `earthday_solar.cost` | 20_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `earthday_solar.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `earthday_solar.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `earthday_solar.unlockLevel` | level 1, population 2_000 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `oil_power_plant.cost` | 15_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `oil_power_plant.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `oil_power_plant.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `oil_power_plant.unlockLevel` | level 1, population 40_000 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `nuclear_power_plant.cost` | 35_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `nuclear_power_plant.buildTime` | 900 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `nuclear_power_plant.footprint` | 4x4 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `nuclear_power_plant.unlockLevel` | level 1, population 70_000 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fusion_power_plant.cost` | 90_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fusion_power_plant.buildTime` | 1800 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fusion_power_plant.footprint` | 4x4 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fusion_power_plant.unlockLevel` | level 1 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_incinerator.cost` | 15_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_incinerator.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_incinerator.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_incinerator.unlockLevel` | level 14 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_incinerator.capacity` | 40 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 
 ### Residential upgrades, service coverage, specialization bonuses and level progression (Requirements 17.4, 17.5)
 
@@ -1482,6 +1504,7 @@ Totals: 259 buildings, 1067 rows (259 `cost`, 259 `buildTime`, 259 `footprint`, 
 | Specialization bonus per specialization (`parks`, `education`, `entertainment`, `gambling`, `landmarks`, `transportation`, `worship`, `hot_spots`): bonus type, value, radius and unlock population | `SPECIALIZATIONS` | unsourced | No published bonus values found. | Invented (TUNE). | approximation |
 | Level progression table: `LEVEL_XP_REQUIREMENTS[1..99]` gives the XP needed to reach the next level; `MAX_LEVEL` is 99 | `LEVEL_XP_REQUIREMENTS`, `xpNeededForLevel`, `MAX_LEVEL` | sourced | Published per-level XP requirements retrieved from https://wikiwiki.jp/simcitybuild/%E3%83%AC%E3%83%99%E3%83%AB on 2026-11-29; level 99's published 84,803,000 XP is the requirement for the theoretical level 100 and is not used because the game caps at 99. | — | verified |
 | XP award amounts (`XP_AWARDS`, objective `rewardXp` range) | `XP_AWARDS`, `PROGRESSION` | unsourced | No published per-action XP award table retrieved; residential upgrade XP is known to be level-scaled but the exact per-stage ranges were not retrieved. | Invented approximations (TUNE); construction/collection per-coin/per-unit XP rules were removed rather than kept as invented values. | approximation |
+
 
 ## Mass Transit catalogue (buildit-mechanics-parity-rebuild, task 3.3)
 

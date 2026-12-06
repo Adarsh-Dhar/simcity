@@ -8,7 +8,7 @@
 // removes the flag, which restores the exact prior state.
 
 import { BUILD_MARGIN, BUILDING_BY_ID, DISASTERS, GRID } from "./config"
-import { computeConnected, defFor, duplicateAction, spendCurrency, withIdempotencyKey } from "./engine"
+import { computeConnected, defFor, duplicateAction, footprintTiles, spendCurrency, withIdempotencyKey } from "./engine"
 import { randInt, rngFor } from "./rng"
 import type { ActionResult, Building, BuildingDamage, CityState, PlacementError } from "./types"
 
@@ -136,13 +136,21 @@ export function coveredByServiceNetwork(city: Pick<CityState, "buildings">, b: B
     return { x: x.x + ((swap ? d.height : d.width) - 1) / 2, y: x.y + ((swap ? d.width : d.height) - 1) / 2 }
   }
   const target = centerOf(b, def)
+  const targetTiles = footprintTiles(def, b.x, b.y, b.rotation)
   return city.buildings.some((p) => {
     const pd = defFor(p)
     const kind = pd?.service?.kind
     if (!pd || !kind || !(DISASTERS.discountNetworks as readonly string[]).includes(kind)) return false
     if (p.id === b.id || p.damage || p.suspended || p.status !== "active" || !connected.has(p.id)) return false
     const c = centerOf(p, pd)
-    return Math.hypot(c.x - target.x, c.y - target.y) <= pd.service!.radius
+    const svc = pd.service!
+    if ((svc.coverageWidth ?? 0) > 0 || (svc.coverageHeight ?? 0) > 0) {
+      // Area-service coverage rectangle centred on the provider footprint.
+      const x0 = c.x - (svc.coverageWidth ?? 0) / 2, x1 = c.x + (svc.coverageWidth ?? 0) / 2
+      const y0 = c.y - (svc.coverageHeight ?? svc.coverageWidth ?? 0) / 2, y1 = c.y + (svc.coverageHeight ?? svc.coverageWidth ?? 0) / 2
+      return targetTiles.some((t) => t.x + 1 > x0 && t.x < x1 && t.y + 1 > y0 && t.y < y1)
+    }
+    return Math.hypot(c.x - target.x, c.y - target.y) <= svc.radius
   })
 }
 

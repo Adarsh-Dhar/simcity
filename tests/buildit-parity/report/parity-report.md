@@ -1,25 +1,25 @@
 # SimCity BuildIt parity report
 
-Generated 2026-12-06T14:03:41.487Z - 489 checks: **45 PASS**, **0 FAIL**, **7 CONFLICT**, **437 UNVERIFIED**.
+Generated 2026-12-06T15:47:24.209Z - 542 checks: **45 PASS**, **0 FAIL**, **7 CONFLICT**, **490 UNVERIFIED**.
 
 PASS/FAIL compare the app with a recorded reference; UNVERIFIED means no reference exists yet; CONFLICT means the references disagree with each other. A PASS against a *community* reference is weaker than one against an *ea_capture* reference (see the evidence column).
 
 | Feature | Status | PASS | FAIL | CONFLICT | UNVERIFIED | Best evidence |
 |---|---|---:|---:|---:|---:|---|
-| population | UNVERIFIED | 0 | 0 | 0 | 108 | none |
+| population | UNVERIFIED | 0 | 0 | 0 | 116 | none |
 | happiness | UNVERIFIED | 0 | 0 | 0 | 15 | none |
 | occupancy | UNVERIFIED | 0 | 0 | 0 | 5 | none |
-| electricity | UNVERIFIED | 0 | 0 | 0 | 15 | none |
-| water | UNVERIFIED | 0 | 0 | 0 | 15 | none |
+| electricity | UNVERIFIED | 0 | 0 | 0 | 35 | none |
+| water | UNVERIFIED | 0 | 0 | 0 | 11 | none |
 | sewage | UNVERIFIED | 0 | 0 | 0 | 14 | none |
-| garbage | UNVERIFIED | 0 | 0 | 0 | 14 | none |
+| garbage | UNVERIFIED | 0 | 0 | 0 | 18 | none |
 | fire | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | police | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | healthcare | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | education | UNVERIFIED | 0 | 0 | 0 | 14 | none |
 | transportation | UNVERIFIED | 0 | 0 | 0 | 10 | none |
 | traffic | UNVERIFIED | 0 | 0 | 0 | 12 | none |
-| pollution | UNVERIFIED | 0 | 0 | 0 | 7 | none |
+| pollution | UNVERIFIED | 0 | 0 | 0 | 32 | none |
 | complaints | UNVERIFIED | 0 | 0 | 0 | 13 | none |
 | taxes | CONFLICT | 45 | 0 | 7 | 20 | community |
 | specialisations | UNVERIFIED | 0 | 0 | 0 | 133 | none |
@@ -42,12 +42,12 @@ One block per scenario that has unverified rows, in collection order.
 
 ### population
 
-- **population.stage-capacity** - Residential population capacity by evolution stage (78 unverified rows; metrics: capacity)
+- **population.stage-capacity** - Residential population capacity by evolution stage (84 unverified rows; metrics: capacity)
   1. Place the residential building (or use an existing one) in the capital city.
   2. Open its info panel and note the population capacity at the current stage.
   3. Start the upgrade (hard hat) flow; note the capacity of the next stage before and after completing it.
   4. Repeat until the final stage. Record game version and screenshot for every stage.
-- **population.stage-count** - Number of evolution stages per residential building (30 unverified rows; metrics: stages, max_capacity)
+- **population.stage-count** - Number of evolution stages per residential building (32 unverified rows; metrics: stages, max_capacity)
   1. For each residential building, count the stages from the placed building to the final upgrade.
 
 ### happiness
@@ -70,7 +70,7 @@ One block per scenario that has unverified rows, in collection order.
 
 ### electricity
 
-- **service.electricity.provider** - Power: provider capacity, range and homes supported (12 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
+- **service.electricity.provider** - Power: provider capacity, range and homes supported (32 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
   1. Start in an empty, road-connected area so no other provider overlaps.
   2. Place one provider and open its info panel: record displayed capacity and level.
   3. Place residential buildings of the lowest service demand around it until it stops covering new ones: record homes supported.
@@ -87,7 +87,7 @@ One block per scenario that has unverified rows, in collection order.
 
 ### water
 
-- **service.water.provider** - Water: provider capacity, range and homes supported (12 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
+- **service.water.provider** - Water: provider capacity, range and homes supported (8 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
   1. Start in an empty, road-connected area so no other provider overlaps.
   2. Place one provider and open its info panel: record displayed capacity and level.
   3. Place residential buildings of the lowest service demand around it until it stops covering new ones: record homes supported.
@@ -117,7 +117,7 @@ One block per scenario that has unverified rows, in collection order.
 
 ### garbage
 
-- **service.garbage.provider** - Garbage: provider capacity, range and homes supported (12 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
+- **service.garbage.provider** - Garbage: provider capacity, range and homes supported (16 unverified rows; metrics: capacity, range, homes_supported, max_served_distance_tiles)
   1. Start in an empty, road-connected area so no other provider overlaps.
   2. Place one provider and open its info panel: record displayed capacity and level.
   3. Place residential buildings of the lowest service demand around it until it stops covering new ones: record homes supported.
@@ -206,12 +206,12 @@ One block per scenario that has unverified rows, in collection order.
 
 ### pollution
 
-- **pollution.source-effect** - Happiness lost to one pollution source, and how far the effect reaches (6 unverified rows; metrics: happiness_loss_adjacent, max_gap_with_effect_tiles)
+- **pollution.source-effect** - Happiness lost to one pollution source, and how far the effect reaches (16 unverified rows; metrics: happiness_loss_adjacent, max_gap_with_effect_tiles)
   1. Take a fully served residential building and note its happiness.
   2. Place the polluting building directly beside it (no gap) and note the happiness change.
   3. Move the polluting building one empty tile farther each time until happiness stops changing; record the largest gap that still hurts.
-- **pollution.radius** - Configured pollution radius (1 unverified rows; metrics: radius_tiles)
-  1. Find the farthest tile distance at which a polluting building still lowers a house's happiness.
+- **pollution.dirty-area** - Configured pollution dirty area per source (16 unverified rows; metrics: dirty_area_width_tiles, dirty_area_height_tiles)
+  1. For each polluting building, find the farthest tile distance at which it still lowers a house's happiness and record the rectangle it seems to cover.
 
 ### complaints
 

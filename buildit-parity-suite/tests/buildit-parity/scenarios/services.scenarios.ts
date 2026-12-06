@@ -4,18 +4,28 @@ import type { Building } from "@/lib/game/types"
 import { mk, zone } from "../lib/fixtures"
 import type { Feature, Scenario, Value } from "../lib/types"
 
-/** App network id -> parity feature, and the coverage net it resolves on. */
-export const NETWORK_FEATURES: { network: ServiceNetworkId; net: NetKind; feature: Feature }[] = [
-  { network: "power", net: "power", feature: "electricity" },
-  { network: "water", net: "water", feature: "water" },
-  { network: "sewage", net: "sewage", feature: "sewage" },
-  { network: "garbage", net: "garbage", feature: "garbage" },
-  { network: "fire", net: "fire", feature: "fire" },
-  { network: "police", net: "police", feature: "police" },
-  { network: "health", net: "clinic", feature: "healthcare" },
-  { network: "education", net: "school", feature: "education" },
-  { network: "transport", net: "transport", feature: "transportation" },
+/** App network id -> parity feature, the coverage net it resolves on, and how EA classifies it. */
+export const NETWORK_FEATURES: { network: ServiceNetworkId; net: NetKind; feature: Feature; eaGroup: "service" | "specialization" }[] = [
+  { network: "power", net: "power", feature: "electricity", eaGroup: "service" },
+  { network: "water", net: "water", feature: "water", eaGroup: "service" },
+  { network: "sewage", net: "sewage", feature: "sewage", eaGroup: "service" },
+  { network: "garbage", net: "garbage", feature: "garbage", eaGroup: "service" },
+  { network: "fire", net: "fire", feature: "fire", eaGroup: "service" },
+  { network: "police", net: "police", feature: "police", eaGroup: "service" },
+  { network: "health", net: "clinic", feature: "healthcare", eaGroup: "service" },
+  // EA files Education and Transportation under Specializations, not the basic
+  // utility services. The app still models them as coverage networks, so these
+  // scenarios check the app model only - they are not EA parity until captures
+  // confirm the behaviour. The specialization bonuses are covered separately
+  // by spec.* scenarios.
+  { network: "education", net: "school", feature: "education", eaGroup: "specialization" },
+  { network: "transport", net: "transport", feature: "transportation", eaGroup: "specialization" },
 ]
+
+const EA_GROUP_NOTE: Record<string, string> = {
+  service: "",
+  specialization: " (EA classifies this under Specializations - app coverage model, not confirmed EA parity)",
+}
 
 const ORIGIN = { x: 60, y: 60 }
 
@@ -68,10 +78,10 @@ function measureProvider(net: NetKind, type: string): Record<string, Value> {
   }
 }
 
-const providerScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, net, feature }) => ({
+const providerScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, net, feature, eaGroup }) => ({
   id: `service.${feature}.provider`,
   feature,
-  title: `${SERVICE_NETWORKS[network].name}: provider capacity, range and homes supported`,
+  title: `${SERVICE_NETWORKS[network].name}: provider capacity, range and homes supported${EA_GROUP_NOTE[eaGroup]}`,
   capture: [
     "Start in an empty, road-connected area so no other provider overlaps.",
     "Place one provider and open its info panel: record displayed capacity and level.",
@@ -85,10 +95,10 @@ const providerScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, net, feat
 }))
 
 /** What a zone suffers when exactly one network (this one) is missing and every other is served. */
-const penaltyScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, feature }) => ({
+const penaltyScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, feature, eaGroup }) => ({
   id: `service.${feature}.unserved-penalty`,
   feature,
-  title: `${SERVICE_NETWORKS[network].name}: penalty for an unserved residential zone`,
+  title: `${SERVICE_NETWORKS[network].name}: penalty for an unserved residential zone${EA_GROUP_NOTE[eaGroup]}`,
   capture: [
     "Take a happy, fully served residential building and record its happiness and the city tax per hour.",
     "Demolish (or move out of range) only this service's provider.",
@@ -107,4 +117,31 @@ const penaltyScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, feature })
   },
 }))
 
-export const serviceScenarios: Scenario[] = [...providerScenarios, ...penaltyScenarios]
+/**
+ * Does the City Hall itself provide power/water coverage? EA files Government
+ * separately from the basic utility services and community sources say
+ * Government buildings give no residential utility coverage; the app model
+ * agrees (city_hall has no `provides`). UNSOURCED - resolve with an in-game
+ * capture (does a house next to a lone City Hall show power/water covered?).
+ */
+const cityHallScenarios: Scenario[] = (["power", "water"] as const).map((kind) => {
+  const feature: Feature = kind === "power" ? "electricity" : "water"
+  return {
+    id: `service.${feature}.city-hall`,
+    feature,
+    title: `City Hall: does it provide ${kind} coverage to an adjacent house? (UNSOURCED fixture)`,
+    capture: [
+      "In an empty area place only the City Hall and one residential building directly beside it, road-connected.",
+      "Open the service coverage display (or the house's complaints) and record whether power/water coverage reaches the house.",
+      "Screenshot the coverage view.",
+    ],
+    metrics: ["provides_coverage"],
+    cases: [{ inputs: {} }],
+    measure: () => {
+      const cov = computeCoverage([mk("hall", "city_hall", 60, 60), zone("z", 62, 60)])
+      return { provides_coverage: cov.served[kind].has("z") }
+    },
+  }
+})
+
+export const serviceScenarios: Scenario[] = [...providerScenarios, ...penaltyScenarios, ...cityHallScenarios]

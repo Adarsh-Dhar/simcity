@@ -36,27 +36,36 @@ function widest(obs: readonly Observation[]): Tolerance {
 }
 
 /**
- * Compare the app value against every usable observation for one metric.
+ * Compare the app value against the strongest available evidence.
+ *
+ * Only observations at the highest evidence grade present are allowed to
+ * decide the result: an `ea_capture` resolves what `community` or
+ * `ea_official` references dispute, and vice versa. Within that top grade,
+ * disagreeing references are a CONFLICT — the app is never "fixed" to either.
  *
  *  - no usable observation                          -> UNVERIFIED
- *  - usable observations disagree with each other   -> CONFLICT (the app is never "fixed" to either)
- *  - otherwise compare to the best-evidence value   -> PASS / FAIL
+ *  - top-grade observations disagree with each other -> CONFLICT
+ *  - otherwise compare to the top-grade value       -> PASS / FAIL
  */
 export function classify(actual: Value | undefined, observations: readonly Observation[]): Classification {
   const usable = observations.filter((o) => o.evidence !== "none")
   if (usable.length === 0) {
     return { outcome: "UNVERIFIED", evidence: "none", observationIds: [], reason: "no reference observation recorded" }
   }
-  const evidence = usable.reduce<Evidence>((best, o) => (EVIDENCE_RANK[o.evidence] > EVIDENCE_RANK[best] ? o.evidence : best), "none")
   const ids = usable.map((o) => o.id)
+  const topRank = Math.max(...usable.map((o) => EVIDENCE_RANK[o.evidence]))
+  const top = usable.filter((o) => EVIDENCE_RANK[o.evidence] === topRank)
+  const evidence = top[0].evidence
+  const superseded = usable.length - top.length
 
-  // Disagreeing references: compare every pair under the widest declared tolerance.
-  if (usable.length > 1) {
-    const widestTol = widest(usable)
-    for (let i = 0; i < usable.length; i++) {
-      for (let j = i + 1; j < usable.length; j++) {
-        const a = usable[i]
-        const b = usable[j]
+  // Disagreeing references at the deciding grade: compare every pair under
+  // the widest declared tolerance. Lower grades cannot veto this result.
+  if (top.length > 1) {
+    const widestTol = widest(top)
+    for (let i = 0; i < top.length; i++) {
+      for (let j = i + 1; j < top.length; j++) {
+        const a = top[i]
+        const b = top[j]
         const tol = Math.max(toleranceFor(widestTol, a.expected), toleranceFor(widestTol, b.expected))
         if (!valuesAgree(a.expected, b.expected, tol)) {
           return {
@@ -74,11 +83,12 @@ export function classify(actual: Value | undefined, observations: readonly Obser
     return { outcome: "FAIL", evidence, observationIds: ids, reason: "the app did not produce this metric" }
   }
 
-  // Compare to the highest-evidence observation (first on ties, by id for determinism).
-  const best = [...usable].sort((a, b) => EVIDENCE_RANK[b.evidence] - EVIDENCE_RANK[a.evidence] || a.id.localeCompare(b.id))[0]
+  // Compare to the first top-grade observation by id (deterministic).
+  const best = [...top].sort((a, b) => a.id.localeCompare(b.id))[0]
   const tol = toleranceFor(best.tolerance, best.expected)
   const agree = valuesAgree(actual, best.expected, tol)
   const difference = typeof actual === "number" && typeof best.expected === "number" ? actual - best.expected : undefined
+  const suffix = superseded > 0 ? ` (${superseded} lower-grade reference(s) superseded)` : ""
   return {
     outcome: agree ? "PASS" : "FAIL",
     evidence,
@@ -86,6 +96,6 @@ export function classify(actual: Value | undefined, observations: readonly Obser
     difference,
     tolerance: best.tolerance,
     observationIds: ids,
-    reason: agree ? `matches ${best.evidence} reference ${best.id}` : `app=${String(actual)} but ${best.evidence} reference ${best.id}=${String(best.expected)}`,
+    reason: (agree ? `matches ${best.evidence} reference ${best.id}` : `app=${String(actual)} but ${best.evidence} reference ${best.id}=${String(best.expected)}`) + suffix,
   }
 }

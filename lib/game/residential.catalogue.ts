@@ -78,6 +78,13 @@ export interface ResidentialDefinition {
    * requires 1 (low), 2 (medium) or 5 (high) units of each essential service.
    */
   serviceDemand: ResidentialServiceDemand
+  /**
+   * Optional per-stage service-demand override (index = evolutionStage).
+   * Services 2.0 demand varies by building family AND evolution tier; the
+   * per-tier table is UNPUBLISHED — pending an in-game capture. When absent,
+   * every stage uses the flat `serviceDemand` class units (1/2/5).
+   */
+  demandByStage?: readonly number[]
   /** Simoleons per resident per hour before the demand multiplier (unsourced). */
   taxPerResidentPerHour: number
   /** Tax multiplier on top of `taxPerResidentPerHour` (unsourced). */
@@ -457,6 +464,34 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
       up("limestone_cliffs_zone", 5, 2347, 7200, { glass: 5, cement: 4, hammer: 3 }, 1, "limestone_cliffs"),
     ],
   },
+}
+
+/**
+ * Service-demand units a residential zone requires from each capacity service
+ * (power/water/sewage/garbage): the flat low/medium/high class value (1/2/5)
+ * unless the definition carries a per-stage `demandByStage` table
+ * (Services 2.0 per-tier demand — unpublished, pending capture).
+ */
+export function residentialServiceDemandUnits(typeId: string, evolutionStage = 0): number {
+  const d = residentialDefinition(typeId) ?? residentialDefinitionForType(typeId)
+  if (!d) return 0
+  const idx = Math.max(0, Math.min(d.stages.length - 1, Math.floor(evolutionStage)))
+  const perStage = d.demandByStage?.[idx]
+  return perStage ?? RESIDENTIAL_SERVICE_DEMAND_UNITS[d.serviceDemand]
+}
+
+// Cozy Homes (EA capture / community_reference): low service demand,
+// max population 1,836, normally event-limited in the original. Shares the
+// Residential Zone stage ladder pending a dedicated capture.
+RESIDENTIAL_DEFINITIONS["cozy_homes"] = {
+  ...RESIDENTIAL_DEFINITIONS["residential_zone"],
+  id: "cozy_homes",
+  name: "Cozy Homes",
+  stages: RESIDENTIAL_DEFINITIONS["residential_zone"].stages.map((s) => ({
+    ...s,
+    buildingTypeId: `cozy_homes_stage${s.stage}`,
+    appearanceId: `cozy_homes_e${s.stage}`,
+  })),
 }
 
 export const RESIDENTIAL_DEFINITION_IDS: readonly ResidentialDefinitionId[] = Object.keys(RESIDENTIAL_DEFINITIONS)

@@ -1,4 +1,4 @@
-import { BUILDING_BY_ID, SIMULATION } from "@/lib/game/config"
+import { BUILDING_BY_ID } from "@/lib/game/config"
 import { houseWithServices } from "./happiness.scenarios"
 import type { Scenario } from "../lib/types"
 
@@ -21,7 +21,9 @@ export const pollutionScenarios: Scenario[] = [
       "Place the polluting building directly beside it (no gap) and note the happiness change.",
       "Move the polluting building one empty tile farther each time until happiness stops changing; record the largest gap that still hurts.",
     ],
-    metrics: ["pollution_points", "happiness_loss_adjacent", "max_gap_with_effect_tiles"],
+    // pollution_points is an internal model value the game never displays;
+    // only the happiness loss and its reach are observable.
+    metrics: ["happiness_loss_adjacent", "max_gap_with_effect_tiles"],
     cases: POLLUTERS.map((d) => ({ label: d.name, inputs: { building: d.id } })),
     measure: ({ building }) => {
       const type = String(building)
@@ -31,12 +33,20 @@ export const pollutionScenarios: Scenario[] = [
     },
   },
   {
-    id: "pollution.radius",
+    id: "pollution.dirty-area",
     feature: "pollution",
-    title: "Configured pollution radius",
-    capture: ["Find the farthest tile distance at which a polluting building still lowers a house's happiness."],
-    metrics: ["radius_tiles"],
-    cases: [{ inputs: {} }],
-    measure: () => ({ radius_tiles: SIMULATION.pollutionRadius }),
+    title: "Configured pollution dirty area per source",
+    capture: [
+      "For each polluting building, find the farthest tile distance at which it still lowers a house's happiness and record the rectangle it seems to cover.",
+    ],
+    // The app models pollution as a per-building dirty-area rectangle centred
+    // on the footprint (engineering_estimate where unsourced), not a global radius.
+    metrics: ["dirty_area_width_tiles", "dirty_area_height_tiles"],
+    cases: POLLUTERS.map((d) => ({ label: d.name, inputs: { building: d.id } })),
+    measure: ({ building }) => {
+      const d = BUILDING_BY_ID.get(String(building))!
+      const dirty = d.dirtyArea ?? { width: Math.max(d.width, d.height) + 4, height: Math.max(d.width, d.height) + 4 }
+      return { dirty_area_width_tiles: dirty.width, dirty_area_height_tiles: dirty.height }
+    },
   },
 ]

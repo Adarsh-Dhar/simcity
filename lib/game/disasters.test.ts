@@ -100,12 +100,14 @@ describe("damaged buildings contribute nothing (Req 28.10)", () => {
   it("is excluded from coverage and operation", () => {
     const cottage = mk("cot", "cottage", 24, 20)
     const farm = mk("farm", "farm", 24, 22)
-    const healthy = [hall, cottage, farm]
+    const power = mk("pwr", "wind_turbine", 22, 20)
+    const water = mk("wat", "water_tower", 22, 22)
+    const healthy = [hall, power, water, cottage, farm]
     const hurt = healthy.map((b) => (b.id === "cot" || b.id === "farm" ? { ...b, damage: { disasterId: "d", repairCost: 5 } } : b))
     expect(computeCoverage(healthy).served.power.has("cot")).toBe(true)
     const cov = computeCoverage(hurt)
     expect(cov.served.power.has("cot")).toBe(false)
-    expect(isOperational(hurt[2], defFor(hurt[2])!, cov)).toBe(false)
+    expect(isOperational(hurt[4], defFor(hurt[4])!, cov)).toBe(false)
   })
 
   it("earns no tax and produces nothing while damaged", () => {
@@ -115,7 +117,8 @@ describe("damaged buildings contribute nothing (Req 28.10)", () => {
 
     const farm = mk("farm", "farm", 24, 22)
     const road = mk("road", "street", 24, 20)
-    const run = (b: Building) => settle(cityWith([hall, road, b], { lastSettledAt: T0 }), T0 + 3_600_000).state.buildings.find((x) => x.id === "farm")!.buffer
+    const water = mk("wat", "water_tower", 22, 20)
+    const run = (b: Building) => settle(cityWith([hall, road, water, b], { lastSettledAt: T0 }), T0 + 3_600_000).state.buildings.find((x) => x.id === "farm")!.buffer
     expect(run(farm)).toBeGreaterThan(0)
     expect(run({ ...farm, damage: { disasterId: "d", repairCost: 5 } })).toBe(0)
   })
@@ -153,7 +156,7 @@ describe("repair (Req 28.8, 28.9, 28.11)", () => {
 
   it("discounts repair under a fire or police network, rounded down", () => {
     const hall = mk("hall", "city_hall", 20, 20)
-    const fire = mk("fire", "fire_station", 20, 24)
+    const fire = mk("fire", "fire_station", 22, 22)
     const cottage = mk("cot", "cottage", 24, 20, { damage: { disasterId: "d", repairCost: 25 } })
     const far = mk("far", "cottage", 44, 44, { damage: { disasterId: "d", repairCost: 25 } })
     const road = mk("road", "street", 24, 22)

@@ -8,6 +8,7 @@ import { OMEGA_BUILDING_TYPES } from "./omega.catalogue"
 
 import {
   ESSENTIAL_SERVICES,
+  REGIONAL_SERVICE_DEMAND,
   UTILITY_ABANDONMENT_DELAY_SECONDS,
   type EssentialServiceId,
   HOUSING_CAPACITY,
@@ -20,20 +21,31 @@ import {
   type BuildingDef,
   type NetKind,
 } from "./config"
-import { defFor } from "./engine"
+import { defFor, footprintTiles } from "./engine"
 import {
-  RESIDENTIAL_SERVICE_DEMAND_UNITS,
   residentialDefinition,
   residentialDefinitionForType,
+  residentialServiceDemandUnits,
   residentialStageCapacity,
-  type ResidentialServiceDemand,
 } from "./residential.catalogue"
 import type { Building, CityState } from "./types"
 
 export const NET_KINDS: readonly NetKind[] = ["power", "water", "sewage", "garbage", "fire", "police", "clinic", "school", "transport", "control"]
 
 /** Networks whose providers serve whole Residential_Zones by tile range, nearest first. */
-const ZONE_NETS = new Set<NetKind>(["sewage", "garbage", "transport"])
+const ZONE_NETS = new Set<NetKind>(["transport"])
+
+/**
+ * Capacity services (EA Services 2.0: Power, Water, Sewage, Waste) deliver over
+ * the road network: each connected road component pools its providers' capacity.
+ */
+const CAPACITY_NETS = new Set<NetKind>(["power", "water", "sewage", "garbage"])
+/**
+ * Area services (EA: Fire, Police, Health) deliver inside a coverage rectangle
+ * centred on the provider footprint, optionally capped by residential-zone
+ * demand units.
+ */
+const AREA_NETS = new Set<NetKind>(["fire", "police", "clinic"])
 
 /** Maintenance cost per connected hour, by building type id (from SERVICE_NETWORKS). */
 export function maintenancePerHourFor(type: string): number {
@@ -51,12 +63,22 @@ export function zoneDefinitionId(b: Building): string | undefined {
   return undefined
 }
 
-/** Service-demand units a residential zone requires from each service network (1/2/5). */
+/** Service-demand units a residential zone requires from each service network (1/2/5, per-stage override pending capture). */
 export function zoneServiceDemandUnits(b: Building): number {
-  const defId = zoneDefinitionId(b)
-  if (!defId) return 0
-  const demand: ResidentialServiceDemand = residentialDefinition(defId)!.serviceDemand
-  return RESIDENTIAL_SERVICE_DEMAND_UNITS[demand]
+  return residentialServiceDemandUnits(zoneDefinitionId(b) ?? b.type, b.evolutionStage ?? 0)
+}
+
+/**
+ * Demand a zone places on one capacity net. Base = per-family/per-stage demand
+ * units (1/2/5); +1 when the zone's region boosts that service
+ * (REGIONAL_SERVICE_DEMAND, community_reference).
+ */
+export function zoneNetDemand(b: Building, def: BuildingDef, kind: NetKind): number {
+  const zoneUnits = zoneServiceDemandUnits(b)
+  let demand = zoneUnits > 0 ? zoneUnits : houseDemandUnits(b, def)
+  const regionId = zoneDefinitionId(b) ? residentialDefinition(zoneDefinitionId(b)!)?.regionId : null
+  if (regionId && CAPACITY_NETS.has(kind) && REGIONAL_SERVICE_DEMAND[regionId] === kind) demand += 1
+  return Math.max(1, demand)
 }
 
 /** Residents a Residential_Zone (or legacy house) can hold at its current stage/level. */
@@ -69,15 +91,6 @@ export function zoneCapacityPeople(b: Building, def: BuildingDef): number {
   }
   const base = HOUSING_CAPACITY[def.id] ?? def.needs?.power ?? 1
   return base * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, b.level - 1)
-}
-
-/** Capacity units a zone demands from a sewage/garbage/transport network. */
-export function zoneNetDemand(b: Building, def: BuildingDef, kind: NetKind): number {
-  const zoneUnits = zoneServiceDemandUnits(b)
-  if (zoneUnits > 0) return zoneUnits
-  const per = kind === "sewage" || kind === "garbage" ? SERVICE_NETWORKS[kind].demandPerResident : 0
-  if (per > 0) return Math.max(1, Math.ceil(zoneCapacityPeople(b, def) * per))
-  return Math.max(1, Math.ceil(zoneCapacityPeople(b, def) / PEOPLE_PER_HOUSEHOLD))
 }
 
 /** Tax multiplier and happiness reduction a zone suffers from unserved sewage/garbage. */
@@ -238,10 +251,67 @@ function distToFootprint(p: { x: number; y: number }, b: Building, def: Building
   return Math.hypot(dx, dy)
 }
 
+// ---- road-network service components -------------------------------------
+//
+// Capacity services are delivered over the road network (EA Services 2.0):
+// buildings only receive power/water/sewage/waste when they share a road
+// component with a provider that has spare pooled capacity. Components are
+// connected components of road tiles (4-neighbour adjacency), seeded the same
+// way `computeConnected` floods the network. When a city has no road pieces at
+// all (degenerate/test cities) every connected building shares component 0.
+
+const ROAD_DIRS: readonly (readonly [number, number])[] = [[1, 0], [-1, 0], [0, 1], [0, -1]]
+
+function serviceComponents(buildings: Building[], defs: Map<string, BuildingDef>): Map<string, number> | null {
+  const roads = buildings.filter((b) => isFinishedConnected(b) && defs.get(b.id)?.category === "road")
+  if (roads.length === 0) return null
+  const parent = roads.map((_, i) => i)
+  const find = (i: number): number => {
+    while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i] }
+    return i
+  }
+  const union = (a: number, b: number) => { const ra = find(a), rb = find(b); if (ra !== rb) parent[rb] = ra }
+
+  const roadTiles = roads.map((r) => footprintTiles(defs.get(r.id)!, r.x, r.y, r.rotation))
+  const byTile = new Map<string, number[]>()
+  roadTiles.forEach((tiles, i) => {
+    for (const t of tiles) {
+      const k = `${t.x}:${t.y}`
+      const list = byTile.get(k)
+      if (list) list.push(i); else byTile.set(k, [i])
+    }
+  })
+  for (const [k, idxs] of byTile) {
+    const [x, y] = k.split(":").map(Number)
+    for (const [dx, dy] of ROAD_DIRS) {
+      const n = byTile.get(`${x + dx}:${y + dy}`)
+      if (n) for (const a of idxs) for (const b2 of n) if (a !== b2) union(a, b2)
+    }
+  }
+  const roadComp = new Map<number, number>()
+  roads.forEach((_, i) => roadComp.set(i, find(i)))
+
+  const compOf = new Map<string, number>()
+  for (const b of buildings) {
+    if (!isFinishedConnected(b)) continue
+    const def = defs.get(b.id)
+    if (!def || def.category === "road") continue
+    let comp = -1
+    outer: for (const t of footprintTiles(def, b.x, b.y, b.rotation)) {
+      for (const [dx, dy] of ROAD_DIRS) {
+        const owners = byTile.get(`${t.x + dx}:${t.y + dy}`)
+        if (owners?.length) { comp = roadComp.get(owners[0])!; break outer }
+      }
+    }
+    if (comp >= 0) compOf.set(b.id, comp)
+  }
+  return compOf
+}
+
 /**
- * Assign every consumer to the nearest provider with spare capacity.
- * Power is resolved before water so providers that need power (Pump Station)
- * only count once the power network is known.
+ * Assign every consumer to capacity. Power/water/sewage/garbage pool provider
+ * capacity per road component; fire/police/clinic cover zones inside their
+ * rectangle; school/control keep the range model; transport keeps tile range.
  */
 export function computeCoverage(buildings: Building[]): Coverage {
   const cov = emptyCoverage()
@@ -251,44 +321,127 @@ export function computeCoverage(buildings: Building[]): Coverage {
     const d = defFor(b)
     if (d) defs.set(b.id, d)
   }
+  const comps = serviceComponents(buildings, defs)
+  const compOf = (id: string): number => (comps === null ? 0 : comps.get(id) ?? -1)
 
-  // Sewage / garbage / transport: each provider (ascending id) hands capacity to
-  // the zones in range, nearest first (ties by ascending zone id). A zone is in
-  // range when any of its tiles lies within the provider's range.
-  const resolveZoneNet = (kind: NetKind) => {
-    const providers: Provider[] = []
-    const zones: { b: Building; def: BuildingDef; demand: number; c: { x: number; y: number } }[] = []
+  // ---- capacity nets: pooled per road component ----
+  const resolveCapacityNet = (kind: NetKind) => {
+    interface Prov { id: string; cap: number; used: number }
+    interface Cons { id: string; demand: number; priority: number; comp: number }
+    const providers: Prov[] = []
+    const consumers: Cons[] = []
     for (const b of finished) {
       const def = defs.get(b.id)
       if (!def) continue
-      const svc = serviceOf(def, kind)
-      if (svc?.capacity && !b.suspended) {
-        const c = center(b, def)
-        providers.push({ id: b.id, kind, capacity: svc.capacity, used: 0, range: svc.radius, x: c.x, y: c.y })
+      const comp = compOf(b.id)
+      if (comp < 0) continue
+      if (!b.suspended) {
+        let cap = 0
+        if (kind === "power" || kind === "water") cap = def.provides?.[kind] ?? 0
+        else cap = serviceOf(def, kind)?.capacity ?? 0
+        if (cap > 0) providers.push({ id: b.id, cap, used: 0 })
       }
-      if (isAllocatableZone(b, def)) zones.push({ b, def, demand: zoneNetDemand(b, def, kind), c: center(b, def) })
+      if (kind === "power" || kind === "water") {
+        let demand = 0
+        if (def.category === "housing") {
+          demand = zoneNetDemand(b, def, kind)
+        } else if (def.category !== "road" && def.category !== "park") {
+          demand = def.needs?.[kind] ?? 0
+        }
+        if (demand > 0) {
+          const priority = def.category === "service" || b.type === "city_hall" ? 0 : def.category === "housing" ? 1 : def.category === "commercial" ? 2 : 3
+          consumers.push({ id: b.id, demand, priority, comp })
+        }
+      } else if (isAllocatableZone(b, def)) {
+        consumers.push({ id: b.id, demand: zoneNetDemand(b, def, kind), priority: 0, comp })
+      }
+    }
+    // Providers that need an unserved utility can't operate.
+    const activeProviders = providers.filter((p) => {
+      const b = buildings.find((x) => x.id === p.id)
+      const def = b ? defs.get(b.id) : undefined
+      if (!b || !def) return false
+      if (kind === "water" && def.needs?.power && !cov.served.power.has(b.id)) return false
+      if (kind === "power" && def.needs?.water && !cov.served.water.has(b.id)) return false
+      return true
+    })
+    const provByComp = new Map<number, Prov[]>()
+    for (const p of activeProviders.sort((a, b2) => (a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0))) {
+      const comp = compOf(p.id)
+      const list = provByComp.get(comp)
+      if (list) list.push(p); else provByComp.set(comp, [p])
+    }
+    const remaining = new Map<number, number>()
+    for (const [comp, ps] of provByComp) remaining.set(comp, ps.reduce((s, p) => s + p.cap, 0))
+    consumers.sort((a, b2) => a.priority - b2.priority || a.id.localeCompare(b2.id))
+    for (const c of consumers) {
+      const pool = remaining.get(c.comp) ?? 0
+      if (pool < c.demand) { cov.unserved[kind].push(c.id); continue }
+      remaining.set(c.comp, pool - c.demand)
+      cov.served[kind].add(c.id)
+      let left = c.demand
+      for (const p of provByComp.get(c.comp) ?? []) {
+        const take = Math.min(p.cap - p.used, left)
+        if (take <= 0) continue
+        p.used += take
+        left -= take
+        if (left <= 0) break
+      }
+    }
+    for (const [comp, ps] of provByComp) {
+      for (const p of ps) cov.load[p.id] = { kind, capacity: p.cap, used: p.used, range: 0 }
+      void comp
+    }
+  }
+
+  // ---- area nets: coverage rectangle + optional capacity ----
+  const resolveAreaNet = (kind: NetKind) => {
+    interface Prov { id: string; cap: number; used: number; x0: number; y0: number; x1: number; y1: number; cx: number; cy: number }
+    const providers: Prov[] = []
+    const zones: { b: Building; def: BuildingDef; demand: number; tiles: { x: number; y: number }[]; c: { x: number; y: number } }[] = []
+    for (const b of finished) {
+      const def = defs.get(b.id)
+      if (!def) continue
+      if (isAllocatableZone(b, def)) {
+        zones.push({ b, def, demand: zoneNetDemand(b, def, kind), tiles: footprintTiles(def, b.x, b.y, b.rotation), c: center(b, def) })
+      }
+      if (b.suspended) continue
+      const svc = serviceOf(def, kind)
+      if (!svc) continue
+      const covW = svc.coverageWidth ?? (svc.radius > 0 ? svc.radius * 2 : 0)
+      const covH = svc.coverageHeight ?? covW
+      if (covW <= 0 || covH <= 0) continue
+      const c = center(b, def)
+      providers.push({
+        id: b.id, cap: svc.capacity ?? 0, used: 0,
+        x0: c.x - covW / 2, y0: c.y - covH / 2, x1: c.x + covW / 2, y1: c.y + covH / 2,
+        cx: c.x, cy: c.y,
+      })
     }
     providers.sort((a, b2) => (a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0))
-    const served = new Set<string>()
+    const covers = (p: Prov, z: (typeof zones)[number]) =>
+      z.tiles.some((t) => t.x + 1 > p.x0 && t.x < p.x1 && t.y + 1 > p.y0 && t.y < p.y1)
+    const covered = new Set<string>()
+    const orderedZones = [...zones].sort((a, b2) => (a.b.id < b2.b.id ? -1 : a.b.id > b2.b.id ? 1 : 0))
     for (const p of providers) {
       const inRange = zones
-        .filter((z) => !served.has(z.b.id) && distToFootprint(p, z.b, z.def) <= p.range)
-        .map((z) => ({ z, d: dist(p, z.c) }))
+        .filter((z) => !covered.has(z.b.id) && covers(p, z))
+        .map((z) => ({ z, d: dist({ x: p.cx, y: p.cy }, z.c) }))
         .sort((a, b2) => a.d - b2.d || (a.z.b.id < b2.z.b.id ? -1 : a.z.b.id > b2.z.b.id ? 1 : 0))
       for (const { z } of inRange) {
-        if (p.used + z.demand > p.capacity) continue
+        if (p.cap > 0 && p.used + z.demand > p.cap) continue
         p.used += z.demand
-        served.add(z.b.id)
+        covered.add(z.b.id)
       }
-      cov.load[p.id] = { kind, capacity: p.capacity, used: p.used, range: p.range }
+      cov.load[p.id] = { kind, capacity: p.cap, used: p.used, range: 0 }
     }
-    const ordered = [...zones].sort((a, b2) => (a.b.id < b2.b.id ? -1 : a.b.id > b2.b.id ? 1 : 0))
-    for (const z of ordered) {
-      if (served.has(z.b.id)) cov.served[kind].add(z.b.id)
+    for (const z of orderedZones) {
+      if (covered.has(z.b.id)) cov.served[kind].add(z.b.id)
       else cov.unserved[kind].push(z.b.id)
     }
   }
 
+  // ---- range nets: school (resolveNet) and transport (resolveZoneNet) ----
   const resolveNet = (kind: NetKind) => {
     const providers: Provider[] = []
     const consumers: Consumer[] = []
@@ -376,12 +529,45 @@ export function computeCoverage(buildings: Building[]): Coverage {
     }
   }
 
-  // power first, then water (water providers may need power), then services.
-  resolveNet("power")
-  resolveNet("water")
-  resolveNet("fire")
-  resolveNet("police")
-  resolveNet("clinic")
+  // Transport stays a range-delivered specialization net (app-specific model).
+  const resolveZoneNet = (kind: NetKind) => {
+    const providers: Provider[] = []
+    const zones: { b: Building; def: BuildingDef; demand: number; c: { x: number; y: number } }[] = []
+    for (const b of finished) {
+      const def = defs.get(b.id)
+      if (!def) continue
+      const svc = serviceOf(def, kind)
+      if (svc?.capacity && !b.suspended) {
+        const c = center(b, def)
+        providers.push({ id: b.id, kind, capacity: svc.capacity, used: 0, range: svc.radius, x: c.x, y: c.y })
+      }
+      if (isAllocatableZone(b, def)) zones.push({ b, def, demand: zoneNetDemand(b, def, kind), c: center(b, def) })
+    }
+    providers.sort((a, b2) => (a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0))
+    const served = new Set<string>()
+    for (const p of providers) {
+      const inRange = zones
+        .filter((z) => !served.has(z.b.id) && distToFootprint(p, z.b, z.def) <= p.range)
+        .map((z) => ({ z, d: dist(p, z.c) }))
+        .sort((a, b2) => a.d - b2.d || (a.z.b.id < b2.z.b.id ? -1 : a.z.b.id > b2.z.b.id ? 1 : 0))
+      for (const { z } of inRange) {
+        if (p.used + z.demand > p.capacity) continue
+        p.used += z.demand
+        served.add(z.b.id)
+      }
+      cov.load[p.id] = { kind, capacity: p.capacity, used: p.used, range: p.range }
+    }
+    const ordered = [...zones].sort((a, b2) => (a.b.id < b2.b.id ? -1 : a.b.id > b2.b.id ? 1 : 0))
+    for (const z of ordered) {
+      if (served.has(z.b.id)) cov.served[kind].add(z.b.id)
+      else cov.unserved[kind].push(z.b.id)
+    }
+  }
+
+  // Capacity nets first (power before water: providers may need power), then
+  // area services, then the range-delivered specialization nets.
+  for (const k of NET_KINDS) if (CAPACITY_NETS.has(k)) resolveCapacityNet(k)
+  for (const k of NET_KINDS) if (AREA_NETS.has(k)) resolveAreaNet(k)
   resolveNet("school")
   resolveNet("control")
   for (const k of NET_KINDS) if (ZONE_NETS.has(k)) resolveZoneNet(k)

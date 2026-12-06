@@ -122,8 +122,8 @@ describe("gated residential placement", () => {
 })
 
 describe("residential catalogue completeness", () => {
-  it("defines all 15 published residential types with explicit stages", () => {
-    expect(Object.keys(RESIDENTIAL_DEFINITIONS)).toHaveLength(15)
+  it("defines all 16 published residential types with explicit stages", () => {
+    expect(Object.keys(RESIDENTIAL_DEFINITIONS)).toHaveLength(16)
     for (const d of Object.values(RESIDENTIAL_DEFINITIONS)) {
       expect(d.stages.length).toBeGreaterThanOrEqual(2)
       expect(d.unlockCondition).toBeDefined()

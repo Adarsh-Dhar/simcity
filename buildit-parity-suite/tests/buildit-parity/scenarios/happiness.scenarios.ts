@@ -19,16 +19,21 @@ export const SERVICE_IDS = ["power", "water", "sewage", "garbage", "fire", "poli
 /**
  * A single cottage on a road with every service provided except `missing`.
  *
- * City Hall itself supplies a little power and water within 12 tiles, so when
- * power or water is the missing service the house is built beyond that reach.
- * Polluting providers sit more than 6 tiles away (pollution radius, centre to
- * centre) so happiness differences come from service coverage alone.
+ * City Hall provides no power or water in the app model (EA Government gives
+ * no utility coverage; see service.*.city-hall parity scenarios), so when power
+ * or water is the missing service the house is unserved either way.
+ * Polluting providers sit more than their dirty-area reach away so happiness
+ * differences come from service coverage alone.
+ * `near` providers sit directly below the house so area-service coverage
+ * rectangles (Fire/Police/Health) always reach it; `far` providers ride the
+ * road network, which capacity services (power/water/sewage/garbage) pool over
+ * regardless of distance.
  * `extra` placements use `dy` tiles below the house's top edge.
  */
 export function houseWithServices(missing: readonly string[], extra: { id: string; type: string; dy?: number }[] = []) {
   const has = (s: string) => !missing.includes(s)
   const top = missing.includes("power") || missing.includes("water") ? 40 : 8
-  const near = ["water", "fire", "police", "health", "education"].filter(has).map((s) => ({ id: s, type: PROVIDERS[s] ?? POLLUTERS[s] }))
+  const near = ["water", "fire", "police", "health", "education"].filter(has).map((s) => ({ id: s, type: PROVIDERS[s] ?? POLLUTERS[s], y: top + 2 }))
   const far = ["sewage", "garbage", "power"].filter(has).map((s, i) => ({ id: s, type: POLLUTERS[s] ?? PROVIDERS[s], y: top + 10 + i * 3 }))
   const placed = extra.map((e) => ({ id: e.id, type: e.type, y: top + (e.dy ?? 4) }))
   return stats([{ id: "house", type: "cottage", y: top }, ...near, ...far, ...placed])

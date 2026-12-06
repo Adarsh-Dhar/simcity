@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest"
 import { SERVICE_PENALTIES, SIMULATION } from "@/lib/game/config"
 import { houseWithServices } from "../scenarios/happiness.scenarios"
 
-const OPTIONAL = ["sewage", "garbage", "fire", "police", "health", "education"] as const
+// Education is a Specialization in EA, not an Essential_Service, so it has no
+// SERVICE_PENALTIES entry and no happiness penalty when unserved.
+const OPTIONAL = ["sewage", "garbage", "fire", "police", "health"] as const
 
 describe("happiness", () => {
   it("is the base value when every service covers the house and nothing pollutes", () => {

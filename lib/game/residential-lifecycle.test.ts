@@ -175,7 +175,7 @@ describe("residential plan lifecycle", () => {
   })
 
   it("charges coinsCost and starts the timer when affordable", () => {
-    const { city, now } = readyCity(10_000)
+    const { city, now } = readyCity(20_000)
     const { city: planned, zoneId } = placedZoneWithPlan(city, now)
     let placed = withStage(planned, zoneId, (s) => {
       s.coinsCost = 500

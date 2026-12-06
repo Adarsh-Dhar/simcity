@@ -1,0 +1,42 @@
+{
+  "group": "pollution",
+  "description": "TEMPLATE - copy finished observations into references/pollution.json. Replace every REPLACE_WITH_ACTUAL_MEASUREMENT with a value observed in the live game. Only compare what the game actually shows: happiness loss and the furthest distance with an effect. The app's internal pollution_points value is not displayed by the game and must not be recorded.",
+  "observations": [
+    {
+      "id": "ea-capture-pollution-adjacent-example",
+      "scenario": "pollution.source-effect",
+      "inputs": { "building": "power_plant" },
+      "metric": "happiness_loss_adjacent",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "tolerance": { "abs": 1 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T15:00:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/pollution-adjacent.png"
+      },
+      "notes": "Happiness of the house with the polluter directly beside it minus happiness without it"
+    },
+    {
+      "id": "ea-capture-pollution-max-gap-example",
+      "scenario": "pollution.source-effect",
+      "inputs": { "building": "power_plant" },
+      "metric": "max_gap_with_effect_tiles",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "tolerance": { "abs": 1 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T15:05:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/pollution-max-gap.png"
+      },
+      "notes": "Largest empty-tile gap at which the house's happiness is still reduced"
+    }
+  ]
+}

@@ -100,6 +100,30 @@
       "observedAt": "2026-11-29",
       "sourceUrl": "https://simcity-buildit.fandom.com/wiki/Residential_Buildings"
     },
+    "cozy_homes.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "cozy_homes.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "cozy_homes.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "cozy_homes.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
     "old_town_house.cost": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -1925,204 +1949,454 @@
       "confidence": "unverified"
     },
     "wind_turbine.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "wind_turbine.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "wind_turbine.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "wind_turbine.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "power_plant.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "power_plant.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "power_plant.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "power_plant.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "deluxe_wind_power.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "deluxe_wind_power.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "deluxe_wind_power.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "deluxe_wind_power.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "solar_farm.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "solar_farm.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "solar_farm.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "solar_farm.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "earthday_solar.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "earthday_solar.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "earthday_solar.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "earthday_solar.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "oil_power_plant.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "oil_power_plant.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "oil_power_plant.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "oil_power_plant.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "nuclear_power_plant.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "nuclear_power_plant.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "nuclear_power_plant.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "nuclear_power_plant.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fusion_power_plant.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fusion_power_plant.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fusion_power_plant.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fusion_power_plant.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_tower.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_tower.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_tower.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_tower.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_pump.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_pump.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_pump.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_pump.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_outlet.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_outlet.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_outlet.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_outlet.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_outlet.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_plant.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_plant.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_plant.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_plant.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "sewage_plant.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "garbage_dump.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "garbage_dump.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "garbage_dump.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "garbage_dump.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "garbage_dump.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "garbage_incinerator.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "garbage_incinerator.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "garbage_incinerator.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "garbage_incinerator.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "garbage_incinerator.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "recycling_center.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "recycling_center.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "recycling_center.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "recycling_center.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "recycling_center.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "septic_tank.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "septic_tank.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "septic_tank.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "septic_tank.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "septic_tank.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "compost_site.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "compost_site.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "compost_site.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "compost_site.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "compost_site.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "water_works.cost": {
       "sourceType": "approximation",
@@ -2228,65 +2502,233 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "fire_post.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fire_post.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fire_post.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fire_post.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fire_post.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
     "fire_station.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "fire_station.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "fire_station.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "fire_station.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "fire_station.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fire_hq.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fire_hq.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fire_hq.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "fire_hq.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_kiosk.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_kiosk.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_kiosk.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_kiosk.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "police_station.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "police_station.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "police_station.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "police_station.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
-    "police_station.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+    "police_hq.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_hq.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_hq.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_hq.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "first_aid_post.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "first_aid_post.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "first_aid_post.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "first_aid_post.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "clinic.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "clinic.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "clinic.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "clinic.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
-    "clinic.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
+    "hospital.cost": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "hospital.buildTime": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "hospital.footprint": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "hospital.unlockLevel": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
     "school.cost": {
       "sourceType": "approximation",
@@ -2305,126 +2747,6 @@
       "confidence": "unverified"
     },
     "school.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_post.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_post.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_post.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_post.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_post.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_hq.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_hq.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_hq.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_hq.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "fire_hq.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_kiosk.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_kiosk.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_kiosk.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_kiosk.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_kiosk.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_hq.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_hq.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_hq.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_hq.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "police_hq.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "first_aid_post.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "first_aid_post.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "first_aid_post.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "first_aid_post.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "first_aid_post.capacity": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "hospital.cost": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "hospital.buildTime": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "hospital.footprint": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "hospital.unlockLevel": {
-      "sourceType": "approximation",
-      "confidence": "unverified"
-    },
-    "hospital.capacity": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -4419,6 +4741,16 @@
       "unlockLevel": 1
     },
     {
+      "id": "cozy_homes",
+      "name": "Cozy Homes",
+      "category": "housing",
+      "width": 2,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1
+    },
+    {
       "id": "old_town_house",
       "name": "Old Town House",
       "category": "housing",
@@ -6076,128 +6408,232 @@
     },
     {
       "id": "wind_turbine",
-      "name": "Wind Turbine",
+      "name": "Wind Power",
       "category": "utility",
       "width": 2,
       "height": 2,
       "cost": {
-        "coins": 400
+        "coins": 6000
       },
       "buildSeconds": 180,
-      "unlockLevel": 2,
+      "unlockLevel": 1,
       "provides": {
         "power": 6,
-        "range": 12
+        "range": 0
       },
       "jobs": 1
     },
     {
       "id": "power_plant",
-      "name": "Coal Plant",
+      "name": "Coal Power Plant",
       "category": "utility",
-      "width": 4,
-      "height": 4,
+      "width": 2,
+      "height": 2,
       "cost": {
-        "coins": 1000
+        "coins": 4500
       },
       "buildSeconds": 600,
-      "unlockLevel": 2,
+      "unlockLevel": 1,
       "provides": {
-        "power": 40,
-        "range": 18
+        "power": 12,
+        "range": 0
       },
       "pollution": 2,
+      "dirtyArea": {
+        "width": 10,
+        "height": 10
+      },
+      "jobs": 4
+    },
+    {
+      "id": "deluxe_wind_power",
+      "name": "Deluxe Wind Power Plant",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 1,
+      "unlockPopulation": 2000,
+      "provides": {
+        "power": 22,
+        "range": 0
+      },
       "jobs": 4
     },
     {
       "id": "solar_farm",
-      "name": "Solar Farm",
+      "name": "Solar Power Plant",
       "category": "utility",
       "width": 4,
-      "height": 4,
+      "height": 2,
       "cost": {
-        "coins": 1200,
-        "planks": 20
+        "coins": 22000
       },
       "buildSeconds": 600,
-      "unlockLevel": 6,
+      "unlockLevel": 1,
+      "unlockPopulation": 23000,
       "provides": {
-        "power": 16,
-        "range": 16
-      },
-      "jobs": 2
-    },
-    {
-      "id": "water_tower",
-      "name": "Water Tower",
-      "category": "utility",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 500
-      },
-      "buildSeconds": 300,
-      "unlockLevel": 2,
-      "provides": {
-        "water": 12,
-        "range": 12
-      }
-    },
-    {
-      "id": "water_pump",
-      "name": "Pump Station",
-      "category": "utility",
-      "width": 4,
-      "height": 2,
-      "cost": {
-        "coins": 900,
-        "planks": 20
-      },
-      "buildSeconds": 420,
-      "unlockLevel": 5,
-      "provides": {
-        "water": 30,
-        "range": 20
-      },
-      "needs": {
-        "power": 1
+        "power": 35,
+        "range": 0
       },
       "jobs": 4
     },
     {
-      "id": "sewage_outlet",
-      "name": "Sewage Outlet",
+      "id": "earthday_solar",
+      "name": "Earth Day Solar Plant",
       "category": "utility",
       "width": 2,
       "height": 2,
       "cost": {
-        "coins": 600
+        "coins": 20000
       },
-      "buildSeconds": 300,
-      "unlockLevel": 3,
-      "service": {
-        "kind": "sewage",
-        "radius": 14,
-        "capacity": 40
+      "buildSeconds": 600,
+      "unlockLevel": 1,
+      "unlockPopulation": 2000,
+      "provides": {
+        "power": 28,
+        "range": 0
       },
-      "pollution": 1,
-      "jobs": 2
+      "jobs": 4
     },
     {
-      "id": "sewage_plant",
-      "name": "Sewage Treatment Plant",
+      "id": "oil_power_plant",
+      "name": "Oil Power Plant",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 1,
+      "unlockPopulation": 40000,
+      "provides": {
+        "power": 40,
+        "range": 0
+      },
+      "pollution": 2,
+      "dirtyArea": {
+        "width": 8,
+        "height": 8
+      },
+      "jobs": 6
+    },
+    {
+      "id": "nuclear_power_plant",
+      "name": "Nuclear Power Plant",
       "category": "utility",
       "width": 4,
       "height": 4,
       "cost": {
-        "coins": 2000
+        "coins": 35000
       },
       "buildSeconds": 900,
-      "unlockLevel": 9,
+      "unlockLevel": 1,
+      "unlockPopulation": 70000,
+      "provides": {
+        "power": 60,
+        "range": 0
+      },
+      "pollution": 2,
+      "dirtyArea": {
+        "width": 12,
+        "height": 12
+      },
+      "jobs": 10
+    },
+    {
+      "id": "fusion_power_plant",
+      "name": "Fusion Power Plant",
+      "category": "utility",
+      "width": 4,
+      "height": 4,
+      "cost": {
+        "coins": 90000
+      },
+      "buildSeconds": 1800,
+      "unlockLevel": 1,
+      "provides": {
+        "power": 75,
+        "range": 0
+      },
+      "jobs": 14
+    },
+    {
+      "id": "water_tower",
+      "name": "Basic Water Tower",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6000
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 1,
+      "provides": {
+        "water": 9,
+        "range": 0
+      }
+    },
+    {
+      "id": "water_pump",
+      "name": "Water Pumping Station",
+      "category": "utility",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 45000
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 1,
+      "unlockPopulation": 15000,
+      "provides": {
+        "water": 55,
+        "range": 0
+      },
+      "jobs": 6
+    },
+    {
+      "id": "sewage_outlet",
+      "name": "Basic Sewage Outflow Pipe",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 12000
+      },
+      "buildSeconds": 300,
+      "unlockLevel": 8,
       "service": {
         "kind": "sewage",
-        "radius": 22,
-        "capacity": 160
+        "radius": 0,
+        "capacity": 28
+      },
+      "pollution": 1,
+      "dirtyArea": {
+        "width": 12,
+        "height": 12
+      },
+      "jobs": 2
+    },
+    {
+      "id": "sewage_plant",
+      "name": "Deluxe Sewage Treatment Plant",
+      "category": "utility",
+      "width": 3,
+      "height": 2,
+      "cost": {
+        "coins": 35000
+      },
+      "buildSeconds": 900,
+      "unlockLevel": 8,
+      "service": {
+        "kind": "sewage",
+        "radius": 0,
+        "capacity": 55
       },
       "jobs": 6
     },
@@ -6208,17 +6644,44 @@
       "width": 2,
       "height": 2,
       "cost": {
-        "coins": 700
+        "coins": 12000
       },
       "buildSeconds": 300,
-      "unlockLevel": 3,
+      "unlockLevel": 14,
       "service": {
         "kind": "garbage",
-        "radius": 14,
+        "radius": 0,
+        "capacity": 31
+      },
+      "pollution": 1,
+      "dirtyArea": {
+        "width": 12,
+        "height": 12
+      },
+      "jobs": 2
+    },
+    {
+      "id": "garbage_incinerator",
+      "name": "Garbage Incinerator",
+      "category": "utility",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 15000
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 14,
+      "service": {
+        "kind": "garbage",
+        "radius": 0,
         "capacity": 40
       },
       "pollution": 1,
-      "jobs": 2
+      "dirtyArea": {
+        "width": 16,
+        "height": 16
+      },
+      "jobs": 4
     },
     {
       "id": "recycling_center",
@@ -6227,50 +6690,60 @@
       "width": 4,
       "height": 4,
       "cost": {
-        "coins": 2200
+        "coins": 60000
       },
       "buildSeconds": 900,
-      "unlockLevel": 10,
+      "unlockLevel": 14,
       "service": {
         "kind": "garbage",
-        "radius": 22,
-        "capacity": 160
+        "radius": 0,
+        "capacity": 70
       },
       "jobs": 6
     },
     {
       "id": "septic_tank",
-      "name": "Septic Tank",
+      "name": "Small Sewage Outflow Pipe",
       "category": "utility",
       "width": 2,
       "height": 2,
       "cost": {
-        "coins": 300
+        "coins": 4000
       },
       "buildSeconds": 120,
-      "unlockLevel": 2,
+      "unlockLevel": 8,
       "service": {
         "kind": "sewage",
-        "radius": 8,
-        "capacity": 12
+        "radius": 0,
+        "capacity": 7
+      },
+      "pollution": 1,
+      "dirtyArea": {
+        "width": 10,
+        "height": 10
       },
       "jobs": 1
     },
     {
       "id": "compost_site",
-      "name": "Compost Site",
+      "name": "Small Garbage Dump",
       "category": "utility",
       "width": 2,
       "height": 2,
       "cost": {
-        "coins": 350
+        "coins": 6000
       },
       "buildSeconds": 120,
-      "unlockLevel": 2,
+      "unlockLevel": 14,
       "service": {
         "kind": "garbage",
-        "radius": 8,
-        "capacity": 12
+        "radius": 0,
+        "capacity": 15
+      },
+      "pollution": 1,
+      "dirtyArea": {
+        "width": 10,
+        "height": 10
       },
       "jobs": 1
     },
@@ -6278,6 +6751,7 @@
       "id": "water_works",
       "name": "Water Works",
       "category": "utility",
+      "retired": true,
       "width": 4,
       "height": 4,
       "cost": {
@@ -6364,60 +6838,177 @@
       "jobs": 10
     },
     {
+      "id": "fire_post",
+      "name": "Small Fire Station",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 3100
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 5,
+      "service": {
+        "kind": "fire",
+        "radius": 0,
+        "capacity": 16,
+        "coverageWidth": 6,
+        "coverageHeight": 8
+      },
+      "jobs": 3
+    },
+    {
       "id": "fire_station",
       "name": "Fire Station",
       "category": "service",
-      "width": 4,
+      "width": 2,
       "height": 2,
       "cost": {
-        "coins": 900
+        "coins": 5500
       },
       "buildSeconds": 600,
       "unlockLevel": 5,
       "service": {
         "kind": "fire",
-        "radius": 14,
-        "capacity": 30
+        "radius": 0,
+        "capacity": 25,
+        "coverageWidth": 10,
+        "coverageHeight": 12
       },
       "jobs": 8
+    },
+    {
+      "id": "fire_hq",
+      "name": "Deluxe Fire Station",
+      "category": "service",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 21000
+      },
+      "buildSeconds": 1200,
+      "unlockLevel": 5,
+      "service": {
+        "kind": "fire",
+        "radius": 0,
+        "coverageWidth": 22,
+        "coverageHeight": 22
+      },
+      "jobs": 16
+    },
+    {
+      "id": "police_kiosk",
+      "name": "Small Police Station",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 5100
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 12,
+      "service": {
+        "kind": "police",
+        "radius": 0,
+        "coverageWidth": 7,
+        "coverageHeight": 9
+      },
+      "jobs": 3
     },
     {
       "id": "police_station",
       "name": "Police Station",
       "category": "service",
-      "width": 4,
+      "width": 2,
       "height": 2,
       "cost": {
-        "coins": 1200,
-        "bricks": 10
+        "coins": 9400
       },
       "buildSeconds": 600,
-      "unlockLevel": 6,
+      "unlockLevel": 12,
       "service": {
         "kind": "police",
-        "radius": 14,
-        "capacity": 30
+        "radius": 0,
+        "coverageWidth": 12,
+        "coverageHeight": 12
       },
       "jobs": 8
     },
     {
-      "id": "clinic",
-      "name": "Clinic",
+      "id": "police_hq",
+      "name": "Police Precinct",
       "category": "service",
       "width": 4,
-      "height": 4,
+      "height": 2,
       "cost": {
-        "coins": 1000,
-        "bricks": 20
+        "coins": 36000
       },
-      "buildSeconds": 600,
-      "unlockLevel": 7,
+      "buildSeconds": 1200,
+      "unlockLevel": 12,
+      "service": {
+        "kind": "police",
+        "radius": 0,
+        "coverageWidth": 24,
+        "coverageHeight": 24
+      },
+      "jobs": 16
+    },
+    {
+      "id": "first_aid_post",
+      "name": "Small Health Clinic",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 6200
+      },
+      "buildSeconds": 240,
+      "unlockLevel": 16,
       "service": {
         "kind": "clinic",
-        "radius": 16,
-        "capacity": 40
+        "radius": 0,
+        "coverageWidth": 9,
+        "coverageHeight": 9
+      },
+      "jobs": 3
+    },
+    {
+      "id": "clinic",
+      "name": "Health Clinic",
+      "category": "service",
+      "width": 2,
+      "height": 2,
+      "cost": {
+        "coins": 12000
+      },
+      "buildSeconds": 600,
+      "unlockLevel": 16,
+      "service": {
+        "kind": "clinic",
+        "radius": 0,
+        "coverageWidth": 12,
+        "coverageHeight": 12
       },
       "jobs": 8
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "category": "service",
+      "width": 4,
+      "height": 2,
+      "cost": {
+        "coins": 32000
+      },
+      "buildSeconds": 1500,
+      "unlockLevel": 16,
+      "service": {
+        "kind": "clinic",
+        "radius": 0,
+        "coverageWidth": 24,
+        "coverageHeight": 24
+      },
+      "jobs": 20
     },
     {
       "id": "school",
@@ -6438,114 +7029,6 @@
         "capacity": 40
       },
       "jobs": 10
-    },
-    {
-      "id": "fire_post",
-      "name": "Fire Post",
-      "category": "service",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 450
-      },
-      "buildSeconds": 240,
-      "unlockLevel": 3,
-      "service": {
-        "kind": "fire",
-        "radius": 8,
-        "capacity": 12
-      },
-      "jobs": 3
-    },
-    {
-      "id": "fire_hq",
-      "name": "Fire Headquarters",
-      "category": "service",
-      "width": 4,
-      "height": 4,
-      "cost": {
-        "coins": 2600
-      },
-      "buildSeconds": 1200,
-      "unlockLevel": 10,
-      "service": {
-        "kind": "fire",
-        "radius": 20,
-        "capacity": 120
-      },
-      "jobs": 16
-    },
-    {
-      "id": "police_kiosk",
-      "name": "Police Kiosk",
-      "category": "service",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 500
-      },
-      "buildSeconds": 240,
-      "unlockLevel": 3,
-      "service": {
-        "kind": "police",
-        "radius": 8,
-        "capacity": 12
-      },
-      "jobs": 3
-    },
-    {
-      "id": "police_hq",
-      "name": "Police Headquarters",
-      "category": "service",
-      "width": 4,
-      "height": 4,
-      "cost": {
-        "coins": 3000
-      },
-      "buildSeconds": 1200,
-      "unlockLevel": 11,
-      "service": {
-        "kind": "police",
-        "radius": 20,
-        "capacity": 120
-      },
-      "jobs": 16
-    },
-    {
-      "id": "first_aid_post",
-      "name": "First Aid Post",
-      "category": "service",
-      "width": 2,
-      "height": 2,
-      "cost": {
-        "coins": 450
-      },
-      "buildSeconds": 240,
-      "unlockLevel": 3,
-      "service": {
-        "kind": "clinic",
-        "radius": 10,
-        "capacity": 12
-      },
-      "jobs": 3
-    },
-    {
-      "id": "hospital",
-      "name": "Hospital",
-      "category": "service",
-      "width": 4,
-      "height": 4,
-      "cost": {
-        "coins": 3200
-      },
-      "buildSeconds": 1500,
-      "unlockLevel": 11,
-      "service": {
-        "kind": "clinic",
-        "radius": 22,
-        "capacity": 140
-      },
-      "jobs": 20
     },
     {
       "id": "kindergarten",
@@ -6592,12 +7075,7 @@
       "cost": {},
       "buildSeconds": 0,
       "unlockLevel": 1,
-      "jobs": 8,
-      "provides": {
-        "power": 8,
-        "water": 8,
-        "range": 12
-      }
+      "jobs": 8
     },
     {
       "id": "vu_tower",

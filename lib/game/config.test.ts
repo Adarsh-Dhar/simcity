@@ -210,8 +210,15 @@ describe("service networks (Req 6.1)", () => {
         expect(b.cost).toBeGreaterThan(0)
         expect(b.unlockLevel).toBeGreaterThanOrEqual(1)
         expect(b.maintenancePerHour).toBeGreaterThan(0)
-        expect(b.capacity).toBeGreaterThan(0)
-        expect(b.range).toBeGreaterThan(0)
+        // Capacity services pool capacity over the road network (range = 0);
+        // area services deliver by coverage rectangle and may have an
+        // unpublished capacity.
+        const isArea = (b.coverageWidth ?? 0) > 0 || (b.coverageHeight ?? 0) > 0
+        if (isArea) {
+          expect((b.coverageWidth ?? 0) * (b.coverageHeight ?? 0)).toBeGreaterThan(0)
+        } else {
+          expect(b.capacity ?? 0).toBeGreaterThan(0)
+        }
       }
     }
   })

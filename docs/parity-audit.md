@@ -386,7 +386,7 @@ Each subsection covers one Omitted_System. This section is the audit as of 2026-
 
 ## Base catalogue diff (Requirement 17, Requirement 14.5)
 
-One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 259 buildings, 3 `changed`, 30 `matched`, 226 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (1,028 in total: 251 cost, 258 build time, 244 footprint, 244 unlock level, and 31 capacity); the existing catalogue value is kept for each.
+One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 266 buildings, 27 `changed`, 33 `matched`, 206 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (1039 in total); the existing catalogue value is kept for each.
 
 | Building | Category | Status | Sourced attributes | Changed fields |
 | --- | --- | --- | --- | --- |
@@ -396,6 +396,7 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `avenue` | road | not_sourced | 0/4 | none |
 | `highway` | road | not_sourced | 0/4 | none |
 | `residential_zone` | housing | matched | 2/4 | footprint (2x2) and unlockLevel (level 1) sourced; cost and buildTime unsourced |
+| `cozy_homes` | housing | changed | 4/4 | new building (EA Services 2.0 roster); values from community_reference tables |
 | `old_town_house` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
 | `latin_america_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
 | `kyoto_house` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced |
@@ -410,31 +411,6 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `sunny_isles_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placeable only in the Sunny Isles Satellite_City |
 | `frosty_fjords_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placeable only in the Frosty Fjords Satellite_City |
 | `limestone_cliffs_zone` | housing | matched | 1/4 | footprint (2x2) sourced; cost, buildTime and unlockLevel unsourced; placeable only in the Limestone Cliffs Satellite_City |
-| `small_factory` | industry | matched | 2/4 | cost (free) and unlockLevel (1) sourced; buildTime and footprint unsourced |
-| `basic_factory` | industry | matched | 1/4 | cost (500 coins) sourced; buildTime, footprint and unlockLevel (population 4,000 gate) unsourced |
-| `mass_production_factory` | industry | matched | 1/4 | cost (7000 coins) sourced; buildTime, footprint and unlockLevel (population 27,000 gate) unsourced |
-| `high_tech_factory` | industry | matched | 1/4 | cost (20000 coins) sourced; buildTime, footprint and unlockLevel (population 80,000 gate) unsourced |
-| `nano_tech_factory` | industry | matched | 1/4 | cost (50000 coins) sourced; buildTime, footprint and unlockLevel (population 150,000 gate) unsourced |
-| `green_factory` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Green Valley |
-| `oil_plant` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Cactus Canyon |
-| `mulberry_grove` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Limestone Cliffs |
-| `coconut_farm` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Sunny Isles |
-| `fishery` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Frosty Fjords |
-| `building_supplies_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `gardening_supplies_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `donut_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `fast_food_restaurant` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `home_appliances_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `sports_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `toy_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `bureau_of_restoration` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `country_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `dessert_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
-| `eco_shop` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Green Valley |
-| `car_parts_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Cactus Canyon |
-| `silk_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Limestone Cliffs |
-| `tropical_products_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Sunny Isles |
-| `fish_market` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Frosty Fjords |
 | `cottage` | housing | not_sourced | 0/5 | none |
 | `small_house` | housing | not_sourced | 0/5 | none |
 | `townhouse` | housing | not_sourced | 0/5 | none |
@@ -450,6 +426,16 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `seed_factory` | industry | not_sourced | 0/4 | none |
 | `mineral_factory` | industry | not_sourced | 0/4 | none |
 | `chemical_factory` | industry | not_sourced | 0/4 | none |
+| `small_factory` | industry | matched | 2/4 | cost (free) and unlockLevel (1) sourced; buildTime and footprint unsourced |
+| `basic_factory` | industry | matched | 1/4 | cost (500 coins) sourced; buildTime, footprint and unlockLevel (population 4,000 gate) unsourced |
+| `mass_production_factory` | industry | matched | 1/4 | cost (7000 coins) sourced; buildTime, footprint and unlockLevel (population 27,000 gate) unsourced |
+| `high_tech_factory` | industry | matched | 1/4 | cost (20000 coins) sourced; buildTime, footprint and unlockLevel (population 80,000 gate) unsourced |
+| `nano_tech_factory` | industry | matched | 1/4 | cost (50000 coins) sourced; buildTime, footprint and unlockLevel (population 150,000 gate) unsourced |
+| `green_factory` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Green Valley |
+| `oil_plant` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Cactus Canyon |
+| `mulberry_grove` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Limestone Cliffs |
+| `coconut_farm` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Sunny Isles |
+| `fishery` | industry | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Frosty Fjords |
 | `lumber_mill` | industry | not_sourced | 0/4 | none |
 | `brickworks` | industry | not_sourced | 0/4 | none |
 | `factory` | industry | not_sourced | 0/4 | none |
@@ -459,12 +445,32 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `market_square` | commercial | not_sourced | 0/4 | none |
 | `bank` | commercial | not_sourced | 0/4 | none |
 | `mall` | commercial | not_sourced | 0/4 | none |
+| `building_supplies_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
 | `hardware_store` | commercial | not_sourced | 0/4 | none |
 | `farmers_market` | commercial | not_sourced | 0/4 | none |
+| `furniture_store` | commercial | not_sourced | 0/4 | none |
+| `gardening_supplies_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `donut_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
 | `fashion_store` | commercial | not_sourced | 0/4 | none |
+| `fast_food_restaurant` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `home_appliances_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `sports_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `toy_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `bureau_of_restoration` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `country_store` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `dessert_shop` | commercial | not_sourced | 0/4 | none; community_reference_unverified price/unlock kept as approximations |
+| `eco_shop` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Green Valley |
+| `car_parts_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Cactus Canyon |
+| `silk_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Limestone Cliffs |
+| `tropical_products_store` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Sunny Isles |
+| `fish_market` | commercial | matched | 1/4 | unlockLevel (25 + region) sourced; cost, buildTime and footprint unsourced; placeable only in Frosty Fjords |
+| `green_valley_export_hq` | commercial | not_sourced | 0/4 | none |
+| `cactus_canyon_export_hq` | commercial | not_sourced | 0/4 | none |
+| `limestone_cliffs_export_hq` | commercial | not_sourced | 0/4 | none |
+| `frosty_fjords_export_hq` | commercial | not_sourced | 0/4 | none |
+| `sunny_isles_export_hq` | commercial | not_sourced | 0/4 | none |
 | `bakery` | commercial | not_sourced | 0/4 | none |
 | `electronics_store` | commercial | not_sourced | 0/4 | none |
-| `furniture_store` | commercial | not_sourced | 0/4 | none |
 | `clay_factory` | industry | not_sourced | 0/4 | none |
 | `sand_factory` | industry | not_sourced | 0/4 | none |
 | `cotton_factory` | industry | not_sourced | 0/4 | none |
@@ -500,44 +506,45 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `trade_depot` | commercial | not_sourced | 0/4 | none |
 | `global_trade_hq` | commercial | not_sourced | 0/4 | none |
 | `cargo_dock` | commercial | not_sourced | 0/4 | none |
-| `green_valley_export_hq` | commercial | not_sourced | 0/4 | none |
-| `cactus_canyon_export_hq` | commercial | not_sourced | 0/4 | none |
-| `limestone_cliffs_export_hq` | commercial | not_sourced | 0/4 | none |
-| `frosty_fjords_export_hq` | commercial | not_sourced | 0/4 | none |
-| `sunny_isles_export_hq` | commercial | not_sourced | 0/4 | none |
-| `wind_turbine` | utility | not_sourced | 0/4 | none |
-| `power_plant` | utility | not_sourced | 0/4 | none |
-| `solar_farm` | utility | not_sourced | 0/4 | none |
-| `water_tower` | utility | not_sourced | 0/4 | none |
-| `water_pump` | utility | not_sourced | 0/4 | none |
-| `sewage_outlet` | utility | not_sourced | 0/5 | none |
-| `sewage_plant` | utility | not_sourced | 0/5 | none |
-| `garbage_dump` | utility | not_sourced | 0/5 | none |
-| `recycling_center` | utility | not_sourced | 0/5 | none |
-| `septic_tank` | utility | not_sourced | 0/5 | none |
-| `compost_site` | utility | not_sourced | 0/5 | none |
+| `wind_turbine` | utility | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `power_plant` | utility | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `deluxe_wind_power` | utility | changed | 4/4 | new building (EA Services 2.0 roster); values from community_reference tables |
+| `solar_farm` | utility | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `earthday_solar` | utility | changed | 4/4 | new building (EA Services 2.0 roster); values from community_reference tables |
+| `oil_power_plant` | utility | changed | 4/4 | new building (EA Services 2.0 roster); values from community_reference tables |
+| `nuclear_power_plant` | utility | changed | 4/4 | new building (EA Services 2.0 roster); values from community_reference tables |
+| `fusion_power_plant` | utility | changed | 4/4 | new building (EA Services 2.0 roster); values from community_reference tables |
+| `water_tower` | utility | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `water_pump` | utility | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `sewage_outlet` | utility | changed | 5/5 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `sewage_plant` | utility | changed | 5/5 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `garbage_dump` | utility | changed | 5/5 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `garbage_incinerator` | utility | changed | 5/5 | new building (EA Services 2.0 roster); values from community_reference tables |
+| `recycling_center` | utility | changed | 5/5 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `septic_tank` | utility | changed | 5/5 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `compost_site` | utility | changed | 5/5 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
 | `water_works` | utility | not_sourced | 0/4 | none |
 | `bus_stop` | service | not_sourced | 0/5 | none |
 | `streetcar_stop` | service | not_sourced | 0/4 | none |
 | `streetcar_track` | service | not_sourced | 0/4 | none |
 | `train_track` | service | not_sourced | 0/4 | none |
 | `train_station` | service | not_sourced | 0/5 | none |
-| `fire_station` | service | not_sourced | 0/5 | none |
-| `police_station` | service | not_sourced | 0/5 | none |
-| `clinic` | service | not_sourced | 0/5 | none |
+| `fire_post` | service | changed | 5/5 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `fire_station` | service | changed | 5/5 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `fire_hq` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `police_kiosk` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `police_station` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `police_hq` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `first_aid_post` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `clinic` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `hospital` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
 | `school` | service | not_sourced | 0/5 | none |
-| `fire_post` | service | not_sourced | 0/5 | none |
-| `fire_hq` | service | not_sourced | 0/5 | none |
-| `police_kiosk` | service | not_sourced | 0/5 | none |
-| `police_hq` | service | not_sourced | 0/5 | none |
-| `first_aid_post` | service | not_sourced | 0/5 | none |
-| `hospital` | service | not_sourced | 0/5 | none |
 | `kindergarten` | service | not_sourced | 0/5 | none |
 | `college` | service | not_sourced | 0/5 | none |
 | `city_hall` | service | not_sourced | 0/4 | none |
-| `vu_tower` | service | changed | 3/4 | buildTime (was 7,200 s, now 43,200 s) |
-| `meteorology_center` | service | changed | 2/4 | cost (free) and unlockLevel (level 7, one per Region) sourced from the EA announcement |
-| `epic_department` | service | changed | 2/4 | new building; cost (free) and unlockLevel (level 16) sourced; footprint and buildTime unsourced |
+| `vu_tower` | service | matched | 3/4 | buildTime (was 7,200 s, now 43,200 s) |
+| `epic_department` | service | matched | 2/4 | new building; cost (free) and unlockLevel (level 16) sourced; footprint and buildTime unsourced |
+| `meteorology_center` | service | matched | 2/4 | cost (free) and unlockLevel (level 7, one per Region) sourced from the EA announcement |
 | `maxis_manor` | service | not_sourced | 0/4 | none |
 | `control_hub` | service | not_sourced | 0/5 | none |
 | `omega_pod` | housing | not_sourced | 0/5 | none |
@@ -607,11 +614,6 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `spec_grove_temple` | park | not_sourced | 0/4 | none |
 | `spec_ember_shrine` | park | not_sourced | 0/4 | none |
 | `spec_ember_temple` | park | not_sourced | 0/4 | none |
-| `spec_hot_forest_cafe` | park | not_sourced | 0/4 | none |
-| `spec_hot_desert_bazaar` | park | not_sourced | 0/4 | none |
-| `spec_hot_industrial_pier` | park | not_sourced | 0/4 | none |
-| `spec_hot_tundra_lodge` | park | not_sourced | 0/4 | none |
-| `spec_hot_island_resort` | park | not_sourced | 0/4 | none |
 | `contemporary_art_museum` | park | not_sourced | 0/4 | none |
 | `bicycle_rental` | park | not_sourced | 0/4 | none |
 | `pet_park` | park | not_sourced | 0/4 | none |
@@ -632,6 +634,11 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `big_rig_route` | park | not_sourced | 0/4 | none |
 | `ufo_landing_site` | park | not_sourced | 0/4 | none |
 | `oasis_casino` | park | not_sourced | 0/4 | none |
+| `spec_hot_forest_cafe` | park | not_sourced | 0/4 | none |
+| `spec_hot_desert_bazaar` | park | not_sourced | 0/4 | none |
+| `spec_hot_industrial_pier` | park | not_sourced | 0/4 | none |
+| `spec_hot_tundra_lodge` | park | not_sourced | 0/4 | none |
+| `spec_hot_island_resort` | park | not_sourced | 0/4 | none |
 | `spec_food_court` | park | not_sourced | 0/4 | none |
 | `spec_night_market` | park | not_sourced | 0/4 | none |
 | `spec_beach_club` | park | not_sourced | 0/4 | none |
@@ -650,14 +657,7 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `aurora_pavilion` | park | not_sourced | 0/4 | none |
 | `beacon_arch` | park | not_sourced | 0/4 | none |
 
-Other entries of the base catalogue (not buildings in `BUILDINGS`):
-
-| Entry group | Status | Differing fields or reason |
-| --- | --- | --- |
-| Specializations (parks, education, entertainment, gambling, landmarks, transportation) | not_sourced | unlock population, bonus type, bonus value, radius (unsourced) |
-| Level progression table | sourced | XP requirement per level uses the published table; `MAX_LEVEL` is the practical maximum 99 |
-| Airport and cargo planes, city destinations, Epic Projects, Maxis Manor | missing | Excluded or deferred from the base catalogue; see the Omitted systems section (Requirement 17.2, 18). |
-
+Totals: 266 buildings, 27 `changed`, 33 `matched`, 206 `not_sourced`.
 ## Parity status table
 
 This table replaces the 12-item acceptance checklist. It is the status of the 21 audited systems at the end of `buildit-parity-audit-remediation`, updated 2026-11-29. `complete` means every listed behavior has a passing automated test **and** no open item is an unsourced gameplay value; a system whose mechanics run on `approximation` (unsourced placeholder) values is `partial` even when its code and tests are complete. `partial` means a listed behavior has a known gap, including unsourced gameplay values. Previous status is the status in the 2026-11-27 checklist (the 12 checklist items were split into these rows); `not audited` means the system had no row. `lib/game/parity-audit.test.ts` checks this table.
@@ -666,8 +666,8 @@ This table replaces the 12-item acceptance checklist. It is the status of the 21
 - Retrieval date: 2026-11-28
 - Sourced before: 37
 - Unsourced before: 222
-- Sourced after: 192
-- Unsourced after: 1290
+- Sourced after: 309
+- Unsourced after: 1195
 - Drone_Dispatcher call sites: 1 (outside tests: `lib/game/serviceEvents.ts:109`, called from `settleServiceEvents`, which `lib/game/engine.ts:1772` calls from `settle()`)
 
 Counting method for the sourced and unsourced counts (recounted 2026-11-29 under the canonical rule; `lib/game/parity-counts.test.ts` regenerates them): rows of `docs/parity-sources.md` whose cell under the table's `Status` column is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began) recounted under the same rule: 37 sourced and 222 unsourced (the earlier figure of 199 used a literal third-column count that missed rows in tables whose `Status` column is not third). "After" is the ledger now: 192 sourced and 1,271 unsourced (recounted 2026-11-30). Of the "after" rows, 1,072 are the per-building base catalogue rows (40 sourced, 1,032 unsourced); without them the count is 152 sourced and 239 unsourced.

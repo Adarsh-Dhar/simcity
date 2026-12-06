@@ -118,12 +118,11 @@ const penaltyScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, feature, e
 }))
 
 /**
- * Does the City Hall itself provide power/water coverage? The app fixture gives
- * it `provides: { power: 8, water: 8, range: 12 }`, but EA files Government
+ * Does the City Hall itself provide power/water coverage? EA files Government
  * separately from the basic utility services and community sources say
- * Government buildings give no residential utility coverage. UNSOURCED -
- * resolve with an in-game capture (does a house next to a lone City Hall show
- * power/water covered?).
+ * Government buildings give no residential utility coverage; the app model
+ * agrees (city_hall has no `provides`). UNSOURCED - resolve with an in-game
+ * capture (does a house next to a lone City Hall show power/water covered?).
  */
 const cityHallScenarios: Scenario[] = (["power", "water"] as const).map((kind) => {
   const feature: Feature = kind === "power" ? "electricity" : "water"

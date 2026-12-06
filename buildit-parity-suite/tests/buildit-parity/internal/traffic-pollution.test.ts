@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { ROAD_TYPES, ROAD_TYPE_ORDER, SIMULATION } from "@/lib/game/config"
+import { BUILDING_BY_ID, ROAD_TYPES, ROAD_TYPE_ORDER } from "@/lib/game/config"
 import { isCongested } from "@/lib/game/traffic"
 import { SCENARIO_BY_ID } from "../lib/registry"
 
@@ -21,11 +21,17 @@ describe("traffic", () => {
 })
 
 describe("pollution", () => {
-  it("never reaches farther than the configured radius (edge-to-edge gap, plus a footprint)", () => {
+  it("reaches exactly the configured dirty area for each polluter", () => {
     const sc = SCENARIO_BY_ID.get("pollution.source-effect")!
     for (const c of sc.cases) {
       const m = sc.measure(c.inputs)
-      expect(m.max_gap_with_effect_tiles as number).toBeLessThanOrEqual(SIMULATION.pollutionRadius)
+      const d = BUILDING_BY_ID.get(String(c.inputs.building))!
+      const dirty = d.dirtyArea ?? { width: Math.max(d.width, d.height) + 4, height: Math.max(d.width, d.height) + 4 }
+      // The house's bottom tile row escapes the rectangle once the edge-to-edge
+      // gap reaches dirty.height/2 - polluter height/2 (engine centres are in
+      // tile units, so a 2-tile footprint centres half a tile past its origin).
+      const reach = dirty.height / 2 - d.height / 2
+      expect(m.max_gap_with_effect_tiles, JSON.stringify(c.inputs)).toBe(Math.max(-1, Math.ceil(reach) - 1))
     }
   })
   it("every polluter hurts an adjacent house by its pollution points", () => {
