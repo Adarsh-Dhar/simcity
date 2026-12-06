@@ -1,0 +1,1074 @@
+{
+  "group": "taxes",
+  "description": "City Hall daily tax. Seeded ONLY from community sources already in the repo; replace/extend with in-game captures (city_hall_tax_capture_template.csv).",
+  "observations": [
+    {
+      "id": "community-tax-csv-00-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 0
+      },
+      "metric": "model_daily",
+      "expected": 0.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-00-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 0
+      },
+      "metric": "rate_percent",
+      "expected": 0.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-00-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 0
+      },
+      "metric": "population_base",
+      "expected": 5995.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-01-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 1199.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-01-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-01-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 5995.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-02-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 400,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 1333.4,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-02-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 400,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-02-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 400,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 6667.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-03-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 2881.5,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-03-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-03-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 14407.5,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-04-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 10000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 3626.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-04-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 10000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-04-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 10000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 18130.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-05-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 9580.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-05-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-05-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 47900.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-06-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 75000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 10796.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-06-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 75000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-06-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 75000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 53980.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-07-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 12000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-07-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-07-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 60000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-08-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 200000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 13800.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-08-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 200000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-08-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 200000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 69000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-09-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 16260.78,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-09-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-09-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 81303.9,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-10-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 500000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 19200.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-10-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 500000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-10-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 500000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 96000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-11-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 750000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 20400.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-11-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 750000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-11-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 750000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 102000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-12-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 1000000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 21600.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-12-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 1000000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "expected": 20.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-12-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 1000000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 108000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-13-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 80
+      },
+      "metric": "model_daily",
+      "expected": 8400.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-13-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 80
+      },
+      "metric": "rate_percent",
+      "expected": 14.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-13-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 80
+      },
+      "metric": "population_base",
+      "expected": 60000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-14-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 70
+      },
+      "metric": "model_daily",
+      "expected": 6000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-14-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 70
+      },
+      "metric": "rate_percent",
+      "expected": 10.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-14-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 70
+      },
+      "metric": "population_base",
+      "expected": 60000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-15-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 50
+      },
+      "metric": "model_daily",
+      "expected": 3600.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-15-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 50
+      },
+      "metric": "rate_percent",
+      "expected": 6.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-15-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 50
+      },
+      "metric": "population_base",
+      "expected": 60000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-16-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 0
+      },
+      "metric": "model_daily",
+      "expected": 0.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-csv-16-rate_percent",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 0
+      },
+      "metric": "rate_percent",
+      "expected": 0.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official."
+    },
+    {
+      "id": "community-tax-csv-16-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 0
+      },
+      "metric": "population_base",
+      "expected": 60000.0,
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model, as exported in data_claude/cityhall-citizendeals/city_tax_examples.csv (not measured in-game)",
+        "url": "data_claude/cityhall-citizendeals/city_tax_examples.csv"
+      },
+      "uncertainty": "Rounded to 2 decimals in the source file; fitted to community observations, not official.",
+      "tolerance": {
+        "abs": 0.01
+      }
+    },
+    {
+      "id": "community-tax-wiki-336710-h99",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 99
+      },
+      "metric": "model_daily",
+      "expected": 16260.78,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "evidence": "community",
+      "source": {
+        "description": "Community wiki tax model prediction for population 336,710 (20% bracket); see TAX_ANOMALY_336710 in lib/game/cityTax.ts"
+      },
+      "uncertainty": "Model output, not an observation."
+    },
+    {
+      "id": "community-tax-forum-336710-h99",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 99
+      },
+      "metric": "model_daily",
+      "expected": 8153,
+      "tolerance": {
+        "abs": 1
+      },
+      "evidence": "community",
+      "source": {
+        "description": "EA Forum player observation at population 336,710 / 99% happiness; see TAX_ANOMALY_336710 in lib/game/cityTax.ts"
+      },
+      "uncertainty": "Single anonymous report; game version, region and collection window not stated."
+    },
+    {
+      "id": "community-tax-citytaxjson-5000-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 14395.0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "evidence": "community",
+      "source": {
+        "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
+        "url": "data_claude/1/city_tax.json"
+      },
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+    },
+    {
+      "id": "community-tax-citytaxjson-5000-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 2879.0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "evidence": "community",
+      "source": {
+        "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
+        "url": "data_claude/1/city_tax.json"
+      },
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+    },
+    {
+      "id": "community-tax-citytaxjson-50000-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 47990.0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "evidence": "community",
+      "source": {
+        "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
+        "url": "data_claude/1/city_tax.json"
+      },
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+    },
+    {
+      "id": "community-tax-citytaxjson-50000-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 9598.0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "evidence": "community",
+      "source": {
+        "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
+        "url": "data_claude/1/city_tax.json"
+      },
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+    },
+    {
+      "id": "community-tax-citytaxjson-100000-population_base",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "expected": 60060.0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "evidence": "community",
+      "source": {
+        "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
+        "url": "data_claude/1/city_tax.json"
+      },
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+    },
+    {
+      "id": "community-tax-citytaxjson-100000-model_daily",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "expected": 12012.0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "evidence": "community",
+      "source": {
+        "description": "data_claude/1/city_tax.json: bands are inclusive at both ends (0-5000, 5001-50000, 50001-100000, ...), so the boundary population belongs to the LOWER band",
+        "url": "data_claude/1/city_tax.json"
+      },
+      "uncertainty": "Band-boundary convention (inclusive vs exclusive upper bound) differs from city_tax_model.json and the app."
+    }
+  ]
+}

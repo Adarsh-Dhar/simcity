@@ -1,0 +1,5 @@
+{
+  "group": "services",
+  "description": "Provider capacity, range and homes supported for power, water, sewage, garbage, fire, police, health and education; penalties when unserved (service_coverage_capture_template.csv).",
+  "observations": []
+}

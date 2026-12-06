@@ -1,0 +1,5 @@
+{
+  "group": "population",
+  "description": "Residential population capacity by evolution stage, and stage counts. Fill from in-game captures (residential_stage_capture_template.csv).",
+  "observations": []
+}

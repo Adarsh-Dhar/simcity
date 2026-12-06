@@ -20,7 +20,7 @@ export default defineConfig({
         test: {
           name: "unit",
           include: ["**/*.test.{ts,tsx}"],
-          exclude: ["**/node_modules/**", "**/.next/**", "**/e2e/**", "**/*.db.test.{ts,tsx}"],
+          exclude: ["**/node_modules/**", "**/.next/**", "**/e2e/**", "**/*.db.test.{ts,tsx}", "tests/buildit-parity/**", "buildit-parity-suite/**"],
         },
       },
       {
@@ -28,7 +28,7 @@ export default defineConfig({
         test: {
           name: "db",
           include: ["**/*.db.test.{ts,tsx}"],
-          exclude: ["**/node_modules/**", "**/.next/**", "**/e2e/**"],
+          exclude: ["**/node_modules/**", "**/.next/**", "**/e2e/**", "tests/buildit-parity/**", "buildit-parity-suite/**"],
           fileParallelism: false,
         },
       },

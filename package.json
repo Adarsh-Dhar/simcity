@@ -20,7 +20,12 @@
     "test:e2e:install": "playwright install --with-deps chromium",
     "validate:data": "vitest run scripts/validate-buildit-data.test.ts",
     "export:buildit-data": "BUILDIT_WRITE=1 vitest run scripts/buildit-data.gen.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:parity": "vitest run --config vitest.parity.config.mjs",
+    "test:parity:strict": "PARITY_STRICT=1 vitest run --config vitest.parity.config.mjs",
+    "test:parity:report": "tsx scripts/generate-parity-report.ts",
+    "parity:import": "tsx scripts/import-parity-captures.ts",
+    "test:parity:all": "pnpm validate:data && pnpm test && pnpm test:parity"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -54,6 +59,7 @@
     "fast-check": "^4.11.0",
     "postcss": "^8.5",
     "tailwindcss": "^4.3.3",
+    "tsx": "^4",
     "typescript": "5.7.3",
     "vitest": "5.0.5"
   }

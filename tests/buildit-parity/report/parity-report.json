@@ -1,0 +1,6951 @@
+{
+  "generatedAt": "2026-12-06T13:27:43.585Z",
+  "summary": {
+    "PASS": 45,
+    "FAIL": 0,
+    "UNVERIFIED": 449,
+    "CONFLICT": 7,
+    "total": 501
+  },
+  "rows": [
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 104,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 154,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 313,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 752,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "old_town_house",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "old_town_house",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 300,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "latin_america_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "latin_america_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 400,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "latin_america_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "latin_america_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "kyoto_house",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "kyoto_house",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 400,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "kyoto_house",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "kyoto_house",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "florentine_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "florentine_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 400,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "florentine_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "florentine_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "art_nouveau_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "art_nouveau_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 400,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "art_nouveau_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "art_nouveau_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 125,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 185,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 375,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 902,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2019,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "london_town_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "london_town_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "london_town_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 180,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "london_town_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 360,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "london_town_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 880,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "london_town_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2111,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 125,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 185,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 375,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 902,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2204,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "omega_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "omega_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 300,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "omega_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 800,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "omega_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 1400,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "omega_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 2000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "omega_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2550,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "green_valley_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "green_valley_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "green_valley_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 180,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "green_valley_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 370,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "green_valley_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "green_valley_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "cactus_canyon_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "cactus_canyon_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "cactus_canyon_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 180,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "cactus_canyon_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 370,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "cactus_canyon_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "cactus_canyon_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "sunny_isles_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "sunny_isles_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "sunny_isles_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 180,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "sunny_isles_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 370,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "sunny_isles_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "sunny_isles_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "frosty_fjords_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "frosty_fjords_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "frosty_fjords_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 180,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "frosty_fjords_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 370,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "frosty_fjords_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "frosty_fjords_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "limestone_cliffs_zone",
+        "stage": 0
+      },
+      "metric": "capacity",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "limestone_cliffs_zone",
+        "stage": 1
+      },
+      "metric": "capacity",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "limestone_cliffs_zone",
+        "stage": 2
+      },
+      "metric": "capacity",
+      "actual": 180,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "limestone_cliffs_zone",
+        "stage": 3
+      },
+      "metric": "capacity",
+      "actual": 370,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "limestone_cliffs_zone",
+        "stage": 4
+      },
+      "metric": "capacity",
+      "actual": 900,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-capacity",
+      "inputs": {
+        "definition": "limestone_cliffs_zone",
+        "stage": 5
+      },
+      "metric": "capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "residential_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "residential_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "old_town_house"
+      },
+      "metric": "stages",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "old_town_house"
+      },
+      "metric": "max_capacity",
+      "actual": 300,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "latin_america_zone"
+      },
+      "metric": "stages",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "latin_america_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "kyoto_house"
+      },
+      "metric": "stages",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "kyoto_house"
+      },
+      "metric": "max_capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "florentine_zone"
+      },
+      "metric": "stages",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "florentine_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "art_nouveau_zone"
+      },
+      "metric": "stages",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "art_nouveau_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 1836,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "parisian_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "parisian_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2019,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "london_town_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "london_town_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2111,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "tokyo_town_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "tokyo_town_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2204,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "omega_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "omega_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2550,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "green_valley_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "green_valley_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "cactus_canyon_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "cactus_canyon_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "sunny_isles_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "sunny_isles_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "frosty_fjords_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "frosty_fjords_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "limestone_cliffs_zone"
+      },
+      "metric": "stages",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "population",
+      "scenario": "population.stage-count",
+      "inputs": {
+        "definition": "limestone_cliffs_zone"
+      },
+      "metric": "max_capacity",
+      "actual": 2347,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.house-services",
+      "inputs": {
+        "missing": []
+      },
+      "metric": "happiness",
+      "actual": 50,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.house-services",
+      "inputs": {
+        "missing": [
+          "sewage"
+        ]
+      },
+      "metric": "happiness",
+      "actual": 45,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.house-services",
+      "inputs": {
+        "missing": [
+          "garbage"
+        ]
+      },
+      "metric": "happiness",
+      "actual": 46,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.house-services",
+      "inputs": {
+        "missing": [
+          "fire"
+        ]
+      },
+      "metric": "happiness",
+      "actual": 47,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.house-services",
+      "inputs": {
+        "missing": [
+          "police"
+        ]
+      },
+      "metric": "happiness",
+      "actual": 45,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.house-services",
+      "inputs": {
+        "missing": [
+          "health"
+        ]
+      },
+      "metric": "happiness",
+      "actual": 46,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.house-services",
+      "inputs": {
+        "missing": [
+          "education"
+        ]
+      },
+      "metric": "happiness",
+      "actual": 47,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.house-services",
+      "inputs": {
+        "missing": [
+          "sewage",
+          "garbage",
+          "fire",
+          "police",
+          "health",
+          "education"
+        ]
+      },
+      "metric": "happiness",
+      "actual": 26,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.bounds",
+      "inputs": {},
+      "metric": "base",
+      "actual": 50,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.bounds",
+      "inputs": {},
+      "metric": "min",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.bounds",
+      "inputs": {},
+      "metric": "max",
+      "actual": 100,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.park-bonus",
+      "inputs": {
+        "building": "park"
+      },
+      "metric": "happiness_gain",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.park-bonus",
+      "inputs": {
+        "building": "playground"
+      },
+      "metric": "happiness_gain",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.park-bonus",
+      "inputs": {
+        "building": "plaza"
+      },
+      "metric": "happiness_gain",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "happiness",
+      "scenario": "happiness.park-bonus",
+      "inputs": {
+        "building": "sports_field"
+      },
+      "metric": "happiness_gain",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "occupancy",
+      "scenario": "occupancy.house",
+      "inputs": {
+        "missing": []
+      },
+      "metric": "occupancy",
+      "actual": 0.75,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "occupancy",
+      "scenario": "occupancy.house",
+      "inputs": {
+        "missing": [
+          "power"
+        ]
+      },
+      "metric": "occupancy",
+      "actual": 0.25,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "occupancy",
+      "scenario": "occupancy.house",
+      "inputs": {
+        "missing": [
+          "water"
+        ]
+      },
+      "metric": "occupancy",
+      "actual": 0.25,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "occupancy",
+      "scenario": "occupancy.house",
+      "inputs": {
+        "missing": [
+          "power",
+          "water"
+        ]
+      },
+      "metric": "occupancy",
+      "actual": 0.25,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "occupancy",
+      "scenario": "occupancy.house",
+      "inputs": {
+        "missing": [
+          "sewage",
+          "garbage",
+          "fire",
+          "police",
+          "health",
+          "education"
+        ]
+      },
+      "metric": "occupancy",
+      "actual": 0.63,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "occupancy",
+      "scenario": "occupancy.constants",
+      "inputs": {},
+      "metric": "base_at_zero_happiness",
+      "actual": 0.5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "occupancy",
+      "scenario": "occupancy.constants",
+      "inputs": {},
+      "metric": "at_full_happiness",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "occupancy",
+      "scenario": "occupancy.constants",
+      "inputs": {},
+      "metric": "unserved",
+      "actual": 0.25,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "wind_turbine"
+      },
+      "metric": "capacity",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "wind_turbine"
+      },
+      "metric": "range",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "wind_turbine"
+      },
+      "metric": "homes_supported",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "wind_turbine"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "power_plant"
+      },
+      "metric": "capacity",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "power_plant"
+      },
+      "metric": "range",
+      "actual": 18,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "power_plant"
+      },
+      "metric": "homes_supported",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "power_plant"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 18,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "solar_farm"
+      },
+      "metric": "capacity",
+      "actual": 16,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "solar_farm"
+      },
+      "metric": "range",
+      "actual": 16,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "solar_farm"
+      },
+      "metric": "homes_supported",
+      "actual": 16,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.provider",
+      "inputs": {
+        "building": "solar_farm"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 16,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_tower"
+      },
+      "metric": "capacity",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_tower"
+      },
+      "metric": "range",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_tower"
+      },
+      "metric": "homes_supported",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_tower"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_pump"
+      },
+      "metric": "capacity",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_pump"
+      },
+      "metric": "range",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_pump"
+      },
+      "metric": "homes_supported",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_pump"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 21,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_works"
+      },
+      "metric": "capacity",
+      "actual": 90,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_works"
+      },
+      "metric": "range",
+      "actual": 28,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_works"
+      },
+      "metric": "homes_supported",
+      "actual": 90,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.provider",
+      "inputs": {
+        "building": "water_works"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 28,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "septic_tank"
+      },
+      "metric": "capacity",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "septic_tank"
+      },
+      "metric": "range",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "septic_tank"
+      },
+      "metric": "homes_supported",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "septic_tank"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "sewage_outlet"
+      },
+      "metric": "capacity",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "sewage_outlet"
+      },
+      "metric": "range",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "sewage_outlet"
+      },
+      "metric": "homes_supported",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "sewage_outlet"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "sewage_plant"
+      },
+      "metric": "capacity",
+      "actual": 160,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "sewage_plant"
+      },
+      "metric": "range",
+      "actual": 22,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "sewage_plant"
+      },
+      "metric": "homes_supported",
+      "actual": 160,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.provider",
+      "inputs": {
+        "building": "sewage_plant"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 23,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "compost_site"
+      },
+      "metric": "capacity",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "compost_site"
+      },
+      "metric": "range",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "compost_site"
+      },
+      "metric": "homes_supported",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "compost_site"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "garbage_dump"
+      },
+      "metric": "capacity",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "garbage_dump"
+      },
+      "metric": "range",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "garbage_dump"
+      },
+      "metric": "homes_supported",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "garbage_dump"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "recycling_center"
+      },
+      "metric": "capacity",
+      "actual": 160,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "recycling_center"
+      },
+      "metric": "range",
+      "actual": 22,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "recycling_center"
+      },
+      "metric": "homes_supported",
+      "actual": 160,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.provider",
+      "inputs": {
+        "building": "recycling_center"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 23,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_post"
+      },
+      "metric": "capacity",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_post"
+      },
+      "metric": "range",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_post"
+      },
+      "metric": "homes_supported",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_post"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_station"
+      },
+      "metric": "capacity",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_station"
+      },
+      "metric": "range",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_station"
+      },
+      "metric": "homes_supported",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_station"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_hq"
+      },
+      "metric": "capacity",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_hq"
+      },
+      "metric": "range",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_hq"
+      },
+      "metric": "homes_supported",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.provider",
+      "inputs": {
+        "building": "fire_hq"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_kiosk"
+      },
+      "metric": "capacity",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_kiosk"
+      },
+      "metric": "range",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_kiosk"
+      },
+      "metric": "homes_supported",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_kiosk"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_station"
+      },
+      "metric": "capacity",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_station"
+      },
+      "metric": "range",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_station"
+      },
+      "metric": "homes_supported",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_station"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_hq"
+      },
+      "metric": "capacity",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_hq"
+      },
+      "metric": "range",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_hq"
+      },
+      "metric": "homes_supported",
+      "actual": 120,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.provider",
+      "inputs": {
+        "building": "police_hq"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "first_aid_post"
+      },
+      "metric": "capacity",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "first_aid_post"
+      },
+      "metric": "range",
+      "actual": 10,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "first_aid_post"
+      },
+      "metric": "homes_supported",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "first_aid_post"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 10,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "clinic"
+      },
+      "metric": "capacity",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "clinic"
+      },
+      "metric": "range",
+      "actual": 16,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "clinic"
+      },
+      "metric": "homes_supported",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "clinic"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 16,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "hospital"
+      },
+      "metric": "capacity",
+      "actual": 140,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "hospital"
+      },
+      "metric": "range",
+      "actual": 22,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "hospital"
+      },
+      "metric": "homes_supported",
+      "actual": 140,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.provider",
+      "inputs": {
+        "building": "hospital"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 22,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "kindergarten"
+      },
+      "metric": "capacity",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "kindergarten"
+      },
+      "metric": "range",
+      "actual": 10,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "kindergarten"
+      },
+      "metric": "homes_supported",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "kindergarten"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 10,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "school"
+      },
+      "metric": "capacity",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "school"
+      },
+      "metric": "range",
+      "actual": 16,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "school"
+      },
+      "metric": "homes_supported",
+      "actual": 40,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "school"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 16,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "college"
+      },
+      "metric": "capacity",
+      "actual": 140,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "college"
+      },
+      "metric": "range",
+      "actual": 22,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "college"
+      },
+      "metric": "homes_supported",
+      "actual": 140,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.provider",
+      "inputs": {
+        "building": "college"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 22,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider",
+      "inputs": {
+        "building": "bus_stop"
+      },
+      "metric": "capacity",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider",
+      "inputs": {
+        "building": "bus_stop"
+      },
+      "metric": "range",
+      "actual": 10,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider",
+      "inputs": {
+        "building": "bus_stop"
+      },
+      "metric": "homes_supported",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider",
+      "inputs": {
+        "building": "bus_stop"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 10,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider",
+      "inputs": {
+        "building": "train_station"
+      },
+      "metric": "capacity",
+      "actual": 150,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider",
+      "inputs": {
+        "building": "train_station"
+      },
+      "metric": "range",
+      "actual": 22,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider",
+      "inputs": {
+        "building": "train_station"
+      },
+      "metric": "homes_supported",
+      "actual": 150,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.provider",
+      "inputs": {
+        "building": "train_station"
+      },
+      "metric": "max_served_distance_tiles",
+      "actual": 23,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "electricity",
+      "scenario": "service.electricity.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "sewage",
+      "scenario": "service.sewage.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 0.8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "garbage",
+      "scenario": "service.garbage.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 0.85,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 3,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "fire",
+      "scenario": "service.fire.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "police",
+      "scenario": "service.police.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "healthcare",
+      "scenario": "service.healthcare.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 3,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "education",
+      "scenario": "service.education.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.unserved-penalty",
+      "inputs": {},
+      "metric": "happiness_penalty",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "transportation",
+      "scenario": "service.transportation.unserved-penalty",
+      "inputs": {},
+      "metric": "tax_multiplier",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.road-capacity",
+      "inputs": {
+        "road": "dirt"
+      },
+      "metric": "capacity",
+      "actual": 10,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.road-capacity",
+      "inputs": {
+        "road": "street"
+      },
+      "metric": "capacity",
+      "actual": 30,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.road-capacity",
+      "inputs": {
+        "road": "avenue"
+      },
+      "metric": "capacity",
+      "actual": 80,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.road-capacity",
+      "inputs": {
+        "road": "highway"
+      },
+      "metric": "capacity",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 100,
+        "road": "street"
+      },
+      "metric": "peak_load",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 100,
+        "road": "street"
+      },
+      "metric": "congested_segments",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 100,
+        "road": "avenue"
+      },
+      "metric": "peak_load",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 100,
+        "road": "avenue"
+      },
+      "metric": "congested_segments",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 500,
+        "road": "street"
+      },
+      "metric": "peak_load",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 500,
+        "road": "street"
+      },
+      "metric": "congested_segments",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 500,
+        "road": "avenue"
+      },
+      "metric": "peak_load",
+      "actual": 52,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 500,
+        "road": "avenue"
+      },
+      "metric": "congested_segments",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 1500,
+        "road": "street"
+      },
+      "metric": "peak_load",
+      "actual": 152,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 1500,
+        "road": "street"
+      },
+      "metric": "congested_segments",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 1500,
+        "road": "avenue"
+      },
+      "metric": "peak_load",
+      "actual": 152,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 1500,
+        "road": "avenue"
+      },
+      "metric": "congested_segments",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 5000,
+        "road": "street"
+      },
+      "metric": "peak_load",
+      "actual": 502,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 5000,
+        "road": "street"
+      },
+      "metric": "congested_segments",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 5000,
+        "road": "avenue"
+      },
+      "metric": "peak_load",
+      "actual": 502,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "traffic",
+      "scenario": "traffic.single-route",
+      "inputs": {
+        "residents": 5000,
+        "road": "avenue"
+      },
+      "metric": "congested_segments",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "power_plant"
+      },
+      "metric": "pollution_points",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "power_plant"
+      },
+      "metric": "happiness_loss_adjacent",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "power_plant"
+      },
+      "metric": "max_gap_with_effect_tiles",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "sewage_outlet"
+      },
+      "metric": "pollution_points",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "sewage_outlet"
+      },
+      "metric": "happiness_loss_adjacent",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "sewage_outlet"
+      },
+      "metric": "max_gap_with_effect_tiles",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "garbage_dump"
+      },
+      "metric": "pollution_points",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "garbage_dump"
+      },
+      "metric": "happiness_loss_adjacent",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.source-effect",
+      "inputs": {
+        "building": "garbage_dump"
+      },
+      "metric": "max_gap_with_effect_tiles",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "pollution",
+      "scenario": "pollution.radius",
+      "inputs": {},
+      "metric": "radius_tiles",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "none"
+      },
+      "metric": "complaint_types",
+      "actual": "",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "power"
+      },
+      "metric": "complaint_types",
+      "actual": "no_power",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "water"
+      },
+      "metric": "complaint_types",
+      "actual": "no_water",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "sewage"
+      },
+      "metric": "complaint_types",
+      "actual": "no_sewage",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "garbage"
+      },
+      "metric": "complaint_types",
+      "actual": "no_garbage",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "fire"
+      },
+      "metric": "complaint_types",
+      "actual": "no_fire",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "police"
+      },
+      "metric": "complaint_types",
+      "actual": "no_police",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "health"
+      },
+      "metric": "complaint_types",
+      "actual": "no_health",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "education"
+      },
+      "metric": "complaint_types",
+      "actual": "no_education",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.trigger",
+      "inputs": {
+        "missing": "transport"
+      },
+      "metric": "complaint_types",
+      "actual": "",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.abandonment",
+      "inputs": {},
+      "metric": "grace_hours",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.display",
+      "inputs": {},
+      "metric": "display_cap",
+      "actual": 3,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "complaints",
+      "scenario": "complaints.display",
+      "inputs": {},
+      "metric": "happy_tax_multiplier",
+      "actual": 1.1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 1199,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 1199,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-01-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-01-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-01-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-01-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 5995,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5995,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-01-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-01-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 400,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 1333.4,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 1333.4,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-02-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-02-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 400,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 9600,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 400,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-02-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-02-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 400,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 6667,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6667,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-02-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-02-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 2879.5,
+      "outcome": "CONFLICT",
+      "evidence": "community",
+      "observationIds": [
+        "community-tax-csv-03-model_daily",
+        "community-tax-citytaxjson-5000-model_daily"
+      ],
+      "reason": "references disagree: community-tax-csv-03-model_daily=2881.5 (community) vs community-tax-citytaxjson-5000-model_daily=2879 (community)"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 120000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-03-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-03-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 5000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 14397.5,
+      "outcome": "CONFLICT",
+      "evidence": "community",
+      "observationIds": [
+        "community-tax-csv-03-population_base",
+        "community-tax-citytaxjson-5000-population_base"
+      ],
+      "reason": "references disagree: community-tax-csv-03-population_base=14407.5 (community) vs community-tax-citytaxjson-5000-population_base=14395 (community)"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 10000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 3626,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3626,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-04-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-04-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 10000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 240000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 10000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-04-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-04-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 10000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 18130,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 18130,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-04-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-04-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 9580,
+      "outcome": "CONFLICT",
+      "evidence": "community",
+      "observationIds": [
+        "community-tax-csv-05-model_daily",
+        "community-tax-citytaxjson-50000-model_daily"
+      ],
+      "reason": "references disagree: community-tax-csv-05-model_daily=9580 (community) vs community-tax-citytaxjson-50000-model_daily=9598 (community)"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 1200000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-05-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-05-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 50000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 47900,
+      "outcome": "CONFLICT",
+      "evidence": "community",
+      "observationIds": [
+        "community-tax-csv-05-population_base",
+        "community-tax-citytaxjson-50000-population_base"
+      ],
+      "reason": "references disagree: community-tax-csv-05-population_base=47900 (community) vs community-tax-citytaxjson-50000-population_base=47990 (community)"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 75000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 10796,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 10796,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-06-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-06-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 75000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 1800000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 75000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-06-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-06-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 75000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 53980,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 53980,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-06-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-06-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 12000,
+      "outcome": "CONFLICT",
+      "evidence": "community",
+      "observationIds": [
+        "community-tax-csv-07-model_daily",
+        "community-tax-citytaxjson-100000-model_daily"
+      ],
+      "reason": "references disagree: community-tax-csv-07-model_daily=12000 (community) vs community-tax-citytaxjson-100000-model_daily=12012 (community)"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 2400000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-07-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-07-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 60000,
+      "outcome": "CONFLICT",
+      "evidence": "community",
+      "observationIds": [
+        "community-tax-csv-07-population_base",
+        "community-tax-citytaxjson-100000-population_base"
+      ],
+      "reason": "references disagree: community-tax-csv-07-population_base=60000 (community) vs community-tax-citytaxjson-100000-population_base=60060 (community)"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 200000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 13800,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 13800,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-08-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-08-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 200000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 4800000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 200000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-08-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-08-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 200000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 69000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 69000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-08-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-08-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 16260.779999999999,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 16260.78,
+      "difference": -1.8189894035458565e-12,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-09-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-09-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 8081040,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-09-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-09-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 81303.9,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 81303.9,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-09-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-09-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 99
+      },
+      "metric": "model_daily",
+      "actual": 16260.779999999999,
+      "outcome": "CONFLICT",
+      "evidence": "community",
+      "observationIds": [
+        "community-tax-wiki-336710-h99",
+        "community-tax-forum-336710-h99"
+      ],
+      "reason": "references disagree: community-tax-wiki-336710-h99=16260.78 (community) vs community-tax-forum-336710-h99=8153 (community)"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 99
+      },
+      "metric": "engine_daily",
+      "actual": 8081040,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 99
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 336710,
+        "happiness": 99
+      },
+      "metric": "population_base",
+      "actual": 81303.9,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 500000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 19200,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 19200,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-10-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-10-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 500000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 12000000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 500000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-10-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-10-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 500000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 96000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 96000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-10-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-10-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 750000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 20400,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20400,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-11-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-11-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 750000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 18000000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 750000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-11-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-11-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 750000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 102000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 102000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-11-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-11-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 1000000,
+        "happiness": 90
+      },
+      "metric": "model_daily",
+      "actual": 21600,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 21600,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-12-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-12-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 1000000,
+        "happiness": 90
+      },
+      "metric": "engine_daily",
+      "actual": 24000000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 1000000,
+        "happiness": 90
+      },
+      "metric": "rate_percent",
+      "actual": 20,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 20,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-12-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-12-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 1000000,
+        "happiness": 90
+      },
+      "metric": "population_base",
+      "actual": 108000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 108000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-12-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-12-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 80
+      },
+      "metric": "model_daily",
+      "actual": 8400,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 8400,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-13-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-13-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 80
+      },
+      "metric": "engine_daily",
+      "actual": 2400000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 80
+      },
+      "metric": "rate_percent",
+      "actual": 14.000000000000002,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 14,
+      "difference": 1.7763568394002505e-15,
+      "observationIds": [
+        "community-tax-csv-13-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-13-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 80
+      },
+      "metric": "population_base",
+      "actual": 60000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 60000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-13-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-13-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 70
+      },
+      "metric": "model_daily",
+      "actual": 6000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-14-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-14-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 70
+      },
+      "metric": "engine_daily",
+      "actual": 2400000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 70
+      },
+      "metric": "rate_percent",
+      "actual": 10,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 10,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-14-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-14-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 70
+      },
+      "metric": "population_base",
+      "actual": 60000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 60000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-14-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-14-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 50
+      },
+      "metric": "model_daily",
+      "actual": 3600,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 3600,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-15-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-15-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 50
+      },
+      "metric": "engine_daily",
+      "actual": 2400000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 50
+      },
+      "metric": "rate_percent",
+      "actual": 6,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 6,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-15-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-15-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 50
+      },
+      "metric": "population_base",
+      "actual": 60000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 60000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-15-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-15-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 0
+      },
+      "metric": "model_daily",
+      "actual": 0,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 0,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-16-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-16-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 0
+      },
+      "metric": "engine_daily",
+      "actual": 2400000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 0
+      },
+      "metric": "rate_percent",
+      "actual": 0,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 0,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-16-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-16-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 100000,
+        "happiness": 0
+      },
+      "metric": "population_base",
+      "actual": 60000,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 60000,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-16-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-16-population_base"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 0
+      },
+      "metric": "model_daily",
+      "actual": 0,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 0,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-00-model_daily"
+      ],
+      "reason": "matches community reference community-tax-csv-00-model_daily"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 0
+      },
+      "metric": "engine_daily",
+      "actual": 0,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 0
+      },
+      "metric": "rate_percent",
+      "actual": 0,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 0,
+      "difference": 0,
+      "observationIds": [
+        "community-tax-csv-00-rate_percent"
+      ],
+      "reason": "matches community reference community-tax-csv-00-rate_percent"
+    },
+    {
+      "feature": "taxes",
+      "scenario": "tax.daily",
+      "inputs": {
+        "population": 0,
+        "happiness": 0
+      },
+      "metric": "population_base",
+      "actual": 5995,
+      "outcome": "PASS",
+      "evidence": "community",
+      "expected": 5995,
+      "difference": 0,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "observationIds": [
+        "community-tax-csv-00-population_base"
+      ],
+      "reason": "matches community reference community-tax-csv-00-population_base"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_flower_garden"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_flower_garden"
+      },
+      "metric": "bonus_value",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_flower_garden"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 7,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_fountain_park"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_fountain_park"
+      },
+      "metric": "bonus_value",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_fountain_park"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 11,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_playground"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_playground"
+      },
+      "metric": "bonus_value",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_playground"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_city_square"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_city_square"
+      },
+      "metric": "bonus_value",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_city_square"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 10,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_botanic_garden"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_botanic_garden"
+      },
+      "metric": "bonus_value",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_botanic_garden"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_zen_park"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_zen_park"
+      },
+      "metric": "bonus_value",
+      "actual": 7,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_zen_park"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 13,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_library"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_library"
+      },
+      "metric": "bonus_value",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_library"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 13,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_university"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_university"
+      },
+      "metric": "bonus_value",
+      "actual": 0.05,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_university"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 17,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_primary_academy"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_primary_academy"
+      },
+      "metric": "bonus_value",
+      "actual": 3,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_primary_academy"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 11,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_art_school"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_art_school"
+      },
+      "metric": "bonus_value",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_art_school"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 13,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_science_museum"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_science_museum"
+      },
+      "metric": "bonus_value",
+      "actual": 0.04,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_science_museum"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_research_lab"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_research_lab"
+      },
+      "metric": "bonus_value",
+      "actual": 0.06,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_research_lab"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 17,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_cinema"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_cinema"
+      },
+      "metric": "bonus_value",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_cinema"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_stadium"
+      },
+      "metric": "bonus_type",
+      "actual": "populationCapacity",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_stadium"
+      },
+      "metric": "bonus_value",
+      "actual": 200,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_stadium"
+      },
+      "metric": "max_reach_tiles",
+      "actual": -1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_arcade"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_arcade"
+      },
+      "metric": "bonus_value",
+      "actual": 3,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_arcade"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 11,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_theater"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_theater"
+      },
+      "metric": "bonus_value",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_theater"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_amusement_park"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_amusement_park"
+      },
+      "metric": "bonus_value",
+      "actual": 0.06,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_amusement_park"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 17,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_concert_hall"
+      },
+      "metric": "bonus_type",
+      "actual": "populationCapacity",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_concert_hall"
+      },
+      "metric": "bonus_value",
+      "actual": 250,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_concert_hall"
+      },
+      "metric": "max_reach_tiles",
+      "actual": -1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_casino"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_casino"
+      },
+      "metric": "bonus_value",
+      "actual": 0.1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_casino"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 21,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lottery_kiosk"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lottery_kiosk"
+      },
+      "metric": "bonus_value",
+      "actual": 0.02,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lottery_kiosk"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 11,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_card_club"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_card_club"
+      },
+      "metric": "bonus_value",
+      "actual": 0.04,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_card_club"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_racetrack"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_racetrack"
+      },
+      "metric": "bonus_value",
+      "actual": 0.06,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_racetrack"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 19,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_slot_hall"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_slot_hall"
+      },
+      "metric": "bonus_value",
+      "actual": 0.08,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_slot_hall"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 19,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_grand_casino"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_grand_casino"
+      },
+      "metric": "bonus_value",
+      "actual": 0.12,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_grand_casino"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 23,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_statue"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_statue"
+      },
+      "metric": "bonus_value",
+      "actual": 8,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_statue"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 19,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_monument"
+      },
+      "metric": "bonus_type",
+      "actual": "populationCapacity",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_monument"
+      },
+      "metric": "bonus_value",
+      "actual": 500,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_monument"
+      },
+      "metric": "max_reach_tiles",
+      "actual": -1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_clock_tower"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_clock_tower"
+      },
+      "metric": "bonus_value",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_clock_tower"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_obelisk"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_obelisk"
+      },
+      "metric": "bonus_value",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_obelisk"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 17,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_grand_arch"
+      },
+      "metric": "bonus_type",
+      "actual": "populationCapacity",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_grand_arch"
+      },
+      "metric": "bonus_value",
+      "actual": 350,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_grand_arch"
+      },
+      "metric": "max_reach_tiles",
+      "actual": -1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_sky_tower"
+      },
+      "metric": "bonus_type",
+      "actual": "populationCapacity",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_sky_tower"
+      },
+      "metric": "bonus_value",
+      "actual": 600,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_sky_tower"
+      },
+      "metric": "max_reach_tiles",
+      "actual": -1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_bus_depot"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_bus_depot"
+      },
+      "metric": "bonus_value",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_bus_depot"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_subway"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_subway"
+      },
+      "metric": "bonus_value",
+      "actual": 3,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_subway"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 19,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_taxi_stand"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_taxi_stand"
+      },
+      "metric": "bonus_value",
+      "actual": 1,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_taxi_stand"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 11,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_tram_stop"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_tram_stop"
+      },
+      "metric": "bonus_value",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_tram_stop"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_rail_station"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_rail_station"
+      },
+      "metric": "bonus_value",
+      "actual": 3,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_rail_station"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 21,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_air_terminal"
+      },
+      "metric": "bonus_type",
+      "actual": "taxMultiplier",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_air_terminal"
+      },
+      "metric": "bonus_value",
+      "actual": 0.08,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_air_terminal"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 23,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_dawn_shrine"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_dawn_shrine"
+      },
+      "metric": "bonus_value",
+      "actual": 2,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_dawn_shrine"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 9,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_dawn_temple"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_dawn_temple"
+      },
+      "metric": "bonus_value",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_dawn_temple"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lotus_shrine"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lotus_shrine"
+      },
+      "metric": "bonus_value",
+      "actual": 3,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lotus_shrine"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 9,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lotus_temple"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lotus_temple"
+      },
+      "metric": "bonus_value",
+      "actual": 6,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_lotus_temple"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_star_shrine"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_star_shrine"
+      },
+      "metric": "bonus_value",
+      "actual": 4,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_star_shrine"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 9,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_star_temple"
+      },
+      "metric": "bonus_type",
+      "actual": "happiness",
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_star_temple"
+      },
+      "metric": "bonus_value",
+      "actual": 7,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.building-bonus",
+      "inputs": {
+        "building": "spec_star_temple"
+      },
+      "metric": "max_reach_tiles",
+      "actual": 14,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.stacking-cap",
+      "inputs": {
+        "building": "spec_fountain_park",
+        "count": 1
+      },
+      "metric": "happiness_bonus",
+      "actual": 5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.stacking-cap",
+      "inputs": {
+        "building": "spec_fountain_park",
+        "count": 3
+      },
+      "metric": "happiness_bonus",
+      "actual": 15,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.stacking-cap",
+      "inputs": {
+        "building": "spec_fountain_park",
+        "count": 6
+      },
+      "metric": "happiness_bonus",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.stacking-cap",
+      "inputs": {
+        "building": "spec_fountain_park",
+        "count": 12
+      },
+      "metric": "happiness_bonus",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.caps",
+      "inputs": {},
+      "metric": "happiness_cap",
+      "actual": 20,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.caps",
+      "inputs": {},
+      "metric": "tax_multiplier_cap",
+      "actual": 0.5,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "specialisations",
+      "scenario": "spec.caps",
+      "inputs": {},
+      "metric": "population_capacity_cap",
+      "actual": 5000,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    }
+  ]
+}
