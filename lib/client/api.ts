@@ -6,6 +6,7 @@ import type { CityActionSchema } from "../server/cityActions"
 import type { DesignChallengeBody } from "../server/designChallenges"
 import type { ActivityEntry, CommunityMe, CommunityRole } from "../shared/community"
 import type { ActivityLeaderRow, ActivityProfile, LeaderboardBoard } from "../shared/reputation"
+import type { TreasuryView } from "../shared/treasury"
 import { ERROR_CODES } from "../shared/errorCodes"
 import type { z } from "zod"
 import { CONNECTION_LOST_ACTION_MESSAGE, getConnectionMonitor, type ConnectionMonitor } from "./connection"
@@ -763,6 +764,8 @@ export interface ApiClient {
   communityActivity(playerId?: string): Promise<{ ok: true; profile: ActivityProfile } | ApiFailure>
   /** GET /api/community/leaderboard: players ranked by verified activity score. */
   communityLeaderboard(board: LeaderboardBoard, limit?: number): Promise<{ ok: true; board: LeaderboardBoard; rows: ActivityLeaderRow[] } | ApiFailure>
+  /** GET /api/community/treasury: community treasury, today's spending budget and per-rank allowances. */
+  communityTreasury(): Promise<{ ok: true; treasury: TreasuryView } | ApiFailure>
   /** GET /api/community/feed: recent activity and the contribution leaderboard. */
   communityFeed(limit?: number): Promise<{ ok: true; activity: ActivityEntry[]; leaderboard: { playerId: string; username: string; spent: number }[] } | ApiFailure>
   /** Sends one Action. `idempotencyKey` may be supplied to reuse a key across user-driven retries. */
@@ -1422,6 +1425,12 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       return r.json?.ok === true && Array.isArray(r.json.rows)
         ? { ok: true as const, board, rows: r.json.rows as ActivityLeaderRow[] }
         : failure(r)
+    },
+
+    async communityTreasury() {
+      const r = await simple("GET", "/api/community/treasury")
+      if (isFailure(r)) return r
+      return r.json?.ok === true && r.json.treasury ? { ok: true as const, treasury: r.json.treasury as TreasuryView } : failure(r)
     },
 
     async communityFeed(limit = 50) {

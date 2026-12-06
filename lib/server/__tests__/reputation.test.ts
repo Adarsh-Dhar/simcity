@@ -3,6 +3,7 @@ import { placeBuilding } from "../../game/engine"
 import type { CityState } from "../../game/types"
 import { COMMUNITY_CITY_ID } from "../../shared/community"
 import { REPUTATION_CONFIG, WORK_ORDERS_BY_RANK } from "../../shared/reputation"
+import { TREASURY_CONFIG } from "../../shared/treasury"
 import { CityActionSchema, engineCallFor, type CityActionRequest } from "../cityActions"
 import { loadCity } from "../cities"
 import { ensureCommunityCity, ensurePlayer, getActivity, runCommunityAction, setModeratorChecker, type CommunityResult } from "../community"
@@ -33,6 +34,8 @@ import {
 } from "../reputation"
 
 const DAY = 24 * 60 * 60 * 1000
+/** The whole treasury per day, so the daily allowance never gets in the way of rank tests. */
+const ROOMY = { ...TREASURY_CONFIG, spendRatePct: 100, periodDays: 1 }
 const T0 = 1_700_000_000_000
 
 let redis: ReturnType<typeof createMemoryRedis>
@@ -63,6 +66,7 @@ async function actAt(now: number, playerId: string, kind: CityActionRequest["kin
     apply: engineCallFor(req),
     clock: () => now,
     redis,
+    treasuryConfig: ROOMY, // ranking tests aren't about the allowance
   })
 }
 

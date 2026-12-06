@@ -23,6 +23,8 @@ import { writeLedger, type ZWriter } from "./ledger"
 import { findLimitViolation } from "./pipeline"
 import { deriveTasks, getRank, recordTasksInTxn } from "./reputation"
 import { WORK_ORDERS_BY_RANK, type CommunityRank } from "../shared/reputation"
+import { EMPTY_ALLOWANCE, TREASURY_CONFIG, remainingOf, toAllowanceView, type AllowanceView, type PlayerAllowance, type TreasuryConfig } from "../shared/treasury"
+import { currentAllowance, spendInTxn } from "./treasury"
 
 /**
  * Community City: ONE persistent city per subreddit installation, edited by many players.
@@ -64,6 +66,8 @@ export interface PlayerDoc {
   workOrders: { date: string; used: number }
   stats: CommunityStats
   joinedAt: number
+  /** Daily treasury allowance (see lib/server/treasury.ts). Absent until the first action or visit of a day. */
+  allowance?: PlayerAllowance
 }
 
 export const dayKey = (now: number) => new Date(now).toISOString().slice(0, 10)
@@ -101,6 +105,7 @@ export async function ensurePlayer(
     await txn.multi()
     await txn.set(key, JSON.stringify(doc))
     await txn.zAdd(COMMUNITY_KEYS.players, { member: id, score: now }) // lets the ranking job iterate all players
+    await txn.zAdd(COMMUNITY_KEYS.seen, { member: id, score: now })
     const res = await txn.exec()
     if (res !== null && res !== undefined) return doc
   }
@@ -136,10 +141,17 @@ export async function setPlayerRole(id: string, role: CommunityRole, r: RedisLik
 
 /** `toMe` with the player's stored rank (one extra GET). Use this in routes. */
 export async function loadMe(p: PlayerDoc, isModerator: boolean, now: number, r: RedisLike = getRedis()): Promise<CommunityMe> {
-  return toMe(p, isModerator, now, await getRank(p.id, r))
+  const { allowance } = await currentAllowance(p.id, p.allowance, now, r, { claim: false })
+  return toMe(p, isModerator, now, await getRank(p.id, r), toAllowanceView(allowance))
 }
 
-export function toMe(p: PlayerDoc, isModerator: boolean, now: number, rank: CommunityRank = "newcomer"): CommunityMe {
+export function toMe(
+  p: PlayerDoc,
+  isModerator: boolean,
+  now: number,
+  rank: CommunityRank = "newcomer",
+  allowance: AllowanceView = EMPTY_ALLOWANCE,
+): CommunityMe {
   const used = p.workOrders.date === dayKey(now) ? p.workOrders.used : 0
   const perDay = WORK_ORDERS_BY_RANK[rank]
   return {
@@ -148,6 +160,7 @@ export function toMe(p: PlayerDoc, isModerator: boolean, now: number, rank: Comm
     role: p.role,
     rank,
     wallet: p.wallet,
+    allowance,
     workOrdersLeft: Math.max(0, perDay - used),
     workOrdersPerDay: perDay,
     isModerator,
@@ -202,8 +215,8 @@ export async function ensureCommunityCity(now: number = Date.now(), r: RedisLike
 // ---------------------------------------------------------------------------
 
 interface Policy {
-  /** Who pays Simoleons for the action. "none" means the action must not cost anything. */
-  payer: "player" | "treasury" | "none"
+  /** Who pays Simoleons. "allowance": the treasury pays, capped by the player's daily allowance. "player": their wallet. "none": must be free. */
+  payer: "player" | "allowance" | "treasury" | "none"
   /** Consumes one of the player's daily work orders. */
   workOrder: boolean
   /** Only moderators may do this (until proposals/votes exist for it). */
@@ -215,11 +228,11 @@ interface Policy {
  * omega, disasters...) out of the shared city. Edit this table to open or close gameplay.
  */
 export const COMMUNITY_POLICY: Partial<Record<CityActionKind, Policy>> = {
-  placeBuilding: { payer: "player", workOrder: true },
-  placeRoadPath: { payer: "player", workOrder: true },
-  upgradeRoad: { payer: "player", workOrder: true },
-  upgradeBuilding: { payer: "player", workOrder: true },
-  requestResidentialUpgrade: { payer: "player", workOrder: true },
+  placeBuilding: { payer: "allowance", workOrder: true },
+  placeRoadPath: { payer: "allowance", workOrder: true },
+  upgradeRoad: { payer: "allowance", workOrder: true },
+  upgradeBuilding: { payer: "allowance", workOrder: true },
+  requestResidentialUpgrade: { payer: "allowance", workOrder: true },
   moveBuilding: { payer: "none", workOrder: false },
   demolishBuilding: { payer: "none", workOrder: false },
   bulldozeBuilding: { payer: "none", workOrder: false },
@@ -361,6 +374,8 @@ export interface CommunityActionInput {
   apply: EngineCall
   clock?: () => number
   redis?: RedisLike
+  /** Test seam: override the treasury/allowance tuning. */
+  treasuryConfig?: TreasuryConfig
 }
 
 const MAX_ATTEMPTS = 8
@@ -404,6 +419,14 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
       return reject(COMMUNITY_ERRORS.noWorkOrders, "You're out of work orders for today. They reset at 00:00 UTC.")
     }
 
+    // Today's frozen allocation and this player's allowance. Only acting players may claim a late-joiner slot.
+    const { alloc, allowance } = await currentAllowance(input.playerId, player.allowance, now, r, {
+      claim: policy.payer === "allowance",
+      treasury: settled.simoleons,
+      cfg: input.treasuryConfig ?? TREASURY_CONFIG,
+    })
+    let allowanceSpent = 0
+
     const result = input.apply(settled, now, scopedKey, new Set<string>())
     if (!result.ok) return reject(result.error.code, result.error.message)
     let next = result.state
@@ -431,10 +454,32 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
         wallet += delta // refund goes back to the player, not the treasury
         next = { ...next, simoleons: settled.simoleons }
       }
+    } else if (policy.payer === "allowance") {
+      // The treasury pays (the engine already debited it); the player's daily allowance caps it. A refund stays in the treasury.
+      if (delta < 0) {
+        spent = -delta
+        const left = remainingOf(allowance)
+        if (spent > left) {
+          return reject(COMMUNITY_ERRORS.allowanceExceeded, `Your daily allowance has $${Math.floor(left)} left; this costs $${spent}.`)
+        }
+        if (next.simoleons < alloc.floor) {
+          return reject(COMMUNITY_ERRORS.treasuryFloor, "The community treasury is at its protected reserve.")
+        }
+        allowanceSpent = spent
+      }
     } else if (policy.payer === "none" && delta < 0) {
       return reject(COMMUNITY_ERRORS.unsupportedCost, "That action unexpectedly costs money.")
     } else if (policy.payer === "treasury" && delta < 0 && !mod) {
       return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can spend the treasury for now.")
+    }
+
+    if (policy.payer === "player") {
+      // The wallet paid, not the treasury: the engine still logged the spend against
+      // city.simoleons before billing restored it, so those ledger entries are phantom.
+      // Entries already in `settled` (real treasury movements) and non-Simoleon grants
+      // that actually landed in the city are kept.
+      const settledIds = new Set(settled.ledger.map((e) => e.id))
+      next = { ...next, ledger: next.ledger.filter((e) => settledIds.has(e.id) || e.resource !== "simoleons") }
     }
 
     next = stampAuthorship(settled, next, input.playerId, player.username, now)
@@ -454,6 +499,7 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
       rev: player.rev + 1,
       workOrders: { date: today, used: used + (policy.workOrder ? 1 : 0) },
       stats: { built: player.stats.built + builtNonRoad, spent: player.stats.spent + spent },
+      allowance: { ...allowance, spent: allowance.spent + allowanceSpent },
     }
     const entry: ActivityEntry = {
       id: `${now}-${input.playerId}-${input.idempotencyKey}`,
@@ -478,6 +524,8 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
         const writer: ZWriter = txn
         await writeLedger(writer, input.playerId, stored.id, stored.state, next, input.kind, now)
         await txn.set(pKey, JSON.stringify(nextPlayer))
+        await txn.zAdd(COMMUNITY_KEYS.seen, { member: input.playerId, score: now })
+        if (allowanceSpent > 0) await spendInTxn(txn, alloc.day, allowanceSpent)
         await recordTasksInTxn(tasks, txn)
         if (input.kind !== "collectTaxes") {
           await txn.zAdd(ACTIVITY_KEY, { member: JSON.stringify(entry), score: now })
@@ -489,7 +537,7 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
           cityVersion: stored.version + 1,
           serverTime: now,
           events: result.events ?? [],
-          me: toMe(nextPlayer, mod, now, rank),
+          me: toMe(nextPlayer, mod, now, rank, toAllowanceView(nextPlayer.allowance!)),
         }
         await recordAppliedInTxn(input.playerId, input.idempotencyKey, input.requestHash, { ok: true, ...body }, txn)
       },

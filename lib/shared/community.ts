@@ -4,6 +4,7 @@
  */
 
 import type { CommunityRank } from "./reputation"
+import type { AllowanceView } from "./treasury"
 
 export const COMMUNITY_CITY_ID = "community"
 
@@ -13,6 +14,8 @@ export const COMMUNITY_KEYS = {
   activity: "z:activity",
   contrib: "z:contrib",
   players: "z:players",
+  /** Last time each player did something (score = epoch ms). Drives allowance eligibility. */
+  seen: "z:seen",
 } as const
 
 export const COMMUNITY_ROLES = ["builder", "planner", "entrepreneur", "engineer"] as const
@@ -45,6 +48,8 @@ export interface CommunityMe {
   /** Activity rank (Newcomer to Steward). Scales daily work orders. */
   rank: CommunityRank
   wallet: number
+  /** Today's spending allowance from the community treasury. */
+  allowance: AllowanceView
   workOrdersLeft: number
   workOrdersPerDay: number
   isModerator: boolean
@@ -70,6 +75,8 @@ export const COMMUNITY_ERRORS = {
   modOnly: "mod_only",
   noWorkOrders: "no_work_orders",
   insufficientWallet: "insufficient_wallet",
+  allowanceExceeded: "allowance_exceeded",
+  treasuryFloor: "treasury_floor",
   unsupportedCost: "unsupported_cost",
   busy: "community_busy",
 } as const

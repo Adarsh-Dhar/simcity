@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { api } from "@/lib/client/api"
 import { COMMUNITY_ROLES, type ActivityEntry, type CommunityMe, type CommunityRole } from "@/lib/shared/community"
 import { RANK_LABEL, type ActivityLeaderRow, type ActivityProfile, type LeaderboardBoard } from "@/lib/shared/reputation"
+import type { TreasuryView } from "@/lib/shared/treasury"
 
 const fmt = (n: number) => Math.floor(n).toLocaleString()
 const ROLE_LABEL: Record<CommunityRole, string> = {
@@ -25,6 +26,7 @@ export default function CommunityPanel() {
   const [me, setMe] = useState<CommunityMe | null>(null)
   const [activity, setActivity] = useState<ActivityEntry[]>([])
   const [profile, setProfile] = useState<ActivityProfile | null>(null)
+  const [treasury, setTreasury] = useState<TreasuryView | null>(null)
   const [board, setBoard] = useState<LeaderboardBoard>("30d")
   const [rows, setRows] = useState<ActivityLeaderRow[]>([])
   const [loading, setLoading] = useState(true)
@@ -34,17 +36,19 @@ export default function CommunityPanel() {
 
   const load = useCallback(async (silent = false) => {
     if (!silent) setLoading(true)
-    const [m, f, a, b] = await Promise.all([
+    const [m, f, a, b, t] = await Promise.all([
       api.communityMe(),
       api.communityFeed(50),
       api.communityActivity(),
       api.communityLeaderboard(boardRef.current, 20),
+      api.communityTreasury(),
     ])
     if (m.ok) setMe(m.me)
     if (f.ok) setActivity(f.activity)
     if (a.ok) setProfile(a.profile)
     if (b.ok) setRows(b.rows)
-    if (!m.ok || !f.ok || !a.ok || !b.ok) setMessage("Could not load community data.")
+    if (t.ok) setTreasury(t.treasury)
+    if (!m.ok || !f.ok || !a.ok || !b.ok || !t.ok) setMessage("Could not load community data.")
     else setMessage(null)
     setLoading(false)
   }, [])
@@ -88,6 +92,8 @@ export default function CommunityPanel() {
         {loading && !me ? <p className="mn-muted">Loading…</p> : null}
         {me ? (
           <div className="mn-stat-list">
+            <div><span>Daily allowance left</span><b data-testid="community-allowance">${fmt(me.allowance.remaining)} / ${fmt(me.allowance.limit + me.allowance.carry)}</b></div>
+            {me.allowance.carry > 0 ? <div><span>Rolled over from yesterday</span><b>${fmt(me.allowance.carry)}</b></div> : null}
             <div><span>Wallet</span><b>${fmt(me.wallet)}</b></div>
             <div><span>Work orders</span><b>{me.workOrdersLeft} / {me.workOrdersPerDay} left today</b></div>
             <div><span>Buildings placed</span><b>{fmt(me.stats.built)}</b></div>
@@ -97,11 +103,35 @@ export default function CommunityPanel() {
             {me.isModerator ? <div><span>Access</span><b>Moderator</b></div> : null}
           </div>
         ) : null}
-        <p className="mn-muted">Building spends from your wallet, not the city treasury. Work orders reset at 00:00 UTC.</p>
+        <p className="mn-muted">Building is paid from the community treasury, up to your daily allowance. Allowances and work orders reset at 00:00 UTC; up to two days of unused allowance roll over.</p>
         <button className="mn-btn small" onClick={() => void load()} disabled={loading}>
           Refresh
         </button>
         {message ? <p role="status" className="mn-muted">{message}</p> : null}
+      </section>
+
+      <section className="mn-card" aria-label="Community treasury" data-testid="community-treasury">
+        <h3 className="mn-card-title">Community treasury</h3>
+        {!treasury ? <p className="mn-muted">Loading…</p> : null}
+        {treasury ? (
+          <>
+            <div className="mn-stat-list">
+              <div><span>Treasury</span><b>${fmt(treasury.treasury)}</b></div>
+              <div><span>Spendable today ({treasury.spendRatePct}% over {treasury.periodDays} days)</span><b>${fmt(treasury.dailyBudget)}</b></div>
+              <div><span>Allocated to members</span><b>${fmt(treasury.allocated)}</b></div>
+              <div><span>Spent today</span><b>${fmt(treasury.spentToday)}</b></div>
+              <div><span>Protected reserve</span><b>${fmt(treasury.reserveFloor)}</b></div>
+            </div>
+            <h4 className="mn-card-title">Daily allowance by rank</h4>
+            {treasury.byRank.map((row) => (
+              <div className="mn-panel-row" key={row.rank}>
+                <span className="mn-panel-name">{RANK_LABEL[row.rank]} <small className="mn-muted">{row.count} members</small></span>
+                <b>${fmt(row.perMember)}</b>
+              </div>
+            ))}
+            <p className="mn-muted">Limits are fixed at 00:00 UTC from the treasury and the ranks of active members.</p>
+          </>
+        ) : null}
       </section>
 
       <section className="mn-card" aria-label="Community role" data-testid="community-role">

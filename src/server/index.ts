@@ -86,7 +86,8 @@ app.post("/internal/scheduler/daily", async (c) => {
   const { settleDueProjects } = await import("../../lib/server/projects")
   const { settleDueEvents } = await import("../../lib/server/regionEvents")
   const { refreshLeaderboards } = await import("../../lib/server/leaderboards")
-  const { recordDailySnapshot } = await import("../../lib/server/community")
+  const { recordDailySnapshot, ensureCommunityCity } = await import("../../lib/server/community")
+  const { ensureDayAllocation } = await import("../../lib/server/treasury")
 
   const now = Date.now()
 
@@ -95,6 +96,10 @@ app.post("/internal/scheduler/daily", async (c) => {
     settleDueEvents(now),
     refreshLeaderboards(0),
     recordDailySnapshot(now),
+    // Pre-warm today's treasury allocation (it is also created lazily on first use).
+    ensureCommunityCity(now)
+      .then(() => ensureDayAllocation(now))
+      .then((a) => ({ allocationDay: a.day, dailyBudget: a.budget })),
   ])
 
   return c.json({

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import { placeBuilding } from "../../game/engine"
 import type { CityState } from "../../game/types"
 import { COMMUNITY_CITY_ID, COMMUNITY_CONFIG } from "../../shared/community"
+import { TREASURY_CONFIG } from "../../shared/treasury"
 import { CityActionSchema, engineCallFor, type CityActionRequest } from "../cityActions"
 import { loadCity } from "../cities"
 import {
@@ -21,6 +22,8 @@ import { createMemoryRedis } from "../memoryRedis"
 
 const NOW = 1_700_000_000_000
 const clock = () => NOW
+/** Roomy budget (the whole treasury per day) so gameplay tests aren't limited by the allowance; allowance tests override it. */
+const ROOMY = { ...TREASURY_CONFIG, spendRatePct: 100, periodDays: 1 }
 
 let redis: ReturnType<typeof createMemoryRedis>
 let keyN = 0
@@ -38,7 +41,7 @@ afterEach(() => {
 })
 
 /** Runs one action as a player, building the request exactly like the HTTP route does. */
-async function act(playerId: string, kind: CityActionRequest["kind"], payload: unknown, key?: string): Promise<CommunityResult> {
+async function act(playerId: string, kind: CityActionRequest["kind"], payload: unknown, key?: string, treasuryConfig = ROOMY): Promise<CommunityResult> {
   const idempotencyKey = key ?? `test-key-${++keyN}-${playerId}`
   const req = CityActionSchema.parse({ kind, payload, cityVersion: 0, idempotencyKey })
   return runCommunityAction({
@@ -50,6 +53,7 @@ async function act(playerId: string, kind: CityActionRequest["kind"], payload: u
     apply: engineCallFor(req),
     clock,
     redis,
+    treasuryConfig,
   })
 }
 
@@ -102,18 +106,29 @@ describe("community city", () => {
     expect(state.simoleons).toBe(COMMUNITY_CONFIG.starterTreasury)
   })
 
-  it("bills the player's wallet, not the treasury, and stamps ownership", async () => {
+  it("bills the treasury (within the player's allowance), not the wallet, and stamps ownership", async () => {
     const before = (await city()).state
     const res = await act("t2_alice", "placeRoadPath", { tiles: [{ x: 20, y: 22 }, { x: 20, y: 24 }], roadType: "dirt" })
     expect(res.kind).toBe("applied")
     const after = (await city()).state
-    expect(after.simoleons).toBe(before.simoleons) // treasury untouched
+    expect(after.simoleons).toBe(before.simoleons - 10) // treasury paid 2 dirt road pieces at 5
     const alice = await getPlayer("t2_alice", redis)
-    expect(alice!.wallet).toBe(COMMUNITY_CONFIG.starterWallet - 10) // 2 dirt road pieces at 5
+    expect(alice!.wallet).toBe(COMMUNITY_CONFIG.starterWallet) // wallet untouched
+    expect(alice!.allowance!.spent).toBe(10)
     expect(alice!.stats.spent).toBe(10)
     const roads = after.buildings.filter((b) => b.type === "dirt_road")
     expect(roads.length).toBe(2)
     expect(roads.every((b) => b.ownerId === "t2_alice" && b.ownerName === "User_t2_alice" && b.builtAt === NOW)).toBe(true)
+  })
+
+  it("ledgers treasury-paid construction as treasury spending", async () => {
+    const before = (await city()).state
+    const res = await act("t2_payer", "placeRoadPath", { tiles: [{ x: 20, y: 22 }, { x: 20, y: 24 }], roadType: "dirt" })
+    expect(res.kind).toBe("applied")
+    const after = (await city()).state
+    expect(after.simoleons).toBe(before.simoleons - 10)
+    const appended = after.ledger.filter((e) => !before.ledger.some((o) => o.id === e.id))
+    expect(appended.filter((e) => e.resource === "simoleons").reduce((n, e) => n + e.delta, 0)).toBe(-10)
   })
 
   it("lets five accounts build at the same time without losing anyone's work", async () => {
@@ -131,7 +146,8 @@ describe("community city", () => {
     expect(new Set(cottages.map((b) => b.ownerId))).toEqual(new Set(players))
     for (const p of players) {
       const doc = await getPlayer(p, redis)
-      expect(doc!.wallet).toBe(COMMUNITY_CONFIG.starterWallet - 100)
+      expect(doc!.wallet).toBe(COMMUNITY_CONFIG.starterWallet)
+      expect(doc!.allowance!.spent).toBe(100)
       expect(doc!.rev).toBeGreaterThan(0)
     }
     expect((await getActivity(50, redis)).length).toBeGreaterThanOrEqual(6)
@@ -147,20 +163,20 @@ describe("community city", () => {
     const kinds = [r1.kind, r2.kind].sort()
     expect(kinds).toEqual(["applied", "rejected"])
     const loser = r1.kind === "rejected" ? "t2_a" : "t2_b"
-    expect((await getPlayer(loser, redis))!.wallet).toBe(COMMUNITY_CONFIG.starterWallet) // loser not charged
+    expect((await getPlayer(loser, redis))!.allowance?.spent ?? 0).toBe(0) // loser not charged
     expect((await city()).state.buildings.filter((b) => b.type === "cottage").length).toBe(1)
   })
 
-  it("refuses to overdraw a wallet, and charges nothing (not even a work order)", async () => {
+  it("refuses to exceed the daily allowance, and charges nothing (not even a work order)", async () => {
     await layRoad()
     const spot = (await pickSpots(1))[0]
-    await ensurePlayer("t2_broke", "User_t2_broke", NOW, redis)
-    const doc = (await getPlayer("t2_broke", redis))!
-    await redis.set(docKey("player", "t2_broke"), JSON.stringify({ ...doc, wallet: 50, rev: doc.rev + 1 }))
-    const res = await act("t2_broke", "placeBuilding", { type: "cottage", ...spot }) // costs 100
-    expect(rejectedCode(res)).toBe("insufficient_wallet")
+    // A tiny budget: a lone newcomer's limit is floor(pool / 10) = a few coins, far below a 100-coin cottage.
+    const tiny = { ...TREASURY_CONFIG, spendRatePct: 1, periodDays: 30 }
+    await redis.del(docKey("alloc", dayKey(NOW))) // drop the roomy allocation layRoad opened
+    const res = await act("t2_broke", "placeBuilding", { type: "cottage", ...spot }, undefined, tiny) // costs 100
+    expect(rejectedCode(res)).toBe("allowance_exceeded")
     const after = (await getPlayer("t2_broke", redis))!
-    expect(after.wallet).toBe(50)
+    expect(after.allowance?.spent ?? 0).toBe(0)
     expect(after.workOrders.used).toBe(0)
     expect((await city()).state.buildings.some((b) => b.type === "cottage")).toBe(false)
   })
@@ -173,7 +189,7 @@ describe("community city", () => {
     expect(rejectedCode(await act("t2_worker", "placeBuilding", { type: "cottage", ...chosen[3] }))).toBe("no_work_orders")
     const doc = await getPlayer("t2_worker", redis)
     expect(doc!.workOrders).toEqual({ date: dayKey(NOW), used: 3 })
-    expect(doc!.wallet).toBe(COMMUNITY_CONFIG.starterWallet - 300) // 4th was not charged
+    expect(doc!.allowance!.spent).toBe(300) // 4th was not charged
   })
 
   it("only owners (or moderators) may remove a building", async () => {
@@ -257,21 +273,20 @@ describe("community city", () => {
     expect(first.kind).toBe("applied")
     const again = await act("t2_a", "placeRoadPath", payload, "replay-key-0001")
     expect(again.kind).toBe("replayed")
-    expect((await getPlayer("t2_a", redis))!.wallet).toBe(COMMUNITY_CONFIG.starterWallet - 10)
+    expect((await getPlayer("t2_a", redis))!.allowance!.spent).toBe(10)
     const reused = await act("t2_a", "placeRoadPath", { tiles: [{ x: 20, y: 26 }], roadType: "dirt" }, "replay-key-0001")
     expect(reused.kind).toBe("key_reuse")
   })
 
-  it("keeps money conserved: treasury + wallets only change by what was billed", async () => {
+  it("keeps money conserved: the treasury drops by exactly what players' allowances record", async () => {
     const treasury0 = (await city()).state.simoleons
     await act("t2_a", "placeRoadPath", { tiles: [{ x: 20, y: 22 }, { x: 20, y: 24 }, { x: 20, y: 26 }], roadType: "dirt" })
     await act("t2_b", "placeRoadPath", { tiles: [{ x: 20, y: 28 }], roadType: "dirt" })
     const a = (await getPlayer("t2_a", redis))!
     const b = (await getPlayer("t2_b", redis))!
-    const minted = 2 * COMMUNITY_CONFIG.starterWallet
-    const walletsNow = a.wallet + b.wallet
-    const billed = a.stats.spent + b.stats.spent
-    expect(walletsNow + billed).toBe(minted) // nothing created or destroyed
-    expect((await city()).state.simoleons).toBe(treasury0)
+    expect(a.wallet + b.wallet).toBe(2 * COMMUNITY_CONFIG.starterWallet) // wallets untouched
+    const billed = a.allowance!.spent + b.allowance!.spent
+    expect(billed).toBe(a.stats.spent + b.stats.spent)
+    expect((await city()).state.simoleons).toBe(treasury0 - billed)
   })
 })
