@@ -4,10 +4,11 @@ import { isAbsolute, join, normalize, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import { SERVICE_NETWORKS } from "@/lib/game/config"
 import { RESIDENTIAL_DEFINITIONS } from "@/lib/game/residential.catalogue"
-import { ANNOUNCED_AREA_SERVICE_BUILDINGS } from "@/lib/game/areaServices.catalogue"
+import { ANNOUNCED_AREA_SERVICE_BUILDINGS, AREA_SERVICE_UPGRADE_EXTENSIONS } from "@/lib/game/areaServices.catalogue"
 import { EVIDENCE_RANK } from "./types"
 import { NETWORK_FEATURES } from "../scenarios/services.scenarios"
-import type { Evidence, Feature, Observation } from "./types"
+import { SCENARIO_BY_ID } from "./registry"
+import type { Evidence, Feature, Inputs, Observation, Scenario, Value } from "./types"
 
 export type CaptureKind = "service" | "stages" | "tax"
 /** JSON capture families (one per *_capture_template.json.example). */
@@ -29,6 +30,12 @@ export interface ImportOptions {
    * and "screenshots/x.png" work.
    */
   capturesDir?: string
+  /**
+   * Path of the capture file being imported. Files under
+   * `<capturesDir>/examples/` can never produce `ea_capture` evidence —
+   * they are worked examples, not real game captures.
+   */
+  filePath?: string
   /** Existence check override (tests). Defaults to fs.existsSync. */
   fileExists?: (absolutePath: string) => boolean
 }
@@ -92,6 +99,15 @@ const ANNOUNCED_SERVICE_FEATURE: Record<string, Feature> = {
 /** Area-service features that expose a coverage-rectangle scenario. */
 const COVERAGE_RECT_FEATURES = new Set<Feature>(["fire", "police", "healthcare"])
 
+/** Normalise a yes/no column to a boolean; null when the column is empty. */
+function boolLabel(raw: string | undefined): { value?: boolean; warning?: string } {
+  const v = raw?.trim().toLowerCase()
+  if (!v) return {}
+  if (["yes", "true", "1", "covered"].includes(v)) return { value: true }
+  if (["no", "false", "0", "not_covered", "not covered", "uncovered"].includes(v)) return { value: false }
+  return { warning: `boolean column "${raw}" not recognised (expected yes/no)` }
+}
+
 /** Normalise covered_or_not to a stable label; null when the column is empty. */
 function coveredLabel(raw: string | undefined): { label?: string; warning?: string } {
   const v = raw?.trim().toLowerCase()
@@ -113,6 +129,40 @@ function resolveScreenshot(raw: string, capturesDir: string, exists: (p: string)
   const found = inside.find(exists)
   if (!found) return { reason: `screenshot_file "${raw}" does not exist inside the capture directory` }
   return { path: normalize(found) }
+}
+
+// ---------------------------------------------------------------------------
+// Capture safety: worked examples and placeholder markers can never produce
+// `ea_capture` evidence. Rejection is always a loud warning, never silent.
+// ---------------------------------------------------------------------------
+
+/** Substring markers that mark a value as a placeholder (versions, labels, paths). */
+const PLACEHOLDER_STRICT_RE = /example|placeholder|replace_with|todo|fixme|sample|dummy|fake|lorem/i
+/** Word markers for free-text fields; "for example" in prose is allowed. */
+const PLACEHOLDER_NOTE_RE =
+  /replace_with|placeholder|\btodo\b|\bfixme\b|(?<!for )(?<!an )(?<!the )\bexamples?\b/i
+
+/** True when `p` is inside `<capturesDir>/examples/` (the worked-examples dir). */
+export function isExampleCapturePath(p: string, capturesDir: string): boolean {
+  const examplesDir = resolve(capturesDir, "examples")
+  const abs = resolve(p)
+  return abs === examplesDir || abs.startsWith(examplesDir + sep)
+}
+
+/** Example context for one capture file plus per-row marker fields. */
+function exampleContext(
+  opts: ImportOptions,
+  capturesDir: string,
+  fileLabel: string,
+  noteFields: [string, string | undefined][],
+  strictFields: [string, string | undefined][] = [],
+): { example: boolean; markers: string[] } {
+  const markers = noteFields.filter(([, v]) => !!v && PLACEHOLDER_NOTE_RE.test(v)).map(([k, v]) => `${k} "${v}"`)
+  const strict = [...strictFields, ["file", opts.filePath ?? fileLabel] as [string, string | undefined]].filter(
+    ([, v]) => !!v && PLACEHOLDER_STRICT_RE.test(v),
+  )
+  const example = (opts.filePath ? isExampleCapturePath(opts.filePath, capturesDir) : false) || strict.length > 0
+  return { example, markers: [...markers, ...strict.map(([k, v]) => `${k} "${v}"`)] }
 }
 
 /**
@@ -138,6 +188,27 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
     }
     const shot = resolveScreenshot(row.screenshot_file!, capturesDir, exists)
     if (!shot.path) return void out.warnings.push(`${where}: skipped - ${shot.reason}`)
+    // Every CSV observation is ea_capture evidence, so example files and
+    // placeholder markers reject the whole row.
+    const ctx = exampleContext(
+      opts,
+      capturesDir,
+      fileLabel,
+      [["notes", row.notes]],
+      [
+        ["game_version", row.game_version],
+        ["file", fileLabel],
+      ],
+    )
+    const shotExample = isExampleCapturePath(shot.path, capturesDir)
+    if (ctx.example || shotExample || ctx.markers.length) {
+      const why = [
+        ctx.example ? "file is under captures/examples/ or has an example name" : "",
+        shotExample ? "screenshot lives under captures/examples/" : "",
+        ...ctx.markers.map((m) => `placeholder marker in ${m}`),
+      ].filter(Boolean).join("; ")
+      return void out.warnings.push(`${where}: rejected - example/placeholder capture cannot be imported as ea_capture (${why})`)
+    }
     const source = {
       description: `In-game capture (${fileLabel})`,
       gameVersion: row.game_version,
@@ -146,7 +217,7 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
       capturedAt: row.captured_at_utc,
       screenshot: row.screenshot_file,
     }
-    const add = (scenario: string, inputs: Observation["inputs"], metric: string, expected: number | string, group: string, extra: Partial<Observation> = {}) => {
+    const add = (scenario: string, inputs: Observation["inputs"], metric: string, expected: Value, group: string, extra: Partial<Observation> = {}) => {
       const o: Observation = { id: idFor(scenario, inputs ?? {}, metric, row), scenario, inputs, metric, expected, evidence: "ea_capture", source, notes: row.notes || undefined, ...extra }
       out.observations.push(o)
       out.groups[o.id] = group
@@ -161,7 +232,7 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
       const net = NETWORK_FEATURES.find((n) => SERVICE_NETWORKS[n.network].buildings.some((b) => b.id === id))
       const announced = net ? undefined : ANNOUNCED_AREA_SERVICE_BUILDINGS.find((b) => b.id === id)
       const feature: Feature | undefined = net?.feature ?? (announced ? ANNOUNCED_SERVICE_FEATURE[announced.service] : undefined)
-      if (!feature) out.warnings.push(`${where}: unknown service_building_id "${id}" (app has no such building)`)
+      if (!feature && id !== "city_hall") out.warnings.push(`${where}: unknown service_building_id "${id}" (app has no such building)`)
 
       // Context columns with no dedicated scenario metric are preserved in
       // observation notes rather than dropped silently.
@@ -184,7 +255,16 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
       const covH = num(row.coverage_height_tiles)
       const happyPenalty = num(row.unserved_happiness_penalty)
       const taxMult = num(row.unserved_tax_multiplier)
+      const addlLevels = num(row.additional_levels)
+      const maxCap = num(row.max_capacity)
+      const inMenu = boolLabel(row.in_game_build_menu)
+      const chPower = boolLabel(row.city_hall_power_covered)
+      const chWater = boolLabel(row.city_hall_water_covered)
+      for (const b of [inMenu, chPower, chWater]) if (b.warning) out.warnings.push(`${where}: ${b.warning}`)
       const providerInputs: Observation["inputs"] = level !== undefined ? { building: id, level } : { building: id }
+      // city_hall is a pseudo building id: it has no provider scenario, but its
+      // coverage columns feed the service.*.city-hall provides_coverage scenarios.
+      const isCityHall = id === "city_hall"
 
       if (net) {
         const scenario = `service.${net.feature}.provider`
@@ -231,6 +311,55 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
         }
       }
 
+      // Announced Area Services (July 2026) building-level captures. These
+      // buildings are either playable SERVICE_NETWORKS members with an
+      // extension record or announced-only placeholders; each column only
+      // applies to its matching building class.
+      const annBuilding = ANNOUNCED_AREA_SERVICE_BUILDINGS.find((b) => b.id === id)
+      if (addlLevels !== undefined) {
+        const ext = AREA_SERVICE_UPGRADE_EXTENSIONS.find((e) => e.buildingId === id)
+        const f = ext ? NETWORK_FEATURES.find((n) => n.network === ext.service)?.feature : undefined
+        if (!ext || !f) {
+          out.warnings.push(`${where}: additional_levels only applies to the nine announced area-service upgrade buildings (got "${id}")`)
+        } else {
+          add(`service.${f}.2026-area-service-additional-levels`, { building: id }, "additional_levels", addlLevels, "services", { notes: [row.notes].filter(Boolean).join("; ") || undefined })
+        }
+      }
+      if (maxCap !== undefined) {
+        const f = annBuilding?.id.startsWith("compact_") ? ANNOUNCED_SERVICE_FEATURE[annBuilding.service] : undefined
+        if (!f) {
+          out.warnings.push(`${where}: max_capacity only applies to the three announced Compact buildings (got "${id}")`)
+        } else {
+          add(`service.${f}.2026-compact-max-capacity`, { building: id }, "max_capacity", maxCap, "services", { notes: [row.notes].filter(Boolean).join("; ") || undefined })
+        }
+      }
+      if (inMenu.value !== undefined) {
+        const f = annBuilding ? ANNOUNCED_SERVICE_FEATURE[annBuilding.service] : undefined
+        if (!f) {
+          out.warnings.push(`${where}: in_game_build_menu only applies to the six announced Compact/Central buildings (got "${id}")`)
+        } else {
+          add(`service.${f}.2026-area-service-runtime-catalogue`, { building: id }, "present_in_runtime_catalogue", inMenu.value, "services", { notes: [row.notes].filter(Boolean).join("; ") || undefined })
+        }
+      }
+
+      // City Hall coverage probes: provides_coverage is a boolean metric on
+      // service.electricity.city-hall / service.water.city-hall (inputs {}).
+      // covered_or_not on a city_hall row is taken to answer both probes;
+      // use the dedicated columns when power and water differ.
+      if (isCityHall) {
+        const hallNotes = [row.notes].filter(Boolean).join("; ") || undefined
+        if (chPower.value !== undefined) add("service.electricity.city-hall", {}, "provides_coverage", chPower.value, "services", { notes: hallNotes })
+        if (chWater.value !== undefined) add("service.water.city-hall", {}, "provides_coverage", chWater.value, "services", { notes: hallNotes })
+        if (covered.label !== undefined) {
+          const both = covered.label === "covered"
+          const note = `${hallNotes ? hallNotes + "; " : ""}covered_or_not applied to both power and water probes`
+          add("service.electricity.city-hall", {}, "provides_coverage", both, "services", { notes: note })
+          add("service.water.city-hall", {}, "provides_coverage", both, "services", { notes: note })
+        }
+      } else if (chPower.value !== undefined || chWater.value !== undefined) {
+        out.warnings.push(`${where}: city_hall_power_covered/city_hall_water_covered only apply to service_building_id "city_hall"`)
+      }
+
       // Residential service demand per definition and evolution stage
       // (service.residential-demand-by-tier). Independent of whether the
       // service_building_id resolved: the demand belongs to the residential.
@@ -255,7 +384,9 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
       const anyValue =
         cap !== undefined || homes !== undefined || radius !== undefined || maxDist !== undefined ||
         happyPenalty !== undefined || taxMult !== undefined || level !== undefined || upgradeCost !== undefined ||
-        covW !== undefined || covH !== undefined || units !== undefined
+        covW !== undefined || covH !== undefined || units !== undefined ||
+        addlLevels !== undefined || maxCap !== undefined || inMenu.value !== undefined ||
+        (isCityHall && (chPower.value !== undefined || chWater.value !== undefined || covered.label !== undefined))
       if (!anyValue) {
         out.warnings.push(`${where}: no numeric capacity / level+price / coverage / homes / radius / max distance / penalty / demand units`)
       }
@@ -293,6 +424,34 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
 
 const JSON_PLACEHOLDER = "REPLACE_WITH_ACTUAL_MEASUREMENT"
 const VALID_EVIDENCE = new Set<Evidence>(["ea_capture", "ea_official", "community", "none"])
+
+/** Top-level input type used for scenario case-shape matching. */
+function inputType(v: unknown): string {
+  if (v === null) return "null"
+  if (Array.isArray(v)) return "array"
+  return typeof v
+}
+
+/** Stable shape key: sorted `key:type` pairs, so {a:1,b:"x"} != {a:"1",b:"x"} and key order never matters. */
+function inputsShape(inputs: Inputs | undefined): string {
+  const src = inputs ?? {}
+  return JSON.stringify(Object.keys(src).sort().map((k) => [k, inputType(src[k])]))
+}
+
+/**
+ * An observation's inputs must match at least one of the scenario's declared
+ * case shapes exactly (same keys, same value types). This is what "required
+ * inputs and input types" means: a capture for {building, level} cannot land
+ * on a {building}-only scenario, and a string "2" cannot stand in for a
+ * numeric stage.
+ */
+function inputsError(sc: Scenario, inputs: Inputs | undefined): string | null {
+  if (sc.cases.length === 0) return null
+  const want = inputsShape(inputs)
+  if (sc.cases.some((c) => inputsShape(c.inputs) === want)) return null
+  const allowed = [...new Set(sc.cases.map((c) => inputsShape(c.inputs)))].slice(0, 4)
+  return `inputs ${want || "(none)"} match no case of ${sc.id} (expected one of: ${allowed.join(" | ")})`
+}
 
 /** Map a capture file name to its references/<group>.json target. */
 export function jsonCaptureGroup(fileName: string): JsonCaptureKind | null {
@@ -356,6 +515,7 @@ export function jsonCapturesToResult(fileName: string, text: string, opts: Impor
     return out
   }
   const group = referenceGroupFor(kind)
+  const exampleFile = opts.filePath ? isExampleCapturePath(resolve(opts.filePath), capturesDir) : false
 
   let parsed: unknown
   try {
@@ -405,16 +565,59 @@ export function jsonCapturesToResult(fileName: string, text: string, opts: Impor
       }
       const shot = resolveScreenshot(str(src.screenshot)!, capturesDir, exists)
       if (!shot.path) return void out.warnings.push(`${where}: skipped - ${shot.reason}`)
+      // Example files and placeholder markers can never mint ea_capture
+      // evidence. Other evidence grades (community/official/none) may still
+      // import - they are already non-authoritative.
+      const ctx = exampleContext(
+        opts,
+        capturesDir,
+        fileName,
+        [
+          ["source.description", str(src.description)],
+          ["notes", str(row.notes)],
+        ],
+        [
+          ["source.gameVersion", str(src.gameVersion)],
+          ["source.screenshot", str(src.screenshot)],
+        ],
+      )
+      const shotExample = isExampleCapturePath(shot.path, capturesDir)
+      if (exampleFile || shotExample || ctx.example || ctx.markers.length) {
+        const why = [
+          exampleFile || ctx.example ? "file is under captures/examples/ or has an example name" : "",
+          shotExample ? "screenshot lives under captures/examples/" : "",
+          ...ctx.markers.map((m) => `placeholder marker in ${m}`),
+        ].filter(Boolean).join("; ")
+        return void out.warnings.push(`${where}: rejected - example/placeholder capture cannot be imported as ea_capture (${why})`)
+      }
     } else if (EVIDENCE_RANK[evidence] < EVIDENCE_RANK.ea_capture && str(src.screenshot)) {
       // Non-capture evidence may still reference a screenshot; validate it exists.
       const shot = resolveScreenshot(str(src.screenshot)!, capturesDir, exists)
       if (!shot.path) return void out.warnings.push(`${where}: skipped - ${shot.reason}`)
     }
 
+    // Every imported observation must name a live scenario, one of its
+    // declared metrics, and inputs matching a declared case shape - otherwise
+    // the evaluator would silently drop or misplace it.
+    const sc = SCENARIO_BY_ID.get(scenario)
+    if (!sc) return void out.warnings.push(`${where}: skipped - unknown scenario "${scenario}"`)
+    if (!sc.metrics.includes(metric)) {
+      return void out.warnings.push(`${where}: skipped - scenario ${scenario} has no metric "${metric}" (has: ${sc.metrics.join(", ")})`)
+    }
+    const inputs =
+      row.inputs === undefined
+        ? undefined
+        : row.inputs && typeof row.inputs === "object" && !Array.isArray(row.inputs)
+          ? (row.inputs as Inputs)
+          : null
+    if (inputs === null) return void out.warnings.push(`${where}: skipped - inputs must be an object`)
+    const inputErr = inputsError(sc, inputs)
+    if (inputErr) return void out.warnings.push(`${where}: skipped - ${inputErr}`)
+
     const o: Observation = {
       id,
       scenario,
-      inputs: (row.inputs && typeof row.inputs === "object" ? row.inputs : undefined) as Observation["inputs"],
+      inputs: inputs as Observation["inputs"],
       metric,
       expected: expected as Observation["expected"],
       tolerance: row.tolerance as Observation["tolerance"],

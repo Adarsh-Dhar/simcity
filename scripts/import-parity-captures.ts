@@ -42,11 +42,11 @@ let warnings = 0
 for (const file of files) {
   const isJson = file.toLowerCase().endsWith(".json")
   const result = isJson
-    ? jsonCapturesToResult(basename(file), readFileSync(file, "utf8"), { capturesDir })
+    ? jsonCapturesToResult(basename(file), readFileSync(file, "utf8"), { capturesDir, filePath: file })
     : (() => {
         const kind = kindOf(file)
         if (!kind) return null
-        return rowsToObservations(kind, parseCsv(readFileSync(file, "utf8")), basename(file), { capturesDir })
+        return rowsToObservations(kind, parseCsv(readFileSync(file, "utf8")), basename(file), { capturesDir, filePath: file })
       })()
   if (!result) {
     console.warn(`skip ${file}: file name must start with service_coverage / residential_stage / city_hall_tax (csv) or a JSON capture family name`)

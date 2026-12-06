@@ -1,14 +1,16 @@
 {
   "group": "specializations",
-  "description": "EXAMPLE - replace every value with a real in-game capture before importing. One spec.building-bonus observation per metric (bonus_type, bonus_value, max_reach_tiles) for the same building inputs.",
+  "description": "Worked example only - evidence is \"none\" so these rows can never act as EA captures. Copy the shape, replace every value with a real in-game measurement, and move the finished file out of captures/examples/ before importing.",
   "observations": [
     {
       "id": "ea-capture-example-spec-bonus-type",
       "scenario": "spec.building-bonus",
-      "inputs": { "building": "spec_fountain_park" },
+      "inputs": {
+        "building": "spec_fountain_park"
+      },
       "metric": "bonus_type",
       "expected": "happiness",
-      "evidence": "ea_capture",
+      "evidence": "none",
       "source": {
         "description": "EXAMPLE - direct observation in SimCity BuildIt",
         "gameVersion": "1.0.0-example",
@@ -16,16 +18,18 @@
         "region": "Capital City",
         "capturedAt": "2026-12-01T12:25:00Z",
         "screenshot": "tests/buildit-parity/captures/examples/screenshots/spec-fountain.png"
-      }
+      },
+      "notes": "Worked example - not a real capture."
     },
     {
       "id": "ea-capture-example-spec-bonus-value",
       "scenario": "spec.building-bonus",
-      "inputs": { "building": "spec_fountain_park" },
+      "inputs": {
+        "building": "spec_fountain_park"
+      },
       "metric": "bonus_value",
       "expected": 10,
-      "tolerance": { "abs": 0.5 },
-      "evidence": "ea_capture",
+      "evidence": "none",
       "source": {
         "description": "EXAMPLE - direct observation in SimCity BuildIt",
         "gameVersion": "1.0.0-example",
@@ -33,15 +37,18 @@
         "region": "Capital City",
         "capturedAt": "2026-12-01T12:25:00Z",
         "screenshot": "tests/buildit-parity/captures/examples/screenshots/spec-fountain.png"
-      }
+      },
+      "notes": "Worked example - not a real capture."
     },
     {
       "id": "ea-capture-example-spec-max-reach",
       "scenario": "spec.building-bonus",
-      "inputs": { "building": "spec_fountain_park" },
+      "inputs": {
+        "building": "spec_fountain_park"
+      },
       "metric": "max_reach_tiles",
       "expected": 8,
-      "evidence": "ea_capture",
+      "evidence": "none",
       "source": {
         "description": "EXAMPLE - direct observation in SimCity BuildIt",
         "gameVersion": "1.0.0-example",
@@ -49,7 +56,8 @@
         "region": "Capital City",
         "capturedAt": "2026-12-01T12:25:00Z",
         "screenshot": "tests/buildit-parity/captures/examples/screenshots/spec-fountain.png"
-      }
+      },
+      "notes": "Worked example - not a real capture."
     }
   ]
 }

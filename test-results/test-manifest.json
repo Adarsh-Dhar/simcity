@@ -327,6 +327,8 @@
     "tests/buildit-parity/internal/coverage-boundaries.test.ts",
     "tests/buildit-parity/internal/happiness-occupancy.test.ts",
     "tests/buildit-parity/internal/import-captures.test.ts",
+    "tests/buildit-parity/internal/import-integration.test.ts",
+    "tests/buildit-parity/internal/import-json.test.ts",
     "tests/buildit-parity/internal/references.test.ts",
     "tests/buildit-parity/internal/registry.test.ts",
     "tests/buildit-parity/internal/services20.test.ts",
@@ -342,7 +344,7 @@
     "tests/buildit-parity/parity/transportation.parity.test.ts",
     "tests/buildit-parity/parity/utilities.parity.test.ts"
   ],
-  "total": 341,
-  "pureCount": 341,
+  "total": 343,
+  "pureCount": 343,
   "dbCount": 0
 }

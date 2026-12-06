@@ -230,4 +230,114 @@ describe("capture importer", () => {
     expect(allNotes).toContain("shape: circle")
     expect(allNotes).toContain("row note")
   })
+
+  // ---- Announced Area Services columns ------------------------------------
+
+  it("additional_levels lands on the area-service-additional-levels scenario", () => {
+    const rows = parseCsv(`${META},service_building_id,additional_levels\n${META_VALUES},fire_station,3`)
+    const r = expectLiveScenarios(rows)
+    expect(r.warnings).toEqual([])
+    expect(r.observations.map((o) => `${o.scenario}|${o.metric}|${o.expected}|${JSON.stringify(o.inputs)}`)).toEqual([
+      'service.fire.2026-area-service-additional-levels|additional_levels|3|{"building":"fire_station"}',
+    ])
+  })
+
+  it("additional_levels on a non-extension building warns instead of importing", () => {
+    const rows = parseCsv(`${META},service_building_id,additional_levels\n${META_VALUES},power_plant,2`)
+    const r = rowsToObservations("service", rows, "svc.csv", OPTS)
+    expect(r.observations).toEqual([])
+    expect(r.warnings.some((w) => w.includes("additional_levels"))).toBe(true)
+  })
+
+  it("max_capacity lands on 2026-compact-max-capacity for the Compact buildings only", () => {
+    const rows = parseCsv(`${META},service_building_id,max_capacity\n${META_VALUES},compact_fire_station,450`)
+    const r = expectLiveScenarios(rows)
+    expect(r.warnings).toEqual([])
+    expect(r.observations.map((o) => `${o.scenario}|${o.metric}|${o.expected}`)).toEqual([
+      "service.fire.2026-compact-max-capacity|max_capacity|450",
+    ])
+    const bad = parseCsv(`${META},service_building_id,max_capacity\n${META_VALUES},central_fire_station,300`)
+    const r2 = rowsToObservations("service", bad, "svc.csv", OPTS)
+    expect(r2.observations).toEqual([])
+    expect(r2.warnings.some((w) => w.includes("max_capacity"))).toBe(true)
+  })
+
+  it("in_game_build_menu lands on runtime-catalogue as a boolean observation", () => {
+    const rows = parseCsv(`${META},service_building_id,in_game_build_menu\n${META_VALUES},central_police_station,no`)
+    const r = expectLiveScenarios(rows)
+    expect(r.warnings).toEqual([])
+    expect(r.observations.map((o) => `${o.scenario}|${o.metric}|${o.expected}|${JSON.stringify(o.inputs)}`)).toEqual([
+      'service.police.2026-area-service-runtime-catalogue|present_in_runtime_catalogue|false|{"building":"central_police_station"}',
+    ])
+  })
+
+  it("city_hall coverage columns produce boolean provides_coverage observations", () => {
+    const rows = parseCsv(`${META},service_building_id,city_hall_power_covered,city_hall_water_covered\n${META_VALUES},city_hall,yes,no`)
+    const r = expectLiveScenarios(rows)
+    expect(r.warnings).toEqual([])
+    expect(r.observations.map((o) => `${o.scenario}|${o.metric}|${o.expected}`).sort()).toEqual([
+      "service.electricity.city-hall|provides_coverage|true",
+      "service.water.city-hall|provides_coverage|false",
+    ])
+    for (const o of r.observations) expect(o.inputs).toEqual({})
+  })
+
+  it("covered_or_not on a city_hall row answers both coverage probes as booleans", () => {
+    const rows = parseCsv(`${META},service_building_id,covered_or_not\n${META_VALUES},city_hall,yes`)
+    const r = expectLiveScenarios(rows)
+    expect(r.warnings).toEqual([])
+    expect(r.observations.map((o) => `${o.scenario}|${o.expected}`).sort()).toEqual([
+      "service.electricity.city-hall|true",
+      "service.water.city-hall|true",
+    ])
+  })
+
+  it("city_hall_*_covered columns on a non-city_hall row warn", () => {
+    const rows = parseCsv(`${META},service_building_id,city_hall_power_covered\n${META_VALUES},fire_station,yes`)
+    const r = rowsToObservations("service", rows, "svc.csv", OPTS)
+    expect(r.observations).toEqual([])
+    expect(r.warnings.some((w) => w.includes("city_hall"))).toBe(true)
+  })
+
+  // ---- Capture safety -----------------------------------------------------
+
+  it("rejects every CSV row when the file lives under captures/examples/", () => {
+    const rows = parseCsv(`${META},capital_population,capital_happiness_percent,city_hall_tax_amount_displayed\n${META_VALUES},12000,85,4321`)
+    const r = rowsToObservations("tax", rows, "city_hall_tax_example.csv", {
+      ...OPTS,
+      filePath: "tests/buildit-parity/captures/examples/city_hall_tax_example.csv",
+    })
+    expect(r.observations).toEqual([])
+    expect(r.warnings).toHaveLength(1)
+    expect(r.warnings[0]).toContain("ea_capture")
+  })
+
+  it("rejects rows whose game_version or notes carry example markers", () => {
+    const rows = parseCsv(
+      `${META},capital_population,capital_happiness_percent,city_hall_tax_amount_displayed,notes\n1.0.0-example,iOS,shots/a.png,2026-12-01T10:00:00Z,12000,85,4321\n1.2.3,iOS,shots/a.png,2026-12-01T10:00:00Z,12000,85,4321,"EXAMPLE ROW - placeholder"`,
+    )
+    const r = rowsToObservations("tax", rows, "tax.csv", OPTS)
+    expect(r.observations).toEqual([])
+    expect(r.warnings).toHaveLength(2)
+    expect(r.warnings[0]).toContain("game_version")
+    expect(r.warnings[1]).toContain("notes")
+  })
+
+  it("allows ordinary prose like 'for example' in notes", () => {
+    const rows = parseCsv(
+      `${META},capital_population,capital_happiness_percent,city_hall_tax_amount_displayed,notes\n1.2.3,iOS,shots/a.png,2026-12-01T10:00:00Z,12000,85,4321,"for example the amount rounded down"`,
+    )
+    const r = rowsToObservations("tax", rows, "tax.csv", OPTS)
+    expect(r.warnings).toEqual([])
+    expect(r.observations).toHaveLength(2)
+  })
+
+  it("rejects a row whose screenshot resolves inside captures/examples/", () => {
+    const rows = parseCsv(
+      `${META},capital_population,capital_happiness_percent,city_hall_tax_amount_displayed\n1.2.3,iOS,tests/buildit-parity/captures/examples/screenshots/tax.png,2026-12-01T10:00:00Z,12000,85,4321`,
+    )
+    const r = rowsToObservations("tax", rows, "tax.csv", OPTS)
+    expect(r.observations).toEqual([])
+    expect(r.warnings[0]).toContain("examples")
+  })
 })

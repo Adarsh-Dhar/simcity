@@ -1,6 +1,6 @@
 # EA verification manifest — missing observations
 
-Generated 2026-12-06T20:07:48.885Z by `pnpm ea:manifest` from the live parity evaluation (465 UNVERIFIED rows, 9 CONFLICT rows). This file is regenerated, not hand-edited: re-run the script after captures are imported.
+Generated 2026-12-06T21:09:17.281Z by `pnpm ea:manifest` from the live parity evaluation (465 UNVERIFIED rows, 9 CONFLICT rows). This file is regenerated, not hand-edited: re-run the script after captures are imported.
 
 Nothing in this repository is EA-verified yet: no `ea_capture` evidence exists. Every value below is `community_reference`, `ea_official` (announcement text only) or an explicit estimate. Do not treat any PASS in `parity-report.md` as EA parity until a capture row replaces the reference.
 

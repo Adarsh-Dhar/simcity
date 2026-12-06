@@ -1,6 +1,6 @@
 # SimCity BuildIt parity report
 
-Generated 2026-12-06T20:07:44.283Z - 1015 checks: **535 PASS**, **6 FAIL**, **9 CONFLICT**, **465 UNVERIFIED**.
+Generated 2026-12-06T21:09:11.791Z - 1015 checks: **535 PASS**, **6 FAIL**, **9 CONFLICT**, **465 UNVERIFIED**.
 
 PASS/FAIL compare the app with a recorded reference; UNVERIFIED means no reference exists yet; CONFLICT means the references disagree with each other. A PASS against a *community* reference is weaker than one against an *ea_capture* reference (see the evidence column).
 

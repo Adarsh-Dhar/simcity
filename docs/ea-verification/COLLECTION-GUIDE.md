@@ -39,6 +39,14 @@ inside `captures/`. JSON observations need `source.gameVersion`,
 `evidence: "ea_capture"`. Never write `ea_capture` by hand for something you
 did not screenshot.
 
+**Example files cannot become EA captures.** Anything under
+`captures/examples/`, any file or field containing "example"/placeholder
+markers (`REPLACE_WITH_*`, `TODO`, ...), and JSON rows whose description or
+notes read like a worked example are rejected with a warning when they claim
+`ea_capture`. Worked examples therefore use `evidence: "none"` — move a
+finished capture out of `captures/examples/` and strip the markers before
+importing it for real.
+
 ## Experiment order
 
 Do these in order — later experiments reuse the city you build early on.
@@ -91,6 +99,10 @@ their info panels too (they are announced-only in the app).
 - `service_level` + `displayed_capacity` → `service.<feature>.provider-upgrade-capacity` `capacity` (inputs `building`+`level`); `upgrade_cost` → `price_simoleons` on the same scenario. A level-1 capacity also feeds `service.<feature>.provider` `capacity`.
 - `coverage_width_tiles` / `coverage_height_tiles` → `service.<feature>.coverage-rectangle` (fire/police/healthcare only).
 - `target_residential_id` + `target_residential_stage` + `service_units_required` → `service.residential-demand-by-tier` `demand_units`; `covered_or_not` is kept as a note on that observation.
+- `additional_levels` → `service.<feature>.2026-area-service-additional-levels` `additional_levels` (the nine existing fire/police/health buildings only — count the levels above the pre-announcement maximum).
+- `max_capacity` → `service.<feature>.2026-compact-max-capacity` `max_capacity` (the three announced Compact buildings only — upgrade to max and record displayed capacity).
+- `in_game_build_menu` (yes/no) → `service.<feature>.2026-area-service-runtime-catalogue` `present_in_runtime_catalogue` (the six announced Compact/Central buildings only — does the building appear in the game's build menu).
+- City Hall rows use `service_building_id` = `city_hall`: `city_hall_power_covered` / `city_hall_water_covered` (yes/no) → `service.electricity.city-hall` / `service.water.city-hall` `provides_coverage` (boolean). `covered_or_not` on a `city_hall` row answers both probes at once — use the dedicated columns when power and water differ.
 - `footprint_width`/`footprint_height`/`unlock_level` have no parity scenario yet — they are preserved in observation notes, not dropped.
 
 ### 6. Education & transportation — `service_coverage_ea.csv`
