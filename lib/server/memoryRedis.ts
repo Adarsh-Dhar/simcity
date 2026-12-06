@@ -129,6 +129,15 @@ export function createMemoryRedis(): RedisLike {
       if (!z) return Promise.resolve([])
       let items = [...z.entries()].map(([member, score]) => ({ member, score }))
       items.sort((a, b) => a.score - b.score || a.member.localeCompare(b.member))
+      if (o?.by === "score") {
+        // Score range [start, stop] inclusive ("-inf"/"+inf" allowed), like Redis ZRANGE ... BYSCORE.
+        const bound = (v: number | string) => (v === "-inf" ? -Infinity : v === "+inf" || v === "inf" ? Infinity : Number(v))
+        const lo = bound(start)
+        const hi = bound(stop)
+        let ranged = items.filter((i) => i.score >= lo && i.score <= hi)
+        if (o.reverse) ranged = ranged.reverse()
+        return Promise.resolve(o.limit ? ranged.slice(o.limit.offset, o.limit.offset + o.limit.count) : ranged)
+      }
       if (o?.reverse) items = items.slice().reverse()
       const s = typeof start === "number" ? start : parseInt(start, 10)
       const e = typeof stop === "number" ? stop : parseInt(stop, 10)

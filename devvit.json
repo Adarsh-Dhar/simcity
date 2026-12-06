@@ -38,6 +38,10 @@
       "daily-rollover": {
         "cron": "0 0 * * *",
         "endpoint": "/internal/scheduler/daily"
+      },
+      "reputation-hourly": {
+        "cron": "0 * * * *",
+        "endpoint": "/internal/scheduler/reputation"
       }
     }
   },

@@ -2,7 +2,7 @@ import { reddit } from "@devvit/web/server"
 import { withDatabaseGuard } from "@/lib/server/availability"
 import "@/lib/server/auth"
 import { cityMeta } from "@/lib/server/cities"
-import { ensureCommunityCity, ensurePlayer, isModerator, toMe } from "@/lib/server/community"
+import { ensureCommunityCity, ensurePlayer, isModerator, loadMe } from "@/lib/server/community"
 import { errorResponse, okResponse, withAuth } from "@/lib/server/http"
 import { loadSettledCity } from "@/lib/server/pipeline"
 import { COMMUNITY_CITY_ID } from "@/lib/shared/community"
@@ -30,7 +30,7 @@ export const GET = withDatabaseGuard(
       const known = Number(since)
       if (meta && Number.isInteger(known) && meta.version === known) {
         return okResponse(
-          { unchanged: true, cityVersion: meta.version, serverTime: now, me: toMe(player, mod, now) },
+          { unchanged: true, cityVersion: meta.version, serverTime: now, me: await loadMe(player, mod, now) },
           { headers: { "Cache-Control": "no-store" } },
         )
       }
@@ -43,7 +43,7 @@ export const GET = withDatabaseGuard(
         : errorResponse(404, ERROR_CODES.notFound)
     }
     return okResponse(
-      { city: r.city, cityVersion: r.cityVersion, serverTime: r.serverTime, username: player.username, me: toMe(player, mod, now) },
+      { city: r.city, cityVersion: r.cityVersion, serverTime: r.serverTime, username: player.username, me: await loadMe(player, mod, now) },
       { headers: { "Cache-Control": "no-store" } },
     )
   }),

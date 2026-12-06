@@ -5,6 +5,7 @@ import type { CityState, GameEvent } from "../game/types"
 import type { CityActionSchema } from "../server/cityActions"
 import type { DesignChallengeBody } from "../server/designChallenges"
 import type { ActivityEntry, CommunityMe, CommunityRole } from "../shared/community"
+import type { ActivityLeaderRow, ActivityProfile, LeaderboardBoard } from "../shared/reputation"
 import { ERROR_CODES } from "../shared/errorCodes"
 import type { z } from "zod"
 import { CONNECTION_LOST_ACTION_MESSAGE, getConnectionMonitor, type ConnectionMonitor } from "./connection"
@@ -758,6 +759,10 @@ export interface ApiClient {
   communityMe(): Promise<{ ok: true; me: CommunityMe } | ApiFailure>
   /** POST /api/community/me: pick a role. */
   setCommunityRole(role: CommunityRole): Promise<{ ok: true; me: CommunityMe } | ApiFailure>
+  /** GET /api/community/activity: rank, points, progress toward the next rank and voting eligibility. */
+  communityActivity(playerId?: string): Promise<{ ok: true; profile: ActivityProfile } | ApiFailure>
+  /** GET /api/community/leaderboard: players ranked by verified activity score. */
+  communityLeaderboard(board: LeaderboardBoard, limit?: number): Promise<{ ok: true; board: LeaderboardBoard; rows: ActivityLeaderRow[] } | ApiFailure>
   /** GET /api/community/feed: recent activity and the contribution leaderboard. */
   communityFeed(limit?: number): Promise<{ ok: true; activity: ActivityEntry[]; leaderboard: { playerId: string; username: string; spent: number }[] } | ApiFailure>
   /** Sends one Action. `idempotencyKey` may be supplied to reuse a key across user-driven retries. */
@@ -1402,6 +1407,21 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       const r = await simple("POST", "/api/community/me", { role })
       if (isFailure(r)) return r
       return r.json?.ok === true && r.json.me ? { ok: true as const, me: r.json.me as CommunityMe } : failure(r)
+    },
+
+    async communityActivity(playerId) {
+      const q = playerId ? `?playerId=${encodeURIComponent(playerId)}` : ""
+      const r = await simple("GET", `/api/community/activity${q}`)
+      if (isFailure(r)) return r
+      return r.json?.ok === true && r.json.profile ? { ok: true as const, profile: r.json.profile as ActivityProfile } : failure(r)
+    },
+
+    async communityLeaderboard(board, limit = 20) {
+      const r = await simple("GET", `/api/community/leaderboard?board=${board}&limit=${limit}`)
+      if (isFailure(r)) return r
+      return r.json?.ok === true && Array.isArray(r.json.rows)
+        ? { ok: true as const, board, rows: r.json.rows as ActivityLeaderRow[] }
+        : failure(r)
     },
 
     async communityFeed(limit = 50) {

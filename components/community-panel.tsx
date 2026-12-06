@@ -1,8 +1,9 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { api } from "@/lib/client/api"
 import { COMMUNITY_ROLES, type ActivityEntry, type CommunityMe, type CommunityRole } from "@/lib/shared/community"
+import { RANK_LABEL, type ActivityLeaderRow, type ActivityProfile, type LeaderboardBoard } from "@/lib/shared/reputation"
 
 const fmt = (n: number) => Math.floor(n).toLocaleString()
 const ROLE_LABEL: Record<CommunityRole, string> = {
@@ -12,7 +13,8 @@ const ROLE_LABEL: Record<CommunityRole, string> = {
   engineer: "Engineer",
 }
 
-type LeaderboardEntry = { playerId: string; username: string; spent: number }
+const BOARD_LABEL: Record<LeaderboardBoard, string> = { "30d": "30 days", week: "This week", all: "All time", newcomers: "Newcomers" }
+const BOARDS: LeaderboardBoard[] = ["30d", "week", "all", "newcomers"]
 
 function timeLabel(at: number): string {
   return new Date(at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
@@ -22,20 +24,27 @@ function timeLabel(at: number): string {
 export default function CommunityPanel() {
   const [me, setMe] = useState<CommunityMe | null>(null)
   const [activity, setActivity] = useState<ActivityEntry[]>([])
-  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
+  const [profile, setProfile] = useState<ActivityProfile | null>(null)
+  const [board, setBoard] = useState<LeaderboardBoard>("30d")
+  const [rows, setRows] = useState<ActivityLeaderRow[]>([])
   const [loading, setLoading] = useState(true)
   const [busyRole, setBusyRole] = useState<CommunityRole | null>(null)
   const [message, setMessage] = useState<string | null>(null)
+  const boardRef = useRef<LeaderboardBoard>("30d")
 
   const load = useCallback(async (silent = false) => {
     if (!silent) setLoading(true)
-    const [m, f] = await Promise.all([api.communityMe(), api.communityFeed(50)])
+    const [m, f, a, b] = await Promise.all([
+      api.communityMe(),
+      api.communityFeed(50),
+      api.communityActivity(),
+      api.communityLeaderboard(boardRef.current, 20),
+    ])
     if (m.ok) setMe(m.me)
-    if (f.ok) {
-      setActivity(f.activity)
-      setLeaderboard(f.leaderboard)
-    }
-    if (!m.ok || !f.ok) setMessage("Could not load community data.")
+    if (f.ok) setActivity(f.activity)
+    if (a.ok) setProfile(a.profile)
+    if (b.ok) setRows(b.rows)
+    if (!m.ok || !f.ok || !a.ok || !b.ok) setMessage("Could not load community data.")
     else setMessage(null)
     setLoading(false)
   }, [])
@@ -51,6 +60,13 @@ export default function CommunityPanel() {
     }, 15000)
     return () => window.clearInterval(id)
   }, [load])
+
+  const chooseBoard = async (next: LeaderboardBoard) => {
+    boardRef.current = next
+    setBoard(next)
+    const r = await api.communityLeaderboard(next, 20)
+    if (r.ok && boardRef.current === next) setRows(r.rows)
+  }
 
   const chooseRole = async (role: CommunityRole) => {
     if (!me || me.role === role || busyRole) return
@@ -76,6 +92,7 @@ export default function CommunityPanel() {
             <div><span>Work orders</span><b>{me.workOrdersLeft} / {me.workOrdersPerDay} left today</b></div>
             <div><span>Buildings placed</span><b>{fmt(me.stats.built)}</b></div>
             <div><span>Total spent</span><b>${fmt(me.stats.spent)}</b></div>
+            <div><span>Rank</span><b data-testid="community-rank">{RANK_LABEL[me.rank]}</b></div>
             <div><span>Role</span><b>{ROLE_LABEL[me.role]}</b></div>
             {me.isModerator ? <div><span>Access</span><b>Moderator</b></div> : null}
           </div>
@@ -120,13 +137,52 @@ export default function CommunityPanel() {
         ))}
       </section>
 
+      <section className="mn-card" aria-label="Rank progress" data-testid="community-progress">
+        <h3 className="mn-card-title">Your activity</h3>
+        {!profile ? <p className="mn-muted">Loading…</p> : null}
+        {profile ? (
+          <>
+            <div className="mn-stat-list">
+              <div><span>Rank</span><b>{RANK_LABEL[profile.rank]}</b></div>
+              <div><span>Points (30 days)</span><b>{fmt(profile.points30)}</b></div>
+              <div><span>Verified / rejected</span><b>{profile.verified} / {profile.rejected}</b></div>
+              <div><span>Waiting for check</span><b>{profile.pending}</b></div>
+              <div><span>Can vote</span><b>{profile.votingEligible ? "Yes" : "Not yet"}</b></div>
+            </div>
+            {profile.frozen ? <p className="mn-muted">A moderator has frozen your rank.</p> : null}
+            {profile.nextRank ? (
+              <>
+                <h4 className="mn-card-title">Next: {RANK_LABEL[profile.nextRank]}</h4>
+                {profile.progress.map((item) => (
+                  <div className="mn-panel-row" key={item.label}>
+                    <span className="mn-panel-name">{item.met ? "✓" : "•"} {item.label}</span>
+                    <b>{item.have} / {item.need}</b>
+                  </div>
+                ))}
+                {profile.needsAppointment ? <p className="mn-muted">Stewards are appointed by moderators once these are met.</p> : null}
+              </>
+            ) : (
+              <p className="mn-muted">You have reached the highest rank.</p>
+            )}
+            <p className="mn-muted">A building counts after it is still standing and working 24 hours later. Roads don't count.</p>
+          </>
+        ) : null}
+      </section>
+
       <section className="mn-card" aria-label="Community leaderboard" data-testid="community-leaderboard">
         <h3 className="mn-card-title">Top contributors</h3>
-        {leaderboard.length === 0 ? <p className="mn-muted">No contributions yet.</p> : null}
-        {leaderboard.map((row, i) => (
+        <div className="mn-row" style={{ flexWrap: "wrap" }}>
+          {BOARDS.map((b) => (
+            <button key={b} className={`mn-btn small ${board === b ? "primary" : ""}`} aria-pressed={board === b} onClick={() => void chooseBoard(b)}>
+              {BOARD_LABEL[b]}
+            </button>
+          ))}
+        </div>
+        {rows.length === 0 ? <p className="mn-muted">No verified activity yet.</p> : null}
+        {rows.map((row, i) => (
           <div className="mn-panel-row" key={row.playerId}>
-            <span className="mn-panel-name">#{i + 1} {row.username}</span>
-            <b>${fmt(row.spent)}</b>
+            <span className="mn-panel-name">#{i + 1} {row.username} <small className="mn-muted">{RANK_LABEL[row.rank]}</small></span>
+            <b>{fmt(row.score)}</b>
           </div>
         ))}
       </section>

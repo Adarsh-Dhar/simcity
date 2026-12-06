@@ -893,6 +893,7 @@ Every non-test file under `components/`.
 | `components/events-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/export-hq-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/friends-panel.tsx` | Adarsh Ayushman Dhar |
+| `components/community-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/game-app.tsx` | Adarsh Ayushman Dhar |
 | `components/global-trade-hq-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/icon-set/icon.tsx` | Adarsh Ayushman Dhar |

@@ -3,7 +3,17 @@
  * Must stay free of server-only imports (this file is bundled into the webview).
  */
 
+import type { CommunityRank } from "./reputation"
+
 export const COMMUNITY_CITY_ID = "community"
+
+/** Redis keys and tables shared by community.ts and reputation.ts (kept here to avoid an import cycle). */
+export const COMMUNITY_KEYS = {
+  playerTable: "player",
+  activity: "z:activity",
+  contrib: "z:contrib",
+  players: "z:players",
+} as const
 
 export const COMMUNITY_ROLES = ["builder", "planner", "entrepreneur", "engineer"] as const
 export type CommunityRole = (typeof COMMUNITY_ROLES)[number]
@@ -32,6 +42,8 @@ export interface CommunityMe {
   id: string
   username: string
   role: CommunityRole
+  /** Activity rank (Newcomer to Steward). Scales daily work orders. */
+  rank: CommunityRank
   wallet: number
   workOrdersLeft: number
   workOrdersPerDay: number

@@ -2,7 +2,7 @@ import { reddit } from "@devvit/web/server"
 import { z } from "zod"
 import { withDatabaseGuard } from "@/lib/server/availability"
 import "@/lib/server/auth"
-import { ensureCommunityCity, ensurePlayer, isModerator, setPlayerRole, toMe } from "@/lib/server/community"
+import { ensureCommunityCity, ensurePlayer, isModerator, loadMe, setPlayerRole } from "@/lib/server/community"
 import { errorResponse, okResponse, withAuth, withValidation } from "@/lib/server/http"
 import { COMMUNITY_ROLES } from "@/lib/shared/community"
 import { ERROR_CODES } from "@/lib/shared/errorCodes"
@@ -17,7 +17,7 @@ export const GET = withDatabaseGuard(
     const now = Date.now()
     await ensureCommunityCity(now)
     const player = await ensurePlayer(ctx.accountId, username, now)
-    return okResponse({ me: toMe(player, await isModerator(ctx.accountId, player.username), now) }, { headers: { "Cache-Control": "no-store" } })
+    return okResponse({ me: await loadMe(player, await isModerator(ctx.accountId, player.username), now) }, { headers: { "Cache-Control": "no-store" } })
   }),
 )
 
@@ -33,7 +33,7 @@ export const POST = withDatabaseGuard(
       await ensurePlayer(ctx.accountId, username, now)
       const updated = await setPlayerRole(ctx.accountId, body.role)
       if (!updated) return errorResponse(404, ERROR_CODES.notFound)
-      return okResponse({ me: toMe(updated, await isModerator(ctx.accountId, updated.username), now) })
+      return okResponse({ me: await loadMe(updated, await isModerator(ctx.accountId, updated.username), now) })
     })(req, ctx),
   ),
 )

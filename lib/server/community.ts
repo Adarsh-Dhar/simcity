@@ -7,6 +7,7 @@ import {
   COMMUNITY_CITY_ID,
   COMMUNITY_CONFIG,
   COMMUNITY_ERRORS,
+  COMMUNITY_KEYS,
   COMMUNITY_ROLES,
   type ActivityEntry,
   type CommunityErrorCode,
@@ -20,6 +21,8 @@ import { docGet, docKey, getRedis, type RedisLike } from "./db"
 import { checkReplay, IdempotencyMismatchError, recordAppliedInTxn } from "./idempotency"
 import { writeLedger, type ZWriter } from "./ledger"
 import { findLimitViolation } from "./pipeline"
+import { deriveTasks, getRank, recordTasksInTxn } from "./reputation"
+import { WORK_ORDERS_BY_RANK, type CommunityRank } from "../shared/reputation"
 
 /**
  * Community City: ONE persistent city per subreddit installation, edited by many players.
@@ -40,10 +43,10 @@ import { findLimitViolation } from "./pipeline"
 // Keys
 // ---------------------------------------------------------------------------
 
-const PLAYER_TABLE = "player"
+const PLAYER_TABLE = COMMUNITY_KEYS.playerTable
 const playerKey = (id: string) => docKey(PLAYER_TABLE, id)
-export const ACTIVITY_KEY = "z:activity"
-export const CONTRIB_KEY = "z:contrib"
+export const ACTIVITY_KEY = COMMUNITY_KEYS.activity
+export const CONTRIB_KEY = COMMUNITY_KEYS.contrib
 const MODS_CACHE_KEY = "key:community:mods"
 
 // ---------------------------------------------------------------------------
@@ -97,6 +100,7 @@ export async function ensurePlayer(
     const doc = newPlayer(id, username, now)
     await txn.multi()
     await txn.set(key, JSON.stringify(doc))
+    await txn.zAdd(COMMUNITY_KEYS.players, { member: id, score: now }) // lets the ranking job iterate all players
     const res = await txn.exec()
     if (res !== null && res !== undefined) return doc
   }
@@ -130,15 +134,22 @@ export async function setPlayerRole(id: string, role: CommunityRole, r: RedisLik
   return undefined
 }
 
-export function toMe(p: PlayerDoc, isModerator: boolean, now: number): CommunityMe {
+/** `toMe` with the player's stored rank (one extra GET). Use this in routes. */
+export async function loadMe(p: PlayerDoc, isModerator: boolean, now: number, r: RedisLike = getRedis()): Promise<CommunityMe> {
+  return toMe(p, isModerator, now, await getRank(p.id, r))
+}
+
+export function toMe(p: PlayerDoc, isModerator: boolean, now: number, rank: CommunityRank = "newcomer"): CommunityMe {
   const used = p.workOrders.date === dayKey(now) ? p.workOrders.used : 0
+  const perDay = WORK_ORDERS_BY_RANK[rank]
   return {
     id: p.id,
     username: p.username,
     role: p.role,
+    rank,
     wallet: p.wallet,
-    workOrdersLeft: Math.max(0, COMMUNITY_CONFIG.dailyWorkOrders - used),
-    workOrdersPerDay: COMMUNITY_CONFIG.dailyWorkOrders,
+    workOrdersLeft: Math.max(0, perDay - used),
+    workOrdersPerDay: perDay,
     isModerator,
     stats: p.stats,
   }
@@ -388,7 +399,8 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
     // Work orders reset each UTC day.
     const today = dayKey(now)
     const used = player.workOrders.date === today ? player.workOrders.used : 0
-    if (policy.workOrder && used >= COMMUNITY_CONFIG.dailyWorkOrders) {
+    const rank = await getRank(input.playerId, r)
+    if (policy.workOrder && used >= WORK_ORDERS_BY_RANK[rank]) {
       return reject(COMMUNITY_ERRORS.noWorkOrders, "You're out of work orders for today. They reset at 00:00 UTC.")
     }
 
@@ -430,6 +442,10 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
     const limit = findLimitViolation(stored.state, next)
     if (limit) return reject(limit, "That would exceed a game limit.")
 
+    // Activity ranking: one pending task per new/upgraded building they own. Only actions that spent a
+    // work order qualify, so the daily work-order limit also bounds how fast anyone can rank up.
+    const tasks = policy.workOrder ? deriveTasks(settled, next, input.playerId, now) : []
+
     const addedBuildings = next.buildings.filter((b) => !settled.buildings.some((o) => o.id === b.id))
     const builtNonRoad = addedBuildings.filter((b) => !isRoadPiece(b)).length
     const nextPlayer: PlayerDoc = {
@@ -462,6 +478,7 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
         const writer: ZWriter = txn
         await writeLedger(writer, input.playerId, stored.id, stored.state, next, input.kind, now)
         await txn.set(pKey, JSON.stringify(nextPlayer))
+        await recordTasksInTxn(tasks, txn)
         if (input.kind !== "collectTaxes") {
           await txn.zAdd(ACTIVITY_KEY, { member: JSON.stringify(entry), score: now })
           await txn.zRemRangeByRank(ACTIVITY_KEY, 0, -(COMMUNITY_CONFIG.activityMax + 1))
@@ -472,7 +489,7 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
           cityVersion: stored.version + 1,
           serverTime: now,
           events: result.events ?? [],
-          me: toMe(nextPlayer, mod, now),
+          me: toMe(nextPlayer, mod, now, rank),
         }
         await recordAppliedInTxn(input.playerId, input.idempotencyKey, input.requestHash, { ok: true, ...body }, txn)
       },

@@ -70,6 +70,18 @@ app.post("/internal/menu/create-post", async (c) => {
   }
 })
 
+app.post("/internal/scheduler/reputation", async (c) => {
+  // Hourly: judge 24h-old tasks, update ranks, refresh the activity leaderboards.
+  try {
+    const { runReputationJob } = await import("../../lib/server/reputation")
+    const result = await runReputationJob(Date.now())
+    return c.json({ ok: true, ...result })
+  } catch (error) {
+    console.error("reputation job failed:", error)
+    return c.json({ ok: false }, 500)
+  }
+})
+
 app.post("/internal/scheduler/daily", async (c) => {
   const { settleDueProjects } = await import("../../lib/server/projects")
   const { settleDueEvents } = await import("../../lib/server/regionEvents")
