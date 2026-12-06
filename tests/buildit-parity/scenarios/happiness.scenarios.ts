@@ -19,8 +19,10 @@ export const SERVICE_IDS = ["power", "water", "sewage", "garbage", "fire", "poli
 /**
  * A single cottage on a road with every service provided except `missing`.
  *
- * City Hall itself supplies a little power and water within 12 tiles, so when
- * power or water is the missing service the house is built beyond that reach.
+ * City Hall itself supplies a little power and water within 12 tiles in the
+ * app fixture - UNSOURCED and under verification (service.*.city-hall parity
+ * scenarios) - so when power or water is the missing service the house is
+ * built beyond that reach either way.
  * Polluting providers sit more than 6 tiles away (pollution radius, centre to
  * centre) so happiness differences come from service coverage alone.
  * `extra` placements use `dy` tiles below the house's top edge.

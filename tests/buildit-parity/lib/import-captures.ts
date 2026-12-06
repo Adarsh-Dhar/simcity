@@ -1,5 +1,9 @@
 import { createHash } from "node:crypto"
+import { existsSync } from "node:fs"
+import { isAbsolute, join, normalize, resolve, sep } from "node:path"
+import { fileURLToPath } from "node:url"
 import { SERVICE_NETWORKS } from "@/lib/game/config"
+import { RESIDENTIAL_DEFINITIONS } from "@/lib/game/residential.catalogue"
 import { NETWORK_FEATURES } from "../scenarios/services.scenarios"
 import type { Observation } from "./types"
 
@@ -12,6 +16,21 @@ export interface ImportResult {
   groups: Record<string, string>
   warnings: string[]
 }
+
+export interface ImportOptions {
+  /**
+   * Directory screenshots must live inside (default: tests/buildit-parity/captures).
+   * Relative screenshot_file values are tried against the repo root first, then
+   * against this directory, so both "tests/buildit-parity/captures/screenshots/x.png"
+   * and "screenshots/x.png" work.
+   */
+  capturesDir?: string
+  /** Existence check override (tests). Defaults to fs.existsSync. */
+  fileExists?: (absolutePath: string) => boolean
+}
+
+const DEFAULT_CAPTURES_DIR = fileURLToPath(new URL("../captures", import.meta.url))
+const REPO_ROOT = resolve(DEFAULT_CAPTURES_DIR, "..", "..", "..")
 
 /** Minimal RFC-4180 CSV parser (quoted fields, doubled quotes, CRLF). */
 export function parseCsv(text: string): Row[] {
@@ -52,21 +71,49 @@ function idFor(scenario: string, inputs: object, metric: string, row: Row): stri
   return `capture-${scenario}-${metric}-${h}`
 }
 
+const PLATFORMS = new Set(["ios", "android"])
+
+/**
+ * Resolve screenshot_file to a real file inside the capture directory.
+ * Returns the absolute path, or a human-readable rejection reason.
+ */
+function resolveScreenshot(raw: string, capturesDir: string, exists: (p: string) => boolean): { path?: string; reason?: string } {
+  const repoRoot = resolve(capturesDir, "..", "..", "..")
+  const candidates = isAbsolute(raw) ? [raw] : [resolve(repoRoot, raw), resolve(capturesDir, raw)]
+  const inside = candidates.filter((c) => c === capturesDir || c.startsWith(capturesDir + sep))
+  if (inside.length === 0) return { reason: `screenshot_file "${raw}" is outside the capture directory (${capturesDir})` }
+  const found = inside.find(exists)
+  if (!found) return { reason: `screenshot_file "${raw}" does not exist inside the capture directory` }
+  return { path: normalize(found) }
+}
+
 /**
  * Convert capture-template rows into EA-capture observations. A row without
- * game_version, platform, screenshot_file and captured_at_utc is rejected:
+ * game_version, a recognised platform, a valid UTC timestamp, a screenshot_file
+ * that exists inside the capture directory and captured_at_utc is rejected:
  * "I saw it in the game" is only evidence if it can be traced.
  */
-export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: string = kind): ImportResult {
+export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: string = kind, opts: ImportOptions = {}): ImportResult {
   const out: ImportResult = { observations: [], groups: {}, warnings: [] }
+  const capturesDir = resolve(opts.capturesDir ?? DEFAULT_CAPTURES_DIR)
+  const exists = opts.fileExists ?? existsSync
   rows.forEach((row, i) => {
     const where = `${fileLabel} row ${i + 2}`
     const missing = ["game_version", "platform", "screenshot_file", "captured_at_utc"].filter((k) => !row[k])
     if (missing.length) return void out.warnings.push(`${where}: skipped - missing ${missing.join(", ")}`)
+    if (!row.game_version!.trim()) return void out.warnings.push(`${where}: skipped - empty game_version`)
+    if (!PLATFORMS.has(row.platform!.trim().toLowerCase())) {
+      return void out.warnings.push(`${where}: skipped - platform "${row.platform}" is not ios or android`)
+    }
+    if (Number.isNaN(Date.parse(row.captured_at_utc!))) {
+      return void out.warnings.push(`${where}: skipped - captured_at_utc "${row.captured_at_utc}" is not a valid timestamp`)
+    }
+    const shot = resolveScreenshot(row.screenshot_file!, capturesDir, exists)
+    if (!shot.path) return void out.warnings.push(`${where}: skipped - ${shot.reason}`)
     const source = {
       description: `In-game capture (${fileLabel})`,
       gameVersion: row.game_version,
-      platform: row.platform,
+      platform: row.platform!.trim().toLowerCase(),
       region: row.region || row.city_or_region || row.current_region || undefined,
       capturedAt: row.captured_at_utc,
       screenshot: row.screenshot_file,
@@ -86,10 +133,22 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
       const cap = num(row.displayed_capacity)
       const homes = num(row.homes_supported)
       const radius = num(row.coverage_radius_or_area)
+      const maxDist = num(row.max_served_distance_tiles)
       if (cap !== undefined) add(scenario, inputs, "capacity", cap, "services")
       if (homes !== undefined) add(scenario, inputs, "homes_supported", homes, "services")
       if (radius !== undefined) add(scenario, inputs, "range", radius, "services", { notes: [row.coverage_shape && `shape: ${row.coverage_shape}`, row.notes].filter(Boolean).join("; ") || undefined })
-      if (cap === undefined && homes === undefined && radius === undefined) out.warnings.push(`${where}: no numeric capacity / homes / radius`)
+      if (maxDist !== undefined) add(scenario, inputs, "max_served_distance_tiles", maxDist, "services")
+      // Unserved-service penalties belong to the network, not the building row,
+      // so they carry no `building` input and match the scenario's empty case.
+      const penaltyScenario = `service.${net.feature}.unserved-penalty`
+      const penaltyNotes = [row.unserved_context && `context: ${row.unserved_context}`, row.notes].filter(Boolean).join("; ") || undefined
+      const happyPenalty = num(row.unserved_happiness_penalty)
+      const taxMult = num(row.unserved_tax_multiplier)
+      if (happyPenalty !== undefined) add(penaltyScenario, {}, "happiness_penalty", happyPenalty, "services", { notes: penaltyNotes })
+      if (taxMult !== undefined) add(penaltyScenario, {}, "tax_multiplier", taxMult, "services", { notes: penaltyNotes })
+      if (cap === undefined && homes === undefined && radius === undefined && maxDist === undefined && happyPenalty === undefined && taxMult === undefined) {
+        out.warnings.push(`${where}: no numeric capacity / homes / radius / max distance / penalty`)
+      }
     } else if (kind === "stages") {
       const def = row.building_id_if_known
       const stage = num(row.stage_number)
@@ -98,7 +157,13 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
       const next = num(row.next_stage_population_capacity)
       if (cur !== undefined) add("population.stage-capacity", { definition: def, stage }, "capacity", cur, "population")
       if (next !== undefined) add("population.stage-capacity", { definition: def, stage: stage + 1 }, "capacity", next, "population")
-      if (cur === undefined && next === undefined) out.warnings.push(`${where}: no capacity values`)
+      // Per-building totals: how many evolution stages exist and the final capacity.
+      const stageCount = num(row.stage_count)
+      const maxCap = num(row.max_population_capacity)
+      if (!(def in RESIDENTIAL_DEFINITIONS)) out.warnings.push(`${where}: unknown residential definition "${def}"`)
+      if (stageCount !== undefined) add("population.stage-count", { definition: def }, "stages", stageCount, "population")
+      if (maxCap !== undefined) add("population.stage-count", { definition: def }, "max_capacity", maxCap, "population")
+      if (cur === undefined && next === undefined && stageCount === undefined && maxCap === undefined) out.warnings.push(`${where}: no capacity values`)
     } else {
       const population = num(row.capital_population)
       const happiness = num(row.capital_happiness_percent)

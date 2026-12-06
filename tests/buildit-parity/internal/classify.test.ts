@@ -49,6 +49,32 @@ describe("classify()", () => {
     expect(r.evidence).toBe("ea_capture")
     expect(r.outcome).toBe("PASS")
   })
+  it("an ea_capture resolves disagreements between lower-grade references", () => {
+    const r = classify(5, [obs("wiki", 6, "community"), obs("forum", 7, "community"), obs("shot", 5, "ea_capture")])
+    expect(r.outcome).toBe("PASS")
+    expect(r.evidence).toBe("ea_capture")
+    expect(r.reason).toContain("superseded")
+  })
+  it("an ea_official resolves disagreements between community references", () => {
+    const r = classify(5, [obs("wiki", 6, "community"), obs("guide", 5, "ea_official")])
+    expect(r.outcome).toBe("PASS")
+    expect(r.evidence).toBe("ea_official")
+  })
+  it("two conflicting ea_capture observations still produce CONFLICT", () => {
+    const r = classify(5, [obs("shot-a", 5, "ea_capture"), obs("shot-b", 6, "ea_capture"), obs("wiki", 5, "community")])
+    expect(r.outcome).toBe("CONFLICT")
+    expect(r.reason).toContain("shot-a")
+    expect(r.reason).toContain("shot-b")
+  })
+  it("two conflicting ea_official observations produce CONFLICT when no capture exists", () => {
+    const r = classify(5, [obs("guide-a", 5, "ea_official"), obs("guide-b", 6, "ea_official")])
+    expect(r.outcome).toBe("CONFLICT")
+  })
+  it("FAIL when the app matches a superseded lower-grade reference but not the capture", () => {
+    const r = classify(6, [obs("wiki", 6, "community"), obs("shot", 5, "ea_capture")])
+    expect(r.outcome).toBe("FAIL")
+    expect(r.expected).toBe(5)
+  })
   it("FAIL when the app produced no value for a referenced metric", () => {
     expect(classify(undefined, [obs("a", 5)]).outcome).toBe("FAIL")
   })

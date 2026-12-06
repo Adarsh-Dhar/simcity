@@ -10,12 +10,14 @@
  * Rows without game version, platform, screenshot and timestamp are skipped.
  * Re-running is safe: observations are de-duplicated by id.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { basename, join } from "node:path"
 import { parseCsv, rowsToObservations, type CaptureKind } from "../tests/buildit-parity/lib/import-captures"
 import type { ReferenceFile } from "../tests/buildit-parity/lib/types"
 
 const root = join(process.cwd(), "tests", "buildit-parity")
+const capturesDir = join(root, "captures")
+mkdirSync(join(capturesDir, "screenshots"), { recursive: true })
 const dryRun = process.argv.includes("--dry-run")
 const explicit = process.argv.slice(2).filter((a) => !a.startsWith("--"))
 const files = explicit.length ? explicit : readdirSync(join(root, "captures")).filter((f) => f.endsWith(".csv")).map((f) => join(root, "captures", f))
@@ -33,7 +35,7 @@ let warnings = 0
 for (const file of files) {
   const kind = kindOf(file)
   if (!kind) { console.warn(`skip ${file}: file name must start with service_coverage / residential_stage / city_hall_tax`); continue }
-  const result = rowsToObservations(kind, parseCsv(readFileSync(file, "utf8")), basename(file))
+  const result = rowsToObservations(kind, parseCsv(readFileSync(file, "utf8")), basename(file), { capturesDir })
   for (const w of result.warnings) { console.warn(w); warnings++ }
   for (const o of result.observations) {
     const g = result.groups[o.id]

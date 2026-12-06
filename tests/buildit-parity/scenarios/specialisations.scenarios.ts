@@ -1,4 +1,4 @@
-import { SPECIALIZATIONS, SPECIALIZATION_CAPS, type SpecializationBuildingDef } from "@/lib/game/config"
+import { SPECIALIZATIONS, type SpecializationBuildingDef } from "@/lib/game/config"
 import { specializationBonusFor, specializationPopulationCapacity } from "@/lib/game/specializations"
 import { mk, zone } from "../lib/fixtures"
 import type { Scenario } from "../lib/types"
@@ -35,7 +35,7 @@ export const specialisationScenarios: Scenario[] = [
     id: "spec.stacking-cap",
     feature: "specialisations",
     title: "Stacking several of the same building (bonus caps)",
-    capture: ["Place 1, 3, 6, 10 copies of the same building near one house and record the cumulative bonus; find where it stops growing."],
+    capture: ["Place 1, 3, 6 and 12 copies of the same building near one house and record the cumulative bonus; find where it stops growing."],
     metrics: ["happiness_bonus"],
     cases: [1, 3, 6, 12].map((count) => ({ label: `${count} x spec_fountain_park`, inputs: { building: "spec_fountain_park", count } })),
     measure: ({ building, count }) => {
@@ -47,10 +47,23 @@ export const specialisationScenarios: Scenario[] = [
   {
     id: "spec.caps",
     feature: "specialisations",
-    title: "Configured specialisation bonus caps",
-    capture: ["Stack bonuses until they stop increasing; record the maximum happiness, tax multiplier and population capacity bonus."],
+    title: "Maximum bonus each specialisation type reaches before it stops growing",
+    capture: [
+      "Stack enough copies of happiness, tax-multiplier and population-capacity specialisation buildings near test houses.",
+      "Record the maximum happiness bonus, tax multiplier and population capacity bonus observed - the point where more buildings stop helping.",
+    ],
+    // Measured by stacking far past the expected ceilings, so the result is the
+    // bonus actually achieved (the observable plateau), not a config constant.
     metrics: ["happiness_cap", "tax_multiplier_cap", "population_capacity_cap"],
     cases: [{ inputs: {} }],
-    measure: () => ({ happiness_cap: SPECIALIZATION_CAPS.happiness, tax_multiplier_cap: SPECIALIZATION_CAPS.taxMultiplier, population_capacity_cap: SPECIALIZATION_CAPS.populationCapacity }),
+    measure: () => {
+      const z = zone("z", ORIGIN + 2, ORIGIN)
+      const stack = (id: string) => Array.from({ length: 60 }, (_, i) => mk(`s${i}`, id, ORIGIN, ORIGIN))
+      return {
+        happiness_cap: specializationBonusFor(z, [z, ...stack("spec_fountain_park")], "happiness"),
+        tax_multiplier_cap: specializationBonusFor(z, [z, ...stack("spec_university")], "taxMultiplier"),
+        population_capacity_cap: specializationPopulationCapacity(stack("spec_monument")),
+      }
+    },
   },
 ]

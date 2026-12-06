@@ -1,0 +1,41 @@
+{
+  "group": "traffic",
+  "description": "TEMPLATE - copy finished observations into references/traffic.json. Replace every REPLACE_WITH_ACTUAL_MEASUREMENT with a value observed in the live game. The app exposes OBSERVABLE outcomes only: whether a congestion warning appears (congested, boolean) and the population at which congestion first appears (congestion_onset_residents). Internal metrics like peak_load are not comparable and must not be recorded here.",
+  "observations": [
+    {
+      "id": "ea-capture-traffic-street-500-example",
+      "scenario": "traffic.single-route",
+      "inputs": { "residents": 500, "road": "street" },
+      "metric": "congested",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T14:00:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/traffic-street-500.png"
+      },
+      "notes": "true if a traffic-jam warning shows on the road at this population, false otherwise"
+    },
+    {
+      "id": "ea-capture-traffic-avenue-onset-example",
+      "scenario": "traffic.road-capacity",
+      "inputs": { "road": "avenue" },
+      "metric": "congestion_onset_residents",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "tolerance": { "abs": 50, "rel": 0.1 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T14:10:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/traffic-avenue-onset.png"
+      },
+      "notes": "Residential population at which the first congestion warning appears on this road type"
+    }
+  ]
+}

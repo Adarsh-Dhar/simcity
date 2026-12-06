@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-06T13:27:43.585Z",
+  "generatedAt": "2026-12-06T14:03:41.490Z",
   "summary": {
     "PASS": 45,
     "FAIL": 0,
-    "UNVERIFIED": 449,
+    "UNVERIFIED": 437,
     "CONFLICT": 7,
-    "total": 501
+    "total": 489
   },
   "rows": [
     {
@@ -1778,39 +1778,6 @@
       "reason": "no reference observation recorded"
     },
     {
-      "feature": "occupancy",
-      "scenario": "occupancy.constants",
-      "inputs": {},
-      "metric": "base_at_zero_happiness",
-      "actual": 0.5,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "occupancy",
-      "scenario": "occupancy.constants",
-      "inputs": {},
-      "metric": "at_full_happiness",
-      "actual": 1,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "occupancy",
-      "scenario": "occupancy.constants",
-      "inputs": {},
-      "metric": "unserved",
-      "actual": 0.25,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
       "feature": "electricity",
       "scenario": "service.electricity.provider",
       "inputs": {
@@ -3361,13 +3328,35 @@
       "reason": "no reference observation recorded"
     },
     {
+      "feature": "electricity",
+      "scenario": "service.electricity.city-hall",
+      "inputs": {},
+      "metric": "provides_coverage",
+      "actual": true,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
+      "feature": "water",
+      "scenario": "service.water.city-hall",
+      "inputs": {},
+      "metric": "provides_coverage",
+      "actual": true,
+      "outcome": "UNVERIFIED",
+      "evidence": "none",
+      "observationIds": [],
+      "reason": "no reference observation recorded"
+    },
+    {
       "feature": "traffic",
       "scenario": "traffic.road-capacity",
       "inputs": {
         "road": "dirt"
       },
-      "metric": "capacity",
-      "actual": 10,
+      "metric": "congestion_onset_residents",
+      "actual": 100,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3379,8 +3368,8 @@
       "inputs": {
         "road": "street"
       },
-      "metric": "capacity",
-      "actual": 30,
+      "metric": "congestion_onset_residents",
+      "actual": 300,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3392,8 +3381,8 @@
       "inputs": {
         "road": "avenue"
       },
-      "metric": "capacity",
-      "actual": 80,
+      "metric": "congestion_onset_residents",
+      "actual": 800,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3405,8 +3394,8 @@
       "inputs": {
         "road": "highway"
       },
-      "metric": "capacity",
-      "actual": 200,
+      "metric": "congestion_onset_residents",
+      "actual": 2000,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3419,22 +3408,8 @@
         "residents": 100,
         "road": "street"
       },
-      "metric": "peak_load",
-      "actual": 12,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "traffic",
-      "scenario": "traffic.single-route",
-      "inputs": {
-        "residents": 100,
-        "road": "street"
-      },
-      "metric": "congested_segments",
-      "actual": 0,
+      "metric": "congested",
+      "actual": false,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3447,22 +3422,8 @@
         "residents": 100,
         "road": "avenue"
       },
-      "metric": "peak_load",
-      "actual": 12,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "traffic",
-      "scenario": "traffic.single-route",
-      "inputs": {
-        "residents": 100,
-        "road": "avenue"
-      },
-      "metric": "congested_segments",
-      "actual": 0,
+      "metric": "congested",
+      "actual": false,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3475,22 +3436,8 @@
         "residents": 500,
         "road": "street"
       },
-      "metric": "peak_load",
-      "actual": 52,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "traffic",
-      "scenario": "traffic.single-route",
-      "inputs": {
-        "residents": 500,
-        "road": "street"
-      },
-      "metric": "congested_segments",
-      "actual": 5,
+      "metric": "congested",
+      "actual": true,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3503,22 +3450,8 @@
         "residents": 500,
         "road": "avenue"
       },
-      "metric": "peak_load",
-      "actual": 52,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "traffic",
-      "scenario": "traffic.single-route",
-      "inputs": {
-        "residents": 500,
-        "road": "avenue"
-      },
-      "metric": "congested_segments",
-      "actual": 0,
+      "metric": "congested",
+      "actual": false,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3531,22 +3464,8 @@
         "residents": 1500,
         "road": "street"
       },
-      "metric": "peak_load",
-      "actual": 152,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "traffic",
-      "scenario": "traffic.single-route",
-      "inputs": {
-        "residents": 1500,
-        "road": "street"
-      },
-      "metric": "congested_segments",
-      "actual": 5,
+      "metric": "congested",
+      "actual": true,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3559,22 +3478,8 @@
         "residents": 1500,
         "road": "avenue"
       },
-      "metric": "peak_load",
-      "actual": 152,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "traffic",
-      "scenario": "traffic.single-route",
-      "inputs": {
-        "residents": 1500,
-        "road": "avenue"
-      },
-      "metric": "congested_segments",
-      "actual": 5,
+      "metric": "congested",
+      "actual": true,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3587,22 +3492,8 @@
         "residents": 5000,
         "road": "street"
       },
-      "metric": "peak_load",
-      "actual": 502,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "traffic",
-      "scenario": "traffic.single-route",
-      "inputs": {
-        "residents": 5000,
-        "road": "street"
-      },
-      "metric": "congested_segments",
-      "actual": 5,
+      "metric": "congested",
+      "actual": true,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3615,35 +3506,8 @@
         "residents": 5000,
         "road": "avenue"
       },
-      "metric": "peak_load",
-      "actual": 502,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "traffic",
-      "scenario": "traffic.single-route",
-      "inputs": {
-        "residents": 5000,
-        "road": "avenue"
-      },
-      "metric": "congested_segments",
-      "actual": 5,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "pollution",
-      "scenario": "pollution.source-effect",
-      "inputs": {
-        "building": "power_plant"
-      },
-      "metric": "pollution_points",
-      "actual": 2,
+      "metric": "congested",
+      "actual": true,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3670,19 +3534,6 @@
       },
       "metric": "max_gap_with_effect_tiles",
       "actual": 2,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "pollution",
-      "scenario": "pollution.source-effect",
-      "inputs": {
-        "building": "sewage_outlet"
-      },
-      "metric": "pollution_points",
-      "actual": 1,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],
@@ -3709,19 +3560,6 @@
       },
       "metric": "max_gap_with_effect_tiles",
       "actual": 4,
-      "outcome": "UNVERIFIED",
-      "evidence": "none",
-      "observationIds": [],
-      "reason": "no reference observation recorded"
-    },
-    {
-      "feature": "pollution",
-      "scenario": "pollution.source-effect",
-      "inputs": {
-        "building": "garbage_dump"
-      },
-      "metric": "pollution_points",
-      "actual": 1,
       "outcome": "UNVERIFIED",
       "evidence": "none",
       "observationIds": [],

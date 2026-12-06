@@ -1379,6 +1379,10 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 0,
     unlockLevel: 1,
     jobs: 8,
+    // UNSOURCED / contested: EA files Government separately from the basic
+    // utility services and community sources say Government buildings give no
+    // residential utility coverage. Pending an in-game capture - see the
+    // service.electricity.city-hall / service.water.city-hall parity scenarios.
     provides: { power: 8, water: 8, range: 12 },
   },
   // Vu Tower (gap-closure Req 7.3): one per city, gated by population (see VU_TOWER).

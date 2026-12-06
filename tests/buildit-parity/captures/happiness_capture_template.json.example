@@ -1,0 +1,60 @@
+{
+  "group": "happiness",
+  "description": "TEMPLATE - copy finished observations into references/happiness.json. Replace every REPLACE_WITH_ACTUAL_MEASUREMENT with a value read in the live game, and fill source.gameVersion/platform/region/capturedAt/screenshot. App happiness is on a 0-100 scale.",
+  "observations": [
+    {
+      "id": "ea-capture-happiness-baseline-example",
+      "scenario": "happiness.house-services",
+      "inputs": { "missing": [] },
+      "metric": "happiness",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "tolerance": { "abs": 1 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T12:00:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/happiness-baseline.png"
+      },
+      "notes": "All required services available; no polluters in range"
+    },
+    {
+      "id": "ea-capture-happiness-missing-sewage-example",
+      "scenario": "happiness.house-services",
+      "inputs": { "missing": ["sewage"] },
+      "metric": "happiness",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "tolerance": { "abs": 1 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T12:05:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/happiness-no-sewage.png"
+      },
+      "notes": "Only sewage coverage removed; everything else still served"
+    },
+    {
+      "id": "ea-capture-happiness-park-example",
+      "scenario": "happiness.park-bonus",
+      "inputs": { "building": "spec_fountain_park" },
+      "metric": "happiness_gain",
+      "expected": "REPLACE_WITH_ACTUAL_MEASUREMENT",
+      "tolerance": { "abs": 1 },
+      "evidence": "ea_capture",
+      "source": {
+        "description": "Direct observation in SimCity BuildIt",
+        "gameVersion": "REPLACE_WITH_INSTALLED_VERSION",
+        "platform": "ios",
+        "region": "Capital City",
+        "capturedAt": "2026-12-06T12:10:00Z",
+        "screenshot": "tests/buildit-parity/captures/screenshots/happiness-park.png"
+      },
+      "notes": "Happiness with one park minus happiness without it; repeat per park type in the scenario cases"
+    }
+  ]
+}

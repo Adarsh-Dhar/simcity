@@ -21,7 +21,9 @@ export const pollutionScenarios: Scenario[] = [
       "Place the polluting building directly beside it (no gap) and note the happiness change.",
       "Move the polluting building one empty tile farther each time until happiness stops changing; record the largest gap that still hurts.",
     ],
-    metrics: ["pollution_points", "happiness_loss_adjacent", "max_gap_with_effect_tiles"],
+    // pollution_points is an internal model value the game never displays;
+    // only the happiness loss and its reach are observable.
+    metrics: ["happiness_loss_adjacent", "max_gap_with_effect_tiles"],
     cases: POLLUTERS.map((d) => ({ label: d.name, inputs: { building: d.id } })),
     measure: ({ building }) => {
       const type = String(building)
