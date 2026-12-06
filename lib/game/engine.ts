@@ -53,6 +53,7 @@ import {
   CURRENCY_LABELS,
 } from "./config"
 import { COMMERCIAL_BUILDINGS, FACTORY_BUILDINGS, FACTORY_COUNT_BY_LEVEL } from "./supply.catalogue"
+import { serviceLevelDataFor, serviceMaxLevel, serviceUpgradeCostAtLevel } from "./serviceLevels.catalogue"
 import { economyModifiers } from "./economyModifiers"
 import { computeCoverage, isOperational, maintenancePerHourFor, unservedPenalty, zoneServiceDemandUnits, type Coverage } from "./coverage"
 import { settleOmegaSlots } from "./omega"
@@ -2541,7 +2542,13 @@ export function upgradeBuilding(city: CityState, buildingId: string, now = Date.
     return fail(err("invalid_state", "Residential zones upgrade through their Building Plan — use Request upgrade."))
   }
   const commercialDef = !isHousing ? COMMERCIAL_BUILDINGS.find((cb) => cb.id === target.type) : undefined
-  if (!isHousing && !commercialDef) return fail(err("invalid_state", "Only houses and shops can be upgraded."))
+  // Services 2.0: buildings with a level ladder (serviceLevels.catalogue) can
+  // be upgraded like houses/shops. Upgrade costs are unpublished — a null
+  // cost blocks the upgrade rather than guessing a price.
+  const serviceLevels = !isHousing && !commercialDef ? serviceLevelDataFor(target.type) : undefined
+  if (!isHousing && !commercialDef && !serviceLevels) {
+    return fail(err("invalid_state", "Only houses, shops and service buildings can be upgraded."))
+  }
   if (target.status !== "active") return fail(err("under_construction", "That building isn't finished yet."))
   if (target.pendingLevel !== undefined) return fail(err("under_construction", "An upgrade is already in progress."))
 
@@ -2556,7 +2563,7 @@ export function upgradeBuilding(city: CityState, buildingId: string, now = Date.
       if (v === undefined) continue
       ;(cost as Record<string, number>)[k] = Math.ceil(v * scale)
     }
-  } else {
+  } else if (commercialDef) {
     // Shop star upgrade (supply-data pack): three sourced tiers; a null price
     // or unlock level means the source did not publish it — the tier stays
     // blocked rather than guessing a value.
@@ -2567,6 +2574,18 @@ export function upgradeBuilding(city: CityState, buildingId: string, now = Date.
     }
     if (city.level < tier.unlockLevel) return fail(err("locked", `That upgrade unlocks at city level ${tier.unlockLevel}.`))
     cost = { coins: tier.price }
+  } else {
+    // Service building upgrade (Services 2.0). Max level and per-level cost
+    // come from serviceLevels.catalogue; unpublished costs stay blocked.
+    const maxLevel = serviceMaxLevel(target.type)
+    if (maxLevel !== null && target.level >= maxLevel) {
+      return fail(err("limit_reached", "That service building is at maximum upgrade level."))
+    }
+    const upgradeCost = serviceUpgradeCostAtLevel(target.type, target.level + 1)
+    if (upgradeCost === null) {
+      return fail(err("invalid_state", "That service upgrade tier is not yet verified."))
+    }
+    cost = { coins: upgradeCost }
   }
   if (!canAfford(city, cost)) return fail(err("unaffordable", "You can't afford that upgrade."))
 

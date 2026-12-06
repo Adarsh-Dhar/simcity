@@ -41,12 +41,12 @@ export const pollutionScenarios: Scenario[] = [
     ],
     // The app models pollution as a per-building dirty-area rectangle centred
     // on the footprint (engineering_estimate where unsourced), not a global radius.
-    metrics: ["dirty_area_width_tiles", "dirty_area_height_tiles"],
+    metrics: ["dirty_area_width_tiles", "dirty_area_height_tiles", "dirty_area_tiles"],
     cases: POLLUTERS.map((d) => ({ label: d.name, inputs: { building: d.id } })),
     measure: ({ building }) => {
       const d = BUILDING_BY_ID.get(String(building))!
       const dirty = d.dirtyArea ?? { width: Math.max(d.width, d.height) + 4, height: Math.max(d.width, d.height) + 4 }
-      return { dirty_area_width_tiles: dirty.width, dirty_area_height_tiles: dirty.height }
+      return { dirty_area_width_tiles: dirty.width, dirty_area_height_tiles: dirty.height, dirty_area_tiles: dirty.width * dirty.height }
     },
   },
 ]

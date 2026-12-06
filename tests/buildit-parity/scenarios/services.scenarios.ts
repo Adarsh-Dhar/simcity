@@ -1,5 +1,8 @@
 import { computeCoverage, serviceHappinessPenalty, unservedPenalty } from "@/lib/game/coverage"
 import { BUILDING_BY_ID, SERVICE_NETWORKS, type NetKind, type ServiceNetworkId } from "@/lib/game/config"
+import { serviceCapacityAtLevel, serviceMaxLevel } from "@/lib/game/serviceLevels.catalogue"
+import { AREA_SERVICE_UPGRADE_EXTENSIONS, ANNOUNCED_AREA_SERVICE_BUILDINGS } from "@/lib/game/areaServices.catalogue"
+import { RESIDENTIAL_DEFINITION_IDS, RESIDENTIAL_DEFINITIONS, residentialServiceDemandUnits } from "@/lib/game/residential.catalogue"
 import type { Building } from "@/lib/game/types"
 import { mk, zone } from "../lib/fixtures"
 import type { Feature, Scenario, Value } from "../lib/types"
@@ -144,4 +147,145 @@ const cityHallScenarios: Scenario[] = (["power", "water"] as const).map((kind) =
   }
 })
 
-export const serviceScenarios: Scenario[] = [...providerScenarios, ...penaltyScenarios, ...cityHallScenarios]
+/**
+ * Services 2.0: capacity of one provider at one upgrade level. Community
+ * reference values come from the 19 Nov 2026 Services 2.0 chart (per-level
+ * sequences); in-game captures supersede them.
+ */
+const upgradeCapacityScenarios: Scenario[] = NETWORK_FEATURES.map(({ network, feature }) => ({
+  id: `service.${feature}.provider-upgrade-capacity`,
+  feature,
+  title: `${SERVICE_NETWORKS[network].name}: provider capacity at each upgrade level`,
+  capture: [
+    "Place one provider of the named type at the stated upgrade level in a road-connected area.",
+    "Open its info panel and record the displayed capacity number.",
+    "Repeat for every level from 1 to the maximum upgrade.",
+  ],
+  metrics: ["capacity"],
+  cases: SERVICE_NETWORKS[network].buildings.flatMap((b) => {
+    const max = serviceMaxLevel(b.id) ?? 1
+    return Array.from({ length: max }, (_, i) => ({ label: `${b.name} L${i + 1}`, inputs: { building: b.id, level: i + 1 } }))
+  }),
+  measure: ({ building, level }): Record<string, Value> => {
+    const id = String(building)
+    const lv = Number(level)
+    const cap = serviceCapacityAtLevel(id, lv)
+    if (cap != null) return { capacity: cap }
+    // No Services 2.0 ladder: fall back to the static level-1 def value so the
+    // metric is always produced (UNVERIFIED until a reference names it).
+    const def = BUILDING_BY_ID.get(id)
+    const staticCap = def?.provides?.power ?? def?.provides?.water ?? def?.service?.capacity
+    return { capacity: staticCap ?? 0 }
+  },
+}))
+
+/** Coverage rectangle (tiles) of each area-service building, per network spec. */
+const coverageRectScenarios: Scenario[] = NETWORK_FEATURES.filter(({ feature }) => ["fire", "police", "healthcare"].includes(feature)).map(({ network, feature }) => ({
+  id: `service.${feature}.coverage-rectangle`,
+  feature,
+  title: `${SERVICE_NETWORKS[network].name}: coverage rectangle width and height in tiles`,
+  capture: [
+    "Place the named service building and open its coverage/area display.",
+    "Record the coverage rectangle's width and height in tiles (or the highlighted tile count and shape).",
+    "Screenshot the coverage overlay.",
+  ],
+  metrics: ["coverage_width_tiles", "coverage_height_tiles"],
+  cases: SERVICE_NETWORKS[network].buildings.map((b) => ({ label: b.name, inputs: { building: b.id } })),
+  measure: ({ building }): Record<string, Value> => {
+    const spec = SERVICE_NETWORKS[network].buildings.find((b) => b.id === building)
+    if (!spec?.coverageWidth || !spec.coverageHeight) return {}
+    return { coverage_width_tiles: spec.coverageWidth, coverage_height_tiles: spec.coverageHeight }
+  },
+}))
+
+/**
+ * Residential service demand per definition and evolution stage (Services 2.0
+ * demand matrix; feature filed under population because demand is a property
+ * of the residential definition, not one network).
+ */
+const demandByTierScenarios: Scenario[] = [
+  {
+    id: "service.residential-demand-by-tier",
+    feature: "population",
+    title: "Residential service-demand units by definition and evolution stage",
+    capture: [
+      "For each residential building type, note the service demand shown for the current evolution stage.",
+      "Upgrade through every stage and record the demand at each stage.",
+      "Record game version and screenshot for every stage.",
+    ],
+    metrics: ["demand_units"],
+    cases: RESIDENTIAL_DEFINITION_IDS.flatMap((definition) =>
+      RESIDENTIAL_DEFINITIONS[definition].stages.map((s) => ({ label: `${definition} stage ${s.stage}`, inputs: { definition, stage: s.stage } })),
+    ),
+    measure: ({ definition, stage }) => ({ demand_units: residentialServiceDemandUnits(String(definition), Number(stage)) }),
+  },
+]
+
+/** July 2026 Area Services announcement: extra upgrade levels on existing buildings (EA official). */
+const additionalLevelsScenarios: Scenario[] = NETWORK_FEATURES.filter(({ feature }) => ["fire", "police", "healthcare"].includes(feature)).map(({ feature }) => ({
+  id: `service.${feature}.2026-area-service-additional-levels`,
+  feature,
+  title: `${SERVICE_NETWORKS[{ fire: "fire", police: "police", healthcare: "health" }[feature as "fire" | "police" | "healthcare"] as ServiceNetworkId].name}: additional upgrade levels announced July 2026`,
+  capture: [
+    "For each existing area-service building, upgrade it to the maximum level and count how many levels exist beyond the pre-announcement maximum.",
+    "EA announced +2 levels for Small and Deluxe tiers and +3 for Basic tiers.",
+  ],
+  metrics: ["additional_levels"],
+  cases: AREA_SERVICE_UPGRADE_EXTENSIONS.filter((e) => e.service === ({ fire: "fire", police: "police", healthcare: "health" } as const)[feature as "fire" | "police" | "healthcare"]).map((e) => ({
+    label: e.buildingId,
+    inputs: { building: e.buildingId },
+  })),
+  measure: ({ building }) => ({ additional_levels: AREA_SERVICE_UPGRADE_EXTENSIONS.find((e) => e.buildingId === building)?.additionalLevels ?? 0 }),
+}))
+
+/** The six announced Compact/Central buildings must exist in the runtime BUILDINGS catalogue. */
+const runtimeCatalogueScenarios: Scenario[] = NETWORK_FEATURES.filter(({ feature }) => ["fire", "police", "healthcare"].includes(feature)).map(({ feature }) => {
+  const service = ({ fire: "fire", police: "police", healthcare: "health" } as const)[feature as "fire" | "police" | "healthcare"]
+  return {
+    id: `service.${feature}.2026-area-service-runtime-catalogue`,
+    feature,
+    title: `2026 Area Services: ${service} Compact/Central buildings present in runtime catalogue`,
+    capture: ["Confirm the announced building names appear in the game's build menu under the matching service."],
+    metrics: ["present_in_runtime_catalogue"],
+    cases: ANNOUNCED_AREA_SERVICE_BUILDINGS.filter((b) => b.service === service).map((b) => ({ label: b.name, inputs: { building: b.id } })),
+    measure: ({ building }) => ({ present_in_runtime_catalogue: BUILDING_BY_ID.has(String(building)) }),
+  }
+})
+
+/**
+ * Community-reported MAXIMUM capacities for the Compact buildings (single
+ * player comment, low confidence). The app has no level data for these
+ * retired placeholders, so the metric stays unmeasured -> UNVERIFIED until
+ * captures supply real per-level values.
+ */
+const compactMaxCapacityScenarios: Scenario[] = NETWORK_FEATURES.filter(({ feature }) => ["fire", "police", "healthcare"].includes(feature)).map(({ feature }) => {
+  const service = ({ fire: "fire", police: "police", healthcare: "health" } as const)[feature as "fire" | "police" | "healthcare"]
+  return {
+    id: `service.${feature}.2026-compact-max-capacity`,
+    feature,
+    title: `2026 Compact ${service} building: maximum capacity (community comment, low confidence)`,
+    capture: ["Upgrade the Compact building to its maximum level and record the displayed capacity."],
+    metrics: ["max_capacity"],
+    cases: ANNOUNCED_AREA_SERVICE_BUILDINGS.filter((b) => b.service === service && b.id.startsWith("compact_")).map((b) => ({ label: b.name, inputs: { building: b.id } })),
+    measure: ({ building }): Record<string, Value> => {
+      const id = String(building)
+      const max = serviceMaxLevel(id)
+      const cap = max == null ? null : serviceCapacityAtLevel(id, max)
+      // No level data -> 0 capacity modelled; FAILs against the community
+      // comment until captures supply real per-level values.
+      return { max_capacity: cap ?? 0 }
+    },
+  }
+})
+
+export const serviceScenarios: Scenario[] = [
+  ...providerScenarios,
+  ...penaltyScenarios,
+  ...cityHallScenarios,
+  ...upgradeCapacityScenarios,
+  ...coverageRectScenarios,
+  ...demandByTierScenarios,
+  ...additionalLevelsScenarios,
+  ...runtimeCatalogueScenarios,
+  ...compactMaxCapacityScenarios,
+]

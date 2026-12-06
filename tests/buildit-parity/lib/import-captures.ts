@@ -4,10 +4,13 @@ import { isAbsolute, join, normalize, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import { SERVICE_NETWORKS } from "@/lib/game/config"
 import { RESIDENTIAL_DEFINITIONS } from "@/lib/game/residential.catalogue"
+import { EVIDENCE_RANK } from "./types"
 import { NETWORK_FEATURES } from "../scenarios/services.scenarios"
-import type { Observation } from "./types"
+import type { Evidence, Observation } from "./types"
 
 export type CaptureKind = "service" | "stages" | "tax"
+/** JSON capture families (one per *_capture_template.json.example). */
+export type JsonCaptureKind = "happiness" | "occupancy" | "traffic" | "pollution" | "complaints" | "specialisations"
 export type Row = Record<string, string>
 
 export interface ImportResult {
@@ -172,6 +175,157 @@ export function rowsToObservations(kind: CaptureKind, rows: Row[], fileLabel: st
       const extra = { tolerance: { abs: 1 }, uncertainty: "Displayed amount is a whole number; the in-game rounding rule and whether the amount is a full 24h window are unknown." }
       for (const metric of ["model_daily", "engine_daily"]) add("tax.daily", { population, happiness }, metric, amount, "taxes", extra)
     }
+  })
+  return out
+}
+
+// ---------------------------------------------------------------------------
+// JSON capture files (happiness / occupancy / traffic / pollution /
+// complaints / specialisations templates)
+// ---------------------------------------------------------------------------
+
+const JSON_PLACEHOLDER = "REPLACE_WITH_ACTUAL_MEASUREMENT"
+const VALID_EVIDENCE = new Set<Evidence>(["ea_capture", "ea_official", "community", "none"])
+
+/** Map a capture file name to its references/<group>.json target. */
+export function jsonCaptureGroup(fileName: string): JsonCaptureKind | null {
+  const n = fileName.toLowerCase()
+  if (n.startsWith("happiness")) return "happiness"
+  if (n.startsWith("occupancy")) return "occupancy"
+  if (n.startsWith("traffic")) return "traffic"
+  if (n.startsWith("pollution")) return "pollution"
+  if (n.startsWith("complaints")) return "complaints"
+  if (n.startsWith("specialisation") || n.startsWith("specialization")) return "specialisations"
+  return null
+}
+
+/** references/<group>.json file name for a JSON capture kind. */
+export function referenceGroupFor(kind: JsonCaptureKind): string {
+  // The specialisations reference file uses the American spelling.
+  return kind === "specialisations" ? "specializations" : kind
+}
+
+interface JsonObservation {
+  id?: unknown
+  scenario?: unknown
+  inputs?: unknown
+  metric?: unknown
+  expected?: unknown
+  tolerance?: unknown
+  evidence?: unknown
+  source?: {
+    description?: unknown
+    gameVersion?: unknown
+    platform?: unknown
+    region?: unknown
+    capturedAt?: unknown
+    screenshot?: unknown
+    url?: unknown
+  }
+  uncertainty?: unknown
+  notes?: unknown
+}
+
+/**
+ * Import observations from a JSON capture file. The file may be a full
+ * ReferenceFile ({ group, observations: [...] }) or a bare observations array.
+ *
+ * Rules (parity data contract):
+ *  - `evidence` is taken verbatim from the file — importing NEVER upgrades a
+ *    community/official reference to `ea_capture`.
+ *  - `ea_capture` rows additionally require gameVersion, a recognised
+ *    platform, a valid capturedAt timestamp and a screenshot_file that exists
+ *    inside the capture directory.
+ *  - Placeholder `expected` values ("REPLACE_WITH_ACTUAL_MEASUREMENT") and
+ *    rows missing id/scenario/metric are skipped with a warning.
+ */
+export function jsonCapturesToResult(fileName: string, text: string, opts: ImportOptions = {}): ImportResult {
+  const out: ImportResult = { observations: [], groups: {}, warnings: [] }
+  const capturesDir = resolve(opts.capturesDir ?? DEFAULT_CAPTURES_DIR)
+  const exists = opts.fileExists ?? existsSync
+  const kind = jsonCaptureGroup(fileName)
+  if (!kind) {
+    out.warnings.push(`${fileName}: unrecognised JSON capture name (expected happiness_/occupancy_/traffic_/pollution_/complaints_/specialisations_...)`)
+    return out
+  }
+  const group = referenceGroupFor(kind)
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(text)
+  } catch (e) {
+    out.warnings.push(`${fileName}: invalid JSON - ${e instanceof Error ? e.message : String(e)}`)
+    return out
+  }
+  const raw = Array.isArray(parsed)
+    ? parsed
+    : parsed && typeof parsed === "object" && Array.isArray((parsed as { observations?: unknown }).observations)
+      ? ((parsed as { observations: unknown[] }).observations)
+      : null
+  if (!raw) {
+    out.warnings.push(`${fileName}: JSON must be an observations array or a { observations: [...] } object`)
+    return out
+  }
+
+  raw.forEach((entry, i) => {
+    const where = `${fileName} observation ${i + 1}`
+    const row = entry as JsonObservation
+    const str = (v: unknown): string | undefined => (typeof v === "string" && v.trim() !== "" ? v.trim() : undefined)
+    const id = str(row.id)
+    const scenario = str(row.scenario)
+    const metric = str(row.metric)
+    if (!id || !scenario || !metric) return void out.warnings.push(`${where}: skipped - needs id, scenario and metric`)
+    if (row.expected === JSON_PLACEHOLDER || row.expected === undefined || row.expected === null) {
+      return void out.warnings.push(`${where}: skipped - expected is still the placeholder`)
+    }
+    const expected = row.expected
+    if (typeof expected !== "number" && typeof expected !== "string" && typeof expected !== "boolean") {
+      return void out.warnings.push(`${where}: skipped - expected must be number, string or boolean`)
+    }
+    const evidence = str(row.evidence) as Evidence | undefined
+    if (!evidence || !VALID_EVIDENCE.has(evidence)) {
+      return void out.warnings.push(`${where}: skipped - evidence must be one of ea_capture/ea_official/community/none`)
+    }
+    const src = row.source ?? {}
+    if (evidence === "ea_capture") {
+      const missing = ["gameVersion", "platform", "capturedAt", "screenshot"].filter((k) => !str((src as Record<string, unknown>)[k]))
+      if (missing.length) return void out.warnings.push(`${where}: skipped - ea_capture needs source.${missing.join(", source.")}`)
+      if (!PLATFORMS.has(str(src.platform)!.toLowerCase())) {
+        return void out.warnings.push(`${where}: skipped - platform "${str(src.platform)}" is not ios or android`)
+      }
+      if (Number.isNaN(Date.parse(str(src.capturedAt)!))) {
+        return void out.warnings.push(`${where}: skipped - source.capturedAt "${str(src.capturedAt)}" is not a valid timestamp`)
+      }
+      const shot = resolveScreenshot(str(src.screenshot)!, capturesDir, exists)
+      if (!shot.path) return void out.warnings.push(`${where}: skipped - ${shot.reason}`)
+    } else if (EVIDENCE_RANK[evidence] < EVIDENCE_RANK.ea_capture && str(src.screenshot)) {
+      // Non-capture evidence may still reference a screenshot; validate it exists.
+      const shot = resolveScreenshot(str(src.screenshot)!, capturesDir, exists)
+      if (!shot.path) return void out.warnings.push(`${where}: skipped - ${shot.reason}`)
+    }
+
+    const o: Observation = {
+      id,
+      scenario,
+      inputs: (row.inputs && typeof row.inputs === "object" ? row.inputs : undefined) as Observation["inputs"],
+      metric,
+      expected: expected as Observation["expected"],
+      tolerance: row.tolerance as Observation["tolerance"],
+      evidence,
+      source: {
+        description: str(src.description) ?? `Imported JSON capture (${fileName})`,
+        ...(str(src.gameVersion) ? { gameVersion: str(src.gameVersion) } : {}),
+        ...(str(src.platform) ? { platform: str(src.platform) } : {}),
+        ...(str(src.region) ? { region: str(src.region) } : {}),
+        ...(str(src.capturedAt) ? { capturedAt: str(src.capturedAt) } : {}),
+        ...(str(src.screenshot) ? { screenshot: str(src.screenshot) } : {}),
+        ...(str(src.url) ? { url: str(src.url) } : {}),
+      },
+      ...(str(row.uncertainty) ? { uncertainty: str(row.uncertainty) } : {}),
+      ...(str(row.notes) ? { notes: str(row.notes) } : {}),
+    }
+    out.observations.push(o)
+    out.groups[o.id] = group
   })
   return out
 }

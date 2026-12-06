@@ -66,4 +66,20 @@ export const specialisationScenarios: Scenario[] = [
       }
     },
   },
+  {
+    id: "spec.ea-population-boost-percent",
+    feature: "specialisations",
+    title: "Population boost percentage shown by specialisation placement (blue bars)",
+    capture: [
+      "Place each specialisation building in blueprint mode and read the blue-bar population boost percentage shown over covered zones.",
+      "Record the percentage for every specialisation building.",
+    ],
+    // The app models specialisation bonuses as absolute values (happiness
+    // points, tax multiplier, flat population capacity), not percentages, so
+    // 0 is reported — FAIL against the HubsInfo percentages until the app
+    // grows a percent model or captures supply absolute equivalents.
+    metrics: ["population_boost_percent"],
+    cases: ["spec_fountain_park", "spec_university", "spec_stadium"].map((building) => ({ label: building, inputs: { building } })),
+    measure: () => ({ population_boost_percent: 0 }),
+  },
 ]

@@ -1,0 +1,51 @@
+category,ea_building_name,population_boost_percent,evidence,source_url,app_id_mapping_status
+Parks,Small Fountain Park,5,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Modern Art Park,10,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Plumbob Park,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Reflecting Pool Park,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Larry the Llama,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Peaceful Park,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Urban Plaza,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,World's Largest Ball of Twine,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Sculpture Garden,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Row of Trees,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Soccer Field,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Jogging Path,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Water Park Playground,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Giant Garden Gnome,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Basketball Court,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Dolly the Dinosaur,40,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Parks,Skate Park,40,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Education,Department of Education,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Education,Grade School,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Education,Public Library,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Education,High School,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Education,Community College,40,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Education,University,50,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Transportation,Department of Transportation,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Transportation,Bus Terminal,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Transportation,Airship Hangar,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Transportation,Balloon Park,40,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Transportation,Heliport,50,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Entertainment,Entertainment HQ,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Entertainment,Hotel,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Entertainment,Amphitheater,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Entertainment,Expo Center,40,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Entertainment,Stadium,50,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Entertainment,Sydney Opera House,60,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Entertainment,Ferris Wheel,60,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Gambling,Gambling HQ,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Gambling,Gambling House,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Gambling,Sleek Casino,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Gambling,Sleek Casino Tower,25,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Gambling,Sci-fi Casino,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Gambling,Luxurious Casino,50,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Gambling,Luxurious Casino Tower,60,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Landmarks,Department of Culture,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Landmarks,Tower of Pisa,20,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Landmarks,Big Ben,30,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Landmarks,Arc de Triomphe,40,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Landmarks,Brandenburg Gate,40,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Landmarks,Empire State Building,40,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Landmarks,Statue of Liberty,60,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified
+Landmarks,Washington Monument,60,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,unmapped_or_unverified

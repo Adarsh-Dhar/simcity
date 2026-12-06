@@ -367,7 +367,12 @@ No published value exists for the Game's Port. The wiki describes a Cargo Ship D
 | Crate item and quantity choice (`itemPool`, `generateCargoShip`) | any unlocked material or item, seeded by account, level and arrival | unsourced | https://simcity-buildit.fandom.com/wiki/Cargo_Ship_Dock (commercial items by difficulty) | 2026-11-27 | The source asks for commercial items only. | Invented; kept. | M | approximation |
 | `CITY_WARS_CARD_ROSTER` | 24 reported Disaster Cards: id, name, class size (S/M/L/XL/XXL/A+), rarity, reported target count | unsourced | pack buildit-supplemental-2026-11-30/city_wars/disaster_cards.csv | 2026-11-30 | community_reference; energy, War Supplies, damage and War Points deliberately absent (pack forbids inventing them). | community_reference; not wired into combat. | wars | approximation |
 | `NEW_AREA_SERVICE_BUILDINGS` | 6 new 2026 service building names (Compact/Central Fire, Police, Health) | unsourced | EA Area Services announcement via pack buildit-supplemental-2026-11-30/services | 2026-11-30 | official_announcement_for_name_only; all numeric fields unpublished. | Names recorded only; no BUILDINGS rows until values are captured. | services | approximation |
-| `AREA_SERVICE_UPGRADE_EXTENSIONS` | +2/+3 additional upgrade levels for 9 existing area-service buildings | unsourced | EA Area Services announcement via pack buildit-supplemental-2026-11-30/services | 2026-11-30 | official_announcement; upgrade-level counts only, no costs or effects published. | Recorded as reference; not wired into service upgrade logic pending captures. | services | approximation |
+| `AREA_SERVICE_UPGRADE_EXTENSIONS` | +2/+3 additional upgrade levels for 9 existing area-service buildings | unsourced | EA Area Services announcement via pack buildit-supplemental-2026-11-30/services | 2026-11-30 | official_announcement; upgrade-level counts only, no costs or effects published. | Recorded as reference; buildingIds mapped to runtime ids per pack DEVIN_HANDOFF rule 4; not folded into maxLevel until captures confirm. | services | approximation |
+| `AREA_SERVICE_BUILDINGS` | 9 existing area-service buildings (fire/police/health tiers) as authoritative records | unsourced | https://namu.moe/w/심시티 빌드잇/시설 (community facility tables, last modified 2026-10-14) | 2026-12-06 | Numeric fields deferred to BUILDINGS/serviceLevels at runtime to avoid a second source; records carry provenance and announcedOnly flags. | Structural catalogue only; no independent numeric claims. | services | approximation |
+| `ANNOUNCED_AREA_SERVICE_BUILDINGS` | 6 announced Compact/Central Fire, Police, Health buildings; every numeric field null | unsourced | EA Area Services announcement via pack buildit-supplemental-2026-11-30/services | 2026-11-30 | official_announcement_for_name_only; footprint/capacity/coverage/cost/unlock/maintenance/maxLevel/levels all unpublished. | Names recorded only; BUILDINGS rows are retired placeholders, not playable. | services | approximation |
+| `ALL_AREA_SERVICE_BUILDINGS` | union of existing + announced area-service records | unsourced | derived from AREA_SERVICE_BUILDINGS + ANNOUNCED_AREA_SERVICE_BUILDINGS | 2026-12-06 | Derived identifier list; holds no game value of its own. | Convenience export. | services | approximation |
+| `SERVICE_LEVEL_DATA` | per-level capacity ladders for 25 service buildings (power/water/sewage/garbage/fire/police/health): full per-level sequences, maxLevel, null upgradeCost | unsourced | https://namu.moe/w/심시티 빌드잇/시설 + 19 Nov 2026 Services 2.0 community chart (plasma-boy.github.io/services-chart-2.0, reddit r/SCBuildIt post 1y0l4xt) | 2026-12-06 | community_reference; the chart publishes every level's capacity — no interpolation needed. Conflicts with older wikiwiki-derived static capacities recorded per building (e.g. coal 12 vs 10, small sewage 7 vs 55, deluxe wind L1 30 vs 15, compost L1 90 vs 55). | Per-level values are community_reference pending in-game capture; static BuildingDef level-1 values mirror the chart. | services | approximation |
+| `SERVICE_LEVELS_BY_ID` | derived map of SERVICE_LEVEL_DATA by buildingId | unsourced | none found | 2026-12-06 | Derived identifier map; holds no game value of its own. | Convenience export. | services | approximation |
 ## Architect_Shop catalogue (`lib/game/architect.catalogue.ts`, buildit-mechanics-parity-rebuild task 11.2)
 | Constant | Value | Status | Source | Retrieved | Reason | Placeholder rationale | Area | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -401,7 +406,7 @@ Constants of `DELIVERY`. No published Delivery_Task, slot or trip-time data was 
 
 One row per `BUILDINGS` key and attribute (Requirement 14.2), replacing the earlier rows that grouped buildings by category. Attributes: `cost`, `buildTime` (seconds), `footprint` (width x height in tiles), `unlockLevel` and `capacity`. `capacity` has a row only for a building that defines one (`HOUSING_CAPACITY`, `storageCapacity` or `service.capacity`); a building with no capacity has no `capacity` row. `lib/game/building-sources.test.ts` fails and names each `BUILDINGS` key, or key and attribute, that has no row here.
 
-Totals: 266 buildings, 1089 rows (266 `cost`, 266 `buildTime`, 266 `footprint`, 266 `unlockLevel`, 25 `capacity`); 156 `sourced` and 933 `unsourced`. `vu_tower` has sourced values: `cost`, `buildTime` and the population gate of `unlockLevel` (the `unlockLevel` row is sourced for the population gate; the level 1 value is not stated by the source). `meteorology_center` has sourced `cost` (free) and `unlockLevel` (level 7, one per Region) from the EA announcement of 2026-08-11. `epic_department` has sourced `cost` (free) and `unlockLevel` (level 16) from the Epic Projects sources of 2026-11-29. No page retrieved in this audit states any other per-building value, so those values stay as in `lib/game/config.ts` and appear in the Residual_Gap_List. The per-building status (`matched`, `changed`, `not_sourced`) is in `docs/parity-audit.md`, "Base catalogue diff". The Game values in `config.ts` are unchanged by this task.
+Totals: 272 buildings, 1120 rows (272 `cost`, 272 `buildTime`, 272 `footprint`, 272 `unlockLevel`, 32 `capacity`); 163 `sourced` and 957 `unsourced`. `vu_tower` has sourced values: `cost`, `buildTime` and the population gate of `unlockLevel` (the `unlockLevel` row is sourced for the population gate; the level 1 value is not stated by the source). `meteorology_center` has sourced `cost` (free) and `unlockLevel` (level 7, one per Region) from the EA announcement of 2026-08-11. `epic_department` has sourced `cost` (free) and `unlockLevel` (level 16) from the Epic Projects sources of 2026-11-29. No page retrieved in this audit states any other per-building value, so those values stay as in `lib/game/config.ts` and appear in the Residual_Gap_List. The per-building status (`matched`, `changed`, `not_sourced`) is in `docs/parity-audit.md`, "Base catalogue diff". The Game values in `config.ts` are unchanged by this task.
 
 | Building attribute | Value | Status | Source URL | Retrieved on | Reason | Placeholder rationale | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -974,32 +979,32 @@ Totals: 266 buildings, 1089 rows (266 `cost`, 266 `buildTime`, 266 `footprint`, 
 | `sewage_outlet.buildTime` | 300 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `sewage_outlet.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `sewage_outlet.unlockLevel` | level 8 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `sewage_outlet.capacity` | 28 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_outlet.capacity` | 90 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 | `sewage_plant.cost` | 35_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `sewage_plant.buildTime` | 900 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `sewage_plant.footprint` | 3x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `sewage_plant.unlockLevel` | level 8 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `sewage_plant.capacity` | 55 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `sewage_plant.capacity` | 180 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 | `garbage_dump.cost` | 12_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `garbage_dump.buildTime` | 300 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `garbage_dump.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `garbage_dump.unlockLevel` | level 14 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `garbage_dump.capacity` | 31 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_dump.capacity` | 135 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 | `recycling_center.cost` | 60_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `recycling_center.buildTime` | 900 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `recycling_center.footprint` | 4x4 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `recycling_center.unlockLevel` | level 14 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `recycling_center.capacity` | 70 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `recycling_center.capacity` | 450 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 | `septic_tank.cost` | 4_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `septic_tank.buildTime` | 120 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `septic_tank.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `septic_tank.unlockLevel` | level 8 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `septic_tank.capacity` | 7 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `septic_tank.capacity` | 55 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 | `compost_site.cost` | 6_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `compost_site.buildTime` | 120 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `compost_site.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `compost_site.unlockLevel` | level 14 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `compost_site.capacity` | 15 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `compost_site.capacity` | 55 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 | `water_works.cost` | 2_400 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `water_works.buildTime` | 900 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `water_works.footprint` | 4x4 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
@@ -1030,7 +1035,7 @@ Totals: 266 buildings, 1089 rows (266 `cost`, 266 `buildTime`, 266 `footprint`, 
 | `fire_station.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `fire_station.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `fire_station.unlockLevel` | level 5 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `fire_station.capacity` | 25 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_station.capacity` | 100 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 | `police_station.cost` | 9_400 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `police_station.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `police_station.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
@@ -1048,7 +1053,7 @@ Totals: 266 buildings, 1089 rows (266 `cost`, 266 `buildTime`, 266 `footprint`, 
 | `fire_post.buildTime` | 240 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `fire_post.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `fire_post.unlockLevel` | level 5 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `fire_post.capacity` | 16 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_post.capacity` | 50 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 | `fire_hq.cost` | 21_000 coins | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `fire_hq.buildTime` | 1200 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `fire_hq.footprint` | 4x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
@@ -1069,6 +1074,37 @@ Totals: 266 buildings, 1089 rows (266 `cost`, 266 `buildTime`, 266 `footprint`, 
 | `hospital.buildTime` | 1500 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `hospital.footprint` | 4x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `hospital.unlockLevel` | level 16 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `fire_hq.capacity` | 200 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table; level-1 anchor of the 200~2000 range | — | verified |
+| `police_kiosk.capacity` | 100 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table; level-1 anchor of the 100~200 range | — | verified |
+| `police_station.capacity` | 200 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table; level-1 anchor of the 200~600 range | — | verified |
+| `police_hq.capacity` | 250 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table; level-1 anchor of the 250~2500 range | — | verified |
+| `first_aid_post.capacity` | 100 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table; level-1 anchor of the 100~200 range | — | verified |
+| `clinic.capacity` | 200 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table; level-1 anchor of the 200~600 range | — | verified |
+| `hospital.capacity` | 250 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table; level-1 anchor of the 250~2500 range | — | verified |
+| `compact_fire_station.cost` | free | unsourced | https://www.ea.com/games/simcity/simcity-buildit/news (Area Services announcement, names only) | 2026-12-06 | EA confirms the building name and improved capacity; no cost published. | Retired placeholder — not placeable until captures supply values. | approximation |
+| `compact_fire_station.buildTime` | 0 s | unsourced | same announcement | 2026-12-06 | No build time published. | Retired placeholder. | approximation |
+| `compact_fire_station.footprint` | 3x2 | unsourced | same announcement | 2026-12-06 | No footprint published; 3x2 placeholder keeps same-footprint model variety. | Retired placeholder. | approximation |
+| `compact_fire_station.unlockLevel` | level 1 | unsourced | same announcement | 2026-12-06 | No unlock requirement published. | Retired placeholder. | approximation |
+| `compact_police_station.cost` | free | unsourced | same announcement | 2026-12-06 | No cost published. | Retired placeholder. | approximation |
+| `compact_police_station.buildTime` | 0 s | unsourced | same announcement | 2026-12-06 | No build time published. | Retired placeholder. | approximation |
+| `compact_police_station.footprint` | 3x2 | unsourced | same announcement | 2026-12-06 | No footprint published. | Retired placeholder. | approximation |
+| `compact_police_station.unlockLevel` | level 1 | unsourced | same announcement | 2026-12-06 | No unlock requirement published. | Retired placeholder. | approximation |
+| `compact_health_clinic.cost` | free | unsourced | same announcement | 2026-12-06 | No cost published. | Retired placeholder. | approximation |
+| `compact_health_clinic.buildTime` | 0 s | unsourced | same announcement | 2026-12-06 | No build time published. | Retired placeholder. | approximation |
+| `compact_health_clinic.footprint` | 3x2 | unsourced | same announcement | 2026-12-06 | No footprint published. | Retired placeholder. | approximation |
+| `compact_health_clinic.unlockLevel` | level 1 | unsourced | same announcement | 2026-12-06 | No unlock requirement published. | Retired placeholder. | approximation |
+| `central_fire_station.cost` | free | unsourced | same announcement | 2026-12-06 | No cost published. | Retired placeholder. | approximation |
+| `central_fire_station.buildTime` | 0 s | unsourced | same announcement | 2026-12-06 | No build time published. | Retired placeholder. | approximation |
+| `central_fire_station.footprint` | 4x3 | unsourced | same announcement | 2026-12-06 | No footprint published. | Retired placeholder. | approximation |
+| `central_fire_station.unlockLevel` | level 1 | unsourced | same announcement | 2026-12-06 | No unlock requirement published. | Retired placeholder. | approximation |
+| `central_police_station.cost` | free | unsourced | same announcement | 2026-12-06 | No cost published. | Retired placeholder. | approximation |
+| `central_police_station.buildTime` | 0 s | unsourced | same announcement | 2026-12-06 | No build time published. | Retired placeholder. | approximation |
+| `central_police_station.footprint` | 4x3 | unsourced | same announcement | 2026-12-06 | No footprint published. | Retired placeholder. | approximation |
+| `central_police_station.unlockLevel` | level 1 | unsourced | same announcement | 2026-12-06 | No unlock requirement published. | Retired placeholder. | approximation |
+| `central_health_clinic.cost` | free | unsourced | same announcement | 2026-12-06 | No cost published. | Retired placeholder. | approximation |
+| `central_health_clinic.buildTime` | 0 s | unsourced | same announcement | 2026-12-06 | No build time published. | Retired placeholder. | approximation |
+| `central_health_clinic.footprint` | 4x3 | unsourced | same announcement | 2026-12-06 | No footprint published. | Retired placeholder. | approximation |
+| `central_health_clinic.unlockLevel` | level 1 | unsourced | same announcement | 2026-12-06 | No unlock requirement published. | Retired placeholder. | approximation |
 | `kindergarten.cost` | 600 coins | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `kindergarten.buildTime` | 300 s | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
 | `kindergarten.footprint` | 2x2 | unsourced | none found | 2026-11-28 | No source states this value for this building. | Existing catalogue value kept (TUNE). | approximation |
@@ -1493,7 +1529,7 @@ Totals: 266 buildings, 1089 rows (266 `cost`, 266 `buildTime`, 266 `footprint`, 
 | `garbage_incinerator.buildTime` | 600 s | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `garbage_incinerator.footprint` | 2x2 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
 | `garbage_incinerator.unlockLevel` | level 14 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
-| `garbage_incinerator.capacity` | 40 | sourced | https://wikiwiki.jp/simcitybuild | 2026-11-30 | EA Services 2.0 community table | — | verified |
+| `garbage_incinerator.capacity` | 110 | sourced | https://namu.moe/w/심시티 빌드잇/시설 | 2026-12-06 | EA Services 2.0 community facility table (namu.moe mirror of namu.wiki) | — | verified |
 
 ### Residential upgrades, service coverage, specialization bonuses and level progression (Requirements 17.4, 17.5)
 
@@ -1694,6 +1730,7 @@ Per-stage data for the residential Building_Plan lifecycle, one `ResidentialDefi
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `RESIDENTIAL_DEFINITIONS` | 15 residential types: Residential Zone, Old Town House, Latin America Zone, Kyoto House, Florentine Zone, Art Nouveau Zone, Parisian/London Town/Tokyo Town/OMEGA Zones and the five regional zones | sourced | https://simcity-buildit.fandom.com/wiki/Residential_Buildings and https://wikiwiki.jp/simcitybuild | 2026-11-29 | — | Roster, max populations, demand classes, unlock requirements and 2x2 footprints from community tables; airport-gated, NeoMall-gated and regional types are placeable through `unlockCondition` (Milestone 2). | residential | verified |
 | `RESIDENTIAL_DEFINITION_IDS` | derived list of `RESIDENTIAL_DEFINITIONS` keys | unsourced | none found | 2026-11-29 | Derived identifier list; holds no game value of its own. | Convenience export. | residential | approximation |
+| `RESIDENTIAL_DEMAND_PROFILES` | per-family demand profiles: `demandByStage` populated from the 19 Nov 2026 Services 2.0 community chart, `demandClass`, `demandClassEvidence`, `populationByStage` (null where unpublished) | unsourced | https://plasma-boy.github.io/services-chart-2.0 + namu.moe residential tables | 2026-12-06 | community_reference for the per-stage demand matrix (82 observations in tests/buildit-parity/references/services.json); population stage values remain community/ea_official per references/population.json. | Chart values are community_reference pending in-game capture; stages the chart does not cover fall back to class units 1/2/5. | residential | approximation |
 | `RESIDENTIAL_SERVICE_DEMAND_UNITS.low` | `1` unit of each service network | sourced | https://simcity-buildit.fandom.com/wiki/Residential_Buildings and https://wikiwiki.jp/simcitybuild | 2026-11-29 | — | — | residential | verified |
 | `RESIDENTIAL_SERVICE_DEMAND_UNITS.medium` | `2` units of each service network | sourced | https://simcity-buildit.fandom.com/wiki/Residential_Buildings and https://wikiwiki.jp/simcitybuild | 2026-11-29 | — | — | residential | verified |
 | `RESIDENTIAL_SERVICE_DEMAND_UNITS.high` | `5` units of each service network | sourced | https://simcity-buildit.fandom.com/wiki/Residential_Buildings and https://wikiwiki.jp/simcitybuild | 2026-11-29 | — | — | residential | verified |

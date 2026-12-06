@@ -1,5 +1,900 @@
 {
   "group": "population",
-  "description": "Residential population capacity by evolution stage, and stage counts. Fill from in-game captures (residential_stage_capture_template.csv).",
-  "observations": []
+  "description": "Residential population capacity by evolution stage, stage counts and max capacities (public reference export 2026-12-06; HubsInfo/Fandom community schedules plus EA Kyoto announcement).",
+  "observations": [
+    {
+      "id": "community-residential-residential_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "Residential Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Residential_Zone"
+      },
+      "inputs": {
+        "definition": "residential_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-residential_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 1836,
+      "evidence": "community",
+      "source": {
+        "description": "Residential Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Residential_Zone"
+      },
+      "inputs": {
+        "definition": "residential_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-cozy_homes-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 4,
+      "evidence": "community",
+      "source": {
+        "description": "Cozy Homes: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Cozy_Homes"
+      },
+      "inputs": {
+        "definition": "cozy_homes"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-cozy_homes-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 1836,
+      "evidence": "community",
+      "source": {
+        "description": "Cozy Homes: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Cozy_Homes"
+      },
+      "inputs": {
+        "definition": "cozy_homes"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-kyoto_house-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 4,
+      "evidence": "community",
+      "source": {
+        "description": "Kyoto House: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Kyoto_House"
+      },
+      "inputs": {
+        "definition": "kyoto_house"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-kyoto_house-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 1836,
+      "evidence": "community",
+      "source": {
+        "description": "Kyoto House: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Kyoto_House"
+      },
+      "inputs": {
+        "definition": "kyoto_house"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-florentine_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 4,
+      "evidence": "community",
+      "source": {
+        "description": "Florentine Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Florentine_Zone"
+      },
+      "inputs": {
+        "definition": "florentine_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-florentine_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 1836,
+      "evidence": "community",
+      "source": {
+        "description": "Florentine Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Florentine_Zone"
+      },
+      "inputs": {
+        "definition": "florentine_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-art_nouveau_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 4,
+      "evidence": "community",
+      "source": {
+        "description": "Art Nouveau Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Art_Nouveau_Zone"
+      },
+      "inputs": {
+        "definition": "art_nouveau_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-art_nouveau_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 1836,
+      "evidence": "community",
+      "source": {
+        "description": "Art Nouveau Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Art_Nouveau_Zone"
+      },
+      "inputs": {
+        "definition": "art_nouveau_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-old_town_house-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 2,
+      "evidence": "community",
+      "source": {
+        "description": "Old Town House: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Old_Town_House"
+      },
+      "inputs": {
+        "definition": "old_town_house"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-old_town_house-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 300,
+      "evidence": "community",
+      "source": {
+        "description": "Old Town House: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Old_Town_House"
+      },
+      "inputs": {
+        "definition": "old_town_house"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-latin_america_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 4,
+      "evidence": "community",
+      "source": {
+        "description": "Latin America Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Latin_America_Zone"
+      },
+      "inputs": {
+        "definition": "latin_america_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-latin_america_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 1836,
+      "evidence": "community",
+      "source": {
+        "description": "Latin America Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Latin_America_Zone"
+      },
+      "inputs": {
+        "definition": "latin_america_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-parisian_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "Parisian Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Parisian_Zone"
+      },
+      "inputs": {
+        "definition": "parisian_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-parisian_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2019,
+      "evidence": "community",
+      "source": {
+        "description": "Parisian Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Parisian_Zone"
+      },
+      "inputs": {
+        "definition": "parisian_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-london_town_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "London Town Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/London_Town_Zone"
+      },
+      "inputs": {
+        "definition": "london_town_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-london_town_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2111,
+      "evidence": "community",
+      "source": {
+        "description": "London Town Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/London_Town_Zone"
+      },
+      "inputs": {
+        "definition": "london_town_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-tokyo_town_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "Tokyo Town Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Tokyo_Town_Zone"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-tokyo_town_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2204,
+      "evidence": "community",
+      "source": {
+        "description": "Tokyo Town Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Tokyo_Town_Zone"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-omega_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "OMEGA Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/OMEGA_Zone"
+      },
+      "inputs": {
+        "definition": "omega_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-omega_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2550,
+      "evidence": "community",
+      "source": {
+        "description": "OMEGA Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/OMEGA_Zone"
+      },
+      "inputs": {
+        "definition": "omega_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-green_valley_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "Green Valley Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Green_Valley_Zone"
+      },
+      "inputs": {
+        "definition": "green_valley_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-green_valley_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2347,
+      "evidence": "community",
+      "source": {
+        "description": "Green Valley Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Green_Valley_Zone"
+      },
+      "inputs": {
+        "definition": "green_valley_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-cactus_canyon_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "Cactus Canyon Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Cactus_Canyon_Zone"
+      },
+      "inputs": {
+        "definition": "cactus_canyon_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-cactus_canyon_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2347,
+      "evidence": "community",
+      "source": {
+        "description": "Cactus Canyon Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Cactus_Canyon_Zone"
+      },
+      "inputs": {
+        "definition": "cactus_canyon_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-sunny_isles_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "Sunny Isles Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Sunny_Isles_Zone"
+      },
+      "inputs": {
+        "definition": "sunny_isles_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-sunny_isles_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2347,
+      "evidence": "community",
+      "source": {
+        "description": "Sunny Isles Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Sunny_Isles_Zone"
+      },
+      "inputs": {
+        "definition": "sunny_isles_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-frosty_fjords_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "Frosty Fjords Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Frosty_Fjords_Zone"
+      },
+      "inputs": {
+        "definition": "frosty_fjords_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-frosty_fjords_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2347,
+      "evidence": "community",
+      "source": {
+        "description": "Frosty Fjords Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Frosty_Fjords_Zone"
+      },
+      "inputs": {
+        "definition": "frosty_fjords_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-limestone_cliffs_zone-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 6,
+      "evidence": "community",
+      "source": {
+        "description": "Limestone Cliffs Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Limestone_Cliffs_Zone"
+      },
+      "inputs": {
+        "definition": "limestone_cliffs_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-limestone_cliffs_zone-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 2347,
+      "evidence": "community",
+      "source": {
+        "description": "Limestone Cliffs Zone: community-maintained residential building reference page; not an EA capture or EA-authored numerical specification.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Limestone_Cliffs_Zone"
+      },
+      "inputs": {
+        "definition": "limestone_cliffs_zone"
+      },
+      "notes": "Use as a provisional community reference. Confirm stage count and maximum population in a current live-game capture."
+    },
+    {
+      "id": "community-residential-residential_zone-stage0-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 52,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Residential Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 0
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-residential_zone-stage1-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 104,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Residential Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 1
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-residential_zone-stage2-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 154,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Residential Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 2
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-residential_zone-stage3-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 313,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Residential Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 3
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-residential_zone-stage4-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 752,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Residential Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 4
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-residential_zone-stage5-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 836,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Residential Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 5
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-tokyo_town_zone-stage0-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 52,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Tokyo Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 0
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-tokyo_town_zone-stage1-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 125,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Tokyo Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 1
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-tokyo_town_zone-stage2-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 185,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Tokyo Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 2
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-tokyo_town_zone-stage3-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 375,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Tokyo Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 3
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-tokyo_town_zone-stage4-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 902,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Tokyo Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 4
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-tokyo_town_zone-stage5-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 2206,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Tokyo Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 5
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-parisian_zone-stage0-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 52,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Paris Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 0
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-parisian_zone-stage1-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 125,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Paris Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 1
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-parisian_zone-stage2-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 185,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Paris Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 2
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-parisian_zone-stage3-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 375,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Paris Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 3
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-parisian_zone-stage4-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 902,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Paris Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 4
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "community-residential-parisian_zone-stage5-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 2019,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Residential Zones page, Paris Town Zone Upgrade Schedule; community-maintained, field labelled Population Increase.",
+        "url": "https://scbuildit.hubsinfo.net/residential-zones/"
+      },
+      "inputs": {
+        "definition": "parisian_zone",
+        "stage": 5
+      },
+      "notes": "Community-reported per-tier population value. Confirm the tier/value in the current game before treating it as EA-captured."
+    },
+    {
+      "id": "ea_official-residential-kyoto_house-stage0-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 52,
+      "evidence": "ea_official",
+      "source": {
+        "description": "Post by EA staff member EA_Lanna on EA's official discussion site, Discover and build your own Kyoto; explicitly lists population at levels 1-4.",
+        "url": "https://forums.ea.com/discussions/simcity-buildit-en/discover-and-build-your-own-kyoto/12378035"
+      },
+      "inputs": {
+        "definition": "kyoto_house",
+        "stage": 0
+      },
+      "notes": "EA Community Manager forum post publishes these Kyoto tier populations. This is EA-authored forum guidance, not a user screenshot capture."
+    },
+    {
+      "id": "ea_official-residential-kyoto_house-stage1-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 104,
+      "evidence": "ea_official",
+      "source": {
+        "description": "Post by EA staff member EA_Lanna on EA's official discussion site, Discover and build your own Kyoto; explicitly lists population at levels 1-4.",
+        "url": "https://forums.ea.com/discussions/simcity-buildit-en/discover-and-build-your-own-kyoto/12378035"
+      },
+      "inputs": {
+        "definition": "kyoto_house",
+        "stage": 1
+      },
+      "notes": "EA Community Manager forum post publishes these Kyoto tier populations. This is EA-authored forum guidance, not a user screenshot capture."
+    },
+    {
+      "id": "ea_official-residential-kyoto_house-stage2-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 313,
+      "evidence": "ea_official",
+      "source": {
+        "description": "Post by EA staff member EA_Lanna on EA's official discussion site, Discover and build your own Kyoto; explicitly lists population at levels 1-4.",
+        "url": "https://forums.ea.com/discussions/simcity-buildit-en/discover-and-build-your-own-kyoto/12378035"
+      },
+      "inputs": {
+        "definition": "kyoto_house",
+        "stage": 2
+      },
+      "notes": "EA Community Manager forum post publishes these Kyoto tier populations. This is EA-authored forum guidance, not a user screenshot capture."
+    },
+    {
+      "id": "ea_official-residential-kyoto_house-stage3-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 1836,
+      "evidence": "ea_official",
+      "source": {
+        "description": "Post by EA staff member EA_Lanna on EA's official discussion site, Discover and build your own Kyoto; explicitly lists population at levels 1-4.",
+        "url": "https://forums.ea.com/discussions/simcity-buildit-en/discover-and-build-your-own-kyoto/12378035"
+      },
+      "inputs": {
+        "definition": "kyoto_house",
+        "stage": 3
+      },
+      "notes": "EA Community Manager forum post publishes these Kyoto tier populations. This is EA-authored forum guidance, not a user screenshot capture."
+    },
+    {
+      "id": "ea-official-kyoto-house-stages",
+      "scenario": "population.stage-count",
+      "metric": "stages",
+      "expected": 4,
+      "evidence": "ea_official",
+      "source": {
+        "description": "EA-authored post states Kyoto House has four population tiers and gives populations 52, 104, 313, 1,836. This is EA-authored guidance, not a direct screenshot capture.",
+        "url": "https://forums.ea.com/discussions/simcity-buildit-en/discover-and-build-your-own-kyoto/12378035"
+      },
+      "inputs": {
+        "definition": "kyoto_house"
+      },
+      "notes": "EA-published Kyoto fact. Verify in the current game after any later residential updates."
+    },
+    {
+      "id": "ea-official-kyoto-house-max_capacity",
+      "scenario": "population.stage-count",
+      "metric": "max_capacity",
+      "expected": 1836,
+      "evidence": "ea_official",
+      "source": {
+        "description": "EA-authored post states Kyoto House has four population tiers and gives populations 52, 104, 313, 1,836. This is EA-authored guidance, not a direct screenshot capture.",
+        "url": "https://forums.ea.com/discussions/simcity-buildit-en/discover-and-build-your-own-kyoto/12378035"
+      },
+      "inputs": {
+        "definition": "kyoto_house"
+      },
+      "notes": "EA-published Kyoto fact. Verify in the current game after any later residential updates."
+    },
+    {
+      "id": "community-fandom-residential_zone-stage5-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 1836,
+      "evidence": "community",
+      "source": {
+        "description": "Residential Zone max-population listing (Fandom Residential Zone page) applied to the final stage; conflicts with the HubsInfo Population-Increase schedule value of 836 \u2014 discrepancy preserved pending in-game capture.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Residential_Zone"
+      },
+      "inputs": {
+        "definition": "residential_zone",
+        "stage": 5
+      },
+      "notes": "Same published max (1836) as community-residential-residential_zone-max_capacity; recorded here so the two disagreeing community schedules surface as CONFLICT rather than a false FAIL."
+    },
+    {
+      "id": "community-fandom-tokyo_town_zone-stage5-capacity",
+      "scenario": "population.stage-capacity",
+      "metric": "capacity",
+      "expected": 2204,
+      "evidence": "community",
+      "source": {
+        "description": "Tokyo Town Zone max-population listing (Fandom Tokyo Town Zone page) applied to the final stage; conflicts with the HubsInfo Population-Increase schedule value of 2206 \u2014 discrepancy preserved pending in-game capture.",
+        "url": "https://simcity-buildit.fandom.com/wiki/Tokyo_Town_Zone"
+      },
+      "inputs": {
+        "definition": "tokyo_town_zone",
+        "stage": 5
+      },
+      "notes": "Same published max (2204) as community-residential-tokyo_town_zone-max_capacity; recorded here so the two disagreeing community schedules surface as CONFLICT rather than a false FAIL."
+    }
+  ]
 }

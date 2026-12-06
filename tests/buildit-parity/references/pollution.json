@@ -1,5 +1,126 @@
 {
   "group": "pollution",
-  "description": "Happiness lost to pollution sources and how far the effect reaches.",
-  "observations": []
+  "description": "Happiness lost to pollution sources and how far the effect reaches (HubsInfo dirty-area tile counts, community reference).",
+  "observations": [
+    {
+      "id": "community-pollution-dirty-area-power_plant-dirty_area_tiles",
+      "scenario": "pollution.dirty-area",
+      "metric": "dirty_area_tiles",
+      "expected": 100,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List community database reports Dirty Area as a tile count. This is the reported area count; no square-root conversion into width/height is made.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "power_plant"
+      },
+      "notes": "Community reference only. Area count does not establish exact rectangle geometry or the observed happiness-loss boundary; verify in-game."
+    },
+    {
+      "id": "community-pollution-dirty-area-oil_power_plant-dirty_area_tiles",
+      "scenario": "pollution.dirty-area",
+      "metric": "dirty_area_tiles",
+      "expected": 64,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List community database reports Dirty Area as a tile count. This is the reported area count; no square-root conversion into width/height is made.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "oil_power_plant"
+      },
+      "notes": "Community reference only. Area count does not establish exact rectangle geometry or the observed happiness-loss boundary; verify in-game."
+    },
+    {
+      "id": "community-pollution-dirty-area-nuclear_power_plant-dirty_area_tiles",
+      "scenario": "pollution.dirty-area",
+      "metric": "dirty_area_tiles",
+      "expected": 144,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List community database reports Dirty Area as a tile count. This is the reported area count; no square-root conversion into width/height is made.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "nuclear_power_plant"
+      },
+      "notes": "Community reference only. Area count does not establish exact rectangle geometry or the observed happiness-loss boundary; verify in-game."
+    },
+    {
+      "id": "community-pollution-dirty-area-sewage_outlet-dirty_area_tiles",
+      "scenario": "pollution.dirty-area",
+      "metric": "dirty_area_tiles",
+      "expected": 144,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List community database reports Dirty Area as a tile count. This is the reported area count; no square-root conversion into width/height is made.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "sewage_outlet"
+      },
+      "notes": "Community reference only. Area count does not establish exact rectangle geometry or the observed happiness-loss boundary; verify in-game."
+    },
+    {
+      "id": "community-pollution-dirty-area-garbage_dump-dirty_area_tiles",
+      "scenario": "pollution.dirty-area",
+      "metric": "dirty_area_tiles",
+      "expected": 144,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List community database reports Dirty Area as a tile count. This is the reported area count; no square-root conversion into width/height is made.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "garbage_dump"
+      },
+      "notes": "Community reference only. Area count does not establish exact rectangle geometry or the observed happiness-loss boundary; verify in-game."
+    },
+    {
+      "id": "community-pollution-dirty-area-garbage_incinerator-dirty_area_tiles",
+      "scenario": "pollution.dirty-area",
+      "metric": "dirty_area_tiles",
+      "expected": 256,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List community database reports Dirty Area as a tile count. This is the reported area count; no square-root conversion into width/height is made.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "garbage_incinerator"
+      },
+      "notes": "Community reference only. Area count does not establish exact rectangle geometry or the observed happiness-loss boundary; verify in-game."
+    },
+    {
+      "id": "community-pollution-dirty-area-septic_tank-dirty_area_tiles",
+      "scenario": "pollution.dirty-area",
+      "metric": "dirty_area_tiles",
+      "expected": 100,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List community database reports Dirty Area as a tile count. This is the reported area count; no square-root conversion into width/height is made.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "septic_tank"
+      },
+      "notes": "Community reference only. Area count does not establish exact rectangle geometry or the observed happiness-loss boundary; verify in-game."
+    },
+    {
+      "id": "community-pollution-dirty-area-compost_site-dirty_area_tiles",
+      "scenario": "pollution.dirty-area",
+      "metric": "dirty_area_tiles",
+      "expected": 100,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List community database reports Dirty Area as a tile count. This is the reported area count; no square-root conversion into width/height is made.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "compost_site"
+      },
+      "notes": "Community reference only. Area count does not establish exact rectangle geometry or the observed happiness-loss boundary; verify in-game."
+    }
+  ]
 }

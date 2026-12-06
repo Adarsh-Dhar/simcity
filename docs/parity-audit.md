@@ -386,7 +386,7 @@ Each subsection covers one Omitted_System. This section is the audit as of 2026-
 
 ## Base catalogue diff (Requirement 17, Requirement 14.5)
 
-One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 266 buildings, 27 `changed`, 33 `matched`, 206 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (1039 in total); the existing catalogue value is kept for each.
+One row per `BUILDINGS` key with exactly one status. `matched`: every sourced value equals the catalogue value. `changed`: a sourced value differs from the previous catalogue value and now equals the sourced value. `not_sourced`: no attribute has a source. "Sourced attributes" counts attributes with a source out of the attributes recorded for that building (see `docs/parity-sources.md`, "Base building catalogue"). Totals: 272 buildings, 27 `changed`, 33 `matched`, 212 `not_sourced`. Each unsourced attribute is a Residual_Gap_List entry (957 in total); the existing catalogue value is kept for each.
 
 | Building | Category | Status | Sourced attributes | Changed fields |
 | --- | --- | --- | --- | --- |
@@ -538,6 +538,12 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `first_aid_post` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
 | `clinic` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
 | `hospital` | service | changed | 4/4 | values updated to EA Services 2.0 community tables (wikiwiki.jp/simcitybuild) |
+| `compact_fire_station` | service | not_sourced | 0/4 | none |
+| `compact_police_station` | service | not_sourced | 0/4 | none |
+| `compact_health_clinic` | service | not_sourced | 0/4 | none |
+| `central_fire_station` | service | not_sourced | 0/4 | none |
+| `central_police_station` | service | not_sourced | 0/4 | none |
+| `central_health_clinic` | service | not_sourced | 0/4 | none |
 | `school` | service | not_sourced | 0/5 | none |
 | `kindergarten` | service | not_sourced | 0/5 | none |
 | `college` | service | not_sourced | 0/5 | none |
@@ -657,7 +663,7 @@ One row per `BUILDINGS` key with exactly one status. `matched`: every sourced va
 | `aurora_pavilion` | park | not_sourced | 0/4 | none |
 | `beacon_arch` | park | not_sourced | 0/4 | none |
 
-Totals: 266 buildings, 27 `changed`, 33 `matched`, 206 `not_sourced`.
+Totals: 272 buildings, 27 `changed`, 33 `matched`, 212 `not_sourced`.
 ## Parity status table
 
 This table replaces the 12-item acceptance checklist. It is the status of the 21 audited systems at the end of `buildit-parity-audit-remediation`, updated 2026-11-29. `complete` means every listed behavior has a passing automated test **and** no open item is an unsourced gameplay value; a system whose mechanics run on `approximation` (unsourced placeholder) values is `partial` even when its code and tests are complete. `partial` means a listed behavior has a known gap, including unsourced gameplay values. Previous status is the status in the 2026-11-27 checklist (the 12 checklist items were split into these rows); `not audited` means the system had no row. `lib/game/parity-audit.test.ts` checks this table.
@@ -666,8 +672,8 @@ This table replaces the 12-item acceptance checklist. It is the status of the 21
 - Retrieval date: 2026-11-28
 - Sourced before: 37
 - Unsourced before: 222
-- Sourced after: 309
-- Unsourced after: 1195
+- Sourced after: 316
+- Unsourced after: 1225
 - Drone_Dispatcher call sites: 1 (outside tests: `lib/game/serviceEvents.ts:109`, called from `settleServiceEvents`, which `lib/game/engine.ts:1772` calls from `settle()`)
 
 Counting method for the sourced and unsourced counts (recounted 2026-11-29 under the canonical rule; `lib/game/parity-counts.test.ts` regenerates them): rows of `docs/parity-sources.md` whose cell under the table's `Status` column is `sourced` or `unsourced`, counted over all tables. "Before" is the ledger at commit `0186f9b` (HEAD when this spec began) recounted under the same rule: 37 sourced and 222 unsourced (the earlier figure of 199 used a literal third-column count that missed rows in tables whose `Status` column is not third). "After" is the ledger now: 192 sourced and 1,271 unsourced (recounted 2026-11-30). Of the "after" rows, 1,072 are the per-building base catalogue rows (40 sourced, 1,032 unsourced); without them the count is 152 sourced and 239 unsourced.

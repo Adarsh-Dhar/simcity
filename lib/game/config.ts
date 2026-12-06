@@ -1066,7 +1066,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 4500 },
     buildSeconds: 600,
     unlockLevel: 1,
-    provides: { power: 12, range: 0 },
+    provides: { power: 10, range: 0 },
     pollution: 2,
     dirtyArea: { width: 10, height: 10 },
     jobs: 4,
@@ -1081,7 +1081,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 600,
     unlockLevel: 1,
     unlockPopulation: 2000,
-    provides: { power: 22, range: 0 },
+    provides: { power: 15, range: 0 },
     jobs: 4,
   },
   {
@@ -1094,7 +1094,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 600,
     unlockLevel: 1,
     unlockPopulation: 23000,
-    provides: { power: 35, range: 0 },
+    provides: { power: 20, range: 0 },
     jobs: 4,
   },
   {
@@ -1120,7 +1120,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 600,
     unlockLevel: 1,
     unlockPopulation: 40000,
-    provides: { power: 40, range: 0 },
+    provides: { power: 35, range: 0 },
     pollution: 2,
     dirtyArea: { width: 8, height: 8 },
     jobs: 6,
@@ -1135,7 +1135,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 900,
     unlockLevel: 1,
     unlockPopulation: 70000,
-    provides: { power: 60, range: 0 },
+    provides: { power: 90, range: 0 },
     pollution: 2,
     dirtyArea: { width: 12, height: 12 },
     jobs: 10,
@@ -1149,7 +1149,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 90000 },
     buildSeconds: 1800,
     unlockLevel: 1,
-    provides: { power: 75, range: 0 },
+    provides: { power: 450, range: 0 },
     jobs: 14,
   },
   {
@@ -1161,7 +1161,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 6000 },
     buildSeconds: 300,
     unlockLevel: 1,
-    provides: { water: 9, range: 0 },
+    provides: { water: 10, range: 0 },
   },
   {
     id: "water_pump",
@@ -1173,7 +1173,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     buildSeconds: 900,
     unlockLevel: 1,
     unlockPopulation: 15000,
-    provides: { water: 55, range: 0 },
+    provides: { water: 45, range: 0 },
     jobs: 6,
   },
   {
@@ -1185,7 +1185,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 12000 },
     buildSeconds: 300,
     unlockLevel: 8,
-    service: { kind: "sewage", radius: 0, capacity: 28 },
+    service: { kind: "sewage", radius: 0, capacity: 90 },
     pollution: 1,
     dirtyArea: { width: 12, height: 12 },
     jobs: 2,
@@ -1199,7 +1199,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 35000 },
     buildSeconds: 900,
     unlockLevel: 8,
-    service: { kind: "sewage", radius: 0, capacity: 55 },
+    service: { kind: "sewage", radius: 0, capacity: 180 },
     jobs: 6,
   },
   {
@@ -1211,7 +1211,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 12000 },
     buildSeconds: 300,
     unlockLevel: 14,
-    service: { kind: "garbage", radius: 0, capacity: 31 },
+    service: { kind: "garbage", radius: 0, capacity: 135 },
     pollution: 1,
     dirtyArea: { width: 12, height: 12 },
     jobs: 2,
@@ -1225,7 +1225,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 15000 },
     buildSeconds: 600,
     unlockLevel: 14,
-    service: { kind: "garbage", radius: 0, capacity: 40 },
+    service: { kind: "garbage", radius: 0, capacity: 110 },
     pollution: 1,
     dirtyArea: { width: 16, height: 16 },
     jobs: 4,
@@ -1239,7 +1239,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 60000 },
     buildSeconds: 900,
     unlockLevel: 14,
-    service: { kind: "garbage", radius: 0, capacity: 70 },
+    service: { kind: "garbage", radius: 0, capacity: 450 },
     jobs: 6,
   },
   // ---- Essential_Service tier extensions (Req 12.2: >= 3 buildings per service, increasing radius) ----
@@ -1252,7 +1252,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 4000 },
     buildSeconds: 120,
     unlockLevel: 8,
-    service: { kind: "sewage", radius: 0, capacity: 7 },
+    service: { kind: "sewage", radius: 0, capacity: 55 },
     pollution: 1,
     dirtyArea: { width: 10, height: 10 },
     jobs: 1,
@@ -1266,7 +1266,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 6000 },
     buildSeconds: 120,
     unlockLevel: 14,
-    service: { kind: "garbage", radius: 0, capacity: 15 },
+    service: { kind: "garbage", radius: 0, capacity: 55 },
     pollution: 1,
     dirtyArea: { width: 10, height: 10 },
     jobs: 1,
@@ -1350,7 +1350,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 3100 },
     buildSeconds: 240,
     unlockLevel: 5,
-    service: { kind: "fire", radius: 0, capacity: 16, coverageWidth: 6, coverageHeight: 8 },
+    service: { kind: "fire", radius: 0, capacity: 50, coverageWidth: 6, coverageHeight: 8 },
     jobs: 3,
   },
   {
@@ -1362,7 +1362,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 5500 },
     buildSeconds: 600,
     unlockLevel: 5,
-    service: { kind: "fire", radius: 0, capacity: 25, coverageWidth: 10, coverageHeight: 12 },
+    service: { kind: "fire", radius: 0, capacity: 100, coverageWidth: 10, coverageHeight: 12 },
     jobs: 8,
   },
   {
@@ -1374,7 +1374,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 21000 },
     buildSeconds: 1200,
     unlockLevel: 5,
-    service: { kind: "fire", radius: 0, coverageWidth: 22, coverageHeight: 22 },
+    service: { kind: "fire", radius: 0, capacity: 200, coverageWidth: 22, coverageHeight: 22 },
     jobs: 16,
   },
   {
@@ -1386,7 +1386,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 5100 },
     buildSeconds: 240,
     unlockLevel: 12,
-    service: { kind: "police", radius: 0, coverageWidth: 7, coverageHeight: 9 },
+    service: { kind: "police", radius: 0, capacity: 100, coverageWidth: 6, coverageHeight: 8 },
     jobs: 3,
   },
   {
@@ -1398,7 +1398,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 9400 },
     buildSeconds: 600,
     unlockLevel: 12,
-    service: { kind: "police", radius: 0, coverageWidth: 12, coverageHeight: 12 },
+    service: { kind: "police", radius: 0, capacity: 200, coverageWidth: 12, coverageHeight: 12 },
     jobs: 8,
   },
   {
@@ -1410,7 +1410,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 36000 },
     buildSeconds: 1200,
     unlockLevel: 12,
-    service: { kind: "police", radius: 0, coverageWidth: 24, coverageHeight: 24 },
+    service: { kind: "police", radius: 0, capacity: 250, coverageWidth: 24, coverageHeight: 24 },
     jobs: 16,
   },
   {
@@ -1422,7 +1422,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 6200 },
     buildSeconds: 240,
     unlockLevel: 16,
-    service: { kind: "clinic", radius: 0, coverageWidth: 9, coverageHeight: 9 },
+    service: { kind: "clinic", radius: 0, capacity: 100, coverageWidth: 8, coverageHeight: 8 },
     jobs: 3,
   },
   {
@@ -1434,7 +1434,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 12000 },
     buildSeconds: 600,
     unlockLevel: 16,
-    service: { kind: "clinic", radius: 0, coverageWidth: 12, coverageHeight: 12 },
+    service: { kind: "clinic", radius: 0, capacity: 200, coverageWidth: 12, coverageHeight: 12 },
     jobs: 8,
   },
   {
@@ -1446,9 +1446,43 @@ export const BUILDINGS: readonly BuildingDef[] = [
     cost: { coins: 32000 },
     buildSeconds: 1500,
     unlockLevel: 16,
-    service: { kind: "clinic", radius: 0, coverageWidth: 24, coverageHeight: 24 },
+    service: { kind: "clinic", radius: 0, capacity: 250, coverageWidth: 24, coverageHeight: 24 },
     jobs: 20,
   },
+  // ---- 2026 Area Services update: announced Compact/Central buildings ----
+  // EA confirms the names and improved service capacity (July 2026
+  // announcement) but publishes NO footprint, capacity, coverage, cost, unlock
+  // or maintenance values. These defs exist so saves/UI/provenance can
+  // represent the buildings; `retired` keeps them out of the build menu until
+  // in-game captures supply the real numbers — they are NOT playable with
+  // fabricated values. See lib/game/areaServices.catalogue.ts.
+  ...(
+    // UNSOURCED placeholder footprints — compact/central differ so the
+    // model-variety rule (same footprint => distinct geometry) holds while
+    // they reuse the base-tier models. Not placeable (retired).
+    [
+      ["compact_fire_station", "Compact Fire Station", "fire", 3, 2],
+      ["compact_police_station", "Compact Police Station", "police", 3, 2],
+      ["compact_health_clinic", "Compact Health Clinic", "clinic", 3, 2],
+      ["central_fire_station", "Central Fire Station", "fire", 4, 3],
+      ["central_police_station", "Central Police Station", "police", 4, 3],
+      ["central_health_clinic", "Central Health Clinic", "clinic", 4, 3],
+    ] as const
+  ).map(
+    ([id, name, kind, width, height]): BuildingDef => ({
+      id,
+      name,
+      category: "service",
+      width,
+      height,
+      cost: {}, // UNSOURCED: unpublished; retired until captured
+      buildSeconds: 0,
+      unlockLevel: 1, // UNSOURCED placeholder; retired until captured
+      service: { kind, radius: 0 }, // capacity/coverage unpublished — null until capture
+      jobs: 0,
+      retired: true,
+    }),
+  ),
   {
     id: "school",
     name: "School",
@@ -2531,13 +2565,13 @@ export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
     demandPerResident: 0, // demand is per-zone demand units / building needs, not per resident
     buildings: [
       { id: "wind_turbine", name: "Wind Power", cost: 6000, unlockLevel: 1, maintenancePerHour: 4, capacity: 6, range: 0, buildSeconds: 180 },
-      { id: "power_plant", name: "Coal Power Plant", cost: 4500, unlockLevel: 1, maintenancePerHour: 15, capacity: 12, range: 0, dirtyWidth: 10, dirtyHeight: 10, buildSeconds: 600 },
-      { id: "deluxe_wind_power", name: "Deluxe Wind Power Plant", cost: 15000, unlockLevel: 1, unlockPopulation: 2000, maintenancePerHour: 10, capacity: 22, range: 0, buildSeconds: 600 },
-      { id: "solar_farm", name: "Solar Power Plant", cost: 22000, unlockLevel: 1, unlockPopulation: 23000, maintenancePerHour: 10, capacity: 35, range: 0, buildSeconds: 600 },
+      { id: "power_plant", name: "Coal Power Plant", cost: 4500, unlockLevel: 1, maintenancePerHour: 15, capacity: 10, range: 0, dirtyWidth: 10, dirtyHeight: 10, buildSeconds: 600 },
+      { id: "deluxe_wind_power", name: "Deluxe Wind Power Plant", cost: 15000, unlockLevel: 1, unlockPopulation: 2000, maintenancePerHour: 10, capacity: 15, range: 0, buildSeconds: 600 },
+      { id: "solar_farm", name: "Solar Power Plant", cost: 22000, unlockLevel: 1, unlockPopulation: 23000, maintenancePerHour: 10, capacity: 20, range: 0, buildSeconds: 600 },
       { id: "earthday_solar", name: "Earth Day Solar Plant", cost: 20000, unlockLevel: 1, unlockPopulation: 2000, maintenancePerHour: 8, capacity: 28, range: 0, buildSeconds: 600 },
-      { id: "oil_power_plant", name: "Oil Power Plant", cost: 15000, unlockLevel: 1, unlockPopulation: 40000, maintenancePerHour: 12, capacity: 40, range: 0, dirtyWidth: 8, dirtyHeight: 8, buildSeconds: 600 },
-      { id: "nuclear_power_plant", name: "Nuclear Power Plant", cost: 35000, unlockLevel: 1, unlockPopulation: 70000, maintenancePerHour: 14, capacity: 60, range: 0, dirtyWidth: 12, dirtyHeight: 12, buildSeconds: 900 },
-      { id: "fusion_power_plant", name: "Fusion Power Plant", cost: 90000, unlockLevel: 1, maintenancePerHour: 18, capacity: 75, range: 0, buildSeconds: 1800 },
+      { id: "oil_power_plant", name: "Oil Power Plant", cost: 15000, unlockLevel: 1, unlockPopulation: 40000, maintenancePerHour: 12, capacity: 35, range: 0, dirtyWidth: 8, dirtyHeight: 8, buildSeconds: 600 },
+      { id: "nuclear_power_plant", name: "Nuclear Power Plant", cost: 35000, unlockLevel: 1, unlockPopulation: 70000, maintenancePerHour: 14, capacity: 90, range: 0, dirtyWidth: 12, dirtyHeight: 12, buildSeconds: 900 },
+      { id: "fusion_power_plant", name: "Fusion Power Plant", cost: 90000, unlockLevel: 1, maintenancePerHour: 18, capacity: 450, range: 0, buildSeconds: 1800 },
     ],
   },
   water: {
@@ -2545,8 +2579,8 @@ export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
     name: "Water",
     demandPerResident: 0,
     buildings: [
-      { id: "water_tower", name: "Basic Water Tower", cost: 6000, unlockLevel: 1, maintenancePerHour: 5, capacity: 9, range: 0, buildSeconds: 300 },
-      { id: "water_pump", name: "Water Pumping Station", cost: 45000, unlockLevel: 1, unlockPopulation: 15000, maintenancePerHour: 12, capacity: 55, range: 0, buildSeconds: 900 },
+      { id: "water_tower", name: "Basic Water Tower", cost: 6000, unlockLevel: 1, maintenancePerHour: 5, capacity: 10, range: 0, buildSeconds: 300 },
+      { id: "water_pump", name: "Water Pumping Station", cost: 45000, unlockLevel: 1, unlockPopulation: 15000, maintenancePerHour: 12, capacity: 45, range: 0, buildSeconds: 900 },
     ],
   },
   sewage: {
@@ -2554,9 +2588,9 @@ export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
     name: "Sewage",
     demandPerResident: 0, // demand is per-zone demand units (EA Services 2.0), not per resident
     buildings: [
-      { id: "septic_tank", name: "Small Sewage Outflow Pipe", cost: 4000, unlockLevel: 8, maintenancePerHour: 3, capacity: 7, range: 0, dirtyWidth: 10, dirtyHeight: 10, buildSeconds: 120 },
-      { id: "sewage_outlet", name: "Basic Sewage Outflow Pipe", cost: 12000, unlockLevel: 8, maintenancePerHour: 6, capacity: 28, range: 0, dirtyWidth: 12, dirtyHeight: 12, buildSeconds: 300 },
-      { id: "sewage_plant", name: "Deluxe Sewage Treatment Plant", cost: 35000, unlockLevel: 8, maintenancePerHour: 20, capacity: 55, range: 0, buildSeconds: 900 },
+      { id: "septic_tank", name: "Small Sewage Outflow Pipe", cost: 4000, unlockLevel: 8, maintenancePerHour: 3, capacity: 55, range: 0, dirtyWidth: 10, dirtyHeight: 10, buildSeconds: 120 },
+      { id: "sewage_outlet", name: "Basic Sewage Outflow Pipe", cost: 12000, unlockLevel: 8, maintenancePerHour: 6, capacity: 90, range: 0, dirtyWidth: 12, dirtyHeight: 12, buildSeconds: 300 },
+      { id: "sewage_plant", name: "Deluxe Sewage Treatment Plant", cost: 35000, unlockLevel: 8, maintenancePerHour: 20, capacity: 180, range: 0, buildSeconds: 900 },
     ],
   },
   garbage: {
@@ -2564,10 +2598,10 @@ export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
     name: "Garbage",
     demandPerResident: 0,
     buildings: [
-      { id: "compost_site", name: "Small Garbage Dump", cost: 6000, unlockLevel: 14, maintenancePerHour: 3, capacity: 15, range: 0, dirtyWidth: 10, dirtyHeight: 10, buildSeconds: 120 },
-      { id: "garbage_dump", name: "Garbage Dump", cost: 12000, unlockLevel: 14, maintenancePerHour: 6, capacity: 31, range: 0, dirtyWidth: 12, dirtyHeight: 12, buildSeconds: 300 },
-      { id: "garbage_incinerator", name: "Garbage Incinerator", cost: 15000, unlockLevel: 14, maintenancePerHour: 8, capacity: 40, range: 0, dirtyWidth: 16, dirtyHeight: 16, buildSeconds: 600 },
-      { id: "recycling_center", name: "Recycling Center", cost: 60000, unlockLevel: 14, maintenancePerHour: 22, capacity: 70, range: 0, buildSeconds: 900 },
+      { id: "compost_site", name: "Small Garbage Dump", cost: 6000, unlockLevel: 14, maintenancePerHour: 3, capacity: 55, range: 0, dirtyWidth: 10, dirtyHeight: 10, buildSeconds: 120 },
+      { id: "garbage_dump", name: "Garbage Dump", cost: 12000, unlockLevel: 14, maintenancePerHour: 6, capacity: 135, range: 0, dirtyWidth: 12, dirtyHeight: 12, buildSeconds: 300 },
+      { id: "garbage_incinerator", name: "Garbage Incinerator", cost: 15000, unlockLevel: 14, maintenancePerHour: 8, capacity: 110, range: 0, dirtyWidth: 16, dirtyHeight: 16, buildSeconds: 600 },
+      { id: "recycling_center", name: "Recycling Center", cost: 60000, unlockLevel: 14, maintenancePerHour: 22, capacity: 450, range: 0, buildSeconds: 900 },
     ],
   },
   fire: {
@@ -2577,9 +2611,9 @@ export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
     buildings: [
       // Costs are EA's first-unit prices; each additional unit costs more
       // (community_reference). Coverage rectangles are EA "対応範囲".
-      { id: "fire_post", name: "Small Fire Station", cost: 3100, unlockLevel: 5, maintenancePerHour: 5, capacity: 16, range: 4, coverageWidth: 6, coverageHeight: 8, buildSeconds: 240 },
-      { id: "fire_station", name: "Fire Station", cost: 5500, unlockLevel: 5, maintenancePerHour: 10, capacity: 25, range: 6, coverageWidth: 10, coverageHeight: 12, buildSeconds: 600 },
-      { id: "fire_hq", name: "Deluxe Fire Station", cost: 21000, unlockLevel: 5, maintenancePerHour: 30, capacity: 0, range: 11, coverageWidth: 22, coverageHeight: 22, buildSeconds: 1200 },
+      { id: "fire_post", name: "Small Fire Station", cost: 3100, unlockLevel: 5, maintenancePerHour: 5, capacity: 50, range: 4, coverageWidth: 6, coverageHeight: 8, buildSeconds: 240 },
+      { id: "fire_station", name: "Fire Station", cost: 5500, unlockLevel: 5, maintenancePerHour: 10, capacity: 100, range: 6, coverageWidth: 10, coverageHeight: 12, buildSeconds: 600 },
+      { id: "fire_hq", name: "Deluxe Fire Station", cost: 21000, unlockLevel: 5, maintenancePerHour: 30, capacity: 200, range: 11, coverageWidth: 22, coverageHeight: 22, buildSeconds: 1200 },
     ],
   },
   police: {
@@ -2587,9 +2621,9 @@ export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
     name: "Police",
     demandPerResident: 0,
     buildings: [
-      { id: "police_kiosk", name: "Small Police Station", cost: 5100, unlockLevel: 12, maintenancePerHour: 5, capacity: 0, range: 5, coverageWidth: 7, coverageHeight: 9, buildSeconds: 240 },
-      { id: "police_station", name: "Police Station", cost: 9400, unlockLevel: 12, maintenancePerHour: 12, capacity: 0, range: 6, coverageWidth: 12, coverageHeight: 12, buildSeconds: 600 },
-      { id: "police_hq", name: "Police Precinct", cost: 36000, unlockLevel: 12, maintenancePerHour: 32, capacity: 0, range: 12, coverageWidth: 24, coverageHeight: 24, buildSeconds: 1200 },
+      { id: "police_kiosk", name: "Small Police Station", cost: 5100, unlockLevel: 12, maintenancePerHour: 5, capacity: 100, range: 5, coverageWidth: 6, coverageHeight: 8, buildSeconds: 240 },
+      { id: "police_station", name: "Police Station", cost: 9400, unlockLevel: 12, maintenancePerHour: 12, capacity: 200, range: 6, coverageWidth: 12, coverageHeight: 12, buildSeconds: 600 },
+      { id: "police_hq", name: "Police Precinct", cost: 36000, unlockLevel: 12, maintenancePerHour: 32, capacity: 250, range: 12, coverageWidth: 24, coverageHeight: 24, buildSeconds: 1200 },
     ],
   },
   health: {
@@ -2597,9 +2631,9 @@ export const SERVICE_NETWORKS: Record<ServiceNetworkId, ServiceNetworkDef> = {
     name: "Health",
     demandPerResident: 0,
     buildings: [
-      { id: "first_aid_post", name: "Small Health Clinic", cost: 6200, unlockLevel: 16, maintenancePerHour: 5, capacity: 0, range: 5, coverageWidth: 9, coverageHeight: 9, buildSeconds: 240 },
-      { id: "clinic", name: "Health Clinic", cost: 12000, unlockLevel: 16, maintenancePerHour: 12, capacity: 0, range: 6, coverageWidth: 12, coverageHeight: 12, buildSeconds: 600 },
-      { id: "hospital", name: "Hospital", cost: 32000, unlockLevel: 16, maintenancePerHour: 35, capacity: 0, range: 12, coverageWidth: 24, coverageHeight: 24, buildSeconds: 1500 },
+      { id: "first_aid_post", name: "Small Health Clinic", cost: 6200, unlockLevel: 16, maintenancePerHour: 5, capacity: 100, range: 5, coverageWidth: 8, coverageHeight: 8, buildSeconds: 240 },
+      { id: "clinic", name: "Health Clinic", cost: 12000, unlockLevel: 16, maintenancePerHour: 12, capacity: 200, range: 6, coverageWidth: 12, coverageHeight: 12, buildSeconds: 600 },
+      { id: "hospital", name: "Hospital", cost: 32000, unlockLevel: 16, maintenancePerHour: 35, capacity: 250, range: 12, coverageWidth: 24, coverageHeight: 24, buildSeconds: 1500 },
     ],
   },
   education: {

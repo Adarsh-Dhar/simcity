@@ -2216,7 +2216,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "sewage_plant.cost": {
       "sourceType": "community_reference",
@@ -2246,7 +2246,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "garbage_dump.cost": {
       "sourceType": "community_reference",
@@ -2276,7 +2276,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "garbage_incinerator.cost": {
       "sourceType": "community_reference",
@@ -2306,7 +2306,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "recycling_center.cost": {
       "sourceType": "community_reference",
@@ -2336,7 +2336,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "septic_tank.cost": {
       "sourceType": "community_reference",
@@ -2366,7 +2366,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "compost_site.cost": {
       "sourceType": "community_reference",
@@ -2396,7 +2396,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "water_works.cost": {
       "sourceType": "approximation",
@@ -2530,7 +2530,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "fire_station.cost": {
       "sourceType": "community_reference",
@@ -2560,7 +2560,7 @@
       "sourceType": "community_reference",
       "confidence": "verified",
       "observedAt": "2026-11-30",
-      "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "fire_hq.cost": {
       "sourceType": "community_reference",
@@ -2586,6 +2586,12 @@
       "observedAt": "2026-11-30",
       "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
+    "fire_hq.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://namu.moe/w/심시티"
+    },
     "police_kiosk.cost": {
       "sourceType": "community_reference",
       "confidence": "verified",
@@ -2609,6 +2615,12 @@
       "confidence": "verified",
       "observedAt": "2026-11-30",
       "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_kiosk.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "police_station.cost": {
       "sourceType": "community_reference",
@@ -2634,6 +2646,12 @@
       "observedAt": "2026-11-30",
       "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
+    "police_station.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://namu.moe/w/심시티"
+    },
     "police_hq.cost": {
       "sourceType": "community_reference",
       "confidence": "verified",
@@ -2657,6 +2675,12 @@
       "confidence": "verified",
       "observedAt": "2026-11-30",
       "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "police_hq.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://namu.moe/w/심시티"
     },
     "first_aid_post.cost": {
       "sourceType": "community_reference",
@@ -2682,6 +2706,12 @@
       "observedAt": "2026-11-30",
       "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
+    "first_aid_post.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://namu.moe/w/심시티"
+    },
     "clinic.cost": {
       "sourceType": "community_reference",
       "confidence": "verified",
@@ -2706,6 +2736,12 @@
       "observedAt": "2026-11-30",
       "sourceUrl": "https://wikiwiki.jp/simcitybuild"
     },
+    "clinic.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://namu.moe/w/심시티"
+    },
     "hospital.cost": {
       "sourceType": "community_reference",
       "confidence": "verified",
@@ -2729,6 +2765,108 @@
       "confidence": "verified",
       "observedAt": "2026-11-30",
       "sourceUrl": "https://wikiwiki.jp/simcitybuild"
+    },
+    "hospital.capacity": {
+      "sourceType": "community_reference",
+      "confidence": "verified",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://namu.moe/w/심시티"
+    },
+    "compact_fire_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_fire_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_fire_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_fire_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_police_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_police_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_police_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_police_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_health_clinic.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_health_clinic.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_health_clinic.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "compact_health_clinic.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_fire_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_fire_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_fire_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_fire_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_police_station.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_police_station.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_police_station.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_police_station.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_health_clinic.cost": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_health_clinic.buildTime": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_health_clinic.footprint": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "central_health_clinic.unlockLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     },
     "school.cost": {
       "sourceType": "approximation",
@@ -6435,7 +6573,7 @@
       "buildSeconds": 600,
       "unlockLevel": 1,
       "provides": {
-        "power": 12,
+        "power": 10,
         "range": 0
       },
       "pollution": 2,
@@ -6458,7 +6596,7 @@
       "unlockLevel": 1,
       "unlockPopulation": 2000,
       "provides": {
-        "power": 22,
+        "power": 15,
         "range": 0
       },
       "jobs": 4
@@ -6476,7 +6614,7 @@
       "unlockLevel": 1,
       "unlockPopulation": 23000,
       "provides": {
-        "power": 35,
+        "power": 20,
         "range": 0
       },
       "jobs": 4
@@ -6512,7 +6650,7 @@
       "unlockLevel": 1,
       "unlockPopulation": 40000,
       "provides": {
-        "power": 40,
+        "power": 35,
         "range": 0
       },
       "pollution": 2,
@@ -6535,7 +6673,7 @@
       "unlockLevel": 1,
       "unlockPopulation": 70000,
       "provides": {
-        "power": 60,
+        "power": 90,
         "range": 0
       },
       "pollution": 2,
@@ -6557,7 +6695,7 @@
       "buildSeconds": 1800,
       "unlockLevel": 1,
       "provides": {
-        "power": 75,
+        "power": 450,
         "range": 0
       },
       "jobs": 14
@@ -6574,7 +6712,7 @@
       "buildSeconds": 300,
       "unlockLevel": 1,
       "provides": {
-        "water": 9,
+        "water": 10,
         "range": 0
       }
     },
@@ -6591,7 +6729,7 @@
       "unlockLevel": 1,
       "unlockPopulation": 15000,
       "provides": {
-        "water": 55,
+        "water": 45,
         "range": 0
       },
       "jobs": 6
@@ -6610,7 +6748,7 @@
       "service": {
         "kind": "sewage",
         "radius": 0,
-        "capacity": 28
+        "capacity": 90
       },
       "pollution": 1,
       "dirtyArea": {
@@ -6633,7 +6771,7 @@
       "service": {
         "kind": "sewage",
         "radius": 0,
-        "capacity": 55
+        "capacity": 180
       },
       "jobs": 6
     },
@@ -6651,7 +6789,7 @@
       "service": {
         "kind": "garbage",
         "radius": 0,
-        "capacity": 31
+        "capacity": 135
       },
       "pollution": 1,
       "dirtyArea": {
@@ -6674,7 +6812,7 @@
       "service": {
         "kind": "garbage",
         "radius": 0,
-        "capacity": 40
+        "capacity": 110
       },
       "pollution": 1,
       "dirtyArea": {
@@ -6697,7 +6835,7 @@
       "service": {
         "kind": "garbage",
         "radius": 0,
-        "capacity": 70
+        "capacity": 450
       },
       "jobs": 6
     },
@@ -6715,7 +6853,7 @@
       "service": {
         "kind": "sewage",
         "radius": 0,
-        "capacity": 7
+        "capacity": 55
       },
       "pollution": 1,
       "dirtyArea": {
@@ -6738,7 +6876,7 @@
       "service": {
         "kind": "garbage",
         "radius": 0,
-        "capacity": 15
+        "capacity": 55
       },
       "pollution": 1,
       "dirtyArea": {
@@ -6851,7 +6989,7 @@
       "service": {
         "kind": "fire",
         "radius": 0,
-        "capacity": 16,
+        "capacity": 50,
         "coverageWidth": 6,
         "coverageHeight": 8
       },
@@ -6871,7 +7009,7 @@
       "service": {
         "kind": "fire",
         "radius": 0,
-        "capacity": 25,
+        "capacity": 100,
         "coverageWidth": 10,
         "coverageHeight": 12
       },
@@ -6891,6 +7029,7 @@
       "service": {
         "kind": "fire",
         "radius": 0,
+        "capacity": 200,
         "coverageWidth": 22,
         "coverageHeight": 22
       },
@@ -6910,8 +7049,9 @@
       "service": {
         "kind": "police",
         "radius": 0,
-        "coverageWidth": 7,
-        "coverageHeight": 9
+        "capacity": 100,
+        "coverageWidth": 6,
+        "coverageHeight": 8
       },
       "jobs": 3
     },
@@ -6929,6 +7069,7 @@
       "service": {
         "kind": "police",
         "radius": 0,
+        "capacity": 200,
         "coverageWidth": 12,
         "coverageHeight": 12
       },
@@ -6948,6 +7089,7 @@
       "service": {
         "kind": "police",
         "radius": 0,
+        "capacity": 250,
         "coverageWidth": 24,
         "coverageHeight": 24
       },
@@ -6967,8 +7109,9 @@
       "service": {
         "kind": "clinic",
         "radius": 0,
-        "coverageWidth": 9,
-        "coverageHeight": 9
+        "capacity": 100,
+        "coverageWidth": 8,
+        "coverageHeight": 8
       },
       "jobs": 3
     },
@@ -6986,6 +7129,7 @@
       "service": {
         "kind": "clinic",
         "radius": 0,
+        "capacity": 200,
         "coverageWidth": 12,
         "coverageHeight": 12
       },
@@ -7005,10 +7149,107 @@
       "service": {
         "kind": "clinic",
         "radius": 0,
+        "capacity": 250,
         "coverageWidth": 24,
         "coverageHeight": 24
       },
       "jobs": 20
+    },
+    {
+      "id": "compact_fire_station",
+      "name": "Compact Fire Station",
+      "category": "service",
+      "width": 3,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "service": {
+        "kind": "fire",
+        "radius": 0
+      },
+      "jobs": 0,
+      "retired": true
+    },
+    {
+      "id": "compact_police_station",
+      "name": "Compact Police Station",
+      "category": "service",
+      "width": 3,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "service": {
+        "kind": "police",
+        "radius": 0
+      },
+      "jobs": 0,
+      "retired": true
+    },
+    {
+      "id": "compact_health_clinic",
+      "name": "Compact Health Clinic",
+      "category": "service",
+      "width": 3,
+      "height": 2,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "service": {
+        "kind": "clinic",
+        "radius": 0
+      },
+      "jobs": 0,
+      "retired": true
+    },
+    {
+      "id": "central_fire_station",
+      "name": "Central Fire Station",
+      "category": "service",
+      "width": 4,
+      "height": 3,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "service": {
+        "kind": "fire",
+        "radius": 0
+      },
+      "jobs": 0,
+      "retired": true
+    },
+    {
+      "id": "central_police_station",
+      "name": "Central Police Station",
+      "category": "service",
+      "width": 4,
+      "height": 3,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "service": {
+        "kind": "police",
+        "radius": 0
+      },
+      "jobs": 0,
+      "retired": true
+    },
+    {
+      "id": "central_health_clinic",
+      "name": "Central Health Clinic",
+      "category": "service",
+      "width": 4,
+      "height": 3,
+      "cost": {},
+      "buildSeconds": 0,
+      "unlockLevel": 1,
+      "service": {
+        "kind": "clinic",
+        "radius": 0
+      },
+      "jobs": 0,
+      "retired": true
     },
     {
       "id": "school",

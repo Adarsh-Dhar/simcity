@@ -15,6 +15,7 @@ import * as airportCatalogue from "../lib/game/airport.catalogue"
 import * as epicCatalogue from "../lib/game/epicProjects.catalogue"
 import * as manorCatalogue from "../lib/game/maxisManor.catalogue"
 import * as residentialCatalogue from "../lib/game/residential.catalogue"
+import * as serviceLevelsCatalogue from "../lib/game/serviceLevels.catalogue"
 import { DELIVERY } from "../lib/game/railDispatch"
 import { CONTEST_WEEK_MS, CONTEST_EPOCH_MS, MIN_LEAGUE, MAX_LEAGUE } from "../lib/game/contest"
 import { CITY_WARS_POINTS } from "../lib/game/cityWars"
@@ -125,7 +126,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
   })
 
   // ---- residential.json ----
-  const residentialProv = provMap(ledger, ["HOUSING_CAPACITY", "HOUSING_UPGRADES", "RESIDENTIAL_DEFINITIONS", "RESIDENTIAL_SERVICE_DEMAND_UNITS", "RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS", "RESIDENTIAL_PLAN_TTL_MS"])
+  const residentialProv = provMap(ledger, ["HOUSING_CAPACITY", "HOUSING_UPGRADES", "RESIDENTIAL_DEFINITIONS", "RESIDENTIAL_SERVICE_DEMAND_UNITS", "RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS", "RESIDENTIAL_PLAN_TTL_MS", "RESIDENTIAL_DEMAND_PROFILES"])
   addEntryProvs(ledger, residentialProv, "HOUSING_CAPACITY", config.HOUSING_CAPACITY)
   addEntryProvs(ledger, residentialProv, "HOUSING_UPGRADES", config.HOUSING_UPGRADES)
   for (const [id, zoneDef] of Object.entries(residentialCatalogue.RESIDENTIAL_DEFINITIONS)) {
@@ -135,6 +136,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
       addFieldProvs(ledger, residentialProv, p, ["buildingTypeId", "appearanceId", "materials", "simoleonCost", "constructionSeconds", "populationCapacity", "unlockLevel", "regionalStyleId"])
     })
   }
+  addEntryProvs(ledger, residentialProv, "RESIDENTIAL_DEMAND_PROFILES", residentialCatalogue.RESIDENTIAL_DEMAND_PROFILES)
   addFieldProvs(ledger, residentialProv, "RESIDENTIAL_SERVICE_DEMAND_UNITS", ["low", "medium", "high"])
   files.push({
     file: "data/buildit/residential.json",
@@ -145,6 +147,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
         residentialDefinitions: residentialCatalogue.RESIDENTIAL_DEFINITIONS,
         residentialDefinitionIds: residentialCatalogue.RESIDENTIAL_DEFINITION_IDS,
         serviceDemandUnits: residentialCatalogue.RESIDENTIAL_SERVICE_DEMAND_UNITS,
+        demandProfiles: residentialCatalogue.RESIDENTIAL_DEMAND_PROFILES,
         moveCooldownMs: residentialCatalogue.RESIDENTIAL_ZONE_MOVE_COOLDOWN_MS,
         planTtlMs: residentialCatalogue.RESIDENTIAL_PLAN_TTL_MS,
       },
@@ -197,11 +200,14 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
   })
 
   // ---- services.json ----
-  const servicesProv = provMap(ledger, ["SERVICE_NETWORKS", "SERVICE_PENALTIES", "ESSENTIAL_SERVICES", "SPECIALIZATION_CAPS"])
+  const servicesProv = provMap(ledger, ["SERVICE_NETWORKS", "SERVICE_PENALTIES", "ESSENTIAL_SERVICES", "SPECIALIZATION_CAPS", "SERVICE_LEVEL_DATA"])
   addEntryProvs(ledger, servicesProv, "SERVICE_NETWORKS", config.SERVICE_NETWORKS)
   addEntryProvs(ledger, servicesProv, "SERVICE_PENALTIES", config.SERVICE_PENALTIES)
   addEntryProvs(ledger, servicesProv, "ESSENTIAL_SERVICES", config.ESSENTIAL_SERVICES)
   addEntryProvs(ledger, servicesProv, "SPECIALIZATION_CAPS", config.SPECIALIZATION_CAPS)
+  serviceLevelsCatalogue.SERVICE_LEVEL_DATA.forEach((d, i) => {
+    addFieldProvs(ledger, servicesProv, `SERVICE_LEVEL_DATA[${i}]`, ["buildingId", "displayName", "maxLevel", "source"])
+  })
   files.push({
     file: "data/buildit/services.json",
     data: doc(
@@ -211,6 +217,7 @@ export function builditDataFiles(root: string = process.cwd()): BuilditDataFile[
         servicePenalties: config.SERVICE_PENALTIES,
         essentialServices: config.ESSENTIAL_SERVICES,
         specializationCaps: config.SPECIALIZATION_CAPS,
+        serviceLevelData: serviceLevelsCatalogue.SERVICE_LEVEL_DATA,
       },
       servicesProv,
     ),

@@ -76,10 +76,42 @@ for (const f of PRIORITY) {
   lines.push("")
 }
 
+// Missing-measurements index: every UNVERIFIED row grouped by
+// feature / building / level / metric so captures can be planned per target.
+interface MissingMeasurement {
+  feature: Feature
+  scenario: string
+  building?: string
+  level?: number | string
+  region?: string
+  metric: string
+  unverifiedRows: number
+}
+const missing = new Map<string, MissingMeasurement>()
+for (const r of rows) {
+  if (r.outcome !== "UNVERIFIED") continue
+  const building = typeof r.inputs.building === "string" ? r.inputs.building : typeof r.inputs.definition === "string" ? r.inputs.definition : undefined
+  const level = r.inputs.level ?? r.inputs.stage
+  const region = typeof r.inputs.region === "string" ? r.inputs.region : undefined
+  const key = [r.feature, r.scenario, building ?? "-", String(level ?? "-"), region ?? "-", r.metric].join("|")
+  const cur = missing.get(key)
+  if (cur) cur.unverifiedRows++
+  else missing.set(key, { feature: r.feature, scenario: r.scenario, building, level: level as number | string | undefined, region, metric: r.metric, unverifiedRows: 1 })
+}
+const missingList = [...missing.values()].sort(
+  (a, b) => PRIORITY.indexOf(a.feature) - PRIORITY.indexOf(b.feature) || a.scenario.localeCompare(b.scenario) || a.metric.localeCompare(b.metric),
+)
+lines.push("## Missing measurements", "", "UNVERIFIED rows grouped by feature, building, level, region and metric — the capture shopping list.", "")
+lines.push("| Feature | Scenario | Building | Level | Region | Metric | Rows |", "|---|---|---|---|---|---|---:|")
+for (const m of missingList) {
+  lines.push(`| ${m.feature} | ${m.scenario} | ${m.building ?? "-"} | ${m.level ?? "-"} | ${m.region ?? "-"} | ${m.metric} | ${m.unverifiedRows} |`)
+}
+lines.push("")
+
 const dir = join(process.cwd(), "tests", "buildit-parity", "report")
 mkdirSync(dir, { recursive: true })
 writeFileSync(join(dir, "parity-report.md"), lines.join("\n") + "\n")
-writeFileSync(join(dir, "parity-report.json"), JSON.stringify({ generatedAt: new Date().toISOString(), summary: total, rows }, null, 2) + "\n")
+writeFileSync(join(dir, "parity-report.json"), JSON.stringify({ generatedAt: new Date().toISOString(), summary: total, rows, missingMeasurements: missingList }, null, 2) + "\n")
 
 // Console view
 console.log(`\nSimCity BuildIt parity: ${total.PASS} PASS / ${total.FAIL} FAIL / ${total.CONFLICT} CONFLICT / ${total.UNVERIFIED} UNVERIFIED (${total.total} checks)\n`)

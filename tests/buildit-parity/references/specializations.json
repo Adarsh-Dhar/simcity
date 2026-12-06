@@ -1,5 +1,51 @@
 {
   "group": "specializations",
-  "description": "Specialisation building bonuses, reach, stacking and caps.",
-  "observations": []
+  "description": "Specialisation building population-boost percentages (HubsInfo community reference; app-id mapping unverified).",
+  "observations": [
+    {
+      "id": "community-specialization-population-boost-spec_university",
+      "scenario": "spec.ea-population-boost-percent",
+      "metric": "population_boost_percent",
+      "expected": 50,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo efficiency list community reference for University; population boost percentage, not an EA capture. App-to-EA building name mapping is likely but still requires in-game confirmation.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "spec_university"
+      },
+      "notes": "EA game uses percentage population boost. The current app model has no populationBoostPercent field and reports 0 for this new parity metric; this is expected to expose the missing implementation, not proof of a live-game capture."
+    },
+    {
+      "id": "community-specialization-population-boost-spec_stadium",
+      "scenario": "spec.ea-population-boost-percent",
+      "metric": "population_boost_percent",
+      "expected": 50,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo efficiency list community reference for Stadium; population boost percentage, not an EA capture. App-to-EA building name mapping is likely but still requires in-game confirmation.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "spec_stadium"
+      },
+      "notes": "EA game uses percentage population boost. The current app model has no populationBoostPercent field and reports 0 for this new parity metric; this is expected to expose the missing implementation, not proof of a live-game capture."
+    },
+    {
+      "id": "community-specialization-population-boost-spec_fountain_park",
+      "scenario": "spec.ea-population-boost-percent",
+      "metric": "population_boost_percent",
+      "expected": 5,
+      "evidence": "community",
+      "source": {
+        "description": "HubsInfo Efficiency List reports Small Fountain Park / Fountain Park population boost 5%; community reference, not an EA capture.",
+        "url": "https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/"
+      },
+      "inputs": {
+        "building": "spec_fountain_park"
+      },
+      "notes": "Likely name mapping: app says Fountain Park while HubsInfo says Small Fountain Park; confirm same in-game building before treating as exact match. App model currently does not represent this EA percentage boost."
+    }
+  ]
 }

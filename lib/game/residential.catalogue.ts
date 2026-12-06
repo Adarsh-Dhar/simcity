@@ -26,6 +26,9 @@ import type { StorableId, UnlockCondition } from "./types"
 
 export type ResidentialServiceDemand = "low" | "medium" | "high"
 
+/** Provenance classes for residential service-demand values (parity ledger vocabulary). */
+export type ResidentialDemandSource = "ea_official" | "community_reference" | "ea_capture" | "estimate" | "unsourced"
+
 /** Id of a residential definition; also the `BuildingDef.id` used for placement. */
 export type ResidentialDefinitionId = string
 
@@ -80,11 +83,13 @@ export interface ResidentialDefinition {
   serviceDemand: ResidentialServiceDemand
   /**
    * Optional per-stage service-demand override (index = evolutionStage).
-   * Services 2.0 demand varies by building family AND evolution tier; the
-   * per-tier table is UNPUBLISHED — pending an in-game capture. When absent,
-   * every stage uses the flat `serviceDemand` class units (1/2/5).
+   * Services 2.0 demand varies by building family AND evolution tier.
+   * `null` entries are explicitly unpublished — the stage falls back to the
+   * flat `serviceDemand` class units (1/2/5) until an in-game capture or the
+   * community Services 2.0 chart supplies the per-tier value. See
+   * `RESIDENTIAL_DEMAND_PROFILES` for the per-family provenance table.
    */
-  demandByStage?: readonly number[]
+  demandByStage?: readonly (number | null)[]
   /** Simoleons per resident per hour before the demand multiplier (unsourced). */
   taxPerResidentPerHour: number
   /** Tax multiplier on top of `taxPerResidentPerHour` (unsourced). */
@@ -256,8 +261,10 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1, // UNSOURCED
     stages: [
       st0("kyoto_house", 52, CAPITAL, 6),
-      up("kyoto_house", 1, 400, 300, { planks: 2, bricks: 1 }, 6, CAPITAL),
-      up("kyoto_house", 2, 900, 900, { planks: 3, bricks: 2, glass: 1 }, 6, CAPITAL),
+      // Stage populations 104/313 are ea_official (EA staff post, Kyoto
+      // announcement); construction costs remain UNSOURCED approximations.
+      up("kyoto_house", 1, 104, 300, { planks: 2, bricks: 1 }, 6, CAPITAL),
+      up("kyoto_house", 2, 313, 900, { planks: 3, bricks: 2, glass: 1 }, 6, CAPITAL),
       up("kyoto_house", 3, 1836, 1800, { bricks: 4, cement: 2, hammer: 1 }, 6, CAPITAL),
     ],
   },
@@ -468,30 +475,44 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
 
 /**
  * Service-demand units a residential zone requires from each capacity service
- * (power/water/sewage/garbage): the flat low/medium/high class value (1/2/5)
- * unless the definition carries a per-stage `demandByStage` table
- * (Services 2.0 per-tier demand — unpublished, pending capture).
+ * (power/water/sewage/garbage): the per-family/per-stage Services 2.0 profile
+ * value (community_reference chart) when published for that stage, else the
+ * flat low/medium/high class value (1/2/5).
  */
 export function residentialServiceDemandUnits(typeId: string, evolutionStage = 0): number {
   const d = residentialDefinition(typeId) ?? residentialDefinitionForType(typeId)
   if (!d) return 0
   const idx = Math.max(0, Math.min(d.stages.length - 1, Math.floor(evolutionStage)))
-  const perStage = d.demandByStage?.[idx]
+  // The per-family Services 2.0 profile table is authoritative; a definition's
+  // own demandByStage is a legacy override. Null slots fall back to class units.
+  const perStage = RESIDENTIAL_DEMAND_PROFILES[d.id]?.demandByStage[idx] ?? d.demandByStage?.[idx]
   return perStage ?? RESIDENTIAL_SERVICE_DEMAND_UNITS[d.serviceDemand]
 }
 
-// Cozy Homes (EA capture / community_reference): low service demand,
-// max population 1,836, normally event-limited in the original. Shares the
-// Residential Zone stage ladder pending a dedicated capture.
+/**
+ * Cozy Homes — its own four-tier residential progression (community_reference:
+ * 4 upgrade tiers, max population 1,836, low service demand, normally
+ * event-limited in the original). Stage populations other than the sourced
+ * maximum are UNSOURCED approximations — they are NOT the Residential Zone
+ * ladder. Unlock is event-gated (approximation: the original distributes it
+ * through limited-time events/building plans).
+ */
 RESIDENTIAL_DEFINITIONS["cozy_homes"] = {
-  ...RESIDENTIAL_DEFINITIONS["residential_zone"],
   id: "cozy_homes",
   name: "Cozy Homes",
-  stages: RESIDENTIAL_DEFINITIONS["residential_zone"].stages.map((s) => ({
-    ...s,
-    buildingTypeId: `cozy_homes_stage${s.stage}`,
-    appearanceId: `cozy_homes_e${s.stage}`,
-  })),
+  regionId: null,
+  unlockLevel: 1, // UNSOURCED: event-limited in the original; level gate unknown
+  unlockCondition: { type: "event_reward", rewardId: "cozy_homes" }, // UNSOURCED approximation
+  serviceDemand: "low",
+  demandByStage: [1, 2, 5, 30], // community_reference (Services 2.0 chart); profile table is authoritative
+  taxPerResidentPerHour: 1, // UNSOURCED
+  taxMultiplier: 1, // UNSOURCED
+  stages: [
+    st0("cozy_homes", 48, CAPITAL, 1), // UNSOURCED stage-0 capacity
+    up("cozy_homes", 1, 360, 600, { planks: 2, bricks: 1 }, 1, CAPITAL), // UNSOURCED
+    up("cozy_homes", 2, 950, 1800, { planks: 3, bricks: 2, glass: 1 }, 1, CAPITAL), // UNSOURCED
+    up("cozy_homes", 3, 1836, 3600, { bricks: 4, cement: 2, hammer: 1 }, 1, CAPITAL), // max population community_reference
+  ],
 }
 
 export const RESIDENTIAL_DEFINITION_IDS: readonly ResidentialDefinitionId[] = Object.keys(RESIDENTIAL_DEFINITIONS)
@@ -522,6 +543,99 @@ export function residentialStageCapacity(defId: ResidentialDefinitionId, evoluti
 export function residentialStage(defId: ResidentialDefinitionId, stage: number): ResidentialEvolutionStage | undefined {
   return RESIDENTIAL_DEFINITIONS[defId]?.stages[stage]
 }
+
+// ---------------------------------------------------------------------------
+// Services 2.0 residential demand profiles
+// ---------------------------------------------------------------------------
+//
+// The November 19 Services 2.0 community chart (r/SCBuildIt) publishes demand
+// by residential family and evolution tier. Its per-tier values are now
+// transcribed into DEMAND_BY_ID below as `community_reference` — pending
+// in-game capture they are the best available schedule; `residentialServiceDemandUnits`
+// prefers a non-null per-stage entry and only falls back to the flat
+// low/medium/high class units for stages the chart does not cover.
+//
+// `source` records where the family's demand CLASSIFICATION comes from; the
+// per-stage values stay `unsourced` until captured.
+
+export interface ResidentialDemandProfile {
+  buildingId: ResidentialDefinitionId
+  /** Residential family grouping used by the Services 2.0 demand chart. */
+  family: string
+  source: ResidentialDemandSource
+  /** Per-stage demand units (index = evolutionStage); null = unpublished. */
+  demandByStage: readonly (number | null)[]
+}
+
+const REGULAR = "regular"
+const WORLD_CAPITALS = "world_capitals" // Parisian, London Town, Tokyo Town
+const REGIONAL = "regional" // Green Valley, Cactus Canyon, Sunny Isles, Frosty Fjords, Limestone Cliffs
+const OLD_WORLD_STYLES = "old_world_styles" // Florentine, Kyoto, Art Nouveau, Latin America, Cycladic
+
+/**
+ * Per-stage Services 2.0 demand units (index = evolutionStage) from the
+ * 19 Nov 2026 community chart — community_reference, pending in-game capture.
+ * Stage counts match each definition's stage ladder; `old_town_house` has 2
+ * stages, the Old World styles and Cozy Homes have 4, everything else 6.
+ */
+const DEMAND_BY_ID: Record<ResidentialDefinitionId, readonly number[]> = {
+  residential_zone: [1, 2, 3, 5, 15, 35],
+  parisian_zone: [1, 2, 5, 10, 15, 40],
+  london_town_zone: [1, 2, 5, 10, 15, 40],
+  tokyo_town_zone: [1, 2, 5, 10, 15, 40],
+  green_valley_zone: [1, 2, 3, 5, 20, 45],
+  cactus_canyon_zone: [1, 2, 3, 5, 20, 45],
+  sunny_isles_zone: [1, 2, 3, 5, 20, 45],
+  frosty_fjords_zone: [1, 2, 3, 5, 20, 45],
+  limestone_cliffs_zone: [1, 2, 3, 5, 20, 45],
+  florentine_zone: [1, 2, 5, 30],
+  kyoto_house: [1, 2, 5, 30],
+  art_nouveau_zone: [1, 2, 5, 30],
+  latin_america_zone: [1, 2, 5, 30],
+  cozy_homes: [1, 2, 5, 30],
+  old_town_house: [1, 2],
+  omega_zone: [1, 2, 5, 10, 20, 50],
+}
+
+function demandProfile(id: ResidentialDefinitionId, family: string, stages: number): ResidentialDemandProfile {
+  const values = DEMAND_BY_ID[id] ?? []
+  return {
+    buildingId: id,
+    family,
+    source: "community_reference",
+    demandByStage: Array.from({ length: stages }, (_, i) => values[i] ?? null),
+  }
+}
+
+const PROFILE_FAMILY: Record<ResidentialDefinitionId, string> = {
+  residential_zone: REGULAR,
+  old_town_house: "old_town",
+  latin_america_zone: OLD_WORLD_STYLES,
+  kyoto_house: OLD_WORLD_STYLES,
+  florentine_zone: OLD_WORLD_STYLES,
+  art_nouveau_zone: OLD_WORLD_STYLES,
+  parisian_zone: WORLD_CAPITALS,
+  london_town_zone: WORLD_CAPITALS,
+  tokyo_town_zone: WORLD_CAPITALS,
+  omega_zone: "omega",
+  green_valley_zone: REGIONAL,
+  cactus_canyon_zone: REGIONAL,
+  sunny_isles_zone: REGIONAL,
+  frosty_fjords_zone: REGIONAL,
+  limestone_cliffs_zone: REGIONAL,
+  cozy_homes: "cozy_homes", // shares the 4-tier Old World demand curve, own family label
+}
+
+/**
+ * Per-family/per-stage Services 2.0 demand table (community_reference values
+ * from the November 19 chart; in-game captures will supersede them).
+ */
+export const RESIDENTIAL_DEMAND_PROFILES: Record<ResidentialDefinitionId, ResidentialDemandProfile> = Object.fromEntries(
+  RESIDENTIAL_DEFINITION_IDS.map((id) => [
+    id,
+    demandProfile(id, PROFILE_FAMILY[id] ?? REGULAR, RESIDENTIAL_DEFINITIONS[id].stages.length),
+  ]),
+) as Record<ResidentialDefinitionId, ResidentialDemandProfile>
 
 // ---------------------------------------------------------------------------
 // Lifecycle constants — disabled until measured in-game (unsourced).

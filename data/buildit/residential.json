@@ -26,6 +26,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "RESIDENTIAL_DEMAND_PROFILES": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "HOUSING_CAPACITY.cottage": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -3190,67 +3194,67 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].buildingTypeId": {
+    "RESIDENTIAL_DEMAND_PROFILES.residential_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].appearanceId": {
+    "RESIDENTIAL_DEMAND_PROFILES.old_town_house": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].materials": {
+    "RESIDENTIAL_DEMAND_PROFILES.latin_america_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].simoleonCost": {
+    "RESIDENTIAL_DEMAND_PROFILES.kyoto_house": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].constructionSeconds": {
+    "RESIDENTIAL_DEMAND_PROFILES.florentine_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].populationCapacity": {
+    "RESIDENTIAL_DEMAND_PROFILES.art_nouveau_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].unlockLevel": {
+    "RESIDENTIAL_DEMAND_PROFILES.parisian_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[4].regionalStyleId": {
+    "RESIDENTIAL_DEMAND_PROFILES.london_town_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].buildingTypeId": {
+    "RESIDENTIAL_DEMAND_PROFILES.tokyo_town_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].appearanceId": {
+    "RESIDENTIAL_DEMAND_PROFILES.omega_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].materials": {
+    "RESIDENTIAL_DEMAND_PROFILES.green_valley_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].simoleonCost": {
+    "RESIDENTIAL_DEMAND_PROFILES.cactus_canyon_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].constructionSeconds": {
+    "RESIDENTIAL_DEMAND_PROFILES.sunny_isles_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].populationCapacity": {
+    "RESIDENTIAL_DEMAND_PROFILES.frosty_fjords_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].unlockLevel": {
+    "RESIDENTIAL_DEMAND_PROFILES.limestone_cliffs_zone": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
-    "RESIDENTIAL_DEFINITIONS.cozy_homes.stages[5].regionalStyleId": {
+    "RESIDENTIAL_DEMAND_PROFILES.cozy_homes": {
       "sourceType": "approximation",
       "confidence": "unverified"
     },
@@ -3540,7 +3544,7 @@
           "stage": 1,
           "buildingTypeId": "kyoto_house_stage1",
           "appearanceId": "kyoto_house_e1",
-          "populationCapacity": 400,
+          "populationCapacity": 104,
           "materials": {
             "planks": 2,
             "bricks": 1
@@ -3554,7 +3558,7 @@
           "stage": 2,
           "buildingTypeId": "kyoto_house_stage2",
           "appearanceId": "kyoto_house_e2",
-          "populationCapacity": 900,
+          "populationCapacity": 313,
           "materials": {
             "planks": 3,
             "bricks": 2,
@@ -4630,10 +4634,16 @@
       "regionId": null,
       "unlockLevel": 1,
       "unlockCondition": {
-        "type": "city_level",
-        "level": 1
+        "type": "event_reward",
+        "rewardId": "cozy_homes"
       },
       "serviceDemand": "low",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        30
+      ],
       "taxPerResidentPerHour": 1,
       "taxMultiplier": 1,
       "stages": [
@@ -4641,7 +4651,7 @@
           "stage": 0,
           "buildingTypeId": "cozy_homes_stage0",
           "appearanceId": "cozy_homes_e0",
-          "populationCapacity": 52,
+          "populationCapacity": 48,
           "materials": {},
           "simoleonCost": 0,
           "constructionSeconds": 0,
@@ -4652,13 +4662,13 @@
           "stage": 1,
           "buildingTypeId": "cozy_homes_stage1",
           "appearanceId": "cozy_homes_e1",
-          "populationCapacity": 104,
+          "populationCapacity": 360,
           "materials": {
             "planks": 2,
             "bricks": 1
           },
           "simoleonCost": 0,
-          "constructionSeconds": 300,
+          "constructionSeconds": 600,
           "unlockLevel": 1,
           "regionalStyleId": "capital"
         },
@@ -4666,26 +4676,11 @@
           "stage": 2,
           "buildingTypeId": "cozy_homes_stage2",
           "appearanceId": "cozy_homes_e2",
-          "populationCapacity": 154,
+          "populationCapacity": 950,
           "materials": {
             "planks": 3,
             "bricks": 2,
             "glass": 1
-          },
-          "simoleonCost": 0,
-          "constructionSeconds": 900,
-          "unlockLevel": 1,
-          "regionalStyleId": "capital"
-        },
-        {
-          "stage": 3,
-          "buildingTypeId": "cozy_homes_stage3",
-          "appearanceId": "cozy_homes_e3",
-          "populationCapacity": 313,
-          "materials": {
-            "bricks": 4,
-            "cement": 2,
-            "hammer": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
@@ -4693,32 +4688,17 @@
           "regionalStyleId": "capital"
         },
         {
-          "stage": 4,
-          "buildingTypeId": "cozy_homes_stage4",
-          "appearanceId": "cozy_homes_e4",
-          "populationCapacity": 752,
+          "stage": 3,
+          "buildingTypeId": "cozy_homes_stage3",
+          "appearanceId": "cozy_homes_e3",
+          "populationCapacity": 1836,
           "materials": {
-            "cement": 4,
-            "glass": 3,
-            "hammer": 2
+            "bricks": 4,
+            "cement": 2,
+            "hammer": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 3600,
-          "unlockLevel": 1,
-          "regionalStyleId": "capital"
-        },
-        {
-          "stage": 5,
-          "buildingTypeId": "cozy_homes_stage5",
-          "appearanceId": "cozy_homes_e5",
-          "populationCapacity": 1836,
-          "materials": {
-            "glass": 5,
-            "cement": 4,
-            "hammer": 3
-          },
-          "simoleonCost": 0,
-          "constructionSeconds": 7200,
           "unlockLevel": 1,
           "regionalStyleId": "capital"
         }
@@ -4747,6 +4727,202 @@
     "low": 1,
     "medium": 2,
     "high": 5
+  },
+  "demandProfiles": {
+    "residential_zone": {
+      "buildingId": "residential_zone",
+      "family": "regular",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        3,
+        5,
+        15,
+        35
+      ]
+    },
+    "old_town_house": {
+      "buildingId": "old_town_house",
+      "family": "old_town",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2
+      ]
+    },
+    "latin_america_zone": {
+      "buildingId": "latin_america_zone",
+      "family": "old_world_styles",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        30
+      ]
+    },
+    "kyoto_house": {
+      "buildingId": "kyoto_house",
+      "family": "old_world_styles",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        30
+      ]
+    },
+    "florentine_zone": {
+      "buildingId": "florentine_zone",
+      "family": "old_world_styles",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        30
+      ]
+    },
+    "art_nouveau_zone": {
+      "buildingId": "art_nouveau_zone",
+      "family": "old_world_styles",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        30
+      ]
+    },
+    "parisian_zone": {
+      "buildingId": "parisian_zone",
+      "family": "world_capitals",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        40
+      ]
+    },
+    "london_town_zone": {
+      "buildingId": "london_town_zone",
+      "family": "world_capitals",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        40
+      ]
+    },
+    "tokyo_town_zone": {
+      "buildingId": "tokyo_town_zone",
+      "family": "world_capitals",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        10,
+        15,
+        40
+      ]
+    },
+    "omega_zone": {
+      "buildingId": "omega_zone",
+      "family": "omega",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ]
+    },
+    "green_valley_zone": {
+      "buildingId": "green_valley_zone",
+      "family": "regional",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        3,
+        5,
+        20,
+        45
+      ]
+    },
+    "cactus_canyon_zone": {
+      "buildingId": "cactus_canyon_zone",
+      "family": "regional",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        3,
+        5,
+        20,
+        45
+      ]
+    },
+    "sunny_isles_zone": {
+      "buildingId": "sunny_isles_zone",
+      "family": "regional",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        3,
+        5,
+        20,
+        45
+      ]
+    },
+    "frosty_fjords_zone": {
+      "buildingId": "frosty_fjords_zone",
+      "family": "regional",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        3,
+        5,
+        20,
+        45
+      ]
+    },
+    "limestone_cliffs_zone": {
+      "buildingId": "limestone_cliffs_zone",
+      "family": "regional",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        3,
+        5,
+        20,
+        45
+      ]
+    },
+    "cozy_homes": {
+      "buildingId": "cozy_homes",
+      "family": "cozy_homes",
+      "source": "community_reference",
+      "demandByStage": [
+        1,
+        2,
+        5,
+        30
+      ]
+    }
   },
   "moveCooldownMs": null,
   "planTtlMs": null

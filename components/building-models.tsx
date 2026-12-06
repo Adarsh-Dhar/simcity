@@ -865,6 +865,14 @@ const DEDICATED: Record<string, ModelComponent> = {
   omega_research_center: OmegaLab,
   neomall: OmegaLab,
   neobank: OmegaLab,
+  // Announced 2026 area-service buildings (retired placeholders pending captures);
+  // they reuse the base tier models until dedicated appearances are sourced.
+  compact_fire_station: FireStation,
+  compact_police_station: PoliceStation,
+  compact_health_clinic: Clinic,
+  central_fire_station: FireStation,
+  central_police_station: PoliceStation,
+  central_health_clinic: Clinic,
 }
 
 /** Building id -> model. Every id of BUILDINGS has an entry; there is no category default. */

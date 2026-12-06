@@ -16,6 +16,10 @@
       "sourceType": "approximation",
       "confidence": "unverified"
     },
+    "SERVICE_LEVEL_DATA": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
     "SERVICE_NETWORKS.power": {
       "sourceType": "approximation",
       "confidence": "unverified"
@@ -115,6 +119,406 @@
     "SPECIALIZATION_CAPS.populationCapacity": {
       "sourceType": "approximation",
       "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[0].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[0].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[0].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[0].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[1].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[1].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[1].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[1].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[2].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[2].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[2].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[2].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[3].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[3].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[3].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[3].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[4].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[4].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[4].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[4].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[5].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[5].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[5].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[5].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[6].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[6].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[6].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[6].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[7].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[7].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[7].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[7].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[8].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[8].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[8].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[8].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[9].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[9].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[9].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[9].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[10].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[10].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[10].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[10].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[11].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[11].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[11].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[11].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[12].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[12].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[12].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[12].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[13].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[13].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[13].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[13].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[14].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[14].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[14].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[14].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[15].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[15].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[15].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[15].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[16].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[16].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[16].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[16].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[17].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[17].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[17].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[17].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[18].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[18].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[18].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[18].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[19].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[19].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[19].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[19].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[20].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[20].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[20].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[20].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[21].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[21].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[21].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[21].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[22].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[22].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[22].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[22].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[23].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[23].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[23].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[23].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[24].buildingId": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[24].displayName": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[24].maxLevel": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
+    },
+    "SERVICE_LEVEL_DATA[24].source": {
+      "sourceType": "approximation",
+      "confidence": "unverified"
     }
   },
   "serviceNetworkIds": [
@@ -151,7 +555,7 @@
           "cost": 4500,
           "unlockLevel": 1,
           "maintenancePerHour": 15,
-          "capacity": 12,
+          "capacity": 10,
           "range": 0,
           "dirtyWidth": 10,
           "dirtyHeight": 10,
@@ -164,7 +568,7 @@
           "unlockLevel": 1,
           "unlockPopulation": 2000,
           "maintenancePerHour": 10,
-          "capacity": 22,
+          "capacity": 15,
           "range": 0,
           "buildSeconds": 600
         },
@@ -175,7 +579,7 @@
           "unlockLevel": 1,
           "unlockPopulation": 23000,
           "maintenancePerHour": 10,
-          "capacity": 35,
+          "capacity": 20,
           "range": 0,
           "buildSeconds": 600
         },
@@ -197,7 +601,7 @@
           "unlockLevel": 1,
           "unlockPopulation": 40000,
           "maintenancePerHour": 12,
-          "capacity": 40,
+          "capacity": 35,
           "range": 0,
           "dirtyWidth": 8,
           "dirtyHeight": 8,
@@ -210,7 +614,7 @@
           "unlockLevel": 1,
           "unlockPopulation": 70000,
           "maintenancePerHour": 14,
-          "capacity": 60,
+          "capacity": 90,
           "range": 0,
           "dirtyWidth": 12,
           "dirtyHeight": 12,
@@ -222,7 +626,7 @@
           "cost": 90000,
           "unlockLevel": 1,
           "maintenancePerHour": 18,
-          "capacity": 75,
+          "capacity": 450,
           "range": 0,
           "buildSeconds": 1800
         }
@@ -239,7 +643,7 @@
           "cost": 6000,
           "unlockLevel": 1,
           "maintenancePerHour": 5,
-          "capacity": 9,
+          "capacity": 10,
           "range": 0,
           "buildSeconds": 300
         },
@@ -250,7 +654,7 @@
           "unlockLevel": 1,
           "unlockPopulation": 15000,
           "maintenancePerHour": 12,
-          "capacity": 55,
+          "capacity": 45,
           "range": 0,
           "buildSeconds": 900
         }
@@ -267,7 +671,7 @@
           "cost": 4000,
           "unlockLevel": 8,
           "maintenancePerHour": 3,
-          "capacity": 7,
+          "capacity": 55,
           "range": 0,
           "dirtyWidth": 10,
           "dirtyHeight": 10,
@@ -279,7 +683,7 @@
           "cost": 12000,
           "unlockLevel": 8,
           "maintenancePerHour": 6,
-          "capacity": 28,
+          "capacity": 90,
           "range": 0,
           "dirtyWidth": 12,
           "dirtyHeight": 12,
@@ -291,7 +695,7 @@
           "cost": 35000,
           "unlockLevel": 8,
           "maintenancePerHour": 20,
-          "capacity": 55,
+          "capacity": 180,
           "range": 0,
           "buildSeconds": 900
         }
@@ -308,7 +712,7 @@
           "cost": 6000,
           "unlockLevel": 14,
           "maintenancePerHour": 3,
-          "capacity": 15,
+          "capacity": 55,
           "range": 0,
           "dirtyWidth": 10,
           "dirtyHeight": 10,
@@ -320,7 +724,7 @@
           "cost": 12000,
           "unlockLevel": 14,
           "maintenancePerHour": 6,
-          "capacity": 31,
+          "capacity": 135,
           "range": 0,
           "dirtyWidth": 12,
           "dirtyHeight": 12,
@@ -332,7 +736,7 @@
           "cost": 15000,
           "unlockLevel": 14,
           "maintenancePerHour": 8,
-          "capacity": 40,
+          "capacity": 110,
           "range": 0,
           "dirtyWidth": 16,
           "dirtyHeight": 16,
@@ -344,7 +748,7 @@
           "cost": 60000,
           "unlockLevel": 14,
           "maintenancePerHour": 22,
-          "capacity": 70,
+          "capacity": 450,
           "range": 0,
           "buildSeconds": 900
         }
@@ -361,7 +765,7 @@
           "cost": 3100,
           "unlockLevel": 5,
           "maintenancePerHour": 5,
-          "capacity": 16,
+          "capacity": 50,
           "range": 4,
           "coverageWidth": 6,
           "coverageHeight": 8,
@@ -373,7 +777,7 @@
           "cost": 5500,
           "unlockLevel": 5,
           "maintenancePerHour": 10,
-          "capacity": 25,
+          "capacity": 100,
           "range": 6,
           "coverageWidth": 10,
           "coverageHeight": 12,
@@ -385,7 +789,7 @@
           "cost": 21000,
           "unlockLevel": 5,
           "maintenancePerHour": 30,
-          "capacity": 0,
+          "capacity": 200,
           "range": 11,
           "coverageWidth": 22,
           "coverageHeight": 22,
@@ -404,10 +808,10 @@
           "cost": 5100,
           "unlockLevel": 12,
           "maintenancePerHour": 5,
-          "capacity": 0,
+          "capacity": 100,
           "range": 5,
-          "coverageWidth": 7,
-          "coverageHeight": 9,
+          "coverageWidth": 6,
+          "coverageHeight": 8,
           "buildSeconds": 240
         },
         {
@@ -416,7 +820,7 @@
           "cost": 9400,
           "unlockLevel": 12,
           "maintenancePerHour": 12,
-          "capacity": 0,
+          "capacity": 200,
           "range": 6,
           "coverageWidth": 12,
           "coverageHeight": 12,
@@ -428,7 +832,7 @@
           "cost": 36000,
           "unlockLevel": 12,
           "maintenancePerHour": 32,
-          "capacity": 0,
+          "capacity": 250,
           "range": 12,
           "coverageWidth": 24,
           "coverageHeight": 24,
@@ -447,10 +851,10 @@
           "cost": 6200,
           "unlockLevel": 16,
           "maintenancePerHour": 5,
-          "capacity": 0,
+          "capacity": 100,
           "range": 5,
-          "coverageWidth": 9,
-          "coverageHeight": 9,
+          "coverageWidth": 8,
+          "coverageHeight": 8,
           "buildSeconds": 240
         },
         {
@@ -459,7 +863,7 @@
           "cost": 12000,
           "unlockLevel": 16,
           "maintenancePerHour": 12,
-          "capacity": 0,
+          "capacity": 200,
           "range": 6,
           "coverageWidth": 12,
           "coverageHeight": 12,
@@ -471,7 +875,7 @@
           "cost": 32000,
           "unlockLevel": 16,
           "maintenancePerHour": 35,
-          "capacity": 0,
+          "capacity": 250,
           "range": 12,
           "coverageWidth": 24,
           "coverageHeight": 24,
@@ -624,5 +1028,937 @@
     "happiness": 20,
     "taxMultiplier": 0.5,
     "populationCapacity": 5000
-  }
+  },
+  "serviceLevelData": [
+    {
+      "buildingId": "wind_turbine",
+      "displayName": "Wind Power",
+      "maxLevel": 3,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 6,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 12,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 20,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "power_plant",
+      "displayName": "Coal Power Plant",
+      "maxLevel": 3,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 10,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 25,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 35,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "deluxe_wind_power",
+      "displayName": "Deluxe Wind Power Plant",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 15,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 30,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 55,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 75,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 90,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "solar_farm",
+      "displayName": "Solar Power Plant",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 20,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 55,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 70,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 90,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 180,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "oil_power_plant",
+      "displayName": "Oil Power Plant",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 35,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 90,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 135,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 180,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 270,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "nuclear_power_plant",
+      "displayName": "Nuclear Power Plant",
+      "maxLevel": 8,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 90,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 225,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 315,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 405,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 495,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 585,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 675,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 810,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "fusion_power_plant",
+      "displayName": "Fusion Power Plant",
+      "maxLevel": 10,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 450,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 765,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 1080,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 1350,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 1575,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 1710,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 1845,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 1980,
+          "upgradeCost": null
+        },
+        {
+          "level": 9,
+          "capacity": 2070,
+          "upgradeCost": null
+        },
+        {
+          "level": 10,
+          "capacity": 2250,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "water_tower",
+      "displayName": "Basic Water Tower",
+      "maxLevel": 3,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 10,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 30,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 70,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "water_pump",
+      "displayName": "Water Pumping Station",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 45,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 135,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 225,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 315,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 450,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "septic_tank",
+      "displayName": "Small Sewage Outflow Pipe",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 55,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 90,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 135,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 160,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 180,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "sewage_outlet",
+      "displayName": "Basic Sewage Outflow Pipe",
+      "maxLevel": 8,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 90,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 160,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 250,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 360,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 470,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 585,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 700,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 810,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "sewage_plant",
+      "displayName": "Deluxe Sewage Treatment Plant",
+      "maxLevel": 10,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 180,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 360,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 490,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 630,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 720,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 800,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 900,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 1000,
+          "upgradeCost": null
+        },
+        {
+          "level": 9,
+          "capacity": 1100,
+          "upgradeCost": null
+        },
+        {
+          "level": 10,
+          "capacity": 1350,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "compost_site",
+      "displayName": "Small Garbage Dump",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 55,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 90,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 135,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 160,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 180,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "garbage_dump",
+      "displayName": "Garbage Dump",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 135,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 315,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 430,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 540,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 675,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "garbage_incinerator",
+      "displayName": "Garbage Incinerator",
+      "maxLevel": 8,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 110,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 340,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 430,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 520,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 610,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 700,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 790,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 900,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "recycling_center",
+      "displayName": "Recycling Center",
+      "maxLevel": 10,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 450,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 765,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 1080,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 1350,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 1575,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 1710,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 1845,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 1980,
+          "upgradeCost": null
+        },
+        {
+          "level": 9,
+          "capacity": 2070,
+          "upgradeCost": null
+        },
+        {
+          "level": 10,
+          "capacity": 2250,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "fire_post",
+      "displayName": "Small Fire Station",
+      "maxLevel": 3,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 50,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 125,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 200,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "fire_station",
+      "displayName": "Fire Station",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 100,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 175,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 250,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 350,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 500,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "fire_hq",
+      "displayName": "Deluxe Fire Station",
+      "maxLevel": 8,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 200,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 500,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 750,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 1000,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 1250,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 1500,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 1750,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 2000,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "police_kiosk",
+      "displayName": "Small Police Station",
+      "maxLevel": 3,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 100,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 150,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 200,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "police_station",
+      "displayName": "Police Station",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 200,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 300,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 400,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 500,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 600,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "police_hq",
+      "displayName": "Police Precinct",
+      "maxLevel": 8,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 250,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 750,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 1000,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 1250,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 1500,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 1750,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 2000,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 2500,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "first_aid_post",
+      "displayName": "Small Health Clinic",
+      "maxLevel": 3,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 100,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 150,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 200,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "clinic",
+      "displayName": "Health Clinic",
+      "maxLevel": 5,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 200,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 300,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 400,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 500,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 600,
+          "upgradeCost": null
+        }
+      ]
+    },
+    {
+      "buildingId": "hospital",
+      "displayName": "Hospital",
+      "maxLevel": 8,
+      "source": "community_reference",
+      "levels": [
+        {
+          "level": 1,
+          "capacity": 250,
+          "upgradeCost": null
+        },
+        {
+          "level": 2,
+          "capacity": 750,
+          "upgradeCost": null
+        },
+        {
+          "level": 3,
+          "capacity": 1000,
+          "upgradeCost": null
+        },
+        {
+          "level": 4,
+          "capacity": 1250,
+          "upgradeCost": null
+        },
+        {
+          "level": 5,
+          "capacity": 1500,
+          "upgradeCost": null
+        },
+        {
+          "level": 6,
+          "capacity": 1750,
+          "upgradeCost": null
+        },
+        {
+          "level": 7,
+          "capacity": 2000,
+          "upgradeCost": null
+        },
+        {
+          "level": 8,
+          "capacity": 2500,
+          "upgradeCost": null
+        }
+      ]
+    }
+  ]
 }

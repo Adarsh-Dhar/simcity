@@ -127,8 +127,18 @@ describe("capacity is shared first-come by distance, deterministically", () => {
   it("one extra home beyond capacity is left unserved, and repeated runs agree", () => {
     const spec = SERVICE_NETWORKS.fire.buildings.find((b) => b.id === "fire_station")!
     const r = areaRect("fire", "fire_station", 60, 60)
-    const spots = gridInside(r, 60.5, 60.5, spec.capacity! + 1)
-    const zones = spots.map((s, i) => zone(`z${String(i).padStart(3, "0")}`, s.x, s.y))
+    // Dense 1-tile grid: the Services 2.0 level-1 capacity (100) needs 101
+    // zones, more than the 2-tile grid can fit inside the coverage rectangle.
+    const spots: { x: number; y: number; d: number }[] = []
+    for (let x = Math.floor(r.x0) - 1; x <= Math.ceil(r.x1); x++) {
+      for (let y = Math.floor(r.y0) - 1; y <= Math.ceil(r.y1); y++) {
+        if (zoneInRect(r, x, y)) spots.push({ x, y, d: Math.hypot(x + 0.5 - 60, y + 0.5 - 60) })
+      }
+    }
+    spots.sort((a, b) => a.d - b.d || a.x - b.x || a.y - b.y)
+    const zs = spots.slice(0, spec.capacity! + 1)
+    expect(zs.length).toBe(spec.capacity! + 1)
+    const zones = zs.map((s, i) => zone(`z${String(i).padStart(3, "0")}`, s.x, s.y))
     const run = () => computeCoverage([mk("provider", "fire_station", 60, 60), ...zones]).served.fire.size
     expect(zones.length).toBe(spec.capacity! + 1)
     expect(run()).toBe(spec.capacity)

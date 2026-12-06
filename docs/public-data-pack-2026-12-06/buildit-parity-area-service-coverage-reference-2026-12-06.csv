@@ -1,0 +1,10 @@
+service,ea_building_name,coverage_area_tiles,evidence,source_url,interpretation_note
+Fire,Small Fire Station,48,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.
+Fire,Basic Fire Station,120,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.
+Fire,Deluxe Fire Station,484,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.
+Police,Small Police Station,48,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.
+Police,Basic Police Station,144,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.
+Police,Police Precinct,576,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.
+Health,Small Health Clinic,64,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.
+Health,Health Clinic,144,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.
+Health,Hospital,576,community_reference,https://scbuildit.hubsinfo.net/simcity-buildIt-efficiency-list/,Area tile count only; do not infer exact coverage rectangle orientation/shape without an in-game overlay capture.

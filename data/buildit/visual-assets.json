@@ -154,6 +154,12 @@
     "first_aid_post",
     "clinic",
     "hospital",
+    "compact_fire_station",
+    "compact_police_station",
+    "compact_health_clinic",
+    "central_fire_station",
+    "central_police_station",
+    "central_health_clinic",
     "school",
     "kindergarten",
     "college",
@@ -273,5 +279,5 @@
     "aurora_pavilion",
     "beacon_arch"
   ],
-  "buildingCount": 266
+  "buildingCount": 272
 }

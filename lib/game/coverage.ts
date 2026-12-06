@@ -28,6 +28,7 @@ import {
   residentialServiceDemandUnits,
   residentialStageCapacity,
 } from "./residential.catalogue"
+import { serviceCapacityAtLevel, serviceLevelDataFor } from "./serviceLevels.catalogue"
 import type { Building, CityState } from "./types"
 
 export const NET_KINDS: readonly NetKind[] = ["power", "water", "sewage", "garbage", "fire", "police", "clinic", "school", "transport", "control"]
@@ -187,6 +188,29 @@ function isAllocatableZone(b: Building, def: BuildingDef): boolean {
   return def.category === "housing"
 }
 
+/**
+ * Capacity a service provider delivers at its current upgrade level.
+ *
+ * Services 2.0: when the building has a level ladder (serviceLevels.catalogue),
+ * capacity comes from `serviceCapacityAtLevel` — level 1 and max level are
+ * community_reference anchors, intermediate levels interpolate (approximation).
+ * A building WITH level data whose resolved capacity is null/0 provides
+ * nothing — unknown is never treated as unlimited. Buildings without level
+ * data fall back to the static BuildingDef values.
+ */
+export function providerCapacityAtLevel(b: Building, def: BuildingDef, kind: NetKind): number {
+  // The building must actually provide this kind before its level ladder
+  // applies — a sewage plant's ladder is not power capacity.
+  const providesKind =
+    kind === "power" || kind === "water" ? def.provides?.[kind] !== undefined : serviceOf(def, kind) !== undefined
+  if (!providesKind) return 0
+  if (serviceLevelDataFor(b.type)) {
+    return serviceCapacityAtLevel(b.type, b.level) ?? 0
+  }
+  if (kind === "power" || kind === "water") return def.provides?.[kind] ?? 0
+  return serviceOf(def, kind)?.capacity ?? 0
+}
+
 /** Capacity a legacy (non-zone) housing building demands on a utility network, in households. */
 export function houseDemandUnits(b: Building, def: BuildingDef): number {
   const base = HOUSING_CAPACITY[def.id] ?? def.needs?.power ?? 1
@@ -336,9 +360,7 @@ export function computeCoverage(buildings: Building[]): Coverage {
       const comp = compOf(b.id)
       if (comp < 0) continue
       if (!b.suspended) {
-        let cap = 0
-        if (kind === "power" || kind === "water") cap = def.provides?.[kind] ?? 0
-        else cap = serviceOf(def, kind)?.capacity ?? 0
+        const cap = providerCapacityAtLevel(b, def, kind)
         if (cap > 0) providers.push({ id: b.id, cap, used: 0 })
       }
       if (kind === "power" || kind === "water") {
@@ -411,9 +433,14 @@ export function computeCoverage(buildings: Building[]): Coverage {
       const covW = svc.coverageWidth ?? (svc.radius > 0 ? svc.radius * 2 : 0)
       const covH = svc.coverageHeight ?? covW
       if (covW <= 0 || covH <= 0) continue
+      const cap = providerCapacityAtLevel(b, def, kind)
+      // A building with a Services 2.0 level ladder whose capacity resolves to
+      // zero provides nothing — unknown is never silently unlimited. Legacy
+      // buildings without level data keep the historical cap-0 = unlimited.
+      if (serviceLevelDataFor(b.type) && cap <= 0) continue
       const c = center(b, def)
       providers.push({
-        id: b.id, cap: svc.capacity ?? 0, used: 0,
+        id: b.id, cap, used: 0,
         x0: c.x - covW / 2, y0: c.y - covH / 2, x1: c.x + covW / 2, y1: c.y + covH / 2,
         cx: c.x, cy: c.y,
       })
