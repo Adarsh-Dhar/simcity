@@ -97328,7 +97328,7 @@ function capOfflineComplaintAge(zone, gapMs) {
 	};
 }
 // lib/game/achievements.ts
-function progressOf$1(state, id) {
+function progressOf$2(state, id) {
 	return state.achievements[id] ?? {
 		id,
 		metric: 0,
@@ -97347,7 +97347,7 @@ function bumpAchievement(state, metric, count = 1) {
 	let achievements = state.achievements;
 	for (const def of ACHIEVEMENTS) {
 		if (def.metric !== metric) continue;
-		const current = progressOf$1(state, def.id);
+		const current = progressOf$2(state, def.id);
 		achievements = {
 			...achievements,
 			[def.id]: {
@@ -97367,7 +97367,7 @@ function raiseAchievementMetric(state, metric, value) {
 	let achievements = state.achievements;
 	for (const def of ACHIEVEMENTS) {
 		if (def.metric !== metric) continue;
-		const current = progressOf$1(state, def.id);
+		const current = progressOf$2(state, def.id);
 		const next = Math.floor(value);
 		if (next <= current.metric) continue;
 		achievements = {
@@ -97401,7 +97401,7 @@ function claimAchievementTier(city, achievementId, tierIndex, now = Date.now(), 
 			message: "Achievement tier not found."
 		}
 	};
-	const progress = progressOf$1(city, def.id);
+	const progress = progressOf$2(city, def.id);
 	if (progress.claimedTiers.includes(tierIndex)) return {
 		ok: false,
 		error: {
@@ -99087,7 +99087,7 @@ function discardItem(city, itemId, qty, now = Date.now(), idempotencyKey) {
 	const duplicate = duplicateAction(city, idempotencyKey);
 	if (duplicate) return duplicate;
 	const isSpecial = SPECIAL_ITEM_IDS.includes(itemId);
-	const isStored = RESOURCES.includes(itemId);
+	const isStored = STORABLE_IDS.includes(itemId) || RESOURCES.includes(itemId);
 	if (!isSpecial && !isStored) return fail$21(err("not_found", "Unknown item."));
 	const held = isSpecial ? city.specialItems[itemId] ?? 0 : city.inventory[itemId];
 	if (!Number.isInteger(qty) || qty < 1 || qty > held) return fail$21(err("invalid_state", "Discard a whole quantity between 1 and the amount you hold."));
@@ -103432,25 +103432,25 @@ function storeGet(run) {
 	return withDatabaseGuard(withAuth(async (_req, ctx) => storeOutcomeResponse(await run(ctx.accountId), ctx.requestId, ctx.accountId)));
 }
 // app/api/airport/build/route.ts
-var route_exports$78 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$52,
-	dynamic: () => dynamic$78,
-	runtime: () => runtime$76
+var route_exports$83 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$54,
+	dynamic: () => dynamic$83,
+	runtime: () => runtime$81
 });
-var runtime$76 = "nodejs";
-var dynamic$78 = "force-dynamic";
+var runtime$81 = "nodejs";
+var dynamic$83 = "force-dynamic";
 /** POST /api/airport/build: pays the cost and starts the build timer (Req 15.3, 19.3). */
-var POST$52 = storePost(object({ ...mutationFields }).strict(), "airport_build", (base) => buildAirport(base));
+var POST$54 = storePost(object({ ...mutationFields }).strict(), "airport_build", (base) => buildAirport(base));
 // app/api/airport/claim/route.ts
-var route_exports$77 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$51,
-	dynamic: () => dynamic$77,
-	runtime: () => runtime$75
+var route_exports$82 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$53,
+	dynamic: () => dynamic$82,
+	runtime: () => runtime$80
 });
-var runtime$75 = "nodejs";
-var dynamic$77 = "force-dynamic";
+var runtime$80 = "nodejs";
+var dynamic$82 = "force-dynamic";
 /** POST /api/airport/claim: grants a finished dispatch's reward once (Req 15.9 to 15.11, 19.4). */
-var POST$51 = storePost(object({
+var POST$53 = storePost(object({
 	...mutationFields,
 	planeId: string().min(1).max(64)
 }).strict(), "airport_claim", (base, b) => claimPlaneReward({
@@ -103458,15 +103458,15 @@ var POST$51 = storePost(object({
 	planeId: b.planeId
 }));
 // app/api/airport/dispatch/route.ts
-var route_exports$76 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$50,
-	dynamic: () => dynamic$76,
-	runtime: () => runtime$74
+var route_exports$81 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$52,
+	dynamic: () => dynamic$81,
+	runtime: () => runtime$79
 });
-var runtime$74 = "nodejs";
-var dynamic$76 = "force-dynamic";
+var runtime$79 = "nodejs";
+var dynamic$81 = "force-dynamic";
 /** POST /api/airport/dispatch: sends a plane to an Airline_Destination (Req 15.6 to 15.8, 19.4). */
-var POST$50 = storePost(object({
+var POST$52 = storePost(object({
 	...mutationFields,
 	planeId: string().min(1).max(64),
 	destinationId: string().min(1).max(64)
@@ -103476,25 +103476,25 @@ var POST$50 = storePost(object({
 	destinationId: b.destinationId
 }));
 // app/api/airport/route.ts
-var route_exports$75 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$36,
-	dynamic: () => dynamic$75,
-	runtime: () => runtime$73
+var route_exports$80 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$40,
+	dynamic: () => dynamic$80,
+	runtime: () => runtime$78
 });
-var runtime$73 = "nodejs";
-var dynamic$75 = "force-dynamic";
+var runtime$78 = "nodejs";
+var dynamic$80 = "force-dynamic";
 /** GET /api/airport: Airport state, plane timers and destinations (Req 15.14, 19.2). */
-var GET$36 = storeGet((accountId) => getAirport(accountId));
+var GET$40 = storeGet((accountId) => getAirport(accountId));
 // app/api/airport/skip/route.ts
-var route_exports$74 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$49,
-	dynamic: () => dynamic$74,
-	runtime: () => runtime$72
+var route_exports$79 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$51,
+	dynamic: () => dynamic$79,
+	runtime: () => runtime$77
 });
-var runtime$72 = "nodejs";
-var dynamic$74 = "force-dynamic";
+var runtime$77 = "nodejs";
+var dynamic$79 = "force-dynamic";
 /** POST /api/airport/skip: pays SimCash to finish the build (Req 15.4, 19.3). */
-var POST$49 = storePost(object({ ...mutationFields }).strict(), "airport_skip", (base) => skipAirportTimer(base));
+var POST$51 = storePost(object({ ...mutationFields }).strict(), "airport_skip", (base) => skipAirportTimer(base));
 // lib/game/shipments.ts
 function hashString$3(text) {
 	let h = 0x811c9dc5;
@@ -103894,12 +103894,12 @@ function hqContext(city, buildingId) {
 function isHqError(v) {
 	return "message" in v;
 }
-var DAY_MS$1 = 24 * HOUR_MS$1;
+var DAY_MS$4 = 24 * HOUR_MS$1;
 var OPEN_WINDOW_MS = EXPORT_HQ.openDurationHours * HOUR_MS$1;
 /** Deterministic draw of the closed gap (1-4 days) before the next open window. */
 function drawClosedGapMs(seed) {
 	const rng = rngFor$3(`exporthq-cycle|${seed}`);
-	return (EXPORT_HQ.openCycleDaysMin + Math.floor(rng() * (EXPORT_HQ.openCycleDaysMax - EXPORT_HQ.openCycleDaysMin + 1))) * DAY_MS$1;
+	return (EXPORT_HQ.openCycleDaysMin + Math.floor(rng() * (EXPORT_HQ.openCycleDaysMax - EXPORT_HQ.openCycleDaysMin + 1))) * DAY_MS$4;
 }
 /** True while the HQ's open window covers `now`. States without window fields count as open. */
 function exportHqOpen(state, now) {
@@ -106284,21 +106284,21 @@ async function loadSettledCity(accountId, clock = Date.now) {
 	};
 }
 // app/api/city/action/route.ts
-var route_exports$73 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$48,
-	dynamic: () => dynamic$73,
-	runtime: () => runtime$71
+var route_exports$78 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$50,
+	dynamic: () => dynamic$78,
+	runtime: () => runtime$76
 });
-var runtime$71 = "nodejs";
-var dynamic$73 = "force-dynamic";
-var BodySchema$3 = preprocess(stripClientTimestamps, CityActionSchema);
+var runtime$76 = "nodejs";
+var dynamic$78 = "force-dynamic";
+var BodySchema$5 = preprocess(stripClientTimestamps, CityActionSchema);
 /** POST /api/city/action: runs one Engine Action through the pipeline (Req 9.4, 9.7, 9.10, 9.11). */
-var POST$48 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$50 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(BodySchema$3, async (_req, body) => {
+	return withValidation(BodySchema$5, async (_req, body) => {
 		try {
 			return toActionResponse(ctx, await runAction({
 				accountId: ctx.accountId,
@@ -106338,17 +106338,17 @@ async function migrateStoredCity(_accountId, _clock = Date.now) {
 	};
 }
 // app/api/city/migrate/route.ts
-var route_exports$72 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$47,
-	dynamic: () => dynamic$72
+var route_exports$77 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$49,
+	dynamic: () => dynamic$77
 });
-var dynamic$72 = "force-dynamic";
+var dynamic$77 = "force-dynamic";
 object({ save: object({
 	v: number$1().int().optional(),
 	city: record(string(), unknown())
 }) });
 /** POST /api/city/migrate: Local_Save upload. On Reddit there are no local saves; always invalid_save. */
-var POST$47 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
+var POST$49 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
 	const r = await migrateLocalSave(ctx.accountId, body.save);
 	if (!r.ok) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidSave);
@@ -106515,15 +106515,15 @@ async function convertLegacyTrade(accountId, _clock = Date.now, r = getRedis()) 
 	};
 }
 // app/api/city/route.ts
-var route_exports$71 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$35,
-	dynamic: () => dynamic$71,
-	runtime: () => runtime$70
+var route_exports$76 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$39,
+	dynamic: () => dynamic$76,
+	runtime: () => runtime$75
 });
-var runtime$70 = "nodejs";
-var dynamic$71 = "force-dynamic";
+var runtime$75 = "nodejs";
+var dynamic$76 = "force-dynamic";
 /** GET /api/city: the City settled to Server_Time, with `serverTime` and `cityVersion` (Req 9.5, 11.8). */
-var GET$35 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$39 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const redditUsername = await reddit.getCurrentUsername().catch(() => void 0);
 	const account = await ensureAccount(ctx.accountId, redditUsername);
 	if (!account.ok) return errorResponse(404, account.error);
@@ -106874,17 +106874,17 @@ async function transferBetweenCities(input) {
 	};
 }
 // app/api/city/satellite/route.ts
-var route_exports$70 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$34,
-	POST: () => POST$46,
-	dynamic: () => dynamic$70,
-	runtime: () => runtime$69
+var route_exports$75 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$38,
+	POST: () => POST$48,
+	dynamic: () => dynamic$75,
+	runtime: () => runtime$74
 });
-var runtime$69 = "nodejs";
-var dynamic$70 = "force-dynamic";
+var runtime$74 = "nodejs";
+var dynamic$75 = "force-dynamic";
 var CreateSchema = object({ themeId: string().min(1).max(64) }).strict();
 /** GET /api/city/satellite: the Satellite_City settled to Server_Time, if any (Req 26.4, 26.9). */
-var GET$34 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$38 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getSatellite(ctx.accountId);
 	return okResponse({
 		satellite: r.satellite ? {
@@ -106912,7 +106912,7 @@ var GET$34 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/city/satellite: founds the Account's Satellite_City in a Themed_Region (Req 26.1-26.3). */
-var POST$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$48 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -106941,13 +106941,13 @@ var POST$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city/transfer/route.ts
-var route_exports$69 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$45,
-	dynamic: () => dynamic$69,
-	runtime: () => runtime$68
+var route_exports$74 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$47,
+	dynamic: () => dynamic$74,
+	runtime: () => runtime$73
 });
-var runtime$68 = "nodejs";
-var dynamic$69 = "force-dynamic";
+var runtime$73 = "nodejs";
+var dynamic$74 = "force-dynamic";
 var TransferSchema = object({
 	direction: _enum(["to_satellite", "to_main"]),
 	items: record(string().min(1).max(64), number$1()).refine((r) => Object.keys(r).length <= 64),
@@ -106956,7 +106956,7 @@ var TransferSchema = object({
 	idempotencyKey: string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
 }).strict();
 /** POST /api/city/transfer: moves items between the City and its Satellite_City atomically (Req 26.6-26.8). */
-var POST$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$47 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -107965,20 +107965,20 @@ function combatFailureResponse(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : f.error === ERROR_CODES.forbidden ? 403 : f.error === ERROR_CODES.versionConflict ? 409 : 400, f.error, f.fields);
 }
 // app/api/city-wars/attack/route.ts
-var route_exports$68 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$44,
-	dynamic: () => dynamic$68,
-	runtime: () => runtime$67
+var route_exports$73 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$46,
+	dynamic: () => dynamic$73,
+	runtime: () => runtime$72
 });
-var runtime$67 = "nodejs";
-var dynamic$68 = "force-dynamic";
+var runtime$72 = "nodejs";
+var dynamic$73 = "force-dynamic";
 var Schema$22 = object({
 	...combatBaseShape,
 	actionId: string().min(1).max(64),
 	targetAccountId: uuid().optional()
 }).strict();
 /** POST /api/city-wars/attack: Attack_Action on a rival member or a defence action (Req 7.4-7.7). */
-var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108005,20 +108005,20 @@ var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/disaster/route.ts
-var route_exports$67 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$43,
-	dynamic: () => dynamic$67,
-	runtime: () => runtime$66
+var route_exports$72 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$45,
+	dynamic: () => dynamic$72,
+	runtime: () => runtime$71
 });
-var runtime$66 = "nodejs";
-var dynamic$67 = "force-dynamic";
+var runtime$71 = "nodejs";
+var dynamic$72 = "force-dynamic";
 var Schema$21 = object({
 	...combatBaseShape,
 	cardId: string().min(1).max(64),
 	targetAccountId: uuid()
 }).strict();
 /** POST /api/city-wars/disaster: plays an owned Disaster_Card on a rival member (Req 8.2, 8.3). */
-var POST$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108051,14 +108051,14 @@ function competitionFailureResponse(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : f.error === ERROR_CODES.alreadyExists ? 409 : 400, f.error, f.fields);
 }
 // app/api/city-wars/matchmake/route.ts
-var route_exports$66 = /* @__PURE__ */ __exportAll({
+var route_exports$71 = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE$4,
-	POST: () => POST$42,
-	dynamic: () => dynamic$66,
-	runtime: () => runtime$65
+	POST: () => POST$44,
+	dynamic: () => dynamic$71,
+	runtime: () => runtime$70
 });
-var runtime$65 = "nodejs";
-var dynamic$66 = "force-dynamic";
+var runtime$70 = "nodejs";
+var dynamic$71 = "force-dynamic";
 var EmptySchema = object({}).strict();
 /**
 * POST /api/city-wars/matchmake: a Club leader puts the Club into the matching
@@ -108066,7 +108066,7 @@ var EmptySchema = object({}).strict();
 * the sweep runs and the caller's round is returned; `war` is null and
 * `searching` true until the Club is paired (Req 6.2-6.6, 30.1, 30.2).
 */
-var POST$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108095,19 +108095,19 @@ var DELETE$4 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return okResponse({});
 }));
 // app/api/city-wars/monster/attack/route.ts
-var route_exports$65 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$41,
-	dynamic: () => dynamic$65,
-	runtime: () => runtime$64
+var route_exports$70 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$43,
+	dynamic: () => dynamic$70,
+	runtime: () => runtime$69
 });
-var runtime$64 = "nodejs";
-var dynamic$65 = "force-dynamic";
+var runtime$69 = "nodejs";
+var dynamic$70 = "force-dynamic";
 var Schema$20 = object({
 	...combatBaseShape,
 	actionId: string().min(1).max(64)
 }).strict();
 /** POST /api/city-wars/monster/attack: defence action against the round's monster (Req 9.2, 9.4). */
-var POST$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108134,19 +108134,19 @@ var POST$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/repair/route.ts
-var route_exports$64 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$40,
-	dynamic: () => dynamic$64,
-	runtime: () => runtime$63
+var route_exports$69 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$42,
+	dynamic: () => dynamic$69,
+	runtime: () => runtime$68
 });
-var runtime$63 = "nodejs";
-var dynamic$64 = "force-dynamic";
+var runtime$68 = "nodejs";
+var dynamic$69 = "force-dynamic";
 var Schema$19 = object({
 	...combatBaseShape,
 	buildingId: string().min(1).max(128)
 }).strict();
 /** POST /api/city-wars/repair: repairs a damaged building for a cost (Req 7.9). */
-var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108173,15 +108173,15 @@ var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/route.ts
-var route_exports$63 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$33,
-	dynamic: () => dynamic$63,
-	runtime: () => runtime$62
+var route_exports$68 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$37,
+	dynamic: () => dynamic$68,
+	runtime: () => runtime$67
 });
-var runtime$62 = "nodejs";
-var dynamic$63 = "force-dynamic";
+var runtime$67 = "nodejs";
+var dynamic$68 = "force-dynamic";
 /** GET /api/city-wars: the caller's Club round (current or latest), scores and reward states (Req 30.3, 30.5-30.8). */
-var GET$33 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$37 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getCityWar(ctx.accountId);
 	if (!r.ok) return competitionFailureResponse(ctx, r);
 	return okResponse({
@@ -108270,14 +108270,14 @@ async function listClubMessages(accountId, since) {
 	};
 }
 // app/api/clubs/chat/route.ts
-var route_exports$62 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$32,
-	POST: () => POST$39,
-	dynamic: () => dynamic$62,
-	runtime: () => runtime$61
+var route_exports$67 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$36,
+	POST: () => POST$41,
+	dynamic: () => dynamic$67,
+	runtime: () => runtime$66
 });
-var runtime$61 = "nodejs";
-var dynamic$62 = "force-dynamic";
+var runtime$66 = "nodejs";
+var dynamic$67 = "force-dynamic";
 var SendSchema = object({ text: string().max(5e3) }).strict();
 function failureResponse$3(ctx, f) {
 	logRejection(ctx.requestId, ctx.accountId, f.error);
@@ -108285,14 +108285,14 @@ function failureResponse$3(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.forbidden ? 403 : 400, f.error, f.fields);
 }
 /** GET /api/clubs/chat[?since=<cursor>]: own-Club history (latest 100, oldest first) or messages after the cursor. */
-var GET$32 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$36 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const since = new URL(req.url).searchParams.get("since") ?? void 0;
 	const r = await listClubMessages(ctx.accountId, since);
 	if (!r.ok) return failureResponse$3(ctx, r);
 	return okResponse({ messages: r.messages }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/clubs/chat: `{text}` sends a message to the caller's Club (Req 29.7-29.10, 29.17). */
-var POST$39 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108304,15 +108304,15 @@ var POST$39 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/clubs/route.ts
-var route_exports$61 = /* @__PURE__ */ __exportAll({
+var route_exports$66 = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE$3,
-	GET: () => GET$31,
-	POST: () => POST$38,
-	dynamic: () => dynamic$61,
-	runtime: () => runtime$60
+	GET: () => GET$35,
+	POST: () => POST$40,
+	dynamic: () => dynamic$66,
+	runtime: () => runtime$65
 });
-var runtime$60 = "nodejs";
-var dynamic$61 = "force-dynamic";
+var runtime$65 = "nodejs";
+var dynamic$66 = "force-dynamic";
 var PostSchema$3 = discriminatedUnion("action", [
 	object({
 		action: literal("create"),
@@ -108349,7 +108349,7 @@ function respond(ctx, r) {
 	return okResponse(rest);
 }
 /** GET /api/clubs: the caller's Club (with members) and Clubs it can join. */
-var GET$31 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$35 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const club = await getOwnClub(ctx.accountId);
 	return okResponse({
 		club,
@@ -108357,7 +108357,7 @@ var GET$31 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/clubs: `{action: create|join|invite|leave|transfer|setRole, ...}` (Req 29.1-29.6, 29.13-29.15). */
-var POST$38 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -108382,11 +108382,16 @@ var DELETE$3 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return withValidation(DeleteSchema$1, async (_req, body) => respond(ctx, await removeClubMember(ctx.accountId, body.accountId)))(req, ctx);
 }));
 // lib/shared/community.ts
-/**
-* Types and constants shared by the Community City server and client.
-* Must stay free of server-only imports (this file is bundled into the webview).
-*/
 var COMMUNITY_CITY_ID = "community";
+/** Redis keys and tables shared by community.ts and reputation.ts (kept here to avoid an import cycle). */
+var COMMUNITY_KEYS = {
+	playerTable: "player",
+	activity: "z:activity",
+	contrib: "z:contrib",
+	players: "z:players",
+	/** Last time each player did something (score = epoch ms). Drives allowance eligibility. */
+	seen: "z:seen"
+};
 var COMMUNITY_ROLES = [
 	"builder",
 	"planner",
@@ -108410,9 +108415,982 @@ var COMMUNITY_ERRORS = {
 	modOnly: "mod_only",
 	noWorkOrders: "no_work_orders",
 	insufficientWallet: "insufficient_wallet",
+	allowanceExceeded: "allowance_exceeded",
+	dailyBudgetExceeded: "daily_budget_exceeded",
+	treasuryFloor: "treasury_floor",
 	unsupportedCost: "unsupported_cost",
 	busy: "community_busy"
 };
+// lib/shared/reputation.ts
+/**
+* Activity ranking: types and tuning constants shared by the server and the client.
+* Must stay free of server-only imports (this file is bundled into the webview).
+*
+* What counts: a non-road building you placed (or upgraded) that STILL STANDS and is healthy
+* 24 hours later. Everything is verified by the server from the city state, never by the client.
+*/
+var COMMUNITY_RANKS = [
+	"newcomer",
+	"resident",
+	"contributor",
+	"proven",
+	"steward"
+];
+var RANK_LABEL = {
+	newcomer: "Newcomer",
+	resident: "Resident",
+	contributor: "Contributor",
+	proven: "Proven Member",
+	steward: "Community Steward"
+};
+var rankIndex = (r) => COMMUNITY_RANKS.indexOf(r);
+/** Building categories collapse into four activity buckets (roads never count). */
+var ACTIVITY_CATEGORIES = [
+	"housing",
+	"commerce",
+	"industry",
+	"services"
+];
+var DAY_MS$3 = 864e5;
+var REPUTATION_CONFIG = {
+	dayMs: DAY_MS$3,
+	/** A task is judged this long after it was created. */
+	verifyDelayMs: DAY_MS$3,
+	/** Rolling window used for the 30-day score and "active days". */
+	windowDays: 30,
+	points: {
+		build: 10,
+		upgrade: 5
+	},
+	/** Most points one player can earn for tasks created on one UTC day. */
+	dailyCap: 50,
+	/** The reliability multiplier only applies once a player has this many judged tasks. */
+	minResolvedForMultiplier: 5,
+	/** Voting eligibility: Resident+ and this many active days in the last N days. */
+	votingMinActiveDays: 3,
+	votingWindowDays: 14,
+	/** Due tasks judged per batch, and batches per job run. */
+	taskBatch: 500,
+	maxBatches: 4,
+	/** Players refreshed per page, and the job's time budget. */
+	refreshPage: 200,
+	jobBudgetMs: 2e4,
+	/** Weekly boards are kept this long after the week they cover. */
+	weeklyBoardTtlSeconds: 1814400
+};
+var RANK_REQUIREMENTS = {
+	resident: {
+		verified: 3,
+		daysSinceFirst: 7,
+		activeDays: 3,
+		acceptance: .7,
+		categories: 1
+	},
+	contributor: {
+		verified: 10,
+		daysSinceFirst: 14,
+		activeDays: 6,
+		acceptance: .8,
+		categories: 2
+	},
+	proven: {
+		verified: 25,
+		daysSinceFirst: 30,
+		activeDays: 10,
+		acceptance: .9,
+		categories: 3
+	},
+	steward: {
+		verified: 40,
+		daysSinceFirst: 60,
+		activeDays: 15,
+		acceptance: .95,
+		categories: 3
+	}
+};
+/** Daily work orders per rank (Newcomer matches the base community setting). */
+var WORK_ORDERS_BY_RANK = {
+	newcomer: COMMUNITY_CONFIG.dailyWorkOrders,
+	resident: 4,
+	contributor: 5,
+	proven: 6,
+	steward: 8
+};
+var LEADERBOARD_BOARDS = [
+	"30d",
+	"week",
+	"all",
+	"newcomers"
+];
+// lib/server/reputation.ts
+var reputation_exports = /* @__PURE__ */ __exportAll({ runReputationJob: () => runReputationJob });
+/**
+* Activity ranking (see the plan):
+*
+*  1. When a community action commits, `deriveTasks` records one pending task per new (or upgraded)
+*     non-road building the player owns. This happens inside the same atomic commit as the action.
+*  2. `runReputationJob` (hourly) judges tasks that are 24h old against the live city:
+*     the building must still exist, still be owned by the player, and not be abandoned/suspended.
+*  3. Verified tasks earn points (capped per UTC day); rejected tasks only hurt the acceptance rate.
+*  4. Rank comes from absolute milestones. It never drops automatically; moderators can freeze,
+*     override, or appoint Stewards (Steward is never automatic).
+*
+* Reputation lives in its own document (`doc:rep:{id}`), NOT in the player document, so the job
+* never contends with the wallet's `rev` guard on every action.
+*/
+var REP_TABLE = "rep";
+var TASK_TABLE = "task";
+var repKey = (id) => docKey$1(REP_TABLE, id);
+var taskKey = (id) => docKey$1(TASK_TABLE, id);
+var PENDING_KEY = "z:tasks:pending";
+var AUDIT_KEY = "z:rep:audit";
+var CURSOR_KEY = "key:rep:cursor";
+var LB_30D = "z:lb:activity:30d";
+var LB_ALL = "z:lb:activity:all";
+var LB_NEWCOMERS = "z:lb:newcomers";
+var lbWeekKey = (weekStart) => `z:lb:activity:week:${weekStart}`;
+var dayKey$1 = (t) => new Date(t).toISOString().slice(0, 10);
+/** UTC Monday of the week containing `t`, as YYYY-MM-DD. */
+function weekStartKey(t) {
+	const d = new Date(t);
+	const sinceMonday = (d.getUTCDay() + 6) % 7;
+	return dayKey$1(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - sinceMonday));
+}
+function emptyRep(playerId, now) {
+	return {
+		playerId,
+		firstActiveAt: null,
+		rank: "newcomer",
+		rankSince: now,
+		verified: 0,
+		rejected: 0,
+		byCategory: {
+			housing: 0,
+			commerce: 0,
+			industry: 0,
+			services: 0
+		},
+		daily: {},
+		pointsAll: 0,
+		updatedAt: now
+	};
+}
+/** Maps a building type to an activity bucket. Roads and unknown types return null (never count). */
+function categoryBucket(type) {
+	switch (BUILDING_BY_ID.get(type)?.category) {
+		case "housing": return "housing";
+		case "commercial": return "commerce";
+		case "industry":
+		case "resource": return "industry";
+		case "service":
+		case "utility":
+		case "park": return "services";
+		default: return null;
+	}
+}
+var progressOf$1 = (b) => Math.max(b.level ?? 1, b.pendingLevel ?? 0);
+function isUpgrade(prev, b) {
+	return progressOf$1(b) > progressOf$1(prev) || (b.evolutionStage ?? 0) > (prev.evolutionStage ?? 0) || b.tier !== void 0 && b.tier !== prev.tier || b.plan !== void 0 && prev.plan === void 0;
+}
+/**
+* Tasks created by one committed action: a "build" for every new non-road building the player
+* now owns, and an "upgrade" for every building of theirs that levelled up. Pass the post-stamp
+* state so `ownerId` is set on new buildings.
+*/
+function deriveTasks(before, after, playerId, now) {
+	const beforeById = new Map(before.buildings.map((b) => [b.id, b]));
+	const out = [];
+	for (const b of after.buildings) {
+		if (b.ownerId !== playerId) continue;
+		const category = categoryBucket(b.type);
+		if (!category) continue;
+		const prev = beforeById.get(b.id);
+		let kind = null;
+		if (!prev) kind = "build";
+		else if (isUpgrade(prev, b)) kind = "upgrade";
+		if (!kind) continue;
+		out.push({
+			id: `${b.id}.${kind}.${now}`,
+			playerId,
+			kind,
+			buildingId: b.id,
+			category,
+			level: progressOf$1(b),
+			stage: b.evolutionStage ?? 0,
+			createdAt: now,
+			verifyAt: now + REPUTATION_CONFIG.verifyDelayMs,
+			status: "pending"
+		});
+	}
+	return out;
+}
+/** Writes pending tasks inside the action's own transaction, so a task exists iff the action committed. */
+async function recordTasksInTxn(tasks, txn) {
+	for (const t of tasks) {
+		await txn.set(taskKey(t.id), JSON.stringify(t));
+		await txn.zAdd(PENDING_KEY, {
+			member: t.id,
+			score: t.verifyAt
+		});
+	}
+}
+/** A task verifies if the building still exists, is still theirs, is healthy, and kept its level. */
+function judgeTask(task, buildingsById) {
+	const b = buildingsById.get(task.buildingId);
+	if (!b) return "rejected";
+	if (b.ownerId !== task.playerId) return "rejected";
+	if (b.abandoned || b.suspended) return "rejected";
+	if (progressOf$1(b) < task.level) return "rejected";
+	if ((b.evolutionStage ?? 0) < task.stage) return "rejected";
+	return "verified";
+}
+/**
+* Applies judged tasks to a reputation document. Oldest first, so the per-day cap is deterministic.
+* Pure: returns a new document.
+*/
+function applyOutcomes(rep, judged, now) {
+	const next = {
+		...rep,
+		byCategory: { ...rep.byCategory },
+		daily: { ...rep.daily }
+	};
+	const ordered = [...judged].sort((a, b) => a.task.createdAt - b.task.createdAt || a.task.id.localeCompare(b.task.id));
+	for (const { task, outcome } of ordered) {
+		if (outcome === "rejected") {
+			next.rejected += 1;
+			continue;
+		}
+		const day = dayKey$1(task.createdAt);
+		const have = next.daily[day] ?? 0;
+		const add = Math.max(0, Math.min(REPUTATION_CONFIG.points[task.kind], REPUTATION_CONFIG.dailyCap - have));
+		next.daily[day] = have + add;
+		next.pointsAll += add;
+		next.verified += 1;
+		next.byCategory[task.category] += 1;
+		next.firstActiveAt = next.firstActiveAt === null ? task.createdAt : Math.min(next.firstActiveAt, task.createdAt);
+	}
+	const cutoff = dayKey$1(now - (REPUTATION_CONFIG.windowDays + 5) * REPUTATION_CONFIG.dayMs);
+	for (const d of Object.keys(next.daily)) if (d < cutoff) delete next.daily[d];
+	next.updatedAt = now;
+	return next;
+}
+var sumDays = (rep, fromDay) => Object.entries(rep.daily).reduce((n, [d, p]) => d >= fromDay ? n + p : n, 0);
+var countDays = (rep, fromDay) => Object.entries(rep.daily).reduce((n, [d, p]) => d >= fromDay && p > 0 ? n + 1 : n, 0);
+var windowStart = (now, days) => dayKey$1(now - (days - 1) * REPUTATION_CONFIG.dayMs);
+function scoreRep(rep, now) {
+	const resolved = rep.verified + rep.rejected;
+	const acceptance = resolved > 0 ? rep.verified / resolved : null;
+	const multiplier = acceptance !== null && resolved >= REPUTATION_CONFIG.minResolvedForMultiplier ? .5 + .5 * acceptance : 1;
+	const from30 = windowStart(now, REPUTATION_CONFIG.windowDays);
+	const points30 = sumDays(rep, from30);
+	return {
+		points30,
+		pointsAll: rep.pointsAll,
+		score30: Math.round(points30 * multiplier),
+		scoreAll: Math.round(rep.pointsAll * multiplier),
+		scoreWeek: Math.round(sumDays(rep, weekStartKey(now)) * multiplier),
+		acceptance,
+		multiplier,
+		activeDays30: countDays(rep, from30)
+	};
+}
+var categoriesWithWork = (rep) => ACTIVITY_CATEGORIES.filter((c) => rep.byCategory[c] > 0);
+function requirementItems(req, rep, s, now) {
+	const days = rep.firstActiveAt === null ? 0 : Math.floor((now - rep.firstActiveAt) / REPUTATION_CONFIG.dayMs);
+	const pct = (v) => Math.round(v * 100);
+	return [
+		{
+			label: "Verified tasks",
+			have: rep.verified,
+			need: req.verified,
+			met: rep.verified >= req.verified
+		},
+		{
+			label: "Days since first task",
+			have: days,
+			need: req.daysSinceFirst,
+			met: days >= req.daysSinceFirst
+		},
+		{
+			label: "Active days (last 30)",
+			have: s.activeDays30,
+			need: req.activeDays,
+			met: s.activeDays30 >= req.activeDays
+		},
+		{
+			label: "Acceptance rate %",
+			have: s.acceptance === null ? 0 : pct(s.acceptance),
+			need: pct(req.acceptance),
+			met: s.acceptance !== null && s.acceptance >= req.acceptance
+		},
+		{
+			label: "Activity categories",
+			have: categoriesWithWork(rep).length,
+			need: req.categories,
+			met: categoriesWithWork(rep).length >= req.categories
+		}
+	];
+}
+var meets = (req, rep, s, now) => requirementItems(req, rep, s, now).every((i) => i.met);
+/** Highest rank the player has EARNED from activity alone (ignores history, freezes and overrides). */
+function computeRank(rep, now) {
+	const s = scoreRep(rep, now);
+	let best = "newcomer";
+	for (const rank of [
+		"resident",
+		"contributor",
+		"proven"
+	]) if (meets(RANK_REQUIREMENTS[rank], rep, s, now)) best = rank;
+	else break;
+	if (best === "proven" && rep.stewardAppointed && meets(RANK_REQUIREMENTS.steward, rep, s, now)) best = "steward";
+	return best;
+}
+/**
+* The rank to store. A moderator override wins; a freeze keeps the current rank; otherwise rank
+* never drops automatically (inactivity is shown in the UI, it doesn't demote).
+*/
+function evaluateRank(rep, now) {
+	if (rep.override) return rep.override;
+	if (rep.frozen) return rep.rank;
+	const earned = computeRank(rep, now);
+	return rankIndex(earned) > rankIndex(rep.rank) ? earned : rep.rank;
+}
+function votingEligible(rep, now) {
+	if (rankIndex(rep.rank) < rankIndex("resident")) return false;
+	return countDays(rep, windowStart(now, REPUTATION_CONFIG.votingWindowDays)) >= REPUTATION_CONFIG.votingMinActiveDays;
+}
+function profileFromRep(rep, username, pending, now) {
+	const s = scoreRep(rep, now);
+	const nextRank = rep.rank === "steward" ? null : COMMUNITY_RANKS[rankIndex(rep.rank) + 1] ?? null;
+	const progress = nextRank && nextRank !== "newcomer" ? requirementItems(RANK_REQUIREMENTS[nextRank], rep, s, now) : [];
+	return {
+		playerId: rep.playerId,
+		username,
+		rank: rep.rank,
+		points30: s.points30,
+		pointsAll: s.pointsAll,
+		score30: s.score30,
+		verified: rep.verified,
+		rejected: rep.rejected,
+		pending,
+		acceptance: s.acceptance,
+		activeDays30: s.activeDays30,
+		categories: categoriesWithWork(rep),
+		firstActiveAt: rep.firstActiveAt,
+		nextRank,
+		progress,
+		needsAppointment: nextRank === "steward",
+		frozen: rep.frozen === true,
+		votingEligible: votingEligible(rep, now)
+	};
+}
+async function getRep(playerId, r = getRedis()) {
+	return docGet(REP_TABLE, playerId, r);
+}
+/** Current rank (Newcomer when the player has no reputation document yet). Cheap: one GET. */
+async function getRank(playerId, r = getRedis()) {
+	return (await getRep(playerId, r))?.rank ?? "newcomer";
+}
+var usernameOf = async (id, r) => (await docGet(COMMUNITY_KEYS.playerTable, id, r))?.username ?? id;
+/** Counts a player's not-yet-judged tasks (scan of the pending set; fine at community scale). */
+async function pendingCountFor(playerId, r) {
+	const rows = await r.zRange(PENDING_KEY, 0, -1, { by: "rank" });
+	if (rows.length === 0) return 0;
+	return (await r.mGet(rows.map((x) => taskKey(x.member)))).filter((d) => d !== void 0 && JSON.parse(d).playerId === playerId).length;
+}
+async function getActivityProfile(playerId, now = Date.now(), r = getRedis()) {
+	return profileFromRep(await getRep(playerId, r) ?? emptyRep(playerId, now), await usernameOf(playerId, r), await pendingCountFor(playerId, r), now);
+}
+async function getLeaderboard$1(board, limit = 20, now = Date.now(), r = getRedis()) {
+	const key = board === "30d" ? LB_30D : board === "all" ? LB_ALL : board === "newcomers" ? LB_NEWCOMERS : lbWeekKey(weekStartKey(now));
+	const rows = await r.zRange(key, 0, Math.max(0, limit - 1), {
+		reverse: true,
+		by: "rank"
+	});
+	const out = [];
+	for (const row of rows) {
+		if (row.score <= 0) continue;
+		out.push({
+			playerId: row.member,
+			username: await usernameOf(row.member, r),
+			rank: await getRank(row.member, r),
+			score: row.score
+		});
+	}
+	return out;
+}
+/**
+* Read-modify-write of one reputation document under WATCH, retried on conflict. `build` may read
+* through `r` (reads happen after WATCH, so they're covered) and returns null to abort.
+*/
+async function withRep(playerId, now, r, extraWatch, build) {
+	const key = repKey(playerId);
+	for (let attempt = 0; attempt < 6; attempt++) {
+		const txn = await r.watch(key, ...extraWatch);
+		const raw = await r.get(key);
+		const result = await build(raw === void 0 ? emptyRep(playerId, now) : JSON.parse(raw));
+		if (!result) {
+			await txn.discard().catch(() => void 0);
+			return null;
+		}
+		await txn.multi();
+		await txn.set(key, JSON.stringify(result.rep));
+		if (result.writes) await result.writes(txn);
+		const res = await txn.exec();
+		if (res !== null && res !== void 0) return result.rep;
+	}
+	throw new Error(`reputation update conflict for ${playerId}`);
+}
+function promotionEntry(playerId, username, rank, now) {
+	return {
+		id: `rank-${now}-${playerId}-${rank}`,
+		at: now,
+		playerId,
+		username,
+		kind: "rank",
+		summary: `reached ${RANK_LABEL[rank]}`
+	};
+}
+async function recordPromotion(txn, entry) {
+	await txn.zAdd(COMMUNITY_KEYS.activity, {
+		member: JSON.stringify(entry),
+		score: entry.at
+	});
+}
+/** Judges up to `limit` tasks that are due, against the settled live city. Idempotent. */
+async function verifyDueTasks(now, r = getRedis(), limit = REPUTATION_CONFIG.taskBatch) {
+	const result = {
+		verified: 0,
+		rejected: 0,
+		skipped: 0,
+		more: false
+	};
+	const due = await r.zRange(PENDING_KEY, 0, now, {
+		by: "score",
+		limit: {
+			offset: 0,
+			count: limit
+		}
+	});
+	if (due.length === 0) return result;
+	result.more = due.length >= limit;
+	const loaded = await loadCity(COMMUNITY_CITY_ID, { redis: r });
+	if (!loaded.ok) return result;
+	const city = settle(loaded.city.state, now).state;
+	const buildingsById = new Map(city.buildings.map((b) => [b.id, b]));
+	const docs = await r.mGet(due.map((d) => taskKey(d.member)));
+	const orphans = [];
+	const byPlayer = /* @__PURE__ */ new Map();
+	due.forEach((d, i) => {
+		const raw = docs[i];
+		const task = raw === void 0 ? void 0 : JSON.parse(raw);
+		if (!task || task.status !== "pending") {
+			orphans.push(d.member);
+			return;
+		}
+		const list = byPlayer.get(task.playerId) ?? [];
+		list.push(task);
+		byPlayer.set(task.playerId, list);
+	});
+	if (orphans.length) await r.zRem(PENDING_KEY, orphans);
+	for (const [playerId, tasks] of byPlayer) {
+		const username = await usernameOf(playerId, r);
+		let judgedNow = [];
+		if (!await withRep(playerId, now, r, tasks.map((t) => taskKey(t.id)), async (rep) => {
+			const fresh = await r.mGet(tasks.map((t) => taskKey(t.id)));
+			const live = [];
+			fresh.forEach((raw) => {
+				if (raw === void 0) return;
+				const t = JSON.parse(raw);
+				if (t.status === "pending") live.push(t);
+			});
+			if (live.length === 0) return null;
+			const judged = live.map((task) => ({
+				task,
+				outcome: judgeTask(task, buildingsById)
+			}));
+			let next = applyOutcomes(rep, judged, now);
+			const rank = evaluateRank(next, now);
+			const promoted = rank !== next.rank;
+			if (promoted) next = {
+				...next,
+				rank,
+				rankSince: now
+			};
+			judgedNow = judged;
+			return {
+				rep: next,
+				writes: async (txn) => {
+					for (const j of judged) {
+						await txn.set(taskKey(j.task.id), JSON.stringify({
+							...j.task,
+							status: j.outcome
+						}));
+						await txn.zRem("z:tasks:pending", [j.task.id]);
+					}
+					if (promoted) await recordPromotion(txn, promotionEntry(playerId, username, rank, now));
+				}
+			};
+		})) result.skipped += tasks.length;
+		else for (const j of judgedNow) j.outcome === "verified" ? result.verified++ : result.rejected++;
+	}
+	return result;
+}
+async function writeBoards(rep, now, r) {
+	const s = scoreRep(rep, now);
+	const id = rep.playerId;
+	const weekKey = lbWeekKey(weekStartKey(now));
+	await r.zAdd(LB_30D, {
+		member: id,
+		score: s.score30
+	});
+	await r.zAdd(LB_ALL, {
+		member: id,
+		score: s.scoreAll
+	});
+	if (s.scoreWeek > 0) {
+		await r.zAdd(weekKey, {
+			member: id,
+			score: s.scoreWeek
+		});
+		await r.expire(weekKey, REPUTATION_CONFIG.weeklyBoardTtlSeconds);
+	}
+	if (rankIndex(rep.rank) <= rankIndex("resident")) await r.zAdd(LB_NEWCOMERS, {
+		member: id,
+		score: s.score30
+	});
+	else await r.zRem(LB_NEWCOMERS, [id]);
+}
+/** Players who acted before the index existed are found through the old spend board. */
+async function backfillPlayerIndex(r) {
+	const rows = await r.zRange(COMMUNITY_KEYS.contrib, 0, -1, { by: "rank" });
+	for (const row of rows) if (await r.zScore(COMMUNITY_KEYS.players, row.member) === void 0) await r.zAdd(COMMUNITY_KEYS.players, {
+		member: row.member,
+		score: 0
+	});
+}
+/** Re-scores players page by page (old days fall out of the window), resuming from a saved cursor. */
+async function refreshPlayers(now, r = getRedis(), budgetMs = REPUTATION_CONFIG.jobBudgetMs, clock = Date.now) {
+	const started = clock();
+	let cursor = Number(await r.get(CURSOR_KEY) ?? 0) || 0;
+	let refreshed = 0;
+	for (;;) {
+		const page = await r.zRange(COMMUNITY_KEYS.players, cursor, cursor + REPUTATION_CONFIG.refreshPage - 1, { by: "rank" });
+		if (page.length === 0) {
+			await r.set(CURSOR_KEY, "0");
+			return {
+				refreshed,
+				complete: true
+			};
+		}
+		for (const row of page) {
+			const raw = await r.get(repKey(row.member));
+			if (raw === void 0) continue;
+			const stored = JSON.parse(raw);
+			const rank = evaluateRank(stored, now);
+			let rep = stored;
+			if (rank !== stored.rank) {
+				const username = await usernameOf(row.member, r);
+				rep = await withRep(row.member, now, r, [], async (cur) => {
+					const next = evaluateRank(cur, now);
+					if (next === cur.rank) return null;
+					return {
+						rep: {
+							...cur,
+							rank: next,
+							rankSince: now,
+							updatedAt: now
+						},
+						writes: async (txn) => recordPromotion(txn, promotionEntry(row.member, username, next, now))
+					};
+				}) ?? stored;
+			}
+			await writeBoards(rep, now, r);
+			refreshed += 1;
+		}
+		cursor += page.length;
+		if (clock() - started > budgetMs) {
+			await r.set(CURSOR_KEY, String(cursor));
+			return {
+				refreshed,
+				complete: false
+			};
+		}
+	}
+}
+/** Hourly job: index backfill, judge due tasks (a few batches), then refresh scores and boards. */
+async function runReputationJob(now = Date.now(), r = getRedis(), clock = Date.now) {
+	await backfillPlayerIndex(r);
+	const total = {
+		verified: 0,
+		rejected: 0,
+		skipped: 0,
+		more: false
+	};
+	for (let i = 0; i < REPUTATION_CONFIG.maxBatches; i++) {
+		const v = await verifyDueTasks(now, r);
+		total.verified += v.verified;
+		total.rejected += v.rejected;
+		total.skipped += v.skipped;
+		total.more = v.more;
+		if (!v.more) break;
+	}
+	return {
+		verify: total,
+		refresh: await refreshPlayers(now, r, REPUTATION_CONFIG.jobBudgetMs, clock)
+	};
+}
+/** Applies a moderator action and writes an audit entry. The caller must already have checked moderator status. */
+async function applyModAction(actorId, actorName, act, now = Date.now(), r = getRedis()) {
+	if (!act.playerId || act.playerId.length > 64) return {
+		ok: false,
+		code: "invalid_target"
+	};
+	const targetName = await usernameOf(act.playerId, r);
+	if (!(await r.get(docKey$1(COMMUNITY_KEYS.playerTable, act.playerId)) !== void 0)) return {
+		ok: false,
+		code: "invalid_target"
+	};
+	const rep = await withRep(act.playerId, now, r, [], async (cur) => {
+		let next = {
+			...cur,
+			updatedAt: now
+		};
+		switch (act.action) {
+			case "appoint_steward":
+				next.stewardAppointed = true;
+				break;
+			case "revoke_steward":
+				next.stewardAppointed = false;
+				next.rank = rankIndex(next.rank) >= rankIndex("steward") ? computeRank(next, now) : next.rank;
+				break;
+			case "set_rank":
+				if (act.rank === null) {
+					delete next.override;
+					next.rank = computeRank(next, now);
+				} else {
+					next.override = act.rank;
+					next.rank = act.rank;
+				}
+				next.rankSince = now;
+				break;
+			case "freeze": next.frozen = act.frozen;
+		}
+		if (act.action === "appoint_steward") {
+			const rank = evaluateRank(next, now);
+			if (rank !== next.rank) next = {
+				...next,
+				rank,
+				rankSince: now
+			};
+		}
+		const audit = {
+			id: `${now}-${actorId}-${act.action}-${act.playerId}`,
+			at: now,
+			actorId,
+			actorName,
+			targetId: act.playerId,
+			targetName,
+			action: act.action,
+			detail: act
+		};
+		return {
+			rep: next,
+			writes: async (txn) => {
+				await txn.zAdd(AUDIT_KEY, {
+					member: JSON.stringify(audit),
+					score: now
+				});
+				await txn.zRemRangeByRank(AUDIT_KEY, 0, -501);
+			}
+		};
+	});
+	return rep ? {
+		ok: true,
+		rep
+	} : {
+		ok: false,
+		code: "invalid_target"
+	};
+}
+async function getAuditLog(limit = 50, r = getRedis()) {
+	return (await r.zRange(AUDIT_KEY, 0, Math.max(0, limit - 1), {
+		reverse: true,
+		by: "rank"
+	})).map((row) => JSON.parse(row.member));
+}
+// lib/shared/treasury.ts
+var TREASURY_CONFIG = {
+	/** Share of the treasury the community may spend over `periodDays`. */
+	spendRatePct: 20,
+	periodDays: 30,
+	/** Unused allowance carries over, capped at this many days of the member's own daily limit. */
+	rolloverDays: 2,
+	/** Spending may never take the treasury below this share of its day-open value. */
+	reservePct: 80,
+	/** Share of the daily budget held back for players who first show up after the day opened. */
+	lateReservePct: 10,
+	/** Smallest weight total used as the divisor, so a tiny community can't hand one member the whole budget. */
+	minTotalWeight: 10,
+	/** A player counts as eligible for a day's allocation when active within this many days. */
+	activeWindowDays: 30
+};
+var SPEND_WEIGHT_BY_RANK = {
+	newcomer: 1,
+	resident: 1.5,
+	contributor: 2,
+	proven: 3,
+	steward: 4
+};
+var weightUnits = (rank) => Math.round(SPEND_WEIGHT_BY_RANK[rank] * 2);
+var NEWCOMER_UNITS = weightUnits("newcomer");
+var EMPTY_ALLOWANCE = {
+	limit: 0,
+	carry: 0,
+	spent: 0,
+	remaining: 0
+};
+var remainingOf = (a) => Math.max(0, a.limit + a.carry - a.spent);
+var toAllowanceView = (a) => ({
+	limit: a.limit,
+	carry: a.carry,
+	spent: a.spent,
+	remaining: remainingOf(a)
+});
+function dailyBudgetOf(treasury, cfg = TREASURY_CONFIG) {
+	return Math.max(0, Math.floor(Math.max(0, treasury) * cfg.spendRatePct / 100 / cfg.periodDays));
+}
+function computeAllocation(day, treasury, members, cfg = TREASURY_CONFIG) {
+	const t = Math.max(0, Math.floor(treasury));
+	const budget = dailyBudgetOf(t, cfg);
+	const lateReserve = Math.floor(budget * cfg.lateReservePct / 100);
+	const pool = budget - lateReserve;
+	const sumWeightUnits = members.reduce((n, m) => n + weightUnits(m.rank), 0);
+	const minWeightUnits = Math.max(0, Math.round(cfg.minTotalWeight * 2));
+	const totalWeightUnits = Math.max(sumWeightUnits, minWeightUnits);
+	const totalWeight = totalWeightUnits / 2;
+	const rosterWeight = sumWeightUnits / 2;
+	const rosterPool = sumWeightUnits > 0 ? Math.floor(pool * sumWeightUnits / totalWeightUnits) : 0;
+	const weightReserve = pool - rosterPool;
+	const limits = {};
+	if (sumWeightUnits > 0) {
+		const shares = members.map((m) => {
+			const numerator = rosterPool * weightUnits(m.rank);
+			return {
+				id: m.id,
+				floor: Math.floor(numerator / sumWeightUnits),
+				remainder: numerator % sumWeightUnits,
+				units: weightUnits(m.rank)
+			};
+		});
+		let leftover = rosterPool - shares.reduce((n, s) => n + s.floor, 0);
+		shares.sort((a, b) => b.remainder - a.remainder || b.units - a.units || a.id.localeCompare(b.id));
+		for (const share of shares) {
+			limits[share.id] = share.floor + (leftover > 0 ? 1 : 0);
+			leftover = Math.max(0, leftover - 1);
+		}
+	}
+	const latePool = budget - Object.values(limits).reduce((n, v) => n + v, 0);
+	const unit = totalWeightUnits > 0 ? Math.floor(pool * NEWCOMER_UNITS / totalWeightUnits) : 0;
+	const unusedWeightSlots = Math.floor(Math.max(0, totalWeightUnits - sumWeightUnits) / NEWCOMER_UNITS);
+	const reserveSlots = unit > 0 ? Math.floor(lateReserve / unit) : 0;
+	const lateSlots = unit > 0 ? Math.min(unusedWeightSlots + reserveSlots, Math.floor(latePool / unit)) : 0;
+	const byRank = Object.keys(SPEND_WEIGHT_BY_RANK).map((rank) => {
+		const values = members.filter((m) => m.rank === rank).map((m) => limits[m.id] ?? 0);
+		return {
+			rank,
+			count: values.length,
+			perMember: values.length ? Math.min(...values) : 0,
+			perMemberMax: values.length ? Math.max(...values) : 0,
+			total: values.reduce((n, v) => n + v, 0)
+		};
+	});
+	return {
+		day,
+		treasuryAtOpen: t,
+		budget,
+		pool,
+		rosterPool,
+		weightReserve,
+		latePool,
+		rosterWeight,
+		totalWeight,
+		limits,
+		lateLimit: unit,
+		lateSlots,
+		lateClaimed: [],
+		floor: Math.floor(t * cfg.reservePct / 100),
+		byRank
+	};
+}
+var DAY_MS$2 = 864e5;
+var prevDay = (day) => (/* @__PURE__ */ new Date(Date.parse(`${day}T00:00:00Z`) - DAY_MS$2)).toISOString().slice(0, 10);
+/**
+* Moves a player's allowance onto `day`. Same day: only the limit is refreshed. Next day: unused allowance
+* carries over up to `rolloverDays` of today's limit. Anything older than yesterday expires.
+*/
+function rollAllowance(prev, day, limit, cfg = TREASURY_CONFIG) {
+	if (prev && prev.date === day) return {
+		...prev,
+		limit
+	};
+	return {
+		date: day,
+		limit,
+		carry: prev && prev.date === prevDay(day) ? Math.min(remainingOf(prev), limit * cfg.rolloverDays) : 0,
+		spent: 0
+	};
+}
+/** The limit a player has on a given day, without claiming anything. */
+function limitFor(alloc, playerId) {
+	const own = alloc.limits[playerId];
+	if (own !== void 0) return own;
+	if (alloc.lateClaimed.includes(playerId)) return alloc.lateLimit;
+	return alloc.lateClaimed.length < alloc.lateSlots ? alloc.lateLimit : 0;
+}
+var rosterAllocatedOf = (a) => Object.values(a.limits).reduce((n, v) => n + v, 0);
+var allocatedOf = (a) => rosterAllocatedOf(a) + a.lateClaimed.length * a.lateLimit;
+/** Late-pool coins still claimable by players who join after day open. */
+var lateRemainingOf = (a) => Math.max(0, (a.lateSlots - a.lateClaimed.length) * a.lateLimit);
+/** Late-pool size at day open. Older allocation docs didn't store it, so derive it from the roster. */
+var latePoolOf = (a) => a.latePool ?? Math.max(0, a.budget - rosterAllocatedOf(a));
+/** Coins inside the late pool that no fixed late-joiner slot can claim. */
+var unallocatedOf = (a) => Math.max(0, latePoolOf(a) - a.lateSlots * a.lateLimit);
+// lib/server/treasury.ts
+var treasury_exports = /* @__PURE__ */ __exportAll({ ensureDayAllocation: () => ensureDayAllocation });
+/**
+* Community treasury -> daily spending allowance.
+*
+*  - The first request of each UTC day freezes that day's budget and member limits into `doc:alloc:{day}`
+*    (lazy, so correctness never depends on the cron; the 00:00 job only pre-warms it).
+*  - A member's running allowance (limit, carry-over, spent) lives on their PlayerDoc, so it commits under
+*    the same `rev` guard as the wallet and work orders. This module never writes it.
+*  - The only shared mutable state is the late-joiner claim list (WATCHed) and a per-day spend counter.
+*/
+var ALLOC_TABLE = "alloc";
+var allocKey = (day) => docKey$1(ALLOC_TABLE, day);
+var KEEP_SECONDS = 3456e3;
+var DAY_MS$1 = 864e5;
+var dailySpentKey = (day) => `key:alloc:spent:${day}`;
+async function currentTreasury(now, r) {
+	const loaded = await loadCity(COMMUNITY_CITY_ID, { redis: r });
+	if (!loaded.ok) throw new Error("community city not found");
+	return Math.floor(settle(loaded.city.state, now).state.simoleons);
+}
+/** Players active in the window. `z:seen` wins; players that predate it fall back to their join time. */
+async function eligibleMembers(now, r, cfg) {
+	const cutoff = now - cfg.activeWindowDays * DAY_MS$1;
+	const players = await r.zRange(COMMUNITY_KEYS.players, 0, -1, { by: "rank" });
+	const out = [];
+	for (const row of players) if ((await r.zScore(COMMUNITY_KEYS.seen, row.member) ?? row.score) >= cutoff) out.push({
+		id: row.member,
+		rank: await getRank(row.member, r)
+	});
+	return out;
+}
+async function getDayAllocation(day, r = getRedis()) {
+	return docGet(ALLOC_TABLE, day, r);
+}
+/** Returns today's frozen allocation, creating it on first use. Race-safe: concurrent callers converge on one document. */
+async function ensureDayAllocation(now, r = getRedis(), treasury, cfg = TREASURY_CONFIG) {
+	const day = dayKey$1(now);
+	const key = allocKey(day);
+	for (let attempt = 0; attempt < 5; attempt++) {
+		const existing = await getDayAllocation(day, r);
+		if (existing) return existing;
+		const alloc = computeAllocation(day, treasury ?? await currentTreasury(now, r), await eligibleMembers(now, r, cfg), cfg);
+		const txn = await r.watch(key);
+		if (await r.get(key) !== void 0) {
+			await txn.discard().catch(() => void 0);
+			continue;
+		}
+		await txn.multi();
+		await txn.set(key, JSON.stringify(alloc));
+		await txn.expire(key, KEEP_SECONDS);
+		const res = await txn.exec();
+		if (res !== null && res !== void 0) return alloc;
+	}
+	const final = await getDayAllocation(day, r);
+	if (!final) throw new Error("could not open the day's allocation");
+	return final;
+}
+/** Reserves one late-joiner slot for `playerId` (no-op when they're on the roster or no slots are left). */
+async function claimLateSlot(day, playerId, r) {
+	const key = allocKey(day);
+	for (let attempt = 0; attempt < 5; attempt++) {
+		const txn = await r.watch(key);
+		const raw = await r.get(key);
+		if (raw === void 0) {
+			await txn.discard().catch(() => void 0);
+			return;
+		}
+		const alloc = JSON.parse(raw);
+		if (alloc.limits[playerId] !== void 0 || alloc.lateClaimed.includes(playerId) || alloc.lateClaimed.length >= alloc.lateSlots) {
+			await txn.discard().catch(() => void 0);
+			return alloc;
+		}
+		const next = {
+			...alloc,
+			lateClaimed: [...alloc.lateClaimed, playerId]
+		};
+		await txn.multi();
+		await txn.set(key, JSON.stringify(next));
+		const res = await txn.exec();
+		if (res !== null && res !== void 0) return next;
+	}
+	return getDayAllocation(day, r);
+}
+/** Today's allocation plus this player's allowance rolled onto today. Pure read unless `claim` takes a slot. */
+async function currentAllowance(playerId, prev, now, r = getRedis(), opts = { claim: false }) {
+	const cfg = opts.cfg ?? TREASURY_CONFIG;
+	let alloc = await ensureDayAllocation(now, r, opts.treasury, cfg);
+	if (opts.claim && alloc.limits[playerId] === void 0 && limitFor(alloc, playerId) > 0) alloc = await claimLateSlot(alloc.day, playerId, r) ?? alloc;
+	return {
+		alloc,
+		allowance: rollAllowance(prev, alloc.day, limitFor(alloc, playerId), cfg)
+	};
+}
+/** Today's actual community spend, used for both the dashboard and the hard daily cap. */
+async function getSpentToday(day, r = getRedis()) {
+	return Number(await r.get(dailySpentKey(day)) ?? 0) || 0;
+}
+/** Writes the post-commit total inside the city transaction. The caller computes it under WATCH. */
+async function setSpentInTxn(txn, day, total) {
+	await txn.set(dailySpentKey(day), String(Math.max(0, Math.floor(total))));
+	await txn.expire(dailySpentKey(day), KEEP_SECONDS);
+}
+async function getTreasuryView(now = Date.now(), r = getRedis()) {
+	const treasury = await currentTreasury(now, r);
+	const alloc = await ensureDayAllocation(now, r, treasury);
+	const cfg = TREASURY_CONFIG;
+	const spentToday = await getSpentToday(alloc.day, r);
+	const rosterAllocated = rosterAllocatedOf(alloc);
+	return {
+		day: alloc.day,
+		treasury,
+		dailyBudget: alloc.budget,
+		rosterAllocated,
+		lateAllocated: alloc.lateClaimed.length * alloc.lateLimit,
+		lateRemaining: lateRemainingOf(alloc),
+		latePool: latePoolOf(alloc),
+		unallocated: unallocatedOf(alloc),
+		allocated: allocatedOf(alloc),
+		spentToday,
+		remainingBudget: Math.max(0, alloc.budget - spentToday),
+		reserveFloor: alloc.floor,
+		spendRatePct: cfg.spendRatePct,
+		periodDays: cfg.periodDays,
+		rolloverDays: cfg.rolloverDays,
+		byRank: alloc.byRank.map((row) => {
+			const legacy = row;
+			return {
+				...row,
+				perMemberMax: legacy.perMemberMax ?? row.perMember,
+				total: legacy.total ?? row.perMember * row.count
+			};
+		})
+	};
+}
 // lib/server/community.ts
 var community_exports = /* @__PURE__ */ __exportAll({
 	ensureCommunityCity: () => ensureCommunityCity,
@@ -108432,10 +109410,10 @@ var community_exports = /* @__PURE__ */ __exportAll({
 *    on almost every request. The server retries on fresh state and validates semantically
 *    (plot empty, wallet funded, ownership) instead.
 */
-var PLAYER_TABLE = "player";
+var PLAYER_TABLE = COMMUNITY_KEYS.playerTable;
 var playerKey = (id) => docKey$1(PLAYER_TABLE, id);
-var ACTIVITY_KEY = "z:activity";
-var CONTRIB_KEY = "z:contrib";
+var ACTIVITY_KEY = COMMUNITY_KEYS.activity;
+var CONTRIB_KEY = COMMUNITY_KEYS.contrib;
 var MODS_CACHE_KEY = "key:community:mods";
 var dayKey = (now) => new Date(now).toISOString().slice(0, 10);
 function newPlayer(id, username, now) {
@@ -108470,6 +109448,14 @@ async function ensurePlayer(id, username, now = Date.now(), r = getRedis()) {
 		const doc = newPlayer(id, username, now);
 		await txn.multi();
 		await txn.set(key, JSON.stringify(doc));
+		await txn.zAdd(COMMUNITY_KEYS.players, {
+			member: id,
+			score: now
+		});
+		await txn.zAdd(COMMUNITY_KEYS.seen, {
+			member: id,
+			score: now
+		});
 		const res = await txn.exec();
 		if (res !== null && res !== void 0) return doc;
 	}
@@ -108503,15 +109489,23 @@ async function setPlayerRole(id, role, r = getRedis()) {
 		if (res !== null && res !== void 0) return next;
 	}
 }
-function toMe(p, isModerator, now) {
+/** `toMe` with the player's stored rank (one extra GET). Use this in routes. */
+async function loadMe(p, isModerator, now, r = getRedis()) {
+	const { allowance } = await currentAllowance(p.id, p.allowance, now, r, { claim: false });
+	return toMe(p, isModerator, now, await getRank(p.id, r), toAllowanceView(allowance));
+}
+function toMe(p, isModerator, now, rank = "newcomer", allowance = EMPTY_ALLOWANCE) {
 	const used = p.workOrders.date === dayKey(now) ? p.workOrders.used : 0;
+	const perDay = WORK_ORDERS_BY_RANK[rank];
 	return {
 		id: p.id,
 		username: p.username,
 		role: p.role,
+		rank,
 		wallet: p.wallet,
-		workOrdersLeft: Math.max(0, COMMUNITY_CONFIG.dailyWorkOrders - used),
-		workOrdersPerDay: COMMUNITY_CONFIG.dailyWorkOrders,
+		allowance,
+		workOrdersLeft: Math.max(0, perDay - used),
+		workOrdersPerDay: perDay,
 		isModerator,
 		stats: p.stats
 	};
@@ -108545,26 +109539,31 @@ async function ensureCommunityCity(now = Date.now(), r = getRedis()) {
 /**
 * Allowlist. Anything NOT listed is rejected, which keeps the 60+ BuildIt actions (trade, clubs,
 * omega, disasters...) out of the shared city. Edit this table to open or close gameplay.
+*
+* Production: starting a job or delivering construction materials costs one work order; the
+* materials themselves come out of the shared warehouse and are validated against the engine's
+* own recipe/job records (see `communityCostViolation`), never the client's numbers.
+* `purchaseCraftSlot` stays closed: it spends City Cash, which the community city doesn't use.
 */
 var COMMUNITY_POLICY = {
 	placeBuilding: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	placeRoadPath: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	upgradeRoad: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	upgradeBuilding: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	requestResidentialUpgrade: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	moveBuilding: {
@@ -108589,6 +109588,59 @@ var COMMUNITY_POLICY = {
 	},
 	expandPlot: {
 		payer: "treasury",
+		workOrder: false,
+		modOnly: true
+	},
+	startFactoryJob: {
+		payer: "none",
+		workOrder: true
+	},
+	collectFactoryJob: {
+		payer: "none",
+		workOrder: false
+	},
+	cancelFactoryJob: {
+		payer: "none",
+		workOrder: false
+	},
+	startCraftJob: {
+		payer: "none",
+		workOrder: true
+	},
+	collectCraftJob: {
+		payer: "none",
+		workOrder: false
+	},
+	cancelCraftJob: {
+		payer: "none",
+		workOrder: false
+	},
+	startProductionJob: {
+		payer: "none",
+		workOrder: true
+	},
+	collectBuildingOutput: {
+		payer: "none",
+		workOrder: false
+	},
+	cancelProductionJob: {
+		payer: "none",
+		workOrder: false
+	},
+	setBuildingAutoRun: {
+		payer: "none",
+		workOrder: false
+	},
+	deliverMaterial: {
+		payer: "allowance",
+		workOrder: true
+	},
+	discardItem: {
+		payer: "none",
+		workOrder: false
+	},
+	expandStorage: {
+		payer: "none",
 		workOrder: false,
 		modOnly: true
 	}
@@ -108631,20 +109683,107 @@ function ownershipViolation(before, after, playerId, isMod) {
 	}
 	return null;
 }
-/** True when the action took cityCash, inventory or special items. The community game doesn't support that. */
-function nonSimoleonCost(before, after) {
-	if (after.cityCash < before.cityCash) return true;
-	for (const [k, v] of Object.entries(before.inventory ?? {})) if (typeof v === "number" && (after.inventory?.[k] ?? 0) < v) return true;
-	for (const [k, v] of Object.entries(before.specialItems ?? {})) if (typeof v === "number" && (after.specialItems?.[k] ?? 0) < v) return true;
-	return false;
+/** Inventory keys an action is allowed to consume, per unit. Empty means "no decrease allowed". */
+function allowedInventoryUse(before, after, kind, payload) {
+	const allowed = {};
+	if (kind === "startCraftJob" || kind === "startProductionJob") {
+		const beforeJobIds = new Set(before.buildings.flatMap((b) => b.jobs.map((j) => j.id)));
+		for (const b of after.buildings) for (const j of b.jobs) {
+			if (beforeJobIds.has(j.id)) continue;
+			for (const [k, v] of Object.entries(j.inputs ?? {})) if (typeof v === "number" && v > 0) allowed[k] = (allowed[k] ?? 0) + v;
+		}
+	} else if (kind === "deliverMaterial") {
+		const p = payload;
+		if (typeof p?.material === "string" && typeof p.qty === "number" && p.qty > 0) allowed[p.material] = p.qty;
+	} else if (kind === "discardItem") {
+		const p = payload;
+		if (typeof p?.itemId === "string" && typeof p.qty === "number" && p.qty > 0 && !SPECIAL_ITEM_IDS.includes(p.itemId)) allowed[p.itemId] = p.qty;
+	}
+	return allowed;
 }
-/** Stamps owner/time on new pieces, and records upgraders as contributors on changed ones. */
+/**
+* Action-aware cost guard, replacing the old blanket "no inventory/special-item decrease" rule.
+* The community city still cannot spend City Cash or Special Items, and the warehouse may only
+* shrink by what the action's own server-side records justify:
+*  - start craft/production jobs: exactly the inputs the engine snapshotted onto the new job;
+*  - deliverMaterial: only the delivered material, at most the requested quantity;
+*  - discardItem: only the discarded stock item, at most the requested quantity;
+*  - everything else (collect, cancel, place, ...): no inventory decrease at all.
+* No inventory balance may go negative.
+*/
+function communityCostViolation(before, after, kind, payload) {
+	const unsupported = (message) => ({
+		code: COMMUNITY_ERRORS.unsupportedCost,
+		message
+	});
+	if (after.cityCash < before.cityCash) return unsupported("That action needs City Cash, which the community city doesn't use.");
+	for (const [k, v] of Object.entries(before.specialItems ?? {})) if (typeof v === "number" && (after.specialItems?.[k] ?? 0) < v) return unsupported("That action needs a special item the community city doesn't have.");
+	const inv = (s) => s.inventory ?? {};
+	const allowed = allowedInventoryUse(before, after, kind, payload);
+	const keys = /* @__PURE__ */ new Set([...Object.keys(inv(before)), ...Object.keys(inv(after))]);
+	for (const k of keys) {
+		const b = inv(before)[k] ?? 0;
+		const a = inv(after)[k] ?? 0;
+		if (a < 0) return unsupported("That would leave the warehouse with a negative balance.");
+		if (a < b) {
+			const cap = allowed[k] ?? 0;
+			if (b - a > cap + 1e-9) return unsupported("That action consumed more materials than its recipe allows.");
+		}
+	}
+	return null;
+}
+var CANCEL_JOB_KINDS = /* @__PURE__ */ new Set([
+	"cancelFactoryJob",
+	"cancelCraftJob",
+	"cancelProductionJob"
+]);
+/**
+* Production-job ownership: anyone may start and collect (output lands in the shared warehouse),
+* but only the member who started a job — or a moderator — may cancel it. Jobs without a
+* recorded starter (legacy saves, engine-spawned) stay community-cancellable.
+*/
+function jobCancelViolation(before, kind, payload, playerId, isMod) {
+	if (isMod || !CANCEL_JOB_KINDS.has(kind)) return null;
+	const p = payload;
+	if (typeof p?.jobId !== "string") return null;
+	for (const b of before.buildings) {
+		if (typeof p.buildingId === "string" && b.id !== p.buildingId) continue;
+		const job = b.jobs.find((j) => j.id === p.jobId);
+		if (!job) continue;
+		if (job.startedByPlayerId && job.startedByPlayerId !== playerId) return {
+			code: COMMUNITY_ERRORS.notOwner,
+			message: "You can only cancel jobs you started."
+		};
+		return null;
+	}
+	return null;
+}
+/** Auto-run would let settle() consume shared materials with no work order; keep it off. */
+function autoRunViolation(before, after) {
+	const beforeById = new Map(before.buildings.map((b) => [b.id, b]));
+	for (const b of after.buildings) {
+		const prev = beforeById.get(b.id);
+		if (prev && !(prev.autoRun ?? false) && (b.autoRun ?? false)) return {
+			code: COMMUNITY_ERRORS.unsupportedCost,
+			message: "Automatic production isn't available in the community city."
+		};
+	}
+	return null;
+}
+/** Stamps owner/time on new pieces and production jobs, and records upgraders as contributors. */
 function stampAuthorship(before, after, playerId, username, now) {
 	const beforeById = new Map(before.buildings.map((b) => [b.id, b]));
+	const jobIds = new Set(before.buildings.flatMap((b) => b.jobs.map((j) => j.id)));
 	const buildings = after.buildings.map((b) => {
 		const prev = beforeById.get(b.id);
+		const jobs = b.jobs.map((j) => jobIds.has(j.id) || j.startedByPlayerId ? j : {
+			...j,
+			startedByPlayerId: playerId,
+			startedByUsername: username
+		});
 		if (!prev) return {
 			...b,
+			jobs,
 			ownerId: playerId,
 			ownerName: username,
 			builtAt: now
@@ -108653,10 +109792,14 @@ function stampAuthorship(before, after, playerId, username, now) {
 			const list = b.contributors ?? [];
 			if (!list.includes(playerId) && list.length < 10) return {
 				...b,
+				jobs,
 				contributors: [...list, playerId]
 			};
 		}
-		return b;
+		return {
+			...b,
+			jobs
+		};
 	});
 	return {
 		...after,
@@ -108685,6 +109828,31 @@ function describeChange(before, after, kind) {
 		case "expandPlot": return "expanded the city";
 		default: return kind;
 	}
+}
+/**
+* Moderator-only community storage expansion: grants one STORAGE_EXPANSION use directly on the
+* shared city (the personal-city path spends a Storage_Expansion_Item, which the community city
+* cannot obtain yet). Atomic with the rest of the action commit.
+*/
+function communityExpandStorage() {
+	return (city) => {
+		const used = Math.max(0, Math.floor(city.storageExpansionsUsed ?? 0));
+		if (used >= STORAGE_EXPANSION.maxUses) return {
+			ok: false,
+			error: {
+				code: "limit_reached",
+				message: "This city cannot take more storage expansions."
+			}
+		};
+		return {
+			ok: true,
+			state: {
+				...city,
+				storageExpansionsUsed: used + 1
+			},
+			events: []
+		};
+	};
 }
 var MAX_ATTEMPTS = 8;
 async function runCommunityAction(input) {
@@ -108722,20 +109890,32 @@ async function runCommunityAction(input) {
 		const settled = settle(stored.state, now).state;
 		const today = dayKey(now);
 		const used = player.workOrders.date === today ? player.workOrders.used : 0;
-		if (policy.workOrder && used >= COMMUNITY_CONFIG.dailyWorkOrders) return reject(COMMUNITY_ERRORS.noWorkOrders, "You're out of work orders for today. They reset at 00:00 UTC.");
+		const rank = await getRank(input.playerId, r);
+		if (policy.workOrder && used >= WORK_ORDERS_BY_RANK[rank]) return reject(COMMUNITY_ERRORS.noWorkOrders, "You're out of work orders for today. They reset at 00:00 UTC.");
+		const { alloc, allowance } = await currentAllowance(input.playerId, player.allowance, now, r, {
+			claim: policy.payer === "allowance",
+			treasury: settled.simoleons,
+			cfg: input.treasuryConfig ?? TREASURY_CONFIG
+		});
+		let allowanceSpent = 0;
 		const result = input.apply(settled, now, scopedKey, /* @__PURE__ */ new Set());
 		if (!result.ok) return reject(result.error.code, result.error.message);
 		let next = result.state;
+		const cancelViolation = jobCancelViolation(settled, input.kind, input.payload, input.playerId, mod);
+		if (cancelViolation) return reject(cancelViolation.code, cancelViolation.message);
+		const autoRun = autoRunViolation(settled, next);
+		if (autoRun) return reject(autoRun.code, autoRun.message);
 		const violation = ownershipViolation(settled, next, input.playerId, mod);
 		if (violation) return reject(violation.code, violation.message);
-		if (nonSimoleonCost(settled, next)) return reject(COMMUNITY_ERRORS.unsupportedCost, "That action needs resources the community city doesn't support yet.");
+		const cost = communityCostViolation(settled, next, input.kind, input.payload);
+		if (cost) return reject(cost.code, cost.message);
 		const delta = next.simoleons - settled.simoleons;
 		let wallet = player.wallet;
 		let spent = 0;
 		if (policy.payer === "player") {
 			if (delta < 0) {
 				spent = -delta;
-				if (wallet < spent) return reject(COMMUNITY_ERRORS.insufficientWallet, `You need $${spent - wallet} more in your wallet.`);
+				if (wallet < spent) return reject(COMMUNITY_ERRORS.insufficientWallet, `You need ${spent - wallet} more Simoleons in your wallet.`);
 				wallet -= spent;
 				next = {
 					...next,
@@ -108748,11 +109928,33 @@ async function runCommunityAction(input) {
 					simoleons: settled.simoleons
 				};
 			}
+		} else if (policy.payer === "allowance") {
+			if (delta < 0) {
+				spent = -delta;
+				const left = remainingOf(allowance);
+				if (spent > left) return reject(COMMUNITY_ERRORS.allowanceExceeded, `Your daily allowance has ${Math.floor(left)} Simoleons left; this costs ${spent}.`);
+				if (next.simoleons < alloc.floor) return reject(COMMUNITY_ERRORS.treasuryFloor, "The community treasury is at its protected reserve.");
+				allowanceSpent = spent;
+			}
 		} else if (policy.payer === "none" && delta < 0) return reject(COMMUNITY_ERRORS.unsupportedCost, "That action unexpectedly costs money.");
 		else if (policy.payer === "treasury" && delta < 0 && !mod) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can spend the treasury for now.");
+		if (allowanceSpent > 0) {
+			const spentToday = await getSpentToday(alloc.day, r);
+			const globalLeft = Math.max(0, alloc.budget - spentToday);
+			const amount = Math.ceil(allowanceSpent);
+			if (amount > globalLeft) return reject(COMMUNITY_ERRORS.dailyBudgetExceeded, `The community's daily spending budget has ${Math.floor(globalLeft)} Simoleons left; this costs ${amount}.`);
+		}
+		if (policy.payer === "player") {
+			const settledIds = new Set(settled.ledger.map((e) => e.id));
+			next = {
+				...next,
+				ledger: next.ledger.filter((e) => settledIds.has(e.id) || e.resource !== "simoleons")
+			};
+		}
 		next = stampAuthorship(settled, next, input.playerId, player.username, now);
 		const limit = findLimitViolation(stored.state, next);
 		if (limit) return reject(limit, "That would exceed a game limit.");
+		const tasks = policy.workOrder ? deriveTasks(settled, next, input.playerId, now) : [];
 		const builtNonRoad = next.buildings.filter((b) => !settled.buildings.some((o) => o.id === b.id)).filter((b) => !isRoadPiece(b)).length;
 		const nextPlayer = {
 			...player,
@@ -108765,6 +109967,10 @@ async function runCommunityAction(input) {
 			stats: {
 				built: player.stats.built + builtNonRoad,
 				spent: player.stats.spent + spent
+			},
+			allowance: {
+				...allowance,
+				spent: allowance.spent + allowanceSpent
 			}
 		};
 		const entry = {
@@ -108777,17 +109983,31 @@ async function runCommunityAction(input) {
 			...spent > 0 ? { cost: spent } : {}
 		};
 		let body;
+		let spentAfter = 0;
 		const committed = await commitCity(COMMUNITY_CITY_ID, next, stored.version, {
 			redis: r,
 			lastSettledAt: new Date(now),
-			watchKeys: [pKey],
+			watchKeys: [pKey, ...allowanceSpent > 0 ? [dailySpentKey(alloc.day)] : []],
 			guard: async (rr) => {
 				const raw = await rr.get(pKey);
-				return raw !== void 0 && JSON.parse(raw).rev === player.rev;
+				if (raw === void 0 || JSON.parse(raw).rev !== player.rev) return false;
+				if (allowanceSpent > 0) {
+					const spentToday = await getSpentToday(alloc.day, rr);
+					const amount = Math.ceil(allowanceSpent);
+					if (spentToday + amount > alloc.budget) return false;
+					spentAfter = spentToday + amount;
+				}
+				return true;
 			},
 			extra: async (txn) => {
 				await writeLedger(txn, input.playerId, stored.id, stored.state, next, input.kind, now);
 				await txn.set(pKey, JSON.stringify(nextPlayer));
+				await txn.zAdd(COMMUNITY_KEYS.seen, {
+					member: input.playerId,
+					score: now
+				});
+				if (allowanceSpent > 0) await setSpentInTxn(txn, alloc.day, spentAfter);
+				await recordTasksInTxn(tasks, txn);
 				if (input.kind !== "collectTaxes") {
 					await txn.zAdd(ACTIVITY_KEY, {
 						member: JSON.stringify(entry),
@@ -108804,7 +110024,7 @@ async function runCommunityAction(input) {
 					cityVersion: stored.version + 1,
 					serverTime: now,
 					events: result.events ?? [],
-					me: toMe(nextPlayer, mod, now)
+					me: toMe(nextPlayer, mod, now, rank, toAllowanceView(nextPlayer.allowance))
 				};
 				await recordAppliedInTxn(input.playerId, input.idempotencyKey, input.requestHash, {
 					ok: true,
@@ -108875,21 +110095,21 @@ async function recordDailySnapshot(now = Date.now(), r = getRedis()) {
 	return snap;
 }
 // app/api/community/action/route.ts
-var route_exports$60 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$37,
-	dynamic: () => dynamic$60,
-	runtime: () => runtime$59
+var route_exports$65 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$39,
+	dynamic: () => dynamic$65,
+	runtime: () => runtime$64
 });
-var runtime$59 = "nodejs";
-var dynamic$60 = "force-dynamic";
-var BodySchema$2 = preprocess(stripClientTimestamps, CityActionSchema);
+var runtime$64 = "nodejs";
+var dynamic$65 = "force-dynamic";
+var BodySchema$4 = preprocess(stripClientTimestamps, CityActionSchema);
 /** POST /api/community/action: one allowlisted City Action against the shared city, paid from the player's wallet. */
-var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$39 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(BodySchema$2, async (_req, body) => {
+	return withValidation(BodySchema$4, async (_req, body) => {
 		try {
 			const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 			const result = await runCommunityAction({
@@ -108901,7 +110121,8 @@ var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
 					kind: body.kind,
 					payload: body.payload
 				}),
-				apply: engineCallFor(body)
+				apply: engineCallFor(body),
+				payload: body.payload
 			});
 			switch (result.kind) {
 				case "applied": return Response.json({
@@ -108942,20 +110163,42 @@ var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
 		}
 	})(req, ctx);
 }));
-// app/api/community/city/route.ts
-var route_exports$59 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$30,
-	dynamic: () => dynamic$59,
-	runtime: () => runtime$58
+// app/api/community/activity/route.ts
+var route_exports$64 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$34,
+	dynamic: () => dynamic$64,
+	runtime: () => runtime$63
 });
-var runtime$58 = "nodejs";
-var dynamic$59 = "force-dynamic";
+var runtime$63 = "nodejs";
+var dynamic$64 = "force-dynamic";
+/**
+* GET /api/community/activity: rank, points, progress toward the next rank and voting eligibility.
+* Defaults to the caller; `?playerId=t2_...` shows another player (rank and activity are public).
+*/
+var GET$34 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const now = Date.now();
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	await ensureCommunityCity(now);
+	await ensurePlayer(ctx.accountId, username, now);
+	const requested = new URL(req.url).searchParams.get("playerId");
+	const playerId = requested && requested.length <= 64 ? requested : ctx.accountId;
+	if (playerId !== ctx.accountId && !await getPlayer(playerId)) return errorResponse(404, ERROR_CODES.notFound);
+	return okResponse({ profile: await getActivityProfile(playerId, now) }, { headers: { "Cache-Control": "no-store" } });
+}));
+// app/api/community/city/route.ts
+var route_exports$63 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$33,
+	dynamic: () => dynamic$63,
+	runtime: () => runtime$62
+});
+var runtime$62 = "nodejs";
+var dynamic$63 = "force-dynamic";
 /**
 * GET /api/community/city: the ONE shared city, settled to Server_Time, plus the caller's player.
 * `?sinceVersion=N` makes polling cheap: when nothing has been committed since N the response is
 * `{ ok: true, unchanged: true }` without loading or sending the city document.
 */
-var GET$30 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$33 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	const now = Date.now();
 	await ensureCommunityCity(now);
@@ -108969,7 +110212,7 @@ var GET$30 = withDatabaseGuard(withAuth(async (req, ctx) => {
 			unchanged: true,
 			cityVersion: meta.version,
 			serverTime: now,
-			me: toMe(player, mod, now)
+			me: await loadMe(player, mod, now)
 		}, { headers: { "Cache-Control": "no-store" } });
 	}
 	const r = await loadSettledCity(COMMUNITY_CITY_ID);
@@ -108979,19 +110222,19 @@ var GET$30 = withDatabaseGuard(withAuth(async (req, ctx) => {
 		cityVersion: r.cityVersion,
 		serverTime: r.serverTime,
 		username: player.username,
-		me: toMe(player, mod, now)
+		me: await loadMe(player, mod, now)
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 // app/api/community/feed/route.ts
-var route_exports$58 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$29,
-	dynamic: () => dynamic$58,
-	runtime: () => runtime$57
+var route_exports$62 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$32,
+	dynamic: () => dynamic$62,
+	runtime: () => runtime$61
 });
-var runtime$57 = "nodejs";
-var dynamic$58 = "force-dynamic";
+var runtime$61 = "nodejs";
+var dynamic$62 = "force-dynamic";
 /** GET /api/community/feed: recent activity (newest first) and the contribution leaderboard. */
-var GET$29 = withDatabaseGuard(withAuth(async (req) => {
+var GET$32 = withDatabaseGuard(withAuth(async (req) => {
 	const limit = Math.min(100, Math.max(1, Number(new URL(req.url).searchParams.get("limit")) || 50));
 	const [activity, leaderboard] = await Promise.all([getActivity(limit), getContributionLeaderboard(20)]);
 	return okResponse({
@@ -108999,34 +110242,196 @@ var GET$29 = withDatabaseGuard(withAuth(async (req) => {
 		leaderboard
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
-// app/api/community/me/route.ts
-var route_exports$57 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$28,
-	POST: () => POST$36,
-	dynamic: () => dynamic$57,
-	runtime: () => runtime$56
+// app/api/community/leaderboard/route.ts
+var route_exports$61 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$31,
+	dynamic: () => dynamic$61,
+	runtime: () => runtime$60
 });
-var runtime$56 = "nodejs";
-var dynamic$57 = "force-dynamic";
+var runtime$60 = "nodejs";
+var dynamic$61 = "force-dynamic";
+/** GET /api/community/leaderboard?board=30d|week|all|newcomers&limit=20: ranked by verified activity score. */
+var GET$31 = withDatabaseGuard(withAuth(async (req) => {
+	const url = new URL(req.url);
+	const board = url.searchParams.get("board") ?? "30d";
+	if (!LEADERBOARD_BOARDS.includes(board)) return errorResponse(400, ERROR_CODES.invalidRequest);
+	return okResponse({
+		board,
+		rows: await getLeaderboard$1(board, Math.min(50, Math.max(1, Number(url.searchParams.get("limit")) || 20)))
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+// app/api/community/me/route.ts
+var route_exports$60 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$30,
+	POST: () => POST$38,
+	dynamic: () => dynamic$60,
+	runtime: () => runtime$59
+});
+var runtime$59 = "nodejs";
+var dynamic$60 = "force-dynamic";
 /** GET /api/community/me: the caller's wallet, work orders, role and stats. */
-var GET$28 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$30 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	const now = Date.now();
 	await ensureCommunityCity(now);
 	const player = await ensurePlayer(ctx.accountId, username, now);
-	return okResponse({ me: toMe(player, await isModerator(ctx.accountId, player.username), now) }, { headers: { "Cache-Control": "no-store" } });
+	return okResponse({ me: await loadMe(player, await isModerator(ctx.accountId, player.username), now) }, { headers: { "Cache-Control": "no-store" } });
 }));
 var RoleBody = strictObject({ role: _enum(COMMUNITY_ROLES) });
 /** POST /api/community/me: choose a role (a specialisation, not a permission). */
-var POST$36 = withDatabaseGuard(withAuth(async (req, ctx) => withValidation(RoleBody, async (_req, body) => {
+var POST$38 = withDatabaseGuard(withAuth(async (req, ctx) => withValidation(RoleBody, async (_req, body) => {
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	const now = Date.now();
 	await ensureCommunityCity(now);
 	await ensurePlayer(ctx.accountId, username, now);
 	const updated = await setPlayerRole(ctx.accountId, body.role);
 	if (!updated) return errorResponse(404, ERROR_CODES.notFound);
-	return okResponse({ me: toMe(updated, await isModerator(ctx.accountId, updated.username), now) });
+	return okResponse({ me: await loadMe(updated, await isModerator(ctx.accountId, updated.username), now) });
 })(req, ctx)));
+// app/api/community/mod/route.ts
+var route_exports$59 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$29,
+	POST: () => POST$37,
+	dynamic: () => dynamic$59,
+	runtime: () => runtime$58
+});
+var runtime$58 = "nodejs";
+var dynamic$59 = "force-dynamic";
+var playerId = string().min(1).max(64);
+var BodySchema$3 = discriminatedUnion("action", [
+	strictObject({
+		action: literal("appoint_steward"),
+		playerId
+	}),
+	strictObject({
+		action: literal("revoke_steward"),
+		playerId
+	}),
+	strictObject({
+		action: literal("set_rank"),
+		playerId,
+		rank: _enum(COMMUNITY_RANKS).nullable()
+	}),
+	strictObject({
+		action: literal("freeze"),
+		playerId,
+		frozen: boolean()
+	})
+]);
+async function requireModerator(accountId) {
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? accountId;
+	await ensureCommunityCity();
+	await ensurePlayer(accountId, username);
+	return await isModerator(accountId, username) ? username : null;
+}
+/** GET /api/community/mod: the moderator audit log (moderators only). */
+var GET$29 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+	if (!await requireModerator(ctx.accountId)) return errorResponse(403, ERROR_CODES.forbidden);
+	return okResponse({ audit: await getAuditLog(100) }, { headers: { "Cache-Control": "no-store" } });
+}));
+/** POST /api/community/mod: appoint/revoke Stewards, override or freeze a rank (moderators only, audit-logged). */
+var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const actor = await requireModerator(ctx.accountId);
+	if (!actor) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbidden);
+		return errorResponse(403, ERROR_CODES.forbidden);
+	}
+	return withValidation(BodySchema$3, async (_req, body) => {
+		const result = await applyModAction(ctx.accountId, actor, body);
+		if (!result.ok) return errorResponse(404, ERROR_CODES.notFound);
+		return okResponse({
+			rank: result.rep.rank,
+			stewardAppointed: result.rep.stewardAppointed === true,
+			frozen: result.rep.frozen === true
+		});
+	})(req, ctx);
+}));
+// app/api/community/storage-expansion/route.ts
+var route_exports$58 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$36,
+	dynamic: () => dynamic$58,
+	runtime: () => runtime$57
+});
+var runtime$57 = "nodejs";
+var dynamic$58 = "force-dynamic";
+var BodySchema$2 = strictObject({
+	cityVersion: number$1().int().min(0).max(Number.MAX_SAFE_INTEGER),
+	idempotencyKey: string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
+});
+/** POST /api/community/storage-expansion: one storage expansion on the shared city (moderators). */
+var POST$36 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(BodySchema$2, async (_req, body) => {
+		try {
+			const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+			const result = await runCommunityAction({
+				playerId: ctx.accountId,
+				username,
+				kind: "expandStorage",
+				idempotencyKey: body.idempotencyKey,
+				requestHash: hashRequest({ kind: "expandStorage" }),
+				apply: communityExpandStorage(),
+				payload: {}
+			});
+			switch (result.kind) {
+				case "applied": return Response.json({
+					ok: true,
+					...result.body
+				});
+				case "replayed": return Response.json(result.body);
+				case "rejected":
+					logRejection(ctx.requestId, ctx.accountId, result.code);
+					return Response.json({
+						ok: false,
+						error: result.code,
+						message: result.message,
+						serverTime: result.serverTime
+					});
+				case "key_reuse":
+					logRejection(ctx.requestId, ctx.accountId, "idempotency_key_reuse");
+					return errorResponse(409, ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
+				case "busy": return Response.json({
+					ok: false,
+					error: COMMUNITY_ERRORS.busy,
+					message: "The city is busy. Try again.",
+					serverTime: result.serverTime
+				}, { status: 503 });
+				case "newer_version": return errorResponse(409, ERROR_CODES.newerVersion);
+				case "not_found": return errorResponse(404, ERROR_CODES.notFound);
+			}
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			console.error("community storage expansion failed", {
+				requestId: ctx.requestId,
+				accountId: ctx.accountId,
+				err
+			});
+			logRejection(ctx.requestId, ctx.accountId, "action_not_applied");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
+// app/api/community/treasury/route.ts
+var route_exports$57 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$28,
+	dynamic: () => dynamic$57,
+	runtime: () => runtime$56
+});
+var runtime$56 = "nodejs";
+var dynamic$57 = "force-dynamic";
+/** GET /api/community/treasury: treasury, today's spending budget, what's allocated/spent, and the per-rank limits. */
+var GET$28 = withDatabaseGuard(withAuth(async () => {
+	const now = Date.now();
+	await ensureCommunityCity(now);
+	return okResponse({ treasury: await getTreasuryView(now) }, { headers: { "Cache-Control": "no-store" } });
+}));
 // lib/game/competitions.ts
 var DAY$1 = 864e5;
 var COMPETITION_EPOCH_MS = 17e11;
@@ -117289,28 +118694,33 @@ var Hono = class extends Hono$1 {
 setSessionVerifier(devvitSessionVerifier);
 var app = new Hono();
 var routeModules = /* #__PURE__ */ Object.assign({
-	"../../app/api/airport/build/route.ts": route_exports$78,
-	"../../app/api/airport/claim/route.ts": route_exports$77,
-	"../../app/api/airport/dispatch/route.ts": route_exports$76,
-	"../../app/api/airport/route.ts": route_exports$75,
-	"../../app/api/airport/skip/route.ts": route_exports$74,
-	"../../app/api/city/action/route.ts": route_exports$73,
-	"../../app/api/city/migrate/route.ts": route_exports$72,
-	"../../app/api/city/route.ts": route_exports$71,
-	"../../app/api/city/satellite/route.ts": route_exports$70,
-	"../../app/api/city/transfer/route.ts": route_exports$69,
-	"../../app/api/city-wars/attack/route.ts": route_exports$68,
-	"../../app/api/city-wars/disaster/route.ts": route_exports$67,
-	"../../app/api/city-wars/matchmake/route.ts": route_exports$66,
-	"../../app/api/city-wars/monster/attack/route.ts": route_exports$65,
-	"../../app/api/city-wars/repair/route.ts": route_exports$64,
-	"../../app/api/city-wars/route.ts": route_exports$63,
-	"../../app/api/clubs/chat/route.ts": route_exports$62,
-	"../../app/api/clubs/route.ts": route_exports$61,
-	"../../app/api/community/action/route.ts": route_exports$60,
-	"../../app/api/community/city/route.ts": route_exports$59,
-	"../../app/api/community/feed/route.ts": route_exports$58,
-	"../../app/api/community/me/route.ts": route_exports$57,
+	"../../app/api/airport/build/route.ts": route_exports$83,
+	"../../app/api/airport/claim/route.ts": route_exports$82,
+	"../../app/api/airport/dispatch/route.ts": route_exports$81,
+	"../../app/api/airport/route.ts": route_exports$80,
+	"../../app/api/airport/skip/route.ts": route_exports$79,
+	"../../app/api/city/action/route.ts": route_exports$78,
+	"../../app/api/city/migrate/route.ts": route_exports$77,
+	"../../app/api/city/route.ts": route_exports$76,
+	"../../app/api/city/satellite/route.ts": route_exports$75,
+	"../../app/api/city/transfer/route.ts": route_exports$74,
+	"../../app/api/city-wars/attack/route.ts": route_exports$73,
+	"../../app/api/city-wars/disaster/route.ts": route_exports$72,
+	"../../app/api/city-wars/matchmake/route.ts": route_exports$71,
+	"../../app/api/city-wars/monster/attack/route.ts": route_exports$70,
+	"../../app/api/city-wars/repair/route.ts": route_exports$69,
+	"../../app/api/city-wars/route.ts": route_exports$68,
+	"../../app/api/clubs/chat/route.ts": route_exports$67,
+	"../../app/api/clubs/route.ts": route_exports$66,
+	"../../app/api/community/action/route.ts": route_exports$65,
+	"../../app/api/community/activity/route.ts": route_exports$64,
+	"../../app/api/community/city/route.ts": route_exports$63,
+	"../../app/api/community/feed/route.ts": route_exports$62,
+	"../../app/api/community/leaderboard/route.ts": route_exports$61,
+	"../../app/api/community/me/route.ts": route_exports$60,
+	"../../app/api/community/mod/route.ts": route_exports$59,
+	"../../app/api/community/storage-expansion/route.ts": route_exports$58,
+	"../../app/api/community/treasury/route.ts": route_exports$57,
 	"../../app/api/competitions/route.ts": route_exports$56,
 	"../../app/api/competitions/votes/route.ts": route_exports$55,
 	"../../app/api/contest/claim/route.ts": route_exports$54,
@@ -117427,17 +118837,35 @@ app.post("/internal/menu/create-post", async (c) => {
 		return c.json({ showToast: "Could not create the game post. Check server logs." }, 500);
 	}
 });
+app.post("/internal/scheduler/reputation", async (c) => {
+	try {
+		const { runReputationJob } = await Promise.resolve().then(() => reputation_exports);
+		const result = await runReputationJob(Date.now());
+		return c.json({
+			ok: true,
+			...result
+		});
+	} catch (error) {
+		console.error("reputation job failed:", error);
+		return c.json({ ok: false }, 500);
+	}
+});
 app.post("/internal/scheduler/daily", async (c) => {
 	const { settleDueProjects } = await Promise.resolve().then(() => projects_exports);
 	const { settleDueEvents } = await Promise.resolve().then(() => regionEvents_exports);
 	const { refreshLeaderboards } = await Promise.resolve().then(() => leaderboards_exports);
-	const { recordDailySnapshot } = await Promise.resolve().then(() => community_exports);
+	const { recordDailySnapshot, ensureCommunityCity } = await Promise.resolve().then(() => community_exports);
+	const { ensureDayAllocation } = await Promise.resolve().then(() => treasury_exports);
 	const now = Date.now();
 	const results = await Promise.allSettled([
 		settleDueProjects(now),
 		settleDueEvents(now),
 		refreshLeaderboards(0),
-		recordDailySnapshot(now)
+		recordDailySnapshot(now),
+		ensureCommunityCity(now).then(() => ensureDayAllocation(now)).then((a) => ({
+			allocationDay: a.day,
+			dailyBudget: a.budget
+		}))
 	]);
 	return c.json({
 		ok: true,

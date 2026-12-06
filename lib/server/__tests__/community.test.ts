@@ -4,8 +4,9 @@ import type { CityState } from "../../game/types"
 import { COMMUNITY_CITY_ID, COMMUNITY_CONFIG } from "../../shared/community"
 import { TREASURY_CONFIG } from "../../shared/treasury"
 import { CityActionSchema, engineCallFor, type CityActionRequest } from "../cityActions"
-import { loadCity } from "../cities"
+import { commitCity, loadCity } from "../cities"
 import {
+  communityExpandStorage,
   dayKey,
   ensureCommunityCity,
   ensurePlayer,
@@ -51,6 +52,7 @@ async function act(playerId: string, kind: CityActionRequest["kind"], payload: u
     idempotencyKey,
     requestHash: hashRequest({ kind: req.kind, payload: req.payload }),
     apply: engineCallFor(req),
+    payload: req.payload,
     clock,
     redis,
     treasuryConfig,
@@ -96,6 +98,79 @@ async function pickSpots(n: number): Promise<{ x: number; y: number }[]> {
 }
 
 const rejectedCode = (r: CommunityResult) => (r.kind === "rejected" ? r.code : r.kind)
+
+// ---------------------------------------------------------------------------
+// Production-economy helpers: seed buildings/inventory directly so tests don't
+// depend on construction timers or city level.
+// ---------------------------------------------------------------------------
+
+/** Applies a mutation to the shared city and commits it (bypasses action billing; test setup only). */
+async function mutateCity(fn: (s: CityState) => CityState): Promise<void> {
+  const l = await loadCity(COMMUNITY_CITY_ID, { redis })
+  if (!l.ok) throw new Error("no city")
+  const committed = await commitCity(COMMUNITY_CITY_ID, fn(l.city.state), l.city.version, { redis })
+  if (!committed.ok) throw new Error(`seed commit failed: ${committed.error}`)
+}
+
+/** Finds a free spot for `type` by asking the engine, like pickSpots does for cottages. */
+async function spotFor(type: string): Promise<{ x: number; y: number }> {
+  const s = (await city()).state
+  for (let x = 8; x < 48; x += 2) {
+    for (let y = 8; y < 48; y += 2) {
+      const r = placeBuilding({ ...s, level: 99, simoleons: 1_000_000 }, { type: type as never, x, y }, NOW, `probe-${type}-${x}-${y}`)
+      if (r.ok) return { x, y }
+    }
+  }
+  throw new Error(`no spot for ${type}`)
+}
+
+/** Places `type` on the shared city, finishes construction instantly and returns its id. */
+async function addActiveBuilding(type: string): Promise<string> {
+  const { x, y } = await spotFor(type)
+  let id = ""
+  await mutateCity((s) => {
+    const r = placeBuilding({ ...s, level: 99 }, { type: type as never, x, y }, NOW, `seed-${type}-${x}-${y}`)
+    if (!r.ok) throw new Error(`placing ${type} failed: ${r.error.message}`)
+    const added = r.state.buildings.find((b) => !s.buildings.some((o) => o.id === b.id))
+    if (!added) throw new Error(`placing ${type} added nothing`)
+    id = added.id
+    return {
+      ...r.state,
+      buildings: r.state.buildings.map((b) => (b.id === id ? { ...b, status: "active" as const, endsAt: null } : b)),
+    }
+  })
+  return id
+}
+
+const seedInventory = (inv: Record<string, number>) => mutateCity((s) => ({ ...s, inventory: { ...s.inventory, ...inv } }))
+
+/** Marks a building's running job(s) ready — the fixed test clock never advances real timers. */
+const markJobReady = (buildingId: string, jobId?: string) =>
+  mutateCity((s) => ({
+    ...s,
+    buildings: s.buildings.map((b) =>
+      b.id === buildingId
+        ? { ...b, jobs: b.jobs.map((j) => (j.status === "running" && (!jobId || j.id === jobId) ? { ...j, status: "ready" as const, endsAt: NOW } : j)) }
+        : b,
+    ),
+  }))
+
+const building = async (id: string) => (await city()).state.buildings.find((b) => b.id === id)!
+
+/** Runs the community-only expandStorage pseudo-action. */
+const expandStorage = (playerId: string, key?: string) =>
+  runCommunityAction({
+    playerId,
+    username: `User_${playerId}`,
+    kind: "expandStorage",
+    idempotencyKey: key ?? `expand-${++keyN}-${playerId}`,
+    requestHash: hashRequest({ kind: "expandStorage" }),
+    apply: communityExpandStorage(),
+    payload: {},
+    clock,
+    redis,
+    treasuryConfig: ROOMY,
+  })
 
 describe("community city", () => {
   it("creates exactly one shared city, idempotently", async () => {
@@ -290,3 +365,223 @@ describe("community city", () => {
     expect((await city()).state.simoleons).toBe(treasury0 - billed)
   })
 })
+
+describe("community production", () => {
+  // Buildings must touch a road connected to City Hall; the shared city starts with none.
+  beforeEach(() => layRoad())
+
+  it("runs a factory job end to end: work order spent, shared output collected by another member", async () => {
+    const factoryId = await addActiveBuilding("small_factory")
+    const start = await act("t3_alice", "startFactoryJob", { buildingId: factoryId, recipeId: "raw_metal" })
+    expect(start.kind).toBe("applied")
+
+    let b = await building(factoryId)
+    expect(b.jobs).toHaveLength(1)
+    const job = b.jobs[0]
+    expect(job.startedByPlayerId).toBe("t3_alice")
+    expect(job.startedByUsername).toBe("User_t3_alice")
+    expect((await getPlayer("t3_alice", redis))!.workOrders.used).toBe(1)
+
+    await markJobReady(factoryId, job.id)
+    const metalBefore = (await city()).state.inventory.metal ?? 0
+    const collect = await act("t3_bob", "collectFactoryJob", { buildingId: factoryId, jobId: job.id })
+    expect(collect.kind).toBe("applied")
+    expect(((await city()).state.inventory.metal ?? 0) - metalBefore).toBeGreaterThan(0)
+    expect((await building(factoryId)).jobs).toHaveLength(0)
+    expect((await getPlayer("t3_bob", redis))!.workOrders.used).toBe(0) // collecting is free
+  })
+
+  it("craft job deducts exactly the recipe inputs from the shared warehouse", async () => {
+    const storeId = await addActiveBuilding("building_supplies_store")
+    await seedInventory({ metal: 5, wood: 3 })
+
+    const start = await act("t3_cara", "startCraftJob", { buildingId: storeId, recipeId: "nails" })
+    expect(start.kind).toBe("applied")
+    let s = (await city()).state
+    expect(s.inventory.metal).toBe(3) // nails: { metal: 2 }
+    const job = (await building(storeId)).jobs[0]
+    expect(job.inputs).toEqual({ metal: 2 })
+    expect(job.startedByPlayerId).toBe("t3_cara")
+
+    // A second job needs 2 more metal; only 3 remain minus nothing else spent — it fits once.
+    const second = await act("t3_dan", "startCraftJob", { buildingId: storeId, recipeId: "nails" })
+    expect(second.kind).toBe("applied")
+    s = (await city()).state
+    expect(s.inventory.metal).toBe(1)
+
+    // Third job: only 1 metal left — rejected without touching inventory or work orders.
+    const third = await act("t3_eve", "startCraftJob", { buildingId: storeId, recipeId: "nails" })
+    expect(rejectedCode(third)).toBe("insufficient_input")
+    s = (await city()).state
+    expect(s.inventory.metal).toBe(1)
+    expect((await building(storeId)).jobs).toHaveLength(2)
+    expect((await getPlayer("t3_eve", redis))!.workOrders.used).toBe(0)
+  })
+
+  it("collects a finished craft job into the warehouse and replays safely", async () => {
+    const storeId = await addActiveBuilding("building_supplies_store")
+    await seedInventory({ metal: 5 })
+    const start = await act("t3_fay", "startCraftJob", { buildingId: storeId, recipeId: "nails" }, "craft-replay-1")
+    expect(start.kind).toBe("applied")
+    const job = (await building(storeId)).jobs[0]
+
+    // Same idempotency key replays the stored response; materials are not deducted twice.
+    const replay = await act("t3_fay", "startCraftJob", { buildingId: storeId, recipeId: "nails" }, "craft-replay-1")
+    expect(replay.kind).toBe("replayed")
+    expect((await city()).state.inventory.metal).toBe(3)
+    expect((await building(storeId)).jobs).toHaveLength(1)
+
+    await markJobReady(storeId, job.id)
+    const nailsBefore = (await city()).state.inventory.nails ?? 0
+    const collect = await act("t3_gus", "collectCraftJob", { buildingId: storeId, jobId: job.id })
+    expect(collect.kind).toBe("applied")
+    expect(((await city()).state.inventory.nails ?? 0) - nailsBefore).toBe(1)
+  })
+
+  it("lets only the job starter (or a moderator) cancel a running job, with the engine refund", async () => {
+    const storeId = await addActiveBuilding("building_supplies_store")
+    await seedInventory({ metal: 5 })
+    await act("t3_hank", "startCraftJob", { buildingId: storeId, recipeId: "nails" })
+    const job = (await building(storeId)).jobs[0]
+    expect((await city()).state.inventory.metal).toBe(3)
+
+    expect(rejectedCode(await act("t3_iris", "cancelCraftJob", { buildingId: storeId, jobId: job.id }))).toBe("not_owner")
+    expect((await building(storeId)).jobs).toHaveLength(1)
+
+    const cancel = await act("t3_hank", "cancelCraftJob", { buildingId: storeId, jobId: job.id })
+    expect(cancel.kind).toBe("applied")
+    // floor(2 * 0.5) = 1 metal refunded into the shared warehouse.
+    expect((await city()).state.inventory.metal).toBe(4)
+    expect((await building(storeId)).jobs).toHaveLength(0)
+
+    // Moderators may cancel anyone's job.
+    await act("t3_hank", "startCraftJob", { buildingId: storeId, recipeId: "nails" })
+    const job2 = (await building(storeId)).jobs[0]
+    expect((await act("t2_mod", "cancelCraftJob", { buildingId: storeId, jobId: job2.id })).kind).toBe("applied")
+  })
+
+  it("rejects cancelling a factory job started by someone else", async () => {
+    const factoryId = await addActiveBuilding("small_factory")
+    await act("t3_jack", "startFactoryJob", { buildingId: factoryId, recipeId: "raw_wood" })
+    const job = (await building(factoryId)).jobs[0]
+    expect(rejectedCode(await act("t3_kate", "cancelFactoryJob", { buildingId: factoryId, jobId: job.id }))).toBe("not_owner")
+    expect((await act("t3_jack", "cancelFactoryJob", { buildingId: factoryId, jobId: job.id })).kind).toBe("applied")
+    expect((await building(factoryId)).jobs).toHaveLength(0) // factory jobs refund nothing
+  })
+
+  it("delivers construction materials to a zone plan, billing Simoleons to the allowance when the stage starts", async () => {
+    const cottageId = await addActiveBuilding("cottage")
+    await mutateCity((s) => ({
+      ...s,
+      inventory: { ...s.inventory, wood: 10 },
+      buildings: s.buildings.map((b) =>
+        b.id === cottageId
+          ? {
+              ...b,
+              ownerId: "t3_liam",
+              ownerName: "User_t3_liam",
+              plan: {
+                tier: "house_2" as never,
+                stage: 1,
+                stages: [{ materials: { wood: 4 }, delivered: {}, durationSeconds: 60, startedAt: null, endsAt: null, coinsCost: 50 }],
+              },
+            }
+          : b,
+      ),
+    }))
+
+    // Non-owner cannot deliver to someone else's plan (plan diff = owned change).
+    expect(rejectedCode(await act("t3_mia", "deliverMaterial", { buildingId: cottageId, material: "wood", qty: 2 }))).toBe("not_owner")
+
+    const deliver = await act("t3_liam", "deliverMaterial", { buildingId: cottageId, material: "wood", qty: 4 })
+    expect(deliver.kind).toBe("applied")
+    const s = (await city()).state
+    expect(s.inventory.wood).toBe(6)
+    const liam = (await getPlayer("t3_liam", redis))!
+    expect(liam.allowance!.spent).toBe(50) // stage coinsCost billed to the allowance
+    expect(liam.workOrders.used).toBe(1)
+    const stage = buildingPlanStage(s, cottageId)
+    expect(stage.delivered.wood).toBe(4)
+    expect(stage.startedAt).not.toBeNull()
+  })
+
+  it("discards only the requested stock and refuses special items", async () => {
+    await seedInventory({ wood: 5 })
+    const discard = await act("t3_ned", "discardItem", { itemId: "wood", qty: 2 })
+    expect(discard.kind).toBe("applied")
+    expect((await city()).state.inventory.wood).toBe(3)
+    expect(rejectedCode(await act("t3_ned", "discardItem", { itemId: "wood", qty: 99 }))).toBe("invalid_state")
+    expect((await city()).state.inventory.wood).toBe(3)
+  })
+
+  it("counts production starts against the daily work-order limit", async () => {
+    const factoryId = await addActiveBuilding("small_factory")
+    const storeId = await addActiveBuilding("building_supplies_store")
+    await seedInventory({ metal: 10 })
+    expect((await act("t3_olive", "startFactoryJob", { buildingId: factoryId, recipeId: "raw_metal" })).kind).toBe("applied")
+    expect((await act("t3_olive", "startCraftJob", { buildingId: storeId, recipeId: "nails" })).kind).toBe("applied")
+    expect((await act("t3_olive", "startFactoryJob", { buildingId: factoryId, recipeId: "raw_wood" })).kind).toBe("applied")
+    expect((await getPlayer("t3_olive", redis))!.workOrders.used).toBe(3)
+
+    const { x, y } = await spotFor("cottage")
+    const fourth = await act("t3_olive", "placeBuilding", { type: "cottage", x, y })
+    expect(rejectedCode(fourth)).toBe("no_work_orders")
+  })
+
+  it("keeps purchaseCraftSlot and City Cash spending closed", async () => {
+    const storeId = await addActiveBuilding("building_supplies_store")
+    const before = (await city()).state
+    expect(rejectedCode(await act("t3_pete", "purchaseCraftSlot", { buildingId: storeId }))).toBe("action_not_allowed")
+    expect(rejectedCode(await act("t3_pete", "spendCityCashSpeedup", { buildingId: storeId }))).toBe("action_not_allowed")
+    expect((await city()).state.cityCash).toBe(before.cityCash)
+    expect((await building(storeId)).craftSlotPurchases ?? 0).toBe(0)
+  })
+
+  it("serializes concurrent craft starts so materials are never consumed twice", async () => {
+    const storeId = await addActiveBuilding("building_supplies_store")
+    await seedInventory({ metal: 3 }) // exactly one nails job (needs 2)
+    const [r1, r2] = await Promise.all([
+      act("t3_q1", "startCraftJob", { buildingId: storeId, recipeId: "nails" }),
+      act("t3_q2", "startCraftJob", { buildingId: storeId, recipeId: "nails" }),
+    ])
+    expect([r1.kind, r2.kind].sort()).toEqual(["applied", "rejected"])
+    const s = (await city()).state
+    expect(s.inventory.metal).toBe(1) // one job consumed 2, the loser changed nothing
+    expect((await building(storeId)).jobs).toHaveLength(1)
+  })
+
+  it("keeps a ready job when the warehouse is full, then collects after discarding", async () => {
+    const factoryId = await addActiveBuilding("small_factory")
+    await act("t3_r1", "startFactoryJob", { buildingId: factoryId, recipeId: "raw_metal" })
+    const job = (await building(factoryId)).jobs[0]
+    await markJobReady(factoryId, job.id)
+
+    // Fill the warehouse past capacity (startingCapacity 200, no storage buildings connected).
+    await mutateCity((s) => ({
+      ...s,
+      inventory: { timber: 0, stone: 0, planks: 250, bricks: 0, food: 0, metal: 0, goods: 0 },
+    }))
+    expect(rejectedCode(await act("t3_r2", "collectFactoryJob", { buildingId: factoryId, jobId: job.id }))).toBe("storage_full")
+    expect((await building(factoryId)).jobs[0].status).toBe("ready") // retained, not lost
+
+    expect((await act("t3_r2", "discardItem", { itemId: "planks", qty: 60 })).kind).toBe("applied")
+    expect((await act("t3_r2", "collectFactoryJob", { buildingId: factoryId, jobId: job.id })).kind).toBe("applied")
+    expect((await city()).state.inventory.metal).toBe(1)
+  })
+
+  it("expands shared storage for moderators only, atomically with the city commit", async () => {
+    const capBefore = (await city()).state.storageExpansionsUsed ?? 0
+    expect(rejectedCode(await expandStorage("t3_quin"))).toBe("mod_only")
+    expect((await expandStorage("t2_mod", "expand-mod-1")).kind).toBe("applied")
+    const s = (await city()).state
+    expect(s.storageExpansionsUsed).toBe(capBefore + 1)
+    // Replay: same key returns the stored result without granting twice.
+    expect((await expandStorage("t2_mod", "expand-mod-1")).kind).toBe("replayed")
+    expect((await city()).state.storageExpansionsUsed).toBe(capBefore + 1)
+  })
+})
+
+function buildingPlanStage(s: CityState, buildingId: string) {
+  const b = s.buildings.find((x) => x.id === buildingId)!
+  return b.plan!.stages[b.plan!.stage - 1]
+}

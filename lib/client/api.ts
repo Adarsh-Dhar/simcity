@@ -770,6 +770,8 @@ export interface ApiClient {
   communityFeed(limit?: number): Promise<{ ok: true; activity: ActivityEntry[]; leaderboard: { playerId: string; username: string; spent: number }[] } | ApiFailure>
   /** Sends one Action. `idempotencyKey` may be supplied to reuse a key across user-driven retries. */
   sendAction<K extends ActionKind>(kind: K, payload: ActionPayload<K>, idempotencyKey?: string): Promise<ActionResponse>
+  /** POST /api/community/storage-expansion: moderator-only shared warehouse expansion. */
+  expandCommunityStorage(idempotencyKey?: string): Promise<ActionResponse>
   /** POST /api/city/migrate. Replaces the held City on success or `city_exists`. */
   migrate(save: { v?: number; city: Record<string, unknown> }): Promise<MigrateSuccess | ApiFailure>
   register(input: { username: string; email: string; password: string }): Promise<OkResponse | ApiFailure>
@@ -1085,21 +1087,15 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     return failure(r)
   }
 
-  async function runAction(kind: string, payload: unknown, key: string): Promise<ActionResponse> {
-    if (!connection.isOnline()) {
-      return { ok: false, error: CLIENT_ERRORS.connectionLost, message: CONNECTION_LOST_ACTION_MESSAGE }
-    }
-    if (cityVersion === null) return { ok: false, error: ERROR_CODES.notFound, message: "City not loaded" }
-    const body = { kind, payload, cityVersion, idempotencyKey: key }
-
+  async function postCommunity(path: string, body: Record<string, unknown>): Promise<ActionResponse> {
     let res: { status: number; json: Json | null; retryAfter?: number }
     try {
-      res = await request("POST", "/api/community/action", body)
+      res = await request("POST", path, body)
     } catch {
       await sleep(retryDelay)
       try {
         // Same body, same key: the server returns the stored result if the first attempt committed (Req 10.7).
-        res = await request("POST", "/api/community/action", body)
+        res = await request("POST", path, body)
       } catch {
         connection.markLost()
         return {
@@ -1129,6 +1125,20 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       clock.sync(f.serverTime)
     }
     return f
+  }
+
+  function communityGuard(): ApiFailure | null {
+    if (!connection.isOnline()) {
+      return { ok: false, error: CLIENT_ERRORS.connectionLost, message: CONNECTION_LOST_ACTION_MESSAGE }
+    }
+    if (cityVersion === null) return { ok: false, error: ERROR_CODES.notFound, message: "City not loaded" }
+    return null
+  }
+
+  async function runAction(kind: string, payload: unknown, key: string): Promise<ActionResponse> {
+    const guard = communityGuard()
+    if (guard) return guard
+    return postCommunity("/api/community/action", { kind, payload, cityVersion, idempotencyKey: key })
   }
 
   /**
@@ -1445,6 +1455,17 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     sendAction(kind, payload, idempotencyKey) {
       const key = idempotencyKey ?? newKey()
       const next = queue.then(() => runAction(kind, payload, key))
+      queue = next.catch(() => undefined)
+      return next
+    },
+
+    expandCommunityStorage(idempotencyKey) {
+      const key = idempotencyKey ?? newKey()
+      const next = queue.then(() => {
+        const guard = communityGuard()
+        if (guard) return guard
+        return postCommunity("/api/community/storage-expansion", { cityVersion, idempotencyKey: key })
+      })
       queue = next.catch(() => undefined)
       return next
     },

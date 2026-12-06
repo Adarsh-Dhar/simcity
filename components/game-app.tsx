@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { CURRENCY_LABELS, CRAFT_SLOTS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
+import { CURRENCY_LABELS, BUILDING_BY_ID, ESSENTIAL_SERVICES, ESSENTIAL_SERVICE_GROUPS, FACTORY_RECIPES, ITEM_RECIPES, GRID, PLOTS, ROAD_TYPES, ROAD_TYPE_ORDER, SPECIAL_ITEMS, SPECIAL_ITEM_IDS, HOUSING_CAPACITY, HOUSING_UPGRADES, RESOURCES, serviceEntries, xpNeededForLevel, type BuildingCategory, type BuildingDef, type Cost, type NetKind } from "@/lib/game/config"
 import { computeCoverage, computeServiceCoverage, diagnose, isOperational, NET_KINDS, type Coverage } from "@/lib/game/coverage"
 import { simulateVehicles } from "@/lib/game/vehicles"
 import { ownsOmegaBuilding } from "@/lib/game/omega"
@@ -50,7 +50,6 @@ import {
   validPlacementTiles,
   validateMove,
   validatePlacement,
-  craftProductionStats,
 } from "@/lib/game/engine"
 import type { ActionResult, Building, CityState, Complaint, GameEvent, Objective } from "@/lib/game/types"
 import type { RoadPathPlan, RoadTile } from "@/lib/game/engine"
@@ -1391,6 +1390,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
               <div key={job.id} className={`mn-job ${job.status}`}>
                 <small className="mn-job-name">{(job.recipeId ?? "job").replace(/_/g, " ")}</small>
                 <small>{job.status === "ready" ? "Ready" : fmtDuration(job.endsAt - now)}</small>
+                {job.startedByUsername ? <small className="mn-muted">by {job.startedByUsername}</small> : null}
                 {job.status === "ready" ? (
                   <button className="mn-btn small primary" onClick={() => act(factoryDef ? "collectFactoryJob" : "collectCraftJob", { buildingId: selected.id, jobId: job.id }, "Collected.")}>Collect</button>
                 ) : (
@@ -1405,21 +1405,12 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                   key={r.id}
                   className="mn-btn small"
                   disabled={city.level < r.unlockLevel}
-                  title={city.level < r.unlockLevel ? `Unlocks at level ${r.unlockLevel}` : `${fmtDuration(r.durationSeconds * 1000)}`}
+                  title={city.level < r.unlockLevel ? `Unlocks at level ${r.unlockLevel}` : `${fmtDuration(r.durationSeconds * 1000)}${"inputs" in r && r.inputs ? ` · uses ${Object.entries(r.inputs).map(([k, v]) => `${v} ${k}`).join(", ")}` : ""}`}
                   onClick={() => act(factoryDef ? "startFactoryJob" : "startCraftJob", { buildingId: selected.id, recipeId: r.id as never }, "Job started.")}
                 >
                   Start {r.id.replace(/^craft_/, "").replace(/_/g, " ")}
                 </button>
               ))}
-              {craftDef && craftProductionStats(selected).slots < CRAFT_SLOTS.maxSlots && (
-                <button
-                  className="mn-btn small"
-                  title={`Add a production slot (${CRAFT_SLOTS.simCashPerSlot} ${CURRENCY_LABELS.cityCash})`}
-                  onClick={() => act("purchaseCraftSlot", { buildingId: selected.id }, "Production slot added.")}
-                >
-                  + Slot ({CRAFT_SLOTS.simCashPerSlot} {CURRENCY_LABELS.cityCash})
-                </button>
-              )}
             </div>
           </div>
         )}
@@ -1666,6 +1657,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                         <div key={job.id} className={`mn-job ${job.status}`}>
                           <div className="mn-meter-track slim"><i style={{ width: `${pct}%` }} /></div>
                           <small>{job.status === "ready" ? "Ready" : fmtDuration(job.endsAt - now)}</small>
+                          {job.startedByUsername ? <small className="mn-muted">by {job.startedByUsername}</small> : null}
                           {job.status === "running" && (
                             <button className="mn-btn small" onClick={() => act("cancelProductionJob", { jobId: job.id }, "Job cancelled (50% refund).")}>Cancel</button>
                           )}

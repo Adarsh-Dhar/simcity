@@ -1,5 +1,5 @@
 import { context, reddit } from "@devvit/web/server"
-import { ROAD_TYPES } from "../game/config"
+import { ROAD_TYPES, SPECIAL_ITEM_IDS, STORAGE_EXPANSION } from "../game/config"
 import { createInitialCity, settle } from "../game/engine"
 import type { Building, CityState } from "../game/types"
 import { ERROR_CODES } from "../shared/errorCodes"
@@ -24,7 +24,7 @@ import { findLimitViolation } from "./pipeline"
 import { deriveTasks, getRank, recordTasksInTxn } from "./reputation"
 import { WORK_ORDERS_BY_RANK, type CommunityRank } from "../shared/reputation"
 import { EMPTY_ALLOWANCE, TREASURY_CONFIG, remainingOf, toAllowanceView, type AllowanceView, type PlayerAllowance, type TreasuryConfig } from "../shared/treasury"
-import { currentAllowance, spendInTxn } from "./treasury"
+import { currentAllowance, dailySpentKey, getSpentToday, setSpentInTxn } from "./treasury"
 
 /**
  * Community City: ONE persistent city per subreddit installation, edited by many players.
@@ -214,6 +214,13 @@ export async function ensureCommunityCity(now: number = Date.now(), r: RedisLike
 // Policy: which actions exist in the community game, and who pays
 // ---------------------------------------------------------------------------
 
+/**
+ * Actions the community runner accepts. `expandStorage` is community-only: it has no
+ * CityActionSchema entry (the personal city spends a Storage_Expansion_Item for it) and is
+ * submitted through POST /api/community/storage-expansion by moderators.
+ */
+export type CommunityActionKind = CityActionKind | "expandStorage"
+
 interface Policy {
   /** Who pays Simoleons. "allowance": the treasury pays, capped by the player's daily allowance. "player": their wallet. "none": must be free. */
   payer: "player" | "allowance" | "treasury" | "none"
@@ -226,8 +233,13 @@ interface Policy {
 /**
  * Allowlist. Anything NOT listed is rejected, which keeps the 60+ BuildIt actions (trade, clubs,
  * omega, disasters...) out of the shared city. Edit this table to open or close gameplay.
+ *
+ * Production: starting a job or delivering construction materials costs one work order; the
+ * materials themselves come out of the shared warehouse and are validated against the engine's
+ * own recipe/job records (see `communityCostViolation`), never the client's numbers.
+ * `purchaseCraftSlot` stays closed: it spends City Cash, which the community city doesn't use.
  */
-export const COMMUNITY_POLICY: Partial<Record<CityActionKind, Policy>> = {
+export const COMMUNITY_POLICY: Partial<Record<CommunityActionKind, Policy>> = {
   placeBuilding: { payer: "allowance", workOrder: true },
   placeRoadPath: { payer: "allowance", workOrder: true },
   upgradeRoad: { payer: "allowance", workOrder: true },
@@ -239,6 +251,21 @@ export const COMMUNITY_POLICY: Partial<Record<CityActionKind, Policy>> = {
   bulldozeRoadPath: { payer: "none", workOrder: false },
   collectTaxes: { payer: "none", workOrder: false },
   expandPlot: { payer: "treasury", workOrder: false, modOnly: true },
+
+  startFactoryJob: { payer: "none", workOrder: true },
+  collectFactoryJob: { payer: "none", workOrder: false },
+  cancelFactoryJob: { payer: "none", workOrder: false },
+  startCraftJob: { payer: "none", workOrder: true },
+  collectCraftJob: { payer: "none", workOrder: false },
+  cancelCraftJob: { payer: "none", workOrder: false },
+  startProductionJob: { payer: "none", workOrder: true },
+  collectBuildingOutput: { payer: "none", workOrder: false },
+  cancelProductionJob: { payer: "none", workOrder: false },
+  setBuildingAutoRun: { payer: "none", workOrder: false },
+  // deliverMaterial can charge Simoleons when the last delivery starts the stage timer.
+  deliverMaterial: { payer: "allowance", workOrder: true },
+  discardItem: { payer: "none", workOrder: false },
+  expandStorage: { payer: "none", workOrder: false, modOnly: true },
 }
 
 const ROAD_BUILDING_IDS: ReadonlySet<string> = new Set(Object.values(ROAD_TYPES).map((r) => r.buildingId))
@@ -287,30 +314,125 @@ export function ownershipViolation(before: CityState, after: CityState, playerId
   return null
 }
 
-/** True when the action took cityCash, inventory or special items. The community game doesn't support that. */
-export function nonSimoleonCost(before: CityState, after: CityState): boolean {
-  if (after.cityCash < before.cityCash) return true
-  for (const [k, v] of Object.entries(before.inventory ?? {})) {
-    if (typeof v === "number" && (after.inventory?.[k as keyof typeof after.inventory] ?? 0) < v) return true
+/** Inventory keys an action is allowed to consume, per unit. Empty means "no decrease allowed". */
+function allowedInventoryUse(before: CityState, after: CityState, kind: CommunityActionKind, payload: unknown): Record<string, number> {
+  const allowed: Record<string, number> = {}
+  if (kind === "startCraftJob" || kind === "startProductionJob") {
+    // The engine records the exact recipe inputs it deducted on the new job; trust that,
+    // not the client's payload. Jobs spawned by settle() are already in `before`.
+    const beforeJobIds = new Set(before.buildings.flatMap((b) => b.jobs.map((j) => j.id)))
+    for (const b of after.buildings) {
+      for (const j of b.jobs) {
+        if (beforeJobIds.has(j.id)) continue
+        for (const [k, v] of Object.entries(j.inputs ?? {})) {
+          if (typeof v === "number" && v > 0) allowed[k] = (allowed[k] ?? 0) + v
+        }
+      }
+    }
+  } else if (kind === "deliverMaterial") {
+    const p = payload as { material?: unknown; qty?: unknown } | undefined
+    if (typeof p?.material === "string" && typeof p.qty === "number" && p.qty > 0) allowed[p.material] = p.qty
+  } else if (kind === "discardItem") {
+    const p = payload as { itemId?: unknown; qty?: unknown } | undefined
+    // Special items are refused separately below; only warehouse stock may be discarded.
+    if (
+      typeof p?.itemId === "string" &&
+      typeof p.qty === "number" &&
+      p.qty > 0 &&
+      !(SPECIAL_ITEM_IDS as readonly string[]).includes(p.itemId)
+    ) {
+      allowed[p.itemId] = p.qty
+    }
   }
-  for (const [k, v] of Object.entries(before.specialItems ?? {})) {
-    if (typeof v === "number" && (after.specialItems?.[k as keyof typeof after.specialItems] ?? 0) < v) return true
-  }
-  return false
+  return allowed
 }
 
-/** Stamps owner/time on new pieces, and records upgraders as contributors on changed ones. */
+/**
+ * Action-aware cost guard, replacing the old blanket "no inventory/special-item decrease" rule.
+ * The community city still cannot spend City Cash or Special Items, and the warehouse may only
+ * shrink by what the action's own server-side records justify:
+ *  - start craft/production jobs: exactly the inputs the engine snapshotted onto the new job;
+ *  - deliverMaterial: only the delivered material, at most the requested quantity;
+ *  - discardItem: only the discarded stock item, at most the requested quantity;
+ *  - everything else (collect, cancel, place, ...): no inventory decrease at all.
+ * No inventory balance may go negative.
+ */
+export function communityCostViolation(before: CityState, after: CityState, kind: CommunityActionKind, payload?: unknown): Rejection | null {
+  const unsupported = (message: string): Rejection => ({ code: COMMUNITY_ERRORS.unsupportedCost, message })
+  if (after.cityCash < before.cityCash) {
+    return unsupported("That action needs City Cash, which the community city doesn't use.")
+  }
+  for (const [k, v] of Object.entries(before.specialItems ?? {})) {
+    if (typeof v === "number" && (after.specialItems?.[k as keyof typeof after.specialItems] ?? 0) < v) {
+      return unsupported("That action needs a special item the community city doesn't have.")
+    }
+  }
+  const inv = (s: CityState) => (s.inventory ?? {}) as Record<string, number>
+  const allowed = allowedInventoryUse(before, after, kind, payload)
+  const keys = new Set([...Object.keys(inv(before)), ...Object.keys(inv(after))])
+  for (const k of keys) {
+    const b = inv(before)[k] ?? 0
+    const a = inv(after)[k] ?? 0
+    if (a < 0) return unsupported("That would leave the warehouse with a negative balance.")
+    if (a < b) {
+      const cap = allowed[k] ?? 0
+      if (b - a > cap + 1e-9) {
+        return unsupported("That action consumed more materials than its recipe allows.")
+      }
+    }
+  }
+  return null
+}
+
+const CANCEL_JOB_KINDS: ReadonlySet<CommunityActionKind> = new Set(["cancelFactoryJob", "cancelCraftJob", "cancelProductionJob"])
+
+/**
+ * Production-job ownership: anyone may start and collect (output lands in the shared warehouse),
+ * but only the member who started a job — or a moderator — may cancel it. Jobs without a
+ * recorded starter (legacy saves, engine-spawned) stay community-cancellable.
+ */
+export function jobCancelViolation(before: CityState, kind: CommunityActionKind, payload: unknown, playerId: string, isMod: boolean): Rejection | null {
+  if (isMod || !CANCEL_JOB_KINDS.has(kind)) return null
+  const p = payload as { buildingId?: unknown; jobId?: unknown } | undefined
+  if (typeof p?.jobId !== "string") return null
+  for (const b of before.buildings) {
+    if (typeof p.buildingId === "string" && b.id !== p.buildingId) continue
+    const job = b.jobs.find((j) => j.id === p.jobId)
+    if (!job) continue
+    if (job.startedByPlayerId && job.startedByPlayerId !== playerId) {
+      return { code: COMMUNITY_ERRORS.notOwner, message: "You can only cancel jobs you started." }
+    }
+    return null
+  }
+  return null
+}
+
+/** Auto-run would let settle() consume shared materials with no work order; keep it off. */
+function autoRunViolation(before: CityState, after: CityState): Rejection | null {
+  const beforeById = new Map(before.buildings.map((b) => [b.id, b]))
+  for (const b of after.buildings) {
+    const prev = beforeById.get(b.id)
+    if (prev && !(prev.autoRun ?? false) && (b.autoRun ?? false)) {
+      return { code: COMMUNITY_ERRORS.unsupportedCost, message: "Automatic production isn't available in the community city." }
+    }
+  }
+  return null
+}
+
+/** Stamps owner/time on new pieces and production jobs, and records upgraders as contributors. */
 export function stampAuthorship(before: CityState, after: CityState, playerId: string, username: string, now: number): CityState {
   const beforeById = new Map(before.buildings.map((b) => [b.id, b]))
+  const jobIds = new Set(before.buildings.flatMap((b) => b.jobs.map((j) => j.id)))
   const buildings = after.buildings.map((b) => {
     const prev = beforeById.get(b.id)
-    if (!prev) return { ...b, ownerId: playerId, ownerName: username, builtAt: now }
+    const jobs = b.jobs.map((j) => (jobIds.has(j.id) || j.startedByPlayerId ? j : { ...j, startedByPlayerId: playerId, startedByUsername: username }))
+    if (!prev) return { ...b, jobs, ownerId: playerId, ownerName: username, builtAt: now }
     const levelled = b.level !== prev.level || b.pendingLevel !== prev.pendingLevel
     if (levelled && b.ownerId !== playerId) {
       const list = b.contributors ?? []
-      if (!list.includes(playerId) && list.length < 10) return { ...b, contributors: [...list, playerId] }
+      if (!list.includes(playerId) && list.length < 10) return { ...b, jobs, contributors: [...list, playerId] }
     }
-    return b
+    return { ...b, jobs }
   })
   return { ...after, buildings }
 }
@@ -339,6 +461,32 @@ export function describeChange(before: CityState, after: CityState, kind: string
       return "collected taxes"
     case "expandPlot":
       return "expanded the city"
+    case "startFactoryJob":
+      return "started factory production"
+    case "collectFactoryJob":
+      return "collected factory output"
+    case "cancelFactoryJob":
+      return "cancelled a factory job"
+    case "startCraftJob":
+      return "started a crafting job"
+    case "collectCraftJob":
+      return "collected a crafted item"
+    case "cancelCraftJob":
+      return "cancelled a crafting job"
+    case "startProductionJob":
+      return "started a production job"
+    case "collectBuildingOutput":
+      return "collected production output"
+    case "cancelProductionJob":
+      return "cancelled a production job"
+    case "setBuildingAutoRun":
+      return "changed production mode"
+    case "deliverMaterial":
+      return "delivered construction materials"
+    case "discardItem":
+      return "discarded items"
+    case "expandStorage":
+      return "expanded the warehouse"
     default:
       return kind
   }
@@ -368,14 +516,31 @@ export type CommunityResult =
 export interface CommunityActionInput {
   playerId: string
   username: string
-  kind: CityActionKind
+  kind: CommunityActionKind
   idempotencyKey: string
   requestHash: string
   apply: EngineCall
+  /** Validated action payload; used by the cost/ownership guards (never trusted for quantities). */
+  payload?: unknown
   clock?: () => number
   redis?: RedisLike
   /** Test seam: override the treasury/allowance tuning. */
   treasuryConfig?: TreasuryConfig
+}
+
+/**
+ * Moderator-only community storage expansion: grants one STORAGE_EXPANSION use directly on the
+ * shared city (the personal-city path spends a Storage_Expansion_Item, which the community city
+ * cannot obtain yet). Atomic with the rest of the action commit.
+ */
+export function communityExpandStorage(): EngineCall {
+  return (city) => {
+    const used = Math.max(0, Math.floor(city.storageExpansionsUsed ?? 0))
+    if (used >= STORAGE_EXPANSION.maxUses) {
+      return { ok: false, error: { code: "limit_reached", message: "This city cannot take more storage expansions." } }
+    }
+    return { ok: true, state: { ...city, storageExpansionsUsed: used + 1 }, events: [] }
+  }
 }
 
 const MAX_ATTEMPTS = 8
@@ -431,14 +596,20 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
     if (!result.ok) return reject(result.error.code, result.error.message)
     let next = result.state
 
+    // Production guards: job-cancel ownership, no auto-run, action-aware cost rules.
+    const cancelViolation = jobCancelViolation(settled, input.kind, input.payload, input.playerId, mod)
+    if (cancelViolation) return reject(cancelViolation.code, cancelViolation.message)
+    const autoRun = autoRunViolation(settled, next)
+    if (autoRun) return reject(autoRun.code, autoRun.message)
+
     // Ownership rules (from the diff).
     const violation = ownershipViolation(settled, next, input.playerId, mod)
     if (violation) return reject(violation.code, violation.message)
 
-    // Billing. Only Simoleons are supported; anything else the engine took is refused.
-    if (nonSimoleonCost(settled, next)) {
-      return reject(COMMUNITY_ERRORS.unsupportedCost, "That action needs resources the community city doesn't support yet.")
-    }
+    // Billing. Simoleons follow the payer policy; City Cash, special items and
+    // non-recipe inventory consumption are refused.
+    const cost = communityCostViolation(settled, next, input.kind, input.payload)
+    if (cost) return reject(cost.code, cost.message)
     const delta = next.simoleons - settled.simoleons
     let wallet = player.wallet
     let spent = 0
@@ -446,7 +617,7 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
       if (delta < 0) {
         spent = -delta
         if (wallet < spent) {
-          return reject(COMMUNITY_ERRORS.insufficientWallet, `You need $${spent - wallet} more in your wallet.`)
+          return reject(COMMUNITY_ERRORS.insufficientWallet, `You need ${spent - wallet} more Simoleons in your wallet.`)
         }
         wallet -= spent
         next = { ...next, simoleons: settled.simoleons } // treasury untouched
@@ -460,7 +631,7 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
         spent = -delta
         const left = remainingOf(allowance)
         if (spent > left) {
-          return reject(COMMUNITY_ERRORS.allowanceExceeded, `Your daily allowance has $${Math.floor(left)} left; this costs $${spent}.`)
+          return reject(COMMUNITY_ERRORS.allowanceExceeded, `Your daily allowance has ${Math.floor(left)} Simoleons left; this costs ${spent}.`)
         }
         if (next.simoleons < alloc.floor) {
           return reject(COMMUNITY_ERRORS.treasuryFloor, "The community treasury is at its protected reserve.")
@@ -471,6 +642,15 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
       return reject(COMMUNITY_ERRORS.unsupportedCost, "That action unexpectedly costs money.")
     } else if (policy.payer === "treasury" && delta < 0 && !mod) {
       return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can spend the treasury for now.")
+    }
+
+    if (allowanceSpent > 0) {
+      const spentToday = await getSpentToday(alloc.day, r)
+      const globalLeft = Math.max(0, alloc.budget - spentToday)
+      const amount = Math.ceil(allowanceSpent)
+      if (amount > globalLeft) {
+        return reject(COMMUNITY_ERRORS.dailyBudgetExceeded, `The community's daily spending budget has ${Math.floor(globalLeft)} Simoleons left; this costs ${amount}.`)
+      }
     }
 
     if (policy.payer === "player") {
@@ -512,20 +692,28 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
     }
 
     let body: CommunityActionBody | undefined
+    let spentAfter = 0
     const committed = await commitCity(COMMUNITY_CITY_ID, next, stored.version, {
       redis: r,
       lastSettledAt: new Date(now),
-      watchKeys: [pKey],
+      watchKeys: [pKey, ...(allowanceSpent > 0 ? [dailySpentKey(alloc.day)] : [])],
       guard: async (rr) => {
         const raw = await rr.get(pKey)
-        return raw !== undefined && (JSON.parse(raw) as PlayerDoc).rev === player.rev
+        if (raw === undefined || (JSON.parse(raw) as PlayerDoc).rev !== player.rev) return false
+        if (allowanceSpent > 0) {
+          const spentToday = await getSpentToday(alloc.day, rr)
+          const amount = Math.ceil(allowanceSpent)
+          if (spentToday + amount > alloc.budget) return false
+          spentAfter = spentToday + amount
+        }
+        return true
       },
       extra: async (txn) => {
         const writer: ZWriter = txn
         await writeLedger(writer, input.playerId, stored.id, stored.state, next, input.kind, now)
         await txn.set(pKey, JSON.stringify(nextPlayer))
         await txn.zAdd(COMMUNITY_KEYS.seen, { member: input.playerId, score: now })
-        if (allowanceSpent > 0) await spendInTxn(txn, alloc.day, allowanceSpent)
+        if (allowanceSpent > 0) await setSpentInTxn(txn, alloc.day, spentAfter)
         await recordTasksInTxn(tasks, txn)
         if (input.kind !== "collectTaxes") {
           await txn.zAdd(ACTIVITY_KEY, { member: JSON.stringify(entry), score: now })

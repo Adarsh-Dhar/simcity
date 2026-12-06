@@ -4,8 +4,12 @@ import {
   TREASURY_CONFIG,
   allocatedOf,
   computeAllocation,
+  latePoolOf,
+  lateRemainingOf,
   limitFor,
   rollAllowance,
+  rosterAllocatedOf,
+  unallocatedOf,
   type DayAllocation,
   type PlayerAllowance,
   type TreasuryConfig,
@@ -27,9 +31,10 @@ import { dayKey, getRank } from "./reputation"
 
 const ALLOC_TABLE = "alloc"
 const allocKey = (day: string) => docKey(ALLOC_TABLE, day)
-const spentKey = (day: string) => `key:alloc:spent:${day}`
-const DAY_MS = 24 * 60 * 60 * 1000
 const KEEP_SECONDS = 40 * 24 * 60 * 60
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export const dailySpentKey = (day: string) => `key:alloc:spent:${day}`
 
 async function currentTreasury(now: number, r: RedisLike): Promise<number> {
   const loaded = await loadCity(COMMUNITY_CITY_ID, { redis: r })
@@ -131,26 +136,42 @@ export async function currentAllowance(
   return { alloc, allowance: rollAllowance(prev, alloc.day, limitFor(alloc, playerId), cfg) }
 }
 
-/** Adds to the day's total-spent counter inside the action's own transaction. */
-export async function spendInTxn(txn: Pick<TxLike, "incrBy" | "expire">, day: string, amount: number): Promise<void> {
-  await txn.incrBy(spentKey(day), Math.ceil(amount))
-  await txn.expire(spentKey(day), KEEP_SECONDS)
+/** Today's actual community spend, used for both the dashboard and the hard daily cap. */
+export async function getSpentToday(day: string, r: Pick<RedisLike, "get"> = getRedis()): Promise<number> {
+  return Number((await r.get(dailySpentKey(day))) ?? 0) || 0
+}
+
+/** Writes the post-commit total inside the city transaction. The caller computes it under WATCH. */
+export async function setSpentInTxn(txn: Pick<TxLike, "set" | "expire">, day: string, total: number): Promise<void> {
+  await txn.set(dailySpentKey(day), String(Math.max(0, Math.floor(total))))
+  await txn.expire(dailySpentKey(day), KEEP_SECONDS)
 }
 
 export async function getTreasuryView(now: number = Date.now(), r: RedisLike = getRedis()): Promise<TreasuryView> {
   const treasury = await currentTreasury(now, r)
   const alloc = await ensureDayAllocation(now, r, treasury)
   const cfg = TREASURY_CONFIG
+  const spentToday = await getSpentToday(alloc.day, r)
+  const rosterAllocated = rosterAllocatedOf(alloc)
   return {
     day: alloc.day,
     treasury,
     dailyBudget: alloc.budget,
+    rosterAllocated,
+    lateAllocated: alloc.lateClaimed.length * alloc.lateLimit,
+    lateRemaining: lateRemainingOf(alloc),
+    latePool: latePoolOf(alloc),
+    unallocated: unallocatedOf(alloc),
     allocated: allocatedOf(alloc),
-    spentToday: Number((await r.get(spentKey(alloc.day))) ?? 0) || 0,
+    spentToday,
+    remainingBudget: Math.max(0, alloc.budget - spentToday),
     reserveFloor: alloc.floor,
     spendRatePct: cfg.spendRatePct,
     periodDays: cfg.periodDays,
     rolloverDays: cfg.rolloverDays,
-    byRank: alloc.byRank,
+    byRank: alloc.byRank.map((row) => {
+      const legacy = row as { perMemberMax?: number; total?: number }
+      return { ...row, perMemberMax: legacy.perMemberMax ?? row.perMember, total: legacy.total ?? row.perMember * row.count }
+    }),
   }
 }

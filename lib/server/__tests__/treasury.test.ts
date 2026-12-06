@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
-import { COMMUNITY_CITY_ID } from "../../shared/community"
+import { COMMUNITY_CITY_ID, COMMUNITY_CONFIG } from "../../shared/community"
 import { TREASURY_CONFIG, allocatedOf, type TreasuryConfig } from "../../shared/treasury"
 import { CityActionSchema, engineCallFor, type CityActionRequest } from "../cityActions"
 import { loadCity } from "../cities"
 import { dayKey, ensureCommunityCity, ensurePlayer, getPlayer, runCommunityAction, setModeratorChecker, type CommunityResult } from "../community"
-import { setRedisClient } from "../db"
+import { docKey, setRedisClient } from "../db"
 import { hashRequest } from "../idempotency"
 import { createMemoryRedis } from "../memoryRedis"
-import { currentAllowance, ensureDayAllocation, getTreasuryView } from "../treasury"
+import { currentAllowance, dailySpentKey, ensureDayAllocation, getSpentToday, getTreasuryView } from "../treasury"
 
 const DAY = 24 * 60 * 60 * 1000
 const T0 = 1_700_000_000_000
@@ -70,6 +70,21 @@ describe("day allocation", () => {
     const empty = createMemoryRedis()
     await expect(ensureDayAllocation(now, empty)).rejects.toThrow()
   })
+
+  it("serves accounting fields for allocations frozen before they existed", async () => {
+    const alloc = await ensureDayAllocation(now, redis)
+    const legacy: Record<string, unknown> = {
+      ...alloc,
+      byRank: alloc.byRank.map(({ perMemberMax: _max, total: _total, ...row }) => row),
+    }
+    delete legacy.latePool
+    delete legacy.rosterPool
+    await redis.set(docKey("alloc", dayKey(now)), JSON.stringify(legacy))
+
+    const view = await getTreasuryView(now, redis)
+    expect(view.byRank.every((row) => row.perMemberMax >= row.perMember)).toBe(true)
+    expect(view.allocated + view.lateRemaining + view.unallocated).toBe(view.dailyBudget)
+  })
 })
 
 describe("spending against the allowance", () => {
@@ -103,6 +118,22 @@ describe("spending against the allowance", () => {
     }
   })
 
+  it("enforces the community daily budget even when rollover allowance remains", async () => {
+    const cfg = cfgWith({ spendRatePct: 100, periodDays: 1 }) // budget 25,000
+    await ensurePlayer("t2_cap", "User_t2_cap", now, redis)
+    const day = dayKey(now)
+    const player = (await getPlayer("t2_cap", redis))!
+    await redis.set(docKey("player", "t2_cap"), JSON.stringify({ ...player, allowance: { date: day, limit: 1, carry: 1_000, spent: 0 } }))
+    await ensureDayAllocation(now, redis, undefined, cfg)
+    await redis.set(dailySpentKey(day), "24996") // 4 Simoleons of the daily budget remain
+
+    const res = await act("t2_cap", "placeRoadPath", road(20, 22), cfg) // costs 5
+    expect(res.kind === "rejected" ? res.code : res.kind).toBe("daily_budget_exceeded")
+    expect(await getSpentToday(day, redis)).toBe(24996)
+    expect((await getPlayer("t2_cap", redis))!.allowance!.spent).toBe(0)
+    expect(await treasuryNow()).toBe(COMMUNITY_CONFIG.starterTreasury)
+  })
+
   it("stops spending at the protected reserve", async () => {
     // Tiny reserve headroom: with reservePct 100 the floor equals the day-open treasury, so any spend dips below it.
     const cfg = cfgWith({ spendRatePct: 100, periodDays: 1, reservePct: 100 })
@@ -124,6 +155,9 @@ describe("spending against the allowance", () => {
     expect(view.spentToday).toBe(10)
     expect(view.treasury).toBe(await treasuryNow())
     expect(view.allocated).toBe(allocatedOf((await ensureDayAllocation(now, redis))!))
+    expect(view.remainingBudget).toBe(view.dailyBudget - 10)
+    expect(view.rosterAllocated + view.lateAllocated).toBe(view.allocated)
+    expect(view.allocated + view.lateRemaining + view.unallocated).toBe(view.dailyBudget)
   })
 })
 

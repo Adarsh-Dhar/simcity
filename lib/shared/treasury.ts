@@ -4,9 +4,11 @@
  * Must stay free of server-only imports.
  *
  *   dailyBudget = floor(treasury x spendRatePct / 100 / periodDays)      (frozen at first use each UTC day)
- *   limit_i     = floor(pool x weight_i / max(sum(weights), minTotalWeight))
+ *   rosterPool  = floor(pool x memberWeight / max(memberWeight, minTotalWeight))
+ *   limit_i     = largest-remainder share of rosterPool by rank weight
  *
- * Every division floors, so sum(limits) can never exceed the budget; the remainder stays in the treasury.
+ * Remainder coins go to the largest fractional shares (higher rank first on ties), so the roster
+ * uses its whole pool while sum(limits) can never exceed the budget.
  */
 import type { CommunityRank } from "./reputation"
 
@@ -35,11 +37,18 @@ export const SPEND_WEIGHT_BY_RANK: Record<CommunityRank, number> = {
   steward: 4,
 }
 
+const weightUnits = (rank: CommunityRank) => Math.round(SPEND_WEIGHT_BY_RANK[rank] * 2)
+const NEWCOMER_UNITS = weightUnits("newcomer")
+
 export interface RankShare {
   rank: CommunityRank
   count: number
-  /** Daily limit of one member of this rank. */
+  /** Smallest daily limit handed to a member of this rank today. */
   perMember: number
+  /** Largest daily limit handed to a member of this rank today (differs only by rounding). */
+  perMemberMax: number
+  /** Sum of today's limits across this rank. */
+  total: number
 }
 
 /** One UTC day's frozen allocation (`doc:alloc:{day}`). */
@@ -49,6 +58,14 @@ export interface DayAllocation {
   budget: number
   /** Spendable by members this day: budget minus the late-joiner reserve. */
   pool: number
+  /** Portion of `pool` assigned to players present at day open. */
+  rosterPool: number
+  /** Portion of `pool` kept back for late joiners by `minTotalWeight`. */
+  weightReserve: number
+  /** Coins set aside for late joiners at day open: `budget - rosterPool`. */
+  latePool: number
+  /** Sum of day-open member weights (before `minTotalWeight`). */
+  rosterWeight: number
   /** Divisor actually used: max(sum of weights, minTotalWeight). */
   totalWeight: number
   /** Players present at day open. */
@@ -83,9 +100,21 @@ export interface TreasuryView {
   day: string
   treasury: number
   dailyBudget: number
+  /** Coins assigned to players present when the day opened. */
+  rosterAllocated: number
+  /** Coins claimed by late joiners so far. */
+  lateAllocated: number
+  /** Coins still claimable by late joiners. */
+  lateRemaining: number
+  /** Coins set aside for late joiners at day open (`budget - rosterAllocated`). */
+  latePool: number
+  /** Coins no member or late joiner can claim (rounding/indivisible remainder). */
+  unallocated: number
   /** Sum of every limit handed out so far (open roster + claimed late slots). */
   allocated: number
   spentToday: number
+  /** Daily budget minus today's actual spend; the hard global cap. */
+  remainingBudget: number
   reserveFloor: number
   spendRatePct: number
   periodDays: number
@@ -119,31 +148,58 @@ export function computeAllocation(
   const budget = dailyBudgetOf(t, cfg)
   const lateReserve = Math.floor((budget * cfg.lateReservePct) / 100)
   const pool = budget - lateReserve
-  const sumWeight = members.reduce((n, m) => n + SPEND_WEIGHT_BY_RANK[m.rank], 0)
-  const totalWeight = Math.max(sumWeight, cfg.minTotalWeight)
+  const sumWeightUnits = members.reduce((n, m) => n + weightUnits(m.rank), 0)
+  const minWeightUnits = Math.max(0, Math.round(cfg.minTotalWeight * 2))
+  const totalWeightUnits = Math.max(sumWeightUnits, minWeightUnits)
+  const totalWeight = totalWeightUnits / 2
+  const rosterWeight = sumWeightUnits / 2
+
+  // When the roster is smaller than minTotalWeight, only its proportional slice of `pool` is
+  // assigned today; the rest joins `latePool` so late joiners can still use it.
+  const rosterPool = sumWeightUnits > 0 ? Math.floor((pool * sumWeightUnits) / totalWeightUnits) : 0
+  const weightReserve = pool - rosterPool
 
   const limits: Record<string, number> = {}
-  const counts = new Map<CommunityRank, number>()
-  for (const m of members) {
-    limits[m.id] = Math.floor((pool * SPEND_WEIGHT_BY_RANK[m.rank]) / totalWeight)
-    counts.set(m.rank, (counts.get(m.rank) ?? 0) + 1)
+  if (sumWeightUnits > 0) {
+    const shares = members.map((m) => {
+      const numerator = rosterPool * weightUnits(m.rank)
+      return { id: m.id, floor: Math.floor(numerator / sumWeightUnits), remainder: numerator % sumWeightUnits, units: weightUnits(m.rank) }
+    })
+    let leftover = rosterPool - shares.reduce((n, s) => n + s.floor, 0)
+    shares.sort((a, b) => b.remainder - a.remainder || b.units - a.units || a.id.localeCompare(b.id))
+    for (const share of shares) {
+      limits[share.id] = share.floor + (leftover > 0 ? 1 : 0)
+      leftover = Math.max(0, leftover - 1)
+    }
   }
 
-  const unit = Math.floor(pool / totalWeight) // what a newcomer-weight claimant gets
-  // Unused weight (small communities) plus the reserve can be claimed by late joiners, never more than the budget.
-  const lateSlots = unit > 0 ? Math.floor(totalWeight - sumWeight) + Math.floor(lateReserve / unit) : 0
+  const rosterAllocated = Object.values(limits).reduce((n, v) => n + v, 0)
+  const latePool = budget - rosterAllocated
+  const unit = totalWeightUnits > 0 ? Math.floor((pool * NEWCOMER_UNITS) / totalWeightUnits) : 0
+  const unusedWeightSlots = Math.floor(Math.max(0, totalWeightUnits - sumWeightUnits) / NEWCOMER_UNITS)
+  const reserveSlots = unit > 0 ? Math.floor(lateReserve / unit) : 0
+  const lateSlots = unit > 0 ? Math.min(unusedWeightSlots + reserveSlots, Math.floor(latePool / unit)) : 0
 
-  const byRank: RankShare[] = (Object.keys(SPEND_WEIGHT_BY_RANK) as CommunityRank[]).map((rank) => ({
-    rank,
-    count: counts.get(rank) ?? 0,
-    perMember: Math.floor((pool * SPEND_WEIGHT_BY_RANK[rank]) / totalWeight),
-  }))
+  const byRank: RankShare[] = (Object.keys(SPEND_WEIGHT_BY_RANK) as CommunityRank[]).map((rank) => {
+    const values = members.filter((m) => m.rank === rank).map((m) => limits[m.id] ?? 0)
+    return {
+      rank,
+      count: values.length,
+      perMember: values.length ? Math.min(...values) : 0,
+      perMemberMax: values.length ? Math.max(...values) : 0,
+      total: values.reduce((n, v) => n + v, 0),
+    }
+  })
 
   return {
     day,
     treasuryAtOpen: t,
     budget,
     pool,
+    rosterPool,
+    weightReserve,
+    latePool,
+    rosterWeight,
     totalWeight,
     limits,
     lateLimit: unit,
@@ -175,5 +231,15 @@ export function limitFor(alloc: DayAllocation, playerId: string): number {
   return alloc.lateClaimed.length < alloc.lateSlots ? alloc.lateLimit : 0
 }
 
-export const allocatedOf = (a: DayAllocation): number =>
-  Object.values(a.limits).reduce((n, v) => n + v, 0) + a.lateClaimed.length * a.lateLimit
+export const rosterAllocatedOf = (a: DayAllocation): number => Object.values(a.limits).reduce((n, v) => n + v, 0)
+
+export const allocatedOf = (a: DayAllocation): number => rosterAllocatedOf(a) + a.lateClaimed.length * a.lateLimit
+
+/** Late-pool coins still claimable by players who join after day open. */
+export const lateRemainingOf = (a: DayAllocation): number => Math.max(0, (a.lateSlots - a.lateClaimed.length) * a.lateLimit)
+
+/** Late-pool size at day open. Older allocation docs didn't store it, so derive it from the roster. */
+export const latePoolOf = (a: DayAllocation): number => a.latePool ?? Math.max(0, a.budget - rosterAllocatedOf(a))
+
+/** Coins inside the late pool that no fixed late-joiner slot can claim. */
+export const unallocatedOf = (a: DayAllocation): number => Math.max(0, latePoolOf(a) - a.lateSlots * a.lateLimit)

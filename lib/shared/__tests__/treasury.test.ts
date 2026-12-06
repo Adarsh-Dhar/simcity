@@ -7,9 +7,12 @@ import {
   allocatedOf,
   computeAllocation,
   dailyBudgetOf,
+  latePoolOf,
+  lateRemainingOf,
   limitFor,
   remainingOf,
   rollAllowance,
+  unallocatedOf,
 } from "../treasury"
 
 const cfg = { ...TREASURY_CONFIG }
@@ -42,6 +45,34 @@ describe("computeAllocation", () => {
     const a = computeAllocation("2026-12-06", 120_000, roster, cfg)
     expect(allocatedOf(a)).toBeLessThanOrEqual(a.budget)
     expect(a.floor).toBe(Math.floor(120_000 * 0.8))
+  })
+
+  it("uses largest-remainder shares so the design example keeps every rank distinct", () => {
+    const a = computeAllocation("2026-12-06", 12_000, roster, cfg) // budget 80, pool 72
+    expect(a.budget).toBe(80)
+    expect(a.rosterPool).toBe(72)
+    expect(a.limits["newcomer-0"]).toBe(1)
+    expect(a.limits["resident-0"]).toBe(2)
+    expect(a.limits["contributor-0"]).toBe(3)
+    expect(a.limits["proven-0"]).toBe(4)
+    expect(a.limits["steward-0"]).toBe(5)
+    expect(allocatedOf(a)).toBe(72)
+    expect(a.lateLimit).toBe(1)
+    expect(a.lateSlots).toBe(8)
+    expect(latePoolOf(a)).toBe(8)
+    expect(lateRemainingOf(a)).toBe(8)
+    expect(unallocatedOf(a)).toBe(0)
+  })
+
+  it("accounts for the whole budget across roster, late slots and remainder", () => {
+    const a = computeAllocation("2026-12-06", 120_000, roster, cfg)
+    expect(a.rosterPool).toBe(720)
+    expect(allocatedOf(a)).toBe(720)
+    expect(a.lateLimit).toBe(12)
+    expect(a.lateSlots).toBe(6)
+    expect(latePoolOf(a)).toBe(80)
+    expect(unallocatedOf(a)).toBe(8)
+    expect(allocatedOf(a) + lateRemainingOf(a) + unallocatedOf(a)).toBe(a.budget)
   })
 
   it("doesn't let a tiny community hand its first member the whole budget", () => {
@@ -89,7 +120,7 @@ describe("computeAllocation", () => {
     fc.assert(
       fc.property(fc.integer({ min: 0, max: 5_000_000 }), fc.array(fc.constantFrom(...COMMUNITY_RANKS), { maxLength: 60 }), (treasury, ranks) => {
         const a = computeAllocation("d", treasury, ranks.map((r, i) => ({ id: `p${i}`, rank: r })), cfg)
-        const order = COMMUNITY_RANKS.map((r) => a.byRank.find((x) => x.rank === r)!.perMember)
+        const order = COMMUNITY_RANKS.map((r) => a.byRank.find((x) => x.rank === r)!).filter((row) => row.count > 0).map((row) => row.perMember)
         for (let i = 1; i < order.length; i++) expect(order[i]).toBeGreaterThanOrEqual(order[i - 1])
         expect(SPEND_WEIGHT_BY_RANK.steward).toBeGreaterThan(SPEND_WEIGHT_BY_RANK.newcomer)
       }),

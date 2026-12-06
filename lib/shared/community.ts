@@ -76,6 +76,7 @@ export const COMMUNITY_ERRORS = {
   noWorkOrders: "no_work_orders",
   insufficientWallet: "insufficient_wallet",
   allowanceExceeded: "allowance_exceeded",
+  dailyBudgetExceeded: "daily_budget_exceeded",
   treasuryFloor: "treasury_floor",
   unsupportedCost: "unsupported_cost",
   busy: "community_busy",

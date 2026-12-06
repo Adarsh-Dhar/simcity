@@ -5,8 +5,11 @@ import { api } from "@/lib/client/api"
 import { COMMUNITY_ROLES, type ActivityEntry, type CommunityMe, type CommunityRole } from "@/lib/shared/community"
 import { RANK_LABEL, type ActivityLeaderRow, type ActivityProfile, type LeaderboardBoard } from "@/lib/shared/reputation"
 import type { TreasuryView } from "@/lib/shared/treasury"
+import { CURRENCY_LABELS, STORAGE_EXPANSION } from "@/lib/game/config"
+import { storageCapacity, storageFree, storageUsed } from "@/lib/game/engine"
 
 const fmt = (n: number) => Math.floor(n).toLocaleString()
+const money = (n: number) => `${fmt(n)} ${CURRENCY_LABELS.simoleons}`
 const ROLE_LABEL: Record<CommunityRole, string> = {
   builder: "Builder",
   planner: "Planner",
@@ -31,6 +34,7 @@ export default function CommunityPanel() {
   const [rows, setRows] = useState<ActivityLeaderRow[]>([])
   const [loading, setLoading] = useState(true)
   const [busyRole, setBusyRole] = useState<CommunityRole | null>(null)
+  const [busyStorage, setBusyStorage] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const boardRef = useRef<LeaderboardBoard>("30d")
 
@@ -85,6 +89,24 @@ export default function CommunityPanel() {
     }
   }
 
+  const expandStorage = async () => {
+    if (busyStorage) return
+    setBusyStorage(true)
+    const r = await api.expandCommunityStorage()
+    setBusyStorage(false)
+    if (r.ok) {
+      setMessage(`Warehouse grew by ${STORAGE_EXPANSION.amountPerUse} storage.`)
+      void load(true)
+    } else {
+      setMessage(r.message ?? "Could not expand storage.")
+    }
+  }
+
+  const city = api.getCity()
+  const storage = city
+    ? { used: storageUsed(city.inventory), capacity: storageCapacity(city), free: storageFree(city), expansions: city.storageExpansionsUsed ?? 0 }
+    : null
+
   return (
     <div className="mn-grid cols-2">
       <section className="mn-card" aria-label="Community wallet" data-testid="community-wallet">
@@ -92,12 +114,12 @@ export default function CommunityPanel() {
         {loading && !me ? <p className="mn-muted">Loading…</p> : null}
         {me ? (
           <div className="mn-stat-list">
-            <div><span>Daily allowance left</span><b data-testid="community-allowance">${fmt(me.allowance.remaining)} / ${fmt(me.allowance.limit + me.allowance.carry)}</b></div>
-            {me.allowance.carry > 0 ? <div><span>Rolled over from yesterday</span><b>${fmt(me.allowance.carry)}</b></div> : null}
-            <div><span>Wallet</span><b>${fmt(me.wallet)}</b></div>
+            <div><span>Daily allowance left</span><b data-testid="community-allowance">{money(me.allowance.remaining)} / {money(me.allowance.limit + me.allowance.carry)}</b></div>
+            {me.allowance.carry > 0 ? <div><span>Rolled over from yesterday</span><b>{money(me.allowance.carry)}</b></div> : null}
+            <div><span>Wallet</span><b>{money(me.wallet)}</b></div>
             <div><span>Work orders</span><b>{me.workOrdersLeft} / {me.workOrdersPerDay} left today</b></div>
             <div><span>Buildings placed</span><b>{fmt(me.stats.built)}</b></div>
-            <div><span>Total spent</span><b>${fmt(me.stats.spent)}</b></div>
+            <div><span>Total spent</span><b>{money(me.stats.spent)}</b></div>
             <div><span>Rank</span><b data-testid="community-rank">{RANK_LABEL[me.rank]}</b></div>
             <div><span>Role</span><b>{ROLE_LABEL[me.role]}</b></div>
             {me.isModerator ? <div><span>Access</span><b>Moderator</b></div> : null}
@@ -116,21 +138,47 @@ export default function CommunityPanel() {
         {treasury ? (
           <>
             <div className="mn-stat-list">
-              <div><span>Treasury</span><b>${fmt(treasury.treasury)}</b></div>
-              <div><span>Spendable today ({treasury.spendRatePct}% over {treasury.periodDays} days)</span><b>${fmt(treasury.dailyBudget)}</b></div>
-              <div><span>Allocated to members</span><b>${fmt(treasury.allocated)}</b></div>
-              <div><span>Spent today</span><b>${fmt(treasury.spentToday)}</b></div>
-              <div><span>Protected reserve</span><b>${fmt(treasury.reserveFloor)}</b></div>
+              <div><span>Treasury</span><b>{money(treasury.treasury)}</b></div>
+              <div><span>Spendable today ({treasury.spendRatePct}% over {treasury.periodDays} days)</span><b>{money(treasury.dailyBudget)}</b></div>
+              <div><span>Spent today</span><b>{money(treasury.spentToday)}</b></div>
+              <div><span>Remaining today</span><b>{money(treasury.remainingBudget)}</b></div>
+              <div><span>Distributed to members</span><b>{money(treasury.allocated)}</b></div>
+              <div><span>Roster / late joiners</span><b>{money(treasury.rosterAllocated)} / {money(treasury.lateAllocated)}</b></div>
+              <div><span>Late-joiner reserve left</span><b>{money(treasury.lateRemaining)}</b></div>
+              <div><span>Unallocated remainder</span><b>{money(treasury.unallocated)}</b></div>
+              <div><span>Protected reserve</span><b>{money(treasury.reserveFloor)}</b></div>
             </div>
             <h4 className="mn-card-title">Daily allowance by rank</h4>
-            {treasury.byRank.map((row) => (
-              <div className="mn-panel-row" key={row.rank}>
-                <span className="mn-panel-name">{RANK_LABEL[row.rank]} <small className="mn-muted">{row.count} members</small></span>
-                <b>${fmt(row.perMember)}</b>
-              </div>
-            ))}
-            <p className="mn-muted">Limits are fixed at 00:00 UTC from the treasury and the ranks of active members.</p>
+            {treasury.byRank.some((row) => row.count > 0) ? (
+              treasury.byRank.filter((row) => row.count > 0).map((row) => (
+                <div className="mn-panel-row" key={row.rank}>
+                  <span className="mn-panel-name">{RANK_LABEL[row.rank]} <small className="mn-muted">{row.count} members</small></span>
+                  <b>{row.perMember === row.perMemberMax ? money(row.perMember) : `${fmt(row.perMember)}–${fmt(row.perMemberMax)} ${CURRENCY_LABELS.simoleons}`}</b>
+                </div>
+              ))
+            ) : (
+              <p className="mn-muted">No active members in today's allocation yet.</p>
+            )}
+            <p className="mn-muted">Limits are fixed at 00:00 UTC from the treasury and the ranks of active members. Rollover spend still counts toward today's community budget.</p>
           </>
+        ) : null}
+      </section>
+
+      <section className="mn-card" aria-label="Community warehouse" data-testid="community-warehouse">
+        <h3 className="mn-card-title">Community warehouse</h3>
+        {!storage ? <p className="mn-muted">Loading…</p> : null}
+        {storage ? (
+          <div className="mn-stat-list">
+            <div><span>Storage used</span><b>{fmt(storage.used)} / {fmt(storage.capacity)}</b></div>
+            <div><span>Free space</span><b>{fmt(storage.free)}</b></div>
+            <div><span>Expansions used</span><b>{fmt(storage.expansions)} / {fmt(STORAGE_EXPANSION.maxUses)}</b></div>
+          </div>
+        ) : null}
+        <p className="mn-muted">Every member shares this warehouse: factory output, crafted goods and delivered materials all land here.</p>
+        {me?.isModerator ? (
+          <button className="mn-btn small" onClick={() => void expandStorage()} disabled={busyStorage || !storage || storage.expansions >= STORAGE_EXPANSION.maxUses}>
+            Expand storage (+{fmt(STORAGE_EXPANSION.amountPerUse)})
+          </button>
         ) : null}
       </section>
 
@@ -162,7 +210,7 @@ export default function CommunityPanel() {
               <b>{entry.username}</b>
               <small className="mn-muted"> {entry.summary} · {entry.kind.replace(/_/g, " ")} · {timeLabel(entry.at)}</small>
             </div>
-            {entry.cost ? <b>${fmt(entry.cost)}</b> : null}
+            {entry.cost ? <b>{money(entry.cost)}</b> : null}
           </div>
         ))}
       </section>

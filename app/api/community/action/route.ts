@@ -33,6 +33,7 @@ export const POST = withDatabaseGuard(
           idempotencyKey: body.idempotencyKey,
           requestHash: hashRequest({ kind: body.kind, payload: body.payload }),
           apply: engineCallFor(body),
+          payload: body.payload,
         })
         switch (result.kind) {
           case "applied":

@@ -259,6 +259,9 @@ export interface ProductionJob {
   status: JobStatus
   /** Full-speed milliseconds of work completed so far. */
   workDone?: number
+  /** Community City: member who started this job. Absent on personal cities and engine-spawned jobs. */
+  startedByPlayerId?: string
+  startedByUsername?: string
 }
 
 export type Inventory = Record<Exclude<ResourceId, "coins">, number> & Partial<Record<StorableId, number>>

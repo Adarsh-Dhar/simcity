@@ -36,6 +36,7 @@ import {
   ROAD_TYPE_ORDER,
   SIMULATION,
   SPECIAL_ITEMS,
+  STORABLE_IDS,
   STORAGE_EXPANSION,
   SPECIAL_ITEM_IDS,
   SPEEDUP,
@@ -301,7 +302,7 @@ export function discardItem(city: CityState, itemId: InventoryKey | SpecialItemI
   const duplicate = duplicateAction(city, idempotencyKey)
   if (duplicate) return duplicate
   const isSpecial = (SPECIAL_ITEM_IDS as readonly string[]).includes(itemId)
-  const isStored = (RESOURCES as readonly string[]).includes(itemId)
+  const isStored = (STORABLE_IDS as readonly string[]).includes(itemId) || (RESOURCES as readonly string[]).includes(itemId)
   if (!isSpecial && !isStored) return fail(err("not_found", "Unknown item."))
   const held = isSpecial ? city.specialItems[itemId as SpecialItemId] ?? 0 : city.inventory[itemId as InventoryKey]
   if (!Number.isInteger(qty) || qty < 1 || qty > held) {
