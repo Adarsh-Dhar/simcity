@@ -50,9 +50,25 @@ app.post("/internal/install", async (c) => {
     const { ensureGamePost } = await import("../../lib/server/gamePost")
     await ensureCommunityCity()
     const result = await ensureGamePost()
-    return c.json({ ok: true, ...result })
+    // Mayor's World: register this installation's city with the shared service.
+    // Best-effort — a missing/unreachable shared service must not fail install.
+    const { ensureGlobalRegistration } = await import("../../lib/server/global")
+    const g = await ensureGlobalRegistration().catch(() => ({ ok: false as const, error: "exception" }))
+    return c.json({ ok: true, ...result, global: g.ok ? { cityId: g.install.cityId } : { error: "error" in g ? g.error : "failed" } })
   } catch (error) {
     console.error("install failed:", error)
+    return c.json({ ok: false }, 500)
+  }
+})
+
+app.post("/internal/global/heartbeat", async (c) => {
+  // Hourly scheduler: keep the shared-service registration alive.
+  try {
+    const { globalHeartbeat } = await import("../../lib/server/global")
+    const r = await globalHeartbeat()
+    return c.json({ ok: r.ok, ...(r.ok ? {} : { error: r.error }) })
+  } catch (error) {
+    console.error("global heartbeat failed:", error)
     return c.json({ ok: false }, 500)
   }
 })
@@ -88,6 +104,7 @@ app.post("/internal/scheduler/daily", async (c) => {
   const { refreshLeaderboards } = await import("../../lib/server/leaderboards")
   const { recordDailySnapshot, ensureCommunityCity } = await import("../../lib/server/community")
   const { ensureDayAllocation } = await import("../../lib/server/treasury")
+  const { publishGlobalSnapshot } = await import("../../lib/server/global")
 
   const now = Date.now()
 
@@ -96,6 +113,8 @@ app.post("/internal/scheduler/daily", async (c) => {
     settleDueEvents(now),
     refreshLeaderboards(0),
     recordDailySnapshot(now),
+    // Publish the allowlisted public snapshot to the Mayor's World network.
+    publishGlobalSnapshot(now).then((r) => ({ globalSnapshot: r.ok ? r.snapshotVersion : r.error })),
     // Pre-warm today's treasury allocation (it is also created lazily on first use).
     ensureCommunityCity(now)
       .then(() => ensureDayAllocation(now))

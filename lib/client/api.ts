@@ -192,6 +192,527 @@ export interface VisitSnapshotView {
   satelliteTheme?: string
 }
 // --- end Visits types ---
+// --- Mayor's World global network types ---
+export interface GlobalCityView {
+  cityId: string
+  subredditId: string
+  subredditName: string
+  displayName: string
+  appVersion: string | null
+  category: string | null
+  status: "pending" | "active" | "inactive" | "suspended" | "deregistered"
+  online: boolean
+  registeredAt: number
+  lastHeartbeatAt: number | null
+  lastSnapshotAt: number | null
+  snapshotVersion: number
+  level: number | null
+  population: number | null
+  snapshotAgeMs: number | null
+}
+export interface GlobalDirectoryResult {
+  ok: true
+  cities: GlobalCityView[]
+  total: number
+  limit: number
+  offset: number
+  serverTime: number
+}
+export interface GlobalSnapshotPayloadView {
+  schemaVersion?: number
+  cityName?: string
+  level?: number
+  population?: number
+  happiness?: number
+  specialisation?: string | null
+  category?: string | null
+  stats?: Record<string, number>
+  buildings?: { id: string; type: string; x: number; y: number; level: number; rotation: number }[]
+  milestones?: string[]
+  activity?: { at: number; kind: string; summary: string }[]
+}
+export interface GlobalProfileResult {
+  ok: true
+  city: GlobalCityView
+  snapshot: {
+    version: number
+    schema: number
+    publishedAt: number | null
+    cityName: string | null
+    level: number | null
+    population: number | null
+    happiness: number | null
+    specialisation: string | null
+    stats: Record<string, number>
+    milestones: string[]
+    activity: { at: number; kind: string; summary: string }[]
+    buildings: { id: string; type: string; x: number; y: number; level: number }[]
+  } | null
+  reviews: { count: number; averageRating: number | null }
+  visitors: { profileViews: number; visitStarts: number; uniqueVisitors: number }
+  serverTime: number
+}
+export interface GlobalVisitResult {
+  ok: true
+  city: GlobalCityView
+  snapshot: { version: number; schema: number; publishedAt: number | null; payload: GlobalSnapshotPayloadView }
+  serverTime: number
+}
+export interface GlobalReviewView {
+  reviewId: string
+  username: string
+  rating: number
+  title: string
+  body: string
+  version: number
+  createdAt: number
+  updatedAt: number
+}
+export interface GlobalReviewsResult {
+  ok: true
+  reviews: GlobalReviewView[]
+  aggregate: { count: number; averageRating: number | null; distribution: { min: number; max: number } | null }
+  serverTime: number
+}
+export interface GlobalBookmarkView {
+  cityId: string
+  displayName: string
+  subredditName: string
+  status: string
+  online: boolean
+  level: number | null
+  population: number | null
+  snapshotVersion: number
+  savedAt: number
+}
+export interface GlobalBookmarksResult {
+  ok: true
+  bookmarks: GlobalBookmarkView[]
+  serverTime: number
+}
+export interface GlobalFollowingView {
+  cityId: string
+  displayName: string
+  subredditName: string
+  status: string
+  online: boolean
+  level: number | null
+  population: number | null
+  snapshotVersion: number
+  followedAt: number
+  latestActivity: { at: number; kind: string; summary: string }[]
+}
+export interface GlobalFollowingResult {
+  ok: true
+  following: GlobalFollowingView[]
+  serverTime: number
+}
+export interface GlobalCompareResult {
+  ok: true
+  cities: {
+    cityId?: string
+    error?: string
+    city?: GlobalCityView
+    level?: number | null
+    population?: number | null
+    happiness?: number | null
+    specialisation?: string | null
+    stats?: Record<string, number>
+    milestones?: number
+    buildings?: number
+  }[]
+  serverTime: number
+}
+// --- Mayor's World Phase 2: CC economy ---
+export interface GlobalEconomyBalance {
+  ok: true
+  cityId: string
+  balanceCc: number
+  daily: {
+    cityLimit: number
+    citySpent: number
+    cityRemaining: number
+    memberLimit: number | null
+    memberSpent: number | null
+    memberRemaining: number | null
+    day: string
+  }
+  serverTime: number
+}
+export interface GlobalTreasuryResult {
+  ok: true
+  issuedCc: number
+  accountedCc: number
+  conserved: boolean
+  accounts: { account: string; balance: number }[]
+  serverTime: number
+}
+export interface GlobalOrderView {
+  orderId: string
+  cityId: string
+  side: "buy" | "sell"
+  itemId: string
+  quantity: number
+  filledQuantity: number
+  remaining: number
+  unitPrice: number | null
+  maxUnitPrice: number | null
+  status: "open" | "partially_filled" | "filled" | "cancelled" | "expired" | "failed"
+  recurring: { everyMs: number; count?: number } | null
+  createdAt: number
+  expiresAt: number | null
+  updatedAt: number
+}
+export interface GlobalOrderResult {
+  ok: true
+  order: GlobalOrderView
+  fills?: { buyOrderId: string; sellOrderId: string; quantity: number; unitPrice: number }[]
+  idempotent?: boolean
+  serverTime: number
+}
+export interface GlobalOrdersResult {
+  ok: true
+  orders: GlobalOrderView[]
+  serverTime: number
+}
+export interface GlobalDeliveryView {
+  deliveryId: string
+  tradeId: string
+  buyerCity: string
+  sellerCity: string
+  itemId: string
+  quantity: number
+  state: "pending" | "in_transit" | "delivered" | "cancelled" | "refunded" | "failed"
+  routeId: string | null
+  createdAt: number
+  updatedAt: number
+  ackedAt: number | null
+}
+export interface GlobalDeliveriesResult {
+  ok: true
+  deliveries: GlobalDeliveryView[]
+  serverTime: number
+}
+export interface GlobalBookLevel {
+  price: number
+  quantity: number
+  orders: number
+}
+export interface GlobalBookResult {
+  ok: true
+  itemId: string
+  side: "buy" | "sell"
+  levels: GlobalBookLevel[]
+  serverTime: number
+}
+export interface GlobalMarketStatsResult {
+  ok: true
+  points: { itemId: string; day: string; trades: number; volume: number; avgPrice: number | null; high: number; low: number; last: number }[]
+  priceIndex: number | null
+  serverTime: number
+}
+// --- end Mayor's World Phase 2 types ---
+// --- Mayor's World Phase 3: global transport ---
+export interface GlobalRouteView {
+  routeId: string
+  proposalId: string
+  cityA: string
+  cityB: string
+  mode: "road" | "railway" | "sea" | "air" | "bridge"
+  status: "under_construction" | "active" | "suspended" | "disrupted" | "maintenance_overdue" | "retired"
+  capacity: number
+  reserved: number
+  available: number
+  durationMs: number
+  maintenanceFeeCc: number
+  maintenanceIntervalMs: number | null
+  lastMaintenanceAt: number | null
+  disruptionReason: string | null
+  buildReadyAt: number
+  createdAt: number
+  updatedAt: number
+}
+export interface GlobalRoutesResult {
+  ok: true
+  routes: GlobalRouteView[]
+  serverTime: number
+}
+export interface GlobalRouteGraphResult {
+  ok: true
+  nodes: { cityId: string }[]
+  edges: { routeId: string; cityA: string; cityB: string; mode: string; status: string; capacity: number; reserved: number; durationMs: number }[]
+  serverTime: number
+}
+export interface GlobalProposalView {
+  proposalId: string
+  cityA: string
+  cityB: string
+  mode: string
+  capacity: number
+  durationMs: number
+  buildMs: number
+  costCc: number
+  maintenanceFeeCc: number
+  maintenanceIntervalMs: number | null
+  version: number
+  status: "open" | "approved" | "funded" | "rejected" | "withdrawn" | "expired" | "superseded"
+  createdBy: string
+  expiresAt: number | null
+  createdAt: number
+  updatedAt: number
+  approvals: { cityId: string; version: number; decision: string; memberRef: string | null; at: number }[]
+  fundedCc: number
+}
+export interface GlobalProposalsResult {
+  ok: true
+  proposals: GlobalProposalView[]
+  serverTime: number
+}
+export interface GlobalProposalDetailResult {
+  ok: true
+  proposal: GlobalProposalView
+  contributions: { contributionId: string; cityId: string; amount: number; state: string; at: number }[]
+  serverTime: number
+}
+export interface GlobalShipmentEdge {
+  routeId: string
+  seq: number
+  cityA: string
+  cityB: string
+  mode: string
+  durationMs: number
+  routeStatus: string
+}
+export interface GlobalShipmentView {
+  shipmentId: string
+  deliveryId: string
+  buyerCity: string
+  sellerCity: string
+  state: "booked" | "in_transit" | "arrived" | "held" | "cancelled" | "failed"
+  departAt: number
+  eta: number
+  holdSince: number | null
+  holdGraceMs: number
+  createdAt: number
+  updatedAt: number
+  edges: GlobalShipmentEdge[]
+}
+export interface GlobalShipmentsResult {
+  ok: true
+  shipments: GlobalShipmentView[]
+  serverTime: number
+}
+// --- end Mayor's World Phase 3 types ---
+// --- Mayor's World Phase 4 types: diplomacy ---
+export type GlobalTreatyKind = "friendship" | "trade" | "transport" | "economic_alliance" | "exclusive_trade" | "defence" | "research"
+export type GlobalTreatyStatus = "sent" | "negotiating" | "awaiting_community_approval" | "active" | "expired" | "cancelled" | "rejected" | "suspended"
+export type GlobalRelationshipLevel = "independent" | "friendly" | "trade_partners" | "allies" | "economic_union"
+export interface GlobalTreatyApproval { cityId: string; version: number; decision: "approve" | "reject"; memberRef: string | null; at: number }
+export interface GlobalTreatyVote { cityId: string; version: number; memberRef: string | null; at: number }
+export interface GlobalTreatyVersionRef { version: number; status: string; at: number }
+export interface GlobalTreatyView {
+  treatyId: string
+  kind: GlobalTreatyKind
+  cityA: string
+  cityB: string
+  proposerCity: string
+  version: number
+  status: GlobalTreatyStatus
+  terms: Record<string, unknown>
+  benefits: Record<string, number>
+  obligations: Record<string, unknown>
+  durationMs: number | null
+  renewal: "none" | "auto"
+  noticeMs: number
+  cancelPenaltyBps: number
+  requiresCommunityVote: boolean
+  activatedAt: number | null
+  expiresAt: number | null
+  cancelRequestedAt: number | null
+  suspendedReason: string | null
+  createdAt: number
+  updatedAt: number
+  approvals: GlobalTreatyApproval[]
+  communityVotes: GlobalTreatyVote[]
+  versions: GlobalTreatyVersionRef[]
+}
+export interface GlobalTreatyEvent { cityId: string | null; memberRef: string | null; action: string; detail: unknown; at: number }
+export interface GlobalTreatyDetailResult { ok: true; treaty: GlobalTreatyView; events: GlobalTreatyEvent[]; serverTime?: number }
+export interface GlobalTreatiesResult { ok: true; treaties: GlobalTreatyView[]; serverTime?: number }
+export interface GlobalRelationTreaty { treatyId: string; kind: GlobalTreatyKind; status: GlobalTreatyStatus; version: number; myRole: "proposer" | "counterparty" }
+export interface GlobalRelationship { cityId: string; level: GlobalRelationshipLevel; treaties: GlobalRelationTreaty[] }
+export interface GlobalInvitationView { invitationId: string; fromCity: string; toCity: string; kind: "mission" | "treaty_interest"; message: string | null; status: string; memberRef: string | null; treatyId: string | null; expiresAt: number | null; createdAt: number; updatedAt: number }
+export interface GlobalRelationsResult { ok: true; cityId: string; relationships: GlobalRelationship[]; pendingInvitations: GlobalInvitationView[]; serverTime?: number }
+export interface GlobalRelationPairResult { ok: true; cityA: string; cityB: string; level: GlobalRelationshipLevel; treaties: GlobalTreatyView[]; serverTime?: number }
+export interface GlobalReputationEvent { delta: number; reason: string; refType: string | null; refId: string | null; at: number }
+export interface GlobalReputationResult { ok?: true; cityId?: string; score: number; events: GlobalReputationEvent[]; serverTime?: number }
+export interface GlobalReputationBoardResult { ok: true; board: { rank: number; cityId: string; displayName: string; status: string; score: number }[]; serverTime?: number }
+export interface GlobalViolationView {
+  violationId: string; treatyId: string | null; reporterCity: string; reportedCity: string; reporterMember: string | null
+  category: string; description: string; evidence: { type: string; id: string }[]; status: string
+  reviewer: string | null; outcome: string | null; createdAt: number; updatedAt: number; resolvedAt: number | null
+}
+export interface GlobalViolationsResult { ok: true; violations: GlobalViolationView[]; serverTime?: number }
+// --- end Mayor's World Phase 4 diplomacy types ---
+// --- Mayor's World Phase 4 types: international projects ---
+export type GlobalProjectStatus = "proposed" | "approved" | "funding" | "active" | "completed" | "failed" | "cancelled"
+export interface GlobalProjectTemplate { templateId: string; label: string; targetCc: number; rewardCc: number; durationMs: number; requiredMaterials: { itemId: string; quantity: number }[] }
+export interface GlobalProjectTemplatesResult { ok: true; templates: GlobalProjectTemplate[]; serverTime?: number }
+export interface GlobalProjectMilestone { milestoneId: string; seq: number; title: string; targetCc: number; status: "pending" | "completed"; completedAt: number | null }
+export interface GlobalProjectParticipant { cityId: string; role: "proposer" | "participant"; response: "pending" | "approved" | "declined"; joinedAt: number; respondedAt: number | null }
+export interface GlobalProjectContributionSummary { kind: "cc" | "material"; state: string; cc: number; count: number }
+export interface GlobalProjectView {
+  projectId: string; templateId: string | null; title: string; purpose: string | null; proposerCity: string
+  status: GlobalProjectStatus; targetCc: number; fundedCc: number; rewardCc: number; progressPct: number
+  durationMs: number; fundingDeadline: number | null; buildReadyAt: number | null; activatedAt: number | null; completedAt: number | null
+  materialsReceived: number; createdAt: number; updatedAt: number
+  participants: GlobalProjectParticipant[]; milestones: GlobalProjectMilestone[]; contributions: GlobalProjectContributionSummary[]
+}
+export interface GlobalProjectEvent { cityId: string | null; memberRef: string | null; action: string; detail: unknown; at: number }
+export interface GlobalProjectContribution { contributionId: string; cityId: string; memberRef: string | null; kind: "cc" | "material"; amount: number | null; itemId: string | null; quantity: number | null; state: string; at: number }
+export interface GlobalMaterialDelivery { deliveryId: string; contributionId: string; fromCity: string; itemId: string; quantity: number; state: string; at: number }
+export interface GlobalProjectDetailResult { ok: true; project: GlobalProjectView; contributions: GlobalProjectContribution[]; materialDeliveries: GlobalMaterialDelivery[]; events?: GlobalProjectEvent[]; serverTime?: number }
+export interface GlobalProjectsResult { ok: true; projects: GlobalProjectView[]; serverTime?: number }
+export interface GlobalProjectContributor { city_id?: string; cityId?: string; cc_pledged?: number; ccPledged?: number; cc_settled?: number; ccSettled?: number; cc_refunded?: number; ccRefunded?: number; materials_received?: number; materialsReceived?: number; contributions: number }
+export interface GlobalProjectContributorsResult { ok: true; projectId: string; contributors: GlobalProjectContributor[]; serverTime?: number }
+export interface GlobalContributorBoardRow { rank: number; cityId: string; ccTotal: number; projects: number; materials: number }
+export interface GlobalContributorBoardResult { ok: true; board: GlobalContributorBoardRow[]; serverTime?: number }
+// --- end Mayor's World Phase 4 project types ---
+// --- Mayor's World Phase 5: metrics, rankings, seasons, competitions ---
+export interface GlobalMetricDef {
+  key: string
+  source: string
+  unit: string
+  freshMs: number | null
+  windowMs?: number
+  normalisation: string
+  optional?: boolean
+  doc: string
+}
+export interface GlobalMetricDefsResult { ok: true; metrics: GlobalMetricDef[]; categories: string[]; serverTime?: number }
+export interface GlobalLeaderboardEntry { rank: number; cityId: string; score: number; values: Record<string, number | null>; coverage: number }
+export interface GlobalLeaderboardResult {
+  ok: true; live: boolean; methodology: string; category: string; weights: Record<string, number>
+  eligible: number; entries: GlobalLeaderboardEntry[]; serverTime?: number
+}
+export type GlobalSeasonKind = "ranking" | "league" | "design" | "challenge" | "championship"
+export type GlobalSeasonStatus = "scheduled" | "active" | "settling" | "settled" | "cancelled"
+export interface GlobalSeasonView {
+  seasonId: string; kind: GlobalSeasonKind; title: string; status: GlobalSeasonStatus
+  startsAt: number; endsAt: number; methodology: string; config: Record<string, unknown>
+  rewardPoolCc: number; createdAt: number; activatedAt: number | null; settledAt: number | null
+}
+export interface GlobalSeasonsResult { ok: true; seasons: GlobalSeasonView[]; serverTime?: number }
+export interface GlobalSeasonRankingRow { category: string; cityId: string; rank: number; score: number; values: Record<string, unknown>; tieBreak: string | null; computedAt: number }
+export interface GlobalSeasonAward { awardId: string; cityId: string; title: string; detail: string | null; grantedAt: number }
+export interface GlobalSeasonReward { grantId: string; cityId: string; kind: string; rank: number | null; amountCc: number; grantedAt: number }
+export interface GlobalSeasonSubmission { submissionId: string; cityId: string; title: string; caption: string | null; status: string; votes: number; createdAt: number }
+export interface GlobalSeasonChallengeEntry { cityId: string; progress: number; completedAt: number | null }
+export interface GlobalSeasonDetailResult {
+  ok: true; season: GlobalSeasonView; rankings: GlobalSeasonRankingRow[]
+  awards: GlobalSeasonAward[]; rewards: GlobalSeasonReward[]
+  submissions: GlobalSeasonSubmission[]; challenges: GlobalSeasonChallengeEntry[]; serverTime?: number
+}
+export interface GlobalSubmissionsResult { ok: true; submissions: (GlobalSeasonSubmission & { snapshotVersion?: number | null })[]; votingOpen: boolean; serverTime?: number }
+export interface GlobalChallengeProgressResult {
+  ok: true; season: GlobalSeasonView
+  targets: { metric: string; op: string; value: number }[]
+  entries: { cityId: string; progress: number; completed: boolean; live: boolean }[]
+  serverTime?: number
+}
+export interface GlobalNewsItem { id: number; kind: string; title: string; body: string | null; cityId: string | null; seasonId: string | null; refType: string | null; refId: string | null; createdAt: number }
+export interface GlobalNewsResult { ok: true; items: GlobalNewsItem[]; serverTime?: number }
+export interface GlobalCityAward { awardId: string; seasonId: string | null; title: string; detail: string | null; grantedAt: number }
+export interface GlobalCityAwardsResult { ok: true; awards: GlobalCityAward[]; serverTime?: number }
+export interface GlobalAwardBoardResult { ok: true; awards: (GlobalCityAward & { cityId: string })[]; serverTime?: number }
+// --- end Mayor's World Phase 5 types ---
+// --- Mayor's World Phase 6 types ---
+export interface GlobalConstitutionResult {
+  ok: true; safetyInvariants: string[]; authorityMatrix: Record<string, string>
+  versions: { version: number; status: string; effectiveAt: number; createdAt: number; doc: Record<string, unknown> }[]
+  serverTime?: number
+}
+export interface GlobalCouncilSeat { cityId: string; name: string | null; role: string; verified: boolean; appointedAt: number }
+export interface GlobalCouncilResult { ok: true; seats: GlobalCouncilSeat[]; eligibleCount: number; serverTime?: number }
+export type GlobalProposalKind = "rule_change" | "appointment" | "sanction" | "event" | "treasury"
+export type GlobalProposalStatus = "voting" | "approved" | "rejected" | "expired" | "effective" | "failed"
+export interface GlobalGovProposal {
+  proposalId: string; title: string; kind: GlobalProposalKind; doc: Record<string, unknown>
+  status: GlobalProposalStatus; createdByCity: string
+  opensAt: number; closesAt: number; quorum: number; thresholdBps: number
+  yesVotes: number; noVotes: number; abstainVotes: number
+  result: string | null; effectiveAt: number | null; createdAt: number; settledAt: number | null
+}
+export interface GlobalGovProposalsResult { ok: true; proposals: GlobalGovProposal[]; serverTime?: number }
+export interface GlobalGovProposalDetailResult {
+  ok: true; proposal: GlobalGovProposal
+  votes: { cityId: string; vote: "yes" | "no" | "abstain"; memberRef: string | null; at: number }[]
+  serverTime?: number
+}
+export interface GlobalGovRule {
+  ruleId: string; domain: string; key: string; value: unknown; version: number
+  status: string; proposalId: string | null; effectiveAt: number | null; createdAt: number
+}
+export interface GlobalGovRulesResult { ok: true; rules: GlobalGovRule[]; serverTime?: number }
+export interface GlobalTreasuryOp {
+  opId: string; action: "issue" | "allocate" | "burn" | "reserve_move"
+  params: Record<string, unknown>; amountCc: number; status: string
+  proposedByCity: string; approvedBy: string | null
+  result: Record<string, unknown> | null; createdAt: number; decidedAt: number | null; executedAt: number | null
+}
+export interface GlobalTreasuryOpsResult { ok: true; ops: GlobalTreasuryOp[]; serverTime?: number }
+export interface GlobalAuditReportResult {
+  ok: true; kind: string; periodStart: number; periodEnd: number; reconciled: boolean
+  report: Record<string, unknown>; generatedAt: number; serverTime?: number
+}
+export interface GlobalAuditHistoryResult {
+  ok: true; reports: { id: number; kind: string; periodStart: number; periodEnd: number; reconciled: boolean; generatedAt: number }[]
+  serverTime?: number
+}
+export type GlobalDisputeKind = "marketplace_order" | "delivery" | "treaty_violation" | "route_funding" | "project_contribution" | "governance" | "election" | "other"
+export type GlobalDisputeStatus = "open" | "responded" | "under_review" | "decided" | "appealed" | "closed"
+export interface GlobalDispute {
+  disputeId: string; kind: GlobalDisputeKind; openedByCity: string; againstCity: string | null
+  refType: string | null; refId: string | null; summary: string; publicSummary: string | null
+  status: GlobalDisputeStatus; decision: string | null; reviewer: string | null
+  createdAt: number; updatedAt: number; decidedAt: number | null; closedAt: number | null
+}
+export interface GlobalDisputesResult { ok: true; disputes: GlobalDispute[]; serverTime?: number }
+export interface GlobalDisputeEvent {
+  actorCity: string | null; actorRole: string | null; kind: string; body: string | null
+  evidence: Record<string, unknown> | null; at: number
+}
+export interface GlobalDisputeDetailResult { ok: true; dispute: GlobalDispute; events: GlobalDisputeEvent[]; serverTime?: number }
+export interface GlobalPublicDisputeResult {
+  ok: true
+  dispute: { disputeId: string; kind: string; status: string; publicSummary: string; createdAt: number; decidedAt: number | null }
+  serverTime?: number
+}
+export interface GlobalSanction {
+  sanctionId: string; cityId: string; disputeId: string | null
+  kind: "restrict_trade" | "suspend_treaties" | "suspend_participation"
+  reasonCode: string; detail: string | null; startsAt: number; endsAt: number; status: string; createdAt: number
+}
+export interface GlobalSanctionsResult { ok: true; sanctions: GlobalSanction[]; serverTime?: number }
+export type GlobalEventTemplate = "route_disruption" | "market_modifier" | "research_campaign" | "festival"
+export type GlobalEventStatus = "scheduled" | "active" | "settling" | "settled" | "cancelled"
+export interface GlobalWorldEvent {
+  eventId: string; template: GlobalEventTemplate; title: string; description: string | null
+  status: GlobalEventStatus; startsAt: number; endsAt: number
+  config: Record<string, unknown>; scope: Record<string, unknown>
+  rewardPoolCc: number; proposalId: string | null
+  createdAt: number; activatedAt: number | null; settledAt: number | null; live?: boolean
+}
+export interface GlobalEventsResult { ok: true; events: GlobalWorldEvent[]; serverTime?: number }
+export interface GlobalEventDetailResult {
+  ok: true; event: GlobalWorldEvent
+  participants: { cityId: string; contributionCc: number; joinedAt: number }[]
+  effects: { kind: string; target: Record<string, unknown>; appliedAt: number; revertedAt: number | null }[]
+  rewards: { cityId: string; kind: string; amountCc: number; at: number }[]
+  serverTime?: number
+}
+// --- end Mayor's World Phase 6 types ---
+// --- end Mayor's World global network types ---
 // --- Contracts types (Req 2) ---
 export type ContractStatusView = "pending" | "completed" | "cancelled" | "declined" | "expired"
 export interface ContractSideView {
@@ -988,6 +1509,224 @@ export interface ApiClient {
   /** POST /api/store/land-expansion. */
   useLandExpansion(plotId: string, idempotencyKey?: string): Promise<StoreMutationResult>
   // --- end Mayor's Pass and Premium_Store ---
+  // --- Mayor's World global network ---
+  /** GET /api/global/cities: directory with search/filter/sort. */
+  getGlobalCities(query?: { search?: string; category?: string; status?: string; sort?: string; order?: string; limit?: number; offset?: number }): Promise<GlobalDirectoryResult | ApiFailure>
+  /** GET /api/global/cities/:cityId: public profile. */
+  getGlobalProfile(cityId: string): Promise<GlobalProfileResult | ApiFailure>
+  /** GET /api/global/cities/:cityId/snapshot: raw snapshot payload. */
+  getGlobalSnapshot(cityId: string): Promise<GlobalVisitResult | ApiFailure>
+  /** POST /api/global/cities/:cityId/visit: records the visit and returns the snapshot for read-only rendering. */
+  visitGlobalCity(cityId: string): Promise<GlobalVisitResult | ApiFailure>
+  /** POST /api/global/cities/:cityId/bookmark. */
+  setGlobalBookmark(cityId: string, save: boolean): Promise<({ ok: true; bookmarked: boolean } & { serverTime?: number }) | ApiFailure>
+  /** GET /api/global/me/bookmarks. */
+  getGlobalBookmarks(): Promise<GlobalBookmarksResult | ApiFailure>
+  /** POST /api/global/cities/:cityId/follow. */
+  setGlobalFollow(cityId: string, follow: boolean): Promise<({ ok: true; following: boolean } & { serverTime?: number }) | ApiFailure>
+  /** GET /api/global/me/following. */
+  getGlobalFollowing(): Promise<GlobalFollowingResult | ApiFailure>
+  /** POST /api/global/cities/:cityId/review (create/edit). */
+  upsertGlobalReview(cityId: string, review: { rating: number; title?: string; body?: string }): Promise<OkResponse | ApiFailure>
+  /** DELETE /api/global/cities/:cityId/review. */
+  deleteGlobalReview(cityId: string): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/cities/:cityId/reviews. */
+  getGlobalReviews(cityId: string, query?: { limit?: number; offset?: number }): Promise<GlobalReviewsResult | ApiFailure>
+  /** GET /api/global/compare?cities=. */
+  compareGlobalCities(cityIds: string[]): Promise<GlobalCompareResult | ApiFailure>
+  // --- Mayor's World Phase 2: CC economy ---
+  /** GET /api/global/economy/balance: CC balance + daily spend limits. */
+  getGlobalEconomyBalance(): Promise<GlobalEconomyBalance | ApiFailure>
+  /** GET /api/global/economy/treasury: global CC conservation summary. */
+  getGlobalTreasury(): Promise<GlobalTreasuryResult | ApiFailure>
+  /** POST /api/global/treasury/transfer: city-to-city CC transfer. */
+  transferGlobalCc(toCityId: string, amount: number, idempotencyKey?: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/market/orders: place a buy/sell order (member required). */
+  placeGlobalOrder(order: { side: "buy" | "sell"; itemId: string; quantity: number; unitPrice?: number; maxUnitPrice?: number; idempotencyKey?: string; expiresAt?: number }): Promise<GlobalOrderResult | ApiFailure>
+  /** POST /api/global/market/orders/:orderId/cancel. */
+  cancelGlobalOrder(orderId: string, idempotencyKey?: string): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/market/my-orders?status=. */
+  getGlobalMyOrders(status?: string): Promise<GlobalOrdersResult | ApiFailure>
+  /** GET /api/global/market/book?itemId=&side=. */
+  getGlobalOrderBook(itemId: string, side: "buy" | "sell"): Promise<GlobalBookResult | ApiFailure>
+  /** GET /api/global/market/stats?itemId=&days=. */
+  getGlobalMarketStats(itemId?: string, days?: number): Promise<GlobalMarketStatsResult | ApiFailure>
+  /** GET /api/global/deliveries?role=&state=. */
+  getGlobalDeliveries(role?: "buyer" | "seller", state?: string): Promise<GlobalDeliveriesResult | ApiFailure>
+  /** POST /api/global/deliveries/:deliveryId/ack. */
+  ackGlobalDelivery(deliveryId: string, outcome: "delivered" | "failed", idempotencyKey?: string): Promise<OkResponse | ApiFailure>
+  // --- Mayor's World Phase 3: global transport ---
+  /** GET /api/global/routes?status=&mode= or ?graph=1. */
+  getGlobalRoutes(query?: { status?: string; mode?: string; graph?: boolean }): Promise<GlobalRoutesResult | GlobalRouteGraphResult | ApiFailure>
+  /** GET /api/global/routes/:routeId. */
+  getGlobalRoute(routeId: string): Promise<({ ok: true; route: GlobalRouteView; activeShipments: number } & { serverTime?: number }) | ApiFailure>
+  /** GET /api/global/routes/proposals?status=. */
+  getGlobalProposals(status?: string): Promise<GlobalProposalsResult | ApiFailure>
+  /** GET /api/global/routes/proposals/:proposalId. */
+  getGlobalProposal(proposalId: string): Promise<GlobalProposalDetailResult | ApiFailure>
+  /** POST /api/global/routes/propose. */
+  proposeGlobalRoute(input: { toCityId: string; mode: string; capacity: number; durationMs: number; buildMs?: number; costCc: number; maintenanceFeeCc?: number; maintenanceIntervalMs?: number; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/routes/proposals/:proposalId/decide. */
+  decideGlobalProposal(proposalId: string, decision: "approve" | "reject", version: number): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/routes/proposals/:proposalId/contribute. */
+  contributeGlobalProposal(proposalId: string, amount: number, idempotencyKey?: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/routes/proposals/:proposalId/withdraw. */
+  withdrawGlobalProposal(proposalId: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/routes/proposals/:proposalId/revise. */
+  reviseGlobalProposal(proposalId: string, input: Record<string, unknown>, idempotencyKey?: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/routes/:routeId/status. */
+  setGlobalRouteStatus(routeId: string, action: "disrupt" | "restore" | "retire", reason?: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/routes/:routeId/maintain. */
+  payGlobalRouteMaintenance(routeId: string, amount: number, idempotencyKey?: string): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/shipments?role=&state=. */
+  getGlobalShipments(role?: "buyer" | "seller", state?: string): Promise<GlobalShipmentsResult | ApiFailure>
+  /** POST /api/global/shipments: route a pending delivery. */
+  proposeGlobalShipment(deliveryId: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/shipments/:shipmentId/cancel. */
+  cancelGlobalShipment(shipmentId: string): Promise<OkResponse | ApiFailure>
+  // --- end Mayor's World Phase 3 ---
+  // --- Mayor's World Phase 4: diplomacy ---
+  /** GET /api/global/diplomacy/relations. */
+  getGlobalRelations(): Promise<GlobalRelationsResult | ApiFailure>
+  /** GET /api/global/diplomacy/relations/:a/:b. */
+  getGlobalRelationPair(cityA: string, cityB: string): Promise<GlobalRelationPairResult | ApiFailure>
+  /** GET /api/global/diplomacy/treaties?cityId=&status=&kind=. */
+  getGlobalTreaties(query?: { cityId?: string; status?: string; kind?: string }): Promise<GlobalTreatiesResult | ApiFailure>
+  /** GET /api/global/diplomacy/treaties/:treatyId. */
+  getGlobalTreaty(treatyId: string): Promise<GlobalTreatyDetailResult | ApiFailure>
+  /** POST /api/global/diplomacy/treaties. */
+  proposeGlobalTreaty(input: { toCityId: string; kind: GlobalTreatyKind; terms?: Record<string, unknown>; benefits?: Record<string, number>; obligations?: Record<string, unknown>; durationMs?: number | null; renewal?: "none" | "auto"; noticeMs?: number; cancelPenaltyBps?: number; bondCc?: number; requiresCommunityVote?: boolean; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/diplomacy/treaties/:treatyId/decide. */
+  decideGlobalTreaty(treatyId: string, decision: "approve" | "reject", version: number): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/diplomacy/treaties/:treatyId/revise (counterproposal). */
+  reviseGlobalTreaty(treatyId: string, input: Record<string, unknown>): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/diplomacy/treaties/:treatyId/community-approve. */
+  communityApproveGlobalTreaty(treatyId: string, version: number): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/diplomacy/treaties/:treatyId/withdraw. */
+  withdrawGlobalTreaty(treatyId: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/diplomacy/treaties/:treatyId/cancel. */
+  cancelGlobalTreaty(treatyId: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/diplomacy/invitations. */
+  sendGlobalInvitation(input: { toCityId: string; kind?: "mission" | "treaty_interest"; message?: string; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/diplomacy/invitations?direction=&status=. */
+  getGlobalInvitations(query?: { direction?: "sent" | "received"; status?: string }): Promise<({ ok: true; invitations: GlobalInvitationView[] } & { serverTime?: number }) | ApiFailure>
+  /** POST /api/global/diplomacy/invitations/:id/respond. */
+  respondGlobalInvitation(invitationId: string, accept: boolean): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/diplomacy/invitations/:id/cancel. */
+  cancelGlobalInvitation(invitationId: string): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/diplomacy/missions?status=. */
+  getGlobalMissions(status?: string): Promise<({ ok: true; missions: { missionId: string; treatyId: string | null; fromCity: string; toCity: string; memberRef: string | null; purpose: string | null; status: string; createdAt: number; updatedAt: number; respondedAt: number | null }[] } & { serverTime?: number }) | ApiFailure>
+  /** POST /api/global/diplomacy/missions/:id/status. */
+  updateGlobalMission(missionId: string, action: "accept" | "complete" | "cancel"): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/diplomacy/violations. */
+  reportGlobalViolation(input: { reportedCityId: string; category: string; description: string; treatyId?: string; evidence?: { type: string; id: string }[]; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/diplomacy/violations?role=&status=. */
+  getGlobalViolations(query?: { role?: "reported" | "reported_by"; status?: string }): Promise<GlobalViolationsResult | ApiFailure>
+  /** POST /api/global/diplomacy/violations/:id/appeal. */
+  appealGlobalViolation(violationId: string): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/diplomacy/reputation/:cityId. */
+  getGlobalReputation(cityId: string): Promise<GlobalReputationResult | ApiFailure>
+  /** GET /api/global/diplomacy/reputation (board). */
+  getGlobalReputationBoard(limit?: number): Promise<GlobalReputationBoardResult | ApiFailure>
+  // --- end Mayor's World Phase 4 diplomacy ---
+  // --- Mayor's World Phase 4: international projects ---
+  /** GET /api/global/projects/templates. */
+  getGlobalProjectTemplates(): Promise<GlobalProjectTemplatesResult | ApiFailure>
+  /** GET /api/global/projects?status=&templateId=&cityId=. */
+  getGlobalProjects(query?: { status?: string; templateId?: string; cityId?: string }): Promise<GlobalProjectsResult | ApiFailure>
+  /** GET /api/global/projects/:projectId. */
+  getGlobalProject(projectId: string): Promise<GlobalProjectDetailResult | ApiFailure>
+  /** GET /api/global/projects/:projectId/contributors. */
+  getGlobalProjectContributors(projectId: string): Promise<GlobalProjectContributorsResult | ApiFailure>
+  /** GET /api/global/projects/contributors (board). */
+  getGlobalContributorBoard(limit?: number): Promise<GlobalContributorBoardResult | ApiFailure>
+  /** POST /api/global/projects. */
+  proposeGlobalProject(input: { templateId?: string; title: string; purpose?: string; targetCc?: number; rewardCc?: number; durationMs?: number; fundingWindowMs?: number; participants?: string[]; milestones?: { title: string; targetCc: number }[]; requiredMaterials?: { itemId: string; quantity: number }[]; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/projects/:projectId/respond. */
+  respondGlobalProject(projectId: string, response: "approve" | "decline"): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/projects/:projectId/contribute (kind cc|material). */
+  contributeGlobalProject(projectId: string, input: { kind?: "cc" | "material"; amount?: number; itemId?: string; quantity?: number; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/projects/:projectId/withdraw. */
+  withdrawGlobalContribution(projectId: string, contributionId: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/projects/:projectId/cancel. */
+  cancelGlobalProject(projectId: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/projects/:projectId/materials/:deliveryId/dispatch. */
+  dispatchGlobalMaterial(projectId: string, deliveryId: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/projects/:projectId/materials/:deliveryId/ack. */
+  ackGlobalMaterial(projectId: string, deliveryId: string, outcome: "delivered" | "failed"): Promise<OkResponse | ApiFailure>
+  // --- end Mayor's World Phase 4 projects ---
+  // --- end Mayor's World Phase 4 ---
+  // --- Mayor's World Phase 5: metrics, rankings, seasons, competitions ---
+  /** GET /api/global/metrics: documented metric definitions. */
+  getGlobalMetricDefs(): Promise<GlobalMetricDefsResult | ApiFailure>
+  /** GET /api/global/leaderboard?category=&limit=&offset= (live provisional). */
+  getGlobalLeaderboard(query?: { category?: string; limit?: number; offset?: number }): Promise<GlobalLeaderboardResult | ApiFailure>
+  /** GET /api/global/news?limit=. */
+  getGlobalNews(limit?: number): Promise<GlobalNewsResult | ApiFailure>
+  /** GET /api/global/awards?limit=. */
+  getGlobalAwardBoard(limit?: number): Promise<GlobalAwardBoardResult | ApiFailure>
+  /** GET /api/global/cities/:cityId/awards. */
+  getGlobalCityAwards(cityId: string): Promise<GlobalCityAwardsResult | ApiFailure>
+  /** GET /api/global/seasons?status=&kind=. */
+  getGlobalSeasons(query?: { status?: string; kind?: string }): Promise<GlobalSeasonsResult | ApiFailure>
+  /** GET /api/global/seasons/:seasonId. */
+  getGlobalSeason(seasonId: string): Promise<GlobalSeasonDetailResult | ApiFailure>
+  /** GET /api/global/seasons/:seasonId/submissions. */
+  getGlobalSubmissions(seasonId: string): Promise<GlobalSubmissionsResult | ApiFailure>
+  /** POST /api/global/seasons/:seasonId/submissions (design entry). */
+  submitGlobalDesign(seasonId: string, input: { title: string; caption?: string; snapshotVersion?: number; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/seasons/:seasonId/vote. */
+  voteGlobalDesign(seasonId: string, submissionId: string): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/seasons/:seasonId/challenge. */
+  getGlobalChallengeProgress(seasonId: string): Promise<GlobalChallengeProgressResult | ApiFailure>
+  // --- end Mayor's World Phase 5 ---
+  // --- Mayor's World Phase 6 ---
+  /** GET /api/global/governance/constitution. */
+  getGlobalConstitution(): Promise<GlobalConstitutionResult | ApiFailure>
+  /** GET /api/global/governance/council. */
+  getGlobalCouncil(): Promise<GlobalCouncilResult | ApiFailure>
+  /** GET /api/global/governance/proposals?status=. */
+  getGlobalGovProposals(query?: { status?: string }): Promise<GlobalGovProposalsResult | ApiFailure>
+  /** GET /api/global/governance/proposals/:proposalId. */
+  getGlobalGovProposal(proposalId: string): Promise<GlobalGovProposalDetailResult | ApiFailure>
+  /** GET /api/global/governance/rules?domain=&status=. */
+  getGlobalGovRules(query?: { domain?: string; status?: string }): Promise<GlobalGovRulesResult | ApiFailure>
+  /** GET /api/global/governance/treasury-ops. */
+  getGlobalTreasuryOps(): Promise<GlobalTreasuryOpsResult | ApiFailure>
+  /** GET /api/global/governance/audit/:kind?since=&until=. */
+  getGlobalAuditReport(kind: string, query?: { since?: string; until?: string }): Promise<GlobalAuditReportResult | ApiFailure>
+  /** GET /api/global/governance/audit. */
+  getGlobalAuditHistory(): Promise<GlobalAuditHistoryResult | ApiFailure>
+  /** POST /api/global/governance/proposals. */
+  proposeGlobalGov(input: { kind: GlobalProposalKind; title: string; doc?: Record<string, unknown>; opensAt?: number; closesAt?: number; quorum?: number; thresholdBps?: number; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/governance/proposals/:proposalId/vote. */
+  voteGlobalGov(proposalId: string, vote: "yes" | "no" | "abstain"): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/governance/treasury-ops. */
+  proposeGlobalTreasuryOp(input: { action: "issue" | "allocate" | "burn" | "reserve_move"; amountCc: number; params?: Record<string, unknown>; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/governance/treasury-ops/:opId/decide. */
+  decideGlobalTreasuryOp(opId: string, approve: boolean): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/disputes?status=. */
+  getGlobalMyDisputes(query?: { status?: string }): Promise<GlobalDisputesResult | ApiFailure>
+  /** GET /api/global/disputes/:disputeId (party-scoped, incl. evidence). */
+  getGlobalDispute(disputeId: string): Promise<GlobalDisputeDetailResult | ApiFailure>
+  /** GET /api/global/disputes/:disputeId/public (privacy-safe). */
+  getGlobalPublicDispute(disputeId: string): Promise<GlobalPublicDisputeResult | ApiFailure>
+  /** POST /api/global/disputes. */
+  openGlobalDispute(input: { kind: GlobalDisputeKind; summary: string; publicSummary?: string; againstCityId?: string; refType?: string; refId?: string; evidence?: Record<string, unknown>; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/disputes/:disputeId/respond. */
+  respondGlobalDispute(disputeId: string, input: { body?: string; evidence?: Record<string, unknown> }): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/disputes/:disputeId/appeal. */
+  appealGlobalDispute(disputeId: string, input: { body?: string }): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/sanctions?cityId=&status=. */
+  getGlobalSanctions(query?: { cityId?: string; status?: string }): Promise<GlobalSanctionsResult | ApiFailure>
+  /** GET /api/global/events?status=&template=. */
+  getGlobalEvents(query?: { status?: string; template?: string }): Promise<GlobalEventsResult | ApiFailure>
+  /** GET /api/global/events/:eventId. */
+  getGlobalEvent(eventId: string): Promise<GlobalEventDetailResult | ApiFailure>
+  /** POST /api/global/events/:eventId/participate. */
+  participateGlobalEvent(eventId: string, input?: { amountCc?: number }): Promise<OkResponse | ApiFailure>
+  // --- end Mayor's World Phase 6 ---
+  // --- end Mayor's World global network ---
   getCity(): CityState | null
   getCityVersion(): number | null
   /** Sets the held City (for example after a restore handler loads it). */
@@ -1073,6 +1812,13 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     const r = await simple(method, url, body)
     if (isFailure(r)) return r
     if (r.json?.ok === true) return r.json as OkResponse
+    return failure(r)
+  }
+
+  async function globalGet<T extends { ok: true }>(url: string): Promise<T | ApiFailure> {
+    const r = await simple("GET", url)
+    if (isFailure(r)) return r
+    if (r.json?.ok === true) return r.json as unknown as T
     return failure(r)
   }
 
@@ -1950,6 +2696,443 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     useStorageExpansion: (idempotencyKey) => storeMutation("/api/store/storage-expansion", {}, idempotencyKey),
     useLandExpansion: (plotId, idempotencyKey) => storeMutation("/api/store/land-expansion", { plotId }, idempotencyKey),
     // --- end Mayor's Pass and Premium_Store ---
+    // --- Mayor's World global network ---
+    async getGlobalCities(query = {}) {
+      const params = new URLSearchParams()
+      for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== "") params.set(k, String(v))
+      const r = await simple("GET", `/api/global/cities?${params}`)
+      if (isFailure(r)) return r
+      const j = r.json
+      if (j?.ok === true && Array.isArray(j.cities)) {
+        return { ok: true, cities: j.cities as GlobalCityView[], total: Number(j.total ?? 0), limit: Number(j.limit ?? 50), offset: Number(j.offset ?? 0), serverTime: Number(j.serverTime ?? 0) }
+      }
+      return failure(r)
+    },
+    async getGlobalProfile(cityId) {
+      const r = await simple("GET", `/api/global/cities/${encodeURIComponent(cityId)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.city && typeof r.json.city === "object") {
+        return r.json as unknown as GlobalProfileResult
+      }
+      return failure(r)
+    },
+    async getGlobalSnapshot(cityId) {
+      const r = await simple("GET", `/api/global/cities/${encodeURIComponent(cityId)}/snapshot`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.snapshot && typeof r.json.snapshot === "object") {
+        return r.json as unknown as GlobalVisitResult
+      }
+      return failure(r)
+    },
+    async visitGlobalCity(cityId) {
+      const r = await simple("POST", `/api/global/cities/${encodeURIComponent(cityId)}/visit`, {})
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.snapshot && typeof r.json.snapshot === "object") {
+        return r.json as unknown as GlobalVisitResult
+      }
+      return failure(r)
+    },
+    async setGlobalBookmark(cityId, save) {
+      const r = await simple("POST", `/api/global/cities/${encodeURIComponent(cityId)}/bookmark`, { save })
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && typeof r.json.bookmarked === "boolean") {
+        return { ok: true, bookmarked: r.json.bookmarked, serverTime: typeof r.json.serverTime === "number" ? r.json.serverTime : undefined }
+      }
+      return failure(r)
+    },
+    async getGlobalBookmarks() {
+      const r = await simple("GET", "/api/global/me/bookmarks")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.bookmarks)) {
+        return { ok: true, bookmarks: r.json.bookmarks as GlobalBookmarkView[], serverTime: Number(r.json.serverTime ?? 0) }
+      }
+      return failure(r)
+    },
+    async setGlobalFollow(cityId, follow) {
+      const r = await simple("POST", `/api/global/cities/${encodeURIComponent(cityId)}/follow`, { follow })
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && typeof r.json.following === "boolean") {
+        return { ok: true, following: r.json.following, serverTime: typeof r.json.serverTime === "number" ? r.json.serverTime : undefined }
+      }
+      return failure(r)
+    },
+    async getGlobalFollowing() {
+      const r = await simple("GET", "/api/global/me/following")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.following)) {
+        return { ok: true, following: r.json.following as GlobalFollowingView[], serverTime: Number(r.json.serverTime ?? 0) }
+      }
+      return failure(r)
+    },
+    async upsertGlobalReview(cityId, review) {
+      const r = await simple("POST", `/api/global/cities/${encodeURIComponent(cityId)}/review`, review)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true) return { ok: true, ...r.json }
+      return failure(r)
+    },
+    async deleteGlobalReview(cityId) {
+      return generic("DELETE", `/api/global/cities/${encodeURIComponent(cityId)}/review`)
+    },
+    async getGlobalReviews(cityId, query = {}) {
+      const params = new URLSearchParams()
+      for (const [k, v] of Object.entries(query)) if (v !== undefined) params.set(k, String(v))
+      const r = await simple("GET", `/api/global/cities/${encodeURIComponent(cityId)}/reviews?${params}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.reviews)) {
+        return r.json as unknown as GlobalReviewsResult
+      }
+      return failure(r)
+    },
+    async compareGlobalCities(cityIds) {
+      const r = await simple("GET", `/api/global/compare?cities=${encodeURIComponent(cityIds.join(","))}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.cities)) {
+        return r.json as unknown as GlobalCompareResult
+      }
+      return failure(r)
+    },
+    // --- Mayor's World Phase 2: CC economy ---
+    async getGlobalEconomyBalance() {
+      const r = await simple("GET", "/api/global/economy/balance")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && typeof r.json.balanceCc === "number") return r.json as unknown as GlobalEconomyBalance
+      return failure(r)
+    },
+    async getGlobalTreasury() {
+      const r = await simple("GET", "/api/global/economy/treasury")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && typeof r.json.issuedCc === "number") return r.json as unknown as GlobalTreasuryResult
+      return failure(r)
+    },
+    transferGlobalCc: (toCityId, amount, idempotencyKey) =>
+      generic("POST", "/api/global/treasury/transfer", { toCityId, amount, ...(idempotencyKey ? { idempotencyKey } : {}) }),
+    async placeGlobalOrder(order) {
+      const r = await simple("POST", "/api/global/market/orders", order)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.order && typeof r.json.order === "object") return r.json as unknown as GlobalOrderResult
+      return failure(r)
+    },
+    cancelGlobalOrder: (orderId, idempotencyKey) =>
+      generic("POST", `/api/global/market/orders/${encodeURIComponent(orderId)}/cancel`, idempotencyKey ? { idempotencyKey } : {}),
+    async getGlobalMyOrders(status) {
+      const params = status ? `?status=${encodeURIComponent(status)}` : ""
+      const r = await simple("GET", `/api/global/market/my-orders${params}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.orders)) return r.json as unknown as GlobalOrdersResult
+      return failure(r)
+    },
+    async getGlobalOrderBook(itemId, side) {
+      const r = await simple("GET", `/api/global/market/book?itemId=${encodeURIComponent(itemId)}&side=${side}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.levels)) return r.json as unknown as GlobalBookResult
+      return failure(r)
+    },
+    async getGlobalMarketStats(itemId, days) {
+      const params = new URLSearchParams()
+      if (itemId) params.set("itemId", itemId)
+      if (days) params.set("days", String(days))
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/market/stats${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.points)) return r.json as unknown as GlobalMarketStatsResult
+      return failure(r)
+    },
+    async getGlobalDeliveries(role = "buyer", state) {
+      const params = new URLSearchParams({ role })
+      if (state) params.set("state", state)
+      const r = await simple("GET", `/api/global/deliveries?${params}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.deliveries)) return r.json as unknown as GlobalDeliveriesResult
+      return failure(r)
+    },
+    ackGlobalDelivery: (deliveryId, outcome, idempotencyKey) =>
+      generic("POST", `/api/global/deliveries/${encodeURIComponent(deliveryId)}/ack`, { outcome, ...(idempotencyKey ? { idempotencyKey } : {}) }),
+    // --- end Mayor's World Phase 2 ---
+    // --- Mayor's World Phase 3: global transport ---
+    async getGlobalRoutes(query = {}) {
+      const params = new URLSearchParams()
+      if (query.status) params.set("status", query.status)
+      if (query.mode) params.set("mode", query.mode)
+      if (query.graph) params.set("graph", "1")
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/routes${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && (Array.isArray(r.json.routes) || Array.isArray(r.json.edges))) return r.json as unknown as GlobalRoutesResult | GlobalRouteGraphResult
+      return failure(r)
+    },
+    async getGlobalRoute(routeId) {
+      const r = await simple("GET", `/api/global/routes/${encodeURIComponent(routeId)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.route && typeof r.json.route === "object") return r.json as { ok: true; route: GlobalRouteView; activeShipments: number; serverTime?: number }
+      return failure(r)
+    },
+    async getGlobalProposals(status) {
+      const q = status ? `?status=${encodeURIComponent(status)}` : ""
+      const r = await simple("GET", `/api/global/routes/proposals${q}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.proposals)) return r.json as unknown as GlobalProposalsResult
+      return failure(r)
+    },
+    async getGlobalProposal(proposalId) {
+      const r = await simple("GET", `/api/global/routes/proposals/${encodeURIComponent(proposalId)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.proposal && typeof r.json.proposal === "object") return r.json as unknown as GlobalProposalDetailResult
+      return failure(r)
+    },
+    proposeGlobalRoute: (input) => generic("POST", "/api/global/routes/propose", { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    decideGlobalProposal: (proposalId, decision, version) =>
+      generic("POST", `/api/global/routes/proposals/${encodeURIComponent(proposalId)}/decide`, { decision, version }),
+    contributeGlobalProposal: (proposalId, amount, idempotencyKey) =>
+      generic("POST", `/api/global/routes/proposals/${encodeURIComponent(proposalId)}/contribute`, { amount, idempotencyKey: idempotencyKey ?? newKey() }),
+    withdrawGlobalProposal: (proposalId) =>
+      generic("POST", `/api/global/routes/proposals/${encodeURIComponent(proposalId)}/withdraw`, {}),
+    reviseGlobalProposal: (proposalId, input, idempotencyKey) =>
+      generic("POST", `/api/global/routes/proposals/${encodeURIComponent(proposalId)}/revise`, { ...input, ...(idempotencyKey ? { idempotencyKey } : {}) }),
+    setGlobalRouteStatus: (routeId, action, reason) =>
+      generic("POST", `/api/global/routes/${encodeURIComponent(routeId)}/status`, { action, ...(reason ? { reason } : {}) }),
+    payGlobalRouteMaintenance: (routeId, amount, idempotencyKey) =>
+      generic("POST", `/api/global/routes/${encodeURIComponent(routeId)}/maintain`, { amount, idempotencyKey: idempotencyKey ?? newKey() }),
+    async getGlobalShipments(role, state) {
+      const params = new URLSearchParams()
+      if (role) params.set("role", role)
+      if (state) params.set("state", state)
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/shipments${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.shipments)) return r.json as unknown as GlobalShipmentsResult
+      return failure(r)
+    },
+    proposeGlobalShipment: (deliveryId) => generic("POST", "/api/global/shipments", { deliveryId }),
+    cancelGlobalShipment: (shipmentId) => generic("POST", `/api/global/shipments/${encodeURIComponent(shipmentId)}/cancel`, {}),
+    // --- end Mayor's World Phase 3 ---
+    // --- Mayor's World Phase 4: diplomacy ---
+    async getGlobalRelations() {
+      const r = await simple("GET", "/api/global/diplomacy/relations")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.relationships)) return r.json as unknown as GlobalRelationsResult
+      return failure(r)
+    },
+    async getGlobalRelationPair(cityA, cityB) {
+      const r = await simple("GET", `/api/global/diplomacy/relations/${encodeURIComponent(cityA)}/${encodeURIComponent(cityB)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && typeof r.json.level === "string") return r.json as unknown as GlobalRelationPairResult
+      return failure(r)
+    },
+    async getGlobalTreaties(query = {}) {
+      const params = new URLSearchParams()
+      if (query.cityId) params.set("cityId", query.cityId)
+      if (query.status) params.set("status", query.status)
+      if (query.kind) params.set("kind", query.kind)
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/diplomacy/treaties${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.treaties)) return r.json as unknown as GlobalTreatiesResult
+      return failure(r)
+    },
+    async getGlobalTreaty(treatyId) {
+      const r = await simple("GET", `/api/global/diplomacy/treaties/${encodeURIComponent(treatyId)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.treaty && typeof r.json.treaty === "object") return r.json as unknown as GlobalTreatyDetailResult
+      return failure(r)
+    },
+    proposeGlobalTreaty: (input) => generic("POST", "/api/global/diplomacy/treaties", { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    decideGlobalTreaty: (treatyId, decision, version) =>
+      generic("POST", `/api/global/diplomacy/treaties/${encodeURIComponent(treatyId)}/decide`, { decision, version }),
+    reviseGlobalTreaty: (treatyId, input) =>
+      generic("POST", `/api/global/diplomacy/treaties/${encodeURIComponent(treatyId)}/revise`, input),
+    communityApproveGlobalTreaty: (treatyId, version) =>
+      generic("POST", `/api/global/diplomacy/treaties/${encodeURIComponent(treatyId)}/community-approve`, { version }),
+    withdrawGlobalTreaty: (treatyId) => generic("POST", `/api/global/diplomacy/treaties/${encodeURIComponent(treatyId)}/withdraw`, {}),
+    cancelGlobalTreaty: (treatyId) => generic("POST", `/api/global/diplomacy/treaties/${encodeURIComponent(treatyId)}/cancel`, {}),
+    sendGlobalInvitation: (input) => generic("POST", "/api/global/diplomacy/invitations", { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    async getGlobalInvitations(query = {}) {
+      const params = new URLSearchParams()
+      if (query.direction) params.set("direction", query.direction)
+      if (query.status) params.set("status", query.status)
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/diplomacy/invitations${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.invitations)) return r.json as { ok: true; invitations: GlobalInvitationView[]; serverTime?: number }
+      return failure(r)
+    },
+    respondGlobalInvitation: (invitationId, accept) =>
+      generic("POST", `/api/global/diplomacy/invitations/${encodeURIComponent(invitationId)}/respond`, { accept }),
+    cancelGlobalInvitation: (invitationId) =>
+      generic("POST", `/api/global/diplomacy/invitations/${encodeURIComponent(invitationId)}/cancel`, {}),
+    async getGlobalMissions(status) {
+      const q = status ? `?status=${encodeURIComponent(status)}` : ""
+      const r = await simple("GET", `/api/global/diplomacy/missions${q}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.missions)) return r.json as { ok: true; missions: { missionId: string; treatyId: string | null; fromCity: string; toCity: string; memberRef: string | null; purpose: string | null; status: string; createdAt: number; updatedAt: number; respondedAt: number | null }[]; serverTime?: number }
+      return failure(r)
+    },
+    updateGlobalMission: (missionId, action) =>
+      generic("POST", `/api/global/diplomacy/missions/${encodeURIComponent(missionId)}/status`, { action }),
+    reportGlobalViolation: (input) => generic("POST", "/api/global/diplomacy/violations", { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    async getGlobalViolations(query = {}) {
+      const params = new URLSearchParams()
+      if (query.role) params.set("role", query.role)
+      if (query.status) params.set("status", query.status)
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/diplomacy/violations${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.violations)) return r.json as unknown as GlobalViolationsResult
+      return failure(r)
+    },
+    appealGlobalViolation: (violationId) =>
+      generic("POST", `/api/global/diplomacy/violations/${encodeURIComponent(violationId)}/appeal`, {}),
+    async getGlobalReputation(cityId) {
+      const r = await simple("GET", `/api/global/diplomacy/reputation/${encodeURIComponent(cityId)}`)
+      if (isFailure(r)) return r
+      if (r.json && typeof r.json.score === "number" && Array.isArray(r.json.events)) return r.json as unknown as GlobalReputationResult
+      return failure(r)
+    },
+    async getGlobalReputationBoard(limit) {
+      const q = limit ? `?limit=${limit}` : ""
+      const r = await simple("GET", `/api/global/diplomacy/reputation${q}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.board)) return r.json as unknown as GlobalReputationBoardResult
+      return failure(r)
+    },
+    // --- end Mayor's World Phase 4 diplomacy ---
+    // --- Mayor's World Phase 4: international projects ---
+    async getGlobalProjectTemplates() {
+      const r = await simple("GET", "/api/global/projects/templates")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.templates)) return r.json as unknown as GlobalProjectTemplatesResult
+      return failure(r)
+    },
+    async getGlobalProjects(query = {}) {
+      const params = new URLSearchParams()
+      if (query.status) params.set("status", query.status)
+      if (query.templateId) params.set("templateId", query.templateId)
+      if (query.cityId) params.set("cityId", query.cityId)
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/projects${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.projects)) return r.json as unknown as GlobalProjectsResult
+      return failure(r)
+    },
+    async getGlobalProject(projectId) {
+      const r = await simple("GET", `/api/global/projects/${encodeURIComponent(projectId)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.project && typeof r.json.project === "object") return r.json as unknown as GlobalProjectDetailResult
+      return failure(r)
+    },
+    async getGlobalProjectContributors(projectId) {
+      const r = await simple("GET", `/api/global/projects/${encodeURIComponent(projectId)}/contributors`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.contributors)) return r.json as unknown as GlobalProjectContributorsResult
+      return failure(r)
+    },
+    async getGlobalContributorBoard(limit) {
+      const q = limit ? `?limit=${limit}` : ""
+      const r = await simple("GET", `/api/global/projects/contributors${q}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.board)) return r.json as unknown as GlobalContributorBoardResult
+      return failure(r)
+    },
+    proposeGlobalProject: (input) => generic("POST", "/api/global/projects", { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    respondGlobalProject: (projectId, response) =>
+      generic("POST", `/api/global/projects/${encodeURIComponent(projectId)}/respond`, { response }),
+    contributeGlobalProject: (projectId, input) =>
+      generic("POST", `/api/global/projects/${encodeURIComponent(projectId)}/contribute`, { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    withdrawGlobalContribution: (projectId, contributionId) =>
+      generic("POST", `/api/global/projects/${encodeURIComponent(projectId)}/withdraw`, { contributionId }),
+    cancelGlobalProject: (projectId) => generic("POST", `/api/global/projects/${encodeURIComponent(projectId)}/cancel`, {}),
+    dispatchGlobalMaterial: (projectId, deliveryId) =>
+      generic("POST", `/api/global/projects/${encodeURIComponent(projectId)}/materials/${encodeURIComponent(deliveryId)}/dispatch`, {}),
+    ackGlobalMaterial: (projectId, deliveryId, outcome) =>
+      generic("POST", `/api/global/projects/${encodeURIComponent(projectId)}/materials/${encodeURIComponent(deliveryId)}/ack`, { outcome }),
+    // --- end Mayor's World Phase 4 projects ---
+    // --- end Mayor's World Phase 4 ---
+    // --- Mayor's World Phase 5 ---
+    getGlobalMetricDefs: () => globalGet<GlobalMetricDefsResult>("/api/global/metrics"),
+    getGlobalLeaderboard: (query = {}) => {
+      const params = new URLSearchParams()
+      if (query.category) params.set("category", query.category)
+      if (query.limit != null) params.set("limit", String(query.limit))
+      if (query.offset != null) params.set("offset", String(query.offset))
+      const qs = params.toString()
+      return globalGet<GlobalLeaderboardResult>(`/api/global/leaderboard${qs ? `?${qs}` : ""}`)
+    },
+    getGlobalNews: (limit) => globalGet<GlobalNewsResult>(`/api/global/news${limit ? `?limit=${limit}` : ""}`),
+    getGlobalAwardBoard: (limit) => globalGet<GlobalAwardBoardResult>(`/api/global/awards${limit ? `?limit=${limit}` : ""}`),
+    getGlobalCityAwards: (cityId) => globalGet<GlobalCityAwardsResult>(`/api/global/cities/${encodeURIComponent(cityId)}/awards`),
+    getGlobalSeasons: (query = {}) => {
+      const params = new URLSearchParams()
+      if (query.status) params.set("status", query.status)
+      if (query.kind) params.set("kind", query.kind)
+      const qs = params.toString()
+      return globalGet<GlobalSeasonsResult>(`/api/global/seasons${qs ? `?${qs}` : ""}`)
+    },
+    getGlobalSeason: (seasonId) => globalGet<GlobalSeasonDetailResult>(`/api/global/seasons/${encodeURIComponent(seasonId)}`),
+    getGlobalSubmissions: (seasonId) => globalGet<GlobalSubmissionsResult>(`/api/global/seasons/${encodeURIComponent(seasonId)}/submissions`),
+    submitGlobalDesign: (seasonId, input) =>
+      generic("POST", `/api/global/seasons/${encodeURIComponent(seasonId)}/submissions`, { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    voteGlobalDesign: (seasonId, submissionId) =>
+      generic("POST", `/api/global/seasons/${encodeURIComponent(seasonId)}/vote`, { submissionId }),
+    getGlobalChallengeProgress: (seasonId) => globalGet<GlobalChallengeProgressResult>(`/api/global/seasons/${encodeURIComponent(seasonId)}/challenge`),
+    // --- end Mayor's World Phase 5 ---
+    // --- Mayor's World Phase 6 ---
+    getGlobalConstitution: () => globalGet<GlobalConstitutionResult>("/api/global/governance/constitution"),
+    getGlobalCouncil: () => globalGet<GlobalCouncilResult>("/api/global/governance/council"),
+    getGlobalGovProposals: (query = {}) => {
+      const params = new URLSearchParams()
+      if (query.status) params.set("status", query.status)
+      const qs = params.toString()
+      return globalGet<GlobalGovProposalsResult>(`/api/global/governance/proposals${qs ? `?${qs}` : ""}`)
+    },
+    getGlobalGovProposal: (proposalId) => globalGet<GlobalGovProposalDetailResult>(`/api/global/governance/proposals/${encodeURIComponent(proposalId)}`),
+    getGlobalGovRules: (query = {}) => {
+      const params = new URLSearchParams()
+      if (query.domain) params.set("domain", query.domain)
+      if (query.status) params.set("status", query.status)
+      const qs = params.toString()
+      return globalGet<GlobalGovRulesResult>(`/api/global/governance/rules${qs ? `?${qs}` : ""}`)
+    },
+    getGlobalTreasuryOps: () => globalGet<GlobalTreasuryOpsResult>("/api/global/governance/treasury-ops"),
+    getGlobalAuditReport: (kind, query = {}) => {
+      const params = new URLSearchParams()
+      if (query.since) params.set("since", query.since)
+      if (query.until) params.set("until", query.until)
+      const qs = params.toString()
+      return globalGet<GlobalAuditReportResult>(`/api/global/governance/audit/${encodeURIComponent(kind)}${qs ? `?${qs}` : ""}`)
+    },
+    getGlobalAuditHistory: () => globalGet<GlobalAuditHistoryResult>("/api/global/governance/audit"),
+    proposeGlobalGov: (input) => generic("POST", "/api/global/governance/proposals", { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    voteGlobalGov: (proposalId, vote) => generic("POST", `/api/global/governance/proposals/${encodeURIComponent(proposalId)}/vote`, { vote }),
+    proposeGlobalTreasuryOp: (input) => generic("POST", "/api/global/governance/treasury-ops", { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    decideGlobalTreasuryOp: (opId, approve) => generic("POST", `/api/global/governance/treasury-ops/${encodeURIComponent(opId)}/decide`, { approve }),
+    getGlobalMyDisputes: (query = {}) => {
+      const params = new URLSearchParams()
+      if (query.status) params.set("status", query.status)
+      const qs = params.toString()
+      return globalGet<GlobalDisputesResult>(`/api/global/disputes${qs ? `?${qs}` : ""}`)
+    },
+    getGlobalDispute: (disputeId) => globalGet<GlobalDisputeDetailResult>(`/api/global/disputes/${encodeURIComponent(disputeId)}`),
+    getGlobalPublicDispute: (disputeId) => globalGet<GlobalPublicDisputeResult>(`/api/global/disputes/${encodeURIComponent(disputeId)}/public`),
+    openGlobalDispute: (input) => generic("POST", "/api/global/disputes", { ...input, idempotencyKey: input.idempotencyKey ?? newKey() }),
+    respondGlobalDispute: (disputeId, input) => generic("POST", `/api/global/disputes/${encodeURIComponent(disputeId)}/respond`, input),
+    appealGlobalDispute: (disputeId, input) => generic("POST", `/api/global/disputes/${encodeURIComponent(disputeId)}/appeal`, input),
+    getGlobalSanctions: (query = {}) => {
+      const params = new URLSearchParams()
+      if (query.cityId) params.set("cityId", query.cityId)
+      if (query.status) params.set("status", query.status)
+      const qs = params.toString()
+      return globalGet<GlobalSanctionsResult>(`/api/global/sanctions${qs ? `?${qs}` : ""}`)
+    },
+    getGlobalEvents: (query = {}) => {
+      const params = new URLSearchParams()
+      if (query.status) params.set("status", query.status)
+      if (query.template) params.set("template", query.template)
+      const qs = params.toString()
+      return globalGet<GlobalEventsResult>(`/api/global/events${qs ? `?${qs}` : ""}`)
+    },
+    getGlobalEvent: (eventId) => globalGet<GlobalEventDetailResult>(`/api/global/events/${encodeURIComponent(eventId)}`),
+    participateGlobalEvent: (eventId, input = {}) => generic("POST", `/api/global/events/${encodeURIComponent(eventId)}/participate`, input),
+    // --- end Mayor's World Phase 6 ---
+    // --- end Mayor's World global network ---
     getCity: () => city,
     getCityVersion: () => cityVersion,
     setCity(c, v) {

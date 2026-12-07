@@ -313,6 +313,7 @@
     "lib/game/vu.test.ts",
     "lib/server/__tests__/accounts.test.ts",
     "lib/server/__tests__/community.test.ts",
+    "lib/server/__tests__/globalSnapshot.test.ts",
     "lib/server/__tests__/reputation.test.ts",
     "lib/server/__tests__/treasury.test.ts",
     "lib/shared/__tests__/treasury.test.ts",
@@ -344,7 +345,7 @@
     "tests/buildit-parity/parity/transportation.parity.test.ts",
     "tests/buildit-parity/parity/utilities.parity.test.ts"
   ],
-  "total": 343,
-  "pureCount": 343,
+  "total": 344,
+  "pureCount": 344,
   "dbCount": 0
 }

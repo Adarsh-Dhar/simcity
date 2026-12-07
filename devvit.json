@@ -42,6 +42,10 @@
       "reputation-hourly": {
         "cron": "0 * * * *",
         "endpoint": "/internal/scheduler/reputation"
+      },
+      "global-heartbeat-hourly": {
+        "cron": "15 * * * *",
+        "endpoint": "/internal/global/heartbeat"
       }
     }
   },

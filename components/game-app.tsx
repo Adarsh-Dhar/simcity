@@ -93,6 +93,7 @@ import ArchitectShopPanel from "./architect-shop-panel"
 import MeteorologyPanel from "./meteorology-panel"
 import VipClubPanel from "./vip-club-panel"
 import PremiumStorePanel from "./premium-store-panel"
+import WorldPanel from "./world-panel"
 import { grantedDesignBuildings } from "./ui-logic"
 import { api, type ActionKind, type ActionPayload } from "@/lib/client/api"
 import { serverClock } from "@/lib/client/clock"
@@ -230,7 +231,7 @@ const NET_ICON: Record<NetKind, string> = {
   control: "🛰",
 }
 
-type ScreenId = "overview" | "city" | "community" | "build" | "production" | "region" | "rankings" | "showcase" | "economy" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "profile"
+type ScreenId = "overview" | "city" | "community" | "build" | "production" | "region" | "rankings" | "showcase" | "economy" | "shipments" | "port" | "rail" | "trainShop" | "deliveries" | "omega" | "neomall" | "neobank" | "skybridge" | "disasters" | "vu" | "meteorology" | "satellite" | "airport" | "epic" | "manor" | "contests" | "pass" | "store" | "world" | "profile"
 
 const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "overview", label: "Overview", icon: Gauge },
@@ -258,6 +259,7 @@ const SCREENS: { id: ScreenId; label: string; icon: typeof Gauge }[] = [
   { id: "contests", label: "Contests", icon: Trophy },
   { id: "pass", label: "Mayor's Pass", icon: Trophy },
   { id: "store", label: "Store", icon: Gem },
+  { id: "world", label: "World", icon: Globe },
   { id: "profile", label: "Profile", icon: User },
 ]
 
@@ -265,7 +267,7 @@ const PRIMARY_SCREENS: ScreenId[] = ["overview", "city", "build", "production", 
 const SCREEN_GROUPS: { label: string; ids: ScreenId[] }[] = [
   { label: "Your city", ids: ["region", "economy", "epic", "manor", "profile"] },
   { label: "Trade & transport", ids: ["shipments", "port", "rail", "trainShop", "deliveries", "airport"] },
-  { label: "Explore", ids: ["rankings", "showcase", "contests", "pass", "store"] },
+  { label: "Explore", ids: ["rankings", "showcase", "world", "contests", "pass", "store"] },
   { label: "Special features", ids: ["omega", "disasters", "vu", "meteorology", "satellite"] },
 ]
 
@@ -1135,7 +1137,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             </button>
           </div>
         )}
-        {visit && <VisitBanner snapshot={visit.snapshot} onReturn={leaveVisit} onGift={() => void giftVisited()} />}
+        {visit && <VisitBanner snapshot={visit.snapshot} onReturn={leaveVisit} onGift={visit.snapshot.ownerId.startsWith("global:") ? undefined : () => void giftVisited()} />}
         <div className={`mn-map is-3d${compact && !cityFullscreen && !mapTouchEnabled && !placing && !moving && !demolishing && !upgradingRoad ? " allows-page-scroll" : ""}`}>
           <CityScene3D
             buildings={visitScene ?? city.buildings}
@@ -1741,6 +1743,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     rankings: () => <RankingsPanel />,
     community: () => <CommunityPanel />,
     showcase: () => <ShowcasePanel onVisit={enterVisit} />,
+    world: () => <WorldPanel onVisit={enterVisit} />,
     economy: () => <EconomyPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} />,
     // Phase E panels
     shipments: () => <ShipmentsPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} now={now} />,

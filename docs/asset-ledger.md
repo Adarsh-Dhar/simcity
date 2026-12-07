@@ -975,3 +975,7 @@ Every non-test file under `components/`.
 | `components/visual-effects.tsx` | Adarsh Ayushman Dhar |
 | `components/vu-tower-panel.tsx` | Adarsh Ayushman Dhar |
 | `components/water-models.tsx` | Adarsh Ayushman Dhar |
+| `components/world-competitions.tsx` | Adarsh Ayushman Dhar |
+| `components/world-diplomacy.tsx` | Adarsh Ayushman Dhar |
+| `components/world-governance.tsx` | Adarsh Ayushman Dhar |
+| `components/world-panel.tsx` | Adarsh Ayushman Dhar |
