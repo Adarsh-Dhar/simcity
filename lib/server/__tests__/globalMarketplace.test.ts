@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { createMemoryRedis } from "../memoryRedis"
-import { docGet, setRedisClient } from "../db"
+import { docGet, docSet, setRedisClient } from "../db"
 import { COMMUNITY_CITY_ID } from "../../shared/community"
 import type { CityState } from "../../game/types"
+import type { CommunityRank } from "../../shared/reputation"
 
 /**
  * Global material marketplace (Devvit side): verifies the local warehouse
@@ -29,8 +30,14 @@ vi.mock("@devvit/web/server", () => ({
   },
 }))
 
+vi.mock("../reputation", async (importOriginal) => {
+  const mod = await importOriginal<typeof import("../reputation")>()
+  return { ...mod, getRank: vi.fn(mod.getRank) }
+})
+
 import { commitCity, loadCity } from "../cities"
 import { ensureCommunityCity, setModeratorChecker } from "../community"
+import { emptyRep, getRank } from "../reputation"
 import {
   globalMarketplaceCreateListing,
   globalMarketplaceCancelListing,
@@ -38,6 +45,10 @@ import {
 } from "../globalMarketplace"
 
 const ACTOR = { accountId: "t2_mod", username: "ModUser" }
+
+async function seedRank(rank: CommunityRank, playerId = "t2_buyer") {
+  await docSet("rep", playerId, { ...emptyRep(playerId, Date.now()), rank })
+}
 
 let redis: ReturnType<typeof createMemoryRedis>
 let fetchMock: ReturnType<typeof vi.fn>
@@ -157,6 +168,8 @@ beforeEach(async () => {
   setRedisClient(redis)
   setModeratorChecker(async (id) => id === "t2_mod")
   state.userId = "t2_buyer"
+  vi.mocked(getRank).mockClear()
+  await seedRank("proven")
   await ensureCommunityCity()
   fetchMock = vi.fn(async (input: unknown, init?: RequestInit) => serviceRouter(String(input), init))
   vi.stubGlobal("fetch", fetchMock)
@@ -228,5 +241,75 @@ describe("globalMarketplaceCancelListing", () => {
     expect(escrow?.state).toBe("closed")
     const inbox = await docGet<{ state: string }>("global_marketplace_return_inbox", "mkr_1")
     expect(inbox?.state).toBe("returned")
+  })
+})
+
+describe("marketplace rank gate", () => {
+  it.each(["newcomer", "resident", "contributor"] as const)("rejects %s before reserving inventory", async (rank) => {
+    await seedRank(rank)
+    await seedInventory({ metal: 60 })
+    const r = await globalMarketplaceCreateListing({ materialId: "metal", quantity: 50, unitPriceCc: 2, idempotencyKey: `gate-${rank}` }, ACTOR)
+    expect(r.ok).toBe(false)
+    if (!r.ok) {
+      expect(r.error).toBe("marketplace_rank_required")
+      expect(r.details).toMatchObject({ requiredRank: "proven", requiredRankLabel: "Proven Member", currentRank: rank })
+    }
+    expect(await held("metal")).toBe(60)
+    const createCalls = fetchMock.mock.calls.filter(
+      ([u, i]) => String(u).endsWith("/v1/marketplace/listings") && (i as RequestInit | undefined)?.method === "POST",
+    )
+    expect(createCalls).toHaveLength(0)
+  })
+
+  it("lets a steward create a listing and reserves stock exactly once", async () => {
+    await seedRank("steward")
+    await seedInventory({ metal: 60 })
+    const r = await globalMarketplaceCreateListing({ materialId: "metal", quantity: 50, unitPriceCc: 2, idempotencyKey: "gate-steward" }, ACTOR)
+    expect(r.ok).toBe(true)
+    expect(await held("metal")).toBe(10)
+    const escrow = await docGet<{ state: string }>("global_marketplace_escrow", "gate-steward")
+    expect(escrow?.state).toBe("active")
+  })
+
+  it("fails closed when the rank lookup fails: no reservation, no service call", async () => {
+    vi.mocked(getRank).mockRejectedValueOnce(new Error("redis down"))
+    await seedInventory({ metal: 60 })
+    const r = await globalMarketplaceCreateListing({ materialId: "metal", quantity: 50, unitPriceCc: 2, idempotencyKey: "gate-lookup-fail" }, ACTOR)
+    expect(r.ok).toBe(false)
+    if (!r.ok) expect(r.error).toBe("marketplace_rank_required")
+    expect(await held("metal")).toBe(60)
+    const createCalls = fetchMock.mock.calls.filter(
+      ([u, i]) => String(u).endsWith("/v1/marketplace/listings") && (i as RequestInit | undefined)?.method === "POST",
+    )
+    expect(createCalls).toHaveLength(0)
+  })
+
+  it("sends the server-resolved rank to the shared service on purchase", async () => {
+    await seedRank("steward")
+    await seedInventory({ metal: 60 })
+    await globalMarketplaceCreateListing({ materialId: "metal", quantity: 50, unitPriceCc: 2, idempotencyKey: "gate-buy-list" }, ACTOR)
+    const r = await globalMarketplacePurchase("mkl_1", { quantity: 20, idempotencyKey: "gate-buy-1" }, ACTOR)
+    expect(r.ok).toBe(true)
+    const purchaseCall = fetchMock.mock.calls.find(
+      ([u, i]) => String(u).endsWith("/v1/marketplace/listings/mkl_1/purchase") && (i as RequestInit | undefined)?.method === "POST",
+    )
+    expect(purchaseCall).toBeDefined()
+    const body = JSON.parse(String((purchaseCall![1] as RequestInit).body)) as Record<string, unknown>
+    expect(body.rank).toBe("steward")
+    expect(body.memberRef).toBe("city_abc:t2_buyer")
+  })
+
+  it("does not gate cancellation: a member below the threshold still recovers escrow", async () => {
+    await seedInventory({ wood: 40 })
+    const created = await globalMarketplaceCreateListing({ materialId: "wood", quantity: 30, unitPriceCc: 3, idempotencyKey: "gate-cancel-list" }, ACTOR)
+    expect(created.ok).toBe(true)
+    expect(await held("wood")).toBe(10)
+
+    await seedRank("newcomer")
+    const r = await globalMarketplaceCancelListing("mkl_1", "gate-cancel-1", ACTOR)
+    expect(r.ok).toBe(true)
+    expect(await held("wood")).toBe(40)
+    const escrow = await docGet<{ state: string }>("global_marketplace_escrow", "gate-cancel-list")
+    expect(escrow?.state).toBe("closed")
   })
 })

@@ -20,6 +20,15 @@ export function globalResponse<T extends Record<string, unknown>>(
     if (r.error === "forbidden" || r.error === "marketplace_trade_not_allowed") {
       return errorResponse(403, r.error === "marketplace_trade_not_allowed" ? ERROR_CODES.marketplaceTradeNotAllowed : ERROR_CODES.forbidden)
     }
+    if (r.error === "marketplace_rank_required") {
+      const d = r.details ?? {}
+      const fields = Object.fromEntries(
+        (["requiredRank", "requiredRankLabel", "currentRank"] as const)
+          .filter((k) => typeof d[k] === "string")
+          .map((k) => [k, String(d[k])]),
+      )
+      return errorResponse(403, ERROR_CODES.marketplaceRankRequired, fields)
+    }
     if (r.error === "insufficient_cc") return errorResponse(409, ERROR_CODES.insufficientCc)
     if (r.error === "insufficient_stock") return errorResponse(409, ERROR_CODES.insufficientStock)
     if (r.error === "listing_unavailable") return errorResponse(409, ERROR_CODES.listingUnavailable)

@@ -43,6 +43,7 @@ export const ERROR_CODES = {
   insufficientCc: "insufficient_cc",
   duplicateRequest: "duplicate_request",
   marketplaceTradeNotAllowed: "marketplace_trade_not_allowed",
+  marketplaceRankRequired: "marketplace_rank_required",
   regionCooldown: "region_cooldown",
   regionFull: "region_full",
 } as const

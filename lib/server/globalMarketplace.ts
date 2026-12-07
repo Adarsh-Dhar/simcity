@@ -3,13 +3,18 @@ import { MATERIAL_IDS } from "../game/config"
 import { settle, storageFree } from "../game/engine"
 import type { CityState } from "../game/types"
 import { COMMUNITY_CITY_ID } from "../shared/community"
-import type {
-  MarketplaceDelivery,
-  MarketplaceListing,
-  MarketplacePurchase,
-  MarketplaceReturn,
-  MarketplaceStats,
+import {
+  MARKETPLACE_ERRORS,
+  MARKETPLACE_MIN_TRADE_RANK,
+  MARKETPLACE_MIN_TRADE_RANK_LABEL,
+  marketplaceCanTrade,
+  type MarketplaceDelivery,
+  type MarketplaceListing,
+  type MarketplacePurchase,
+  type MarketplaceReturn,
+  type MarketplaceStats,
 } from "../shared/marketplace"
+import { RANK_LABEL } from "../shared/reputation"
 import { commitCity, loadCity } from "./cities"
 import { ensureCommunityCity, ensurePlayer, isModerator } from "./community"
 import { docGet, docKey, docSet, getRedis, tableAll } from "./db"
@@ -91,7 +96,9 @@ async function marketplaceContext(opts: { requireMember?: boolean; actor?: Actor
       rank = await getRank(String(uid))
     }
   } catch {
-    memberRef = null
+    // Rank lookup failed: keep the member ref but fail closed as a Newcomer
+    // so trading gates reject while read-only flows still work.
+    rank = "newcomer"
   }
   if (opts.requireMember && !memberRef) return { ok: false, error: "unauthenticated" }
   let moderator = false
@@ -265,6 +272,19 @@ export async function globalMarketplaceCreateListing(
 
   const ctx = await marketplaceContext({ requireMember: true, actor })
   if (!ctx.ok) return ctx
+  if (!marketplaceCanTrade(ctx.rank)) {
+    return {
+      ok: false,
+      error: MARKETPLACE_ERRORS.rankRequired,
+      status: 403,
+      details: {
+        requiredRank: MARKETPLACE_MIN_TRADE_RANK,
+        requiredRankLabel: MARKETPLACE_MIN_TRADE_RANK_LABEL,
+        currentRank: ctx.rank,
+        message: `Reach ${RANK_LABEL[MARKETPLACE_MIN_TRADE_RANK]} to buy or sell in the Global Marketplace.`,
+      },
+    }
+  }
   await ensureCommunityCity()
   const now = Date.now()
   const materialName = (input.materialName ?? input.materialId).trim().slice(0, 80) || input.materialId

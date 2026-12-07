@@ -103437,6 +103437,7 @@ var ERROR_CODES = {
 	insufficientCc: "insufficient_cc",
 	duplicateRequest: "duplicate_request",
 	marketplaceTradeNotAllowed: "marketplace_trade_not_allowed",
+	marketplaceRankRequired: "marketplace_rank_required",
 	regionCooldown: "region_cooldown",
 	regionFull: "region_full"
 };
@@ -114595,11 +114596,15 @@ async function call(path, opts = {}) {
 			status: res.status
 		};
 	}
-	if (!res.ok || json.ok !== true) return {
-		ok: false,
-		error: String(json.error ?? "global_error"),
-		status: res.status
-	};
+	if (!res.ok || json.ok !== true) {
+		const { ok: _ok, error: _err, message: _msg, ...details } = json;
+		return {
+			ok: false,
+			error: String(json.error ?? "global_error"),
+			status: res.status,
+			details
+		};
+	}
 	return {
 		ok: true,
 		...json
@@ -114887,6 +114892,15 @@ function globalResponse(ctx, r, pick) {
 		if (r.error === "not_found") return errorResponse(404, ERROR_CODES.notFound);
 		if (r.error === "unauthenticated") return errorResponse(401, ERROR_CODES.unauthenticated);
 		if (r.error === "forbidden" || r.error === "marketplace_trade_not_allowed") return errorResponse(403, r.error === "marketplace_trade_not_allowed" ? ERROR_CODES.marketplaceTradeNotAllowed : ERROR_CODES.forbidden);
+		if (r.error === "marketplace_rank_required") {
+			const d = r.details ?? {};
+			const fields = Object.fromEntries([
+				"requiredRank",
+				"requiredRankLabel",
+				"currentRank"
+			].filter((k) => typeof d[k] === "string").map((k) => [k, String(d[k])]));
+			return errorResponse(403, ERROR_CODES.marketplaceRankRequired, fields);
+		}
 		if (r.error === "insufficient_cc") return errorResponse(409, ERROR_CODES.insufficientCc);
 		if (r.error === "insufficient_stock") return errorResponse(409, ERROR_CODES.insufficientStock);
 		if (r.error === "listing_unavailable") return errorResponse(409, ERROR_CODES.listingUnavailable);
@@ -116420,6 +116434,26 @@ var GET$50 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const days = Number(params.get("days"));
 	return globalResponse(ctx, await globalMarketStats(params.get("itemId") ?? void 0, Number.isFinite(days) ? days : void 0));
 }));
+// lib/shared/marketplace.ts
+/**
+* Shared types for the one global material marketplace. Safe for client bundles.
+*/
+/** Minimum community rank required to create listings or make purchases. */
+var MARKETPLACE_MIN_TRADE_RANK = "proven";
+var MARKETPLACE_MIN_TRADE_RANK_LABEL = RANK_LABEL[MARKETPLACE_MIN_TRADE_RANK];
+/** True when `rank` meets the marketplace trading threshold (proven and above, e.g. steward). */
+function marketplaceCanTrade(rank) {
+	return rank != null && rankIndex(rank) >= rankIndex("proven");
+}
+var MARKETPLACE_ERRORS = {
+	insufficientStock: "insufficient_stock",
+	insufficientCc: "insufficient_cc",
+	listingUnavailable: "listing_unavailable",
+	duplicateRequest: "duplicate_request",
+	storageFull: "storage_full",
+	tradeNotAllowed: "marketplace_trade_not_allowed",
+	rankRequired: "marketplace_rank_required"
+};
 // lib/server/globalMarketplace.ts
 var globalMarketplace_exports = /* @__PURE__ */ __exportAll({ processMarketplaceSaga: () => processMarketplaceSaga });
 /**
@@ -116453,7 +116487,7 @@ async function marketplaceContext(opts = {}) {
 			rank = await getRank(String(uid));
 		}
 	} catch {
-		memberRef = null;
+		rank = "newcomer";
 	}
 	if (opts.requireMember && !memberRef) return {
 		ok: false,
@@ -116678,6 +116712,17 @@ async function globalMarketplaceCreateListing(input, actor) {
 		actor
 	});
 	if (!ctx.ok) return ctx;
+	if (!marketplaceCanTrade(ctx.rank)) return {
+		ok: false,
+		error: MARKETPLACE_ERRORS.rankRequired,
+		status: 403,
+		details: {
+			requiredRank: MARKETPLACE_MIN_TRADE_RANK,
+			requiredRankLabel: MARKETPLACE_MIN_TRADE_RANK_LABEL,
+			currentRank: ctx.rank,
+			message: `Reach ${RANK_LABEL[MARKETPLACE_MIN_TRADE_RANK]} to buy or sell in the Global Marketplace.`
+		}
+	};
 	await ensureCommunityCity();
 	const now = Date.now();
 	const materialName = (input.materialName ?? input.materialId).trim().slice(0, 80) || input.materialId;

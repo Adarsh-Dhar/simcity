@@ -28,7 +28,9 @@ export interface GlobalInstall {
 const INSTALL_TABLE = "global_install"
 const installKey = () => docKey(INSTALL_TABLE, "self")
 
-export type GlobalResult<T> = ({ ok: true } & T) | { ok: false; error: string; status?: number }
+export type GlobalResult<T> =
+  | ({ ok: true } & T)
+  | { ok: false; error: string; status?: number; details?: Record<string, unknown> }
 
 async function globalConfig(): Promise<{ url: string; secret: string } | null> {
   try {
@@ -68,7 +70,8 @@ async function call<T = Record<string, unknown>>(
     return { ok: false, error: "global_bad_response", status: res.status }
   }
   if (!res.ok || json.ok !== true) {
-    return { ok: false, error: String(json.error ?? "global_error"), status: res.status }
+    const { ok: _ok, error: _err, message: _msg, ...details } = json
+    return { ok: false, error: String(json.error ?? "global_error"), status: res.status, details }
   }
   return { ok: true, ...(json as T) }
 }

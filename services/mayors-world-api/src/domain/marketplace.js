@@ -18,7 +18,18 @@ import { badRequest, conflict, dayKey, forbidden, HttpError, newId, notFound, no
 const { balance, credit, debit, ledger, cityAccount, ensureBootstrap, assertSpendAllowed, recordSpend, cityRow, econRow } = econInternals
 
 const ITEM_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_\-]{0,63}$/
+// Keep in sync with COMMUNITY_RANKS in lib/shared/reputation.ts (the service is plain JS).
 const RANKS = ["newcomer", "resident", "contributor", "proven", "steward"]
+const RANK_LABELS = {
+  newcomer: "Newcomer",
+  resident: "Resident",
+  contributor: "Contributor",
+  proven: "Proven Member",
+  steward: "Community Steward",
+}
+/** Minimum rank for creating listings and making purchases; browsing stays open to all. */
+const MARKETPLACE_MIN_TRADE_RANK = "proven"
+const rankIndex = (rank) => RANKS.indexOf(rank)
 const OPEN_STATUSES = ["open", "partially_filled"]
 
 function nowMs() {
@@ -70,16 +81,33 @@ function cleanText(value, max, fallback = "") {
   return (text || fallback).slice(0, max)
 }
 
+/**
+ * Parses the acting member's identity. Deliberately does NOT gate on rank:
+ * cancellation and recovery must stay available to members whose rank later
+ * drops below the trading threshold. Call assertTradeRank() for buy/sell only.
+ */
 function actorFromBody(body, city) {
   const memberRefValue = typeof body?.memberRef === "string" ? body.memberRef : null
   if (!memberRefValue) throw badRequest("memberRef required")
   requireMemberRef(memberRefValue, city.city_id)
   const rank = typeof body?.rank === "string" && RANKS.includes(body.rank) ? body.rank : "newcomer"
   const moderator = body?.moderator === true
-  if (!moderator && rank !== "steward") {
-    throw forbidden("marketplace trading requires moderator or steward rank")
-  }
   return { memberRef: memberRefValue, rank, moderator }
+}
+
+/**
+ * Trading gate: only ranks at or above MARKETPLACE_MIN_TRADE_RANK may create
+ * listings or purchase. Moderator status does not bypass this. Invoked inside
+ * the transaction AFTER the idempotency replay check so retries of an
+ * already-settled request are never blocked by a rank change.
+ */
+function assertTradeRank(actor) {
+  if (rankIndex(actor.rank) >= rankIndex(MARKETPLACE_MIN_TRADE_RANK)) return
+  throw new HttpError(403, "marketplace_rank_required", "Reach Proven Member to buy or sell in the Global Marketplace.", {
+    requiredRank: MARKETPLACE_MIN_TRADE_RANK,
+    requiredRankLabel: RANK_LABELS[MARKETPLACE_MIN_TRADE_RANK],
+    currentRank: actor.rank,
+  })
 }
 
 function requestReplay(db, idemKey, kind, cityId) {
@@ -213,6 +241,7 @@ export function createListing(req, body) {
   return txn(db, () => {
     const replay = requestReplay(db, listingIdem(idemKey), "create_listing", city.city_id)
     if (replay) return replay
+    assertTradeRank(actor)
     checkTradeRestrictions(db, city.city_id, city.city_id, materialId)
     const listingId = newId("mkl")
     db.prepare(
@@ -344,6 +373,7 @@ export function purchaseListing(req, listingId, body) {
     const key = purchaseIdem(idemKey)
     const replay = requestReplay(db, key, "purchase", buyer.city_id)
     if (replay) return replay
+    assertTradeRank(actor)
 
     const listing = listingRow(db, listingId)
     if (listing.status !== "open" || listing.remaining <= 0) {

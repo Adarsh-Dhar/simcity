@@ -7,6 +7,8 @@ import { WorldCompetitions } from "./world-competitions"
 import { WorldGovernance } from "./world-governance"
 import { MATERIAL_IDS } from "@/lib/game/config"
 import type { MarketplaceDelivery, MarketplaceListing, MarketplacePurchase, MarketplaceReturn } from "@/lib/shared/marketplace"
+import { MARKETPLACE_MIN_TRADE_RANK_LABEL, marketplaceCanTrade } from "@/lib/shared/marketplace"
+import { RANK_LABEL, type CommunityRank } from "@/lib/shared/reputation"
 import type {
   GlobalBookResult,
   GlobalDeliveriesResult,
@@ -411,7 +413,21 @@ function WorldEconomy() {
   )
 }
 
-function WorldMarketplace() {
+/** Rank + eligibility line for the marketplace; fails closed until rank is verified. */
+export function MarketplaceRankNotice({ rank, rankState }: { rank: CommunityRank | null; rankState: "loading" | "ok" | "error" }) {
+  const canTrade = rankState === "ok" && marketplaceCanTrade(rank)
+  return (
+    <p className="mn-muted" data-testid="marketplace-rank">
+      {rankState === "ok" && rank
+        ? `Your rank: ${RANK_LABEL[rank]}. ${canTrade ? "You can buy and sell here." : `Trading unlocks at ${MARKETPLACE_MIN_TRADE_RANK_LABEL}; you can still browse.`}`
+        : rankState === "error"
+          ? "Couldn't verify your rank — refresh to enable buying and selling. Browsing stays available."
+          : "Checking your rank…"}
+    </p>
+  )
+}
+
+export function WorldMarketplace() {
   const [tab, setTab] = useState<"browse" | "mine" | "history">("browse")
   const [listings, setListings] = useState<MarketplaceListing[] | null>(null)
   const [myListings, setMyListings] = useState<MarketplaceListing[] | null>(null)
@@ -429,6 +445,8 @@ function WorldMarketplace() {
   const [price, setPrice] = useState("2")
   const [msg, setMsg] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [rank, setRank] = useState<CommunityRank | null>(null)
+  const [rankState, setRankState] = useState<"loading" | "ok" | "error">("loading")
   const city = api.getCity()
   const held = materialId ? city?.inventory[materialId as keyof NonNullable<typeof city>["inventory"]] ?? 0 : 0
 
@@ -469,6 +487,27 @@ function WorldMarketplace() {
   }, [loadBrowse])
 
   useEffect(() => {
+    let cancelled = false
+    void api.communityActivity().then((r) => {
+      if (cancelled) return
+      if (r.ok) {
+        setRank(r.profile.rank)
+        setRankState("ok")
+      } else {
+        setRank(null)
+        setRankState("error")
+      }
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Fail closed: trade controls stay disabled until the server-confirmed rank
+  // is known to meet the threshold. Browsing is never gated.
+  const canTrade = rankState === "ok" && marketplaceCanTrade(rank)
+
+  useEffect(() => {
     if (tab === "mine") void loadMine()
     if (tab === "history") void loadHistory()
   }, [tab, loadMine, loadHistory])
@@ -482,6 +521,7 @@ function WorldMarketplace() {
       case "spend_limit": return "Daily CC spending limit reached."
       case "unauthenticated": return "Log in to trade."
       case "forbidden": return "Your rank cannot trade."
+      case "marketplace_rank_required": return `Reach ${MARKETPLACE_MIN_TRADE_RANK_LABEL} to buy or sell in the Global Marketplace.`
       case "database_unavailable": return "Global marketplace unavailable."
       default: return "Marketplace request failed."
     }
@@ -544,7 +584,7 @@ function WorldMarketplace() {
       {!mine && l.status === "open" && l.remaining > 0 && (
         <>
           <input aria-label={`Quantity for ${l.listingId}`} value={buyQty} onChange={(e) => setBuyQty(e.target.value)} />
-          <button className="mn-btn small primary" disabled={busy} onClick={() => void buy(l)}>Buy</button>
+          <button className="mn-btn small primary" disabled={busy || !canTrade} onClick={() => void buy(l)}>Buy</button>
         </>
       )}
       {mine && l.status === "open" && (
@@ -567,6 +607,7 @@ function WorldMarketplace() {
     <div className="mn-card" data-testid="world-marketplace">
       <h3 className="mn-card-title">Global material marketplace</h3>
       <p className="mn-muted">One international market for every subreddit city. Purchases use CC and deliver into the shared warehouse.</p>
+      <MarketplaceRankNotice rank={rank} rankState={rankState} />
       {msg ? <p role="status">{msg}</p> : null}
       <div className="mn-row">
         <button className={`mn-btn small${tab === "browse" ? " primary" : ""}`} onClick={() => setTab("browse")}>Browse</button>
@@ -597,9 +638,12 @@ function WorldMarketplace() {
             </select>
             <input aria-label="Listing quantity" placeholder="Qty" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
             <input aria-label="Price per unit" placeholder="CC / unit" value={price} onChange={(e) => setPrice(e.target.value)} />
-            <button className="mn-btn small primary" disabled={busy || held <= 0} onClick={() => void createListing()}>List for sale</button>
+            <button className="mn-btn small primary" disabled={busy || held <= 0 || !canTrade} onClick={() => void createListing()}>List for sale</button>
           </div>
           <p className="mn-muted">Warehouse stock: {fmt(held)} {materialId}.</p>
+          {!canTrade && rankState === "ok" && rank ? (
+            <p className="mn-muted" data-testid="marketplace-trade-lock">Trading unlocks at {MARKETPLACE_MIN_TRADE_RANK_LABEL}.</p>
+          ) : null}
 
           <h4 className="mn-card-title">My listings</h4>
           {myListings === null ? <p className="mn-muted">Loading…</p> : myListings.length === 0 ? <p className="mn-muted">No listings yet.</p> : myListings.map((l) => listingRow(l, true))}

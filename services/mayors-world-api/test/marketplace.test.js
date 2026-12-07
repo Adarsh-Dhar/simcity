@@ -181,3 +181,88 @@ test("simultaneous purchases cannot oversell; cancellation returns unsold units 
   })
   assert.equal(again.json.idempotent, true)
 })
+
+test("marketplace rank gate: proven/steward trade, lower ranks browse-only, cancel stays open", async () => {
+  const A = await register("t5_rankgatea", "rankgatea")
+  const B = await register("t5_rankgateb", "rankgateb")
+  await allocate(B.city.cityId, 10_000, "rank-alloc-b")
+  const member = (city, tag, rank, extra = {}) => ({ memberRef: `${city.city.cityId}:${tag}`, rank, ...extra })
+  const createBody = (rank, tag, key, extra = {}) => ({
+    subredditId: "t5_rankgatea",
+    materialId: "metal",
+    materialName: "Metal",
+    quantity: 10,
+    unitPriceCc: 2,
+    idempotencyKey: key,
+    ...member(A, tag, rank, extra),
+  })
+
+  // Below-threshold ranks cannot create listings.
+  for (const rank of ["newcomer", "resident", "contributor"]) {
+    const r = await call("POST", "/v1/marketplace/listings", { token: A.installKey, body: createBody(rank, `sell-${rank}`, `gate-create-${rank}`) })
+    assert.equal(r.status, 403, `${rank}: ${JSON.stringify(r.json)}`)
+    assert.equal(r.json.error, "marketplace_rank_required")
+    assert.equal(r.json.requiredRank, "proven")
+    assert.equal(r.json.requiredRankLabel, "Proven Member")
+    assert.equal(r.json.currentRank, rank)
+  }
+
+  // moderator:true does not bypass the rank requirement.
+  const modBypass = await call("POST", "/v1/marketplace/listings", {
+    token: A.installKey,
+    body: createBody("newcomer", "mod-seller", "gate-create-mod", { moderator: true }),
+  })
+  assert.equal(modBypass.status, 403)
+  assert.equal(modBypass.json.error, "marketplace_rank_required")
+
+  // proven and steward can create listings.
+  const proven = await call("POST", "/v1/marketplace/listings", { token: A.installKey, body: createBody("proven", "sell-proven", "gate-create-proven") })
+  assert.equal(proven.status, 200, JSON.stringify(proven.json))
+  const steward = await call("POST", "/v1/marketplace/listings", { token: A.installKey, body: createBody("steward", "sell-steward", "gate-create-steward") })
+  assert.equal(steward.status, 200, JSON.stringify(steward.json))
+  const listingId = proven.json.listing.listingId
+
+  // Everyone can still browse the board.
+  const browse = await call("GET", "/v1/marketplace/listings")
+  assert.equal(browse.status, 200)
+  assert.ok(browse.json.listings.some((l) => l.listingId === listingId))
+
+  // Below-threshold ranks cannot purchase.
+  const buyBody = (rank, tag, key, qty = 1) => ({
+    subredditId: "t5_rankgateb",
+    quantity: qty,
+    idempotencyKey: key,
+    ...member(B, tag, rank),
+  })
+  for (const rank of ["newcomer", "resident", "contributor"]) {
+    const r = await call("POST", `/v1/marketplace/listings/${listingId}/purchase`, { token: B.installKey, body: buyBody(rank, `buy-${rank}`, `gate-buy-${rank}`) })
+    assert.equal(r.status, 403, `${rank}: ${JSON.stringify(r.json)}`)
+    assert.equal(r.json.error, "marketplace_rank_required")
+  }
+  const modBuy = await call("POST", `/v1/marketplace/listings/${listingId}/purchase`, {
+    token: B.installKey,
+    body: { ...buyBody("resident", "buy-mod", "gate-buy-mod", 1), moderator: true },
+  })
+  assert.equal(modBuy.status, 403)
+  assert.equal(modBuy.json.error, "marketplace_rank_required")
+
+  // proven and steward can purchase; settlement still works.
+  const b0 = bal(B.city.cityId)
+  const a0 = bal(A.city.cityId)
+  const provenBuy = await call("POST", `/v1/marketplace/listings/${listingId}/purchase`, { token: B.installKey, body: buyBody("proven", "buy-proven", "gate-buy-proven", 3) })
+  assert.equal(provenBuy.status, 200, JSON.stringify(provenBuy.json))
+  assert.equal(provenBuy.json.purchase.totalCc, 6)
+  assert.equal(bal(B.city.cityId), b0 - 6)
+  assert.equal(bal(A.city.cityId), a0 + 6)
+  const stewardBuy = await call("POST", `/v1/marketplace/listings/${steward.json.listing.listingId}/purchase`, { token: B.installKey, body: buyBody("steward", "buy-steward", "gate-buy-steward", 2) })
+  assert.equal(stewardBuy.status, 200, JSON.stringify(stewardBuy.json))
+
+  // A below-threshold member can still cancel their city's listing and queue the return.
+  const cancel = await call("POST", `/v1/marketplace/listings/${listingId}/cancel`, {
+    token: A.installKey,
+    body: { subredditId: "t5_rankgatea", idempotencyKey: "gate-cancel", ...member(A, "sell-proven", "newcomer") },
+  })
+  assert.equal(cancel.status, 200, JSON.stringify(cancel.json))
+  assert.equal(cancel.json.listing.status, "cancelled")
+  assert.ok(cancel.json.return.quantity > 0)
+})
