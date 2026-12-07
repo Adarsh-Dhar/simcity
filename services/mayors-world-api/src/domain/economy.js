@@ -761,5 +761,6 @@ export const econInternals = {
   assertSpendAllowed,
   recordSpend,
   cityRow,
+  econRow,
   getConfig,
 }

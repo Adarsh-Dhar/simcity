@@ -998,6 +998,100 @@ export const MIGRATIONS = [
       CREATE INDEX idx_event_effects ON event_effects(event_id, reverted_at);
     `,
   },
+  {
+    id: "0008_global_material_marketplace",
+    sql: `
+      -- Seller listings for physical city materials. The seller installation
+      -- reserves units in its shared warehouse before publishing; remaining is
+      -- the unsold escrow balance.
+      CREATE TABLE marketplace_listings (
+        listing_id     TEXT PRIMARY KEY,
+        seller_city    TEXT NOT NULL REFERENCES cities(city_id),
+        material_id    TEXT NOT NULL,
+        material_name  TEXT NOT NULL,
+        category       TEXT NOT NULL DEFAULT 'materials',
+        quantity       INTEGER NOT NULL CHECK (quantity > 0),
+        remaining      INTEGER NOT NULL CHECK (remaining >= 0),
+        unit_price_cc  INTEGER NOT NULL CHECK (unit_price_cc > 0),
+        status         TEXT NOT NULL DEFAULT 'open'
+                       CHECK (status IN ('open','sold_out','cancelled')),
+        member_ref     TEXT,
+        member_rank    TEXT,
+        idem_key       TEXT,
+        created_at     INTEGER NOT NULL,
+        updated_at     INTEGER NOT NULL,
+        cancelled_at   INTEGER
+      );
+      CREATE INDEX idx_marketplace_listings_browse ON marketplace_listings(status, material_id, remaining);
+      CREATE INDEX idx_marketplace_listings_seller ON marketplace_listings(seller_city, status, created_at);
+      CREATE UNIQUE INDEX idx_marketplace_listings_idem ON marketplace_listings(idem_key) WHERE idem_key IS NOT NULL;
+
+      -- Permanent purchase records. CC settlement happens atomically with the
+      -- remaining-quantity update; delivery is confirmed by the buyer install.
+      CREATE TABLE marketplace_purchases (
+        purchase_id    TEXT PRIMARY KEY,
+        listing_id     TEXT NOT NULL REFERENCES marketplace_listings(listing_id),
+        buyer_city     TEXT NOT NULL REFERENCES cities(city_id),
+        seller_city    TEXT NOT NULL REFERENCES cities(city_id),
+        material_id    TEXT NOT NULL,
+        quantity       INTEGER NOT NULL CHECK (quantity > 0),
+        unit_price_cc  INTEGER NOT NULL CHECK (unit_price_cc > 0),
+        total_cc       INTEGER NOT NULL CHECK (total_cc > 0),
+        status         TEXT NOT NULL DEFAULT 'paid' CHECK (status IN ('paid','delivered','failed')),
+        member_ref     TEXT,
+        idem_key       TEXT,
+        created_at     INTEGER NOT NULL,
+        delivered_at   INTEGER
+      );
+      CREATE INDEX idx_marketplace_purchases_buyer ON marketplace_purchases(buyer_city, created_at);
+      CREATE INDEX idx_marketplace_purchases_seller ON marketplace_purchases(seller_city, created_at);
+      CREATE INDEX idx_marketplace_purchases_listing ON marketplace_purchases(listing_id, created_at);
+      CREATE UNIQUE INDEX idx_marketplace_purchases_idem ON marketplace_purchases(idem_key) WHERE idem_key IS NOT NULL;
+
+      -- Pending buyer-warehouse receipts. A purchase stays payable exactly
+      -- once even if the buyer installation retries or crashes.
+      CREATE TABLE marketplace_deliveries (
+        delivery_id    TEXT PRIMARY KEY,
+        purchase_id    TEXT NOT NULL UNIQUE REFERENCES marketplace_purchases(purchase_id),
+        buyer_city     TEXT NOT NULL REFERENCES cities(city_id),
+        seller_city    TEXT NOT NULL REFERENCES cities(city_id),
+        material_id    TEXT NOT NULL,
+        quantity       INTEGER NOT NULL CHECK (quantity > 0),
+        state          TEXT NOT NULL DEFAULT 'pending' CHECK (state IN ('pending','delivered','failed')),
+        created_at     INTEGER NOT NULL,
+        updated_at     INTEGER NOT NULL,
+        delivered_at   INTEGER
+      );
+      CREATE INDEX idx_marketplace_deliveries_buyer ON marketplace_deliveries(buyer_city, state);
+      CREATE INDEX idx_marketplace_deliveries_seller ON marketplace_deliveries(seller_city, state);
+
+      -- Unsold units returned to the seller installation after cancellation.
+      CREATE TABLE marketplace_returns (
+        return_id      TEXT PRIMARY KEY,
+        listing_id     TEXT NOT NULL REFERENCES marketplace_listings(listing_id),
+        seller_city    TEXT NOT NULL REFERENCES cities(city_id),
+        material_id    TEXT NOT NULL,
+        quantity       INTEGER NOT NULL CHECK (quantity > 0),
+        state          TEXT NOT NULL DEFAULT 'pending' CHECK (state IN ('pending','returned','failed')),
+        created_at     INTEGER NOT NULL,
+        updated_at     INTEGER NOT NULL,
+        returned_at    INTEGER
+      );
+      CREATE INDEX idx_marketplace_returns_seller ON marketplace_returns(seller_city, state);
+
+      -- Response-level idempotency for marketplace writes. Replays return the
+      -- stored response instead of charging, listing or confirming twice.
+      CREATE TABLE marketplace_requests (
+        idem_key   TEXT PRIMARY KEY,
+        kind       TEXT NOT NULL,
+        city_id    TEXT NOT NULL,
+        ref_id     TEXT,
+        response   TEXT NOT NULL,
+        created_at INTEGER NOT NULL
+      );
+      CREATE INDEX idx_marketplace_requests_city ON marketplace_requests(city_id, kind, created_at);
+    `,
+  },
 ]
 
 let db = null

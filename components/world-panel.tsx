@@ -5,6 +5,8 @@ import { api, type GlobalCityView, type GlobalProfileResult, type GlobalReviewsR
 import { WorldDiplomacy, WorldProjects } from "./world-diplomacy"
 import { WorldCompetitions } from "./world-competitions"
 import { WorldGovernance } from "./world-governance"
+import { MATERIAL_IDS } from "@/lib/game/config"
+import type { MarketplaceDelivery, MarketplaceListing, MarketplacePurchase, MarketplaceReturn } from "@/lib/shared/marketplace"
 import type {
   GlobalBookResult,
   GlobalDeliveriesResult,
@@ -242,6 +244,7 @@ export default function WorldPanel({ onVisit }: { onVisit?: (snapshot: VisitSnap
       {profile && !profileLoading && <CityProfile profile={profile} onVisit={() => void visit(profile.city.cityId)} bookmarked={bookmarked.has(profile.city.cityId)} following={following.has(profile.city.cityId)} onBookmark={() => void toggleBookmark(profile.city.cityId)} onFollow={() => void toggleFollow(profile.city.cityId)} onClose={() => setProfile(null)} />}
 
       <WorldEconomy />
+      <WorldMarketplace />
       <WorldLogistics />
       <WorldDiplomacy />
       <WorldProjects />
@@ -403,6 +406,218 @@ function WorldEconomy() {
 
       {stats && stats.priceIndex != null && (
         <p className="mn-muted">Global price index: {fmt(stats.priceIndex)} CC · {stats.points.length} daily price point{stats.points.length === 1 ? "" : "s"}.</p>
+      )}
+    </div>
+  )
+}
+
+function WorldMarketplace() {
+  const [tab, setTab] = useState<"browse" | "mine" | "history">("browse")
+  const [listings, setListings] = useState<MarketplaceListing[] | null>(null)
+  const [myListings, setMyListings] = useState<MarketplaceListing[] | null>(null)
+  const [purchases, setPurchases] = useState<MarketplacePurchase[] | null>(null)
+  const [sales, setSales] = useState<MarketplacePurchase[] | null>(null)
+  const [history, setHistory] = useState<MarketplacePurchase[] | null>(null)
+  const [deliveries, setDeliveries] = useState<MarketplaceDelivery[] | null>(null)
+  const [returns, setReturns] = useState<MarketplaceReturn[] | null>(null)
+  const [search, setSearch] = useState("")
+  const [materialFilter, setMaterialFilter] = useState("")
+  const [cityFilter, setCityFilter] = useState("")
+  const [buyQty, setBuyQty] = useState("1")
+  const [materialId, setMaterialId] = useState<string>(MATERIAL_IDS[0] ?? "")
+  const [quantity, setQuantity] = useState("10")
+  const [price, setPrice] = useState("2")
+  const [msg, setMsg] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const city = api.getCity()
+  const held = materialId ? city?.inventory[materialId as keyof NonNullable<typeof city>["inventory"]] ?? 0 : 0
+
+  const loadBrowse = useCallback(async () => {
+    const r = await api.getGlobalMarketplaceListings({
+      search: search || undefined,
+      materialId: materialFilter || undefined,
+      cityId: cityFilter || undefined,
+      limit: 50,
+    })
+    if (r.ok) setListings(r.listings)
+    else setListings([])
+  }, [search, materialFilter, cityFilter])
+
+  const loadMine = useCallback(async () => {
+    const [l, p, s, d, ret] = await Promise.all([
+      api.getGlobalMarketplaceMyListings(),
+      api.getGlobalMarketplaceMyPurchases("buyer"),
+      api.getGlobalMarketplaceMySales(),
+      api.getGlobalMarketplaceDeliveries("buyer", "pending"),
+      api.getGlobalMarketplaceReturns("pending"),
+    ])
+    if (l.ok) setMyListings(l.listings)
+    if (p.ok) setPurchases(p.purchases)
+    if (s.ok) setSales(s.purchases)
+    if (d.ok) setDeliveries(d.deliveries)
+    if (ret.ok) setReturns(ret.returns)
+  }, [])
+
+  const loadHistory = useCallback(async () => {
+    const r = await api.getGlobalMarketplaceHistory()
+    if (r.ok) setHistory(r.purchases)
+    else setHistory([])
+  }, [])
+
+  useEffect(() => {
+    void loadBrowse()
+  }, [loadBrowse])
+
+  useEffect(() => {
+    if (tab === "mine") void loadMine()
+    if (tab === "history") void loadHistory()
+  }, [tab, loadMine, loadHistory])
+
+  const marketError = (error: string) => {
+    switch (error) {
+      case "insufficient_cc": return "Not enough CC."
+      case "insufficient_stock": return "The seller no longer has enough stock."
+      case "listing_unavailable": return "That listing is no longer available."
+      case "storage_full": return "Warehouse is full; deliveries stay pending."
+      case "spend_limit": return "Daily CC spending limit reached."
+      case "unauthenticated": return "Log in to trade."
+      case "forbidden": return "Your rank cannot trade."
+      case "database_unavailable": return "Global marketplace unavailable."
+      default: return "Marketplace request failed."
+    }
+  }
+
+  const createListing = async () => {
+    const qty = Number(quantity)
+    const unitPrice = Number(price)
+    if (!materialId || !Number.isInteger(qty) || qty <= 0 || !Number.isInteger(unitPrice) || unitPrice <= 0) {
+      setMsg("Choose a material and enter whole-number quantity and price.")
+      return
+    }
+    setBusy(true)
+    setMsg(null)
+    const r = await api.createGlobalMarketplaceListing({ materialId, quantity: qty, unitPriceCc: unitPrice, idempotencyKey: crypto.randomUUID() })
+    setBusy(false)
+    if (r.ok) {
+      setMsg(`Listed ${qty}× ${materialId} at ${unitPrice} CC.`)
+      setQuantity("")
+      void loadBrowse()
+      void loadMine()
+    } else setMsg(marketError(r.error))
+  }
+
+  const cancelListing = async (listingId: string) => {
+    setBusy(true)
+    const r = await api.cancelGlobalMarketplaceListing(listingId, crypto.randomUUID())
+    setBusy(false)
+    if (r.ok) {
+      setMsg("Listing cancelled; escrowed units are returning.")
+      void loadBrowse()
+      void loadMine()
+    } else setMsg(marketError(r.error))
+  }
+
+  const buy = async (listing: MarketplaceListing) => {
+    const qty = Number(buyQty)
+    if (!Number.isInteger(qty) || qty <= 0) {
+      setMsg("Enter a whole purchase quantity.")
+      return
+    }
+    setBusy(true)
+    setMsg(null)
+    const r = await api.purchaseGlobalMarketplaceListing(listing.listingId, { quantity: qty, idempotencyKey: crypto.randomUUID() })
+    setBusy(false)
+    if (r.ok) {
+      const purchase = r.purchase as { quantity?: number; totalCc?: number } | undefined
+      setMsg(`Bought ${purchase?.quantity ?? qty}× ${listing.materialId} for ${fmt(purchase?.totalCc ?? qty * listing.unitPriceCc)} CC.`)
+      void loadBrowse()
+      void loadMine()
+    } else setMsg(marketError(r.error))
+  }
+
+  const listingRow = (l: MarketplaceListing, mine = false) => (
+    <div className="mn-row" key={l.listingId} data-testid={`marketplace-listing-${l.listingId}`}>
+      <span>
+        <b>{l.remaining}× {l.materialId}</b>
+        <small className="mn-muted"> seller {l.sellerName || l.sellerCityId} · {l.unitPriceCc} CC each · {l.status}</small>
+      </span>
+      {!mine && l.status === "open" && l.remaining > 0 && (
+        <>
+          <input aria-label={`Quantity for ${l.listingId}`} value={buyQty} onChange={(e) => setBuyQty(e.target.value)} />
+          <button className="mn-btn small primary" disabled={busy} onClick={() => void buy(l)}>Buy</button>
+        </>
+      )}
+      {mine && l.status === "open" && (
+        <button className="mn-btn small" disabled={busy} onClick={() => void cancelListing(l.listingId)}>Cancel</button>
+      )}
+    </div>
+  )
+
+  const purchaseRow = (p: MarketplacePurchase, role: "buyer" | "seller") => (
+    <div className="mn-row" key={p.purchaseId} data-testid={`marketplace-purchase-${p.purchaseId}`}>
+      <span>
+        <b>{p.quantity}× {p.materialId}</b>
+        <small className="mn-muted"> {role === "buyer" ? `from ${p.sellerCityId}` : `to ${p.buyerCityId}`} · {fmt(p.totalCc)} CC · {new Date(p.createdAt).toLocaleString()}</small>
+      </span>
+      <span className="mn-muted">{p.status}</span>
+    </div>
+  )
+
+  return (
+    <div className="mn-card" data-testid="world-marketplace">
+      <h3 className="mn-card-title">Global material marketplace</h3>
+      <p className="mn-muted">One international market for every subreddit city. Purchases use CC and deliver into the shared warehouse.</p>
+      {msg ? <p role="status">{msg}</p> : null}
+      <div className="mn-row">
+        <button className={`mn-btn small${tab === "browse" ? " primary" : ""}`} onClick={() => setTab("browse")}>Browse</button>
+        <button className={`mn-btn small${tab === "mine" ? " primary" : ""}`} onClick={() => setTab("mine")}>My trades</button>
+        <button className={`mn-btn small${tab === "history" ? " primary" : ""}`} onClick={() => setTab("history")}>History</button>
+      </div>
+
+      {tab === "browse" && (
+        <>
+          <div className="mn-row">
+            <input aria-label="Search marketplace" placeholder="Search material or city…" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <select aria-label="Marketplace material" value={materialFilter} onChange={(e) => setMaterialFilter(e.target.value)}>
+              <option value="">All materials</option>
+              {MATERIAL_IDS.map((id) => <option key={id} value={id}>{id}</option>)}
+            </select>
+            <input aria-label="Seller city" placeholder="Seller city id" value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} />
+          </div>
+          {listings === null ? <p className="mn-muted">Loading listings…</p> : listings.length === 0 ? <p className="mn-muted">No active listings.</p> : listings.map((l) => listingRow(l))}
+        </>
+      )}
+
+      {tab === "mine" && (
+        <>
+          <h4 className="mn-card-title">Create listing</h4>
+          <div className="mn-row">
+            <select aria-label="Material to sell" value={materialId} onChange={(e) => setMaterialId(e.target.value)}>
+              {MATERIAL_IDS.map((id) => <option key={id} value={id}>{id} ({fmt(city?.inventory[id as keyof NonNullable<typeof city>["inventory"]] ?? 0)} held)</option>)}
+            </select>
+            <input aria-label="Listing quantity" placeholder="Qty" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+            <input aria-label="Price per unit" placeholder="CC / unit" value={price} onChange={(e) => setPrice(e.target.value)} />
+            <button className="mn-btn small primary" disabled={busy || held <= 0} onClick={() => void createListing()}>List for sale</button>
+          </div>
+          <p className="mn-muted">Warehouse stock: {fmt(held)} {materialId}.</p>
+
+          <h4 className="mn-card-title">My listings</h4>
+          {myListings === null ? <p className="mn-muted">Loading…</p> : myListings.length === 0 ? <p className="mn-muted">No listings yet.</p> : myListings.map((l) => listingRow(l, true))}
+
+          <h4 className="mn-card-title">My purchases</h4>
+          {purchases === null ? <p className="mn-muted">Loading…</p> : purchases.length === 0 ? <p className="mn-muted">No purchases yet.</p> : purchases.map((p) => purchaseRow(p, "buyer"))}
+          {(deliveries?.length ?? 0) > 0 && <p className="mn-muted">{deliveries!.length} inbound delivery{deliveries!.length === 1 ? "" : "ies"} pending warehouse space.</p>}
+          {(returns?.length ?? 0) > 0 && <p className="mn-muted">{returns!.length} cancelled-listing return{returns!.length === 1 ? "" : "s"} pending.</p>}
+
+          <h4 className="mn-card-title">My sales</h4>
+          {sales === null ? <p className="mn-muted">Loading…</p> : sales.length === 0 ? <p className="mn-muted">No sales yet.</p> : sales.map((p) => purchaseRow(p, "seller"))}
+        </>
+      )}
+
+      {tab === "history" && (
+        <>
+          {history === null ? <p className="mn-muted">Loading history…</p> : history.length === 0 ? <p className="mn-muted">No completed trades yet.</p> : history.slice(0, 50).map((p) => purchaseRow(p, "buyer"))}
+        </>
       )}
     </div>
   )

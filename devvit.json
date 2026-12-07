@@ -46,6 +46,10 @@
       "global-heartbeat-hourly": {
         "cron": "15 * * * *",
         "endpoint": "/internal/global/heartbeat"
+      },
+      "marketplace-saga-hourly": {
+        "cron": "30 * * * *",
+        "endpoint": "/internal/scheduler/marketplace"
       }
     }
   },

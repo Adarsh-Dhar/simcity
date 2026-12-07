@@ -98,6 +98,18 @@ app.post("/internal/scheduler/reputation", async (c) => {
   }
 })
 
+app.post("/internal/scheduler/marketplace", async (c) => {
+  // Hourly: retry pending marketplace escrows, inbound deliveries and returns.
+  try {
+    const { processMarketplaceSaga } = await import("../../lib/server/globalMarketplace")
+    const result = await processMarketplaceSaga()
+    return c.json({ ok: true, ...result })
+  } catch (error) {
+    console.error("marketplace saga failed:", error)
+    return c.json({ ok: false }, 500)
+  }
+})
+
 app.post("/internal/scheduler/daily", async (c) => {
   const { settleDueProjects } = await import("../../lib/server/projects")
   const { settleDueEvents } = await import("../../lib/server/regionEvents")

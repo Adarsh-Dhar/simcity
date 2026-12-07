@@ -8,6 +8,7 @@ import type { ActivityEntry, CommunityMe, CommunityRole } from "../shared/commun
 import type { ActivityLeaderRow, ActivityProfile, LeaderboardBoard } from "../shared/reputation"
 import type { TreasuryView } from "../shared/treasury"
 import { ERROR_CODES } from "../shared/errorCodes"
+import type { MarketplaceDelivery, MarketplaceListing, MarketplacePurchase, MarketplaceReturn, MarketplaceStats } from "../shared/marketplace"
 import type { z } from "zod"
 import { CONNECTION_LOST_ACTION_MESSAGE, getConnectionMonitor, type ConnectionMonitor } from "./connection"
 import { serverClock, type ServerClock } from "./clock"
@@ -1555,6 +1556,34 @@ export interface ApiClient {
   getGlobalDeliveries(role?: "buyer" | "seller", state?: string): Promise<GlobalDeliveriesResult | ApiFailure>
   /** POST /api/global/deliveries/:deliveryId/ack. */
   ackGlobalDelivery(deliveryId: string, outcome: "delivered" | "failed", idempotencyKey?: string): Promise<OkResponse | ApiFailure>
+  // --- Mayor's World global material marketplace ---
+  /** GET /api/global/marketplace/listings?search=&materialId=&category=&cityId=. */
+  getGlobalMarketplaceListings(query?: { search?: string; materialId?: string; category?: string; cityId?: string; limit?: number; offset?: number }): Promise<({ ok: true; listings: MarketplaceListing[]; limit?: number; offset?: number; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** GET /api/global/marketplace/listings/:listingId. */
+  getGlobalMarketplaceListing(listingId: string): Promise<({ ok: true; listing: MarketplaceListing; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** POST /api/global/marketplace/listings: reserves warehouse units, then publishes. */
+  createGlobalMarketplaceListing(input: { materialId: string; materialName?: string; category?: string; quantity: number; unitPriceCc: number; idempotencyKey?: string }): Promise<({ ok: true; listing?: MarketplaceListing; city?: CityState; cityVersion?: number; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** POST /api/global/marketplace/listings/:listingId/cancel. */
+  cancelGlobalMarketplaceListing(listingId: string, idempotencyKey?: string): Promise<OkResponse | ApiFailure>
+  /** POST /api/global/marketplace/listings/:listingId/purchase. */
+  purchaseGlobalMarketplaceListing(listingId: string, input: { quantity: number; idempotencyKey?: string }): Promise<OkResponse | ApiFailure>
+  /** GET /api/global/marketplace/my-listings?status=. */
+  getGlobalMarketplaceMyListings(status?: string): Promise<({ ok: true; listings: MarketplaceListing[]; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** GET /api/global/marketplace/my-purchases?role=buyer|seller. */
+  getGlobalMarketplaceMyPurchases(role?: "buyer" | "seller"): Promise<({ ok: true; purchases: MarketplacePurchase[]; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** GET /api/global/marketplace/my-sales. */
+  getGlobalMarketplaceMySales(): Promise<({ ok: true; purchases: MarketplacePurchase[]; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** GET /api/global/marketplace/history?role=&materialId=. */
+  getGlobalMarketplaceHistory(role?: "buyer" | "seller", materialId?: string): Promise<({ ok: true; purchases: MarketplacePurchase[]; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** GET /api/global/marketplace/deliveries?role=&state=. */
+  getGlobalMarketplaceDeliveries(role?: "buyer" | "seller", state?: string): Promise<({ ok: true; deliveries: MarketplaceDelivery[]; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** GET /api/global/marketplace/returns?state=. */
+  getGlobalMarketplaceReturns(state?: string): Promise<({ ok: true; returns: MarketplaceReturn[]; serverTime?: number } & Record<string, unknown>) | ApiFailure>
+  /** GET /api/global/marketplace/stats?materialId=. */
+  getGlobalMarketplaceStats(materialId?: string): Promise<({ ok: true } & MarketplaceStats & Record<string, unknown>) | ApiFailure>
+  /** GET /api/global/marketplace/history/prices?materialId=&days=. */
+  getGlobalMarketplacePriceHistory(materialId?: string, days?: number): Promise<OkResponse | ApiFailure>
+  // --- end Mayor's World global material marketplace ---
   // --- Mayor's World Phase 3: global transport ---
   /** GET /api/global/routes?status=&mode= or ?graph=1. */
   getGlobalRoutes(query?: { status?: string; mode?: string; graph?: boolean }): Promise<GlobalRoutesResult | GlobalRouteGraphResult | ApiFailure>
@@ -2847,6 +2876,95 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     },
     ackGlobalDelivery: (deliveryId, outcome, idempotencyKey) =>
       generic("POST", `/api/global/deliveries/${encodeURIComponent(deliveryId)}/ack`, { outcome, ...(idempotencyKey ? { idempotencyKey } : {}) }),
+    // --- Mayor's World global material marketplace ---
+    async getGlobalMarketplaceListings(query = {}) {
+      const params = new URLSearchParams()
+      for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== "") params.set(k, String(v))
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/marketplace/listings${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.listings)) return r.json as unknown as { ok: true; listings: MarketplaceListing[] }
+      return failure(r)
+    },
+    async getGlobalMarketplaceListing(listingId) {
+      const r = await simple("GET", `/api/global/marketplace/listings/${encodeURIComponent(listingId)}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && r.json.listing && typeof r.json.listing === "object") return r.json as unknown as { ok: true; listing: MarketplaceListing }
+      return failure(r)
+    },
+    async createGlobalMarketplaceListing(input) {
+      const r = await simple("POST", "/api/global/marketplace/listings", input)
+      if (isFailure(r)) return r
+      const j = r.json
+      if (j?.ok === true && j.city && typeof j.cityVersion === "number") {
+        adopt(j.city as CityState, j.cityVersion, typeof j.serverTime === "number" ? j.serverTime : undefined)
+      }
+      if (j?.ok === true) return j as unknown as { ok: true; listing?: MarketplaceListing; city?: CityState; cityVersion?: number }
+      return failure(r)
+    },
+    cancelGlobalMarketplaceListing: (listingId, idempotencyKey) =>
+      generic("POST", `/api/global/marketplace/listings/${encodeURIComponent(listingId)}/cancel`, idempotencyKey ? { idempotencyKey } : {}),
+    purchaseGlobalMarketplaceListing: (listingId, input) =>
+      generic("POST", `/api/global/marketplace/listings/${encodeURIComponent(listingId)}/purchase`, input),
+    async getGlobalMarketplaceMyListings(status) {
+      const q = status ? `?status=${encodeURIComponent(status)}` : ""
+      const r = await simple("GET", `/api/global/marketplace/my-listings${q}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.listings)) return r.json as unknown as { ok: true; listings: MarketplaceListing[] }
+      return failure(r)
+    },
+    async getGlobalMarketplaceMyPurchases(role = "buyer") {
+      const r = await simple("GET", `/api/global/marketplace/my-purchases?role=${role}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.purchases)) return r.json as unknown as { ok: true; purchases: MarketplacePurchase[] }
+      return failure(r)
+    },
+    async getGlobalMarketplaceMySales() {
+      const r = await simple("GET", "/api/global/marketplace/my-sales")
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.purchases)) return r.json as unknown as { ok: true; purchases: MarketplacePurchase[] }
+      return failure(r)
+    },
+    async getGlobalMarketplaceHistory(role, materialId) {
+      const params = new URLSearchParams()
+      if (role) params.set("role", role)
+      if (materialId) params.set("materialId", materialId)
+      const q = params.toString()
+      const r = await simple("GET", `/api/global/marketplace/history${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.purchases)) return r.json as unknown as { ok: true; purchases: MarketplacePurchase[] }
+      return failure(r)
+    },
+    async getGlobalMarketplaceDeliveries(role = "buyer", state) {
+      const params = new URLSearchParams({ role })
+      if (state) params.set("state", state)
+      const r = await simple("GET", `/api/global/marketplace/deliveries?${params}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.deliveries)) return r.json as unknown as { ok: true; deliveries: MarketplaceDelivery[] }
+      return failure(r)
+    },
+    async getGlobalMarketplaceReturns(state) {
+      const q = state ? `?state=${encodeURIComponent(state)}` : ""
+      const r = await simple("GET", `/api/global/marketplace/returns${q}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && Array.isArray(r.json.returns)) return r.json as unknown as { ok: true; returns: MarketplaceReturn[] }
+      return failure(r)
+    },
+    async getGlobalMarketplaceStats(materialId) {
+      const q = materialId ? `?materialId=${encodeURIComponent(materialId)}` : ""
+      const r = await simple("GET", `/api/global/marketplace/stats${q}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true && typeof r.json.purchases === "number") return r.json as unknown as { ok: true } & MarketplaceStats & Record<string, unknown>
+      return failure(r)
+    },
+    getGlobalMarketplacePriceHistory: (materialId, days) => {
+      const params = new URLSearchParams()
+      if (materialId) params.set("materialId", materialId)
+      if (days) params.set("days", String(days))
+      const q = params.toString()
+      return generic("GET", `/api/global/marketplace/history/prices${q ? `?${q}` : ""}`)
+    },
+    // --- end Mayor's World global material marketplace ---
     // --- end Mayor's World Phase 2 ---
     // --- Mayor's World Phase 3: global transport ---
     async getGlobalRoutes(query = {}) {

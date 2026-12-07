@@ -103433,6 +103433,10 @@ var ERROR_CODES = {
 	insufficientFunds: "insufficient_funds",
 	insufficientInput: "insufficient_input",
 	listingUnavailable: "listing_unavailable",
+	insufficientStock: "insufficient_stock",
+	insufficientCc: "insufficient_cc",
+	duplicateRequest: "duplicate_request",
+	marketplaceTradeNotAllowed: "marketplace_trade_not_allowed",
 	regionCooldown: "region_cooldown",
 	regionFull: "region_full"
 };
@@ -103794,6 +103798,10 @@ function canonicalize(value) {
 /** SHA-256 over the key-order-independent JSON of the request body. */
 function hashRequest(body) {
 	return (0, node_crypto.createHash)("sha256").update(JSON.stringify(canonicalize(body) ?? null)).digest("hex");
+}
+/** Random idempotency key for clients that do not supply one. */
+function newIdempotencyKey() {
+	return (0, node_crypto.randomBytes)(16).toString("base64url");
 }
 /** Returns the stored record for (account, key), or null when the key was never applied. */
 async function findApplied(accountId, key, store = getRedis()) {
@@ -104689,25 +104697,25 @@ function storeGet(run) {
 	return withDatabaseGuard(withAuth(async (_req, ctx) => storeOutcomeResponse(await run(ctx.accountId), ctx.requestId, ctx.accountId)));
 }
 // app/api/airport/build/route.ts
-var route_exports$175 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$100,
-	dynamic: () => dynamic$175,
-	runtime: () => runtime$173
+var route_exports$187 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$103,
+	dynamic: () => dynamic$187,
+	runtime: () => runtime$185
 });
-var runtime$173 = "nodejs";
-var dynamic$175 = "force-dynamic";
+var runtime$185 = "nodejs";
+var dynamic$187 = "force-dynamic";
 /** POST /api/airport/build: pays the cost and starts the build timer (Req 15.3, 19.3). */
-var POST$100 = storePost(object({ ...mutationFields }).strict(), "airport_build", (base) => buildAirport(base));
+var POST$103 = storePost(object({ ...mutationFields }).strict(), "airport_build", (base) => buildAirport(base));
 // app/api/airport/claim/route.ts
-var route_exports$174 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$99,
-	dynamic: () => dynamic$174,
-	runtime: () => runtime$172
+var route_exports$186 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$102,
+	dynamic: () => dynamic$186,
+	runtime: () => runtime$184
 });
-var runtime$172 = "nodejs";
-var dynamic$174 = "force-dynamic";
+var runtime$184 = "nodejs";
+var dynamic$186 = "force-dynamic";
 /** POST /api/airport/claim: grants a finished dispatch's reward once (Req 15.9 to 15.11, 19.4). */
-var POST$99 = storePost(object({
+var POST$102 = storePost(object({
 	...mutationFields,
 	planeId: string().min(1).max(64)
 }).strict(), "airport_claim", (base, b) => claimPlaneReward({
@@ -104715,15 +104723,15 @@ var POST$99 = storePost(object({
 	planeId: b.planeId
 }));
 // app/api/airport/dispatch/route.ts
-var route_exports$173 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$98,
-	dynamic: () => dynamic$173,
-	runtime: () => runtime$171
+var route_exports$185 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$101,
+	dynamic: () => dynamic$185,
+	runtime: () => runtime$183
 });
-var runtime$171 = "nodejs";
-var dynamic$173 = "force-dynamic";
+var runtime$183 = "nodejs";
+var dynamic$185 = "force-dynamic";
 /** POST /api/airport/dispatch: sends a plane to an Airline_Destination (Req 15.6 to 15.8, 19.4). */
-var POST$98 = storePost(object({
+var POST$101 = storePost(object({
 	...mutationFields,
 	planeId: string().min(1).max(64),
 	destinationId: string().min(1).max(64)
@@ -104733,25 +104741,25 @@ var POST$98 = storePost(object({
 	destinationId: b.destinationId
 }));
 // app/api/airport/route.ts
-var route_exports$172 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$95,
-	dynamic: () => dynamic$172,
-	runtime: () => runtime$170
+var route_exports$184 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$105,
+	dynamic: () => dynamic$184,
+	runtime: () => runtime$182
 });
-var runtime$170 = "nodejs";
-var dynamic$172 = "force-dynamic";
+var runtime$182 = "nodejs";
+var dynamic$184 = "force-dynamic";
 /** GET /api/airport: Airport state, plane timers and destinations (Req 15.14, 19.2). */
-var GET$95 = storeGet((accountId) => getAirport(accountId));
+var GET$105 = storeGet((accountId) => getAirport(accountId));
 // app/api/airport/skip/route.ts
-var route_exports$171 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$97,
-	dynamic: () => dynamic$171,
-	runtime: () => runtime$169
+var route_exports$183 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$100,
+	dynamic: () => dynamic$183,
+	runtime: () => runtime$181
 });
-var runtime$169 = "nodejs";
-var dynamic$171 = "force-dynamic";
+var runtime$181 = "nodejs";
+var dynamic$183 = "force-dynamic";
 /** POST /api/airport/skip: pays SimCash to finish the build (Req 15.4, 19.3). */
-var POST$97 = storePost(object({ ...mutationFields }).strict(), "airport_skip", (base) => skipAirportTimer(base));
+var POST$100 = storePost(object({ ...mutationFields }).strict(), "airport_skip", (base) => skipAirportTimer(base));
 // lib/game/shipments.ts
 function hashString$3(text) {
 	let h = 0x811c9dc5;
@@ -107541,16 +107549,16 @@ async function loadSettledCity(accountId, clock = Date.now) {
 	};
 }
 // app/api/city/action/route.ts
-var route_exports$170 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$96,
-	dynamic: () => dynamic$170,
-	runtime: () => runtime$168
+var route_exports$182 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$99,
+	dynamic: () => dynamic$182,
+	runtime: () => runtime$180
 });
-var runtime$168 = "nodejs";
-var dynamic$170 = "force-dynamic";
+var runtime$180 = "nodejs";
+var dynamic$182 = "force-dynamic";
 var BodySchema$5 = preprocess(stripClientTimestamps, CityActionSchema);
 /** POST /api/city/action: runs one Engine Action through the pipeline (Req 9.4, 9.7, 9.10, 9.11). */
-var POST$96 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$99 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -107595,17 +107603,17 @@ async function migrateStoredCity(_accountId, _clock = Date.now) {
 	};
 }
 // app/api/city/migrate/route.ts
-var route_exports$169 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$95,
-	dynamic: () => dynamic$169
+var route_exports$181 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$98,
+	dynamic: () => dynamic$181
 });
-var dynamic$169 = "force-dynamic";
+var dynamic$181 = "force-dynamic";
 object({ save: object({
 	v: number$1().int().optional(),
 	city: record(string(), unknown())
 }) });
 /** POST /api/city/migrate: Local_Save upload. On Reddit there are no local saves; always invalid_save. */
-var POST$95 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
+var POST$98 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
 	const r = await migrateLocalSave(ctx.accountId, body.save);
 	if (!r.ok) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidSave);
@@ -107772,15 +107780,15 @@ async function convertLegacyTrade(accountId, _clock = Date.now, r = getRedis()) 
 	};
 }
 // app/api/city/route.ts
-var route_exports$168 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$94,
-	dynamic: () => dynamic$168,
-	runtime: () => runtime$167
+var route_exports$180 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$104,
+	dynamic: () => dynamic$180,
+	runtime: () => runtime$179
 });
-var runtime$167 = "nodejs";
-var dynamic$168 = "force-dynamic";
+var runtime$179 = "nodejs";
+var dynamic$180 = "force-dynamic";
 /** GET /api/city: the City settled to Server_Time, with `serverTime` and `cityVersion` (Req 9.5, 11.8). */
-var GET$94 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$104 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const redditUsername = await reddit.getCurrentUsername().catch(() => void 0);
 	const account = await ensureAccount(ctx.accountId, redditUsername);
 	if (!account.ok) return errorResponse(404, account.error);
@@ -108131,17 +108139,17 @@ async function transferBetweenCities(input) {
 	};
 }
 // app/api/city/satellite/route.ts
-var route_exports$167 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$93,
-	POST: () => POST$94,
-	dynamic: () => dynamic$167,
-	runtime: () => runtime$166
+var route_exports$179 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$103,
+	POST: () => POST$97,
+	dynamic: () => dynamic$179,
+	runtime: () => runtime$178
 });
-var runtime$166 = "nodejs";
-var dynamic$167 = "force-dynamic";
-var CreateSchema = object({ themeId: string().min(1).max(64) }).strict();
+var runtime$178 = "nodejs";
+var dynamic$179 = "force-dynamic";
+var CreateSchema$1 = object({ themeId: string().min(1).max(64) }).strict();
 /** GET /api/city/satellite: the Satellite_City settled to Server_Time, if any (Req 26.4, 26.9). */
-var GET$93 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$103 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getSatellite(ctx.accountId);
 	return okResponse({
 		satellite: r.satellite ? {
@@ -108169,12 +108177,12 @@ var GET$93 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/city/satellite: founds the Account's Satellite_City in a Themed_Region (Req 26.1-26.3). */
-var POST$94 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$97 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(CreateSchema, async (_req, body) => {
+	return withValidation(CreateSchema$1, async (_req, body) => {
 		try {
 			const r = await createSatellite(ctx.accountId, body.themeId);
 			if (!r.ok) {
@@ -108198,13 +108206,13 @@ var POST$94 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city/transfer/route.ts
-var route_exports$166 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$93,
-	dynamic: () => dynamic$166,
-	runtime: () => runtime$165
+var route_exports$178 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$96,
+	dynamic: () => dynamic$178,
+	runtime: () => runtime$177
 });
-var runtime$165 = "nodejs";
-var dynamic$166 = "force-dynamic";
+var runtime$177 = "nodejs";
+var dynamic$178 = "force-dynamic";
 var TransferSchema = object({
 	direction: _enum(["to_satellite", "to_main"]),
 	items: record(string().min(1).max(64), number$1()).refine((r) => Object.keys(r).length <= 64),
@@ -108213,7 +108221,7 @@ var TransferSchema = object({
 	idempotencyKey: string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
 }).strict();
 /** POST /api/city/transfer: moves items between the City and its Satellite_City atomically (Req 26.6-26.8). */
-var POST$93 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$96 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -109222,25 +109230,25 @@ function combatFailureResponse(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : f.error === ERROR_CODES.forbidden ? 403 : f.error === ERROR_CODES.versionConflict ? 409 : 400, f.error, f.fields);
 }
 // app/api/city-wars/attack/route.ts
-var route_exports$165 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$92,
-	dynamic: () => dynamic$165,
-	runtime: () => runtime$164
+var route_exports$177 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$95,
+	dynamic: () => dynamic$177,
+	runtime: () => runtime$176
 });
-var runtime$164 = "nodejs";
-var dynamic$165 = "force-dynamic";
-var Schema$59 = object({
+var runtime$176 = "nodejs";
+var dynamic$177 = "force-dynamic";
+var Schema$61 = object({
 	...combatBaseShape,
 	actionId: string().min(1).max(64),
 	targetAccountId: uuid().optional()
 }).strict();
 /** POST /api/city-wars/attack: Attack_Action on a rival member or a defence action (Req 7.4-7.7). */
-var POST$92 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$95 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$59, async (_req, body) => {
+	return withValidation(Schema$61, async (_req, body) => {
 		const key = resolveIdempotencyKey(req, body.idempotencyKey);
 		if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields);
 		if (!key.key) return errorResponse(400, ERROR_CODES.invalidRequest, { idempotencyKey: "required" });
@@ -109262,25 +109270,25 @@ var POST$92 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/disaster/route.ts
-var route_exports$164 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$91,
-	dynamic: () => dynamic$164,
-	runtime: () => runtime$163
+var route_exports$176 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$94,
+	dynamic: () => dynamic$176,
+	runtime: () => runtime$175
 });
-var runtime$163 = "nodejs";
-var dynamic$164 = "force-dynamic";
-var Schema$58 = object({
+var runtime$175 = "nodejs";
+var dynamic$176 = "force-dynamic";
+var Schema$60 = object({
 	...combatBaseShape,
 	cardId: string().min(1).max(64),
 	targetAccountId: uuid()
 }).strict();
 /** POST /api/city-wars/disaster: plays an owned Disaster_Card on a rival member (Req 8.2, 8.3). */
-var POST$91 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$94 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$58, async (_req, body) => {
+	return withValidation(Schema$60, async (_req, body) => {
 		const key = resolveIdempotencyKey(req, body.idempotencyKey);
 		if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields);
 		if (!key.key) return errorResponse(400, ERROR_CODES.invalidRequest, { idempotencyKey: "required" });
@@ -109308,14 +109316,14 @@ function competitionFailureResponse(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : f.error === ERROR_CODES.alreadyExists ? 409 : 400, f.error, f.fields);
 }
 // app/api/city-wars/matchmake/route.ts
-var route_exports$163 = /* @__PURE__ */ __exportAll({
+var route_exports$175 = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE$5,
-	POST: () => POST$90,
-	dynamic: () => dynamic$163,
-	runtime: () => runtime$162
+	POST: () => POST$93,
+	dynamic: () => dynamic$175,
+	runtime: () => runtime$174
 });
-var runtime$162 = "nodejs";
-var dynamic$163 = "force-dynamic";
+var runtime$174 = "nodejs";
+var dynamic$175 = "force-dynamic";
 var EmptySchema = object({}).strict();
 /**
 * POST /api/city-wars/matchmake: a Club leader puts the Club into the matching
@@ -109323,7 +109331,7 @@ var EmptySchema = object({}).strict();
 * the sweep runs and the caller's round is returned; `war` is null and
 * `searching` true until the Club is paired (Req 6.2-6.6, 30.1, 30.2).
 */
-var POST$90 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$93 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -109352,24 +109360,24 @@ var DELETE$5 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return okResponse({});
 }));
 // app/api/city-wars/monster/attack/route.ts
-var route_exports$162 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$89,
-	dynamic: () => dynamic$162,
-	runtime: () => runtime$161
+var route_exports$174 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$92,
+	dynamic: () => dynamic$174,
+	runtime: () => runtime$173
 });
-var runtime$161 = "nodejs";
-var dynamic$162 = "force-dynamic";
-var Schema$57 = object({
+var runtime$173 = "nodejs";
+var dynamic$174 = "force-dynamic";
+var Schema$59 = object({
 	...combatBaseShape,
 	actionId: string().min(1).max(64)
 }).strict();
 /** POST /api/city-wars/monster/attack: defence action against the round's monster (Req 9.2, 9.4). */
-var POST$89 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$92 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$57, async (_req, body) => {
+	return withValidation(Schema$59, async (_req, body) => {
 		const key = resolveIdempotencyKey(req, body.idempotencyKey);
 		if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields);
 		if (!key.key) return errorResponse(400, ERROR_CODES.invalidRequest, { idempotencyKey: "required" });
@@ -109391,24 +109399,24 @@ var POST$89 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/repair/route.ts
-var route_exports$161 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$88,
-	dynamic: () => dynamic$161,
-	runtime: () => runtime$160
+var route_exports$173 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$91,
+	dynamic: () => dynamic$173,
+	runtime: () => runtime$172
 });
-var runtime$160 = "nodejs";
-var dynamic$161 = "force-dynamic";
-var Schema$56 = object({
+var runtime$172 = "nodejs";
+var dynamic$173 = "force-dynamic";
+var Schema$58 = object({
 	...combatBaseShape,
 	buildingId: string().min(1).max(128)
 }).strict();
 /** POST /api/city-wars/repair: repairs a damaged building for a cost (Req 7.9). */
-var POST$88 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$91 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$56, async (_req, body) => {
+	return withValidation(Schema$58, async (_req, body) => {
 		const key = resolveIdempotencyKey(req, body.idempotencyKey);
 		if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields);
 		if (!key.key) return errorResponse(400, ERROR_CODES.invalidRequest, { idempotencyKey: "required" });
@@ -109430,15 +109438,15 @@ var POST$88 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/route.ts
-var route_exports$160 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$92,
-	dynamic: () => dynamic$160,
-	runtime: () => runtime$159
+var route_exports$172 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$102,
+	dynamic: () => dynamic$172,
+	runtime: () => runtime$171
 });
-var runtime$159 = "nodejs";
-var dynamic$160 = "force-dynamic";
+var runtime$171 = "nodejs";
+var dynamic$172 = "force-dynamic";
 /** GET /api/city-wars: the caller's Club round (current or latest), scores and reward states (Req 30.3, 30.5-30.8). */
-var GET$92 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$102 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getCityWar(ctx.accountId);
 	if (!r.ok) return competitionFailureResponse(ctx, r);
 	return okResponse({
@@ -109527,14 +109535,14 @@ async function listClubMessages(accountId, since) {
 	};
 }
 // app/api/clubs/chat/route.ts
-var route_exports$159 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$91,
-	POST: () => POST$87,
-	dynamic: () => dynamic$159,
-	runtime: () => runtime$158
+var route_exports$171 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$101,
+	POST: () => POST$90,
+	dynamic: () => dynamic$171,
+	runtime: () => runtime$170
 });
-var runtime$158 = "nodejs";
-var dynamic$159 = "force-dynamic";
+var runtime$170 = "nodejs";
+var dynamic$171 = "force-dynamic";
 var SendSchema = object({ text: string().max(5e3) }).strict();
 function failureResponse$3(ctx, f) {
 	logRejection(ctx.requestId, ctx.accountId, f.error);
@@ -109542,14 +109550,14 @@ function failureResponse$3(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.forbidden ? 403 : 400, f.error, f.fields);
 }
 /** GET /api/clubs/chat[?since=<cursor>]: own-Club history (latest 100, oldest first) or messages after the cursor. */
-var GET$91 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$101 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const since = new URL(req.url).searchParams.get("since") ?? void 0;
 	const r = await listClubMessages(ctx.accountId, since);
 	if (!r.ok) return failureResponse$3(ctx, r);
 	return okResponse({ messages: r.messages }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/clubs/chat: `{text}` sends a message to the caller's Club (Req 29.7-29.10, 29.17). */
-var POST$87 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$90 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -109561,15 +109569,15 @@ var POST$87 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/clubs/route.ts
-var route_exports$158 = /* @__PURE__ */ __exportAll({
+var route_exports$170 = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE$4,
-	GET: () => GET$90,
-	POST: () => POST$86,
-	dynamic: () => dynamic$158,
-	runtime: () => runtime$157
+	GET: () => GET$100,
+	POST: () => POST$89,
+	dynamic: () => dynamic$170,
+	runtime: () => runtime$169
 });
-var runtime$157 = "nodejs";
-var dynamic$158 = "force-dynamic";
+var runtime$169 = "nodejs";
+var dynamic$170 = "force-dynamic";
 var PostSchema$3 = discriminatedUnion("action", [
 	object({
 		action: literal("create"),
@@ -109606,7 +109614,7 @@ function respond(ctx, r) {
 	return okResponse(rest);
 }
 /** GET /api/clubs: the caller's Club (with members) and Clubs it can join. */
-var GET$90 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$100 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const club = await getOwnClub(ctx.accountId);
 	return okResponse({
 		club,
@@ -109614,7 +109622,7 @@ var GET$90 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/clubs: `{action: create|join|invite|leave|transfer|setRole, ...}` (Req 29.1-29.6, 29.13-29.15). */
-var POST$86 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$89 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -111366,16 +111374,16 @@ async function recordDailySnapshot(now = Date.now(), r = getRedis()) {
 	return snap;
 }
 // app/api/community/action/route.ts
-var route_exports$157 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$85,
-	dynamic: () => dynamic$157,
-	runtime: () => runtime$156
+var route_exports$169 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$88,
+	dynamic: () => dynamic$169,
+	runtime: () => runtime$168
 });
-var runtime$156 = "nodejs";
-var dynamic$157 = "force-dynamic";
+var runtime$168 = "nodejs";
+var dynamic$169 = "force-dynamic";
 var BodySchema$4 = preprocess(stripClientTimestamps, CityActionSchema);
 /** POST /api/community/action: one allowlisted City Action against the shared city, paid from the player's wallet. */
-var POST$85 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$88 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -111435,18 +111443,18 @@ var POST$85 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/community/activity/route.ts
-var route_exports$156 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$89,
-	dynamic: () => dynamic$156,
-	runtime: () => runtime$155
+var route_exports$168 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$99,
+	dynamic: () => dynamic$168,
+	runtime: () => runtime$167
 });
-var runtime$155 = "nodejs";
-var dynamic$156 = "force-dynamic";
+var runtime$167 = "nodejs";
+var dynamic$168 = "force-dynamic";
 /**
 * GET /api/community/activity: rank, points, progress toward the next rank and voting eligibility.
 * Defaults to the caller; `?playerId=t2_...` shows another player (rank and activity are public).
 */
-var GET$89 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$99 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const now = Date.now();
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	await ensureCommunityCity(now);
@@ -111457,19 +111465,19 @@ var GET$89 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return okResponse({ profile: await getActivityProfile(playerId, now) }, { headers: { "Cache-Control": "no-store" } });
 }));
 // app/api/community/city/route.ts
-var route_exports$155 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$88,
-	dynamic: () => dynamic$155,
-	runtime: () => runtime$154
+var route_exports$167 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$98,
+	dynamic: () => dynamic$167,
+	runtime: () => runtime$166
 });
-var runtime$154 = "nodejs";
-var dynamic$155 = "force-dynamic";
+var runtime$166 = "nodejs";
+var dynamic$167 = "force-dynamic";
 /**
 * GET /api/community/city: the ONE shared city, settled to Server_Time, plus the caller's player.
 * `?sinceVersion=N` makes polling cheap: when nothing has been committed since N the response is
 * `{ ok: true, unchanged: true }` without loading or sending the city document.
 */
-var GET$88 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$98 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	const now = Date.now();
 	await ensureCommunityCity(now);
@@ -111497,15 +111505,15 @@ var GET$88 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 // app/api/community/feed/route.ts
-var route_exports$154 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$87,
-	dynamic: () => dynamic$154,
-	runtime: () => runtime$153
+var route_exports$166 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$97,
+	dynamic: () => dynamic$166,
+	runtime: () => runtime$165
 });
-var runtime$153 = "nodejs";
-var dynamic$154 = "force-dynamic";
+var runtime$165 = "nodejs";
+var dynamic$166 = "force-dynamic";
 /** GET /api/community/feed: recent activity (newest first) and the contribution leaderboard. */
-var GET$87 = withDatabaseGuard(withAuth(async (req) => {
+var GET$97 = withDatabaseGuard(withAuth(async (req) => {
 	const limit = Math.min(100, Math.max(1, Number(new URL(req.url).searchParams.get("limit")) || 50));
 	const [activity, leaderboard] = await Promise.all([getActivity(limit), getContributionLeaderboard(20)]);
 	return okResponse({
@@ -111514,15 +111522,15 @@ var GET$87 = withDatabaseGuard(withAuth(async (req) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 // app/api/community/leaderboard/route.ts
-var route_exports$153 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$86,
-	dynamic: () => dynamic$153,
-	runtime: () => runtime$152
+var route_exports$165 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$96,
+	dynamic: () => dynamic$165,
+	runtime: () => runtime$164
 });
-var runtime$152 = "nodejs";
-var dynamic$153 = "force-dynamic";
+var runtime$164 = "nodejs";
+var dynamic$165 = "force-dynamic";
 /** GET /api/community/leaderboard?board=30d|week|all|newcomers&limit=20: ranked by verified activity score. */
-var GET$86 = withDatabaseGuard(withAuth(async (req) => {
+var GET$96 = withDatabaseGuard(withAuth(async (req) => {
 	const url = new URL(req.url);
 	const board = url.searchParams.get("board") ?? "30d";
 	if (!LEADERBOARD_BOARDS.includes(board)) return errorResponse(400, ERROR_CODES.invalidRequest);
@@ -111532,16 +111540,16 @@ var GET$86 = withDatabaseGuard(withAuth(async (req) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 // app/api/community/me/route.ts
-var route_exports$152 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$85,
-	POST: () => POST$84,
-	dynamic: () => dynamic$152,
-	runtime: () => runtime$151
+var route_exports$164 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$95,
+	POST: () => POST$87,
+	dynamic: () => dynamic$164,
+	runtime: () => runtime$163
 });
-var runtime$151 = "nodejs";
-var dynamic$152 = "force-dynamic";
+var runtime$163 = "nodejs";
+var dynamic$164 = "force-dynamic";
 /** GET /api/community/me: the caller's wallet, work orders, role and stats. */
-var GET$85 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$95 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	const now = Date.now();
 	await ensureCommunityCity(now);
@@ -111550,7 +111558,7 @@ var GET$85 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 }));
 var RoleBody = strictObject({ role: _enum(COMMUNITY_ROLES) });
 /** POST /api/community/me: choose a role (a specialisation, not a permission). */
-var POST$84 = withDatabaseGuard(withAuth(async (req, ctx) => withValidation(RoleBody, async (_req, body) => {
+var POST$87 = withDatabaseGuard(withAuth(async (req, ctx) => withValidation(RoleBody, async (_req, body) => {
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	const now = Date.now();
 	await ensureCommunityCity(now);
@@ -111560,14 +111568,14 @@ var POST$84 = withDatabaseGuard(withAuth(async (req, ctx) => withValidation(Role
 	return okResponse({ me: await loadMe(updated, await isModerator(ctx.accountId, updated.username), now) });
 })(req, ctx)));
 // app/api/community/mod/route.ts
-var route_exports$151 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$84,
-	POST: () => POST$83,
-	dynamic: () => dynamic$151,
-	runtime: () => runtime$150
+var route_exports$163 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$94,
+	POST: () => POST$86,
+	dynamic: () => dynamic$163,
+	runtime: () => runtime$162
 });
-var runtime$150 = "nodejs";
-var dynamic$151 = "force-dynamic";
+var runtime$162 = "nodejs";
+var dynamic$163 = "force-dynamic";
 var playerId = string().min(1).max(64);
 var BodySchema$3 = discriminatedUnion("action", [
 	strictObject({
@@ -111596,12 +111604,12 @@ async function requireModerator(accountId) {
 	return await isModerator(accountId, username) ? username : null;
 }
 /** GET /api/community/mod: the moderator audit log (moderators only). */
-var GET$84 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$94 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	if (!await requireModerator(ctx.accountId)) return errorResponse(403, ERROR_CODES.forbidden);
 	return okResponse({ audit: await getAuditLog(100) }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/community/mod: appoint/revoke Stewards, override or freeze a rank (moderators only, audit-logged). */
-var POST$83 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$86 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -111622,19 +111630,19 @@ var POST$83 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/community/storage-expansion/route.ts
-var route_exports$150 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$82,
-	dynamic: () => dynamic$150,
-	runtime: () => runtime$149
+var route_exports$162 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$85,
+	dynamic: () => dynamic$162,
+	runtime: () => runtime$161
 });
-var runtime$149 = "nodejs";
-var dynamic$150 = "force-dynamic";
+var runtime$161 = "nodejs";
+var dynamic$162 = "force-dynamic";
 var BodySchema$2 = strictObject({
 	cityVersion: number$1().int().min(0).max(Number.MAX_SAFE_INTEGER),
 	idempotencyKey: string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
 });
 /** POST /api/community/storage-expansion: one storage expansion on the shared city (moderators). */
-var POST$82 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$85 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -111690,15 +111698,15 @@ var POST$82 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/community/treasury/route.ts
-var route_exports$149 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$83,
-	dynamic: () => dynamic$149,
-	runtime: () => runtime$148
+var route_exports$161 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$93,
+	dynamic: () => dynamic$161,
+	runtime: () => runtime$160
 });
-var runtime$148 = "nodejs";
-var dynamic$149 = "force-dynamic";
+var runtime$160 = "nodejs";
+var dynamic$161 = "force-dynamic";
 /** GET /api/community/treasury: treasury, today's spending budget, what's allocated/spent, and the per-rank limits. */
-var GET$83 = withDatabaseGuard(withAuth(async () => {
+var GET$93 = withDatabaseGuard(withAuth(async () => {
 	const now = Date.now();
 	await ensureCommunityCity(now);
 	return okResponse({ treasury: await getTreasuryView(now) }, { headers: { "Cache-Control": "no-store" } });
@@ -111989,17 +111997,17 @@ async function getSubmissionSnapshot(submissionAccountId, now = Date.now()) {
 	return (await docGet(TABLE$5, `comp:${competitionWindow(now).startsAt}`, getRedis()))?.submissions.find((s) => s.playerId === submissionAccountId)?.snapshot ?? null;
 }
 // app/api/competitions/route.ts
-var route_exports$148 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$82,
-	POST: () => POST$81,
-	dynamic: () => dynamic$148,
-	runtime: () => runtime$147
+var route_exports$160 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$92,
+	POST: () => POST$84,
+	dynamic: () => dynamic$160,
+	runtime: () => runtime$159
 });
-var runtime$147 = "nodejs";
-var dynamic$148 = "force-dynamic";
+var runtime$159 = "nodejs";
+var dynamic$160 = "force-dynamic";
 var SubmitSchema = object({}).strict();
 /** GET /api/competitions: current Design_Competition with ranked entries; `?snapshot=<accountId>` returns one entry's City snapshot. */
-var GET$82 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$92 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const snapshotOf = new URL(req.url).searchParams.get("snapshot");
 	if (snapshotOf !== null) {
 		if (!uuid().safeParse(snapshotOf).success) return errorResponse(400, ERROR_CODES.invalidRequest, { snapshot: "invalid" });
@@ -112010,7 +112018,7 @@ var GET$82 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return okResponse({ competition: await getCurrentCompetition(ctx.accountId) }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/competitions: submits a snapshot of the caller's City (Req 27.1-27.3). */
-var POST$81 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$84 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -112022,16 +112030,16 @@ var POST$81 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/competitions/votes/route.ts
-var route_exports$147 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$80,
-	dynamic: () => dynamic$147,
-	runtime: () => runtime$146
+var route_exports$159 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$83,
+	dynamic: () => dynamic$159,
+	runtime: () => runtime$158
 });
-var runtime$146 = "nodejs";
-var dynamic$147 = "force-dynamic";
+var runtime$158 = "nodejs";
+var dynamic$159 = "force-dynamic";
 var VoteSchema = object({ submissionAccountId: uuid() }).strict();
 /** POST /api/competitions/votes: one vote on another Player's submission (Req 27.4-27.6). */
-var POST$80 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$83 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -113032,15 +113040,15 @@ function claimContestAssignment(input) {
 	});
 }
 // app/api/contest/claim/route.ts
-var route_exports$146 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$79,
-	dynamic: () => dynamic$146,
-	runtime: () => runtime$145
+var route_exports$158 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$82,
+	dynamic: () => dynamic$158,
+	runtime: () => runtime$157
 });
-var runtime$145 = "nodejs";
-var dynamic$146 = "force-dynamic";
+var runtime$157 = "nodejs";
+var dynamic$158 = "force-dynamic";
 /** POST /api/contest/claim: claims one completed Assignment once per week (Req 9.10 to 9.12, 9.18). */
-var POST$79 = storePost(object({
+var POST$82 = storePost(object({
 	...mutationFields,
 	templateId: string().min(1).max(64)
 }).strict(), "contest_claim", (base, b) => claimContestAssignment({
@@ -113048,15 +113056,15 @@ var POST$79 = storePost(object({
 	templateId: b.templateId
 }));
 // app/api/contest/pick/route.ts
-var route_exports$145 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$78,
-	dynamic: () => dynamic$145,
-	runtime: () => runtime$144
+var route_exports$157 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$81,
+	dynamic: () => dynamic$157,
+	runtime: () => runtime$156
 });
-var runtime$144 = "nodejs";
-var dynamic$145 = "force-dynamic";
+var runtime$156 = "nodejs";
+var dynamic$157 = "force-dynamic";
 /** POST /api/contest/pick: picks an offered choice for a slot and starts its timer (Req 8.1). */
-var POST$78 = storePost(object({
+var POST$81 = storePost(object({
 	...mutationFields,
 	slotIndex: number$1().int().min(0),
 	choiceId: string().min(1).max(64)
@@ -113066,15 +113074,15 @@ var POST$78 = storePost(object({
 	choiceId: b.choiceId
 }));
 // app/api/contest/reroll/route.ts
-var route_exports$144 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$77,
-	dynamic: () => dynamic$144,
-	runtime: () => runtime$143
+var route_exports$156 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$80,
+	dynamic: () => dynamic$156,
+	runtime: () => runtime$155
 });
-var runtime$143 = "nodejs";
-var dynamic$144 = "force-dynamic";
+var runtime$155 = "nodejs";
+var dynamic$156 = "force-dynamic";
 /** POST /api/contest/reroll: rerolls a slot's choices and charges the Reroll cost (Req 8.2). */
-var POST$77 = storePost(object({
+var POST$80 = storePost(object({
 	...mutationFields,
 	slotIndex: number$1().int().min(0)
 }).strict(), "contest_reroll", (base, b) => rerollContestSlot({
@@ -113082,15 +113090,15 @@ var POST$77 = storePost(object({
 	slotIndex: b.slotIndex
 }));
 // app/api/contest/route.ts
-var route_exports$143 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$81,
-	dynamic: () => dynamic$143,
-	runtime: () => runtime$142
+var route_exports$155 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$91,
+	dynamic: () => dynamic$155,
+	runtime: () => runtime$154
 });
-var runtime$142 = "nodejs";
-var dynamic$143 = "force-dynamic";
+var runtime$154 = "nodejs";
+var dynamic$155 = "force-dynamic";
 /** GET /api/contest: current Assignments, progress, claim states and League (Req 9.18). */
-var GET$81 = storeGet((accountId) => getContest(accountId));
+var GET$91 = storeGet((accountId) => getContest(accountId));
 var CONTRACT_MESSAGE_CODES = [
 	{
 		id: "fair_deal",
@@ -113468,13 +113476,13 @@ async function listContracts(accountId, opts = {}) {
 	return Promise.all(docs.map((d) => enrich(toContract(d), r)));
 }
 // app/api/contracts/[id]/[action]/route.ts
-var route_exports$142 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$76,
-	dynamic: () => dynamic$142,
-	runtime: () => runtime$141
+var route_exports$154 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$79,
+	dynamic: () => dynamic$154,
+	runtime: () => runtime$153
 });
-var runtime$141 = "nodejs";
-var dynamic$142 = "force-dynamic";
+var runtime$153 = "nodejs";
+var dynamic$154 = "force-dynamic";
 var ActionSchema = _enum([
 	"accept",
 	"cancel",
@@ -113482,7 +113490,7 @@ var ActionSchema = _enum([
 ]);
 var BodySchema$1 = object({ idempotencyKey: idempotencyKeyField }).strict();
 /** POST /api/contracts/:id/:action where action is accept, cancel or decline (Req 16.5-16.10). */
-var POST$76 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$79 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -113516,14 +113524,14 @@ var POST$76 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	})(req, ctx);
 }));
 // app/api/contracts/route.ts
-var route_exports$141 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$80,
-	POST: () => POST$75,
-	dynamic: () => dynamic$141,
-	runtime: () => runtime$140
+var route_exports$153 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$90,
+	POST: () => POST$78,
+	dynamic: () => dynamic$153,
+	runtime: () => runtime$152
 });
-var runtime$140 = "nodejs";
-var dynamic$141 = "force-dynamic";
+var runtime$152 = "nodejs";
+var dynamic$153 = "force-dynamic";
 var SideSchema = object({
 	items: record(string(), number$1()).optional(),
 	simoleons: number$1().optional()
@@ -113544,14 +113552,14 @@ var StatusSchema$1 = _enum([
 	"expired"
 ]);
 /** GET /api/contracts: the Account's contracts (optional `?status=`). */
-var GET$80 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$90 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const raw = new URL(req.url).searchParams.get("status");
 	const status = raw === null ? void 0 : StatusSchema$1.safeParse(raw);
 	if (status && !status.success) return errorResponse(400, ERROR_CODES.invalidRequest, { status: "invalid" });
 	return okResponse({ contracts: await listContracts(ctx.accountId, { status: status?.data }) }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/contracts: proposes a Trade_Contract and escrows the offered goods (Req 16.1-16.4, 16.11, 16.12). */
-var POST$75 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$78 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -113866,19 +113874,19 @@ async function claimChallengeReward(input) {
 	};
 }
 // app/api/design-challenges/claim/route.ts
-var route_exports$140 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$74,
-	dynamic: () => dynamic$140,
-	runtime: () => runtime$139
+var route_exports$152 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$77,
+	dynamic: () => dynamic$152,
+	runtime: () => runtime$151
 });
-var runtime$139 = "nodejs";
-var dynamic$140 = "force-dynamic";
+var runtime$151 = "nodejs";
+var dynamic$152 = "force-dynamic";
 var ClaimSchema$1 = object({
 	rewardId: string().regex(/^[a-z0-9_]{1,64}$/),
 	idempotencyKey: string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
 }).strict();
 /** POST /api/design-challenges/claim: claims one reward-track entry (Req 14.6, 14.9). */
-var POST$74 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$77 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -113905,15 +113913,15 @@ var POST$74 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/design-challenges/route.ts
-var route_exports$139 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$79,
-	dynamic: () => dynamic$139,
-	runtime: () => runtime$138
+var route_exports$151 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$89,
+	dynamic: () => dynamic$151,
+	runtime: () => runtime$150
 });
-var runtime$138 = "nodejs";
-var dynamic$139 = "force-dynamic";
+var runtime$150 = "nodejs";
+var dynamic$151 = "force-dynamic";
 /** GET /api/design-challenges: the current Design_Challenge with the Account's progress (Req 14.1, 14.2). */
-var GET$79 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$89 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getDesignChallenge(ctx.accountId);
 	if (!r.ok) {
 		logRejection(ctx.requestId, ctx.accountId, r.error);
@@ -114067,15 +114075,15 @@ function collectEpicTokensOp(input) {
 	});
 }
 // app/api/epic-projects/collect/route.ts
-var route_exports$138 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$73,
-	dynamic: () => dynamic$138,
-	runtime: () => runtime$137
+var route_exports$150 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$76,
+	dynamic: () => dynamic$150,
+	runtime: () => runtime$149
 });
-var runtime$137 = "nodejs";
-var dynamic$138 = "force-dynamic";
+var runtime$149 = "nodejs";
+var dynamic$150 = "force-dynamic";
 /** POST /api/epic-projects/collect: collects Speed-Up Token Parts from an Epic Building. */
-var POST$73 = storePost(object({
+var POST$76 = storePost(object({
 	...mutationFields,
 	buildingId: string().min(1).max(64)
 }).strict(), "epic_collect", (base, b) => collectEpicTokensOp({
@@ -114083,25 +114091,25 @@ var POST$73 = storePost(object({
 	buildingId: b.buildingId
 }));
 // app/api/epic-projects/route.ts
-var route_exports$137 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$78,
-	dynamic: () => dynamic$137,
-	runtime: () => runtime$136
+var route_exports$149 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$88,
+	dynamic: () => dynamic$149,
+	runtime: () => runtime$148
 });
-var runtime$136 = "nodejs";
-var dynamic$137 = "force-dynamic";
+var runtime$148 = "nodejs";
+var dynamic$149 = "force-dynamic";
 /** GET /api/epic-projects: project catalogue and the city's progress (Req 16.11). */
-var GET$78 = storeGet((accountId) => getEpicProjects(accountId));
+var GET$88 = storeGet((accountId) => getEpicProjects(accountId));
 // app/api/epic-projects/select/route.ts
-var route_exports$136 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$72,
-	dynamic: () => dynamic$136,
-	runtime: () => runtime$135
+var route_exports$148 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$75,
+	dynamic: () => dynamic$148,
+	runtime: () => runtime$147
 });
-var runtime$135 = "nodejs";
-var dynamic$136 = "force-dynamic";
+var runtime$147 = "nodejs";
+var dynamic$148 = "force-dynamic";
 /** POST /api/epic-projects/select: places or moves the Epic Project helmet (charges the move fee). */
-var POST$72 = storePost(object({
+var POST$75 = storePost(object({
 	...mutationFields,
 	buildingId: string().min(1).max(64),
 	specializationId: string().min(1).max(64)
@@ -114111,15 +114119,15 @@ var POST$72 = storePost(object({
 	specializationId: b.specializationId
 }));
 // app/api/epic-projects/start/route.ts
-var route_exports$135 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$71,
-	dynamic: () => dynamic$135,
-	runtime: () => runtime$134
+var route_exports$147 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$74,
+	dynamic: () => dynamic$147,
+	runtime: () => runtime$146
 });
-var runtime$134 = "nodejs";
-var dynamic$135 = "force-dynamic";
+var runtime$146 = "nodejs";
+var dynamic$147 = "force-dynamic";
 /** POST /api/epic-projects/start: starts an Epic Project on an eligible zone (Epic Projects rebuild). */
-var POST$71 = storePost(object({
+var POST$74 = storePost(object({
 	...mutationFields,
 	buildingId: string().min(1).max(64),
 	specializationId: string().min(1).max(64)
@@ -114129,15 +114137,15 @@ var POST$71 = storePost(object({
 	specializationId: b.specializationId
 }));
 // app/api/epic-projects/task/route.ts
-var route_exports$134 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$70,
-	dynamic: () => dynamic$134,
-	runtime: () => runtime$133
+var route_exports$146 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$73,
+	dynamic: () => dynamic$146,
+	runtime: () => runtime$145
 });
-var runtime$133 = "nodejs";
-var dynamic$134 = "force-dynamic";
+var runtime$145 = "nodejs";
+var dynamic$146 = "force-dynamic";
 /** POST /api/epic-projects/task: completes one Epic Task, deducting its item and awarding Epic Points. */
-var POST$70 = storePost(object({
+var POST$73 = storePost(object({
 	...mutationFields,
 	taskId: string().min(1).max(96)
 }).strict(), "epic_task", (base, b) => completeEpicTaskOp({
@@ -114145,15 +114153,15 @@ var POST$70 = storePost(object({
 	taskId: b.taskId
 }));
 // app/api/epic-projects/upgrade/route.ts
-var route_exports$133 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$69,
-	dynamic: () => dynamic$133,
-	runtime: () => runtime$132
+var route_exports$145 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$72,
+	dynamic: () => dynamic$145,
+	runtime: () => runtime$144
 });
-var runtime$132 = "nodejs";
-var dynamic$133 = "force-dynamic";
+var runtime$144 = "nodejs";
+var dynamic$145 = "force-dynamic";
 /** POST /api/epic-projects/upgrade: converts the finished project's zone into an Epic Building. */
-var POST$69 = storePost(object({ ...mutationFields }).strict(), "epic_upgrade", (base) => upgradeEpicProjectOp(base));
+var POST$72 = storePost(object({ ...mutationFields }).strict(), "epic_upgrade", (base) => upgradeEpicProjectOp(base));
 // lib/game/friends.ts
 /** The UTC day (YYYY-MM-DD) containing `now`; a gift resets at 00:00:00 UTC (Req 20.10, 20.11). */
 function utcDay(now) {
@@ -114356,16 +114364,16 @@ async function giftFriend(visitorId, hostId, now = Date.now()) {
 	};
 }
 // app/api/friends/gift/route.ts
-var route_exports$132 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$68,
-	dynamic: () => dynamic$132,
-	runtime: () => runtime$131
+var route_exports$144 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$71,
+	dynamic: () => dynamic$144,
+	runtime: () => runtime$143
 });
-var runtime$131 = "nodejs";
-var dynamic$132 = "force-dynamic";
+var runtime$143 = "nodejs";
+var dynamic$144 = "force-dynamic";
 var GiftSchema = object({ accountId: uuid() }).strict();
 /** POST /api/friends/gift: `{accountId}` gifts a Friend once per UTC day (Req 20.10, 20.11). */
-var POST$68 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$71 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -114391,15 +114399,15 @@ var POST$68 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/friends/route.ts
-var route_exports$131 = /* @__PURE__ */ __exportAll({
+var route_exports$143 = /* @__PURE__ */ __exportAll({
 	DELETE: () => DELETE$3,
-	GET: () => GET$77,
-	POST: () => POST$67,
-	dynamic: () => dynamic$131,
-	runtime: () => runtime$130
+	GET: () => GET$87,
+	POST: () => POST$70,
+	dynamic: () => dynamic$143,
+	runtime: () => runtime$142
 });
-var runtime$130 = "nodejs";
-var dynamic$131 = "force-dynamic";
+var runtime$142 = "nodejs";
+var dynamic$143 = "force-dynamic";
 var PostSchema$2 = object({
 	action: _enum(["request", "accept"]),
 	accountId: uuid().optional(),
@@ -114411,11 +114419,11 @@ function failureResponse$1(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : 400, f.error, f.fields);
 }
 /** GET /api/friends: Friends plus incoming and outgoing pending requests (poll for notifications, Req 20.5). */
-var GET$77 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$87 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	return okResponse(await listFriends(ctx.accountId), { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/friends: `{action:"request"|"accept", accountId | username}` (Req 20.5, 20.6, 20.8, 20.9). */
-var POST$67 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$70 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -114448,15 +114456,15 @@ var DELETE$3 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/friends/search/route.ts
-var route_exports$130 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$76,
-	dynamic: () => dynamic$130,
-	runtime: () => runtime$129
+var route_exports$142 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$86,
+	dynamic: () => dynamic$142,
+	runtime: () => runtime$141
 });
-var runtime$129 = "nodejs";
-var dynamic$130 = "force-dynamic";
+var runtime$141 = "nodejs";
+var dynamic$142 = "force-dynamic";
 /** GET /api/friends/search?q=: up to 20 Accounts whose username matches `q` (2+ characters; Req 4.2). */
-var GET$76 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$86 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const q = (new URL(req.url).searchParams.get("q") ?? "").trim();
 	if (q.length < 2 || q.length > 64) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidRequest);
@@ -114878,6 +114886,13 @@ function globalResponse(ctx, r, pick) {
 		logRejection(ctx.requestId, ctx.accountId, `global_${r.error}`);
 		if (r.error === "not_found") return errorResponse(404, ERROR_CODES.notFound);
 		if (r.error === "unauthenticated") return errorResponse(401, ERROR_CODES.unauthenticated);
+		if (r.error === "forbidden" || r.error === "marketplace_trade_not_allowed") return errorResponse(403, r.error === "marketplace_trade_not_allowed" ? ERROR_CODES.marketplaceTradeNotAllowed : ERROR_CODES.forbidden);
+		if (r.error === "insufficient_cc") return errorResponse(409, ERROR_CODES.insufficientCc);
+		if (r.error === "insufficient_stock") return errorResponse(409, ERROR_CODES.insufficientStock);
+		if (r.error === "listing_unavailable") return errorResponse(409, ERROR_CODES.listingUnavailable);
+		if (r.error === "city_daily_limit" || r.error === "member_daily_limit") return errorResponse(429, ERROR_CODES.limitExceeded);
+		if (r.error === "restricted_good" || r.error === "city_not_active") return errorResponse(403, ERROR_CODES.forbidden);
+		if (r.status !== void 0 && r.status >= 400 && r.status < 500) return errorResponse(r.status, ERROR_CODES.invalidRequest);
 		return errorResponse(503, ERROR_CODES.databaseUnavailable);
 	}
 	const { ok: _ok, ...rest } = r;
@@ -114887,92 +114902,92 @@ function globalResponse(ctx, r, pick) {
 	});
 }
 // app/api/global/awards/route.ts
-var route_exports$129 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$75,
-	dynamic: () => dynamic$129,
-	runtime: () => runtime$128
+var route_exports$141 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$85,
+	dynamic: () => dynamic$141,
+	runtime: () => runtime$140
 });
-var runtime$128 = "nodejs";
-var dynamic$129 = "force-dynamic";
+var runtime$140 = "nodejs";
+var dynamic$141 = "force-dynamic";
 /** GET /api/global/awards?limit=: public award history board. */
-var GET$75 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$85 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalAwardBoard(Number(new URL(req.url).searchParams.get("limit")) || void 0));
 }));
 // app/api/global/cities/[cityId]/awards/route.ts
-var route_exports$128 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$74,
-	dynamic: () => dynamic$128,
-	runtime: () => runtime$127
+var route_exports$140 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$84,
+	dynamic: () => dynamic$140,
+	runtime: () => runtime$139
 });
-var runtime$127 = "nodejs";
-var dynamic$128 = "force-dynamic";
+var runtime$139 = "nodejs";
+var dynamic$140 = "force-dynamic";
 /** GET /api/global/cities/:cityId/awards: a city's honour roll. */
-var GET$74 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+var GET$84 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const { cityId } = await route.params;
 	return globalResponse(ctx, await globalCityAwards(cityId));
 }));
 // app/api/global/cities/[cityId]/bookmark/route.ts
-var route_exports$127 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$66,
-	dynamic: () => dynamic$127,
-	runtime: () => runtime$126
+var route_exports$139 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$69,
+	dynamic: () => dynamic$139,
+	runtime: () => runtime$138
 });
-var runtime$126 = "nodejs";
-var dynamic$127 = "force-dynamic";
-var Schema$47 = object({ save: boolean() }).strict();
+var runtime$138 = "nodejs";
+var dynamic$139 = "force-dynamic";
+var Schema$49 = object({ save: boolean() }).strict();
 /** POST /api/global/cities/:cityId/bookmark: `{save}` saves or removes a bookmark. */
-var POST$66 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$69 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { cityId } = await route.params;
+	return withValidation(Schema$49, async (_req, body) => {
+		return globalResponse(ctx, await globalSetBookmark(cityId, body.save, currentUsername() ?? "unknown"), (j) => ({ bookmarked: j.bookmarked === true }));
+	})(req, ctx);
+}));
+// app/api/global/cities/[cityId]/follow/route.ts
+var route_exports$138 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$68,
+	dynamic: () => dynamic$138,
+	runtime: () => runtime$137
+});
+var runtime$137 = "nodejs";
+var dynamic$138 = "force-dynamic";
+var Schema$48 = object({ follow: boolean() }).strict();
+/** POST /api/global/cities/:cityId/follow: `{follow}` follows or unfollows a global city. */
+var POST$68 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { cityId } = await route.params;
+	return withValidation(Schema$48, async (_req, body) => {
+		return globalResponse(ctx, await globalSetFollow(cityId, body.follow, currentUsername() ?? "unknown"), (j) => ({ following: j.following === true }));
+	})(req, ctx);
+}));
+// app/api/global/cities/[cityId]/review/route.ts
+var route_exports$137 = /* @__PURE__ */ __exportAll({
+	DELETE: () => DELETE$2,
+	POST: () => POST$67,
+	dynamic: () => dynamic$137,
+	runtime: () => runtime$136
+});
+var runtime$136 = "nodejs";
+var dynamic$137 = "force-dynamic";
+var Schema$47 = object({
+	rating: number$1().int().min(1).max(5),
+	title: string().max(120).optional(),
+	body: string().max(2e3).optional()
+}).strict();
+/** POST /api/global/cities/:cityId/review: create or edit the member's review (one active per member). */
+var POST$67 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { cityId } = await route.params;
 	return withValidation(Schema$47, async (_req, body) => {
-		return globalResponse(ctx, await globalSetBookmark(cityId, body.save, currentUsername() ?? "unknown"), (j) => ({ bookmarked: j.bookmarked === true }));
-	})(req, ctx);
-}));
-// app/api/global/cities/[cityId]/follow/route.ts
-var route_exports$126 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$65,
-	dynamic: () => dynamic$126,
-	runtime: () => runtime$125
-});
-var runtime$125 = "nodejs";
-var dynamic$126 = "force-dynamic";
-var Schema$46 = object({ follow: boolean() }).strict();
-/** POST /api/global/cities/:cityId/follow: `{follow}` follows or unfollows a global city. */
-var POST$65 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	const { cityId } = await route.params;
-	return withValidation(Schema$46, async (_req, body) => {
-		return globalResponse(ctx, await globalSetFollow(cityId, body.follow, currentUsername() ?? "unknown"), (j) => ({ following: j.following === true }));
-	})(req, ctx);
-}));
-// app/api/global/cities/[cityId]/review/route.ts
-var route_exports$125 = /* @__PURE__ */ __exportAll({
-	DELETE: () => DELETE$2,
-	POST: () => POST$64,
-	dynamic: () => dynamic$125,
-	runtime: () => runtime$124
-});
-var runtime$124 = "nodejs";
-var dynamic$125 = "force-dynamic";
-var Schema$45 = object({
-	rating: number$1().int().min(1).max(5),
-	title: string().max(120).optional(),
-	body: string().max(2e3).optional()
-}).strict();
-/** POST /api/global/cities/:cityId/review: create or edit the member's review (one active per member). */
-var POST$64 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	const { cityId } = await route.params;
-	return withValidation(Schema$45, async (_req, body) => {
 		return globalResponse(ctx, await globalUpsertReview(cityId, body, currentUsername() ?? "unknown"));
 	})(req, ctx);
 }));
@@ -114986,15 +115001,15 @@ var DELETE$2 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	return globalResponse(ctx, await globalDeleteReview(cityId));
 }));
 // app/api/global/cities/[cityId]/reviews/route.ts
-var route_exports$124 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$73,
-	dynamic: () => dynamic$124,
-	runtime: () => runtime$123
+var route_exports$136 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$83,
+	dynamic: () => dynamic$136,
+	runtime: () => runtime$135
 });
-var runtime$123 = "nodejs";
-var dynamic$124 = "force-dynamic";
+var runtime$135 = "nodejs";
+var dynamic$136 = "force-dynamic";
 /** GET /api/global/cities/:cityId/reviews: public review list + aggregate. */
-var GET$73 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var GET$83 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	const { cityId } = await route.params;
 	const params = new URL(req.url).searchParams;
 	const query = {};
@@ -115005,59 +115020,59 @@ var GET$73 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	return globalResponse(ctx, await globalListReviews(cityId, query));
 }));
 // app/api/global/cities/[cityId]/route.ts
-var route_exports$123 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$72,
-	dynamic: () => dynamic$123,
-	runtime: () => runtime$122
+var route_exports$135 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$82,
+	dynamic: () => dynamic$135,
+	runtime: () => runtime$134
 });
-var runtime$122 = "nodejs";
-var dynamic$123 = "force-dynamic";
+var runtime$134 = "nodejs";
+var dynamic$135 = "force-dynamic";
 /** GET /api/global/cities/:cityId: public global city profile. */
-var GET$72 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var GET$82 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	const { cityId } = await route.params;
 	return globalResponse(ctx, await globalProfile(cityId));
 }));
 // app/api/global/cities/[cityId]/snapshot/route.ts
-var route_exports$122 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$71,
-	dynamic: () => dynamic$122,
-	runtime: () => runtime$121
+var route_exports$134 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$81,
+	dynamic: () => dynamic$134,
+	runtime: () => runtime$133
 });
-var runtime$121 = "nodejs";
-var dynamic$122 = "force-dynamic";
+var runtime$133 = "nodejs";
+var dynamic$134 = "force-dynamic";
 /** GET /api/global/cities/:cityId/snapshot: raw public snapshot (read-only visit data). */
-var GET$71 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var GET$81 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	const { cityId } = await route.params;
 	return globalResponse(ctx, await globalSnapshot(cityId));
 }));
 // app/api/global/cities/[cityId]/visit/route.ts
-var route_exports$121 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$63,
-	dynamic: () => dynamic$121,
-	runtime: () => runtime$120
+var route_exports$133 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$66,
+	dynamic: () => dynamic$133,
+	runtime: () => runtime$132
 });
-var runtime$120 = "nodejs";
-var dynamic$121 = "force-dynamic";
+var runtime$132 = "nodejs";
+var dynamic$133 = "force-dynamic";
 /**
 * POST /api/global/cities/:cityId/visit: records a global visit start
 * (privacy-safe aggregate + attributed when logged in) and returns the public
 * snapshot used to render the city read-only. This is a NEW flow — it does
 * not touch the local /api/visits/:cityId contract.
 */
-var POST$63 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$66 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	const { cityId } = await route.params;
 	const visit = await globalVisitStart(cityId);
 	if (!visit.ok) return globalResponse(ctx, visit);
 	return globalResponse(ctx, await globalSnapshot(cityId));
 }));
 // app/api/global/cities/route.ts
-var route_exports$120 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$70,
-	dynamic: () => dynamic$120,
-	runtime: () => runtime$119
+var route_exports$132 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$80,
+	dynamic: () => dynamic$132,
+	runtime: () => runtime$131
 });
-var runtime$119 = "nodejs";
-var dynamic$120 = "force-dynamic";
+var runtime$131 = "nodejs";
+var dynamic$132 = "force-dynamic";
 var ALLOWED = [
 	"search",
 	"category",
@@ -115068,7 +115083,7 @@ var ALLOWED = [
 	"offset"
 ];
 /** GET /api/global/cities: global city directory (search/filter/sort). */
-var GET$70 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$80 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	for (const k of ALLOWED) {
@@ -115078,15 +115093,15 @@ var GET$70 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalDirectory(query));
 }));
 // app/api/global/compare/route.ts
-var route_exports$119 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$69,
-	dynamic: () => dynamic$119,
-	runtime: () => runtime$118
+var route_exports$131 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$79,
+	dynamic: () => dynamic$131,
+	runtime: () => runtime$130
 });
-var runtime$118 = "nodejs";
-var dynamic$119 = "force-dynamic";
+var runtime$130 = "nodejs";
+var dynamic$131 = "force-dynamic";
 /** GET /api/global/compare?cities=a,b: side-by-side public comparison (max 4). */
-var GET$69 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$79 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalCompare((new URL(req.url).searchParams.get("cities") ?? "").split(",").map((s) => s.trim()).filter(Boolean)));
 }));
 // lib/server/globalEconomy.ts
@@ -115299,37 +115314,37 @@ async function globalAckDelivery(deliveryId, outcome, idempotencyKey) {
 	return r;
 }
 // app/api/global/deliveries/[deliveryId]/ack/route.ts
-var route_exports$118 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$62,
-	dynamic: () => dynamic$118,
-	runtime: () => runtime$117
+var route_exports$130 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$65,
+	dynamic: () => dynamic$130,
+	runtime: () => runtime$129
 });
-var runtime$117 = "nodejs";
-var dynamic$118 = "force-dynamic";
-var Schema$44 = object({
+var runtime$129 = "nodejs";
+var dynamic$130 = "force-dynamic";
+var Schema$46 = object({
 	outcome: _enum(["delivered", "failed"]),
 	idempotencyKey: string().min(1).max(128).optional()
 }).strict();
 /** POST /api/global/deliveries/:deliveryId/ack: confirm or fail a delivery claim (idempotent). */
-var POST$62 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$65 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { deliveryId } = await route.params;
-	return withValidation(Schema$44, async (_req, body) => globalResponse(ctx, await globalAckDelivery(deliveryId, body.outcome, body.idempotencyKey)))(req, ctx);
+	return withValidation(Schema$46, async (_req, body) => globalResponse(ctx, await globalAckDelivery(deliveryId, body.outcome, body.idempotencyKey)))(req, ctx);
 }));
 // app/api/global/deliveries/route.ts
-var route_exports$117 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$68,
-	dynamic: () => dynamic$117,
-	runtime: () => runtime$116
+var route_exports$129 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$78,
+	dynamic: () => dynamic$129,
+	runtime: () => runtime$128
 });
-var runtime$116 = "nodejs";
-var dynamic$117 = "force-dynamic";
+var runtime$128 = "nodejs";
+var dynamic$129 = "force-dynamic";
 var ROLES$1 = /* @__PURE__ */ new Set(["buyer", "seller"]);
 /** GET /api/global/deliveries?role=&state=: this city's delivery claims. */
-var GET$68 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$78 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const role = params.get("role");
 	const state = params.get("state") ?? void 0;
@@ -115429,15 +115444,15 @@ var globalUpdateMission = (missionId, action) => cityCall$3(`/v1/diplomacy/missi
 var globalReportViolation = (input) => cityCall$3("/v1/diplomacy/violations", { body: input });
 var globalAppealViolation = (violationId) => cityCall$3(`/v1/diplomacy/violations/${encodeURIComponent(violationId)}/appeal`, { body: {} });
 // app/api/global/diplomacy/invitations/[invitationId]/cancel/route.ts
-var route_exports$116 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$61,
-	dynamic: () => dynamic$116,
-	runtime: () => runtime$115
+var route_exports$128 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$64,
+	dynamic: () => dynamic$128,
+	runtime: () => runtime$127
 });
-var runtime$115 = "nodejs";
-var dynamic$116 = "force-dynamic";
+var runtime$127 = "nodejs";
+var dynamic$128 = "force-dynamic";
 /** POST /api/global/diplomacy/invitations/:invitationId/cancel */
-var POST$61 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$64 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -115446,40 +115461,40 @@ var POST$61 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	return globalResponse(ctx, await globalCancelInvitation(invitationId));
 }));
 // app/api/global/diplomacy/invitations/[invitationId]/respond/route.ts
-var route_exports$115 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$60,
-	dynamic: () => dynamic$115,
-	runtime: () => runtime$114
+var route_exports$127 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$63,
+	dynamic: () => dynamic$127,
+	runtime: () => runtime$126
 });
-var runtime$114 = "nodejs";
-var dynamic$115 = "force-dynamic";
-var Schema$43 = object({ accept: boolean() }).strict();
+var runtime$126 = "nodejs";
+var dynamic$127 = "force-dynamic";
+var Schema$45 = object({ accept: boolean() }).strict();
 /** POST /api/global/diplomacy/invitations/:invitationId/respond */
-var POST$60 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$63 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { invitationId } = await route.params;
-	return withValidation(Schema$43, async (_req, body) => globalResponse(ctx, await globalRespondInvitation(invitationId, body.accept)))(req, ctx);
+	return withValidation(Schema$45, async (_req, body) => globalResponse(ctx, await globalRespondInvitation(invitationId, body.accept)))(req, ctx);
 }));
 // app/api/global/diplomacy/invitations/route.ts
-var route_exports$114 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$67,
-	POST: () => POST$59,
-	dynamic: () => dynamic$114,
-	runtime: () => runtime$113
+var route_exports$126 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$77,
+	POST: () => POST$62,
+	dynamic: () => dynamic$126,
+	runtime: () => runtime$125
 });
-var runtime$113 = "nodejs";
-var dynamic$114 = "force-dynamic";
-var Schema$42 = object({
+var runtime$125 = "nodejs";
+var dynamic$126 = "force-dynamic";
+var Schema$44 = object({
 	toCityId: string().min(1).max(64),
 	kind: _enum(["mission", "treaty_interest"]).optional(),
 	message: string().max(1e3).optional(),
 	idempotencyKey: string().min(1).max(128).optional()
 }).strict();
 /** GET /api/global/diplomacy/invitations?direction=&status= */
-var GET$67 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$77 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	const direction = params.get("direction");
@@ -115489,106 +115504,106 @@ var GET$67 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalInvitations(query));
 }));
 /** POST /api/global/diplomacy/invitations: send a mission/treaty-interest invitation. */
-var POST$59 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$62 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$42, async (_req, body) => globalResponse(ctx, await globalInvite(body)))(req, ctx);
+	return withValidation(Schema$44, async (_req, body) => globalResponse(ctx, await globalInvite(body)))(req, ctx);
 }));
 // app/api/global/diplomacy/missions/[missionId]/status/route.ts
-var route_exports$113 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$58,
-	dynamic: () => dynamic$113,
-	runtime: () => runtime$112
+var route_exports$125 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$61,
+	dynamic: () => dynamic$125,
+	runtime: () => runtime$124
 });
-var runtime$112 = "nodejs";
-var dynamic$113 = "force-dynamic";
-var Schema$41 = object({ action: _enum([
+var runtime$124 = "nodejs";
+var dynamic$125 = "force-dynamic";
+var Schema$43 = object({ action: _enum([
 	"accept",
 	"complete",
 	"cancel"
 ]) }).strict();
 /** POST /api/global/diplomacy/missions/:missionId/status */
-var POST$58 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$61 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { missionId } = await route.params;
-	return withValidation(Schema$41, async (_req, body) => globalResponse(ctx, await globalUpdateMission(missionId, body.action)))(req, ctx);
+	return withValidation(Schema$43, async (_req, body) => globalResponse(ctx, await globalUpdateMission(missionId, body.action)))(req, ctx);
 }));
 // app/api/global/diplomacy/missions/route.ts
-var route_exports$112 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$66,
-	dynamic: () => dynamic$112,
-	runtime: () => runtime$111
+var route_exports$124 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$76,
+	dynamic: () => dynamic$124,
+	runtime: () => runtime$123
 });
-var runtime$111 = "nodejs";
-var dynamic$112 = "force-dynamic";
+var runtime$123 = "nodejs";
+var dynamic$124 = "force-dynamic";
 /** GET /api/global/diplomacy/missions?status= */
-var GET$66 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$76 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const status = new URL(req.url).searchParams.get("status");
 	return globalResponse(ctx, await globalMissions(status ? { status } : {}));
 }));
 // app/api/global/diplomacy/relations/[a]/[b]/route.ts
-var route_exports$111 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$65,
-	dynamic: () => dynamic$111,
-	runtime: () => runtime$110
+var route_exports$123 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$75,
+	dynamic: () => dynamic$123,
+	runtime: () => runtime$122
 });
-var runtime$110 = "nodejs";
-var dynamic$111 = "force-dynamic";
+var runtime$122 = "nodejs";
+var dynamic$123 = "force-dynamic";
 /** GET /api/global/diplomacy/relations/:a/:b: derived relationship level + treaties (public). */
-var GET$65 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+var GET$75 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const { a, b } = await route.params;
 	return globalResponse(ctx, await globalRelationPair(a, b));
 }));
 // app/api/global/diplomacy/relations/route.ts
-var route_exports$110 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$64,
-	dynamic: () => dynamic$110,
-	runtime: () => runtime$109
+var route_exports$122 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$74,
+	dynamic: () => dynamic$122,
+	runtime: () => runtime$121
 });
-var runtime$109 = "nodejs";
-var dynamic$110 = "force-dynamic";
+var runtime$121 = "nodejs";
+var dynamic$122 = "force-dynamic";
 /** GET /api/global/diplomacy/relations: this city's relationships + pending invitations. */
-var GET$64 = withDatabaseGuard(withAuth(async (req, ctx) => globalResponse(ctx, await globalRelations())));
+var GET$74 = withDatabaseGuard(withAuth(async (req, ctx) => globalResponse(ctx, await globalRelations())));
 // app/api/global/diplomacy/reputation/[cityId]/route.ts
-var route_exports$109 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$63,
-	dynamic: () => dynamic$109,
-	runtime: () => runtime$108
+var route_exports$121 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$73,
+	dynamic: () => dynamic$121,
+	runtime: () => runtime$120
 });
-var runtime$108 = "nodejs";
-var dynamic$109 = "force-dynamic";
+var runtime$120 = "nodejs";
+var dynamic$121 = "force-dynamic";
 /** GET /api/global/diplomacy/reputation/:cityId: score + audited event history (public). */
-var GET$63 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+var GET$73 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const { cityId } = await route.params;
 	return globalResponse(ctx, await globalReputation(cityId));
 }));
 // app/api/global/diplomacy/reputation/route.ts
-var route_exports$108 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$62,
-	dynamic: () => dynamic$108,
-	runtime: () => runtime$107
+var route_exports$120 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$72,
+	dynamic: () => dynamic$120,
+	runtime: () => runtime$119
 });
-var runtime$107 = "nodejs";
-var dynamic$108 = "force-dynamic";
+var runtime$119 = "nodejs";
+var dynamic$120 = "force-dynamic";
 /** GET /api/global/diplomacy/reputation?limit=: reputation leaderboard (public). */
-var GET$62 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$72 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalReputationBoard(Number(new URL(req.url).searchParams.get("limit")) || void 0));
 }));
 // app/api/global/diplomacy/treaties/[treatyId]/cancel/route.ts
-var route_exports$107 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$57,
-	dynamic: () => dynamic$107,
-	runtime: () => runtime$106
+var route_exports$119 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$60,
+	dynamic: () => dynamic$119,
+	runtime: () => runtime$118
 });
-var runtime$106 = "nodejs";
-var dynamic$107 = "force-dynamic";
+var runtime$118 = "nodejs";
+var dynamic$119 = "force-dynamic";
 /** POST /api/global/diplomacy/treaties/:treatyId/cancel */
-var POST$57 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$60 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -115597,53 +115612,53 @@ var POST$57 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	return globalResponse(ctx, await globalCancelTreaty(treatyId));
 }));
 // app/api/global/diplomacy/treaties/[treatyId]/community-approve/route.ts
-var route_exports$106 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$56,
-	dynamic: () => dynamic$106,
-	runtime: () => runtime$105
+var route_exports$118 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$59,
+	dynamic: () => dynamic$118,
+	runtime: () => runtime$117
 });
-var runtime$105 = "nodejs";
-var dynamic$106 = "force-dynamic";
-var Schema$40 = object({ version: number$1().int().positive() }).strict();
+var runtime$117 = "nodejs";
+var dynamic$118 = "force-dynamic";
+var Schema$42 = object({ version: number$1().int().positive() }).strict();
 /** POST /api/global/diplomacy/treaties/:treatyId/community-approve: attest this community's poll passed. */
-var POST$56 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$59 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { treatyId } = await route.params;
-	return withValidation(Schema$40, async (_req, body) => globalResponse(ctx, await globalCommunityApproveTreaty(treatyId, body.version)))(req, ctx);
+	return withValidation(Schema$42, async (_req, body) => globalResponse(ctx, await globalCommunityApproveTreaty(treatyId, body.version)))(req, ctx);
 }));
 // app/api/global/diplomacy/treaties/[treatyId]/decide/route.ts
-var route_exports$105 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$55,
-	dynamic: () => dynamic$105,
-	runtime: () => runtime$104
+var route_exports$117 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$58,
+	dynamic: () => dynamic$117,
+	runtime: () => runtime$116
 });
-var runtime$104 = "nodejs";
-var dynamic$105 = "force-dynamic";
-var Schema$39 = object({
+var runtime$116 = "nodejs";
+var dynamic$117 = "force-dynamic";
+var Schema$41 = object({
 	decision: _enum(["approve", "reject"]),
 	version: number$1().int().positive()
 }).strict();
 /** POST /api/global/diplomacy/treaties/:treatyId/decide: endpoint-city approval of the current version. */
-var POST$55 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$58 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { treatyId } = await route.params;
-	return withValidation(Schema$39, async (_req, body) => globalResponse(ctx, await globalDecideTreaty(treatyId, body.decision, body.version)))(req, ctx);
+	return withValidation(Schema$41, async (_req, body) => globalResponse(ctx, await globalDecideTreaty(treatyId, body.decision, body.version)))(req, ctx);
 }));
 // app/api/global/diplomacy/treaties/[treatyId]/revise/route.ts
-var route_exports$104 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$54,
-	dynamic: () => dynamic$104,
-	runtime: () => runtime$103
+var route_exports$116 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$57,
+	dynamic: () => dynamic$116,
+	runtime: () => runtime$115
 });
-var runtime$103 = "nodejs";
-var dynamic$104 = "force-dynamic";
-var Schema$38 = object({
+var runtime$115 = "nodejs";
+var dynamic$116 = "force-dynamic";
+var Schema$40 = object({
 	kind: _enum([
 		"friendship",
 		"trade",
@@ -115664,37 +115679,37 @@ var Schema$38 = object({
 	requiresCommunityVote: boolean().optional()
 }).strict();
 /** POST /api/global/diplomacy/treaties/:treatyId/revise: counterproposal (new version, approvals reset). */
-var POST$54 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$57 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { treatyId } = await route.params;
-	return withValidation(Schema$38, async (_req, body) => globalResponse(ctx, await globalReviseTreaty(treatyId, body)))(req, ctx);
+	return withValidation(Schema$40, async (_req, body) => globalResponse(ctx, await globalReviseTreaty(treatyId, body)))(req, ctx);
 }));
 // app/api/global/diplomacy/treaties/[treatyId]/route.ts
-var route_exports$103 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$61,
-	dynamic: () => dynamic$103,
-	runtime: () => runtime$102
+var route_exports$115 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$71,
+	dynamic: () => dynamic$115,
+	runtime: () => runtime$114
 });
-var runtime$102 = "nodejs";
-var dynamic$103 = "force-dynamic";
+var runtime$114 = "nodejs";
+var dynamic$115 = "force-dynamic";
 /** GET /api/global/diplomacy/treaties/:treatyId: treaty + version history + events. */
-var GET$61 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+var GET$71 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const { treatyId } = await route.params;
 	return globalResponse(ctx, await globalTreatyDetail(treatyId));
 }));
 // app/api/global/diplomacy/treaties/[treatyId]/withdraw/route.ts
-var route_exports$102 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$53,
-	dynamic: () => dynamic$102,
-	runtime: () => runtime$101
+var route_exports$114 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$56,
+	dynamic: () => dynamic$114,
+	runtime: () => runtime$113
 });
-var runtime$101 = "nodejs";
-var dynamic$102 = "force-dynamic";
+var runtime$113 = "nodejs";
+var dynamic$114 = "force-dynamic";
 /** POST /api/global/diplomacy/treaties/:treatyId/withdraw */
-var POST$53 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$56 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -115703,15 +115718,15 @@ var POST$53 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	return globalResponse(ctx, await globalWithdrawTreaty(treatyId));
 }));
 // app/api/global/diplomacy/treaties/route.ts
-var route_exports$101 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$60,
-	POST: () => POST$52,
-	dynamic: () => dynamic$101,
-	runtime: () => runtime$100
+var route_exports$113 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$70,
+	POST: () => POST$55,
+	dynamic: () => dynamic$113,
+	runtime: () => runtime$112
 });
-var runtime$100 = "nodejs";
-var dynamic$101 = "force-dynamic";
-var Schema$37 = object({
+var runtime$112 = "nodejs";
+var dynamic$113 = "force-dynamic";
+var Schema$39 = object({
 	toCityId: string().min(1).max(64),
 	kind: _enum([
 		"friendship",
@@ -115734,7 +115749,7 @@ var Schema$37 = object({
 	idempotencyKey: string().min(1).max(128).optional()
 }).strict();
 /** GET /api/global/diplomacy/treaties?cityId=&status=&kind= (public list). */
-var GET$60 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$70 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	for (const k of [
@@ -115748,23 +115763,23 @@ var GET$60 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalTreaties(query));
 }));
 /** POST /api/global/diplomacy/treaties: propose a versioned treaty. */
-var POST$52 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$55 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$37, async (_req, body) => globalResponse(ctx, await globalProposeTreaty(body)))(req, ctx);
+	return withValidation(Schema$39, async (_req, body) => globalResponse(ctx, await globalProposeTreaty(body)))(req, ctx);
 }));
 // app/api/global/diplomacy/violations/[violationId]/appeal/route.ts
-var route_exports$100 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$51,
-	dynamic: () => dynamic$100,
-	runtime: () => runtime$99
+var route_exports$112 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$54,
+	dynamic: () => dynamic$112,
+	runtime: () => runtime$111
 });
-var runtime$99 = "nodejs";
-var dynamic$100 = "force-dynamic";
+var runtime$111 = "nodejs";
+var dynamic$112 = "force-dynamic";
 /** POST /api/global/diplomacy/violations/:violationId/appeal */
-var POST$51 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$54 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -115773,15 +115788,15 @@ var POST$51 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	return globalResponse(ctx, await globalAppealViolation(violationId));
 }));
 // app/api/global/diplomacy/violations/route.ts
-var route_exports$99 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$59,
-	POST: () => POST$50,
-	dynamic: () => dynamic$99,
-	runtime: () => runtime$98
+var route_exports$111 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$69,
+	POST: () => POST$53,
+	dynamic: () => dynamic$111,
+	runtime: () => runtime$110
 });
-var runtime$98 = "nodejs";
-var dynamic$99 = "force-dynamic";
-var Schema$36 = object({
+var runtime$110 = "nodejs";
+var dynamic$111 = "force-dynamic";
+var Schema$38 = object({
 	reportedCityId: string().min(1).max(64),
 	category: _enum([
 		"treaty_breach",
@@ -115799,7 +115814,7 @@ var Schema$36 = object({
 	idempotencyKey: string().min(1).max(128).optional()
 }).strict();
 /** GET /api/global/diplomacy/violations?role=&status= */
-var GET$59 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$69 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	const role = params.get("role");
@@ -115809,12 +115824,12 @@ var GET$59 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalViolations(query));
 }));
 /** POST /api/global/diplomacy/violations: report a violation with evidence refs. */
-var POST$50 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$53 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$36, async (_req, body) => globalResponse(ctx, await globalReportViolation(body)))(req, ctx);
+	return withValidation(Schema$38, async (_req, body) => globalResponse(ctx, await globalReportViolation(body)))(req, ctx);
 }));
 // lib/server/globalGovernance.ts
 async function govContext(opts = {}) {
@@ -115914,80 +115929,80 @@ var globalEvents = (query = {}) => {
 var globalEventDetail = (eventId) => globalServiceCall(`/v1/events/${encodeURIComponent(eventId)}`);
 var globalParticipateEvent = (eventId, input = {}) => cityCall$2(`/v1/events/${encodeURIComponent(eventId)}/participate`, { body: input });
 // app/api/global/disputes/[disputeId]/appeal/route.ts
-var route_exports$98 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$49,
-	dynamic: () => dynamic$98,
-	runtime: () => runtime$97
+var route_exports$110 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$52,
+	dynamic: () => dynamic$110,
+	runtime: () => runtime$109
 });
-var runtime$97 = "nodejs";
-var dynamic$98 = "force-dynamic";
-var Schema$35 = object({ body: string().max(2e3).optional() }).strict();
+var runtime$109 = "nodejs";
+var dynamic$110 = "force-dynamic";
+var Schema$37 = object({ body: string().max(2e3).optional() }).strict();
 /** POST /api/global/disputes/:disputeId/appeal: one appeal per party per dispute. */
-var POST$49 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$52 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { disputeId } = await route.params;
-	return withValidation(Schema$35, async (_req, body) => globalResponse(ctx, await globalAppealDispute(disputeId, body)))(req, ctx);
+	return withValidation(Schema$37, async (_req, body) => globalResponse(ctx, await globalAppealDispute(disputeId, body)))(req, ctx);
 }));
 // app/api/global/disputes/[disputeId]/public/route.ts
-var route_exports$97 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$58,
-	dynamic: () => dynamic$97,
-	runtime: () => runtime$96
+var route_exports$109 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$68,
+	dynamic: () => dynamic$109,
+	runtime: () => runtime$108
 });
-var runtime$96 = "nodejs";
-var dynamic$97 = "force-dynamic";
+var runtime$108 = "nodejs";
+var dynamic$109 = "force-dynamic";
 /** GET /api/global/disputes/:disputeId/public: privacy-safe projection (no evidence). */
-var GET$58 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+var GET$68 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const { disputeId } = await route.params;
 	return globalResponse(ctx, await globalPublicDispute(disputeId));
 }));
 // app/api/global/disputes/[disputeId]/respond/route.ts
-var route_exports$96 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$48,
-	dynamic: () => dynamic$96,
-	runtime: () => runtime$95
+var route_exports$108 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$51,
+	dynamic: () => dynamic$108,
+	runtime: () => runtime$107
 });
-var runtime$95 = "nodejs";
-var dynamic$96 = "force-dynamic";
-var Schema$34 = object({
+var runtime$107 = "nodejs";
+var dynamic$108 = "force-dynamic";
+var Schema$36 = object({
 	body: string().max(4e3).optional(),
 	evidence: record(string(), unknown()).optional()
 }).strict();
 /** POST /api/global/disputes/:disputeId/respond: respondent evidence within window. */
-var POST$48 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$51 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { disputeId } = await route.params;
-	return withValidation(Schema$34, async (_req, body) => globalResponse(ctx, await globalRespondDispute(disputeId, body)))(req, ctx);
+	return withValidation(Schema$36, async (_req, body) => globalResponse(ctx, await globalRespondDispute(disputeId, body)))(req, ctx);
 }));
 // app/api/global/disputes/[disputeId]/route.ts
-var route_exports$95 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$57,
-	dynamic: () => dynamic$95,
-	runtime: () => runtime$94
+var route_exports$107 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$67,
+	dynamic: () => dynamic$107,
+	runtime: () => runtime$106
 });
-var runtime$94 = "nodejs";
-var dynamic$95 = "force-dynamic";
+var runtime$106 = "nodejs";
+var dynamic$107 = "force-dynamic";
 /** GET /api/global/disputes/:disputeId: party-scoped detail incl. evidence. */
-var GET$57 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+var GET$67 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const { disputeId } = await route.params;
 	return globalResponse(ctx, await globalDisputeDetail(disputeId));
 }));
 // app/api/global/disputes/route.ts
-var route_exports$94 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$56,
-	POST: () => POST$47,
-	dynamic: () => dynamic$94,
-	runtime: () => runtime$93
+var route_exports$106 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$66,
+	POST: () => POST$50,
+	dynamic: () => dynamic$106,
+	runtime: () => runtime$105
 });
-var runtime$93 = "nodejs";
-var dynamic$94 = "force-dynamic";
-var Schema$33 = object({
+var runtime$105 = "nodejs";
+var dynamic$106 = "force-dynamic";
+var Schema$35 = object({
 	kind: _enum([
 		"marketplace_order",
 		"delivery",
@@ -116007,7 +116022,7 @@ var Schema$33 = object({
 	idempotencyKey: string().min(1).max(128).optional()
 }).strict();
 /** GET /api/global/disputes?status=: disputes where this city is a party. */
-var GET$56 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$66 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	const status = params.get("status");
@@ -116015,74 +116030,74 @@ var GET$56 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalMyDisputes(query));
 }));
 /** POST /api/global/disputes: open a dispute (evidence stays party-scoped). */
-var POST$47 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$50 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$33, async (_req, body) => globalResponse(ctx, await globalOpenDispute(body)))(req, ctx);
+	return withValidation(Schema$35, async (_req, body) => globalResponse(ctx, await globalOpenDispute(body)))(req, ctx);
 }));
 // app/api/global/economy/balance/route.ts
-var route_exports$93 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$55,
-	dynamic: () => dynamic$93,
-	runtime: () => runtime$92
+var route_exports$105 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$65,
+	dynamic: () => dynamic$105,
+	runtime: () => runtime$104
 });
-var runtime$92 = "nodejs";
-var dynamic$93 = "force-dynamic";
+var runtime$104 = "nodejs";
+var dynamic$105 = "force-dynamic";
 /** GET /api/global/economy/balance: this city's CC balance + daily limits. */
-var GET$55 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalEconomyBalance())));
+var GET$65 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalEconomyBalance())));
 // app/api/global/economy/treasury/route.ts
-var route_exports$92 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$54,
-	dynamic: () => dynamic$92,
-	runtime: () => runtime$91
+var route_exports$104 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$64,
+	dynamic: () => dynamic$104,
+	runtime: () => runtime$103
 });
-var runtime$91 = "nodejs";
-var dynamic$92 = "force-dynamic";
+var runtime$103 = "nodejs";
+var dynamic$104 = "force-dynamic";
 /** GET /api/global/economy/treasury: global CC conservation summary. */
-var GET$54 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalTreasurySummary())));
+var GET$64 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalTreasurySummary())));
 // app/api/global/events/[eventId]/participate/route.ts
-var route_exports$91 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$46,
-	dynamic: () => dynamic$91,
-	runtime: () => runtime$90
+var route_exports$103 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$49,
+	dynamic: () => dynamic$103,
+	runtime: () => runtime$102
 });
-var runtime$90 = "nodejs";
-var dynamic$91 = "force-dynamic";
-var Schema$32 = object({ amountCc: number$1().int().nonnegative().optional() }).strict();
+var runtime$102 = "nodejs";
+var dynamic$103 = "force-dynamic";
+var Schema$34 = object({ amountCc: number$1().int().nonnegative().optional() }).strict();
 /** POST /api/global/events/:eventId/participate: join / contribute CC to a live event. */
-var POST$46 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$49 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { eventId } = await route.params;
-	return withValidation(Schema$32, async (_req, body) => globalResponse(ctx, await globalParticipateEvent(eventId, body)))(req, ctx);
+	return withValidation(Schema$34, async (_req, body) => globalResponse(ctx, await globalParticipateEvent(eventId, body)))(req, ctx);
 }));
 // app/api/global/events/[eventId]/route.ts
-var route_exports$90 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$53,
-	dynamic: () => dynamic$90,
-	runtime: () => runtime$89
+var route_exports$102 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$63,
+	dynamic: () => dynamic$102,
+	runtime: () => runtime$101
 });
-var runtime$89 = "nodejs";
-var dynamic$90 = "force-dynamic";
+var runtime$101 = "nodejs";
+var dynamic$102 = "force-dynamic";
 /** GET /api/global/events/:eventId: event + participants + effects + rewards. */
-var GET$53 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+var GET$63 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const { eventId } = await route.params;
 	return globalResponse(ctx, await globalEventDetail(eventId));
 }));
 // app/api/global/events/route.ts
-var route_exports$89 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$52,
-	dynamic: () => dynamic$89,
-	runtime: () => runtime$88
+var route_exports$101 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$62,
+	dynamic: () => dynamic$101,
+	runtime: () => runtime$100
 });
-var runtime$88 = "nodejs";
-var dynamic$89 = "force-dynamic";
+var runtime$100 = "nodejs";
+var dynamic$101 = "force-dynamic";
 /** GET /api/global/events?status=&template=: world event calendar. */
-var GET$52 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$62 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	for (const k of ["status", "template"]) {
@@ -116092,15 +116107,15 @@ var GET$52 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalEvents(query));
 }));
 // app/api/global/governance/audit/[kind]/route.ts
-var route_exports$88 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$51,
-	dynamic: () => dynamic$88,
-	runtime: () => runtime$87
+var route_exports$100 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$61,
+	dynamic: () => dynamic$100,
+	runtime: () => runtime$99
 });
-var runtime$87 = "nodejs";
-var dynamic$88 = "force-dynamic";
+var runtime$99 = "nodejs";
+var dynamic$100 = "force-dynamic";
 /** GET /api/global/governance/audit/:kind?since=&until=: generated transparency report. */
-var GET$51 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var GET$61 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	const { kind } = await route.params;
 	const params = new URL(req.url).searchParams;
 	const query = {};
@@ -116111,80 +116126,80 @@ var GET$51 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	return globalResponse(ctx, await globalAuditReport(kind, query));
 }));
 // app/api/global/governance/audit/route.ts
-var route_exports$87 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$50,
-	dynamic: () => dynamic$87,
-	runtime: () => runtime$86
+var route_exports$99 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$60,
+	dynamic: () => dynamic$99,
+	runtime: () => runtime$98
 });
-var runtime$86 = "nodejs";
-var dynamic$87 = "force-dynamic";
+var runtime$98 = "nodejs";
+var dynamic$99 = "force-dynamic";
 /** GET /api/global/governance/audit: generated report history. */
-var GET$50 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalAuditHistory())));
+var GET$60 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalAuditHistory())));
 // app/api/global/governance/constitution/route.ts
-var route_exports$86 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$49,
-	dynamic: () => dynamic$86,
-	runtime: () => runtime$85
+var route_exports$98 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$59,
+	dynamic: () => dynamic$98,
+	runtime: () => runtime$97
 });
-var runtime$85 = "nodejs";
-var dynamic$86 = "force-dynamic";
+var runtime$97 = "nodejs";
+var dynamic$98 = "force-dynamic";
 /** GET /api/global/governance/constitution: safety invariants + authority matrix + versions. */
-var GET$49 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalConstitution())));
+var GET$59 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalConstitution())));
 // app/api/global/governance/council/route.ts
-var route_exports$85 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$48,
-	dynamic: () => dynamic$85,
-	runtime: () => runtime$84
+var route_exports$97 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$58,
+	dynamic: () => dynamic$97,
+	runtime: () => runtime$96
 });
-var runtime$84 = "nodejs";
-var dynamic$85 = "force-dynamic";
+var runtime$96 = "nodejs";
+var dynamic$97 = "force-dynamic";
 /** GET /api/global/governance/council: seated cities + eligible count. */
-var GET$48 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalCouncil())));
+var GET$58 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalCouncil())));
 // app/api/global/governance/proposals/[proposalId]/route.ts
-var route_exports$84 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$47,
-	dynamic: () => dynamic$84,
-	runtime: () => runtime$83
+var route_exports$96 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$57,
+	dynamic: () => dynamic$96,
+	runtime: () => runtime$95
 });
-var runtime$83 = "nodejs";
-var dynamic$84 = "force-dynamic";
+var runtime$95 = "nodejs";
+var dynamic$96 = "force-dynamic";
 /** GET /api/global/governance/proposals/:proposalId: proposal + per-city votes. */
-var GET$47 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+var GET$57 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 	const { proposalId } = await route.params;
 	return globalResponse(ctx, await globalGovProposal(proposalId));
 }));
 // app/api/global/governance/proposals/[proposalId]/vote/route.ts
-var route_exports$83 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$45,
-	dynamic: () => dynamic$83,
-	runtime: () => runtime$82
+var route_exports$95 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$48,
+	dynamic: () => dynamic$95,
+	runtime: () => runtime$94
 });
-var runtime$82 = "nodejs";
-var dynamic$83 = "force-dynamic";
-var Schema$31 = object({ vote: _enum([
+var runtime$94 = "nodejs";
+var dynamic$95 = "force-dynamic";
+var Schema$33 = object({ vote: _enum([
 	"yes",
 	"no",
 	"abstain"
 ]) }).strict();
 /** POST /api/global/governance/proposals/:proposalId/vote: one valid vote per city. */
-var POST$45 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$48 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { proposalId } = await route.params;
-	return withValidation(Schema$31, async (_req, body) => globalResponse(ctx, await globalVoteGov(proposalId, body.vote)))(req, ctx);
+	return withValidation(Schema$33, async (_req, body) => globalResponse(ctx, await globalVoteGov(proposalId, body.vote)))(req, ctx);
 }));
 // app/api/global/governance/proposals/route.ts
-var route_exports$82 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$46,
-	POST: () => POST$44,
-	dynamic: () => dynamic$82,
-	runtime: () => runtime$81
+var route_exports$94 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$56,
+	POST: () => POST$47,
+	dynamic: () => dynamic$94,
+	runtime: () => runtime$93
 });
-var runtime$81 = "nodejs";
-var dynamic$82 = "force-dynamic";
-var Schema$30 = object({
+var runtime$93 = "nodejs";
+var dynamic$94 = "force-dynamic";
+var Schema$32 = object({
 	kind: _enum([
 		"rule_change",
 		"appointment",
@@ -116201,7 +116216,7 @@ var Schema$30 = object({
 	idempotencyKey: string().min(1).max(128).optional()
 }).strict();
 /** GET /api/global/governance/proposals?status= */
-var GET$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$56 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	const status = params.get("status");
@@ -116209,23 +116224,23 @@ var GET$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalGovProposals(query));
 }));
 /** POST /api/global/governance/proposals: open a council proposal (one city one vote). */
-var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$47 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$30, async (_req, body) => globalResponse(ctx, await globalProposeGov(body)))(req, ctx);
+	return withValidation(Schema$32, async (_req, body) => globalResponse(ctx, await globalProposeGov(body)))(req, ctx);
 }));
 // app/api/global/governance/rules/route.ts
-var route_exports$81 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$45,
-	dynamic: () => dynamic$81,
-	runtime: () => runtime$80
+var route_exports$93 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$55,
+	dynamic: () => dynamic$93,
+	runtime: () => runtime$92
 });
-var runtime$80 = "nodejs";
-var dynamic$81 = "force-dynamic";
+var runtime$92 = "nodejs";
+var dynamic$93 = "force-dynamic";
 /** GET /api/global/governance/rules?domain=&status=: enacted/amended policy rules. */
-var GET$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$55 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	for (const k of ["domain", "status"]) {
@@ -116235,33 +116250,33 @@ var GET$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalGovRules(query));
 }));
 // app/api/global/governance/treasury-ops/[opId]/decide/route.ts
-var route_exports$80 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$43,
-	dynamic: () => dynamic$80,
-	runtime: () => runtime$79
+var route_exports$92 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$46,
+	dynamic: () => dynamic$92,
+	runtime: () => runtime$91
 });
-var runtime$79 = "nodejs";
-var dynamic$80 = "force-dynamic";
-var Schema$29 = object({ approve: boolean().optional() }).strict();
+var runtime$91 = "nodejs";
+var dynamic$92 = "force-dynamic";
+var Schema$31 = object({ approve: boolean().optional() }).strict();
 /** POST /api/global/governance/treasury-ops/:opId/decide: approve+execute or reject (approver != proposer). */
-var POST$43 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$46 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { opId } = await route.params;
-	return withValidation(Schema$29, async (_req, body) => globalResponse(ctx, await globalDecideTreasuryOp(opId, body.approve !== false)))(req, ctx);
+	return withValidation(Schema$31, async (_req, body) => globalResponse(ctx, await globalDecideTreasuryOp(opId, body.approve !== false)))(req, ctx);
 }));
 // app/api/global/governance/treasury-ops/route.ts
-var route_exports$79 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$44,
-	POST: () => POST$42,
-	dynamic: () => dynamic$79,
-	runtime: () => runtime$78
+var route_exports$91 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$54,
+	POST: () => POST$45,
+	dynamic: () => dynamic$91,
+	runtime: () => runtime$90
 });
-var runtime$78 = "nodejs";
-var dynamic$79 = "force-dynamic";
-var Schema$28 = object({
+var runtime$90 = "nodejs";
+var dynamic$91 = "force-dynamic";
+var Schema$30 = object({
 	action: _enum([
 		"issue",
 		"allocate",
@@ -116273,25 +116288,25 @@ var Schema$28 = object({
 	idempotencyKey: string().min(1).max(128).optional()
 }).strict();
 /** GET /api/global/governance/treasury-ops: proposed/approved/executed ops. */
-var GET$44 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalTreasuryOps())));
+var GET$54 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalTreasuryOps())));
 /** POST /api/global/governance/treasury-ops: propose a treasury op (separate approver required). */
-var POST$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$28, async (_req, body) => globalResponse(ctx, await globalProposeTreasuryOp(body)))(req, ctx);
+	return withValidation(Schema$30, async (_req, body) => globalResponse(ctx, await globalProposeTreasuryOp(body)))(req, ctx);
 }));
 // app/api/global/leaderboard/route.ts
-var route_exports$78 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$43,
-	dynamic: () => dynamic$78,
-	runtime: () => runtime$77
+var route_exports$90 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$53,
+	dynamic: () => dynamic$90,
+	runtime: () => runtime$89
 });
-var runtime$77 = "nodejs";
-var dynamic$78 = "force-dynamic";
+var runtime$89 = "nodejs";
+var dynamic$90 = "force-dynamic";
 /** GET /api/global/leaderboard?category=&limit=&offset= (live provisional standings). */
-var GET$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$53 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const query = {};
 	for (const k of [
@@ -116305,15 +116320,15 @@ var GET$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return globalResponse(ctx, await globalLeaderboard(query));
 }));
 // app/api/global/market/book/route.ts
-var route_exports$77 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$42,
-	dynamic: () => dynamic$77,
-	runtime: () => runtime$76
+var route_exports$89 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$52,
+	dynamic: () => dynamic$89,
+	runtime: () => runtime$88
 });
-var runtime$76 = "nodejs";
-var dynamic$77 = "force-dynamic";
+var runtime$88 = "nodejs";
+var dynamic$89 = "force-dynamic";
 /** GET /api/global/market/book?itemId=&side=: aggregated price levels (public). */
-var GET$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$52 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const params = new URL(req.url).searchParams;
 	const itemId = params.get("itemId");
 	if (!itemId) return errorResponse(400, ERROR_CODES.invalidRequest);
@@ -116328,13 +116343,13 @@ var GET$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	});
 }));
 // app/api/global/market/my-orders/route.ts
-var route_exports$76 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$41,
-	dynamic: () => dynamic$76,
-	runtime: () => runtime$75
+var route_exports$88 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$51,
+	dynamic: () => dynamic$88,
+	runtime: () => runtime$87
 });
-var runtime$75 = "nodejs";
-var dynamic$76 = "force-dynamic";
+var runtime$87 = "nodejs";
+var dynamic$88 = "force-dynamic";
 var STATUSES$2 = /* @__PURE__ */ new Set([
 	"open",
 	"partially_filled",
@@ -116344,37 +116359,37 @@ var STATUSES$2 = /* @__PURE__ */ new Set([
 	"failed"
 ]);
 /** GET /api/global/market/my-orders?status=: this city's orders. */
-var GET$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$51 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const status = new URL(req.url).searchParams.get("status") ?? void 0;
 	return globalResponse(ctx, await globalMyOrders(status && STATUSES$2.has(status) ? status : void 0));
 }));
 // app/api/global/market/orders/[orderId]/cancel/route.ts
-var route_exports$75 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$41,
-	dynamic: () => dynamic$75,
-	runtime: () => runtime$74
+var route_exports$87 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$44,
+	dynamic: () => dynamic$87,
+	runtime: () => runtime$86
 });
-var runtime$74 = "nodejs";
-var dynamic$75 = "force-dynamic";
-var Schema$27 = object({ idempotencyKey: string().min(1).max(128).optional() }).strict();
+var runtime$86 = "nodejs";
+var dynamic$87 = "force-dynamic";
+var Schema$29 = object({ idempotencyKey: string().min(1).max(128).optional() }).strict();
 /** POST /api/global/market/orders/:orderId/cancel: cancel an open order. */
-var POST$41 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$44 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
 	const { orderId } = await route.params;
-	return withValidation(Schema$27, async (_req, body) => globalResponse(ctx, await globalCancelOrder(orderId, body.idempotencyKey)))(req, ctx);
+	return withValidation(Schema$29, async (_req, body) => globalResponse(ctx, await globalCancelOrder(orderId, body.idempotencyKey)))(req, ctx);
 }));
 // app/api/global/market/orders/route.ts
-var route_exports$74 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$40,
-	dynamic: () => dynamic$74,
-	runtime: () => runtime$73
+var route_exports$86 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$43,
+	dynamic: () => dynamic$86,
+	runtime: () => runtime$85
 });
-var runtime$73 = "nodejs";
-var dynamic$74 = "force-dynamic";
-var Schema$26 = object({
+var runtime$85 = "nodejs";
+var dynamic$86 = "force-dynamic";
+var Schema$28 = object({
 	side: _enum(["buy", "sell"]),
 	itemId: string().min(1).max(64),
 	quantity: number$1().int().positive().max(1e6),
@@ -116384,14 +116399,817 @@ var Schema$26 = object({
 	expiresAt: number$1().int().positive().optional()
 }).strict();
 /** POST /api/global/market/orders: place a buy or sell order on the global book. */
+var POST$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$28, async (_req, body) => globalResponse(ctx, await globalPlaceOrder(body)))(req, ctx);
+}));
+// app/api/global/market/stats/route.ts
+var route_exports$85 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$50,
+	dynamic: () => dynamic$85,
+	runtime: () => runtime$84
+});
+var runtime$84 = "nodejs";
+var dynamic$85 = "force-dynamic";
+/** GET /api/global/market/stats?itemId=&days=: price history + global price index. */
+var GET$50 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const days = Number(params.get("days"));
+	return globalResponse(ctx, await globalMarketStats(params.get("itemId") ?? void 0, Number.isFinite(days) ? days : void 0));
+}));
+// lib/server/globalMarketplace.ts
+var globalMarketplace_exports = /* @__PURE__ */ __exportAll({ processMarketplaceSaga: () => processMarketplaceSaga });
+/**
+* Global material marketplace client + local warehouse saga.
+*
+* The shared service owns listings, CC settlement, pending deliveries and
+* cancellation returns. This installation owns the physical units: listing
+* creation deducts them from the ONE community city atomically, inbound
+* deliveries are added only when Storage_Capacity allows, and cancellation
+* returns are added back the same way. Every service write uses a stable
+* idempotency key so retries cannot charge, list or confirm twice.
+*/
+var ESCROW_TABLE = "global_marketplace_escrow";
+var LISTING_MAP_TABLE = "global_marketplace_listing";
+var DELIVERY_INBOX_TABLE = "global_marketplace_delivery_inbox";
+var RETURN_INBOX_TABLE = "global_marketplace_return_inbox";
+var MATERIAL_SET = new Set(MATERIAL_IDS);
+async function marketplaceContext(opts = {}) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		error: reg.error
+	};
+	const install = reg.install;
+	let memberRef = null;
+	let rank = "newcomer";
+	try {
+		const uid = context.userId;
+		if (uid) {
+			memberRef = `${install.cityId}:${uid}`;
+			rank = await getRank(String(uid));
+		}
+	} catch {
+		memberRef = null;
+	}
+	if (opts.requireMember && !memberRef) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	let moderator = false;
+	if (opts.actor?.username) try {
+		const player = await ensurePlayer(opts.actor.accountId, opts.actor.username);
+		moderator = await isModerator(opts.actor.accountId, player.username);
+	} catch {
+		moderator = false;
+	}
+	return {
+		ok: true,
+		install,
+		subredditId: install.subredditId,
+		cityId: install.cityId,
+		memberRef,
+		rank,
+		moderator
+	};
+}
+function serviceBody(ctx, extra = {}) {
+	return {
+		subredditId: ctx.subredditId,
+		...ctx.memberRef ? {
+			memberRef: ctx.memberRef,
+			rank: ctx.rank,
+			moderator: ctx.moderator
+		} : {},
+		...extra
+	};
+}
+function escrowBody(doc, subredditId) {
+	return {
+		subredditId,
+		memberRef: doc.memberRef,
+		rank: doc.rank,
+		moderator: doc.moderator,
+		materialId: doc.materialId,
+		materialName: doc.materialName,
+		category: doc.category,
+		quantity: doc.quantity,
+		unitPriceCc: doc.unitPriceCc,
+		idempotencyKey: doc.requestKey
+	};
+}
+function isMaterialId(value) {
+	return MATERIAL_SET.has(value);
+}
+function intInRange(value, min, max) {
+	return typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
+}
+async function mutateCommunityInventory(materialId, delta, reason, opts = {}) {
+	const now = opts.now ?? Date.now();
+	for (let attempt = 0; attempt < 5; attempt++) {
+		if (opts.precheck && !await opts.precheck()) return {
+			ok: false,
+			error: "conflict_precheck"
+		};
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		const before = settle(loaded.city.state, now).state;
+		const inventory = { ...before.inventory ?? {} };
+		const held = inventory[materialId] ?? 0;
+		if (delta < 0 && held + delta < 0) return {
+			ok: false,
+			error: "insufficient_stock",
+			message: "The shared warehouse does not have enough units."
+		};
+		if (delta > 0 && storageFree(before, now) < delta) return {
+			ok: false,
+			error: "storage_full",
+			message: "The shared warehouse is full."
+		};
+		const nextHeld = held + delta;
+		if (nextHeld <= 0) delete inventory[materialId];
+		else inventory[materialId] = nextHeld;
+		const next = {
+			...before,
+			inventory
+		};
+		const committed = await commitCity(COMMUNITY_CITY_ID, next, loaded.city.version, {
+			lastSettledAt: new Date(now),
+			extra: async (txn) => {
+				await writeLedger(txn, COMMUNITY_CITY_ID, COMMUNITY_CITY_ID, before, next, reason, now);
+				if (opts.doc) await txn.set(docKey$1(opts.doc.table, opts.doc.id), JSON.stringify(opts.doc.value));
+			}
+		});
+		if (committed.ok) return {
+			ok: true,
+			city: committed.city.state,
+			cityVersion: committed.city.version
+		};
+		if (committed.error !== "version_conflict") return {
+			ok: false,
+			error: committed.error
+		};
+	}
+	return {
+		ok: false,
+		error: "community_busy",
+		message: "The shared city is busy. Try again."
+	};
+}
+async function publishEscrow(doc) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return reg;
+	const r = await globalServiceCall("/v1/marketplace/listings", {
+		method: "POST",
+		token: reg.install.installKey,
+		body: escrowBody(doc, reg.install.subredditId)
+	});
+	if (r.ok) {
+		if (r.listing?.listingId) {
+			const active = {
+				...doc,
+				state: "active",
+				listingId: r.listing.listingId,
+				updatedAt: Date.now()
+			};
+			await docSet(ESCROW_TABLE, doc.requestKey, active);
+			await docSet(LISTING_MAP_TABLE, r.listing.listingId, {
+				requestKey: doc.requestKey,
+				state: "active"
+			});
+			return {
+				...r,
+				listing: r.listing
+			};
+		}
+		return r;
+	}
+	const status = r.status ?? 0;
+	if (status >= 400 && status < 500) await restoreEscrow(doc, r.error ?? "service_rejected");
+	return r;
+}
+async function restoreEscrow(doc, reason) {
+	const current = await docGet(ESCROW_TABLE, doc.requestKey);
+	if (!current || current.state === "active" || current.state === "closed") return { ok: true };
+	const restored = await mutateCommunityInventory(doc.materialId, doc.quantity, "global_marketplace_restore", {
+		doc: {
+			table: ESCROW_TABLE,
+			id: doc.requestKey,
+			value: {
+				...current,
+				state: "closed",
+				lastError: reason,
+				updatedAt: Date.now()
+			}
+		},
+		precheck: async () => {
+			const cur = await docGet(ESCROW_TABLE, doc.requestKey);
+			return !!cur && cur.state !== "active" && cur.state !== "closed";
+		}
+	});
+	if (!restored.ok) {
+		if (restored.error === "conflict_precheck") return { ok: true };
+		await docSet(ESCROW_TABLE, doc.requestKey, {
+			...current,
+			state: "pending_restore",
+			lastError: restored.error,
+			updatedAt: Date.now()
+		});
+		return {
+			ok: false,
+			error: restored.error
+		};
+	}
+	await docSet(ESCROW_TABLE, doc.requestKey, {
+		...current,
+		state: "closed",
+		lastError: reason,
+		updatedAt: Date.now()
+	});
+	return { ok: true };
+}
+async function resumeEscrow(doc) {
+	if (doc.state === "pending_restore") {
+		const restored = await restoreEscrow(doc, doc.lastError ?? "retry");
+		return restored.ok ? {
+			ok: true,
+			listing: void 0
+		} : {
+			ok: false,
+			error: restored.error ?? "restore_failed"
+		};
+	}
+	return publishEscrow(doc);
+}
+async function globalMarketplaceCreateListing(input, actor) {
+	if (!isMaterialId(input.materialId)) return {
+		ok: false,
+		error: "invalid_material"
+	};
+	if (!intInRange(input.quantity, 1, 1e6)) return {
+		ok: false,
+		error: "invalid_quantity"
+	};
+	if (!intInRange(input.unitPriceCc, 1, 1e9)) return {
+		ok: false,
+		error: "invalid_price"
+	};
+	const requestKey = input.idempotencyKey ?? newIdempotencyKey();
+	const prior = await docGet(ESCROW_TABLE, requestKey);
+	if (prior) {
+		if (prior.state === "active" && prior.listingId) {
+			const detail = await globalMarketplaceListing(prior.listingId);
+			return detail.ok ? {
+				ok: true,
+				listing: detail.listing,
+				idempotent: true
+			} : detail;
+		}
+		return resumeEscrow(prior);
+	}
+	const ctx = await marketplaceContext({
+		requireMember: true,
+		actor
+	});
+	if (!ctx.ok) return ctx;
+	await ensureCommunityCity();
+	const now = Date.now();
+	const materialName = (input.materialName ?? input.materialId).trim().slice(0, 80) || input.materialId;
+	const category = (input.category ?? "materials").trim().slice(0, 40) || "materials";
+	const doc = {
+		requestKey,
+		state: "pending_publish",
+		materialId: input.materialId,
+		materialName,
+		category,
+		quantity: input.quantity,
+		unitPriceCc: input.unitPriceCc,
+		memberRef: ctx.memberRef,
+		rank: ctx.rank,
+		moderator: ctx.moderator,
+		createdAt: now,
+		updatedAt: now
+	};
+	const reserved = await mutateCommunityInventory(input.materialId, -input.quantity, "global_marketplace_list", {
+		now,
+		doc: {
+			table: ESCROW_TABLE,
+			id: requestKey,
+			value: doc
+		},
+		precheck: async () => !await docGet(ESCROW_TABLE, requestKey)
+	});
+	if (!reserved.ok) {
+		if (reserved.error === "conflict_precheck") {
+			const existing = await docGet(ESCROW_TABLE, requestKey);
+			if (existing) return resumeEscrow(existing);
+		}
+		return {
+			ok: false,
+			error: reserved.error
+		};
+	}
+	const published = await publishEscrow(doc);
+	if (!published.ok) return published;
+	return {
+		ok: true,
+		listing: published.listing,
+		city: reserved.city,
+		cityVersion: reserved.cityVersion,
+		serverTime: Date.now()
+	};
+}
+async function globalMarketplaceCancelListing(listingId, idempotencyKey, actor) {
+	const ctx = await marketplaceContext({
+		requireMember: true,
+		actor
+	});
+	if (!ctx.ok) return ctx;
+	const key = idempotencyKey ?? newIdempotencyKey();
+	const r = await globalServiceCall(`/v1/marketplace/listings/${encodeURIComponent(listingId)}/cancel`, {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: serviceBody(ctx, { idempotencyKey: key })
+	});
+	if (r.ok) {
+		const map = await docGet(LISTING_MAP_TABLE, listingId);
+		if (map?.requestKey) {
+			const escrow = await docGet(ESCROW_TABLE, map.requestKey);
+			if (escrow) await docSet(ESCROW_TABLE, map.requestKey, {
+				...escrow,
+				state: "closed",
+				updatedAt: Date.now()
+			});
+		}
+		await processMarketplaceReturns().catch(() => void 0);
+	}
+	return r;
+}
+async function globalMarketplacePurchase(listingId, input, actor) {
+	const ctx = await marketplaceContext({
+		requireMember: true,
+		actor
+	});
+	if (!ctx.ok) return ctx;
+	if (!intInRange(input.quantity, 1, 1e6)) return {
+		ok: false,
+		error: "invalid_quantity"
+	};
+	const key = input.idempotencyKey ?? newIdempotencyKey();
+	const r = await globalServiceCall(`/v1/marketplace/listings/${encodeURIComponent(listingId)}/purchase`, {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: serviceBody(ctx, {
+			quantity: input.quantity,
+			idempotencyKey: key
+		})
+	});
+	if (r.ok) await processMarketplaceDeliveries().catch(() => void 0);
+	return r;
+}
+function queryString(params) {
+	const q = new URLSearchParams();
+	for (const [k, v] of Object.entries(params)) if (v !== void 0 && v !== "") q.set(k, String(v));
+	const s = q.toString();
+	return s ? `?${s}` : "";
+}
+var globalMarketplaceListings = (query = {}) => globalServiceCall(`/v1/marketplace/listings${queryString({ ...query })}`);
+var globalMarketplaceListing = (listingId) => globalServiceCall(`/v1/marketplace/listings/${encodeURIComponent(listingId)}`);
+var globalMarketplaceStats = (query = {}) => globalServiceCall(`/v1/marketplace/stats${queryString({ ...query })}`);
+var globalMarketplacePriceHistory = (query = {}) => globalServiceCall(`/v1/marketplace/history/prices${queryString({ ...query })}`);
+async function authedGet(path) {
+	const ctx = await marketplaceContext();
+	if (!ctx.ok) return ctx;
+	const params = new URLSearchParams({ subredditId: ctx.subredditId });
+	return globalServiceCall(`${path}${path.includes("?") ? "&" : "?"}${params}`, { token: ctx.install.installKey });
+}
+var globalMarketplaceMyListings = (status) => authedGet(`/v1/marketplace/my-listings${queryString({ status })}`);
+var globalMarketplaceMyPurchases = (role = "buyer") => authedGet(`/v1/marketplace/my-purchases${queryString({ role })}`);
+var globalMarketplaceMySales = () => globalMarketplaceMyPurchases("seller");
+var globalMarketplaceHistory = (role, materialId) => authedGet(`/v1/marketplace/history${queryString({
+	role,
+	materialId
+})}`);
+var globalMarketplaceDeliveries = (role = "buyer", state) => authedGet(`/v1/marketplace/deliveries${queryString({
+	role,
+	state
+})}`);
+var globalMarketplaceReturns = (state) => authedGet(`/v1/marketplace/returns${queryString({ state })}`);
+async function confirmService(path, idemKey) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return reg;
+	return globalServiceCall(path, {
+		method: "POST",
+		token: reg.install.installKey,
+		body: {
+			subredditId: reg.install.subredditId,
+			idempotencyKey: idemKey
+		}
+	});
+}
+async function receiveDelivery(delivery) {
+	const inboxKey = delivery.deliveryId;
+	const prior = await docGet(DELIVERY_INBOX_TABLE, inboxKey);
+	if (prior?.state === "delivered" || prior?.state === "failed") return prior.state;
+	if (!prior || prior.state !== "received") {
+		if (!isMaterialId(delivery.materialId)) {
+			await docSet(DELIVERY_INBOX_TABLE, inboxKey, {
+				refId: delivery.purchaseId,
+				state: "failed",
+				idemKey: `mkt-dlv-${delivery.deliveryId}`,
+				at: Date.now(),
+				updatedAt: Date.now()
+			});
+			return "unsupported_material";
+		}
+		const received = await mutateCommunityInventory(delivery.materialId, delivery.quantity, "global_marketplace_delivery", {
+			doc: {
+				table: DELIVERY_INBOX_TABLE,
+				id: inboxKey,
+				value: {
+					refId: delivery.purchaseId,
+					state: "received",
+					idemKey: `mkt-dlv-${delivery.deliveryId}`,
+					at: Date.now(),
+					updatedAt: Date.now()
+				}
+			},
+			precheck: async () => {
+				const cur = await docGet(DELIVERY_INBOX_TABLE, inboxKey);
+				return !cur || cur.state !== "received" && cur.state !== "delivered";
+			}
+		});
+		if (!received.ok) return received.error;
+	}
+	const confirm = await confirmService(`/v1/marketplace/deliveries/${encodeURIComponent(delivery.deliveryId)}/confirm`, `mkt-dlv-${delivery.deliveryId}`);
+	if (confirm.ok) {
+		await docSet(DELIVERY_INBOX_TABLE, inboxKey, {
+			refId: delivery.purchaseId,
+			state: "delivered",
+			idemKey: `mkt-dlv-${delivery.deliveryId}`,
+			at: Date.now(),
+			updatedAt: Date.now()
+		});
+		return "delivered";
+	}
+	if (confirm.status === 404) {
+		await docSet(DELIVERY_INBOX_TABLE, inboxKey, {
+			refId: delivery.purchaseId,
+			state: "failed",
+			idemKey: `mkt-dlv-${delivery.deliveryId}`,
+			at: Date.now(),
+			updatedAt: Date.now()
+		});
+		return "missing";
+	}
+	return confirm.error;
+}
+async function receiveReturn(ret) {
+	const inboxKey = ret.returnId;
+	const prior = await docGet(RETURN_INBOX_TABLE, inboxKey);
+	if (prior?.state === "returned" || prior?.state === "failed") return prior.state;
+	if (!prior || prior.state !== "received") {
+		if (!isMaterialId(ret.materialId)) {
+			await docSet(RETURN_INBOX_TABLE, inboxKey, {
+				refId: ret.listingId,
+				state: "failed",
+				idemKey: `mkt-rtn-${ret.returnId}`,
+				at: Date.now(),
+				updatedAt: Date.now()
+			});
+			return "unsupported_material";
+		}
+		const received = await mutateCommunityInventory(ret.materialId, ret.quantity, "global_marketplace_return", {
+			doc: {
+				table: RETURN_INBOX_TABLE,
+				id: inboxKey,
+				value: {
+					refId: ret.listingId,
+					state: "received",
+					idemKey: `mkt-rtn-${ret.returnId}`,
+					at: Date.now(),
+					updatedAt: Date.now()
+				}
+			},
+			precheck: async () => {
+				const cur = await docGet(RETURN_INBOX_TABLE, inboxKey);
+				return !cur || cur.state !== "received" && cur.state !== "returned";
+			}
+		});
+		if (!received.ok) return received.error;
+	}
+	const confirm = await confirmService(`/v1/marketplace/returns/${encodeURIComponent(ret.returnId)}/confirm`, `mkt-rtn-${ret.returnId}`);
+	if (confirm.ok) {
+		await docSet(RETURN_INBOX_TABLE, inboxKey, {
+			refId: ret.listingId,
+			state: "returned",
+			idemKey: `mkt-rtn-${ret.returnId}`,
+			at: Date.now(),
+			updatedAt: Date.now()
+		});
+		return "returned";
+	}
+	if (confirm.status === 404) {
+		await docSet(RETURN_INBOX_TABLE, inboxKey, {
+			refId: ret.listingId,
+			state: "failed",
+			idemKey: `mkt-rtn-${ret.returnId}`,
+			at: Date.now(),
+			updatedAt: Date.now()
+		});
+		return "missing";
+	}
+	return confirm.error;
+}
+async function processMarketplaceDeliveries() {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		processed: 0,
+		results: { error: 1 }
+	};
+	const r = await globalServiceCall(`/v1/marketplace/deliveries?subredditId=${encodeURIComponent(reg.install.subredditId)}&role=buyer&state=pending`, { token: reg.install.installKey });
+	if (!r.ok) return {
+		ok: false,
+		processed: 0,
+		results: { error: 1 }
+	};
+	const results = {};
+	for (const d of r.deliveries ?? []) {
+		const outcome = await receiveDelivery(d);
+		results[outcome] = (results[outcome] ?? 0) + 1;
+	}
+	return {
+		ok: true,
+		processed: r.deliveries?.length ?? 0,
+		results
+	};
+}
+async function processMarketplaceReturns() {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		processed: 0,
+		results: { error: 1 }
+	};
+	const r = await globalServiceCall(`/v1/marketplace/returns?subredditId=${encodeURIComponent(reg.install.subredditId)}&state=pending`, { token: reg.install.installKey });
+	if (!r.ok) return {
+		ok: false,
+		processed: 0,
+		results: { error: 1 }
+	};
+	const results = {};
+	for (const ret of r.returns ?? []) {
+		const outcome = await receiveReturn(ret);
+		results[outcome] = (results[outcome] ?? 0) + 1;
+	}
+	return {
+		ok: true,
+		processed: r.returns?.length ?? 0,
+		results
+	};
+}
+async function processPendingMarketplaceEscrows() {
+	const escrows = await tableAll(ESCROW_TABLE);
+	const results = {};
+	for (const doc of escrows.filter((d) => d.state === "pending_publish" || d.state === "pending_restore")) {
+		const outcome = doc.state === "pending_restore" ? await restoreEscrow(doc, doc.lastError ?? "retry") : await publishEscrow(doc);
+		const key = outcome.ok ? "ok" : outcome.error ?? "error";
+		results[key] = (results[key] ?? 0) + 1;
+	}
+	return {
+		ok: true,
+		processed: escrows.length,
+		results
+	};
+}
+async function processMarketplaceSaga() {
+	return {
+		escrows: await processPendingMarketplaceEscrows().catch((e) => ({
+			ok: false,
+			processed: 0,
+			results: { error: 1 },
+			message: String(e)
+		})),
+		deliveries: await processMarketplaceDeliveries().catch((e) => ({
+			ok: false,
+			processed: 0,
+			results: { error: 1 },
+			message: String(e)
+		})),
+		returns: await processMarketplaceReturns().catch((e) => ({
+			ok: false,
+			processed: 0,
+			results: { error: 1 },
+			message: String(e)
+		}))
+	};
+}
+// app/api/global/marketplace/deliveries/route.ts
+var route_exports$84 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$49,
+	dynamic: () => dynamic$84,
+	runtime: () => runtime$83
+});
+var runtime$83 = "nodejs";
+var dynamic$84 = "force-dynamic";
+/** GET /api/global/marketplace/deliveries?role=buyer|seller&state=: pending/completed material receipts. */
+var GET$49 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	return globalResponse(ctx, await globalMarketplaceDeliveries(params.get("role") === "seller" ? "seller" : "buyer", params.get("state") ?? void 0));
+}));
+// app/api/global/marketplace/history/prices/route.ts
+var route_exports$83 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$48,
+	dynamic: () => dynamic$83,
+	runtime: () => runtime$82
+});
+var runtime$82 = "nodejs";
+var dynamic$83 = "force-dynamic";
+/** GET /api/global/marketplace/history/prices?materialId=&days=: public material price history. */
+var GET$48 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	return globalResponse(ctx, await globalMarketplacePriceHistory({
+		materialId: params.get("materialId") ?? void 0,
+		days: params.get("days") ? Number(params.get("days")) : void 0
+	}));
+}));
+// app/api/global/marketplace/history/route.ts
+var route_exports$82 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$47,
+	dynamic: () => dynamic$82,
+	runtime: () => runtime$81
+});
+var runtime$81 = "nodejs";
+var dynamic$82 = "force-dynamic";
+/** GET /api/global/marketplace/history?role=&materialId=: this city's trade history. */
+var GET$47 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const roleParam = params.get("role");
+	return globalResponse(ctx, await globalMarketplaceHistory(roleParam === "buyer" || roleParam === "seller" ? roleParam : void 0, params.get("materialId") ?? void 0));
+}));
+// app/api/global/marketplace/listings/[listingId]/cancel/route.ts
+var route_exports$81 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$42,
+	dynamic: () => dynamic$81,
+	runtime: () => runtime$80
+});
+var runtime$80 = "nodejs";
+var dynamic$81 = "force-dynamic";
+var Schema$27 = object({ idempotencyKey: string().min(8).max(128).optional() }).strict();
+/** POST /api/global/marketplace/listings/:listingId/cancel: cancel and queue unsold units for return. */
+var POST$42 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { listingId } = await route.params;
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	return withValidation(Schema$27, async (_req, body) => globalResponse(ctx, await globalMarketplaceCancelListing(listingId, body.idempotencyKey, {
+		accountId: ctx.accountId,
+		username
+	})))(req, ctx);
+}));
+// app/api/global/marketplace/listings/[listingId]/purchase/route.ts
+var route_exports$80 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$41,
+	dynamic: () => dynamic$80,
+	runtime: () => runtime$79
+});
+var runtime$79 = "nodejs";
+var dynamic$80 = "force-dynamic";
+var Schema$26 = object({
+	quantity: number$1().int().positive().max(1e6),
+	idempotencyKey: string().min(8).max(128).optional()
+}).strict();
+/** POST /api/global/marketplace/listings/:listingId/purchase: atomic CC + escrow settlement. */
+var POST$41 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { listingId } = await route.params;
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	return withValidation(Schema$26, async (_req, body) => globalResponse(ctx, await globalMarketplacePurchase(listingId, body, {
+		accountId: ctx.accountId,
+		username
+	})))(req, ctx);
+}));
+// app/api/global/marketplace/listings/[listingId]/route.ts
+var route_exports$79 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$46,
+	dynamic: () => dynamic$79,
+	runtime: () => runtime$78
+});
+var runtime$78 = "nodejs";
+var dynamic$79 = "force-dynamic";
+/** GET /api/global/marketplace/listings/:listingId: one listing. */
+var GET$46 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { listingId } = await route.params;
+	return globalResponse(ctx, await globalMarketplaceListing(listingId));
+}));
+// app/api/global/marketplace/listings/route.ts
+var route_exports$78 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$45,
+	POST: () => POST$40,
+	dynamic: () => dynamic$78,
+	runtime: () => runtime$77
+});
+var runtime$77 = "nodejs";
+var dynamic$78 = "force-dynamic";
+var CreateSchema = object({
+	materialId: string().min(1).max(64),
+	materialName: string().min(1).max(80).optional(),
+	category: string().min(1).max(40).optional(),
+	quantity: number$1().int().positive().max(1e6),
+	unitPriceCc: number$1().int().positive().max(1e9),
+	idempotencyKey: string().min(8).max(128).optional()
+}).strict();
+async function actor(ctx) {
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	return {
+		accountId: ctx.accountId,
+		username
+	};
+}
+/** GET /api/global/marketplace/listings: browse the one global material marketplace. */
+var GET$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	return globalResponse(ctx, await globalMarketplaceListings({
+		search: params.get("search") ?? void 0,
+		materialId: params.get("materialId") ?? void 0,
+		category: params.get("category") ?? void 0,
+		cityId: params.get("cityId") ?? void 0,
+		limit: params.get("limit") ? Number(params.get("limit")) : void 0,
+		offset: params.get("offset") ? Number(params.get("offset")) : void 0
+	}));
+}));
+/** POST /api/global/marketplace/listings: reserve warehouse units, then publish the listing. */
 var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$26, async (_req, body) => globalResponse(ctx, await globalPlaceOrder(body)))(req, ctx);
+	return withValidation(CreateSchema, async (_req, body) => globalResponse(ctx, await globalMarketplaceCreateListing(body, await actor(ctx)), (r) => ({
+		listing: r.listing,
+		city: r.city,
+		cityVersion: r.cityVersion,
+		serverTime: r.serverTime
+	})))(req, ctx);
 }));
-// app/api/global/market/stats/route.ts
+// app/api/global/marketplace/my-listings/route.ts
+var route_exports$77 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$44,
+	dynamic: () => dynamic$77,
+	runtime: () => runtime$76
+});
+var runtime$76 = "nodejs";
+var dynamic$77 = "force-dynamic";
+/** GET /api/global/marketplace/my-listings?status=: this city's listings. */
+var GET$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalMarketplaceMyListings(new URL(req.url).searchParams.get("status") ?? void 0));
+}));
+// app/api/global/marketplace/my-purchases/route.ts
+var route_exports$76 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$43,
+	dynamic: () => dynamic$76,
+	runtime: () => runtime$75
+});
+var runtime$75 = "nodejs";
+var dynamic$76 = "force-dynamic";
+/** GET /api/global/marketplace/my-purchases?role=buyer|seller: this city's purchases. */
+var GET$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalMarketplaceMyPurchases(new URL(req.url).searchParams.get("role") === "seller" ? "seller" : "buyer"));
+}));
+// app/api/global/marketplace/my-sales/route.ts
+var route_exports$75 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$42,
+	dynamic: () => dynamic$75,
+	runtime: () => runtime$74
+});
+var runtime$74 = "nodejs";
+var dynamic$75 = "force-dynamic";
+/** GET /api/global/marketplace/my-sales: purchases where this city was the seller. */
+var GET$42 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalMarketplaceMySales())));
+// app/api/global/marketplace/returns/route.ts
+var route_exports$74 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$41,
+	dynamic: () => dynamic$74,
+	runtime: () => runtime$73
+});
+var runtime$73 = "nodejs";
+var dynamic$74 = "force-dynamic";
+/** GET /api/global/marketplace/returns?state=: unsold units queued to return to this city. */
+var GET$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalMarketplaceReturns(new URL(req.url).searchParams.get("state") ?? void 0));
+}));
+// app/api/global/marketplace/stats/route.ts
 var route_exports$73 = /* @__PURE__ */ __exportAll({
 	GET: () => GET$40,
 	dynamic: () => dynamic$73,
@@ -116399,11 +117217,9 @@ var route_exports$73 = /* @__PURE__ */ __exportAll({
 });
 var runtime$72 = "nodejs";
 var dynamic$73 = "force-dynamic";
-/** GET /api/global/market/stats?itemId=&days=: price history + global price index. */
+/** GET /api/global/marketplace/stats?materialId=: marketplace totals and open supply. */
 var GET$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
-	const params = new URL(req.url).searchParams;
-	const days = Number(params.get("days"));
-	return globalResponse(ctx, await globalMarketStats(params.get("itemId") ?? void 0, Number.isFinite(days) ? days : void 0));
+	return globalResponse(ctx, await globalMarketplaceStats({ materialId: new URL(req.url).searchParams.get("materialId") ?? void 0 }));
 }));
 // app/api/global/me/bookmarks/route.ts
 var route_exports$72 = /* @__PURE__ */ __exportAll({
@@ -122764,109 +123580,121 @@ var Hono = class extends Hono$1 {
 setSessionVerifier(devvitSessionVerifier);
 var app = new Hono();
 var routeModules = /* #__PURE__ */ Object.assign({
-	"../../app/api/airport/build/route.ts": route_exports$175,
-	"../../app/api/airport/claim/route.ts": route_exports$174,
-	"../../app/api/airport/dispatch/route.ts": route_exports$173,
-	"../../app/api/airport/route.ts": route_exports$172,
-	"../../app/api/airport/skip/route.ts": route_exports$171,
-	"../../app/api/city/action/route.ts": route_exports$170,
-	"../../app/api/city/migrate/route.ts": route_exports$169,
-	"../../app/api/city/route.ts": route_exports$168,
-	"../../app/api/city/satellite/route.ts": route_exports$167,
-	"../../app/api/city/transfer/route.ts": route_exports$166,
-	"../../app/api/city-wars/attack/route.ts": route_exports$165,
-	"../../app/api/city-wars/disaster/route.ts": route_exports$164,
-	"../../app/api/city-wars/matchmake/route.ts": route_exports$163,
-	"../../app/api/city-wars/monster/attack/route.ts": route_exports$162,
-	"../../app/api/city-wars/repair/route.ts": route_exports$161,
-	"../../app/api/city-wars/route.ts": route_exports$160,
-	"../../app/api/clubs/chat/route.ts": route_exports$159,
-	"../../app/api/clubs/route.ts": route_exports$158,
-	"../../app/api/community/action/route.ts": route_exports$157,
-	"../../app/api/community/activity/route.ts": route_exports$156,
-	"../../app/api/community/city/route.ts": route_exports$155,
-	"../../app/api/community/feed/route.ts": route_exports$154,
-	"../../app/api/community/leaderboard/route.ts": route_exports$153,
-	"../../app/api/community/me/route.ts": route_exports$152,
-	"../../app/api/community/mod/route.ts": route_exports$151,
-	"../../app/api/community/storage-expansion/route.ts": route_exports$150,
-	"../../app/api/community/treasury/route.ts": route_exports$149,
-	"../../app/api/competitions/route.ts": route_exports$148,
-	"../../app/api/competitions/votes/route.ts": route_exports$147,
-	"../../app/api/contest/claim/route.ts": route_exports$146,
-	"../../app/api/contest/pick/route.ts": route_exports$145,
-	"../../app/api/contest/reroll/route.ts": route_exports$144,
-	"../../app/api/contest/route.ts": route_exports$143,
-	"../../app/api/contracts/[id]/[action]/route.ts": route_exports$142,
-	"../../app/api/contracts/route.ts": route_exports$141,
-	"../../app/api/design-challenges/claim/route.ts": route_exports$140,
-	"../../app/api/design-challenges/route.ts": route_exports$139,
-	"../../app/api/epic-projects/collect/route.ts": route_exports$138,
-	"../../app/api/epic-projects/route.ts": route_exports$137,
-	"../../app/api/epic-projects/select/route.ts": route_exports$136,
-	"../../app/api/epic-projects/start/route.ts": route_exports$135,
-	"../../app/api/epic-projects/task/route.ts": route_exports$134,
-	"../../app/api/epic-projects/upgrade/route.ts": route_exports$133,
-	"../../app/api/friends/gift/route.ts": route_exports$132,
-	"../../app/api/friends/route.ts": route_exports$131,
-	"../../app/api/friends/search/route.ts": route_exports$130,
-	"../../app/api/global/awards/route.ts": route_exports$129,
-	"../../app/api/global/cities/[cityId]/awards/route.ts": route_exports$128,
-	"../../app/api/global/cities/[cityId]/bookmark/route.ts": route_exports$127,
-	"../../app/api/global/cities/[cityId]/follow/route.ts": route_exports$126,
-	"../../app/api/global/cities/[cityId]/review/route.ts": route_exports$125,
-	"../../app/api/global/cities/[cityId]/reviews/route.ts": route_exports$124,
-	"../../app/api/global/cities/[cityId]/route.ts": route_exports$123,
-	"../../app/api/global/cities/[cityId]/snapshot/route.ts": route_exports$122,
-	"../../app/api/global/cities/[cityId]/visit/route.ts": route_exports$121,
-	"../../app/api/global/cities/route.ts": route_exports$120,
-	"../../app/api/global/compare/route.ts": route_exports$119,
-	"../../app/api/global/deliveries/[deliveryId]/ack/route.ts": route_exports$118,
-	"../../app/api/global/deliveries/route.ts": route_exports$117,
-	"../../app/api/global/diplomacy/invitations/[invitationId]/cancel/route.ts": route_exports$116,
-	"../../app/api/global/diplomacy/invitations/[invitationId]/respond/route.ts": route_exports$115,
-	"../../app/api/global/diplomacy/invitations/route.ts": route_exports$114,
-	"../../app/api/global/diplomacy/missions/[missionId]/status/route.ts": route_exports$113,
-	"../../app/api/global/diplomacy/missions/route.ts": route_exports$112,
-	"../../app/api/global/diplomacy/relations/[a]/[b]/route.ts": route_exports$111,
-	"../../app/api/global/diplomacy/relations/route.ts": route_exports$110,
-	"../../app/api/global/diplomacy/reputation/[cityId]/route.ts": route_exports$109,
-	"../../app/api/global/diplomacy/reputation/route.ts": route_exports$108,
-	"../../app/api/global/diplomacy/treaties/[treatyId]/cancel/route.ts": route_exports$107,
-	"../../app/api/global/diplomacy/treaties/[treatyId]/community-approve/route.ts": route_exports$106,
-	"../../app/api/global/diplomacy/treaties/[treatyId]/decide/route.ts": route_exports$105,
-	"../../app/api/global/diplomacy/treaties/[treatyId]/revise/route.ts": route_exports$104,
-	"../../app/api/global/diplomacy/treaties/[treatyId]/route.ts": route_exports$103,
-	"../../app/api/global/diplomacy/treaties/[treatyId]/withdraw/route.ts": route_exports$102,
-	"../../app/api/global/diplomacy/treaties/route.ts": route_exports$101,
-	"../../app/api/global/diplomacy/violations/[violationId]/appeal/route.ts": route_exports$100,
-	"../../app/api/global/diplomacy/violations/route.ts": route_exports$99,
-	"../../app/api/global/disputes/[disputeId]/appeal/route.ts": route_exports$98,
-	"../../app/api/global/disputes/[disputeId]/public/route.ts": route_exports$97,
-	"../../app/api/global/disputes/[disputeId]/respond/route.ts": route_exports$96,
-	"../../app/api/global/disputes/[disputeId]/route.ts": route_exports$95,
-	"../../app/api/global/disputes/route.ts": route_exports$94,
-	"../../app/api/global/economy/balance/route.ts": route_exports$93,
-	"../../app/api/global/economy/treasury/route.ts": route_exports$92,
-	"../../app/api/global/events/[eventId]/participate/route.ts": route_exports$91,
-	"../../app/api/global/events/[eventId]/route.ts": route_exports$90,
-	"../../app/api/global/events/route.ts": route_exports$89,
-	"../../app/api/global/governance/audit/[kind]/route.ts": route_exports$88,
-	"../../app/api/global/governance/audit/route.ts": route_exports$87,
-	"../../app/api/global/governance/constitution/route.ts": route_exports$86,
-	"../../app/api/global/governance/council/route.ts": route_exports$85,
-	"../../app/api/global/governance/proposals/[proposalId]/route.ts": route_exports$84,
-	"../../app/api/global/governance/proposals/[proposalId]/vote/route.ts": route_exports$83,
-	"../../app/api/global/governance/proposals/route.ts": route_exports$82,
-	"../../app/api/global/governance/rules/route.ts": route_exports$81,
-	"../../app/api/global/governance/treasury-ops/[opId]/decide/route.ts": route_exports$80,
-	"../../app/api/global/governance/treasury-ops/route.ts": route_exports$79,
-	"../../app/api/global/leaderboard/route.ts": route_exports$78,
-	"../../app/api/global/market/book/route.ts": route_exports$77,
-	"../../app/api/global/market/my-orders/route.ts": route_exports$76,
-	"../../app/api/global/market/orders/[orderId]/cancel/route.ts": route_exports$75,
-	"../../app/api/global/market/orders/route.ts": route_exports$74,
-	"../../app/api/global/market/stats/route.ts": route_exports$73,
+	"../../app/api/airport/build/route.ts": route_exports$187,
+	"../../app/api/airport/claim/route.ts": route_exports$186,
+	"../../app/api/airport/dispatch/route.ts": route_exports$185,
+	"../../app/api/airport/route.ts": route_exports$184,
+	"../../app/api/airport/skip/route.ts": route_exports$183,
+	"../../app/api/city/action/route.ts": route_exports$182,
+	"../../app/api/city/migrate/route.ts": route_exports$181,
+	"../../app/api/city/route.ts": route_exports$180,
+	"../../app/api/city/satellite/route.ts": route_exports$179,
+	"../../app/api/city/transfer/route.ts": route_exports$178,
+	"../../app/api/city-wars/attack/route.ts": route_exports$177,
+	"../../app/api/city-wars/disaster/route.ts": route_exports$176,
+	"../../app/api/city-wars/matchmake/route.ts": route_exports$175,
+	"../../app/api/city-wars/monster/attack/route.ts": route_exports$174,
+	"../../app/api/city-wars/repair/route.ts": route_exports$173,
+	"../../app/api/city-wars/route.ts": route_exports$172,
+	"../../app/api/clubs/chat/route.ts": route_exports$171,
+	"../../app/api/clubs/route.ts": route_exports$170,
+	"../../app/api/community/action/route.ts": route_exports$169,
+	"../../app/api/community/activity/route.ts": route_exports$168,
+	"../../app/api/community/city/route.ts": route_exports$167,
+	"../../app/api/community/feed/route.ts": route_exports$166,
+	"../../app/api/community/leaderboard/route.ts": route_exports$165,
+	"../../app/api/community/me/route.ts": route_exports$164,
+	"../../app/api/community/mod/route.ts": route_exports$163,
+	"../../app/api/community/storage-expansion/route.ts": route_exports$162,
+	"../../app/api/community/treasury/route.ts": route_exports$161,
+	"../../app/api/competitions/route.ts": route_exports$160,
+	"../../app/api/competitions/votes/route.ts": route_exports$159,
+	"../../app/api/contest/claim/route.ts": route_exports$158,
+	"../../app/api/contest/pick/route.ts": route_exports$157,
+	"../../app/api/contest/reroll/route.ts": route_exports$156,
+	"../../app/api/contest/route.ts": route_exports$155,
+	"../../app/api/contracts/[id]/[action]/route.ts": route_exports$154,
+	"../../app/api/contracts/route.ts": route_exports$153,
+	"../../app/api/design-challenges/claim/route.ts": route_exports$152,
+	"../../app/api/design-challenges/route.ts": route_exports$151,
+	"../../app/api/epic-projects/collect/route.ts": route_exports$150,
+	"../../app/api/epic-projects/route.ts": route_exports$149,
+	"../../app/api/epic-projects/select/route.ts": route_exports$148,
+	"../../app/api/epic-projects/start/route.ts": route_exports$147,
+	"../../app/api/epic-projects/task/route.ts": route_exports$146,
+	"../../app/api/epic-projects/upgrade/route.ts": route_exports$145,
+	"../../app/api/friends/gift/route.ts": route_exports$144,
+	"../../app/api/friends/route.ts": route_exports$143,
+	"../../app/api/friends/search/route.ts": route_exports$142,
+	"../../app/api/global/awards/route.ts": route_exports$141,
+	"../../app/api/global/cities/[cityId]/awards/route.ts": route_exports$140,
+	"../../app/api/global/cities/[cityId]/bookmark/route.ts": route_exports$139,
+	"../../app/api/global/cities/[cityId]/follow/route.ts": route_exports$138,
+	"../../app/api/global/cities/[cityId]/review/route.ts": route_exports$137,
+	"../../app/api/global/cities/[cityId]/reviews/route.ts": route_exports$136,
+	"../../app/api/global/cities/[cityId]/route.ts": route_exports$135,
+	"../../app/api/global/cities/[cityId]/snapshot/route.ts": route_exports$134,
+	"../../app/api/global/cities/[cityId]/visit/route.ts": route_exports$133,
+	"../../app/api/global/cities/route.ts": route_exports$132,
+	"../../app/api/global/compare/route.ts": route_exports$131,
+	"../../app/api/global/deliveries/[deliveryId]/ack/route.ts": route_exports$130,
+	"../../app/api/global/deliveries/route.ts": route_exports$129,
+	"../../app/api/global/diplomacy/invitations/[invitationId]/cancel/route.ts": route_exports$128,
+	"../../app/api/global/diplomacy/invitations/[invitationId]/respond/route.ts": route_exports$127,
+	"../../app/api/global/diplomacy/invitations/route.ts": route_exports$126,
+	"../../app/api/global/diplomacy/missions/[missionId]/status/route.ts": route_exports$125,
+	"../../app/api/global/diplomacy/missions/route.ts": route_exports$124,
+	"../../app/api/global/diplomacy/relations/[a]/[b]/route.ts": route_exports$123,
+	"../../app/api/global/diplomacy/relations/route.ts": route_exports$122,
+	"../../app/api/global/diplomacy/reputation/[cityId]/route.ts": route_exports$121,
+	"../../app/api/global/diplomacy/reputation/route.ts": route_exports$120,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/cancel/route.ts": route_exports$119,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/community-approve/route.ts": route_exports$118,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/decide/route.ts": route_exports$117,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/revise/route.ts": route_exports$116,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/route.ts": route_exports$115,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/withdraw/route.ts": route_exports$114,
+	"../../app/api/global/diplomacy/treaties/route.ts": route_exports$113,
+	"../../app/api/global/diplomacy/violations/[violationId]/appeal/route.ts": route_exports$112,
+	"../../app/api/global/diplomacy/violations/route.ts": route_exports$111,
+	"../../app/api/global/disputes/[disputeId]/appeal/route.ts": route_exports$110,
+	"../../app/api/global/disputes/[disputeId]/public/route.ts": route_exports$109,
+	"../../app/api/global/disputes/[disputeId]/respond/route.ts": route_exports$108,
+	"../../app/api/global/disputes/[disputeId]/route.ts": route_exports$107,
+	"../../app/api/global/disputes/route.ts": route_exports$106,
+	"../../app/api/global/economy/balance/route.ts": route_exports$105,
+	"../../app/api/global/economy/treasury/route.ts": route_exports$104,
+	"../../app/api/global/events/[eventId]/participate/route.ts": route_exports$103,
+	"../../app/api/global/events/[eventId]/route.ts": route_exports$102,
+	"../../app/api/global/events/route.ts": route_exports$101,
+	"../../app/api/global/governance/audit/[kind]/route.ts": route_exports$100,
+	"../../app/api/global/governance/audit/route.ts": route_exports$99,
+	"../../app/api/global/governance/constitution/route.ts": route_exports$98,
+	"../../app/api/global/governance/council/route.ts": route_exports$97,
+	"../../app/api/global/governance/proposals/[proposalId]/route.ts": route_exports$96,
+	"../../app/api/global/governance/proposals/[proposalId]/vote/route.ts": route_exports$95,
+	"../../app/api/global/governance/proposals/route.ts": route_exports$94,
+	"../../app/api/global/governance/rules/route.ts": route_exports$93,
+	"../../app/api/global/governance/treasury-ops/[opId]/decide/route.ts": route_exports$92,
+	"../../app/api/global/governance/treasury-ops/route.ts": route_exports$91,
+	"../../app/api/global/leaderboard/route.ts": route_exports$90,
+	"../../app/api/global/market/book/route.ts": route_exports$89,
+	"../../app/api/global/market/my-orders/route.ts": route_exports$88,
+	"../../app/api/global/market/orders/[orderId]/cancel/route.ts": route_exports$87,
+	"../../app/api/global/market/orders/route.ts": route_exports$86,
+	"../../app/api/global/market/stats/route.ts": route_exports$85,
+	"../../app/api/global/marketplace/deliveries/route.ts": route_exports$84,
+	"../../app/api/global/marketplace/history/prices/route.ts": route_exports$83,
+	"../../app/api/global/marketplace/history/route.ts": route_exports$82,
+	"../../app/api/global/marketplace/listings/[listingId]/cancel/route.ts": route_exports$81,
+	"../../app/api/global/marketplace/listings/[listingId]/purchase/route.ts": route_exports$80,
+	"../../app/api/global/marketplace/listings/[listingId]/route.ts": route_exports$79,
+	"../../app/api/global/marketplace/listings/route.ts": route_exports$78,
+	"../../app/api/global/marketplace/my-listings/route.ts": route_exports$77,
+	"../../app/api/global/marketplace/my-purchases/route.ts": route_exports$76,
+	"../../app/api/global/marketplace/my-sales/route.ts": route_exports$75,
+	"../../app/api/global/marketplace/returns/route.ts": route_exports$74,
+	"../../app/api/global/marketplace/stats/route.ts": route_exports$73,
 	"../../app/api/global/me/bookmarks/route.ts": route_exports$72,
 	"../../app/api/global/me/following/route.ts": route_exports$71,
 	"../../app/api/global/metrics/route.ts": route_exports$70,
@@ -123028,6 +123856,19 @@ app.post("/internal/scheduler/reputation", async (c) => {
 		});
 	} catch (error) {
 		console.error("reputation job failed:", error);
+		return c.json({ ok: false }, 500);
+	}
+});
+app.post("/internal/scheduler/marketplace", async (c) => {
+	try {
+		const { processMarketplaceSaga } = await Promise.resolve().then(() => globalMarketplace_exports);
+		const result = await processMarketplaceSaga();
+		return c.json({
+			ok: true,
+			...result
+		});
+	} catch (error) {
+		console.error("marketplace saga failed:", error);
 		return c.json({ ok: false }, 500);
 	}
 });

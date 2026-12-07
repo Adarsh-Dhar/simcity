@@ -4,6 +4,7 @@ import { json, readJson, HttpError } from "./util.js"
 import * as registry from "./domain/registry.js"
 import * as social from "./domain/social.js"
 import * as economy from "./domain/economy.js"
+import * as marketplace from "./domain/marketplace.js"
 import * as transport from "./domain/transport.js"
 import * as diplomacy from "./domain/diplomacy.js"
 import * as projects from "./domain/projects.js"
@@ -93,6 +94,23 @@ route("GET", "/v1/market/stats", (_req, _p, query) => economy.marketStats(query)
 route("GET", "/v1/deliveries", async (req, _p, query) => economy.deliveries(req, query))
 route("POST", "/v1/deliveries/:deliveryId/ack", async (req, p, _q, body) => economy.ackDelivery(req, p.deliveryId, body))
 route("POST", "/v1/admin/cc", async (req, _p, _q, body) => economy.adminCc(req, body))
+
+// Global material marketplace (listing + warehouse escrow saga).
+route("GET", "/v1/marketplace/listings", (_req, _p, query) => marketplace.listListings(query))
+route("GET", "/v1/marketplace/listings/:listingId", (_req, p) => marketplace.listingDetail(p.listingId))
+route("POST", "/v1/marketplace/listings", async (req, _p, _q, body) => marketplace.createListing(req, body))
+route("POST", "/v1/marketplace/listings/:listingId/cancel", async (req, p, _q, body) => marketplace.cancelListing(req, p.listingId, body))
+route("POST", "/v1/marketplace/listings/:listingId/purchase", async (req, p, _q, body) => marketplace.purchaseListing(req, p.listingId, body))
+route("GET", "/v1/marketplace/my-listings", async (req, _p, query) => marketplace.myListings(req, query))
+route("GET", "/v1/marketplace/my-purchases", async (req, _p, query) => marketplace.myPurchases(req, query))
+route("GET", "/v1/marketplace/my-sales", async (req, _p, query) => marketplace.mySales(req, query))
+route("GET", "/v1/marketplace/history", async (req, _p, query) => marketplace.tradeHistory(req, query))
+route("GET", "/v1/marketplace/deliveries", async (req, _p, query) => marketplace.marketplaceDeliveries(req, query))
+route("POST", "/v1/marketplace/deliveries/:deliveryId/confirm", async (req, p, _q, body) => marketplace.confirmDelivery(req, p.deliveryId, body))
+route("GET", "/v1/marketplace/returns", async (req, _p, query) => marketplace.marketplaceReturns(req, query))
+route("POST", "/v1/marketplace/returns/:returnId/confirm", async (req, p, _q, body) => marketplace.confirmReturn(req, p.returnId, body))
+route("GET", "/v1/marketplace/history/prices", (_req, _p, query) => marketplace.publicPriceHistory(query))
+route("GET", "/v1/marketplace/stats", (_req, _p, query) => marketplace.marketplaceStats(query))
 
 // ---------------------------------------------------------------------------
 // Phase 3 — global transport (routes, proposals, shipments)

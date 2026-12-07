@@ -39,6 +39,10 @@ export const ERROR_CODES = {
   insufficientFunds: "insufficient_funds",
   insufficientInput: "insufficient_input",
   listingUnavailable: "listing_unavailable",
+  insufficientStock: "insufficient_stock",
+  insufficientCc: "insufficient_cc",
+  duplicateRequest: "duplicate_request",
+  marketplaceTradeNotAllowed: "marketplace_trade_not_allowed",
   regionCooldown: "region_cooldown",
   regionFull: "region_full",
 } as const
