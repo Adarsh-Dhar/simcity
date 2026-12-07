@@ -3,13 +3,12 @@ import { CURRENCY_LABELS } from "@/lib/game/config"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type MayorsPassResult, type MayorsPassView, type PassTrackKey } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
-import PanelLayout, { PanelSection } from "./panel-layout"
+import { PanelSection } from "./panel-layout"
 import { createKeyBook, describePassReward, SIMULATED_LABEL, storeErrorMessage } from "./store-logic"
 
 export interface MayorsPassPanelProps {
   /** Called with the City returned by the Server after a claim or purchase. */
   onCity: (city: CityState) => void
-  onClose: () => void
 }
 
 const TRACK_LABEL: Record<PassTrackKey, string> = { free: "Free", premium: "Premium", premium_plus: "Premium Plus" }
@@ -22,7 +21,7 @@ function formatRemaining(ms: number): string {
 }
 
 /** Mayor's Pass: three parallel tracks whose tiers are claimed, claimable or locked (Req 15.8). */
-export default function MayorsPassPanel({ onCity, onClose }: MayorsPassPanelProps) {
+export default function MayorsPassPanel({ onCity }: MayorsPassPanelProps) {
   const [pass, setPass] = useState<MayorsPassView | null>(null)
   const [serverTime, setServerTime] = useState(0)
   const [message, setMessage] = useState<string | null>(null)
@@ -67,7 +66,7 @@ export default function MayorsPassPanel({ onCity, onClose }: MayorsPassPanelProp
 
   const season = pass?.season ?? null
   return (
-    <PanelLayout title="Mayor's Pass" panelId="mayors-pass" onClose={onClose}>
+    <div className="mn-grid">
       {message && <p role="status">{message}</p>}
       <PanelSection title="Season">
         {!pass && <p className="mn-muted">Loading…</p>}
@@ -102,36 +101,35 @@ export default function MayorsPassPanel({ onCity, onClose }: MayorsPassPanelProp
         )}
       </PanelSection>
       {pass && season && (
-        <div className="mn-grid cols-3" data-testid="pass-tracks" style={{ gridColumn: "1 / -1" }}>
+        <div data-testid="pass-tracks" style={{ display: "contents" }}>
           {(["free", "premium", "premium_plus"] as const).map((track) => (
-            <PanelSection key={track} title={`${TRACK_LABEL[track]} track`}>
-              {pass.tracks[track].tiers.map((t) => (
-                <div key={t.tier} className="mn-row" data-testid="pass-tier" data-track={track} data-state={t.state}>
-                  <span>
-                    Tier {t.tier}{" "}
-                    <br />
-                    <small className="mn-muted">
-                      {t.threshold} pts · {describePassReward(t.reward)}
-                    </small>
-                  </span>
-                  <button
-                    className="mn-btn small primary"
-                    disabled={busy || t.state !== "claimable"}
-                    onClick={() => void run(`claim:${track}:${t.tier}`, (k) => api.claimPassTier(track, t.tier, season.id, k), "Reward claimed.")}
-                  >
-                    {t.state === "claimed" ? "Claimed" : t.state === "claimable" ? "Claim" : "Locked"}
-                  </button>
-                </div>
-              ))}
+            <PanelSection key={track} title={`${TRACK_LABEL[track]} track`} className="span-3">
+              <div className="mn-tier-grid">
+                {pass.tracks[track].tiers.map((t) => (
+                  <div key={t.tier} className="mn-tier" data-testid="pass-tier" data-track={track} data-state={t.state}>
+                    <b>Tier {t.tier}</b>
+                    <span className="mn-tier-reward">
+                      {t.threshold.toLocaleString()} pts · {describePassReward(t.reward)}
+                    </span>
+                    <button
+                      className="mn-btn small primary"
+                      disabled={busy || t.state !== "claimable"}
+                      onClick={() => void run(`claim:${track}:${t.tier}`, (k) => api.claimPassTier(track, t.tier, season.id, k), "Reward claimed.")}
+                    >
+                      {t.state === "claimed" ? "Claimed" : t.state === "claimable" ? "Claim" : "Locked"}
+                    </button>
+                  </div>
+                ))}
+              </div>
             </PanelSection>
           ))}
         </div>
       )}
       {pass && (pass.owned.seasonalBuildings.length > 0 || pass.owned.decorations.length > 0) && (
-        <PanelSection title="Owned from the pass">
+        <PanelSection title="Owned from the pass" className="span-3">
           <p>{[...pass.owned.seasonalBuildings, ...pass.owned.decorations].map((s) => s.replace(/_/g, " ")).join(", ")}</p>
         </PanelSection>
       )}
-    </PanelLayout>
+    </div>
   )
 }

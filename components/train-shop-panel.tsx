@@ -3,26 +3,25 @@
 import { useState } from "react"
 import type { CityState } from "@/lib/game/types"
 import { findRailLines } from "@/lib/game/rail"
-import PanelLayout, { PanelSection, type PanelAct } from "./panel-layout"
+import { PanelSection, type PanelAct } from "./panel-layout"
 import TransitSummary from "./transit-summary"
 import { shopEntries } from "./transit-panels-logic"
 
 export interface TrainShopPanelProps {
   city: CityState
   act: PanelAct
-  onClose: () => void
 }
 
 const label = (id: string) => id.replace(/_/g, " ")
 
 /** Train_Shop: the Train and the 11 Train_Cars with price, currency and unlock (Req 3.1), plus rank, Rail_Tokens and Train_Pass (Req 5.10). */
-export default function TrainShopPanel({ city, act, onClose }: TrainShopPanelProps) {
+export default function TrainShopPanel({ city, act }: TrainShopPanelProps) {
   const lines = findRailLines(city.buildings)
   const [lineId, setLineId] = useState("")
   const target = lineId || lines[0]?.id || ""
   const entries = shopEntries(city)
   return (
-    <PanelLayout title="Train Shop" panelId="train-shop" onClose={onClose}>
+    <div className="mn-grid">
       <TransitSummary city={city} act={act} />
       <PanelSection title="Shop" testId="train-shop-entries">
         {lines.length > 0 && (
@@ -41,29 +40,37 @@ export default function TrainShopPanel({ city, act, onClose }: TrainShopPanelPro
           const isTrain = e.kind === "train"
           const disabled = e.locked || !e.affordable || (isTrain && !target)
           return (
-            <div key={e.id} className="mn-row" data-testid={`shop-entry-${e.id}`}>
-              <span>
-                <b>{isTrain ? "Train" : label(e.id)}</b>
-                {!isTrain && ` · ${e.kind} · capacity ${e.capacity}`}
-                <br />
-                <small className="mn-muted">
+            <div key={e.id} className="mn-item-row" data-testid={`shop-entry-${e.id}`}>
+              <div className="mn-item-main">
+                <b>
+                  {isTrain ? "Train" : label(e.id)}
+                  {!isTrain && (
+                    <small>
+                      {" "}
+                      · {e.kind} · capacity {e.capacity}
+                    </small>
+                  )}
+                </b>
+                <small>
                   {e.price.toLocaleString()} {e.currency} · {e.unlock} · owned {e.owned}
                 </small>
+              </div>
+              <span className="mn-item-side">
+                <button
+                  className="mn-btn small primary"
+                  disabled={disabled}
+                  onClick={() => void (isTrain ? act("buyTrain", { lineId: target }, "Train bought.") : act("purchaseTrainCar", { carId: e.id }, `${label(e.id)} bought.`))}
+                >
+                  Buy
+                </button>
               </span>
-              <button
-                className="mn-btn small primary"
-                disabled={disabled}
-                onClick={() => void (isTrain ? act("buyTrain", { lineId: target }, "Train bought.") : act("purchaseTrainCar", { carId: e.id }, `${label(e.id)} bought.`))}
-              >
-                Buy
-              </button>
             </div>
           )
         })}
         {lines.length === 0 && <p className="mn-muted">Connect two train stations with track to buy a Train.</p>}
       </PanelSection>
       <TrainConfigSection city={city} act={act} />
-    </PanelLayout>
+    </div>
   )
 }
 
@@ -82,11 +89,12 @@ function TrainConfigSection({ city, act }: { city: CityState; act: PanelAct }) {
         const carIds = train.config?.carIds ?? []
         const chosen = pick[train.id] ?? free[0] ?? ""
         return (
-          <div key={train.id} className="mn-row" data-testid={`train-config-${train.id}`}>
-            <span>
-              <b>Train {i + 1}</b> · {carIds.length ? carIds.map(label).join(", ") : "no cars"}
-            </span>
-            <span>
+          <div key={train.id} className="mn-item-row" data-testid={`train-config-${train.id}`}>
+            <div className="mn-item-main">
+              <b>Train {i + 1}</b>
+              <small>{carIds.length ? carIds.map(label).join(", ") : "no cars"}</small>
+            </div>
+            <span className="mn-item-side">
               <select aria-label="Car" value={chosen} onChange={(e) => setPick({ ...pick, [train.id]: e.target.value })}>
                 {free.map((id) => (
                   <option key={id} value={id}>

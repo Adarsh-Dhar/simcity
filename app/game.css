@@ -63,12 +63,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-grid .span-2 { grid-column: span 2; }
 .mn-grid .span-3 { grid-column: 1 / -1; }
 .mn-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mn-card hr { border: 0; border-top: 1px solid var(--line); margin: 2px 0; }
 .mn-card-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 15px; color: #33475c; }
 .mn-kicker { display: block; font-size: 9px; font-weight: 900; letter-spacing: 1.1px; color: var(--muted); }
 .mn-big { font-family: var(--font-display); font-size: 30px; }
 .mn-muted { color: var(--muted); font-size: 11px; line-height: 1.5; margin: 0; }
 .mn-ok { color: #3d7a4c; font-weight: 900; }
 .mn-bad { color: var(--red); font-weight: 900; }
+.mn-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mn-error { margin: 0; color: var(--red); font-size: 11px; font-weight: 800; }
+.mn-stack { display: flex; flex-direction: column; gap: 14px; max-width: 1200px; }
+.mn-subcard { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #fafbfd; }
+.mn-league-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 800; color: #54687c; }
+.mn-league-list li[data-current="true"] { color: #33475c; }
 
 .mn-stat-list { display: flex; flex-direction: column; gap: 7px; }
 .mn-stat-list > div { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #64788c; }
@@ -109,6 +116,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-btn.danger { color: #c8665f; }
 .mn-btn.small { padding: 6px 9px; font-size: 10px; border-radius: 9px; }
 .mn-btn.block { width: 100%; margin-top: 4px; }
+.mn-btn-ghost { background: transparent; border-color: transparent; color: #7a8ea0; }
+.mn-btn-ghost:hover:not(:disabled) { background: #eef4f8; }
+
+/* ---------- form controls ---------- */
+.mn-shell select,
+.mn-shell input:not([type="range"]):not([type="checkbox"]):not([type="hidden"]) {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fafbfd;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  min-height: 30px;
+}
+.mn-shell select:focus,
+.mn-shell input:focus { outline: 2px solid #b9d9ef; border-color: #b9d9ef; background: #fff; }
+.mn-shell input[type="number"] { max-width: 140px; }
 
 /* ---------- map ---------- */
 .mn-city-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; max-width: 1200px; height: 100%; }
@@ -225,6 +251,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-ledger-row b { font-size: 10px; }
 .mn-ledger-row b.pos { color: #3d7a4c; }
 .mn-ledger-row b.neg { color: #b4554a; }
+
+/* ---------- directory list rows & tiles ---------- */
+.mn-item-row { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid #edf1f5; }
+.mn-item-row:last-child { border-bottom: 0; }
+.mn-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mn-item-main > b { font-size: 12px; color: #38546a; }
+.mn-item-main > small { font-size: 10px; font-weight: 800; color: var(--muted); }
+.mn-item-side { display: flex; align-items: center; gap: 8px; flex: none; }
+.mn-tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.mn-tile { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: #fafbfd; min-width: 0; }
+.mn-tile > b { font-size: 12px; color: #38546a; }
+.mn-tile > small { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+.mn-tier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.mn-tier { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; background: #fafbfd; font-size: 10px; font-weight: 800; color: #64788c; min-width: 0; }
+.mn-tier > b { font-size: 11px; color: #38546a; }
+.mn-tier .mn-tier-reward { color: var(--muted); font-weight: 700; line-height: 1.35; }
+.mn-tier .mn-btn { align-self: flex-start; }
+.mn-chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
 
 /* ---------- placeholder screens ---------- */
 .mn-placeholder { align-items: center; text-align: center; padding: 60px 30px; gap: 12px; }
@@ -447,6 +491,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-page-brand b, .mn-page-brand small { display: block; }
 .mn-page-brand b { font-family: var(--font-display); font-size: 16px; line-height: 1; }
 .mn-page-brand small { color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: .1em; margin-top: 4px; }
+.mn-page-stats { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
 .mn-logo { background: #e4f2ee; color: #287d75; }
 .mn-header-nav { position: relative; gap: 4px; }
 .mn-nav-btn { padding: 10px 12px; font-size: 12px; color: #627987; }
@@ -560,6 +605,14 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #70b9ae; outlin
 .dark .mn-btn.primary { background: #2fa396; border-color: #2fa396; color: #fff; }
 .dark .mn-btn.primary:hover:not(:disabled) { background: #3fbfae; }
 .dark .mn-btn.danger { color: #ef9a92; }
+.dark .mn-btn-ghost { color: #a9b6c2; }
+.dark .mn-shell select,
+.dark .mn-shell input:not([type="range"]):not([type="checkbox"]):not([type="hidden"]) { background: #171b20; border-color: #333a42; color: #dbe2ea; }
+.dark .mn-shell select:focus,
+.dark .mn-shell input:focus { background: #1c2126; border-color: #4a5a70; }
+.dark .mn-subcard { background: #1a1f25; }
+.dark .mn-league-list { color: #a9b6c2; }
+.dark .mn-league-list li[data-current="true"] { color: #dfe5ec; }
 
 /* map */
 .dark .mn-placing-bar { background: #3a3120; border-color: #5a4a26; color: #e0c078; }
@@ -639,3 +692,10 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #70b9ae; outlin
 .dark .mn-bad { color: #ef9a92; }
 .dark .mn-fx-trade { color: #6db9f2; }
 .dark .mn-fx-hud-trade { outline-color: #6db9f2; }
+
+/* directory list rows & tiles */
+.dark .mn-item-row { border-bottom-color: #2c323a; }
+.dark .mn-item-main > b { color: #dbe2ea; }
+.dark .mn-tile, .dark .mn-tier { background: #1a1f25; }
+.dark .mn-tile > b { color: #dbe2ea; }
+.dark .mn-tier > b { color: #dbe2ea; }

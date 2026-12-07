@@ -8,19 +8,18 @@ import { completedTechIds } from "@/lib/game/economyModifiers"
 import type { StorableId } from "@/lib/game/types"
 import type { CityState } from "@/lib/game/types"
 import { formatCountdown } from "./mechanics-panels-logic"
-import PanelLayout, { PanelSection, type PanelAct } from "./panel-layout"
+import { PanelSection, type PanelAct } from "./panel-layout"
 
 export interface EconomyPanelProps {
   city: CityState
   now: number
   act: PanelAct
-  onClose: () => void
 }
 
 const label = (id: string): string => id.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
 
 /** Economic focus, the technology tree and the municipal exchange (all rules enforced on the server). */
-export default function EconomyPanel({ city, now, act, onClose }: EconomyPanelProps) {
+export default function EconomyPanel({ city, now, act }: EconomyPanelProps) {
   const [side, setSide] = useState<MunicipalSide>("sell")
   const [itemId, setItemId] = useState<StorableId>(STORABLE_IDS[0])
   const [qty, setQty] = useState(1)
@@ -37,7 +36,7 @@ export default function EconomyPanel({ city, now, act, onClose }: EconomyPanelPr
   const held = city.inventory[itemId as keyof CityState["inventory"]] ?? 0
 
   return (
-    <PanelLayout title="Economy" panelId="economy" onClose={onClose}>
+    <div className="mn-grid cols-2">
       <PanelSection title="Economic focus" testId="economy-focus">
         {focusLocked ? <p className="mn-muted">Unlocks at level {ECONOMY.focusUnlockLevel}.</p> : null}
         {!focusLocked && city.economicFocus ? (
@@ -50,18 +49,23 @@ export default function EconomyPanel({ city, now, act, onClose }: EconomyPanelPr
           const def = FOCUS_DEFS[id]
           const current = city.economicFocus === id
           return (
-            <div className="mn-row" key={id} data-testid={`focus-${id}`}>
-              <span>
-                <b>{def.name}</b>
-                {current ? " (current)" : ""} <small className="mn-muted">{def.blurb}</small>
+            <div className="mn-item-row" key={id} data-testid={`focus-${id}`}>
+              <div className="mn-item-main">
+                <b>
+                  {def.name}
+                  {current ? " (current)" : ""}
+                </b>
+                <small>{def.blurb}</small>
+              </div>
+              <span className="mn-item-side">
+                <button
+                  className="mn-btn small primary"
+                  disabled={focusLocked || current || cooldownLeft > 0}
+                  onClick={() => void act("chooseEconomicFocus", { focus: id }, `Focus set to ${def.name}.`)}
+                >
+                  Choose
+                </button>
               </span>
-              <button
-                className="mn-btn small primary"
-                disabled={focusLocked || current || cooldownLeft > 0}
-                onClick={() => void act("chooseEconomicFocus", { focus: id }, `Focus set to ${def.name}.`)}
-              >
-                Choose
-              </button>
             </div>
           )
         })}
@@ -75,9 +79,10 @@ export default function EconomyPanel({ city, now, act, onClose }: EconomyPanelPr
           </p>
         ) : null}
         {TECH_BRANCHES.map((branch) => (
-          <div key={branch} data-testid={`tech-branch-${branch}`}>
-            <b>{TECH_BRANCH_LABELS[branch].name}</b> <small className="mn-muted">{TECH_BRANCH_LABELS[branch].perTier}</small>
-            <div className="mn-row">
+          <div key={branch} className="mn-subcard" data-testid={`tech-branch-${branch}`}>
+            <b>{TECH_BRANCH_LABELS[branch].name}</b>
+            <small className="mn-muted">{TECH_BRANCH_LABELS[branch].perTier}</small>
+            <div className="mn-chip-row">
               {Array.from({ length: TECH_TIERS }, (_, i) => {
                 const def = TECH_DEFS[`${branch}_${i + 1}`]
                 const isDone = done.includes(def.id)
@@ -101,7 +106,7 @@ export default function EconomyPanel({ city, now, act, onClose }: EconomyPanelPr
         ))}
       </PanelSection>
 
-      <PanelSection title="Municipal exchange" testId="economy-municipal">
+      <PanelSection title="Municipal exchange" testId="economy-municipal" className="span-2">
         <p className="mn-muted">
           A guaranteed buyer and seller at worse-than-market prices ({MUNICIPAL.sellFee * 100}% extra fee on sales). Left to trade today: {remaining} Simoleons.
         </p>
@@ -130,6 +135,6 @@ export default function EconomyPanel({ city, now, act, onClose }: EconomyPanelPr
           {side === "sell" ? "Sell" : "Buy"}
         </button>
       </PanelSection>
-    </PanelLayout>
+    </div>
   )
 }

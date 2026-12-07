@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api } from "@/lib/client/api"
-import { COMMUNITY_ROLES, type ActivityEntry, type CommunityMe, type CommunityRole } from "@/lib/shared/community"
+import { type ActivityEntry, type CommunityMe } from "@/lib/shared/community"
 import { RANK_LABEL, type ActivityLeaderRow, type ActivityProfile, type LeaderboardBoard } from "@/lib/shared/reputation"
 import type { TreasuryView } from "@/lib/shared/treasury"
 import { CURRENCY_LABELS, STORAGE_EXPANSION } from "@/lib/game/config"
@@ -10,12 +10,6 @@ import { storageCapacity, storageFree, storageUsed } from "@/lib/game/engine"
 
 const fmt = (n: number) => Math.floor(n).toLocaleString()
 const money = (n: number) => `${fmt(n)} ${CURRENCY_LABELS.simoleons}`
-const ROLE_LABEL: Record<CommunityRole, string> = {
-  builder: "Builder",
-  planner: "Planner",
-  entrepreneur: "Entrepreneur",
-  engineer: "Engineer",
-}
 
 const BOARD_LABEL: Record<LeaderboardBoard, string> = { "30d": "30 days", week: "This week", all: "All time", newcomers: "Newcomers" }
 const BOARDS: LeaderboardBoard[] = ["30d", "week", "all", "newcomers"]
@@ -24,7 +18,7 @@ function timeLabel(at: number): string {
   return new Date(at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
 }
 
-/** Community City panel: wallet, daily work orders, role, activity feed and contribution leaderboard. */
+/** Community City panel: wallet, daily work orders, activity feed and contribution leaderboard. */
 export default function CommunityPanel() {
   const [me, setMe] = useState<CommunityMe | null>(null)
   const [activity, setActivity] = useState<ActivityEntry[]>([])
@@ -33,7 +27,6 @@ export default function CommunityPanel() {
   const [board, setBoard] = useState<LeaderboardBoard>("30d")
   const [rows, setRows] = useState<ActivityLeaderRow[]>([])
   const [loading, setLoading] = useState(true)
-  const [busyRole, setBusyRole] = useState<CommunityRole | null>(null)
   const [busyStorage, setBusyStorage] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const boardRef = useRef<LeaderboardBoard>("30d")
@@ -76,19 +69,6 @@ export default function CommunityPanel() {
     if (r.ok && boardRef.current === next) setRows(r.rows)
   }
 
-  const chooseRole = async (role: CommunityRole) => {
-    if (!me || me.role === role || busyRole) return
-    setBusyRole(role)
-    const r = await api.setCommunityRole(role)
-    setBusyRole(null)
-    if (r.ok) {
-      setMe(r.me)
-      setMessage(`Role set to ${ROLE_LABEL[role]}.`)
-    } else {
-      setMessage(r.message ?? "Could not update your role.")
-    }
-  }
-
   const expandStorage = async () => {
     if (busyStorage) return
     setBusyStorage(true)
@@ -121,7 +101,6 @@ export default function CommunityPanel() {
             <div><span>Buildings placed</span><b>{fmt(me.stats.built)}</b></div>
             <div><span>Total spent</span><b>{money(me.stats.spent)}</b></div>
             <div><span>Rank</span><b data-testid="community-rank">{RANK_LABEL[me.rank]}</b></div>
-            <div><span>Role</span><b>{ROLE_LABEL[me.role]}</b></div>
             {me.isModerator ? <div><span>Access</span><b>Moderator</b></div> : null}
           </div>
         ) : null}
@@ -175,30 +154,12 @@ export default function CommunityPanel() {
           </div>
         ) : null}
         <p className="mn-muted">Every member shares this warehouse: factory output, crafted goods and delivered materials all land here.</p>
+        {me?.isModerator ? <p className="mn-muted">Moderators can also expand the city and moderate shared buildings.</p> : null}
         {me?.isModerator ? (
           <button className="mn-btn small" onClick={() => void expandStorage()} disabled={busyStorage || !storage || storage.expansions >= STORAGE_EXPANSION.maxUses}>
             Expand storage (+{fmt(STORAGE_EXPANSION.amountPerUse)})
           </button>
         ) : null}
-      </section>
-
-      <section className="mn-card" aria-label="Community role" data-testid="community-role">
-        <h3 className="mn-card-title">Choose a role</h3>
-        <p className="mn-muted">Roles are specialisations, not permissions.</p>
-        <div className="mn-row" style={{ flexWrap: "wrap" }}>
-          {COMMUNITY_ROLES.map((role) => (
-            <button
-              key={role}
-              className={`mn-btn small ${me?.role === role ? "primary" : ""}`}
-              disabled={!me || me.role === role || busyRole !== null}
-              onClick={() => void chooseRole(role)}
-              data-testid={`community-role-${role}`}
-            >
-              {ROLE_LABEL[role]}
-            </button>
-          ))}
-        </div>
-        {me?.isModerator ? <p className="mn-muted">Moderators can also expand the city and moderate shared buildings.</p> : null}
       </section>
 
       <section className="mn-card" aria-label="Community activity" data-testid="community-activity">

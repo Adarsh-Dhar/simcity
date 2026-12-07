@@ -4,7 +4,7 @@ import type { PassReward } from "../game/config"
 import type { CityState, GameEvent } from "../game/types"
 import type { CityActionSchema } from "../server/cityActions"
 import type { DesignChallengeBody } from "../server/designChallenges"
-import type { ActivityEntry, CommunityMe, CommunityRole } from "../shared/community"
+import type { ActivityEntry, CommunityMe } from "../shared/community"
 import type { ActivityLeaderRow, ActivityProfile, LeaderboardBoard } from "../shared/reputation"
 import type { TreasuryView } from "../shared/treasury"
 import { ERROR_CODES } from "../shared/errorCodes"
@@ -1278,10 +1278,8 @@ export interface ApiClient {
    * never roll the screen back). `changed` tells the UI to re-read `getCity()`.
    */
   pollCommunity(): Promise<{ ok: true; changed: boolean; me?: CommunityMe } | ApiFailure>
-  /** GET /api/community/me: wallet, work orders, role and stats of the signed-in player. */
+  /** GET /api/community/me: wallet, work orders and stats of the signed-in player. */
   communityMe(): Promise<{ ok: true; me: CommunityMe } | ApiFailure>
-  /** POST /api/community/me: pick a role. */
-  setCommunityRole(role: CommunityRole): Promise<{ ok: true; me: CommunityMe } | ApiFailure>
   /** GET /api/community/activity: rank, points, progress toward the next rank and voting eligibility. */
   communityActivity(playerId?: string): Promise<{ ok: true; profile: ActivityProfile } | ApiFailure>
   /** GET /api/community/leaderboard: players ranked by verified activity score. */
@@ -2187,12 +2185,6 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
 
     async communityMe() {
       const r = await simple("GET", "/api/community/me")
-      if (isFailure(r)) return r
-      return r.json?.ok === true && r.json.me ? { ok: true as const, me: r.json.me as CommunityMe } : failure(r)
-    },
-
-    async setCommunityRole(role) {
-      const r = await simple("POST", "/api/community/me", { role })
       if (isFailure(r)) return r
       return r.json?.ok === true && r.json.me ? { ok: true as const, me: r.json.me as CommunityMe } : failure(r)
     },

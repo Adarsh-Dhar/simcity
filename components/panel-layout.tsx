@@ -45,9 +45,9 @@ export default function PanelLayout({ title, onClose, panelId, children }: Panel
 }
 
 /** Titled card inside a panel's content area. */
-export function PanelSection({ title, children, testId }: { title: string; children: ReactNode; testId?: string }) {
+export function PanelSection({ title, children, testId, className = "" }: { title: string; children: ReactNode; testId?: string; className?: string }) {
   return (
-    <section className="mn-card" data-testid={testId}>
+    <section className={`mn-card ${className}`} data-testid={testId}>
       <h3 className="mn-card-title">{title}</h3>
       {children}
     </section>

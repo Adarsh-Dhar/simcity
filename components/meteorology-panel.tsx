@@ -3,19 +3,18 @@ import { useState } from "react"
 import { regionTimeSetting, timeControlUnlocked, TIME_SETTING_MAX } from "@/lib/game/lighting"
 import type { CityState } from "@/lib/game/types"
 import { formatHour, HOUR_SLIDER, TIME_PRESETS, timeSettingRegions } from "./mechanics-panels-logic"
-import PanelLayout, { PanelSection } from "./panel-layout"
+import { PanelSection } from "./panel-layout"
 
 export interface MeteorologyPanelProps {
   city: CityState
   /** Sends an Action through the shared `act()` in game-app; resolves true when applied. */
   act: (kind: "setRegionTimeOfDay", payload: { regionId: string; hour: number }, okMessage?: string) => Promise<boolean>
-  onClose: () => void
 }
 
 const regionLabel = (id: string) => (id === "capital" ? "Capital" : id.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()))
 
 /** Meteorology Center: per-Region hour control and the five presets (Req 15.1, 15.8; task 13.4). */
-export default function MeteorologyPanel({ city, act, onClose }: MeteorologyPanelProps) {
+export default function MeteorologyPanel({ city, act }: MeteorologyPanelProps) {
   const regions = timeSettingRegions(city)
   const [regionId, setRegionId] = useState(regions[0])
   const unlocked = timeControlUnlocked(city)
@@ -23,10 +22,10 @@ export default function MeteorologyPanel({ city, act, onClose }: MeteorologyPane
   const [draft, setDraft] = useState<number | null>(null)
   const hour = draft ?? stored ?? 12
   return (
-    <PanelLayout title="Meteorology Center" panelId="meteorology" onClose={onClose}>
+    <div className="mn-grid cols-2">
       <PanelSection title="Time of day" testId="meteorology-controls">
         {!unlocked && <p className="mn-muted" data-testid="meteorology-locked">Place a Meteorology_Center to unlock time controls.</p>}
-        <label>
+        <label className="mn-row">
           Region{" "}
           <select aria-label="Region" value={regionId} onChange={(e) => { setRegionId(e.target.value); setDraft(null) }}>
             {regions.map((r) => (
@@ -72,6 +71,6 @@ export default function MeteorologyPanel({ city, act, onClose }: MeteorologyPane
           ))}
         </div>
       </PanelSection>
-    </PanelLayout>
+    </div>
   )
 }

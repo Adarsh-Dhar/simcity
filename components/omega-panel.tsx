@@ -4,7 +4,7 @@ import { useState } from "react"
 import type { CityState } from "@/lib/game/types"
 import { OMEGA_BUILDING_TYPES, OMEGA_COMPONENTS, OMEGA_LAB_PRODUCTION_COST, OMEGA_LAB_TYPE, OMEGA_MAX_LEVEL, OMEGA_RESEARCH_CENTER_TYPE, OMEGA_RESEARCH_ITEMS, OMEGA_RESEARCH_TIER_ITEM_IDS } from "@/lib/game/omega.catalogue"
 import { omegaLevelOf, omegaOf } from "@/lib/game/omega"
-import PanelLayout, { PanelSection, type PanelAct } from "./panel-layout"
+import { PanelSection, type PanelAct } from "./panel-layout"
 import { formatDuration, omegaResidentials, omegaUpgradeView, secondsLeft } from "./transit-panels-logic"
 
 export type OmegaSubPanel = "neomall" | "neobank" | "skybridge"
@@ -13,7 +13,6 @@ export interface OmegaPanelProps {
   city: CityState
   act: PanelAct
   now: number
-  onClose: () => void
   /** Opens the NeoMall, NeoBank or Sky Bridge panel. */
   onOpen: (panel: OmegaSubPanel) => void
 }
@@ -23,7 +22,7 @@ const TIER_NAMES = new Map(Object.entries(OMEGA_RESEARCH_TIER_ITEM_IDS).map(([ti
 const nameOf = (id: string) => TIER_NAMES.get(id) ?? [...OMEGA_COMPONENTS, ...OMEGA_RESEARCH_ITEMS].find((i) => i.id === id)?.name ?? label(id)
 
 /** OMEGA: placement, upgrades with their requirements, and Lab / Research Center production. */
-export default function OmegaPanel({ city, act, now, onClose, onOpen }: OmegaPanelProps) {
+export default function OmegaPanel({ city, act, now, onOpen }: OmegaPanelProps) {
   const omega = omegaOf(city)
   const [type, setType] = useState(OMEGA_BUILDING_TYPES[0])
   const [x, setX] = useState(0)
@@ -32,7 +31,7 @@ export default function OmegaPanel({ city, act, now, onClose, onOpen }: OmegaPan
   const centers = city.buildings.filter((b) => b.type === OMEGA_RESEARCH_CENTER_TYPE)
   const held = (rec: Readonly<Record<string, number>> | undefined) => Object.entries(rec ?? {}).filter(([, n]) => n > 0)
   return (
-    <PanelLayout title="OMEGA" panelId="omega" onClose={onClose}>
+    <div className="mn-grid">
       <PanelSection title="Place building" testId="omega-place">
         <div className="mn-row">
           <select aria-label="OMEGA building" value={type} onChange={(e) => setType(e.target.value)}>
@@ -112,7 +111,7 @@ export default function OmegaPanel({ city, act, now, onClose, onOpen }: OmegaPan
           </button>
         </div>
       </PanelSection>
-    </PanelLayout>
+    </div>
   )
 }
 

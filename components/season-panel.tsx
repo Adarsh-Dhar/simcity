@@ -42,13 +42,16 @@ export default function SeasonPanel({ onClaimed }: SeasonPanelProps) {
           {season.tiers.map((t) => {
             const state = seasonTierState(t)
             return (
-              <div key={t.index} className="mn-row">
-                <span>
-                  Tier {t.index + 1}: {t.threshold} points
+              <div key={t.index} className="mn-item-row">
+                <div className="mn-item-main">
+                  <b>Tier {t.index + 1}</b>
+                  <small>{t.threshold} points</small>
+                </div>
+                <span className="mn-item-side">
+                  <button className="mn-btn small primary" disabled={state !== "claimable"} onClick={() => void claim(t.index)}>
+                    {state === "claimed" ? "Claimed" : state === "claimable" ? `Claim ${t.simoleons}` : `${t.simoleons} Simoleons`}
+                  </button>
                 </span>
-                <button className="mn-btn small primary" disabled={state !== "claimable"} onClick={() => void claim(t.index)}>
-                  {state === "claimed" ? "Claimed" : state === "claimable" ? `Claim ${t.simoleons}` : `${t.simoleons} Simoleons`}
-                </button>
               </div>
             )
           })}

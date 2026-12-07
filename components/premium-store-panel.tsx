@@ -79,7 +79,7 @@ export default function PremiumStorePanel({ city, onCity }: PremiumStorePanelPro
   }
 
   return (
-    <div className="mn-grid">
+    <>
       {message && <p role="status">{message}</p>}
       <RegionSection title="Premium Store">
         <p>
@@ -170,6 +170,6 @@ export default function PremiumStorePanel({ city, onCity }: PremiumStorePanelPro
         onExpandStorage={() => void run("storage", (k) => api.useStorageExpansion(k), (r) => `Storage grew by ${String(r.capacityAdded ?? 0)}.`)}
         onExpandLand={(id) => void run(`land:${id}`, (k) => api.useLandExpansion(id, k), () => `Unlocked ${id}.`)}
       />
-    </div>
+    </>
   )
 }

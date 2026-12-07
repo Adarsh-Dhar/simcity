@@ -18,9 +18,6 @@ export const COMMUNITY_KEYS = {
   seen: "z:seen",
 } as const
 
-export const COMMUNITY_ROLES = ["builder", "planner", "entrepreneur", "engineer"] as const
-export type CommunityRole = (typeof COMMUNITY_ROLES)[number]
-
 /** Tunable balance settings (the design calls these "initial settings, not permanent"). */
 export const COMMUNITY_CONFIG = {
   /** Wallet every new player starts with. */
@@ -44,7 +41,6 @@ export interface CommunityStats {
 export interface CommunityMe {
   id: string
   username: string
-  role: CommunityRole
   /** Activity rank (Newcomer to Steward). Scales daily work orders. */
   rank: CommunityRank
   wallet: number

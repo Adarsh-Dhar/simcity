@@ -2,14 +2,13 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type AirportResult, type AirportView } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
-import PanelLayout, { PanelSection } from "./panel-layout"
+import { PanelSection } from "./panel-layout"
 import { formatCountdown } from "./mechanics-panels-logic"
 import { createKeyBook, storeErrorMessage } from "./store-logic"
 
 export interface AirportPanelProps {
   /** Called with the City returned by the Server after a read or action. */
   onCity: (city: CityState) => void
-  onClose: () => void
 }
 
 /** Cargo planes shown as slots; any other plane id the Server holds is listed too. */
@@ -25,7 +24,7 @@ const itemList = (items: Record<string, number>) =>
  * Airport: build cost, timer, skip price and unlock requirement, then cargo plane dispatch and reward claims
  * (Req 15.1 to 15.15). All state and timers come from GET /api/airport; countdowns tick from server timestamps.
  */
-export default function AirportPanel({ onCity, onClose }: AirportPanelProps) {
+export default function AirportPanel({ onCity }: AirportPanelProps) {
   const [view, setView] = useState<AirportView | null>(null)
   const [population, setPopulation] = useState<number | null>(null)
   const [message, setMessage] = useState<string | null>(null)
@@ -93,7 +92,7 @@ export default function AirportPanel({ onCity, onClose }: AirportPanelProps) {
   const destinationName = (id?: string) => view?.destinations.find((d) => d.id === id)?.name ?? id
 
   return (
-    <PanelLayout title="Airport" panelId="airport" onClose={onClose}>
+    <div className="mn-grid">
       {message && <p role="status">{message}</p>}
       <PanelSection title="Airport" testId="airport-build">
         {!view && <p className="mn-muted">Loading…</p>}
@@ -172,6 +171,6 @@ export default function AirportPanel({ onCity, onClose }: AirportPanelProps) {
           })}
         </>
       )}
-    </PanelLayout>
+    </div>
   )
 }

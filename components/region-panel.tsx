@@ -18,9 +18,9 @@ import { visitActionControls, visitErrorMessage } from "./visit-logic"
 type LoadState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; rows: Extract<RegionLoadOutcome, { ok: true }>["rows"] }
 
 /** Section wrapper so later tasks (visits, projects, events) can add sections to the panel. */
-export function RegionSection({ title, children }: { title: string; children: ReactNode }) {
+export function RegionSection({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <section className="mn-card">
+    <section className={`mn-card ${className}`}>
       <h3 className="mn-card-title">{title}</h3>
       {children}
     </section>
@@ -59,11 +59,15 @@ function RegionMapSection() {
       {state.status === "ready" && (
         <div>
           {state.rows.map((r) => (
-            <div key={r.cityId} className="mn-row">
-              <span>{r.ownerName}</span>
-              <b>
-                Level {r.level} · Pop {r.population}
-              </b>
+            <div key={r.cityId} className="mn-item-row">
+              <div className="mn-item-main">
+                <b>{r.ownerName}</b>
+              </div>
+              <span className="mn-item-side">
+                <small>
+                  Level {r.level} · Pop {r.population}
+                </small>
+              </span>
             </div>
           ))}
         </div>
@@ -107,11 +111,15 @@ function VisitSection({ onVisit }: { onVisit?: (snapshot: VisitSnapshotView, lis
       {!visit && (
         <div>
           {cities.map((c) => (
-            <div key={c.cityId} className="mn-row">
-              <span>{c.ownerName}</span>
-              <button className="mn-btn" onClick={() => void open(c.cityId)}>
-                Visit
-              </button>
+            <div key={c.cityId} className="mn-item-row">
+              <div className="mn-item-main">
+                <b>{c.ownerName}</b>
+              </div>
+              <span className="mn-item-side">
+                <button className="mn-btn small" onClick={() => void open(c.cityId)}>
+                  Visit
+                </button>
+              </span>
             </div>
           ))}
         </div>
@@ -163,22 +171,30 @@ function ProjectCard({ project, now, onChanged }: { project: RegionProjectView; 
     }
   }
   return (
-    <div className="mn-card">
+    <div className="mn-subcard">
       <p className="mn-muted">{view.secondsLeft} s remaining</p>
       {view.items.map((i) => (
-        <div key={i.itemId} className="mn-row">
-          <span>{itemLabel(i.itemId)}</span>
-          <b>
-            {i.contributed} / {i.required}
-          </b>
+        <div key={i.itemId} className="mn-item-row">
+          <div className="mn-item-main">
+            <b>{itemLabel(i.itemId)}</b>
+          </div>
+          <span className="mn-item-side">
+            <small>
+              {i.contributed} / {i.required}
+            </small>
+          </span>
         </div>
       ))}
       <h4>Contributors</h4>
       {view.contributors.length === 0 && <p className="mn-muted">No contributions yet.</p>}
       {view.contributors.map((c) => (
-        <div key={c.accountId} className="mn-row">
-          <span>{c.label}</span>
-          <b>{c.total}</b>
+        <div key={c.accountId} className="mn-item-row">
+          <div className="mn-item-main">
+            <b>{c.label}</b>
+          </div>
+          <span className="mn-item-side">
+            <small>{c.total}</small>
+          </span>
         </div>
       ))}
       <div className="mn-row">
@@ -254,18 +270,24 @@ function EventsSection() {
       {events?.map((e) => {
         const v = eventRowView(e, now)
         return (
-          <div key={v.id} className="mn-card">
-            <div className="mn-row">
+          <div key={v.id} className="mn-subcard">
+            <div className="mn-item-row">
               <b>{v.name}</b>
-              <span>{v.secondsLeft} s left</span>
+              <span className="mn-item-side">
+                <small>{v.secondsLeft} s left</small>
+              </span>
             </div>
             <p>Your score: {v.ownScore}</p>
             {v.top.map((t) => (
-              <div key={t.accountId} className="mn-row">
-                <span>
-                  #{t.rank} {t.label}
+              <div key={t.accountId} className="mn-item-row">
+                <div className="mn-item-main">
+                  <small>
+                    #{t.rank} {t.label}
+                  </small>
+                </div>
+                <span className="mn-item-side">
+                  <b>{t.score}</b>
                 </span>
-                <b>{t.score}</b>
               </div>
             ))}
           </div>
@@ -278,7 +300,7 @@ function EventsSection() {
 
 export default function RegionPanel({ onVisit }: { onVisit?: (snapshot: VisitSnapshotView, listings: RegionListingView[]) => void } = {}) {
   return (
-    <div className="mn-screen">
+    <div className="mn-grid cols-2">
       <RegionMapSection />
       <VisitSection onVisit={onVisit} />
       <ProjectsSection />

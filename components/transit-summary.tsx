@@ -16,16 +16,21 @@ export default function TransitSummary({ city, act }: { city: CityState; act: Pa
       <p data-testid="transit-rail-tokens">Rail_Tokens: {s.railTokens.toLocaleString()}</p>
       <p data-testid="transit-pass-progress">Train_Pass progress: {s.passProgress.toLocaleString()}</p>
       {s.tiers.map((t) => (
-        <div key={t.tier} className="mn-row" data-testid={`pass-tier-${t.tier}`} data-status={t.status}>
-          <span>
-            <b>Tier {t.tier}</b> · {t.threshold.toLocaleString()} · {t.reward}
-          </span>
+        <div key={t.tier} className="mn-item-row" data-testid={`pass-tier-${t.tier}`} data-status={t.status}>
+          <div className="mn-item-main">
+            <b>Tier {t.tier}</b>
+            <small>
+              {t.threshold.toLocaleString()} · {t.reward}
+            </small>
+          </div>
           {t.status === "claimed" ? (
-            <span className="mn-muted">Claimed</span>
+            <span className="mn-item-side mn-muted">Claimed</span>
           ) : (
-            <button className="mn-btn small primary" disabled={t.status !== "claimable"} onClick={() => void act("claimTrainPassTier", { tier: t.tier }, `Train_Pass tier ${t.tier} claimed.`)}>
-              Claim
-            </button>
+            <span className="mn-item-side">
+              <button className="mn-btn small primary" disabled={t.status !== "claimable"} onClick={() => void act("claimTrainPassTier", { tier: t.tier }, `Train_Pass tier ${t.tier} claimed.`)}>
+                Claim
+              </button>
+            </span>
           )}
         </div>
       ))}

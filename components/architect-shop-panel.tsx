@@ -3,26 +3,25 @@ import { architectOffers, architectPurchased, architectWindow } from "@/lib/game
 import { ARCHITECT_ROTATION_MS } from "@/lib/game/architect.catalogue"
 import { CURRENCY_LABELS } from "@/lib/game/config"
 import type { CityState } from "@/lib/game/types"
-import PanelLayout, { PanelSection } from "./panel-layout"
+import { PanelSection } from "./panel-layout"
 import { formatCountdown } from "./mechanics-panels-logic"
 import { SIMULATED_LABEL } from "./store-logic"
 
 export interface ArchitectShopPanelProps {
   city: CityState
   now: number
-  onClose: () => void
   /** Sends an Action through the shared `act()` in game-app; resolves true when applied. */
   act: (kind: "buyArchitectOffer", payload: { itemId: string }, okMessage?: string) => Promise<boolean>
 }
 
 /** Architect's Shop: the current rotation's offers, bought with SimCash (Simulated; Req 14.1). */
-export default function ArchitectShopPanel({ city, now, act, onClose }: ArchitectShopPanelProps) {
+export default function ArchitectShopPanel({ city, now, act }: ArchitectShopPanelProps) {
   const win = architectWindow(now)
   const offers = architectOffers(win)
   const bought = architectPurchased(city, win)
   const remainingMs = Math.max(0, (win + 1) * ARCHITECT_ROTATION_MS - now)
   return (
-    <PanelLayout title="Architect's Shop" panelId="architect-shop" onClose={onClose}>
+    <>
     <PanelSection title="Current offers">
       <p className="mn-muted">Offers rotate in <span data-testid="architect-rotation-timer">{formatCountdown(remainingMs)}</span>.</p>
       {offers.map((o) => (
@@ -42,6 +41,6 @@ export default function ArchitectShopPanel({ city, now, act, onClose }: Architec
         </div>
       ))}
     </PanelSection>
-    </PanelLayout>
+    </>
   )
 }

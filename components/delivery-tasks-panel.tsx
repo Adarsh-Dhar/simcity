@@ -3,7 +3,7 @@
 import { useState } from "react"
 import type { CityState } from "@/lib/game/types"
 import type { SlotTask } from "@/lib/game/railDispatch"
-import PanelLayout, { PanelSection, type PanelAct } from "./panel-layout"
+import { PanelSection, type PanelAct } from "./panel-layout"
 import TransitSummary from "./transit-summary"
 import { formatDuration, requirementLabel, secondsLeft } from "./transit-panels-logic"
 
@@ -11,14 +11,13 @@ export interface DeliveryTasksPanelProps {
   city: CityState
   act: PanelAct
   now: number
-  onClose: () => void
 }
 
 /** Delivery_Tasks: the Delivery_Slots of each Rail_Line and dispatch controls, with rank, Rail_Tokens and Train_Pass (Req 4.1, 5.10). */
-export default function DeliveryTasksPanel({ city, act, now, onClose }: DeliveryTasksPanelProps) {
+export default function DeliveryTasksPanel({ city, act, now }: DeliveryTasksPanelProps) {
   const lineIds = Object.keys(city.rail?.lines ?? {})
   return (
-    <PanelLayout title="Delivery Tasks" panelId="delivery-tasks" onClose={onClose}>
+    <div className="mn-grid">
       <TransitSummary city={city} act={act} />
       {lineIds.length === 0 && (
         <PanelSection title="Delivery tasks">
@@ -28,7 +27,7 @@ export default function DeliveryTasksPanel({ city, act, now, onClose }: Delivery
       {lineIds.map((lineId, i) => (
         <LineTasks key={lineId} city={city} lineId={lineId} index={i} act={act} now={now} />
       ))}
-    </PanelLayout>
+    </div>
   )
 }
 

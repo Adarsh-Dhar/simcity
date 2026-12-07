@@ -42,13 +42,17 @@ export default function CompetitionsPanel() {
           )}
           {comp.entries.length === 0 && <p className="mn-muted">No entries yet.</p>}
           {comp.entries.map((e) => (
-            <div key={e.accountId} className="mn-row">
-              <span>
-                #{e.rank} {e.username}
-                {e.own ? " (you)" : ""}
-              </span>
-              <span>
-                <b>{e.votes} votes</b>{" "}
+            <div key={e.accountId} className="mn-item-row">
+              <div className="mn-item-main">
+                <b>
+                  #{e.rank} {e.username}
+                  {e.own ? " (you)" : ""}
+                </b>
+              </div>
+              <span className="mn-item-side">
+                <small>
+                  <b>{e.votes} votes</b>
+                </small>
                 {comp.phase === "voting" && !e.own && (
                   <button className="mn-btn small" disabled={e.votedByMe} onClick={() => void vote(e.accountId)}>
                     {e.votedByMe ? "Voted" : "Vote"}

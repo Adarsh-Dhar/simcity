@@ -90,35 +90,39 @@ export default function SatellitePanel({ city, onCity }: SatellitePanelProps) {
           Some saved cities are in regions that no longer exist ({data.unmappedRegions.join(", ")}). They are not loaded and your saved data is unchanged.
         </p>
       )}
-      <RegionSection title="Regions">
+      <RegionSection title="Regions" className="span-3">
         {!data && <p className="mn-muted">Loading…</p>}
-        {data &&
-          OFFICIAL_REGIONS.flatMap((o) => ALL_REGION_DEFS.filter((d) => d.id === o.id)).map((def) => {
-            const theme = data.themes.find((t) => t.id === def.id)
-            const unlock = data.regions.find((u) => u.themeId === def.id)
-            const founded = satellites.some((s) => s.theme === def.id)
-            const multipliers = Object.entries(theme?.outputMultipliers ?? def.outputMultipliers)
-              .map(([k, v]) => `${itemName(k)} ×${v}`)
-              .join(", ")
-            return (
-              <div key={def.id} className="mn-row" data-region={def.id} data-locked={!unlock?.unlocked && !founded}>
-                <span>
-                  <b>{def.name}</b> <small className="mn-muted">({def.mapLayout.terrain})</small>
-                  <br />
-                  <small className="mn-muted">{def.theme}</small>
-                  <br />
-                  <small className="mn-muted">{multipliers}</small>
-                  <br />
+        {data && (
+          <div className="mn-tile-grid">
+            {OFFICIAL_REGIONS.flatMap((o) => ALL_REGION_DEFS.filter((d) => d.id === o.id)).map((def) => {
+              const theme = data.themes.find((t) => t.id === def.id)
+              const unlock = data.regions.find((u) => u.themeId === def.id)
+              const founded = satellites.some((s) => s.theme === def.id)
+              const multipliers = Object.entries(theme?.outputMultipliers ?? def.outputMultipliers)
+              return (
+                <div key={def.id} className="mn-tile" data-region={def.id} data-locked={!unlock?.unlocked && !founded}>
+                  <b>
+                    {def.name} <small className="mn-muted">({def.mapLayout.terrain})</small>
+                  </b>
+                  <small>{def.theme}</small>
+                  <div className="mn-chip-row">
+                    {multipliers.map(([k, v]) => (
+                      <span key={k} className="mn-chip">
+                        {itemName(k)} ×{v}
+                      </span>
+                    ))}
+                  </div>
                   <small>{founded ? "Founded" : unlockText(unlock)}</small>
-                </span>
-                {!founded && (
-                  <button className="mn-btn small primary" disabled={busy || !unlock?.unlocked} onClick={() => void create(def.id)}>
-                    {unlock?.unlocked ? "Found here" : "Locked"}
-                  </button>
-                )}
-              </div>
-            )
-          })}
+                  {!founded && (
+                    <button className="mn-btn small primary" disabled={busy || !unlock?.unlocked} onClick={() => void create(def.id)}>
+                      {unlock?.unlocked ? "Found here" : "Locked"}
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        )}
       </RegionSection>
       {satellites.length > 0 && (
         <RegionSection title="Cities">

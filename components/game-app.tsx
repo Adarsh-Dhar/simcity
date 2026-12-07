@@ -63,6 +63,7 @@ import { layoutFeatures, resolveTilePlacementTap } from "./layout-logic"
 import { useLayoutMode } from "./use-layout-mode"
 import { VisualEffectsLayer, hudEffectClass, useVisualEffects } from "./visual-effects"
 import type { RegionListingView, VisitSnapshotView } from "@/lib/client/api"
+import { RANK_LABEL, type CommunityRank } from "@/lib/shared/reputation"
 import RankingsPanel from "./rankings-panel"
 import CommunityPanel from "./community-panel"
 import ShowcasePanel from "./showcase-panel"
@@ -428,10 +429,14 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   }, [city, now])
   // Design_Challenge reward buildings (deco_*, bp_*) granted to the Account; listed in the Build_Menu (Req 14.9).
   const [grantedDesigns, setGrantedDesigns] = useState<string[]>([])
+  const [communityRank, setCommunityRank] = useState<CommunityRank | null>(null)
   useEffect(() => {
     let live = true
     void api.getDesignChallenge().then((r) => {
       if (live && r.ok) setGrantedDesigns(grantedDesignBuildings(r.challenge))
+    })
+    void api.communityMe().then((r) => {
+      if (live && r.ok) setCommunityRank(r.me.rank)
     })
     return () => { live = false }
   }, [])
@@ -517,7 +522,10 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     const id = window.setInterval(async () => {
       if (document.visibilityState !== "visible") return
       const r = await api.pollCommunity()
-      if (r.ok && r.changed) adoptHeldCity()
+      if (r.ok) {
+        if (r.me) setCommunityRank(r.me.rank)
+        if (r.changed) adoptHeldCity()
+      }
     }, 8000)
     return () => window.clearInterval(id)
     // adoptHeldCity only touches refs and a state setter, so the first-render closure is safe.
@@ -1744,7 +1752,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     community: () => <CommunityPanel />,
     showcase: () => <ShowcasePanel onVisit={enterVisit} />,
     world: () => <WorldPanel onVisit={enterVisit} />,
-    economy: () => <EconomyPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} />,
+    economy: () => <EconomyPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} />,
     // Phase E panels
     shipments: () => <ShipmentsPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} now={now} />,
     port: () => (
@@ -1756,14 +1764,14 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       />
     ),
     rail: () => <RailPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
-    trainShop: () => <TrainShopPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} />,
-    deliveries: () => <DeliveryTasksPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} />,
-    omega: () => <OmegaPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("city")} onOpen={setScreen} />,
-    neomall: () => <NeoMallPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("omega")} />,
-    neobank: () => <NeoBankPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("omega")} />,
-    skybridge: () => <SkyBridgePanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onClose={() => setScreen("omega")} />,
-    vu: () => <VuTowerPanel city={city} now={now} onClose={() => setScreen("city")} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
-    meteorology: () => <MeteorologyPanel city={city} onClose={() => setScreen("city")} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
+    trainShop: () => <TrainShopPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} />,
+    deliveries: () => <DeliveryTasksPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} />,
+    omega: () => <OmegaPanel city={city} now={now} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} onOpen={setScreen} />,
+    neomall: () => <NeoMallPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} />,
+    neobank: () => <NeoBankPanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} />,
+    skybridge: () => <SkyBridgePanel city={city} act={(kind, payload, msg) => act(kind as never, payload as never, msg)} />,
+    vu: () => <VuTowerPanel city={city} now={now} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
+    meteorology: () => <MeteorologyPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
     disasters: () => <DisasterPanel city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />,
     satellite: () => (
       <SatellitePanel
@@ -1779,18 +1787,18 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         <CompetitionsPanel />
         <SeasonPanel onClaimed={() => void api.loadCity().then((r) => r.ok && adoptHeldCity())} />
         <DesignChallengePanel onGranted={setGrantedDesigns} city={city} act={(kind, payload, msg) => act(kind, payload as never, msg)} />
-        <ContestPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />
+        <ContestPanel onCity={adoptStoreCity} />
       </div>
     ),
-    airport: () => <AirportPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />,
-    epic: () => <EpicProjectsPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />,
+    airport: () => <AirportPanel onCity={adoptStoreCity} />,
+    epic: () => <EpicProjectsPanel onCity={adoptStoreCity} />,
     manor: () => <ManorPanel onChanged={() => void api.loadCity().then((r) => r.ok && adoptHeldCity())} />,
-    pass: () => <MayorsPassPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />,
+    pass: () => <MayorsPassPanel onCity={adoptStoreCity} />,
     store: () => (
       <div className="mn-grid cols-2">
         <PremiumStorePanel city={city} onCity={adoptStoreCity} />
-        <ArchitectShopPanel city={city} now={now} onClose={() => setScreen("city")} act={(kind, payload, msg) => act(kind, payload as never, msg)} />
-        <VipClubPanel onCity={adoptStoreCity} onClose={() => setScreen("city")} />
+        <ArchitectShopPanel city={city} now={now} act={(kind, payload, msg) => act(kind, payload as never, msg)} />
+        <VipClubPanel onCity={adoptStoreCity} />
       </div>
     ),
     profile: renderProfile,
@@ -1840,6 +1848,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         )}
         <span className="mn-stat-chip" title="City level"><b>L{city.level}</b></span>
         <span className="mn-stat-chip" title="XP toward next level">XP {fmt(xpIntoLevel)} / {fmt(xpForNext)}</span>
+        {communityRank ? <span className="mn-stat-chip" title="Community rank"><b>{RANK_LABEL[communityRank]}</b></span> : null}
         <span className="mn-stat-chip" title="Population"><Users size={13} /> {fmt(stats.population)}</span>
         <span className="mn-stat-chip" title="Happiness"><Heart size={13} /> {stats.happiness}%</span>
         <span className="mn-stat-chip taxes" title="Pending taxes"><Wallet size={13} /> {fmt(city.pendingTaxes, 0)}</span>
@@ -1874,6 +1883,10 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           <div className="mn-page-bar">
             <div className="mn-page-brand"><span className="mn-logo"><Home size={19} /></span><span><b>Mayor&apos;s Network</b><small>YOUR CITY, YOUR STORY</small></span></div>
             {screenNav}
+            <div className="mn-page-stats">
+              <span className="mn-stat-chip" title="City level"><b>L{city.level}</b></span>
+              {communityRank ? <span className="mn-stat-chip" title="Community rank"><b>{RANK_LABEL[communityRank]}</b></span> : null}
+            </div>
           </div>
           <main className="mn-main">
             <div className="mn-page-heading">

@@ -184,6 +184,7 @@ export default function WorldPanel({ onVisit }: { onVisit?: (snapshot: VisitSnap
   )
 
   return (
+    <div className="mn-stack">
     <section className="mn-card" data-testid="world-panel">
       <h3 className="mn-card-title">World cities</h3>
       <p className="mn-muted">Cities shared by other Mayor&apos;s World installations. Visits are read-only.</p>
@@ -222,6 +223,7 @@ export default function WorldPanel({ onVisit }: { onVisit?: (snapshot: VisitSnap
       )}
 
       {compareResult && compareResult.ok && (
+        <div className="mn-table-wrap">
         <table className="mn-table" data-testid="global-compare">
           <thead>
             <tr><th>City</th><th>Level</th><th>Population</th><th>Happiness</th><th>Specialisation</th><th>Buildings</th><th>Status</th></tr>
@@ -240,19 +242,21 @@ export default function WorldPanel({ onVisit }: { onVisit?: (snapshot: VisitSnap
             ))}
           </tbody>
         </table>
+        </div>
       )}
-
-      {profileLoading ? <p className="mn-muted">Loading profile…</p> : null}
-      {profile && !profileLoading && <CityProfile profile={profile} onVisit={() => void visit(profile.city.cityId)} bookmarked={bookmarked.has(profile.city.cityId)} following={following.has(profile.city.cityId)} onBookmark={() => void toggleBookmark(profile.city.cityId)} onFollow={() => void toggleFollow(profile.city.cityId)} onClose={() => setProfile(null)} />}
-
-      <WorldEconomy />
-      <WorldMarketplace />
-      <WorldLogistics />
-      <WorldDiplomacy />
-      <WorldProjects />
-      <WorldCompetitions />
-      <WorldGovernance />
     </section>
+
+    {profileLoading ? <p className="mn-muted">Loading profile…</p> : null}
+    {profile && !profileLoading && <CityProfile profile={profile} onVisit={() => void visit(profile.city.cityId)} bookmarked={bookmarked.has(profile.city.cityId)} following={following.has(profile.city.cityId)} onBookmark={() => void toggleBookmark(profile.city.cityId)} onFollow={() => void toggleFollow(profile.city.cityId)} onClose={() => setProfile(null)} />}
+
+    <WorldEconomy />
+    <WorldMarketplace />
+    <WorldLogistics />
+    <WorldDiplomacy />
+    <WorldProjects />
+    <WorldCompetitions />
+    <WorldGovernance />
+    </div>
   )
 }
 

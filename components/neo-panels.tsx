@@ -4,19 +4,18 @@ import { useState } from "react"
 import type { CityState } from "@/lib/game/types"
 import { NEO_MALL_TYPE, SKY_BRIDGE_COST, SKY_BRIDGE_MAX_SPAN, SKY_BRIDGE_QUALIFYING_LEVEL } from "@/lib/game/omega.catalogue"
 import { neoMallUnitPrice, omegaOf } from "@/lib/game/omega"
-import PanelLayout, { PanelSection, type PanelAct } from "./panel-layout"
+import { PanelSection, type PanelAct } from "./panel-layout"
 import { neoBankView, skyBridgeAnchors } from "./transit-panels-logic"
 
 interface NeoPanelProps {
   city: CityState
   act: PanelAct
-  onClose: () => void
 }
 
 const label = (id: string) => id.replace(/_/g, " ")
 
 /** NeoMall: sell goods for NeoSimoleons, credited to the NeoBank accrual (Req 7.1, 7.2). */
-export function NeoMallPanel({ city, act, onClose }: NeoPanelProps) {
+export function NeoMallPanel({ city, act }: NeoPanelProps) {
   const malls = city.buildings.filter((b) => b.type === NEO_MALL_TYPE && b.status === "active")
   const goods = Object.entries(city.inventory as Record<string, number | undefined>)
     .filter(([id, n]) => (n ?? 0) > 0 && neoMallUnitPrice(id) !== null)
@@ -28,7 +27,7 @@ export function NeoMallPanel({ city, act, onClose }: NeoPanelProps) {
   const valid = !!good && Number.isInteger(q) && q >= 1 && q <= good.stock
   const bank = neoBankView(city)
   return (
-    <PanelLayout title="NeoMall" panelId="neomall" onClose={onClose}>
+    <div className="mn-grid">
       <PanelSection title="Sell goods" testId="neomall-sell">
         {malls.length === 0 && <p className="mn-muted">Build and finish a NeoMall to sell goods for NeoSimoleons.</p>}
         {malls.length > 0 && goods.length === 0 && <p className="mn-muted">You have no goods the NeoMall buys.</p>}
@@ -51,15 +50,15 @@ export function NeoMallPanel({ city, act, onClose }: NeoPanelProps) {
           NeoBank accrual: {bank.accrual.toLocaleString()} / {bank.capacity.toLocaleString()}
         </p>
       </PanelSection>
-    </PanelLayout>
+    </div>
   )
 }
 
 /** NeoBank: accrued NeoSimoleons and collection (Req 7.3, 7.4). */
-export function NeoBankPanel({ city, act, onClose }: NeoPanelProps) {
+export function NeoBankPanel({ city, act }: NeoPanelProps) {
   const bank = neoBankView(city)
   return (
-    <PanelLayout title="NeoBank" panelId="neobank" onClose={onClose}>
+    <div className="mn-grid">
       <PanelSection title="Accrual" testId="neobank-accrual">
         <p data-testid="neobank-accrued">
           Accrued: {bank.accrual.toLocaleString()} / {bank.capacity.toLocaleString()} NeoSimoleons
@@ -70,12 +69,12 @@ export function NeoBankPanel({ city, act, onClose }: NeoPanelProps) {
         </button>
         {!bank.canCollect && <p className="mn-muted">Nothing to collect.</p>}
       </PanelSection>
-    </PanelLayout>
+    </div>
   )
 }
 
 /** Sky Bridge: link two OMEGA buildings at the qualifying level (Req 8.3). */
-export function SkyBridgePanel({ city, act, onClose }: NeoPanelProps) {
+export function SkyBridgePanel({ city, act }: NeoPanelProps) {
   const anchors = skyBridgeAnchors(city)
   const [a, setA] = useState("")
   const [b, setB] = useState("")
@@ -89,7 +88,7 @@ export function SkyBridgePanel({ city, act, onClose }: NeoPanelProps) {
     </option>
   ))
   return (
-    <PanelLayout title="Sky Bridge" panelId="sky-bridge" onClose={onClose}>
+    <div className="mn-grid">
       <PanelSection title="Build a Sky Bridge" testId="skybridge-build">
         <p className="mn-muted">
           Both buildings need OMEGA level {SKY_BRIDGE_QUALIFYING_LEVEL}+ and lie within {SKY_BRIDGE_MAX_SPAN} tiles. Cost {SKY_BRIDGE_COST.toLocaleString()} Simoleons.
@@ -120,6 +119,6 @@ export function SkyBridgePanel({ city, act, onClose }: NeoPanelProps) {
           </div>
         ))}
       </PanelSection>
-    </PanelLayout>
+    </div>
   )
 }

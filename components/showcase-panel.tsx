@@ -42,6 +42,7 @@ export default function ShowcasePanel({ onVisit }: { onVisit?: (snapshot: VisitS
   }
 
   return (
+    <div className="mn-stack">
     <section className="mn-card">
       <h3 className="mn-card-title">City showcase</h3>
       <div className="mn-row">
@@ -68,31 +69,42 @@ export default function ShowcasePanel({ onVisit }: { onVisit?: (snapshot: VisitS
       </div>
       {showcases.length === 0 ? <p className="mn-muted">No cities are on the showcase yet.</p> : null}
       {showcases.map((c) => (
-        <div className="mn-row" key={c.accountId}>
-          <span>
-            <b>{c.ownerName}</b> · Lv {c.level} · Pop {c.population} · ❤ {c.reactions}
-            {c.caption ? <small className="mn-muted"> — “{c.caption}”</small> : null}
+        <div className="mn-item-row" key={c.accountId}>
+          <div className="mn-item-main">
+            <b>{c.ownerName}</b>
+            <small>
+              Lv {c.level} · Pop {c.population} · ❤ {c.reactions}
+              {c.caption ? ` — “${c.caption}”` : ""}
+            </small>
+          </div>
+          <span className="mn-item-side">
+            <button className="mn-btn small primary" disabled={!onVisit} onClick={() => void visit(c.cityId)}>
+              Visit
+            </button>
           </span>
-          <button className="mn-btn small primary" disabled={!onVisit} onClick={() => void visit(c.cityId)}>
-            Visit
-          </button>
         </div>
       ))}
       <h3 className="mn-card-title">Following</h3>
       {following.length === 0 ? <p className="mn-muted">Visit a city and press Follow to see it here.</p> : null}
       {following.map((m) => (
-        <div className="mn-row" key={m.accountId}>
-          <span>
-            <b>{m.username}</b> · Lv {m.level} · Pop {m.population}
+        <div className="mn-item-row" key={m.accountId}>
+          <div className="mn-item-main">
+            <b>{m.username}</b>
+            <small>
+              Lv {m.level} · Pop {m.population}
+            </small>
+          </div>
+          <span className="mn-item-side">
+            <button className="mn-btn small primary" disabled={!m.cityId || !onVisit} onClick={() => m.cityId && void visit(m.cityId)}>
+              Visit
+            </button>
+            <button className="mn-btn small" onClick={() => void unfollow(m.accountId)}>
+              Unfollow
+            </button>
           </span>
-          <button className="mn-btn small primary" disabled={!m.cityId || !onVisit} onClick={() => m.cityId && void visit(m.cityId)}>
-            Visit
-          </button>
-          <button className="mn-btn small" onClick={() => void unfollow(m.accountId)}>
-            Unfollow
-          </button>
         </div>
       ))}
     </section>
+    </div>
   )
 }

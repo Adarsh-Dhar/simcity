@@ -3,13 +3,12 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type VipClubView, type VipResult } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
 import { CURRENCY_LABELS } from "@/lib/game/config"
-import PanelLayout, { PanelSection } from "./panel-layout"
+import { PanelSection } from "./panel-layout"
 import { createKeyBook, SIMULATED_LABEL, storeErrorMessage } from "./store-logic"
 
 export interface VipClubPanelProps {
   /** Called with the City returned by the Server after a read or claim. */
   onCity: (city: CityState) => void
-  onClose: () => void
 }
 
 function rewardText(r: { simoleons?: number; cityCash?: number }): string {
@@ -20,7 +19,7 @@ function rewardText(r: { simoleons?: number; cityCash?: number }): string {
 }
 
 /** VIP Club: monthly points, tier claims, next tier and time remaining (Req 14.1, 14.9). */
-export default function VipClubPanel({ onCity, onClose }: VipClubPanelProps) {
+export default function VipClubPanel({ onCity }: VipClubPanelProps) {
   const [vip, setVip] = useState<VipClubView | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -59,7 +58,7 @@ export default function VipClubPanel({ onCity, onClose }: VipClubPanelProps) {
     }
   }
   return (
-    <PanelLayout title="VIP Club" panelId="vip-club" onClose={onClose}>
+    <>
     <PanelSection title="Monthly points">
       {message && <p role="status">{message}</p>}
       {!vip && <p className="mn-muted">Loading…</p>}
@@ -91,6 +90,6 @@ export default function VipClubPanel({ onCity, onClose }: VipClubPanelProps) {
         </>
       )}
     </PanelSection>
-    </PanelLayout>
+    </>
   )
 }

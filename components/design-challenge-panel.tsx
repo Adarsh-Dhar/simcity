@@ -66,7 +66,7 @@ export default function DesignChallengePanel({ onGranted, city, act }: DesignCha
   }
 
   return (
-    <div className="mn-grid">
+    <>
       {message && <p role="status">{message}</p>}
       {city && act && (
         <RegionSection title="Time of day">
@@ -81,16 +81,17 @@ export default function DesignChallengePanel({ onGranted, city, act }: DesignCha
               {formatRemaining(data.challenge.endsAt - data.serverTime)} left · Design Currency <b>{data.designCurrency}</b>
             </p>
             {data.challenge.objectives.map((o) => (
-              <div key={o.id} className="mn-row" data-testid="design-objective" data-complete={o.completed}>
-                <span>
-                  {o.name}
-                  <br />
-                  <small className="mn-muted">
+              <div key={o.id} className="mn-item-row" data-testid="design-objective" data-complete={o.completed}>
+                <div className="mn-item-main">
+                  <b>{o.name}</b>
+                  <small>
                     {Math.min(o.progress, o.target)} / {o.target} · Reward {o.designCurrencyReward} Design Currency
                     {o.completed ? " · Done" : ""}
                   </small>
+                </div>
+                <span className="mn-item-side">
+                  <progress value={Math.min(o.progress, o.target)} max={o.target} style={{ width: 110 }} />
                 </span>
-                <progress value={Math.min(o.progress, o.target)} max={o.target} style={{ width: 90 }} />
               </div>
             ))}
           </>
@@ -99,19 +100,20 @@ export default function DesignChallengePanel({ onGranted, city, act }: DesignCha
       {data && (
         <RegionSection title="Reward track">
           {data.track.map((t) => (
-            <div key={t.id} className="mn-row" data-testid="design-reward">
-              <span>
-                {t.name}
-                <br />
-                <small className="mn-muted">{t.kind === "blueprint" ? "Blueprint design" : "Decorative building"} · {t.cost} Design Currency</small>
+            <div key={t.id} className="mn-item-row" data-testid="design-reward">
+              <div className="mn-item-main">
+                <b>{t.name}</b>
+                <small>{t.kind === "blueprint" ? "Blueprint design" : "Decorative building"} · {t.cost} Design Currency</small>
+              </div>
+              <span className="mn-item-side">
+                <button
+                  className="mn-btn small primary"
+                  disabled={busy || t.claimed || data.designCurrency < t.cost}
+                  onClick={() => void claim(t.id)}
+                >
+                  {t.claimed ? "Claimed" : `Claim (${t.cost})`}
+                </button>
               </span>
-              <button
-                className="mn-btn small primary"
-                disabled={busy || t.claimed || data.designCurrency < t.cost}
-                onClick={() => void claim(t.id)}
-              >
-                {t.claimed ? "Claimed" : `Claim (${t.cost})`}
-              </button>
             </div>
           ))}
         </RegionSection>
@@ -129,6 +131,6 @@ export default function DesignChallengePanel({ onGranted, city, act }: DesignCha
           <small className="mn-muted">The top 20% move up a League and the bottom 20% move down when the challenge ends.</small>
         </RegionSection>
       )}
-    </div>
+    </>
   )
 }

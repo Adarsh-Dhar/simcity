@@ -2,14 +2,13 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type EpicProjectsView } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
-import PanelLayout, { PanelSection } from "./panel-layout"
+import { PanelSection } from "./panel-layout"
 import { createKeyBook, storeErrorMessage } from "./store-logic"
 import { itemLabel } from "./ui-logic"
 
 export interface EpicProjectsPanelProps {
   /** Called with the City returned by the Server after a read or mutation. */
   onCity: (city: CityState) => void
-  onClose: () => void
 }
 
 function fmtRemaining(ms: number): string {
@@ -20,7 +19,7 @@ function fmtRemaining(ms: number): string {
 }
 
 /** Epic Projects: helmet selection, 24h project, Epic Tasks, tiers and Epic Building tokens. */
-export default function EpicProjectsPanel({ onCity, onClose }: EpicProjectsPanelProps) {
+export default function EpicProjectsPanel({ onCity }: EpicProjectsPanelProps) {
   const [epic, setEpic] = useState<EpicProjectsView | null>(null)
   const [durationMs, setDurationMs] = useState(24 * 3_600_000)
   const [cooldownMs, setCooldownMs] = useState(24 * 3_600_000)
@@ -79,7 +78,7 @@ export default function EpicProjectsPanel({ onCity, onClose }: EpicProjectsPanel
   const projectLeft = project && !finished ? Math.max(0, project.endsAt - now) : 0
 
   return (
-    <PanelLayout title="Epic Projects" panelId="epic-projects" onClose={onClose}>
+    <div className="mn-grid">
       <PanelSection title="Department" testId="epic-department">
         {message && <p role="status" data-testid="epic-message">{message}</p>}
         {!epic && !message && <p className="mn-muted">Loading…</p>}
@@ -240,6 +239,6 @@ export default function EpicProjectsPanel({ onCity, onClose }: EpicProjectsPanel
           })}
         </PanelSection>
       )}
-    </PanelLayout>
+    </div>
   )
 }

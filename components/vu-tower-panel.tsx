@@ -5,13 +5,12 @@ import { SPECIAL_ITEMS, type SpecialItemId } from "@/lib/game/config"
 import { VU_TOWER } from "@/lib/game/tuning"
 import { vuCooldownRemainingMs, vuStateOf, vuUpgradeCost } from "@/lib/game/vu"
 import { DISASTER_CATALOGUE } from "@/lib/game/vu.catalogue"
-import PanelLayout, { PanelSection } from "./panel-layout"
+import { PanelSection } from "./panel-layout"
 import { formatCountdown, recoveryRows } from "./mechanics-panels-logic"
 
 export interface VuTowerPanelProps {
   city: CityState
   /** Sends an Action through the shared `act()` in game-app; resolves true when applied. */
-  onClose: () => void
   act: (kind: "launchVuDisaster" | "upgradeVuTower" | "completeRecoveryAction", payload: Record<string, string | number>, okMessage?: string) => Promise<boolean>
   /** Current time in ms; defaults to Date.now(). */
   now?: number
@@ -23,24 +22,24 @@ const ROMAN = ["I", "II", "III"] as const
 const itemName = (id: string) => SPECIAL_ITEMS[id as SpecialItemId]?.name ?? id
 
 /** Vu Tower: Vu_Points, level, upgrade and disaster launch controls (Req 7.19). */
-export default function VuTowerPanel({ city, act, now, onClose }: VuTowerPanelProps) {
+export default function VuTowerPanel({ city, act, now }: VuTowerPanelProps) {
   const tower = city.buildings.find((b) => b.type === VU_TOWER.buildingId)
   const [x, setX] = useState<number>(tower?.x ?? 0)
   const [y, setY] = useState<number>(tower?.y ?? 0)
   if (!tower) {
     return (
-      <PanelLayout title="Dr. Vu Tower" panelId="vu-tower" onClose={onClose}>
+      <div className="mn-grid">
         <PanelSection title="Vu Tower">
           <p className="mn-muted">Build a Vu Tower (population {VU_TOWER.unlockPopulation.toLocaleString()}) to launch disasters.</p>
         </PanelSection>
-      </PanelLayout>
+      </div>
     )
   }
   const vu = vuStateOf(city)
   const cost = vuUpgradeCost(vu.level)
   const t = now ?? Date.now()
   return (
-    <PanelLayout title="Dr. Vu Tower" panelId="vu-tower" onClose={onClose}>
+    <div className="mn-grid">
       <PanelSection title="Vu Tower">
         <p data-testid="vu-status">
           Level {vu.level}/{VU_TOWER.maxLevel} · Vu_Points {Math.floor(vu.points).toLocaleString()}
@@ -114,6 +113,6 @@ export default function VuTowerPanel({ city, act, now, onClose }: VuTowerPanelPr
           </div>
         ))}
       </PanelSection>
-    </PanelLayout>
+    </div>
   )
 }

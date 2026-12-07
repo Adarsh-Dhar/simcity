@@ -51,15 +51,20 @@ export default function RankingsPanel() {
   const shown = state.data
   const label = (arr: readonly { id: string; label: string }[], id: string) => arr.find((x) => x.id === id)?.label ?? id
   const row = (r: RankingsRow, own: boolean) => (
-    <div key={`${r.rank}-${r.accountId}`} className="mn-row" style={own ? { fontWeight: 700 } : undefined}>
-      <span>
-        #{r.rank} {own ? "You" : rankingsPlayerLabel(r.accountId)}
+    <div key={`${r.rank}-${r.accountId}`} className="mn-item-row" style={own ? { fontWeight: 700 } : undefined}>
+      <div className="mn-item-main">
+        <b>
+          #{r.rank} {own ? "You" : rankingsPlayerLabel(r.accountId)}
+        </b>
+      </div>
+      <span className="mn-item-side">
+        <b>{r.value}</b>
       </span>
-      <b>{r.value}</b>
     </div>
   )
 
   return (
+    <div className="mn-stack">
     <section className="mn-card">
       <h3 className="mn-card-title">Rankings</h3>
       <div className="mn-row">
@@ -105,5 +110,6 @@ export default function RankingsPanel() {
         </div>
       )}
     </section>
+    </div>
   )
 }

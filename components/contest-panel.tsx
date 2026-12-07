@@ -3,14 +3,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { api, defaultIdempotencyKey, type ContestChoiceView, type ContestResult, type ContestSlotView, type ContestView } from "@/lib/client/api"
 import { assignmentDefById } from "@/lib/game/contest"
 import type { CityState } from "@/lib/game/types"
-import PanelLayout, { PanelSection } from "./panel-layout"
+import { PanelSection } from "./panel-layout"
 import { formatCountdown } from "./mechanics-panels-logic"
 import { createKeyBook, storeErrorMessage } from "./store-logic"
 
 export interface ContestPanelProps {
   /** Called with the City returned by the Server after a read, pick, reroll or claim. */
   onCity: (city: CityState) => void
-  onClose: () => void
 }
 
 function formatDate(ms: number): string {
@@ -30,7 +29,7 @@ function effectiveStatus(slot: ContestSlotView, progress: number, target: number
  * reroll limit and cost shown come from the same response. Picks that an older version kept in localStorage are
  * uploaded once on load (Req 8.13, 8.14).
  */
-export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
+export default function ContestPanel({ onCity }: ContestPanelProps) {
   const [contest, setContest] = useState<ContestView | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -107,7 +106,7 @@ export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
   const rerollLabel = `Reroll${contest?.rerollCost !== undefined ? ` (${contest.rerollCost} Simoleons, ${remaining} left)` : ` (${remaining} left)`}`
 
   return (
-    <PanelLayout title="Contest of Mayors" panelId="contest" onClose={onClose}>
+    <>
       {message && <p role="status">{message}</p>}
       <PanelSection title="This week">
         {!contest && <p className="mn-muted">Loading…</p>}
@@ -137,17 +136,18 @@ export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
                 {slot.choices.map((c) => {
                   const d = assignmentDefById(c.templateId)
                   return (
-                    <div key={c.templateId} className="mn-row" data-testid="contest-choice">
-                      <span>
-                        {c.name ?? d?.name ?? c.templateId}
-                        <br />
-                        <small className="mn-muted">
+                    <div key={c.templateId} className="mn-item-row" data-testid="contest-choice">
+                      <div className="mn-item-main">
+                        <b>{c.name ?? d?.name ?? c.templateId}</b>
+                        <small>
                           target {c.target ?? d?.target} · {c.contestPoints} contest pts · {c.passPoints} pass pts{d ? ` · ${formatCountdown(d.durationMs)}` : ""}
                         </small>
+                      </div>
+                      <span className="mn-item-side">
+                        <button className="mn-btn small primary" disabled={busy} onClick={() => void pick(slot.slotIndex, c.templateId)}>
+                          Pick
+                        </button>
                       </span>
-                      <button className="mn-btn small primary" disabled={busy} onClick={() => void pick(slot.slotIndex, c.templateId)}>
-                        Pick
-                      </button>
                     </div>
                   )
                 })}
@@ -156,16 +156,15 @@ export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
                 </button>
               </>
             ) : (
-              <div className="mn-row" data-testid="contest-assignment" data-claimed={picked?.claimed ?? false} data-status={status}>
-                <span>
-                  {picked?.name ?? def?.name}
-                  <br />
-                  <small className="mn-muted">
+              <div className="mn-item-row" data-testid="contest-assignment" data-claimed={picked?.claimed ?? false} data-status={status}>
+                <div className="mn-item-main">
+                  <b>{picked?.name ?? def?.name}</b>
+                  <small>
                     {Math.min(picked?.progress ?? 0, target)} / {target} ·{" "}
                     {status === "active" && slot.endsAt !== null ? <span data-testid="contest-timer">{formatCountdown(slot.endsAt - now)} left</span> : "Completed"}
                   </small>
-                </span>
-                <span className="mn-row">
+                </div>
+                <span className="mn-item-side">
                   {status === "active" && (
                     <button className="mn-btn small" disabled={busy || remaining < 1} onClick={() => void doReroll(slot.slotIndex)} data-testid="contest-reroll">
                       {rerollLabel}
@@ -184,6 +183,6 @@ export default function ContestPanel({ onCity, onClose }: ContestPanelProps) {
           </PanelSection>
         )
       })}
-    </PanelLayout>
+    </>
   )
 }

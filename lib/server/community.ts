@@ -8,11 +8,9 @@ import {
   COMMUNITY_CONFIG,
   COMMUNITY_ERRORS,
   COMMUNITY_KEYS,
-  COMMUNITY_ROLES,
   type ActivityEntry,
   type CommunityErrorCode,
   type CommunityMe,
-  type CommunityRole,
   type CommunityStats,
 } from "../shared/community"
 import type { CityActionKind, EngineCall } from "./cityActions"
@@ -58,7 +56,6 @@ const MODS_CACHE_KEY = "key:community:mods"
 export interface PlayerDoc {
   id: string
   username: string
-  role: CommunityRole
   /** Personal wallet in Simoleons. Never negative. */
   wallet: number
   /** Optimistic-concurrency counter; bumped on every write. */
@@ -76,7 +73,6 @@ function newPlayer(id: string, username: string, now: number): PlayerDoc {
   return {
     id,
     username,
-    role: "builder",
     wallet: COMMUNITY_CONFIG.starterWallet,
     rev: 0,
     workOrders: { date: dayKey(now), used: 0 },
@@ -118,27 +114,6 @@ export async function getPlayer(id: string, r: RedisLike = getRedis()): Promise<
   return docGet<PlayerDoc>(PLAYER_TABLE, id, r)
 }
 
-/** Sets the player's (cosmetic) role. Roles are specialisations, not permissions, in this release. */
-export async function setPlayerRole(id: string, role: CommunityRole, r: RedisLike = getRedis()): Promise<PlayerDoc | undefined> {
-  if (!COMMUNITY_ROLES.includes(role)) return undefined
-  const key = playerKey(id)
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const txn = await r.watch(key)
-    const raw = await r.get(key)
-    if (raw === undefined) {
-      await txn.discard().catch(() => undefined)
-      return undefined
-    }
-    const doc = JSON.parse(raw) as PlayerDoc
-    const next: PlayerDoc = { ...doc, role, rev: doc.rev + 1 }
-    await txn.multi()
-    await txn.set(key, JSON.stringify(next))
-    const res = await txn.exec()
-    if (res !== null && res !== undefined) return next
-  }
-  return undefined
-}
-
 /** `toMe` with the player's stored rank (one extra GET). Use this in routes. */
 export async function loadMe(p: PlayerDoc, isModerator: boolean, now: number, r: RedisLike = getRedis()): Promise<CommunityMe> {
   const { allowance } = await currentAllowance(p.id, p.allowance, now, r, { claim: false })
@@ -157,7 +132,6 @@ export function toMe(
   return {
     id: p.id,
     username: p.username,
-    role: p.role,
     rank,
     wallet: p.wallet,
     allowance,
