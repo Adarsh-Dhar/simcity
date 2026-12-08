@@ -7,7 +7,7 @@ import { isStorableId, totalDepotSlots, TRADE_DEPOT_ID } from "../game/trade"
 import { ERROR_CODES, type ErrorCode } from "../shared/errorCodes"
 import { writeAudit } from "./audit"
 import { cityMeta, commitCity, loadCity, type StoredCity } from "./cities"
-import { docGet, docSet, getRedis, tableAll, type RedisLike } from "./db"
+import { docSet, getRedis, tableAll, tableGet, tablePut, type RedisLike } from "./db"
 import { checkReplay, hashRequest, IdempotencyMismatchError, recordApplied, type KvStore } from "./idempotency"
 import { writeLedger } from "./ledger"
 import { loadSellFeeResolver } from "./marketFees"
@@ -15,8 +15,8 @@ import { recordTradeHistory, recordTradePrice } from "./marketStats"
 
 /**
  * Marketplace order placement, matching, cancel and expiry (Req 13-14, 18),
- * Redis port. Orders are docs `doc:order:{id}`; executions are docs
- * `doc:trade_exec:{id}`. Escrow lives in the order: a sell order holds its
+ * Redis port. Orders are rows in the `order` table (`tbl:order`); executions
+ * are docs `doc:trade_exec:{id}`. Escrow lives in the order: a sell order holds its
  * remaining quantity, a buy order holds `remaining * unit_price` Simoleons.
  * Concurrency note: the SQL version locked the book; here per-order docs are
  * last-writer-wins, which is acceptable for the Devvit scope.
@@ -90,7 +90,7 @@ async function allOrders(r: RedisLike = getRedis()): Promise<OrderDoc[]> {
 
 async function saveOrder(o: OrderDoc, r: RedisLike): Promise<void> {
   o.rev += 1
-  await docSet(TABLE, o.id, o, r)
+  await tablePut(TABLE, o, r)
 }
 
 function toMarketOrder(d: OrderDoc): MarketOrder {
@@ -311,16 +311,27 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
   // Persist the incoming order.
   const newDoc: OrderDoc = { ...final, rev: 0 }
-  await docSet(TABLE, final.id, newDoc, r)
+  await tablePut(TABLE, newDoc, r)
   await writeAudit(r, accountId, "market_order_placed", { orderId: final.id, itemId, side, quantity, unitPrice }, now)
 
-  // Update resting orders that were filled.
+  // Update resting orders that were filled. Fully filled makers are dropped
+  // from the matched book entirely, so their fill is recovered from the
+  // executions (keyed by the resting order's id, i.e. whichever side isn't
+  // the incoming order).
   const afterById = new Map([...result.book.buys, ...result.book.sells].map((o) => [o.id, o]))
+  const makerFill = new Map<string, number>()
+  for (const e of result.executions) {
+    const makerId = e.buyOrderId === final.id ? e.sellOrderId : e.buyOrderId
+    makerFill.set(makerId, (makerFill.get(makerId) ?? 0) + e.quantity)
+  }
   for (const o of resting) {
+    const extra = makerFill.get(o.id) ?? 0
     const updated = afterById.get(o.id)
-    if (!updated || updated.filledQuantity === o.filledQuantity) continue
-    o.filledQuantity = updated.filledQuantity
-    o.status = updated.status
+    const newFilled = updated ? updated.filledQuantity : o.filledQuantity + extra
+    const newStatus = updated ? updated.status : newFilled >= o.quantity ? "filled" : "open"
+    if (newFilled === o.filledQuantity && newStatus === o.status) continue
+    o.filledQuantity = newFilled
+    o.status = newStatus
     await saveOrder(o, r)
   }
 
@@ -388,7 +399,7 @@ export async function cancelOrder(input: { accountId: string; orderId: string; c
   const now = (input.clock ?? Date.now)()
   const { accountId, orderId } = input
   const r = getRedis()
-  const doc = await docGet<OrderDoc>(TABLE, orderId, r)
+  const doc = await tableGet<OrderDoc>(TABLE, orderId, r)
   if (!doc || doc.accountId !== accountId) return fail(ERROR_CODES.notFound)
   const order = toMarketOrder(doc)
   if (order.status !== "open") return fail(ERROR_CODES.invalidRequest, { orderId: "not_open" })

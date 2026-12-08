@@ -22,7 +22,7 @@
     "reddit": true,
     "http": {
       "enable": true,
-      "domains": ["6e71-210-212-2-133.ngrok-free.app", "87ec-210-212-2-133.ngrok-free.app"]
+      "domains": ["simcity-zeoc.onrender.com"]
     }
   },
   "settings": {

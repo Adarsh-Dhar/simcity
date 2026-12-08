@@ -1,5 +1,5 @@
 import { context, settings } from "@devvit/web/server"
-import { docGet, docSet, docKey } from "./db"
+import { docGet, docSet, docKey, getRedis } from "./db"
 import { buildCommunitySnapshot } from "./globalSnapshot"
 import { COMMUNITY_CITY_ID } from "../shared/community"
 
@@ -57,12 +57,48 @@ async function globalConfig(): Promise<{ url: string; secret: string } | null> {
   return { url: url.replace(/\/+$/, ""), secret }
 }
 
+// A host the sandbox has already rejected with PERMISSION_DENIED stays denied
+// until Reddit approves the domain request, so remember it and stop fetching —
+// otherwise every global read logs the same gRPC error forever.
+const DENIED_HOST_TTL_S = 6 * 60 * 60
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname
+  } catch {
+    return url
+  }
+}
+
+function isPermissionDenied(e: unknown): boolean {
+  const msg = e instanceof Error ? `${e.message} ${String((e as { details?: unknown }).details ?? "")}` : String(e)
+  return /PERMISSION_DENIED|is not allowed|domain:.*not allowed/i.test(msg)
+}
+
+async function fetchDenied(host: string): Promise<boolean> {
+  try {
+    return (await getRedis().get(`global_fetch_denied:${host}`)) !== undefined
+  } catch {
+    return false
+  }
+}
+
+async function markFetchDenied(host: string): Promise<void> {
+  try {
+    await getRedis().set(`global_fetch_denied:${host}`, "1", { expireInSeconds: DENIED_HOST_TTL_S })
+  } catch {
+    // Redis unavailable: the next call simply retries the fetch.
+  }
+}
+
 async function call<T = Record<string, unknown>>(
   path: string,
   opts: { method?: string; body?: unknown; token?: string; globalKey?: boolean } = {},
 ): Promise<GlobalResult<T>> {
   const cfg = await globalConfig()
   if (!cfg) return { ok: false, error: "global_not_configured" }
+  const host = hostOf(cfg.url)
+  if (await fetchDenied(host)) return { ok: false, error: "global_domain_denied" }
   const headers: Record<string, string> = { "content-type": "application/json" }
   if (opts.globalKey) headers["x-mw-key"] = cfg.secret
   if (opts.token) headers.authorization = `Bearer ${opts.token}`
@@ -74,7 +110,12 @@ async function call<T = Record<string, unknown>>(
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
     })
   } catch (e) {
-    console.error(`global fetch failed ${opts.method ?? "GET"} ${cfg.url}${path}:`, e)
+    if (isPermissionDenied(e)) {
+      await markFetchDenied(host)
+      console.warn(`global fetch denied for ${host}: domain not approved yet; suppressing further attempts`)
+    } else {
+      console.error(`global fetch failed ${opts.method ?? "GET"} ${cfg.url}${path}:`, e)
+    }
     return { ok: false, error: "global_unreachable" }
   }
   let json: Record<string, unknown> = {}

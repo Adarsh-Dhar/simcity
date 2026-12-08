@@ -26,3 +26,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.tstest-results/
+services/mayors-world-api/data/

@@ -68,6 +68,7 @@ import {
   residentialDefinition,
   residentialDefinitionForType,
   residentialStage,
+  residentialStageCapacity,
   type ResidentialDefinitionId,
 } from "./residential.catalogue"
 import { bumpAchievement, raiseAchievementMetric } from "./achievements"
@@ -820,7 +821,22 @@ function simulateBuildings(buildings: Building[]): CityStats {
   const defs = working.map((b) => ({ b, def: defFor(b) })).filter((e): e is { b: Building; def: BuildingDef } => Boolean(e.def))
 
   const houses = defs.filter((e) => e.def.category === "housing" && !isTierZone(e.b))
-  const zoneResidents = defs.reduce((sum, e) => (e.def.category === "housing" && isTierZone(e.b) && !e.b.abandoned ? sum + (e.b.residents ?? 0) : sum), 0)
+  // Zone residents count whenever the zone is standing, not only while it is
+  // "working" (connected, undamaged, active): a damaged or disconnected zone
+  // still houses its people until complaints drive them out (abandoned). This
+  // matches the population `settle` caches on the city and every other
+  // population consumer (leaderboards, unlock gates, visit banner).
+  const zoneResidents = buildings.reduce(
+    (sum, b) => (defFor(b)?.category === "housing" && isTierZone(b) && !b.abandoned ? sum + (b.residents ?? 0) : sum),
+    0,
+  )
+  // Housing capacity includes each zone's current evolution-stage capacity;
+  // legacy houses are accounted for per-house below.
+  const zoneCapacity = buildings.reduce((sum, b) => {
+    if (!isTierZone(b)) return sum
+    const defId = zoneTier(b)
+    return defId ? sum + residentialStageCapacity(defId, b.evolutionStage ?? 0) : sum
+  }, 0)
   // Parks / cafés / plazas give happiness; fire/police/clinic/school are coverage nets.
   const services = defs.flatMap((e) =>
     serviceEntries(e.def)
@@ -986,7 +1002,7 @@ function simulateBuildings(buildings: Building[]): CityStats {
 
   return {
     population: Math.round(population + zoneResidents),
-    housingCapacity: Math.round(houseRows.reduce((sum, h) => sum + h.capacity, 0) + specializationPopulationCapacity(connected)),
+    housingCapacity: Math.round(houseRows.reduce((sum, h) => sum + h.capacity, 0) + specializationPopulationCapacity(connected) + zoneCapacity),
     occupancy: population > 0 ? Math.round((population / Math.max(1, houseRows.reduce((s, h) => s + h.capacity, 0))) * 100) / 100 : 0,
     jobs,
     workforce: Math.round(workforce),
@@ -1972,14 +1988,9 @@ export function settle(city: CityState, now: number): { state: CityState; events
     if (r === "goods") state = bumpObjective(state, "collect_goods", amount)
   }
   const stats = simulate(state)
-  // Population counts residents of non-abandoned zones only, recomputed in this same pass (Req 9.7, 9.8).
-  // Statistics only count connected zones, so add the rest back to match the plain per-zone sum.
-  const zoneSum = (onlyWorking: boolean) =>
-    state.buildings.reduce(
-      (sum, b) => (isTierZone(b) && !b.abandoned && (!onlyWorking || isWorking(b)) && defFor(b)?.category === "housing" ? sum + (b.residents ?? 0) : sum),
-      0,
-    )
-  state = { ...state, population: stats.population - zoneSum(true) + zoneSum(false) }
+  // `simulate` already counts residents of every non-abandoned zone (Req 9.7, 9.8),
+  // so the cached population is simply the simulated one.
+  state = { ...state, population: stats.population }
   state = raiseAchievementMetric(state, "population", state.population)
   state = {
     ...state,

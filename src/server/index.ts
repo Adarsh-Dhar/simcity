@@ -33,7 +33,7 @@ const routeModules = import.meta.glob("../../app/api/**/route.ts", { eager: true
 >
 
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] as const
-const DISABLED_API_PREFIXES = ["market", "contracts", "clubs", "city-wars", "region/links"] as const
+const DISABLED_API_PREFIXES = ["contracts", "clubs", "city-wars", "region/links"] as const
 
 for (const [file, mod] of Object.entries(routeModules)) {
   const rel = file.split("/api/")[1]?.replace(/\/route\.ts$/, "") ?? ""
@@ -44,7 +44,12 @@ for (const [file, mod] of Object.entries(routeModules)) {
   for (const method of METHODS) {
     const handler = mod[method]
     if (typeof handler !== "function") continue
-    app.on(method, path, (c) => (handler as (req: Request) => Promise<Response> | Response)(c.req.raw))
+    app.on(method, path, (c) =>
+      (handler as (req: Request, route?: { params: Promise<Record<string, string>> }) => Promise<Response> | Response)(
+        c.req.raw,
+        { params: Promise.resolve(c.req.param()) },
+      ),
+    )
   }
 }
 
