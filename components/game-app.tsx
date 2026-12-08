@@ -120,6 +120,7 @@ import {
   Minimize2,
   Package,
   RotateCw,
+  Search,
   Store,
   Timer,
   Car,
@@ -381,7 +382,7 @@ function BuildingMarker({ building, def, selected, now, onSelect }: { building: 
 // ---------------------------------------------------------------------------
 // main component
 
-export default function GameApp({ username, initialCity, onLogout }: { username: string; initialCity: CityState; onLogout?: () => void }) {
+export default function GameApp({ username, initialCity, subredditName: subredditNameProp, onLogout }: { username: string; initialCity: CityState; subredditName?: string; onLogout?: () => void }) {
   // The City is owned by the Game_Server. The client only displays it and replaces it from API responses.
   const [city, setCity] = useState<CityState>(initialCity)
   const [now, setNow] = useState(() => serverClock.now())
@@ -430,13 +431,17 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   // Design_Challenge reward buildings (deco_*, bp_*) granted to the Account; listed in the Build_Menu (Req 14.9).
   const [grantedDesigns, setGrantedDesigns] = useState<string[]>([])
   const [communityRank, setCommunityRank] = useState<CommunityRank | null>(null)
+  const [subredditName, setSubredditName] = useState<string | null>(subredditNameProp || null)
   useEffect(() => {
     let live = true
     void api.getDesignChallenge().then((r) => {
       if (live && r.ok) setGrantedDesigns(grantedDesignBuildings(r.challenge))
     })
     void api.communityMe().then((r) => {
-      if (live && r.ok) setCommunityRank(r.me.rank)
+      if (live && r.ok) {
+        setCommunityRank(r.me.rank)
+        if (r.me.subredditName) setSubredditName(r.me.subredditName)
+      }
     })
     return () => { live = false }
   }, [])
@@ -445,6 +450,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
   const [roadDrag, setRoadDrag] = useState<{ start: RoadTile; end: RoadTile } | null>(null)
   const [selectedPlotId, setSelectedPlotId] = useState<string | null>(null)
   const [highlightCategory, setHighlightCategory] = useState<BuildMenuCategoryId | null>(null)
+  const [buildQuery, setBuildQuery] = useState("")
   const [toast, setToast] = useState("")
   const toastTimer = useRef<number | null>(null)
   const paintLast = useRef<{ x: number; y: number } | null>(null)
@@ -1523,7 +1529,30 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
     </div>
   )
 
-  const renderBuild = () => (
+  const renderBuild = () => {
+    const q = buildQuery.trim().toLowerCase()
+    const defMatches = (def: BuildingDef) => !q || def.name.toLowerCase().includes(q)
+    // Specialization items render through spec groups, so filter those too: a query matching
+    // the spec or sub-group name keeps all of its items, otherwise match on building name.
+    const specGroups = specializationGroups(city)
+      .map((g) => {
+        if (!q) return g
+        const specMatch = g.spec.name.toLowerCase().includes(q)
+        const items = g.items.filter((d) => specMatch || defMatches(d))
+        const subGroups = g.subGroups
+          .map((sg) => ({
+            ...sg,
+            items: sg.items.filter((d) => specMatch || sg.name.toLowerCase().includes(q) || defMatches(d)),
+          }))
+          .filter((sg) => sg.items.length > 0)
+        return { ...g, items: g.subGroups.length ? [] : items, subGroups }
+      })
+      .filter((g) => !q || g.items.length > 0 || g.subGroups.some((sg) => sg.items.length > 0))
+    const groups = buildMenuGroups(undefined, grantedDesigns)
+    const noResults =
+      q.length > 0 &&
+      !groups.some((g) => (g.id === "specializations" ? specGroups.length > 0 : g.items.some(defMatches)))
+    return (
     <div className="mn-build-layout">
       <Card title="Build menu" className={`mn-build-list${compact ? " mn-bottom-sheet" : ""}`}>
         <div className="mn-build-tools">
@@ -1539,8 +1568,26 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             <Trash2 size={13} /> Bulldoze
           </button>
         </div>
-        {buildMenuGroups(undefined, grantedDesigns).map((group) => {
-          if (!group.items.length) return null
+        <div className="mn-build-search">
+          <Search size={14} />
+          <input
+            className="mn-panel-input"
+            type="search"
+            aria-label="Search buildings"
+            placeholder="Search buildings…"
+            value={buildQuery}
+            onChange={(e) => setBuildQuery(e.target.value)}
+          />
+          {buildQuery && (
+            <button type="button" className="mn-btn small" aria-label="Clear search" onClick={() => setBuildQuery("")}>
+              <X size={13} />
+            </button>
+          )}
+        </div>
+        {noResults && <p className="mn-muted" data-testid="build-search-empty">No buildings match “{buildQuery.trim()}”.</p>}
+        {groups.map((group) => {
+          const items = q ? group.items.filter(defMatches) : group.items
+          if (!items.length) return null
           const renderItem = (def: BuildingDef) => {
             const item = buildItemState(city, def)
             return (
@@ -1569,7 +1616,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
             <div key={group.id} className={`mn-build-group ${highlightCategory === group.id ? "is-highlighted" : ""}`} data-category={group.id}>
               <h4>{group.label}</h4>
               {group.id === "specializations"
-                ? specializationGroups(city).map((g) => (
+                ? specGroups.map((g) => (
                     <div key={g.spec.id} className="mn-spec-group" data-spec={g.spec.id}>
                       <h5>
                         {g.spec.name}{" "}
@@ -1592,7 +1639,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
                         : g.items.map(renderItem)}
                     </div>
                   ))
-                : group.items.map(renderItem)}
+                : items.map(renderItem)}
             </div>
           )
         })}
@@ -1609,7 +1656,8 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
         </ul>
       </Card>
     </div>
-  )
+    )
+  }
 
   const renderProduction = () => {
     const producers = city.buildings
@@ -1830,13 +1878,15 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       </details>
     </nav>
   )
+  const cityName = subredditName ?? "Your city"
+  const cityNameCap = cityName.charAt(0).toUpperCase() + cityName.slice(1)
   const header = (
     <header className="mn-city-header" data-hud="currency-bar">
       <div className="mn-brand">
         <span className="mn-logo"><Home size={20} /></span>
         <div>
           <b>Mayor's Network</b>
-          <small>{username}</small>
+          <small>{subredditName ? `r/${subredditName} · ${username}` : username}</small>
         </div>
       </div>
       {screen === "city" && screenNav}
@@ -1881,7 +1931,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
       {screen !== "city" && (
         <div className="mn-page">
           <div className="mn-page-bar">
-            <div className="mn-page-brand"><span className="mn-logo"><Home size={19} /></span><span><b>Mayor&apos;s Network</b><small>YOUR CITY, YOUR STORY</small></span></div>
+            <div className="mn-page-brand"><span className="mn-logo"><Home size={19} /></span><span><b>Mayor&apos;s Network</b><small>{subredditName ? `r/${subredditName}` : "YOUR CITY, YOUR STORY"}</small></span></div>
             {screenNav}
             <div className="mn-page-stats">
               <span className="mn-stat-chip" title="City level"><b>L{city.level}</b></span>
@@ -1890,7 +1940,7 @@ export default function GameApp({ username, initialCity, onLogout }: { username:
           </div>
           <main className="mn-main">
             <div className="mn-page-heading">
-              <div><span className="mn-page-eyebrow">MAYOR&apos;S NETWORK / {screen === "overview" ? "CITY DASHBOARD" : "CITY DIRECTORY"}</span><h1>{screen === "overview" ? "Your city at a glance" : SCREENS.find((item) => item.id === screen)?.label ?? "City"}</h1><p>{screen === "overview" ? `Welcome back, ${username}. Here’s how your city is doing.` : "Everything you need to keep your city moving."}</p></div>
+              <div><span className="mn-page-eyebrow">MAYOR&apos;S NETWORK / {screen === "overview" ? "CITY DASHBOARD" : "CITY DIRECTORY"}</span><h1>{screen === "overview" ? `${cityNameCap} at a glance` : SCREENS.find((item) => item.id === screen)?.label ?? "City"}</h1><p>{screen === "overview" ? `Welcome back, ${username}. Here’s how ${subredditName ?? "your city"} is doing.` : "Everything you need to keep your city moving."}</p></div>
               <button className="mn-btn primary mn-heading-city" onClick={() => setScreen("city")}><MapIcon size={15} /> Go to my city <ChevronRight size={15} /></button>
             </div>
             {screens[screen]?.()}

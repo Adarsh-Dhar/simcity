@@ -22,7 +22,8 @@
     "reddit": true
   },
   "triggers": {
-    "onAppInstall": "/internal/install"
+    "onAppInstall": "/internal/install",
+    "onCommentCreate": "/internal/admin/comment"
   },
   "menu": {
     "items": [

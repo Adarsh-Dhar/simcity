@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { showLoginPrompt } from "@devvit/client"
+import { context as devvitContext, showLoginPrompt } from "@devvit/client"
 import GameApp from "./game-app"
 import { api } from "@/lib/client/api"
 import type { CityState } from "@/lib/game/types"
@@ -11,7 +11,7 @@ type Phase =
   | { name: "checking" }
   | { name: "reddit-required" }
   | { name: "offline"; message: string }
-  | { name: "game"; city: CityState; username: string }
+  | { name: "game"; city: CityState; username: string; subredditName?: string }
 
 const boxStyle = {
   maxWidth: 420,
@@ -54,6 +54,7 @@ export default function AccountGate() {
       name: "game",
       city: result.city,
       username: result.username || "Mayor",
+      subredditName: devvitContext?.subredditName || result.subredditName,
     })
   }
 
@@ -125,6 +126,7 @@ export default function AccountGate() {
     <GameApp
       username={phase.username}
       initialCity={phase.city}
+      subredditName={phase.subredditName}
     />
   )
 }

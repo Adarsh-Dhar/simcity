@@ -41,6 +41,8 @@ export interface CommunityStats {
 export interface CommunityMe {
   id: string
   username: string
+  /** Name of the subreddit this installation belongs to — the community city's name. */
+  subredditName: string
   /** Activity rank (Newcomer to Steward). Scales daily work orders. */
   rank: CommunityRank
   wallet: number

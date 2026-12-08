@@ -94,6 +94,8 @@ export interface AllowanceView {
   carry: number
   spent: number
   remaining: number
+  /** True for allowlisted users whose daily allowance is uncapped. */
+  unlimited?: boolean
 }
 
 export interface TreasuryView {

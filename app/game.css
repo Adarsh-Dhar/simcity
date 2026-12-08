@@ -191,6 +191,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-placing-bar.demolish { background: #fdeeee; border-color: #f3c8c8; color: #a03d38; }
 .mn-overlay-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .mn-overlay-label { font-size: 10px; font-weight: 900; letter-spacing: .8px; color: var(--muted); text-transform: uppercase; margin-right: 2px; }
+.mn-time-of-day { gap: 8px; }
+.mn-time-of-day-modes { display: flex; gap: 3px; padding: 2px; background: #eef3f7; border: 1px solid var(--line); border-radius: 10px; }
+.mn-time-of-day-modes .mn-btn { border: 0; border-radius: 8px; background: transparent; }
+.mn-time-of-day-modes .mn-btn:hover:not(:disabled) { background: #e2ebf2; }
+.mn-time-of-day-modes .mn-btn.primary { background: #4c9de9; }
+.mn-time-of-day-modes .mn-btn.primary:hover:not(:disabled) { background: #3b8bd4; }
+.mn-time-of-day-hint { font-size: 10px; white-space: nowrap; }
 
 /* ---------- tables / market ---------- */
 .mn-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
@@ -326,6 +333,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 14.3: panel toggles, build menu tools and category highlight */
 .mn-panel-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
 .mn-build-tools { display: flex; gap: 8px; margin-bottom: 8px; }
+.mn-build-search { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; color: var(--muted); }
+.mn-build-search .mn-panel-input { flex: 1; width: auto; min-width: 0; }
+.mn-build-search .mn-btn { padding: 4px 7px; }
 .mn-build-group.is-highlighted { outline: 2px solid #e0a53a; border-radius: 8px; }
 .mn-spec-group h5 { margin: 8px 0 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
@@ -605,6 +615,10 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #70b9ae; outlin
 .dark .mn-btn.primary { background: #2fa396; border-color: #2fa396; color: #fff; }
 .dark .mn-btn.primary:hover:not(:disabled) { background: #3fbfae; }
 .dark .mn-btn.danger { color: #ef9a92; }
+.dark .mn-time-of-day-modes { background: #22272e; }
+.dark .mn-time-of-day-modes .mn-btn:hover:not(:disabled) { background: #343b44; }
+.dark .mn-time-of-day-modes .mn-btn.primary { background: #2fa396; }
+.dark .mn-time-of-day-modes .mn-btn.primary:hover:not(:disabled) { background: #3fbfae; }
 .dark .mn-btn-ghost { color: #a9b6c2; }
 .dark .mn-shell select,
 .dark .mn-shell input:not([type="range"]):not([type="checkbox"]):not([type="hidden"]) { background: #171b20; border-color: #333a42; color: #dbe2ea; }

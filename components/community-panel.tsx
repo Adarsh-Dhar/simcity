@@ -94,7 +94,7 @@ export default function CommunityPanel() {
         {loading && !me ? <p className="mn-muted">Loading…</p> : null}
         {me ? (
           <div className="mn-stat-list">
-            <div><span>Daily allowance left</span><b data-testid="community-allowance">{money(me.allowance.remaining)} / {money(me.allowance.limit + me.allowance.carry)}</b></div>
+            <div><span>Daily allowance left</span><b data-testid="community-allowance">{me.allowance.unlimited ? "Unlimited" : `${money(me.allowance.remaining)} / ${money(me.allowance.limit + me.allowance.carry)}`}</b></div>
             {me.allowance.carry > 0 ? <div><span>Rolled over from yesterday</span><b>{money(me.allowance.carry)}</b></div> : null}
             <div><span>Wallet</span><b>{money(me.wallet)}</b></div>
             <div><span>Work orders</span><b>{me.workOrdersLeft} / {me.workOrdersPerDay} left today</b></div>

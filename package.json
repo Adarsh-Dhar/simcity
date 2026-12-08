@@ -26,7 +26,8 @@
     "test:parity:report": "tsx scripts/generate-parity-report.ts",
     "parity:import": "tsx scripts/import-parity-captures.ts",
     "ea:manifest": "tsx scripts/generate-ea-manifest.ts",
-    "test:parity:all": "pnpm validate:data && pnpm test && pnpm test:parity"
+    "test:parity:all": "pnpm validate:data && pnpm test && pnpm test:parity",
+    "level": "tsx scripts/set-level.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

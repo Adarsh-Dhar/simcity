@@ -117,7 +117,9 @@ export async function getPlayer(id: string, r: RedisLike = getRedis()): Promise<
 /** `toMe` with the player's stored rank (one extra GET). Use this in routes. */
 export async function loadMe(p: PlayerDoc, isModerator: boolean, now: number, r: RedisLike = getRedis()): Promise<CommunityMe> {
   const { allowance } = await currentAllowance(p.id, p.allowance, now, r, { claim: false })
-  return toMe(p, isModerator, now, await getRank(p.id, r), toAllowanceView(allowance))
+  const view = toAllowanceView(allowance)
+  if (isUnrestrictedCommunityUser(p.id, p.username)) view.unlimited = true
+  return toMe(p, isModerator, now, await getRank(p.id, r), view)
 }
 
 export function toMe(
@@ -132,6 +134,7 @@ export function toMe(
   return {
     id: p.id,
     username: p.username,
+    subredditName: safeSubredditName(),
     rank,
     wallet: p.wallet,
     allowance,
@@ -171,7 +174,25 @@ export function setModeratorChecker(fn: ModeratorChecker | undefined): void {
   moderatorChecker = fn ?? redditModeratorChecker
 }
 
+export function safeSubredditName(): string {
+  try {
+    return context.subredditName || "Community City"
+  } catch {
+    return "Community City"
+  }
+}
+
 export const isModerator = (playerId: string, username: string) => moderatorChecker(playerId, username)
+
+/**
+ * Accounts exempt from community-city restrictions (dev/admin accounts).
+ * Matching is by Reddit account ID (t2_…) or, failing that, username
+ * (case-insensitive).
+ */
+export const UNRESTRICTED_COMMUNITY_USERS = new Set(["t2_pwycdnl8v", "statisticiansure9399"])
+
+export const isUnrestrictedCommunityUser = (playerId: string, username: string): boolean =>
+  UNRESTRICTED_COMMUNITY_USERS.has(playerId) || UNRESTRICTED_COMMUNITY_USERS.has(username.toLowerCase())
 
 // ---------------------------------------------------------------------------
 // Shared city bootstrap
@@ -225,6 +246,11 @@ export const COMMUNITY_POLICY: Partial<Record<CommunityActionKind, Policy>> = {
   bulldozeRoadPath: { payer: "none", workOrder: false },
   collectTaxes: { payer: "none", workOrder: false },
   expandPlot: { payer: "treasury", workOrder: false, modOnly: true },
+  // Time of day is free and instant, but it changes the shared city's look
+  // for everyone — moderator-only until voting exists (unrestricted accounts
+  // bypass the mod check).
+  setTimeOfDay: { payer: "none", workOrder: false, modOnly: true },
+  setRegionTimeOfDay: { payer: "none", workOrder: false, modOnly: true },
 
   startFactoryJob: { payer: "none", workOrder: true },
   collectFactoryJob: { payer: "none", workOrder: false },
@@ -527,7 +553,8 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
   const policy = COMMUNITY_POLICY[input.kind]
   if (!policy) return reject(COMMUNITY_ERRORS.actionNotAllowed, "That action isn't available in the community city.")
   const mod = await isModerator(input.playerId, input.username)
-  if (policy.modOnly && !mod) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can do that for now.")
+  const unrestricted = isUnrestrictedCommunityUser(input.playerId, input.username)
+  if (policy.modOnly && !mod && !unrestricted) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can do that for now.")
 
   await ensureCommunityCity(clock(), r)
   const pKey = playerKey(input.playerId)
@@ -554,7 +581,7 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
     const today = dayKey(now)
     const used = player.workOrders.date === today ? player.workOrders.used : 0
     const rank = await getRank(input.playerId, r)
-    if (policy.workOrder && used >= WORK_ORDERS_BY_RANK[rank]) {
+    if (policy.workOrder && used >= WORK_ORDERS_BY_RANK[rank] && !unrestricted) {
       return reject(COMMUNITY_ERRORS.noWorkOrders, "You're out of work orders for today. They reset at 00:00 UTC.")
     }
 
@@ -590,10 +617,10 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
     if (policy.payer === "player") {
       if (delta < 0) {
         spent = -delta
-        if (wallet < spent) {
+        if (wallet < spent && !unrestricted) {
           return reject(COMMUNITY_ERRORS.insufficientWallet, `You need ${spent - wallet} more Simoleons in your wallet.`)
         }
-        wallet -= spent
+        wallet = Math.max(0, wallet - spent)
         next = { ...next, simoleons: settled.simoleons } // treasury untouched
       } else if (delta > 0) {
         wallet += delta // refund goes back to the player, not the treasury
@@ -604,21 +631,21 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
       if (delta < 0) {
         spent = -delta
         const left = remainingOf(allowance)
-        if (spent > left) {
+        if (!unrestricted && spent > left) {
           return reject(COMMUNITY_ERRORS.allowanceExceeded, `Your daily allowance has ${Math.floor(left)} Simoleons left; this costs ${spent}.`)
         }
-        if (next.simoleons < alloc.floor) {
+        if (!unrestricted && next.simoleons < alloc.floor) {
           return reject(COMMUNITY_ERRORS.treasuryFloor, "The community treasury is at its protected reserve.")
         }
         allowanceSpent = spent
       }
     } else if (policy.payer === "none" && delta < 0) {
       return reject(COMMUNITY_ERRORS.unsupportedCost, "That action unexpectedly costs money.")
-    } else if (policy.payer === "treasury" && delta < 0 && !mod) {
+    } else if (policy.payer === "treasury" && delta < 0 && !mod && !unrestricted) {
       return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can spend the treasury for now.")
     }
 
-    if (allowanceSpent > 0) {
+    if (allowanceSpent > 0 && !unrestricted) {
       const spentToday = await getSpentToday(alloc.day, r)
       const globalLeft = Math.max(0, alloc.budget - spentToday)
       const amount = Math.ceil(allowanceSpent)
@@ -677,7 +704,7 @@ export async function runCommunityAction(input: CommunityActionInput): Promise<C
         if (allowanceSpent > 0) {
           const spentToday = await getSpentToday(alloc.day, rr)
           const amount = Math.ceil(allowanceSpent)
-          if (spentToday + amount > alloc.budget) return false
+          if (!unrestricted && spentToday + amount > alloc.budget) return false
           spentAfter = spentToday + amount
         }
         return true

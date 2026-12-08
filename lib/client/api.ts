@@ -76,6 +76,8 @@ export interface CityLoaded {
   cityVersion: number
   serverTime: number
   username?: string
+  /** Name of the subreddit this installation belongs to (the community city's name). */
+  subredditName?: string
 }
 
 export interface MigrateSuccess extends CityLoaded {
@@ -2162,7 +2164,9 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       const j = r.json
       if (j?.ok === true && j.city && typeof j.cityVersion === "number" && typeof j.serverTime === "number") {
         adopt(j.city as CityState, j.cityVersion, j.serverTime)
-        return { ok: true, city: j.city as CityState, cityVersion: j.cityVersion, serverTime: j.serverTime, username: typeof j.username === "string" ? j.username : undefined }
+        const meName = j.me && typeof j.me === "object" ? (j.me as { subredditName?: unknown }).subredditName : undefined
+        const subredditName = typeof j.subredditName === "string" ? j.subredditName : typeof meName === "string" ? meName : undefined
+        return { ok: true, city: j.city as CityState, cityVersion: j.cityVersion, serverTime: j.serverTime, username: typeof j.username === "string" ? j.username : undefined, subredditName }
       }
       return failure(r)
     },
