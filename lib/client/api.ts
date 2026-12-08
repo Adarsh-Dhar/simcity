@@ -1869,7 +1869,8 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
   async function directApiBaseUrl(): Promise<string | null> {
     if (directApiBase !== undefined) return directApiBase
     const r = await simple("GET", "/api/global/public-config")
-    directApiBase = isFailure(r) || typeof r.json?.apiUrl !== "string" ? null : r.json.apiUrl
+    const url = !isFailure(r) && typeof r.json?.apiUrl === "string" ? r.json.apiUrl : null
+    directApiBase = url ? url.replace(/\/+$/, "") : null
     return directApiBase
   }
 
