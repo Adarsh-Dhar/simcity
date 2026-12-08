@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@devvit/cli@0.15.6': 690bb49990a4290e282fecb4d104f098c10b2f904200de32e565583910318c47
+
 importers:
 
   .:
@@ -4289,7 +4292,7 @@ snapshots:
     transitivePeerDependencies:
       - twirp-ts
 
-  '@devvit/cli@0.15.6(@devvit/server@0.15.6(twirp-ts@2.5.0))(@devvit/shared@0.15.6(twirp-ts@2.5.0))(@types/node@24.10.4)(google-protobuf@3.21.4)(supports-color@8.1.1)(typescript@5.7.3)':
+  '@devvit/cli@0.15.6(patch_hash=690bb49990a4290e282fecb4d104f098c10b2f904200de32e565583910318c47)(@devvit/server@0.15.6(twirp-ts@2.5.0))(@devvit/shared@0.15.6(twirp-ts@2.5.0))(@types/node@24.10.4)(google-protobuf@3.21.4)(supports-color@8.1.1)(typescript@5.7.3)':
     dependencies:
       '@devvit/build-pack': 0.15.6(@devvit/server@0.15.6(twirp-ts@2.5.0))(@devvit/shared@0.15.6(twirp-ts@2.5.0))(twirp-ts@2.5.0)
       '@devvit/builders': 0.15.6(@devvit/server@0.15.6(twirp-ts@2.5.0))(@devvit/shared@0.15.6(twirp-ts@2.5.0))(twirp-ts@2.5.0)
@@ -5743,7 +5746,7 @@ snapshots:
 
   devvit@0.15.6(@devvit/server@0.15.6(twirp-ts@2.5.0))(@devvit/shared@0.15.6(twirp-ts@2.5.0))(@types/node@24.10.4)(google-protobuf@3.21.4)(supports-color@8.1.1)(typescript@5.7.3):
     dependencies:
-      '@devvit/cli': 0.15.6(@devvit/server@0.15.6(twirp-ts@2.5.0))(@devvit/shared@0.15.6(twirp-ts@2.5.0))(@types/node@24.10.4)(google-protobuf@3.21.4)(supports-color@8.1.1)(typescript@5.7.3)
+      '@devvit/cli': 0.15.6(patch_hash=690bb49990a4290e282fecb4d104f098c10b2f904200de32e565583910318c47)(@devvit/server@0.15.6(twirp-ts@2.5.0))(@devvit/shared@0.15.6(twirp-ts@2.5.0))(@types/node@24.10.4)(google-protobuf@3.21.4)(supports-color@8.1.1)(typescript@5.7.3)
     transitivePeerDependencies:
       - '@devvit/server'
       - '@devvit/shared'

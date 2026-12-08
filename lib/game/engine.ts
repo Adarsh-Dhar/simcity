@@ -564,8 +564,8 @@ function stageFull(stage: BuildingPlan["stages"][number]): boolean {
 /**
  * Deliver Materials from the Inventory to the active stage of a zone's
  * Building Plan. Delivery is clamped to what the stage still needs; only the
- * transferred quantity leaves the Inventory. Starts the stage timer once every
- * required Material is delivered.
+ * transferred quantity leaves the Inventory. The stage timer starts separately
+ * via `startPlanStage` once every required Material is delivered.
  */
 export function deliverMaterial(city: CityState, buildingId: string, material: StorableId, qty: number, now = Date.now(), idempotencyKey?: string): ActionResult {
   const duplicate = duplicateAction(city, idempotencyKey)
@@ -594,30 +594,12 @@ export function deliverMaterial(city: CityState, buildingId: string, material: S
   if (qty > held) return fail(err("insufficient_input", `Not enough ${material}.`))
 
   const transfer = Math.min(qty, required - delivered)
-  const completesStage = (Object.entries(stage.materials) as [StorableId, number][]).every(([m, need]) => {
-    const next = m === material ? delivered + transfer : (stage.delivered[m] ?? 0)
-    return next >= need
-  })
-  const coinsCost = completesStage ? (stage.coinsCost ?? 0) : 0
-  if (coinsCost > 0 && !canAfford(city, { coins: coinsCost })) {
-    return fail(err("unaffordable", `This stage needs ${coinsCost} Simoleons to start construction.`))
-  }
-
-  let nextStage = { ...stage, delivered: { ...stage.delivered, [material]: delivered + transfer } }
-  if (stageFull(nextStage)) {
-    const durationMs = nextStage.durationSeconds * 1000
-    nextStage = target.connected
-      ? { ...nextStage, startedAt: now, endsAt: now + durationMs, remainingMs: null }
-      : { ...nextStage, startedAt: now, endsAt: null, remainingMs: durationMs }
-  }
+  const nextStage = { ...stage, delivered: { ...stage.delivered, [material]: delivered + transfer } }
   const nextPlan: BuildingPlan = { ...plan, stages: plan.stages.map((s, i) => (i === plan.stage - 1 ? nextStage : s)) }
   let state: CityState = {
     ...base,
     inventory: { ...base.inventory, [material]: held - transfer },
     buildings: base.buildings.map((b) => (b.id === buildingId ? { ...b, plan: nextPlan } : b)),
-  }
-  if (coinsCost > 0) {
-    state = payCost(state, { coins: coinsCost }, "construction_cost", `Started ${target.type} stage ${plan.stage} construction`, now, idempotencyKey)
   }
   state = withEntry(state, makeEntry("production_input", material, -transfer, `Delivered ${material} to ${target.type}`, now, idempotencyKey))
   state = bumpObjective(state, "deliver_material", transfer)
@@ -626,9 +608,54 @@ export function deliverMaterial(city: CityState, buildingId: string, material: S
 }
 
 /**
- * Start an upgrade of a complete, non-abandoned residential zone: attaches a
+ * Start construction on the active stage of a zone's Building Plan. Requires
+ * every required Material to be delivered already; charges the stage's
+ * `coinsCost` (if any) and begins the stage timer.
+ */
+export function startPlanStage(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
+  const duplicate = duplicateAction(city, idempotencyKey)
+  if (duplicate) return duplicate
+  const base = withConnectivity(city)
+  const target = base.buildings.find((b) => b.id === buildingId)
+  if (!target) return fail(err("not_found", "Building not found."))
+  const plan = target.plan
+  if (!plan) return fail(err("invalid_state", "That zone has no active Building Plan."))
+  const stage = plan.stages[plan.stage - 1]
+  if (!stage) return fail(err("invalid_state", "That zone has no active Building Plan."))
+  if (stage.startedAt !== null) return fail(err("invalid_state", "This stage is already under construction."))
+  if (!stageFull(stage)) return fail(err("insufficient_input", "Deliver every required material first."))
+  if (stage.unlockCondition) {
+    if (!isUnlockConditionSatisfied(undefined, city, stage.unlockCondition, now)) {
+      return fail(err("locked", `This stage is locked — ${unlockConditionReason(undefined, city, stage.unlockCondition, now) ?? "requirement not met"}.`))
+    }
+  } else if (stage.unlockLevel !== undefined && city.level < stage.unlockLevel) {
+    return fail(err("locked", `This stage unlocks at city level ${stage.unlockLevel}.`))
+  }
+  const coinsCost = stage.coinsCost ?? 0
+  if (coinsCost > 0 && !canAfford(city, { coins: coinsCost })) {
+    return fail(err("unaffordable", `This stage needs ${coinsCost} Simoleons to start construction.`))
+  }
+  const durationMs = stage.durationSeconds * 1000
+  const nextStage = target.connected
+    ? { ...stage, startedAt: now, endsAt: now + durationMs, remainingMs: null }
+    : { ...stage, startedAt: now, endsAt: null, remainingMs: durationMs }
+  const nextPlan: BuildingPlan = { ...plan, stages: plan.stages.map((s, i) => (i === plan.stage - 1 ? nextStage : s)) }
+  let state: CityState = {
+    ...base,
+    buildings: base.buildings.map((b) => (b.id === buildingId ? { ...b, plan: nextPlan } : b)),
+  }
+  if (coinsCost > 0) {
+    state = payCost(state, { coins: coinsCost }, "construction_cost", `Started ${target.type} stage ${plan.stage} construction`, now, idempotencyKey)
+  }
+  return { ok: true, state: withIdempotencyKey(state, idempotencyKey) }
+}
+
+/**
+ * Start an upgrade of a complete residential zone: attaches a
  * Building Plan for the next tier. The zone keeps its current Resident
- * capacity, tier and tax output until the new plan completes.
+ * capacity, tier and tax output until the new plan completes. Abandoned zones
+ * may be upgraded too — the plan runs while the zone is empty and residents
+ * return through the usual complaint resolution once services are restored.
  */
 export function requestResidentialUpgrade(city: CityState, buildingId: string, now = Date.now(), idempotencyKey?: string): ActionResult {
   const duplicate = duplicateAction(city, idempotencyKey)
@@ -637,7 +664,6 @@ export function requestResidentialUpgrade(city: CityState, buildingId: string, n
   if (!target) return fail(err("not_found", "Building not found."))
   const defId = zoneTier(target)
   if (!defId || !isTierZone(target)) return fail(err("invalid_state", "That building is not a residential zone."))
-  if (target.abandoned) return fail(err("invalid_state", "Abandoned zones can't be upgraded."))
   if (target.epic) return fail(err("invalid_state", "Epic Buildings are already fully upgraded."))
   if (target.plan || target.status !== "active" || target.residents === undefined) {
     return fail(err("invalid_state", "Finish the current Building Plan before upgrading."))
@@ -692,15 +718,8 @@ function stepZone(zone: Building, connected: boolean, segStart: number, segEnd: 
     if (stage.startedAt !== null && stage.endsAt === null && connected) {
       setStage({ ...stage, endsAt: cursor + Math.max(0, stage.remainingMs ?? 0), remainingMs: null })
     }
-    // Start the timer if every material is in but nothing is running yet.
-    if (stage.startedAt === null && stageFull(stage)) {
-      const durationMs = stage.durationSeconds * 1000
-      setStage(
-        connected
-          ? { ...stage, startedAt: cursor, endsAt: cursor + durationMs, remainingMs: null }
-          : { ...stage, startedAt: cursor, endsAt: null, remainingMs: durationMs },
-      )
-    }
+    // The timer only runs after an explicit startPlanStage action; a fully
+    // delivered but unstarted stage simply waits here.
     if (stage.endsAt === null) {
       earn(segEnd)
       break

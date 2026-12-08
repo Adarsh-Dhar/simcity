@@ -1,5 +1,5 @@
 import { context, reddit } from "@devvit/web/server";
-import { n as docSet, r as getRedis, t as docGet } from "../dev.js";
+import { n as docSet, r as getRedis, t as docGet } from "../e2e.js";
 // lib/server/gamePost.ts
 /**
 * The permanent game post. Exactly one per installation: the post id is stored in Redis and a

@@ -132,6 +132,16 @@ test("directory search/filter/sort from server data", async () => {
 
   r = await call("GET", "/v1/cities?sort=population&order=asc&limit=1")
   assert.equal(r.json.cities.length, 1)
+
+  // online=1 keeps only installs with a fresh heartbeat (app installed and running)
+  r = await call("GET", "/v1/cities?online=1")
+  assert.ok(r.json.cities.length > 0)
+  assert.ok(r.json.cities.every((c) => c.online === true))
+  assert.ok(r.json.cities.some((c) => c.cityId === a.city.cityId))
+  assert.ok(!r.json.cities.some((c) => c.cityId === b.city.cityId)) // registered but never heartbeated
+
+  r = await call("GET", "/v1/cities?search=factorytown&online=1")
+  assert.equal(r.json.total, 0)
 })
 
 test("profile + snapshot are public and read-only; private fields absent", async () => {

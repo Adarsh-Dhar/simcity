@@ -1,5 +1,4 @@
-import { context } from "@devvit/web/server"
-import { ensureGlobalRegistration, globalMemberRef, globalServiceCall, type GlobalResult } from "./global"
+import { ensureGlobalRegistration, globalMemberRef, globalRankOverride, globalServiceCall, globalUserId, type GlobalResult } from "./global"
 import { getRank } from "./reputation"
 
 /**
@@ -27,8 +26,8 @@ async function compContext(opts: { requireMember?: boolean } = {}): Promise<Comp
   let rank = "newcomer"
   if (memberRef) {
     try {
-      const uid = context.userId
-      if (uid) rank = await getRank(String(uid))
+      const uid = globalUserId()
+      if (uid) rank = globalRankOverride() ?? (await getRank(String(uid)))
     } catch {
       rank = "newcomer"
     }

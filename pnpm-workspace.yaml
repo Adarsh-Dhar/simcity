@@ -9,3 +9,6 @@ allowBuilds:
   esbuild: true
   protobufjs: false
   ssh2: false
+
+patchedDependencies:
+  '@devvit/cli@0.15.6': patches/@devvit__cli@0.15.6.patch

@@ -104,8 +104,6 @@ async function settleEnded(now: number): Promise<void> {
     const progressDocs = (await tableAll<ProgressDoc>(PROGRESS_TABLE, r))
     // Progress docs are keyed `${challengeId}:${accountId}`; filter by prefix.
     const scores = new Map<string, number>()
-    const { tableAll: allDocs } = await import("./db")
-    void allDocs
     // tableAll returns values only; ids are embedded in doc keys — store accountId inside progress docs instead.
     for (const p of progressDocs) {
       const pid = (p as ProgressDoc & { _key?: string })._key

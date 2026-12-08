@@ -51,6 +51,8 @@ export interface CommunityMe {
   workOrdersLeft: number
   workOrdersPerDay: number
   isModerator: boolean
+  /** True when the server was built with ADMIN_MODE — gates admin UI like Finish now. */
+  adminMode: boolean
   stats: CommunityStats
 }
 

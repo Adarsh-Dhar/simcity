@@ -1,11 +1,11 @@
 import { withDatabaseGuard } from "@/lib/server/availability"
-import { globalDirectory } from "@/lib/server/global"
+import { ensureGlobalPresence, globalDirectory } from "@/lib/server/global"
 import { globalResponse } from "@/lib/server/globalHttp"
 import { withAuth } from "@/lib/server/http"
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-const ALLOWED = ["search", "category", "status", "sort", "order", "limit", "offset"] as const
+const ALLOWED = ["search", "category", "status", "sort", "order", "limit", "offset", "online"] as const
 
 /** GET /api/global/cities: global city directory (search/filter/sort). */
 export const GET = withDatabaseGuard(
@@ -16,6 +16,8 @@ export const GET = withDatabaseGuard(
       const v = params.get(k)
       if (v) query[k] = v
     }
+    // Keep this installation registered/online/visitable while the network is in use.
+    void ensureGlobalPresence()
     return globalResponse(ctx, await globalDirectory(query))
   }),
 )

@@ -6,7 +6,7 @@ import {
   residentialStage,
 } from "../residential.catalogue"
 import type { ResidentialDefinitionId } from "../residential.catalogue"
-import { deliverMaterial, placeBuilding, requestResidentialUpgrade, settle } from "../engine"
+import { deliverMaterial, placeBuilding, requestResidentialUpgrade, settle, startPlanStage } from "../engine"
 import type { PlaceRequest } from "../engine"
 import { BASE_TIME, freshCity } from "../test-utils"
 import type { CityState, StorableId } from "../types"
@@ -46,6 +46,7 @@ function readyCity(): { city: CityState; now: number } {
       ...freshCity("p3", BASE_TIME).inventory,
       planks: 500,
       bricks: 500,
+      nails: 500,
       hammer: 500,
       cement: 500,
       glass: 500,
@@ -110,15 +111,15 @@ describe("Property 3", () => {
             if (!r.ok) throw new Error(`deliver failed: ${JSON.stringify(r)}`)
             city = r.state
             const st = city.buildings.find((b) => b.id === zoneId)!.plan!.stages[s]
-            if (i < order.length - 1) {
-              // Req 2.4: timer not started until every material is delivered.
-              expect(st.startedAt).toBeNull()
-              expect(st.endsAt).toBeNull()
-            } else {
-              expect(st.startedAt).toBe(now)
-              expect(st.endsAt).toBe(now + stage.durationSeconds * 1000)
-            }
+            // Construction only begins via the explicit start action.
+            expect(st.startedAt).toBeNull()
+            expect(st.endsAt).toBeNull()
           }
+          const started = startPlanStage(city, zoneId, now)
+          if (!started.ok) throw new Error(`start failed: ${JSON.stringify(started)}`)
+          city = started.state
+          expect(city.buildings.find((b) => b.id === zoneId)!.plan!.stages[s].startedAt).toBe(now)
+          expect(city.buildings.find((b) => b.id === zoneId)!.plan!.stages[s].endsAt).toBe(now + stage.durationSeconds * 1000)
           const endsAt = city.buildings.find((b) => b.id === zoneId)!.plan!.stages[s].endsAt!
 
           // Just before the timer elapses nothing advances.

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { context, createServer, reddit, redis } from "@devvit/web/server";
-import { createHash, randomUUID } from "node:crypto";
+import { context, createServer, reddit, redis, settings } from "@devvit/web/server";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { Hono } from "hono";
 // \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
@@ -3439,7 +3439,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("residential_zone", 52, CAPITAL),
 			up("residential_zone", 1, 104, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, CAPITAL),
 			up("residential_zone", 2, 154, 900, {
 				planks: 3,
@@ -3477,7 +3477,7 @@ var RESIDENTIAL_DEFINITIONS = {
 		taxMultiplier: 1,
 		stages: [st0("old_town_house", 52, CAPITAL, 6), up("old_town_house", 1, 300, 1800, {
 			planks: 4,
-			bricks: 2
+			nails: 2
 		}, 6, CAPITAL)]
 	},
 	latin_america_zone: {
@@ -3496,7 +3496,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("latin_america_zone", 52, CAPITAL, 6),
 			up("latin_america_zone", 1, 400, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 6, CAPITAL),
 			up("latin_america_zone", 2, 900, 900, {
 				planks: 3,
@@ -3524,11 +3524,11 @@ var RESIDENTIAL_DEFINITIONS = {
 		taxMultiplier: 1,
 		stages: [
 			st0("kyoto_house", 52, CAPITAL, 6),
-			up("kyoto_house", 1, 400, 300, {
+			up("kyoto_house", 1, 104, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 6, CAPITAL),
-			up("kyoto_house", 2, 900, 900, {
+			up("kyoto_house", 2, 313, 900, {
 				planks: 3,
 				bricks: 2,
 				glass: 1
@@ -3556,7 +3556,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("florentine_zone", 52, CAPITAL, 6),
 			up("florentine_zone", 1, 400, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 6, CAPITAL),
 			up("florentine_zone", 2, 900, 900, {
 				planks: 3,
@@ -3586,7 +3586,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("art_nouveau_zone", 52, CAPITAL, 6),
 			up("art_nouveau_zone", 1, 400, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 6, CAPITAL),
 			up("art_nouveau_zone", 2, 900, 900, {
 				planks: 3,
@@ -3613,7 +3613,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("parisian_zone", 52, CAPITAL, 1),
 			up("parisian_zone", 1, 125, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, CAPITAL),
 			up("parisian_zone", 2, 185, 900, {
 				planks: 3,
@@ -3654,7 +3654,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("london_town_zone", 52, CAPITAL, 1),
 			up("london_town_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, CAPITAL),
 			up("london_town_zone", 2, 180, 900, {
 				planks: 3,
@@ -3695,7 +3695,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("tokyo_town_zone", 52, CAPITAL, 1),
 			up("tokyo_town_zone", 1, 125, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, CAPITAL),
 			up("tokyo_town_zone", 2, 185, 900, {
 				planks: 3,
@@ -3776,7 +3776,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("green_valley_zone", 52, "green_valley", 1),
 			up("green_valley_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "green_valley"),
 			up("green_valley_zone", 2, 180, 900, {
 				planks: 3,
@@ -3816,7 +3816,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("cactus_canyon_zone", 52, "cactus_canyon", 1),
 			up("cactus_canyon_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "cactus_canyon"),
 			up("cactus_canyon_zone", 2, 180, 900, {
 				planks: 3,
@@ -3856,7 +3856,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("sunny_isles_zone", 52, "sunny_isles", 1),
 			up("sunny_isles_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "sunny_isles"),
 			up("sunny_isles_zone", 2, 180, 900, {
 				planks: 3,
@@ -3896,7 +3896,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("frosty_fjords_zone", 52, "frosty_fjords", 1),
 			up("frosty_fjords_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "frosty_fjords"),
 			up("frosty_fjords_zone", 2, 180, 900, {
 				planks: 3,
@@ -3936,7 +3936,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("limestone_cliffs_zone", 52, "limestone_cliffs", 1),
 			up("limestone_cliffs_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "limestone_cliffs"),
 			up("limestone_cliffs_zone", 2, 180, 900, {
 				planks: 3,
@@ -3961,6 +3961,62 @@ var RESIDENTIAL_DEFINITIONS = {
 		]
 	}
 };
+/**
+* Service-demand units a residential zone requires from each capacity service
+* (power/water/sewage/garbage): the per-family/per-stage Services 2.0 profile
+* value (community_reference chart) when published for that stage, else the
+* flat low/medium/high class value (1/2/5).
+*/
+function residentialServiceDemandUnits(typeId, evolutionStage = 0) {
+	const d = residentialDefinition(typeId) ?? residentialDefinitionForType(typeId);
+	if (!d) return 0;
+	const idx = Math.max(0, Math.min(d.stages.length - 1, Math.floor(evolutionStage)));
+	return RESIDENTIAL_DEMAND_PROFILES[d.id]?.demandByStage[idx] ?? d.demandByStage?.[idx] ?? RESIDENTIAL_SERVICE_DEMAND_UNITS[d.serviceDemand];
+}
+/**
+* Cozy Homes — its own four-tier residential progression (community_reference:
+* 4 upgrade tiers, max population 1,836, low service demand, normally
+* event-limited in the original). Stage populations other than the sourced
+* maximum are UNSOURCED approximations — they are NOT the Residential Zone
+* ladder. Unlock is event-gated (approximation: the original distributes it
+* through limited-time events/building plans).
+*/
+RESIDENTIAL_DEFINITIONS["cozy_homes"] = {
+	id: "cozy_homes",
+	name: "Cozy Homes",
+	regionId: null,
+	unlockLevel: 1,
+	unlockCondition: {
+		type: "event_reward",
+		rewardId: "cozy_homes"
+	},
+	serviceDemand: "low",
+	demandByStage: [
+		1,
+		2,
+		5,
+		30
+	],
+	taxPerResidentPerHour: 1,
+	taxMultiplier: 1,
+	stages: [
+		st0("cozy_homes", 48, CAPITAL, 1),
+		up("cozy_homes", 1, 360, 600, {
+			planks: 2,
+			nails: 1
+		}, 1, CAPITAL),
+		up("cozy_homes", 2, 950, 1800, {
+			planks: 3,
+			bricks: 2,
+			glass: 1
+		}, 1, CAPITAL),
+		up("cozy_homes", 3, 1836, 3600, {
+			bricks: 4,
+			cement: 2,
+			hammer: 1
+		}, 1, CAPITAL)
+	]
+};
 var RESIDENTIAL_DEFINITION_IDS = Object.keys(RESIDENTIAL_DEFINITIONS);
 function residentialDefinition(id) {
 	return id === void 0 ? void 0 : RESIDENTIAL_DEFINITIONS[id];
@@ -3979,6 +4035,163 @@ function residentialStageCapacity(defId, evolutionStage) {
 function residentialStage(defId, stage) {
 	return RESIDENTIAL_DEFINITIONS[defId]?.stages[stage];
 }
+var REGULAR = "regular";
+var WORLD_CAPITALS = "world_capitals";
+var REGIONAL = "regional";
+var OLD_WORLD_STYLES = "old_world_styles";
+/**
+* Per-stage Services 2.0 demand units (index = evolutionStage). Chart-backed
+* families are community_reference; `cozy_homes` is unsourced — the chart has
+* no Cozy Homes row, so its values are an explicit approximation pending an
+* in-game capture (see RESIDENTIAL_ROSTER_RECONCILIATION).
+*/
+var DEMAND_BY_ID = {
+	residential_zone: [
+		1,
+		2,
+		3,
+		5,
+		15,
+		35
+	],
+	parisian_zone: [
+		1,
+		2,
+		5,
+		10,
+		15,
+		40
+	],
+	london_town_zone: [
+		1,
+		2,
+		5,
+		10,
+		15,
+		40
+	],
+	tokyo_town_zone: [
+		1,
+		2,
+		5,
+		10,
+		15,
+		40
+	],
+	green_valley_zone: [
+		1,
+		2,
+		3,
+		5,
+		20,
+		45
+	],
+	cactus_canyon_zone: [
+		1,
+		2,
+		3,
+		5,
+		20,
+		45
+	],
+	sunny_isles_zone: [
+		1,
+		2,
+		3,
+		5,
+		20,
+		45
+	],
+	frosty_fjords_zone: [
+		1,
+		2,
+		3,
+		5,
+		20,
+		45
+	],
+	limestone_cliffs_zone: [
+		1,
+		2,
+		3,
+		5,
+		20,
+		45
+	],
+	florentine_zone: [
+		1,
+		2,
+		5,
+		30
+	],
+	kyoto_house: [
+		1,
+		2,
+		5,
+		30
+	],
+	art_nouveau_zone: [
+		1,
+		2,
+		5,
+		30
+	],
+	latin_america_zone: [
+		1,
+		2,
+		5,
+		30
+	],
+	cozy_homes: [
+		1,
+		2,
+		5,
+		30
+	],
+	old_town_house: [1, 2],
+	omega_zone: [
+		1,
+		2,
+		5,
+		10,
+		20,
+		50
+	]
+};
+/** Definitions whose demand values are NOT chart-backed (explicit approximations). */
+var UNSOURCED_DEMAND_IDS = /* @__PURE__ */ new Set(["cozy_homes"]);
+function demandProfile(id, family, stages) {
+	const values = DEMAND_BY_ID[id] ?? [];
+	return {
+		buildingId: id,
+		family,
+		source: UNSOURCED_DEMAND_IDS.has(id) ? "unsourced" : "community_reference",
+		demandByStage: Array.from({ length: stages }, (_, i) => values[i] ?? null)
+	};
+}
+var PROFILE_FAMILY = {
+	residential_zone: REGULAR,
+	old_town_house: "old_town",
+	latin_america_zone: OLD_WORLD_STYLES,
+	kyoto_house: OLD_WORLD_STYLES,
+	florentine_zone: OLD_WORLD_STYLES,
+	art_nouveau_zone: OLD_WORLD_STYLES,
+	parisian_zone: WORLD_CAPITALS,
+	london_town_zone: WORLD_CAPITALS,
+	tokyo_town_zone: WORLD_CAPITALS,
+	omega_zone: "omega",
+	green_valley_zone: REGIONAL,
+	cactus_canyon_zone: REGIONAL,
+	sunny_isles_zone: REGIONAL,
+	frosty_fjords_zone: REGIONAL,
+	limestone_cliffs_zone: REGIONAL,
+	cozy_homes: "cozy_homes"
+};
+/**
+* Per-family/per-stage Services 2.0 demand table (community_reference values
+* from the November 19 chart; in-game captures will supersede them).
+*/
+var RESIDENTIAL_DEMAND_PROFILES = Object.fromEntries(RESIDENTIAL_DEFINITION_IDS.map((id) => [id, demandProfile(id, PROFILE_FAMILY[id] ?? REGULAR, RESIDENTIAL_DEFINITIONS[id].stages.length)]));
 // lib/game/config.ts
 var GRID = {
 	width: 48,
@@ -4816,6 +5029,16 @@ var BUILDINGS = [
 		unlockLevel: 1
 	},
 	{
+		id: "cozy_homes",
+		name: "Cozy Homes",
+		category: "housing",
+		width: 2,
+		height: 2,
+		cost: {},
+		buildSeconds: 0,
+		unlockLevel: 1
+	},
+	{
 		id: "old_town_house",
 		name: "Old Town House",
 		category: "housing",
@@ -5397,116 +5620,208 @@ var BUILDINGS = [
 	},
 	{
 		id: "wind_turbine",
-		name: "Wind Turbine",
+		name: "Wind Power",
 		category: "utility",
 		width: 2,
 		height: 2,
-		cost: { coins: 400 },
+		cost: { coins: 6e3 },
 		buildSeconds: 180,
-		unlockLevel: 2,
+		unlockLevel: 1,
 		provides: {
 			power: 6,
-			range: 12
+			range: 0
 		},
 		jobs: 1
 	},
 	{
 		id: "power_plant",
-		name: "Coal Plant",
+		name: "Coal Power Plant",
 		category: "utility",
-		width: 4,
-		height: 4,
-		cost: { coins: 1e3 },
+		width: 2,
+		height: 2,
+		cost: { coins: 4500 },
 		buildSeconds: 600,
-		unlockLevel: 2,
+		unlockLevel: 1,
 		provides: {
-			power: 40,
-			range: 18
+			power: 10,
+			range: 0
 		},
 		pollution: 2,
+		dirtyArea: {
+			width: 10,
+			height: 10
+		},
+		jobs: 4
+	},
+	{
+		id: "deluxe_wind_power",
+		name: "Deluxe Wind Power Plant",
+		category: "utility",
+		width: 2,
+		height: 2,
+		cost: { coins: 15e3 },
+		buildSeconds: 600,
+		unlockLevel: 1,
+		unlockPopulation: 2e3,
+		provides: {
+			power: 15,
+			range: 0
+		},
 		jobs: 4
 	},
 	{
 		id: "solar_farm",
-		name: "Solar Farm",
+		name: "Solar Power Plant",
 		category: "utility",
 		width: 4,
-		height: 4,
-		cost: {
-			coins: 1200,
-			planks: 20
-		},
+		height: 2,
+		cost: { coins: 22e3 },
 		buildSeconds: 600,
-		unlockLevel: 6,
+		unlockLevel: 1,
+		unlockPopulation: 23e3,
 		provides: {
-			power: 16,
-			range: 16
+			power: 20,
+			range: 0
 		},
-		jobs: 2
+		jobs: 4
 	},
 	{
-		id: "water_tower",
-		name: "Water Tower",
+		id: "earthday_solar",
+		name: "Earth Day Solar Plant",
 		category: "utility",
 		width: 2,
 		height: 2,
-		cost: { coins: 500 },
-		buildSeconds: 300,
-		unlockLevel: 2,
+		cost: { coins: 2e4 },
+		buildSeconds: 600,
+		unlockLevel: 1,
+		unlockPopulation: 2e3,
 		provides: {
-			water: 12,
-			range: 12
+			power: 28,
+			range: 0
+		},
+		jobs: 4
+	},
+	{
+		id: "oil_power_plant",
+		name: "Oil Power Plant",
+		category: "utility",
+		width: 2,
+		height: 2,
+		cost: { coins: 15e3 },
+		buildSeconds: 600,
+		unlockLevel: 1,
+		unlockPopulation: 4e4,
+		provides: {
+			power: 35,
+			range: 0
+		},
+		pollution: 2,
+		dirtyArea: {
+			width: 8,
+			height: 8
+		},
+		jobs: 6
+	},
+	{
+		id: "nuclear_power_plant",
+		name: "Nuclear Power Plant",
+		category: "utility",
+		width: 4,
+		height: 4,
+		cost: { coins: 35e3 },
+		buildSeconds: 900,
+		unlockLevel: 1,
+		unlockPopulation: 7e4,
+		provides: {
+			power: 90,
+			range: 0
+		},
+		pollution: 2,
+		dirtyArea: {
+			width: 12,
+			height: 12
+		},
+		jobs: 10
+	},
+	{
+		id: "fusion_power_plant",
+		name: "Fusion Power Plant",
+		category: "utility",
+		width: 4,
+		height: 4,
+		cost: { coins: 9e4 },
+		buildSeconds: 1800,
+		unlockLevel: 1,
+		provides: {
+			power: 450,
+			range: 0
+		},
+		jobs: 14
+	},
+	{
+		id: "water_tower",
+		name: "Basic Water Tower",
+		category: "utility",
+		width: 2,
+		height: 2,
+		cost: { coins: 6e3 },
+		buildSeconds: 300,
+		unlockLevel: 1,
+		provides: {
+			water: 10,
+			range: 0
 		}
 	},
 	{
 		id: "water_pump",
-		name: "Pump Station",
+		name: "Water Pumping Station",
 		category: "utility",
-		width: 4,
+		width: 3,
 		height: 2,
-		cost: {
-			coins: 900,
-			planks: 20
-		},
-		buildSeconds: 420,
-		unlockLevel: 5,
+		cost: { coins: 45e3 },
+		buildSeconds: 900,
+		unlockLevel: 1,
+		unlockPopulation: 15e3,
 		provides: {
-			water: 30,
-			range: 20
+			water: 45,
+			range: 0
 		},
-		needs: { power: 1 },
-		jobs: 4
+		jobs: 6
 	},
 	{
 		id: "sewage_outlet",
-		name: "Sewage Outlet",
+		name: "Basic Sewage Outflow Pipe",
 		category: "utility",
 		width: 2,
 		height: 2,
-		cost: { coins: 600 },
+		cost: { coins: 12e3 },
 		buildSeconds: 300,
-		unlockLevel: 3,
+		unlockLevel: 8,
 		service: {
 			kind: "sewage",
-			radius: 14,
-			capacity: 40
+			radius: 0,
+			capacity: 90
 		},
 		pollution: 1,
+		dirtyArea: {
+			width: 12,
+			height: 12
+		},
 		jobs: 2
 	},
 	{
 		id: "sewage_plant",
-		name: "Sewage Treatment Plant",
+		name: "Deluxe Sewage Treatment Plant",
 		category: "utility",
-		width: 4,
-		height: 4,
-		cost: { coins: 2e3 },
+		width: 3,
+		height: 2,
+		cost: { coins: 35e3 },
 		buildSeconds: 900,
-		unlockLevel: 9,
+		unlockLevel: 8,
 		service: {
 			kind: "sewage",
-			radius: 22,
-			capacity: 160
+			radius: 0,
+			capacity: 180
 		},
 		jobs: 6
 	},
@@ -5516,16 +5831,41 @@ var BUILDINGS = [
 		category: "utility",
 		width: 2,
 		height: 2,
-		cost: { coins: 700 },
+		cost: { coins: 12e3 },
 		buildSeconds: 300,
-		unlockLevel: 3,
+		unlockLevel: 14,
 		service: {
 			kind: "garbage",
-			radius: 14,
-			capacity: 40
+			radius: 0,
+			capacity: 135
 		},
 		pollution: 1,
+		dirtyArea: {
+			width: 12,
+			height: 12
+		},
 		jobs: 2
+	},
+	{
+		id: "garbage_incinerator",
+		name: "Garbage Incinerator",
+		category: "utility",
+		width: 2,
+		height: 2,
+		cost: { coins: 15e3 },
+		buildSeconds: 600,
+		unlockLevel: 14,
+		service: {
+			kind: "garbage",
+			radius: 0,
+			capacity: 110
+		},
+		pollution: 1,
+		dirtyArea: {
+			width: 16,
+			height: 16
+		},
+		jobs: 4
 	},
 	{
 		id: "recycling_center",
@@ -5533,45 +5873,55 @@ var BUILDINGS = [
 		category: "utility",
 		width: 4,
 		height: 4,
-		cost: { coins: 2200 },
+		cost: { coins: 6e4 },
 		buildSeconds: 900,
-		unlockLevel: 10,
+		unlockLevel: 14,
 		service: {
 			kind: "garbage",
-			radius: 22,
-			capacity: 160
+			radius: 0,
+			capacity: 450
 		},
 		jobs: 6
 	},
 	{
 		id: "septic_tank",
-		name: "Septic Tank",
+		name: "Small Sewage Outflow Pipe",
 		category: "utility",
 		width: 2,
 		height: 2,
-		cost: { coins: 300 },
+		cost: { coins: 4e3 },
 		buildSeconds: 120,
-		unlockLevel: 2,
+		unlockLevel: 8,
 		service: {
 			kind: "sewage",
-			radius: 8,
-			capacity: 12
+			radius: 0,
+			capacity: 55
+		},
+		pollution: 1,
+		dirtyArea: {
+			width: 10,
+			height: 10
 		},
 		jobs: 1
 	},
 	{
 		id: "compost_site",
-		name: "Compost Site",
+		name: "Small Garbage Dump",
 		category: "utility",
 		width: 2,
 		height: 2,
-		cost: { coins: 350 },
+		cost: { coins: 6e3 },
 		buildSeconds: 120,
-		unlockLevel: 2,
+		unlockLevel: 14,
 		service: {
 			kind: "garbage",
-			radius: 8,
-			capacity: 12
+			radius: 0,
+			capacity: 55
+		},
+		pollution: 1,
+		dirtyArea: {
+			width: 10,
+			height: 10
 		},
 		jobs: 1
 	},
@@ -5579,6 +5929,7 @@ var BUILDINGS = [
 		id: "water_works",
 		name: "Water Works",
 		category: "utility",
+		retired: true,
 		width: 4,
 		height: 4,
 		cost: { coins: 2400 },
@@ -5653,59 +6004,226 @@ var BUILDINGS = [
 		jobs: 10
 	},
 	{
+		id: "fire_post",
+		name: "Small Fire Station",
+		category: "service",
+		width: 2,
+		height: 2,
+		cost: { coins: 3100 },
+		buildSeconds: 240,
+		unlockLevel: 5,
+		service: {
+			kind: "fire",
+			radius: 0,
+			capacity: 50,
+			coverageWidth: 6,
+			coverageHeight: 8
+		},
+		jobs: 3
+	},
+	{
 		id: "fire_station",
 		name: "Fire Station",
 		category: "service",
-		width: 4,
+		width: 2,
 		height: 2,
-		cost: { coins: 900 },
+		cost: { coins: 5500 },
 		buildSeconds: 600,
 		unlockLevel: 5,
 		service: {
 			kind: "fire",
-			radius: 14,
-			capacity: 30
+			radius: 0,
+			capacity: 100,
+			coverageWidth: 10,
+			coverageHeight: 12
 		},
 		jobs: 8
+	},
+	{
+		id: "fire_hq",
+		name: "Deluxe Fire Station",
+		category: "service",
+		width: 4,
+		height: 2,
+		cost: { coins: 21e3 },
+		buildSeconds: 1200,
+		unlockLevel: 5,
+		service: {
+			kind: "fire",
+			radius: 0,
+			capacity: 200,
+			coverageWidth: 22,
+			coverageHeight: 22
+		},
+		jobs: 16
+	},
+	{
+		id: "police_kiosk",
+		name: "Small Police Station",
+		category: "service",
+		width: 2,
+		height: 2,
+		cost: { coins: 5100 },
+		buildSeconds: 240,
+		unlockLevel: 12,
+		service: {
+			kind: "police",
+			radius: 0,
+			capacity: 100,
+			coverageWidth: 6,
+			coverageHeight: 8
+		},
+		jobs: 3
 	},
 	{
 		id: "police_station",
 		name: "Police Station",
 		category: "service",
-		width: 4,
+		width: 2,
 		height: 2,
-		cost: {
-			coins: 1200,
-			bricks: 10
-		},
+		cost: { coins: 9400 },
 		buildSeconds: 600,
-		unlockLevel: 6,
+		unlockLevel: 12,
 		service: {
 			kind: "police",
-			radius: 14,
-			capacity: 30
+			radius: 0,
+			capacity: 200,
+			coverageWidth: 12,
+			coverageHeight: 12
 		},
 		jobs: 8
 	},
 	{
-		id: "clinic",
-		name: "Clinic",
+		id: "police_hq",
+		name: "Police Precinct",
 		category: "service",
 		width: 4,
-		height: 4,
-		cost: {
-			coins: 1e3,
-			bricks: 20
+		height: 2,
+		cost: { coins: 36e3 },
+		buildSeconds: 1200,
+		unlockLevel: 12,
+		service: {
+			kind: "police",
+			radius: 0,
+			capacity: 250,
+			coverageWidth: 24,
+			coverageHeight: 24
 		},
-		buildSeconds: 600,
-		unlockLevel: 7,
+		jobs: 16
+	},
+	{
+		id: "first_aid_post",
+		name: "Small Health Clinic",
+		category: "service",
+		width: 2,
+		height: 2,
+		cost: { coins: 6200 },
+		buildSeconds: 240,
+		unlockLevel: 16,
 		service: {
 			kind: "clinic",
-			radius: 16,
-			capacity: 40
+			radius: 0,
+			capacity: 100,
+			coverageWidth: 8,
+			coverageHeight: 8
+		},
+		jobs: 3
+	},
+	{
+		id: "clinic",
+		name: "Health Clinic",
+		category: "service",
+		width: 2,
+		height: 2,
+		cost: { coins: 12e3 },
+		buildSeconds: 600,
+		unlockLevel: 16,
+		service: {
+			kind: "clinic",
+			radius: 0,
+			capacity: 200,
+			coverageWidth: 12,
+			coverageHeight: 12
 		},
 		jobs: 8
 	},
+	{
+		id: "hospital",
+		name: "Hospital",
+		category: "service",
+		width: 4,
+		height: 2,
+		cost: { coins: 32e3 },
+		buildSeconds: 1500,
+		unlockLevel: 16,
+		service: {
+			kind: "clinic",
+			radius: 0,
+			capacity: 250,
+			coverageWidth: 24,
+			coverageHeight: 24
+		},
+		jobs: 20
+	},
+	...[
+		[
+			"compact_fire_station",
+			"Compact Fire Station",
+			"fire",
+			3,
+			2
+		],
+		[
+			"compact_police_station",
+			"Compact Police Station",
+			"police",
+			3,
+			2
+		],
+		[
+			"compact_health_clinic",
+			"Compact Health Clinic",
+			"clinic",
+			3,
+			2
+		],
+		[
+			"central_fire_station",
+			"Central Fire Station",
+			"fire",
+			4,
+			3
+		],
+		[
+			"central_police_station",
+			"Central Police Station",
+			"police",
+			4,
+			3
+		],
+		[
+			"central_health_clinic",
+			"Central Health Clinic",
+			"clinic",
+			4,
+			3
+		]
+	].map(([id, name, kind, width, height]) => ({
+		id,
+		name,
+		category: "service",
+		width,
+		height,
+		cost: {},
+		buildSeconds: 0,
+		unlockLevel: 1,
+		service: {
+			kind,
+			radius: 0
+		},
+		jobs: 0,
+		retired: true
+	})),
 	{
 		id: "school",
 		name: "School",
@@ -5725,102 +6243,6 @@ var BUILDINGS = [
 			capacity: 40
 		},
 		jobs: 10
-	},
-	{
-		id: "fire_post",
-		name: "Fire Post",
-		category: "service",
-		width: 2,
-		height: 2,
-		cost: { coins: 450 },
-		buildSeconds: 240,
-		unlockLevel: 3,
-		service: {
-			kind: "fire",
-			radius: 8,
-			capacity: 12
-		},
-		jobs: 3
-	},
-	{
-		id: "fire_hq",
-		name: "Fire Headquarters",
-		category: "service",
-		width: 4,
-		height: 4,
-		cost: { coins: 2600 },
-		buildSeconds: 1200,
-		unlockLevel: 10,
-		service: {
-			kind: "fire",
-			radius: 20,
-			capacity: 120
-		},
-		jobs: 16
-	},
-	{
-		id: "police_kiosk",
-		name: "Police Kiosk",
-		category: "service",
-		width: 2,
-		height: 2,
-		cost: { coins: 500 },
-		buildSeconds: 240,
-		unlockLevel: 3,
-		service: {
-			kind: "police",
-			radius: 8,
-			capacity: 12
-		},
-		jobs: 3
-	},
-	{
-		id: "police_hq",
-		name: "Police Headquarters",
-		category: "service",
-		width: 4,
-		height: 4,
-		cost: { coins: 3e3 },
-		buildSeconds: 1200,
-		unlockLevel: 11,
-		service: {
-			kind: "police",
-			radius: 20,
-			capacity: 120
-		},
-		jobs: 16
-	},
-	{
-		id: "first_aid_post",
-		name: "First Aid Post",
-		category: "service",
-		width: 2,
-		height: 2,
-		cost: { coins: 450 },
-		buildSeconds: 240,
-		unlockLevel: 3,
-		service: {
-			kind: "clinic",
-			radius: 10,
-			capacity: 12
-		},
-		jobs: 3
-	},
-	{
-		id: "hospital",
-		name: "Hospital",
-		category: "service",
-		width: 4,
-		height: 4,
-		cost: { coins: 3200 },
-		buildSeconds: 1500,
-		unlockLevel: 11,
-		service: {
-			kind: "clinic",
-			radius: 22,
-			capacity: 140
-		},
-		jobs: 20
 	},
 	{
 		id: "kindergarten",
@@ -5863,12 +6285,7 @@ var BUILDINGS = [
 		cost: {},
 		buildSeconds: 0,
 		unlockLevel: 1,
-		jobs: 8,
-		provides: {
-			power: 8,
-			water: 8,
-			range: 12
-		}
+		jobs: 8
 	},
 	{
 		id: "vu_tower",
@@ -6338,7 +6755,6 @@ var SIMULATION = {
 	pendingTaxesCapHours: 24,
 	settleCapHours: 24,
 	pollutionPenaltyPerPointNearHouse: 1,
-	pollutionRadius: 6,
 	/** Houses need a clinic or school in coverage to use levels above this. */
 	serviceLevelCap: 2
 };
@@ -6353,8 +6769,7 @@ var PROGRESSION = {
 /**
 * Published BuildIt XP requirement table. Index is the current level; the value
 * is the XP needed to reach the next level. Index 99 is the published
-* requirement for the theoretical level 100 (84,803,000 XP); MAX_LEVEL caps the
-* game at the practical maximum 99, so xpNeededForLevel returns 0 there.
+* requirement for level 100 (84,803,000 XP); MAX_LEVEL caps the game at 100.
 * Source: https://wikiwiki.jp/simcitybuild/レベル (retrieved 2026-11-29).
 */
 var LEVEL_XP_REQUIREMENTS = [
@@ -6460,7 +6875,7 @@ var LEVEL_XP_REQUIREMENTS = [
 	84803e3
 ];
 function xpNeededForLevel(level) {
-	if (!Number.isInteger(level) || level < 1 || level >= 99) return 0;
+	if (!Number.isInteger(level) || level < 1 || level >= 100) return 0;
 	return LEVEL_XP_REQUIREMENTS[level] ?? 0;
 }
 var JOBS = { cancelRefundFraction: .5 };
@@ -7054,110 +7469,163 @@ var SERVICE_NETWORKS = {
 	power: {
 		id: "power",
 		name: "Power",
-		demandPerResident: .25,
+		demandPerResident: 0,
 		buildings: [
 			{
 				id: "wind_turbine",
-				name: "Wind Turbine",
-				cost: 400,
-				unlockLevel: 2,
+				name: "Wind Power",
+				cost: 6e3,
+				unlockLevel: 1,
 				maintenancePerHour: 4,
 				capacity: 6,
-				range: 12,
+				range: 0,
 				buildSeconds: 180
 			},
 			{
 				id: "power_plant",
-				name: "Coal Plant",
-				cost: 1e3,
-				unlockLevel: 2,
+				name: "Coal Power Plant",
+				cost: 4500,
+				unlockLevel: 1,
 				maintenancePerHour: 15,
-				capacity: 40,
-				range: 18,
+				capacity: 10,
+				range: 0,
+				dirtyWidth: 10,
+				dirtyHeight: 10,
+				buildSeconds: 600
+			},
+			{
+				id: "deluxe_wind_power",
+				name: "Deluxe Wind Power Plant",
+				cost: 15e3,
+				unlockLevel: 1,
+				unlockPopulation: 2e3,
+				maintenancePerHour: 10,
+				capacity: 15,
+				range: 0,
 				buildSeconds: 600
 			},
 			{
 				id: "solar_farm",
-				name: "Solar Farm",
-				cost: 1200,
-				unlockLevel: 6,
+				name: "Solar Power Plant",
+				cost: 22e3,
+				unlockLevel: 1,
+				unlockPopulation: 23e3,
 				maintenancePerHour: 10,
-				capacity: 16,
-				range: 16,
+				capacity: 20,
+				range: 0,
 				buildSeconds: 600
+			},
+			{
+				id: "earthday_solar",
+				name: "Earth Day Solar Plant",
+				cost: 2e4,
+				unlockLevel: 1,
+				unlockPopulation: 2e3,
+				maintenancePerHour: 8,
+				capacity: 28,
+				range: 0,
+				buildSeconds: 600
+			},
+			{
+				id: "oil_power_plant",
+				name: "Oil Power Plant",
+				cost: 15e3,
+				unlockLevel: 1,
+				unlockPopulation: 4e4,
+				maintenancePerHour: 12,
+				capacity: 35,
+				range: 0,
+				dirtyWidth: 8,
+				dirtyHeight: 8,
+				buildSeconds: 600
+			},
+			{
+				id: "nuclear_power_plant",
+				name: "Nuclear Power Plant",
+				cost: 35e3,
+				unlockLevel: 1,
+				unlockPopulation: 7e4,
+				maintenancePerHour: 14,
+				capacity: 90,
+				range: 0,
+				dirtyWidth: 12,
+				dirtyHeight: 12,
+				buildSeconds: 900
+			},
+			{
+				id: "fusion_power_plant",
+				name: "Fusion Power Plant",
+				cost: 9e4,
+				unlockLevel: 1,
+				maintenancePerHour: 18,
+				capacity: 450,
+				range: 0,
+				buildSeconds: 1800
 			}
 		]
 	},
 	water: {
 		id: "water",
 		name: "Water",
-		demandPerResident: .25,
-		buildings: [
-			{
-				id: "water_tower",
-				name: "Water Tower",
-				cost: 500,
-				unlockLevel: 2,
-				maintenancePerHour: 5,
-				capacity: 12,
-				range: 12,
-				buildSeconds: 300
-			},
-			{
-				id: "water_pump",
-				name: "Pump Station",
-				cost: 900,
-				unlockLevel: 5,
-				maintenancePerHour: 12,
-				capacity: 30,
-				range: 20,
-				buildSeconds: 420
-			},
-			{
-				id: "water_works",
-				name: "Water Works",
-				cost: 2400,
-				unlockLevel: 11,
-				maintenancePerHour: 30,
-				capacity: 90,
-				range: 28,
-				buildSeconds: 900
-			}
-		]
+		demandPerResident: 0,
+		buildings: [{
+			id: "water_tower",
+			name: "Basic Water Tower",
+			cost: 6e3,
+			unlockLevel: 1,
+			maintenancePerHour: 5,
+			capacity: 10,
+			range: 0,
+			buildSeconds: 300
+		}, {
+			id: "water_pump",
+			name: "Water Pumping Station",
+			cost: 45e3,
+			unlockLevel: 1,
+			unlockPopulation: 15e3,
+			maintenancePerHour: 12,
+			capacity: 45,
+			range: 0,
+			buildSeconds: 900
+		}]
 	},
 	sewage: {
 		id: "sewage",
 		name: "Sewage",
-		demandPerResident: .25,
+		demandPerResident: 0,
 		buildings: [
 			{
 				id: "septic_tank",
-				name: "Septic Tank",
-				cost: 300,
-				unlockLevel: 2,
+				name: "Small Sewage Outflow Pipe",
+				cost: 4e3,
+				unlockLevel: 8,
 				maintenancePerHour: 3,
-				capacity: 12,
-				range: 8,
+				capacity: 55,
+				range: 0,
+				dirtyWidth: 10,
+				dirtyHeight: 10,
 				buildSeconds: 120
 			},
 			{
 				id: "sewage_outlet",
-				name: "Sewage Outlet",
-				cost: 600,
-				unlockLevel: 3,
+				name: "Basic Sewage Outflow Pipe",
+				cost: 12e3,
+				unlockLevel: 8,
 				maintenancePerHour: 6,
-				capacity: 40,
-				range: 14,
+				capacity: 90,
+				range: 0,
+				dirtyWidth: 12,
+				dirtyHeight: 12,
 				buildSeconds: 300
 			},
 			{
 				id: "sewage_plant",
-				name: "Sewage Treatment Plant",
-				cost: 2e3,
-				unlockLevel: 9,
+				name: "Deluxe Sewage Treatment Plant",
+				cost: 35e3,
+				unlockLevel: 8,
 				maintenancePerHour: 20,
-				capacity: 160,
-				range: 22,
+				capacity: 180,
+				range: 0,
 				buildSeconds: 900
 			}
 		]
@@ -7165,36 +7633,52 @@ var SERVICE_NETWORKS = {
 	garbage: {
 		id: "garbage",
 		name: "Garbage",
-		demandPerResident: .25,
+		demandPerResident: 0,
 		buildings: [
 			{
 				id: "compost_site",
-				name: "Compost Site",
-				cost: 350,
-				unlockLevel: 2,
+				name: "Small Garbage Dump",
+				cost: 6e3,
+				unlockLevel: 14,
 				maintenancePerHour: 3,
-				capacity: 12,
-				range: 8,
+				capacity: 55,
+				range: 0,
+				dirtyWidth: 10,
+				dirtyHeight: 10,
 				buildSeconds: 120
 			},
 			{
 				id: "garbage_dump",
 				name: "Garbage Dump",
-				cost: 700,
-				unlockLevel: 3,
+				cost: 12e3,
+				unlockLevel: 14,
 				maintenancePerHour: 6,
-				capacity: 40,
-				range: 14,
+				capacity: 135,
+				range: 0,
+				dirtyWidth: 12,
+				dirtyHeight: 12,
 				buildSeconds: 300
+			},
+			{
+				id: "garbage_incinerator",
+				name: "Garbage Incinerator",
+				cost: 15e3,
+				unlockLevel: 14,
+				maintenancePerHour: 8,
+				capacity: 110,
+				range: 0,
+				dirtyWidth: 16,
+				dirtyHeight: 16,
+				buildSeconds: 600
 			},
 			{
 				id: "recycling_center",
 				name: "Recycling Center",
-				cost: 2200,
-				unlockLevel: 10,
+				cost: 6e4,
+				unlockLevel: 14,
 				maintenancePerHour: 22,
-				capacity: 160,
-				range: 22,
+				capacity: 450,
+				range: 0,
 				buildSeconds: 900
 			}
 		]
@@ -7206,32 +7690,38 @@ var SERVICE_NETWORKS = {
 		buildings: [
 			{
 				id: "fire_post",
-				name: "Fire Post",
-				cost: 450,
-				unlockLevel: 3,
+				name: "Small Fire Station",
+				cost: 3100,
+				unlockLevel: 5,
 				maintenancePerHour: 5,
-				capacity: 12,
-				range: 8,
+				capacity: 50,
+				range: 4,
+				coverageWidth: 6,
+				coverageHeight: 8,
 				buildSeconds: 240
 			},
 			{
 				id: "fire_station",
 				name: "Fire Station",
-				cost: 900,
+				cost: 5500,
 				unlockLevel: 5,
 				maintenancePerHour: 10,
-				capacity: 30,
-				range: 14,
+				capacity: 100,
+				range: 6,
+				coverageWidth: 10,
+				coverageHeight: 12,
 				buildSeconds: 600
 			},
 			{
 				id: "fire_hq",
-				name: "Fire Headquarters",
-				cost: 2600,
-				unlockLevel: 10,
+				name: "Deluxe Fire Station",
+				cost: 21e3,
+				unlockLevel: 5,
 				maintenancePerHour: 30,
-				capacity: 120,
-				range: 20,
+				capacity: 200,
+				range: 11,
+				coverageWidth: 22,
+				coverageHeight: 22,
 				buildSeconds: 1200
 			}
 		]
@@ -7243,32 +7733,38 @@ var SERVICE_NETWORKS = {
 		buildings: [
 			{
 				id: "police_kiosk",
-				name: "Police Kiosk",
-				cost: 500,
-				unlockLevel: 3,
+				name: "Small Police Station",
+				cost: 5100,
+				unlockLevel: 12,
 				maintenancePerHour: 5,
-				capacity: 12,
-				range: 8,
+				capacity: 100,
+				range: 5,
+				coverageWidth: 6,
+				coverageHeight: 8,
 				buildSeconds: 240
 			},
 			{
 				id: "police_station",
 				name: "Police Station",
-				cost: 1200,
-				unlockLevel: 6,
+				cost: 9400,
+				unlockLevel: 12,
 				maintenancePerHour: 12,
-				capacity: 30,
-				range: 14,
+				capacity: 200,
+				range: 6,
+				coverageWidth: 12,
+				coverageHeight: 12,
 				buildSeconds: 600
 			},
 			{
 				id: "police_hq",
-				name: "Police Headquarters",
-				cost: 3e3,
-				unlockLevel: 11,
+				name: "Police Precinct",
+				cost: 36e3,
+				unlockLevel: 12,
 				maintenancePerHour: 32,
-				capacity: 120,
-				range: 20,
+				capacity: 250,
+				range: 12,
+				coverageWidth: 24,
+				coverageHeight: 24,
 				buildSeconds: 1200
 			}
 		]
@@ -7280,32 +7776,38 @@ var SERVICE_NETWORKS = {
 		buildings: [
 			{
 				id: "first_aid_post",
-				name: "First Aid Post",
-				cost: 450,
-				unlockLevel: 3,
+				name: "Small Health Clinic",
+				cost: 6200,
+				unlockLevel: 16,
 				maintenancePerHour: 5,
-				capacity: 12,
-				range: 10,
+				capacity: 100,
+				range: 5,
+				coverageWidth: 8,
+				coverageHeight: 8,
 				buildSeconds: 240
 			},
 			{
 				id: "clinic",
-				name: "Clinic",
-				cost: 1e3,
-				unlockLevel: 7,
+				name: "Health Clinic",
+				cost: 12e3,
+				unlockLevel: 16,
 				maintenancePerHour: 12,
-				capacity: 40,
-				range: 16,
+				capacity: 200,
+				range: 6,
+				coverageWidth: 12,
+				coverageHeight: 12,
 				buildSeconds: 600
 			},
 			{
 				id: "hospital",
 				name: "Hospital",
-				cost: 3200,
-				unlockLevel: 11,
+				cost: 32e3,
+				unlockLevel: 16,
 				maintenancePerHour: 35,
-				capacity: 140,
-				range: 22,
+				capacity: 250,
+				range: 12,
+				coverageWidth: 24,
+				coverageHeight: 24,
 				buildSeconds: 1500
 			}
 		]
@@ -7408,13 +7910,13 @@ var SERVICE_PENALTIES = {
 	health: {
 		taxMultiplier: 1,
 		happiness: 4
-	},
-	education: {
-		taxMultiplier: 1,
-		happiness: 3
 	}
 };
-/** The eight Essential_Services (Req 12.1), mapped to the coverage net each is computed on. */
+/**
+* The seven Essential_Services (EA Services 2.0: Power, Water, Sewage, Waste,
+* Fire, Police, Health). Education and Transportation are Specializations in
+* the original and are deliberately not essential services.
+*/
 var ESSENTIAL_SERVICES = [
 	{
 		id: "power",
@@ -7450,13 +7952,20 @@ var ESSENTIAL_SERVICES = [
 		id: "health",
 		net: "clinic",
 		group: "emergency"
-	},
-	{
-		id: "education",
-		net: "school",
-		group: "specialization"
 	}
 ];
+/**
+* Regional demand bonus (community_reference: EA residential-zone table on
+* wikiwiki.jp/simcitybuild/住宅). One capacity service in the named region
+* demands +1 unit per zone. Applied by coverage.ts per capacity net.
+*/
+var REGIONAL_SERVICE_DEMAND = {
+	green_valley: "sewage",
+	cactus_canyon: "water",
+	sunny_isles: "power",
+	frosty_fjords: "power",
+	limestone_cliffs: "sewage"
+};
 function extraSpecBuildings(spec) {
 	return EXTRA_SPEC_ROWS.filter((r) => r.spec === spec).map((r) => r.def);
 }
@@ -7648,7 +8157,13 @@ var COMPLAINT_SETTINGS = {
 	happyResidentTaxMultiplier: 1.1
 };
 var ABANDONMENT = {
-	/** Seconds a complaint may stay unresolved before abandonment. */
+	/**
+	* Seconds a complaint may stay unresolved before abandonment.
+	* UNSOURCED engineering estimate: EA publishes no abandonment delay and
+	* community sources only report that abandonment follows persistent
+	* complaints. Pending in-game capture - see the `complaints.abandonment`
+	* parity scenario, which times the real delay.
+	*/
 	gracePeriodSeconds: 21600,
 	offlineLimitSeconds: OFFLINE_LIMIT_SECONDS
 };
@@ -8903,7 +9418,7 @@ function currentConfigContent() {
 		rawMaterials: MATERIAL_IDS,
 		baseItems: ITEM_IDS.filter((id) => !ADDED_ITEMS.some((a) => a.id === id)),
 		craftDefs: ITEM_RECIPES,
-		maxLevel: 99
+		maxLevel: 100
 	};
 }
 var isInt = (n) => typeof n === "number" && Number.isInteger(n);
@@ -10046,6 +10561,496 @@ function upgradeHotSpot(city, buildingId, now = Date.now(), idempotencyKey) {
 		}, idempotencyKey)
 	};
 }
+// lib/game/serviceLevels.catalogue.ts
+/**
+* Build a level ladder from the chart's per-level [price, capacity] entries.
+* `entries[i]` describes level i+1. `maxLevel` defaults to the entry count.
+*/
+function ladder(buildingId, displayName, entries, opts = {}) {
+	const levels = entries.map((e, i) => ({
+		level: i + 1,
+		capacity: e.capacity,
+		upgradeCost: e.cost
+	}));
+	const maxLevel = opts.maxLevel ?? entries.length;
+	for (let lv = entries.length + 1; lv <= maxLevel; lv++) levels.push({
+		level: lv,
+		capacity: null,
+		upgradeCost: null
+	});
+	return {
+		buildingId,
+		displayName,
+		maxLevel,
+		maxLevelSource: opts.maxLevelSource ?? "community_reference",
+		source: opts.source ?? "community_reference",
+		levels
+	};
+}
+/** Compact literal helper for chart rows: [price, capacity] per level. */
+function chart(costs, capacities) {
+	return costs.map((cost, i) => ({
+		cost,
+		capacity: capacities[i] ?? null
+	}));
+}
+var POWER = [
+	ladder("wind_turbine", "Wind Power", chart([
+		1500,
+		1750,
+		2e3
+	], [
+		6,
+		12,
+		20
+	])),
+	ladder("power_plant", "Coal Power Plant", chart([
+		1e3,
+		1250,
+		1500
+	], [
+		10,
+		25,
+		35
+	])),
+	ladder("deluxe_wind_power", "Deluxe Wind Power Plant", chart([
+		2e3,
+		2250,
+		2500,
+		2750,
+		3e3
+	], [
+		15,
+		30,
+		55,
+		75,
+		90
+	])),
+	ladder("solar_farm", "Solar Power Plant", chart([
+		3e3,
+		3500,
+		4e3,
+		4500,
+		5e3
+	], [
+		20,
+		55,
+		70,
+		90,
+		180
+	])),
+	ladder("oil_power_plant", "Oil Power Plant", chart([
+		2500,
+		3e3,
+		3500,
+		4e3,
+		4500
+	], [
+		35,
+		90,
+		135,
+		180,
+		270
+	])),
+	ladder("nuclear_power_plant", "Nuclear Power Plant", chart([
+		5e3,
+		6500,
+		8e3,
+		9500,
+		11e3,
+		12500,
+		14e3,
+		16e3
+	], [
+		90,
+		225,
+		315,
+		405,
+		495,
+		585,
+		675,
+		810
+	])),
+	ladder("fusion_power_plant", "Fusion Power Plant", chart([
+		2e4,
+		25e3,
+		3e4,
+		35e3,
+		4e4,
+		45e3,
+		5e4,
+		55e3,
+		6e4,
+		65e3
+	], [
+		450,
+		765,
+		1080,
+		1350,
+		1575,
+		1710,
+		1845,
+		1980,
+		2070,
+		2250
+	])),
+	{
+		buildingId: "earthday_solar",
+		displayName: "Earth Day Solar Plant",
+		maxLevel: 1,
+		maxLevelSource: "unsourced",
+		source: "unsourced",
+		levels: [{
+			level: 1,
+			capacity: 28,
+			upgradeCost: null
+		}]
+	}
+];
+var WATER = [ladder("water_tower", "Basic Water Tower", chart([
+	4e3,
+	4500,
+	5e3
+], [
+	10,
+	30,
+	70
+])), ladder("water_pump", "Water Pumping Station", chart([
+	7500,
+	1e4,
+	12500,
+	15e3,
+	2e4
+], [
+	45,
+	135,
+	225,
+	315,
+	450
+]))];
+var SEWAGE = [
+	ladder("septic_tank", "Small Sewage Outflow Pipe", chart([
+		3e3,
+		3500,
+		4500,
+		5e3,
+		6e3
+	], [
+		55,
+		90,
+		135,
+		160,
+		180
+	])),
+	ladder("sewage_outlet", "Basic Sewage Outflow Pipe", chart([
+		4e3,
+		5e3,
+		6500,
+		8e3,
+		9500,
+		11e3,
+		12500,
+		14e3
+	], [
+		90,
+		160,
+		250,
+		360,
+		470,
+		585,
+		700,
+		810
+	])),
+	ladder("sewage_plant", "Deluxe Sewage Treatment Plant", chart([
+		16e3,
+		19500,
+		23e3,
+		26500,
+		3e4,
+		33500,
+		37e3,
+		40500,
+		44e3,
+		45e3
+	], [
+		180,
+		360,
+		490,
+		630,
+		720,
+		800,
+		900,
+		1e3,
+		1100,
+		1350
+	]))
+];
+var GARBAGE = [
+	ladder("compost_site", "Small Garbage Dump", chart([
+		3e3,
+		3500,
+		4500,
+		5e3,
+		6e3
+	], [
+		55,
+		90,
+		135,
+		160,
+		180
+	])),
+	ladder("garbage_dump", "Garbage Dump", chart([
+		8e3,
+		11e3,
+		14e3,
+		17e3,
+		2e4
+	], [
+		135,
+		315,
+		430,
+		540,
+		675
+	])),
+	ladder("garbage_incinerator", "Garbage Incinerator", chart([
+		16e3,
+		2e4,
+		24e3,
+		28e3,
+		32e3,
+		36e3,
+		4e4,
+		44e3
+	], [
+		110,
+		340,
+		430,
+		520,
+		610,
+		700,
+		790,
+		900
+	])),
+	ladder("recycling_center", "Recycling Center", chart([
+		35e3,
+		4e4,
+		45e3,
+		5e4,
+		55e3,
+		6e4,
+		65e3,
+		7e4,
+		75e3,
+		8e4
+	], [
+		450,
+		765,
+		1080,
+		1350,
+		1575,
+		1710,
+		1845,
+		1980,
+		2070,
+		2250
+	]))
+];
+var AREA_EXTRA_LEVELS = {
+	fire_post: 2,
+	police_kiosk: 2,
+	first_aid_post: 2,
+	fire_station: 3,
+	police_station: 3,
+	clinic: 3,
+	fire_hq: 2,
+	police_hq: 2,
+	hospital: 2
+};
+function areaLadder(buildingId, displayName, costs, capacities) {
+	const extra = AREA_EXTRA_LEVELS[buildingId] ?? 0;
+	return ladder(buildingId, displayName, chart(costs, capacities), {
+		maxLevel: costs.length + extra,
+		maxLevelSource: "ea_official"
+	});
+}
+var FIRE = [
+	areaLadder("fire_post", "Small Fire Station", [
+		1700,
+		2250,
+		2750
+	], [
+		50,
+		125,
+		200
+	]),
+	areaLadder("fire_station", "Fire Station", [
+		2250,
+		2500,
+		2750,
+		3e3,
+		3250
+	], [
+		100,
+		175,
+		250,
+		350,
+		500
+	]),
+	areaLadder("fire_hq", "Deluxe Fire Station", [
+		5e3,
+		5250,
+		5500,
+		5750,
+		6e3,
+		6250,
+		6500,
+		7e3
+	], [
+		200,
+		500,
+		750,
+		1e3,
+		1250,
+		1500,
+		1750,
+		2e3
+	])
+];
+var POLICE = [
+	areaLadder("police_kiosk", "Small Police Station", [
+		3e3,
+		3500,
+		4500
+	], [
+		100,
+		150,
+		200
+	]),
+	areaLadder("police_station", "Police Station", [
+		4e3,
+		4250,
+		4500,
+		4750,
+		5e3
+	], [
+		200,
+		300,
+		400,
+		500,
+		600
+	]),
+	areaLadder("police_hq", "Police Precinct", [
+		8e3,
+		8500,
+		9e3,
+		9500,
+		1e4,
+		10500,
+		11e3,
+		12500
+	], [
+		250,
+		750,
+		1e3,
+		1250,
+		1500,
+		1750,
+		2e3,
+		2500
+	])
+];
+var HEALTH = [
+	areaLadder("first_aid_post", "Small Health Clinic", [
+		4e3,
+		4600,
+		5400
+	], [
+		100,
+		150,
+		200
+	]),
+	areaLadder("clinic", "Health Clinic", [
+		5e3,
+		5200,
+		5400,
+		5600,
+		6e3
+	], [
+		200,
+		300,
+		400,
+		500,
+		600
+	]),
+	areaLadder("hospital", "Hospital", [
+		8e3,
+		8300,
+		8600,
+		8900,
+		9200,
+		9500,
+		9800,
+		1e4
+	], [
+		250,
+		750,
+		1e3,
+		1250,
+		1500,
+		1750,
+		2e3,
+		2500
+	])
+];
+/** Every service building with a Services 2.0 level ladder. */
+var SERVICE_LEVEL_DATA = [
+	...POWER,
+	...WATER,
+	...SEWAGE,
+	...GARBAGE,
+	...FIRE,
+	...POLICE,
+	...HEALTH
+];
+var SERVICE_LEVELS_BY_ID = Object.fromEntries(SERVICE_LEVEL_DATA.map((d) => [d.buildingId, d]));
+/** Level data for a building id, or undefined when it has no Services 2.0 ladder. */
+function serviceLevelDataFor(buildingId) {
+	return SERVICE_LEVELS_BY_ID[buildingId];
+}
+/** Highest upgrade level for a building, or null when unknown / no ladder. */
+function serviceMaxLevel(buildingId) {
+	return serviceLevelDataFor(buildingId)?.maxLevel ?? null;
+}
+/**
+* Capacity of a service building at a 1-based level.
+*
+* - Exact per-level value from the community chart sequence.
+* - A level slot that exists but has `capacity: null` (e.g. an EA-announced
+*   area-service extension level) returns `null` — unknown is never
+*   treated as unlimited or guessed.
+* - Levels beyond the published sequence clamp to the nearest known anchor —
+*   bounded, never unlimited.
+* - `null` when the building has no level data at all (caller falls back to
+*   the static BuildingDef capacity).
+*/
+function serviceCapacityAtLevel(buildingId, level) {
+	const data = serviceLevelDataFor(buildingId);
+	if (!data) return null;
+	const lv = Math.max(1, Math.floor(level));
+	const profile = data.levels.find((p) => p.level === lv);
+	if (profile) return profile.capacity;
+	const known = data.levels.filter((p) => p.capacity != null);
+	if (known.length === 0) return null;
+	if (lv < known[0].level) return known[0].capacity;
+	return known[known.length - 1].capacity;
+}
+/** Upgrade cost into a level, or null when unpublished / no ladder. */
+function serviceUpgradeCostAtLevel(buildingId, level) {
+	const data = serviceLevelDataFor(buildingId);
+	if (!data) return null;
+	const lv = Math.max(1, Math.floor(level));
+	return data.levels.find((p) => p.level === lv)?.upgradeCost ?? null;
+}
 // lib/game/economy.catalogue.ts
 var FOCUS_IDS = [
 	"agriculture",
@@ -10252,10 +11257,26 @@ var NET_KINDS = [
 	"control"
 ];
 /** Networks whose providers serve whole Residential_Zones by tile range, nearest first. */
-var ZONE_NETS = /* @__PURE__ */ new Set([
+var ZONE_NETS = /* @__PURE__ */ new Set(["transport"]);
+/**
+* Capacity services (EA Services 2.0: Power, Water, Sewage, Waste) deliver over
+* the road network: each connected road component pools its providers' capacity.
+*/
+var CAPACITY_NETS = /* @__PURE__ */ new Set([
+	"power",
+	"water",
 	"sewage",
-	"garbage",
-	"transport"
+	"garbage"
+]);
+/**
+* Area services (EA: Fire, Police, Health) deliver inside a coverage rectangle
+* centred on the provider footprint, optionally capped by residential-zone
+* demand units.
+*/
+var AREA_NETS = /* @__PURE__ */ new Set([
+	"fire",
+	"police",
+	"clinic"
 ]);
 /** Maintenance cost per connected hour, by building type id (from SERVICE_NETWORKS). */
 function maintenancePerHourFor(type) {
@@ -10270,25 +11291,21 @@ function zoneDefinitionId(b) {
 	if (b.tier !== void 0 && residentialDefinition(b.tier)) return b.tier;
 	if (b.plan !== void 0 || b.residents !== void 0) return residentialDefinitionForType(b.type)?.id;
 }
-/** Service-demand units a residential zone requires from each service network (1/2/5). */
+/** Service-demand units a residential zone requires from each service network (1/2/5, per-stage override pending capture). */
 function zoneServiceDemandUnits(b) {
-	const defId = zoneDefinitionId(b);
-	if (!defId) return 0;
-	return RESIDENTIAL_SERVICE_DEMAND_UNITS[residentialDefinition(defId).serviceDemand];
+	return residentialServiceDemandUnits(zoneDefinitionId(b) ?? b.type, b.evolutionStage ?? 0);
 }
-/** Residents a Residential_Zone (or legacy house) can hold at its current stage/level. */
-function zoneCapacityPeople(b, def) {
-	const defId = zoneDefinitionId(b);
-	if (defId) return residentialStageCapacity(defId, b.evolutionStage ?? 0);
-	return (HOUSING_CAPACITY[def.id] ?? def.needs?.power ?? 1) * Math.pow(HOUSING_UPGRADES.capacityMultiplierPerLevel, b.level - 1);
-}
-/** Capacity units a zone demands from a sewage/garbage/transport network. */
+/**
+* Demand a zone places on one capacity net. Base = per-family/per-stage demand
+* units (1/2/5); +1 when the zone's region boosts that service
+* (REGIONAL_SERVICE_DEMAND, community_reference).
+*/
 function zoneNetDemand(b, def, kind) {
 	const zoneUnits = zoneServiceDemandUnits(b);
-	if (zoneUnits > 0) return zoneUnits;
-	const per = kind === "sewage" || kind === "garbage" ? SERVICE_NETWORKS[kind].demandPerResident : 0;
-	if (per > 0) return Math.max(1, Math.ceil(zoneCapacityPeople(b, def) * per));
-	return Math.max(1, Math.ceil(zoneCapacityPeople(b, def) / 4));
+	let demand = zoneUnits > 0 ? zoneUnits : houseDemandUnits(b, def);
+	const regionId = zoneDefinitionId(b) ? residentialDefinition(zoneDefinitionId(b))?.regionId : null;
+	if (regionId && CAPACITY_NETS.has(kind) && REGIONAL_SERVICE_DEMAND[regionId] === kind) demand += 1;
+	return Math.max(1, demand);
 }
 /** Tax multiplier and happiness reduction a zone suffers from unserved sewage/garbage. */
 function unservedPenalty(cov, id) {
@@ -10326,6 +11343,23 @@ function isFinishedConnected(b) {
 /** Zones that take part in sewage/garbage/transport allocation. */
 function isAllocatableZone(b, def) {
 	return def.category === "housing";
+}
+/**
+* Capacity a service provider delivers at its current upgrade level.
+*
+* Services 2.0: when the building has a level ladder (serviceLevels.catalogue),
+* capacity comes from `serviceCapacityAtLevel` — exact per-level values from
+* the community chart; unpublished level slots resolve to null (never
+* interpolated or treated as unlimited).
+* A building WITH level data whose resolved capacity is null/0 provides
+* nothing — unknown is never treated as unlimited. Buildings without level
+* data fall back to the static BuildingDef values.
+*/
+function providerCapacityAtLevel(b, def, kind) {
+	if (!(kind === "power" || kind === "water" ? def.provides?.[kind] !== void 0 : serviceOf(def, kind) !== void 0)) return 0;
+	if (serviceLevelDataFor(b.type)) return serviceCapacityAtLevel(b.type, b.level) ?? 0;
+	if (kind === "power" || kind === "water") return def.provides?.[kind] ?? 0;
+	return serviceOf(def, kind)?.capacity ?? 0;
 }
 /** Capacity a legacy (non-zone) housing building demands on a utility network, in households. */
 function houseDemandUnits(b, def) {
@@ -10369,10 +11403,69 @@ function distToFootprint(p, b, def) {
 	const dy = Math.max(f.y - p.y, 0, p.y - (f.y + f.h - 1));
 	return Math.hypot(dx, dy);
 }
+var ROAD_DIRS = [
+	[1, 0],
+	[-1, 0],
+	[0, 1],
+	[0, -1]
+];
+function serviceComponents(buildings, defs) {
+	const roads = buildings.filter((b) => isFinishedConnected(b) && defs.get(b.id)?.category === "road");
+	if (roads.length === 0) return null;
+	const parent = roads.map((_, i) => i);
+	const find = (i) => {
+		while (parent[i] !== i) {
+			parent[i] = parent[parent[i]];
+			i = parent[i];
+		}
+		return i;
+	};
+	const union = (a, b) => {
+		const ra = find(a), rb = find(b);
+		if (ra !== rb) parent[rb] = ra;
+	};
+	const roadTiles = roads.map((r) => footprintTiles(defs.get(r.id), r.x, r.y, r.rotation));
+	const byTile = /* @__PURE__ */ new Map();
+	roadTiles.forEach((tiles, i) => {
+		for (const t of tiles) {
+			const k = `${t.x}:${t.y}`;
+			const list = byTile.get(k);
+			if (list) list.push(i);
+			else byTile.set(k, [i]);
+		}
+	});
+	for (const [k, idxs] of byTile) {
+		const [x, y] = k.split(":").map(Number);
+		for (const [dx, dy] of ROAD_DIRS) {
+			const n = byTile.get(`${x + dx}:${y + dy}`);
+			if (n) {
+				for (const a of idxs) for (const b2 of n) if (a !== b2) union(a, b2);
+			}
+		}
+	}
+	const roadComp = /* @__PURE__ */ new Map();
+	roads.forEach((_, i) => roadComp.set(i, find(i)));
+	const compOf = /* @__PURE__ */ new Map();
+	for (const b of buildings) {
+		if (!isFinishedConnected(b)) continue;
+		const def = defs.get(b.id);
+		if (!def || def.category === "road") continue;
+		let comp = -1;
+		outer: for (const t of footprintTiles(def, b.x, b.y, b.rotation)) for (const [dx, dy] of ROAD_DIRS) {
+			const owners = byTile.get(`${t.x + dx}:${t.y + dy}`);
+			if (owners?.length) {
+				comp = roadComp.get(owners[0]);
+				break outer;
+			}
+		}
+		if (comp >= 0) compOf.set(b.id, comp);
+	}
+	return compOf;
+}
 /**
-* Assign every consumer to the nearest provider with spare capacity.
-* Power is resolved before water so providers that need power (Pump Station)
-* only count once the power network is known.
+* Assign every consumer to capacity. Power/water/sewage/garbage pool provider
+* capacity per road component; fire/police/clinic cover zones inside their
+* rectangle; school/control keep the range model; transport keeps tile range.
 */
 function computeCoverage(buildings) {
 	const cov = emptyCoverage();
@@ -10382,53 +11475,145 @@ function computeCoverage(buildings) {
 		const d = defFor(b);
 		if (d) defs.set(b.id, d);
 	}
-	const resolveZoneNet = (kind) => {
+	const comps = serviceComponents(buildings, defs);
+	const compOf = (id) => comps === null ? 0 : comps.get(id) ?? -1;
+	const resolveCapacityNet = (kind) => {
+		const providers = [];
+		const consumers = [];
+		for (const b of finished) {
+			const def = defs.get(b.id);
+			if (!def) continue;
+			const comp = compOf(b.id);
+			if (comp < 0) continue;
+			if (!b.suspended) {
+				const cap = providerCapacityAtLevel(b, def, kind);
+				if (cap > 0) providers.push({
+					id: b.id,
+					cap,
+					used: 0
+				});
+			}
+			if (kind === "power" || kind === "water") {
+				let demand = 0;
+				if (def.category === "housing") demand = zoneNetDemand(b, def, kind);
+				else if (def.category !== "road" && def.category !== "park") demand = def.needs?.[kind] ?? 0;
+				if (demand > 0) {
+					const priority = def.category === "service" || b.type === "city_hall" ? 0 : def.category === "housing" ? 1 : def.category === "commercial" ? 2 : 3;
+					consumers.push({
+						id: b.id,
+						demand,
+						priority,
+						comp
+					});
+				}
+			} else if (isAllocatableZone(b, def)) consumers.push({
+				id: b.id,
+				demand: zoneNetDemand(b, def, kind),
+				priority: 0,
+				comp
+			});
+		}
+		const activeProviders = providers.filter((p) => {
+			const b = buildings.find((x) => x.id === p.id);
+			const def = b ? defs.get(b.id) : void 0;
+			if (!b || !def) return false;
+			if (kind === "water" && def.needs?.power && !cov.served.power.has(b.id)) return false;
+			if (kind === "power" && def.needs?.water && !cov.served.water.has(b.id)) return false;
+			return true;
+		});
+		const provByComp = /* @__PURE__ */ new Map();
+		for (const p of activeProviders.sort((a, b2) => a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0)) {
+			const comp = compOf(p.id);
+			const list = provByComp.get(comp);
+			if (list) list.push(p);
+			else provByComp.set(comp, [p]);
+		}
+		const remaining = /* @__PURE__ */ new Map();
+		for (const [comp, ps] of provByComp) remaining.set(comp, ps.reduce((s, p) => s + p.cap, 0));
+		consumers.sort((a, b2) => a.priority - b2.priority || a.id.localeCompare(b2.id));
+		for (const c of consumers) {
+			const pool = remaining.get(c.comp) ?? 0;
+			if (pool < c.demand) {
+				cov.unserved[kind].push(c.id);
+				continue;
+			}
+			remaining.set(c.comp, pool - c.demand);
+			cov.served[kind].add(c.id);
+			let left = c.demand;
+			for (const p of provByComp.get(c.comp) ?? []) {
+				const take = Math.min(p.cap - p.used, left);
+				if (take <= 0) continue;
+				p.used += take;
+				left -= take;
+				if (left <= 0) break;
+			}
+		}
+		for (const [comp, ps] of provByComp) for (const p of ps) cov.load[p.id] = {
+			kind,
+			capacity: p.cap,
+			used: p.used,
+			range: 0
+		};
+	};
+	const resolveAreaNet = (kind) => {
 		const providers = [];
 		const zones = [];
 		for (const b of finished) {
 			const def = defs.get(b.id);
 			if (!def) continue;
-			const svc = serviceOf(def, kind);
-			if (svc?.capacity && !b.suspended) {
-				const c = center(b, def);
-				providers.push({
-					id: b.id,
-					kind,
-					capacity: svc.capacity,
-					used: 0,
-					range: svc.radius,
-					x: c.x,
-					y: c.y
-				});
-			}
 			if (isAllocatableZone(b, def)) zones.push({
 				b,
 				def,
 				demand: zoneNetDemand(b, def, kind),
+				tiles: footprintTiles(def, b.x, b.y, b.rotation),
 				c: center(b, def)
+			});
+			if (b.suspended) continue;
+			const svc = serviceOf(def, kind);
+			if (!svc) continue;
+			const covW = svc.coverageWidth ?? (svc.radius > 0 ? svc.radius * 2 : 0);
+			const covH = svc.coverageHeight ?? covW;
+			if (covW <= 0 || covH <= 0) continue;
+			const cap = providerCapacityAtLevel(b, def, kind);
+			if (serviceLevelDataFor(b.type) && cap <= 0) continue;
+			const c = center(b, def);
+			providers.push({
+				id: b.id,
+				cap,
+				used: 0,
+				x0: c.x - covW / 2,
+				y0: c.y - covH / 2,
+				x1: c.x + covW / 2,
+				y1: c.y + covH / 2,
+				cx: c.x,
+				cy: c.y
 			});
 		}
 		providers.sort((a, b2) => a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0);
-		const served = /* @__PURE__ */ new Set();
+		const covers = (p, z) => z.tiles.some((t) => t.x + 1 > p.x0 && t.x < p.x1 && t.y + 1 > p.y0 && t.y < p.y1);
+		const covered = /* @__PURE__ */ new Set();
+		const orderedZones = [...zones].sort((a, b2) => a.b.id < b2.b.id ? -1 : a.b.id > b2.b.id ? 1 : 0);
 		for (const p of providers) {
-			const inRange = zones.filter((z) => !served.has(z.b.id) && distToFootprint(p, z.b, z.def) <= p.range).map((z) => ({
+			const inRange = zones.filter((z) => !covered.has(z.b.id) && covers(p, z)).map((z) => ({
 				z,
-				d: dist(p, z.c)
+				d: dist({
+					x: p.cx,
+					y: p.cy
+				}, z.c)
 			})).sort((a, b2) => a.d - b2.d || (a.z.b.id < b2.z.b.id ? -1 : a.z.b.id > b2.z.b.id ? 1 : 0));
 			for (const { z } of inRange) {
-				if (p.used + z.demand > p.capacity) continue;
+				if (p.cap > 0 && p.used + z.demand > p.cap) continue;
 				p.used += z.demand;
-				served.add(z.b.id);
+				covered.add(z.b.id);
 			}
 			cov.load[p.id] = {
 				kind,
-				capacity: p.capacity,
+				capacity: p.cap,
 				used: p.used,
-				range: p.range
+				range: 0
 			};
 		}
-		const ordered = [...zones].sort((a, b2) => a.b.id < b2.b.id ? -1 : a.b.id > b2.b.id ? 1 : 0);
-		for (const z of ordered) if (served.has(z.b.id)) cov.served[kind].add(z.b.id);
+		for (const z of orderedZones) if (covered.has(z.b.id)) cov.served[kind].add(z.b.id);
 		else cov.unserved[kind].push(z.b.id);
 	};
 	const resolveNet = (kind) => {
@@ -10531,11 +11716,57 @@ function computeCoverage(buildings) {
 			range: p.range
 		};
 	};
-	resolveNet("power");
-	resolveNet("water");
-	resolveNet("fire");
-	resolveNet("police");
-	resolveNet("clinic");
+	const resolveZoneNet = (kind) => {
+		const providers = [];
+		const zones = [];
+		for (const b of finished) {
+			const def = defs.get(b.id);
+			if (!def) continue;
+			const svc = serviceOf(def, kind);
+			if (svc?.capacity && !b.suspended) {
+				const c = center(b, def);
+				providers.push({
+					id: b.id,
+					kind,
+					capacity: svc.capacity,
+					used: 0,
+					range: svc.radius,
+					x: c.x,
+					y: c.y
+				});
+			}
+			if (isAllocatableZone(b, def)) zones.push({
+				b,
+				def,
+				demand: zoneNetDemand(b, def, kind),
+				c: center(b, def)
+			});
+		}
+		providers.sort((a, b2) => a.id < b2.id ? -1 : a.id > b2.id ? 1 : 0);
+		const served = /* @__PURE__ */ new Set();
+		for (const p of providers) {
+			const inRange = zones.filter((z) => !served.has(z.b.id) && distToFootprint(p, z.b, z.def) <= p.range).map((z) => ({
+				z,
+				d: dist(p, z.c)
+			})).sort((a, b2) => a.d - b2.d || (a.z.b.id < b2.z.b.id ? -1 : a.z.b.id > b2.z.b.id ? 1 : 0));
+			for (const { z } of inRange) {
+				if (p.used + z.demand > p.capacity) continue;
+				p.used += z.demand;
+				served.add(z.b.id);
+			}
+			cov.load[p.id] = {
+				kind,
+				capacity: p.capacity,
+				used: p.used,
+				range: p.range
+			};
+		}
+		const ordered = [...zones].sort((a, b2) => a.b.id < b2.b.id ? -1 : a.b.id > b2.b.id ? 1 : 0);
+		for (const z of ordered) if (served.has(z.b.id)) cov.served[kind].add(z.b.id);
+		else cov.unserved[kind].push(z.b.id);
+	};
+	for (const k of NET_KINDS) if (CAPACITY_NETS.has(k)) resolveCapacityNet(k);
+	for (const k of NET_KINDS) if (AREA_NETS.has(k)) resolveAreaNet(k);
 	resolveNet("school");
 	resolveNet("control");
 	for (const k of NET_KINDS) if (ZONE_NETS.has(k)) resolveZoneNet(k);
@@ -11604,7 +12835,7 @@ function capOfflineComplaintAge(zone, gapMs) {
 	};
 }
 // lib/game/achievements.ts
-function progressOf$1(state, id) {
+function progressOf$2(state, id) {
 	return state.achievements[id] ?? {
 		id,
 		metric: 0,
@@ -11623,7 +12854,7 @@ function bumpAchievement(state, metric, count = 1) {
 	let achievements = state.achievements;
 	for (const def of ACHIEVEMENTS) {
 		if (def.metric !== metric) continue;
-		const current = progressOf$1(state, def.id);
+		const current = progressOf$2(state, def.id);
 		achievements = {
 			...achievements,
 			[def.id]: {
@@ -11643,7 +12874,7 @@ function raiseAchievementMetric(state, metric, value) {
 	let achievements = state.achievements;
 	for (const def of ACHIEVEMENTS) {
 		if (def.metric !== metric) continue;
-		const current = progressOf$1(state, def.id);
+		const current = progressOf$2(state, def.id);
 		const next = Math.floor(value);
 		if (next <= current.metric) continue;
 		achievements = {
@@ -11677,7 +12908,7 @@ function claimAchievementTier(city, achievementId, tierIndex, now = Date.now(), 
 			message: "Achievement tier not found."
 		}
 	};
-	const progress = progressOf$1(city, def.id);
+	const progress = progressOf$2(city, def.id);
 	if (progress.claimedTiers.includes(tierIndex)) return {
 		ok: false,
 		error: {
@@ -12025,13 +13256,20 @@ function coveredByServiceNetwork(city, b) {
 		};
 	};
 	const target = centerOf(b, def);
+	const targetTiles = footprintTiles(def, b.x, b.y, b.rotation);
 	return city.buildings.some((p) => {
 		const pd = defFor(p);
 		const kind = pd?.service?.kind;
 		if (!pd || !kind || !DISASTERS.discountNetworks.includes(kind)) return false;
 		if (p.id === b.id || p.damage || p.suspended || p.status !== "active" || !connected.has(p.id)) return false;
 		const c = centerOf(p, pd);
-		return Math.hypot(c.x - target.x, c.y - target.y) <= pd.service.radius;
+		const svc = pd.service;
+		if ((svc.coverageWidth ?? 0) > 0 || (svc.coverageHeight ?? 0) > 0) {
+			const x0 = c.x - (svc.coverageWidth ?? 0) / 2, x1 = c.x + (svc.coverageWidth ?? 0) / 2;
+			const y0 = c.y - (svc.coverageHeight ?? svc.coverageWidth ?? 0) / 2, y1 = c.y + (svc.coverageHeight ?? svc.coverageWidth ?? 0) / 2;
+			return targetTiles.some((t) => t.x + 1 > x0 && t.x < x1 && t.y + 1 > y0 && t.y < y1);
+		}
+		return Math.hypot(c.x - target.x, c.y - target.y) <= svc.radius;
 	});
 }
 /** Simoleons needed to repair `b` now: stored cost minus the service-network discount, rounded down. */
@@ -13363,7 +14601,7 @@ function discardItem(city, itemId, qty, now = Date.now(), idempotencyKey) {
 	const duplicate = duplicateAction(city, idempotencyKey);
 	if (duplicate) return duplicate;
 	const isSpecial = SPECIAL_ITEM_IDS.includes(itemId);
-	const isStored = RESOURCES.includes(itemId);
+	const isStored = STORABLE_IDS.includes(itemId) || RESOURCES.includes(itemId);
 	if (!isSpecial && !isStored) return fail$21(err("not_found", "Unknown item."));
 	const held = isSpecial ? city.specialItems[itemId] ?? 0 : city.inventory[itemId];
 	if (!Number.isInteger(qty) || qty < 1 || qty > held) return fail$21(err("invalid_state", "Discard a whole quantity between 1 and the amount you hold."));
@@ -13629,8 +14867,8 @@ function stageFull(stage) {
 /**
 * Deliver Materials from the Inventory to the active stage of a zone's
 * Building Plan. Delivery is clamped to what the stage still needs; only the
-* transferred quantity leaves the Inventory. Starts the stage timer once every
-* required Material is delivered.
+* transferred quantity leaves the Inventory. The stage timer starts separately
+* via `startPlanStage` once every required Material is delivered.
 */
 function deliverMaterial(city, buildingId, material, qty, now = Date.now(), idempotencyKey) {
 	const duplicate = duplicateAction(city, idempotencyKey);
@@ -13654,31 +14892,13 @@ function deliverMaterial(city, buildingId, material, qty, now = Date.now(), idem
 	const held = base.inventory[material] ?? 0;
 	if (qty > held) return fail$21(err("insufficient_input", `Not enough ${material}.`));
 	const transfer = Math.min(qty, required - delivered);
-	const coinsCost = Object.entries(stage.materials).every(([m, need]) => {
-		return (m === material ? delivered + transfer : stage.delivered[m] ?? 0) >= need;
-	}) ? stage.coinsCost ?? 0 : 0;
-	if (coinsCost > 0 && !canAfford(city, { coins: coinsCost })) return fail$21(err("unaffordable", `This stage needs ${coinsCost} Simoleons to start construction.`));
-	let nextStage = {
+	const nextStage = {
 		...stage,
 		delivered: {
 			...stage.delivered,
 			[material]: delivered + transfer
 		}
 	};
-	if (stageFull(nextStage)) {
-		const durationMs = nextStage.durationSeconds * 1e3;
-		nextStage = target.connected ? {
-			...nextStage,
-			startedAt: now,
-			endsAt: now + durationMs,
-			remainingMs: null
-		} : {
-			...nextStage,
-			startedAt: now,
-			endsAt: null,
-			remainingMs: durationMs
-		};
-	}
 	const nextPlan = {
 		...plan,
 		stages: plan.stages.map((s, i) => i === plan.stage - 1 ? nextStage : s)
@@ -13694,7 +14914,6 @@ function deliverMaterial(city, buildingId, material, qty, now = Date.now(), idem
 			plan: nextPlan
 		} : b)
 	};
-	if (coinsCost > 0) state = payCost(state, { coins: coinsCost }, "construction_cost", `Started ${target.type} stage ${plan.stage} construction`, now, idempotencyKey);
 	state = withEntry(state, makeEntry("production_input", material, -transfer, `Delivered ${material} to ${target.type}`, now, idempotencyKey));
 	state = bumpObjective(state, "deliver_material", transfer);
 	state = bumpEventTask(state, "deliver_material", now, transfer);
@@ -13704,9 +14923,62 @@ function deliverMaterial(city, buildingId, material, qty, now = Date.now(), idem
 	};
 }
 /**
-* Start an upgrade of a complete, non-abandoned residential zone: attaches a
+* Start construction on the active stage of a zone's Building Plan. Requires
+* every required Material to be delivered already; charges the stage's
+* `coinsCost` (if any) and begins the stage timer.
+*/
+function startPlanStage(city, buildingId, now = Date.now(), idempotencyKey) {
+	const duplicate = duplicateAction(city, idempotencyKey);
+	if (duplicate) return duplicate;
+	const base = withConnectivity(city);
+	const target = base.buildings.find((b) => b.id === buildingId);
+	if (!target) return fail$21(err("not_found", "Building not found."));
+	const plan = target.plan;
+	if (!plan) return fail$21(err("invalid_state", "That zone has no active Building Plan."));
+	const stage = plan.stages[plan.stage - 1];
+	if (!stage) return fail$21(err("invalid_state", "That zone has no active Building Plan."));
+	if (stage.startedAt !== null) return fail$21(err("invalid_state", "This stage is already under construction."));
+	if (!stageFull(stage)) return fail$21(err("insufficient_input", "Deliver every required material first."));
+	if (stage.unlockCondition) {
+		if (!isUnlockConditionSatisfied(void 0, city, stage.unlockCondition, now)) return fail$21(err("locked", `This stage is locked — ${unlockConditionReason(void 0, city, stage.unlockCondition, now) ?? "requirement not met"}.`));
+	} else if (stage.unlockLevel !== void 0 && city.level < stage.unlockLevel) return fail$21(err("locked", `This stage unlocks at city level ${stage.unlockLevel}.`));
+	const coinsCost = stage.coinsCost ?? 0;
+	if (coinsCost > 0 && !canAfford(city, { coins: coinsCost })) return fail$21(err("unaffordable", `This stage needs ${coinsCost} Simoleons to start construction.`));
+	const durationMs = stage.durationSeconds * 1e3;
+	const nextStage = target.connected ? {
+		...stage,
+		startedAt: now,
+		endsAt: now + durationMs,
+		remainingMs: null
+	} : {
+		...stage,
+		startedAt: now,
+		endsAt: null,
+		remainingMs: durationMs
+	};
+	const nextPlan = {
+		...plan,
+		stages: plan.stages.map((s, i) => i === plan.stage - 1 ? nextStage : s)
+	};
+	let state = {
+		...base,
+		buildings: base.buildings.map((b) => b.id === buildingId ? {
+			...b,
+			plan: nextPlan
+		} : b)
+	};
+	if (coinsCost > 0) state = payCost(state, { coins: coinsCost }, "construction_cost", `Started ${target.type} stage ${plan.stage} construction`, now, idempotencyKey);
+	return {
+		ok: true,
+		state: withIdempotencyKey(state, idempotencyKey)
+	};
+}
+/**
+* Start an upgrade of a complete residential zone: attaches a
 * Building Plan for the next tier. The zone keeps its current Resident
-* capacity, tier and tax output until the new plan completes.
+* capacity, tier and tax output until the new plan completes. Abandoned zones
+* may be upgraded too — the plan runs while the zone is empty and residents
+* return through the usual complaint resolution once services are restored.
 */
 function requestResidentialUpgrade(city, buildingId, now = Date.now(), idempotencyKey) {
 	const duplicate = duplicateAction(city, idempotencyKey);
@@ -13715,7 +14987,6 @@ function requestResidentialUpgrade(city, buildingId, now = Date.now(), idempoten
 	if (!target) return fail$21(err("not_found", "Building not found."));
 	const defId = zoneTier(target);
 	if (!defId || !isTierZone(target)) return fail$21(err("invalid_state", "That building is not a residential zone."));
-	if (target.abandoned) return fail$21(err("invalid_state", "Abandoned zones can't be upgraded."));
 	if (target.epic) return fail$21(err("invalid_state", "Epic Buildings are already fully upgraded."));
 	if (target.plan || target.status !== "active" || target.residents === void 0) return fail$21(err("invalid_state", "Finish the current Building Plan before upgrading."));
 	const zoneDef = residentialDefinition(defId);
@@ -13776,20 +15047,6 @@ function stepZone(zone, connected, segStart, segEnd, taxMultiplier = 1) {
 			endsAt: cursor + Math.max(0, stage.remainingMs ?? 0),
 			remainingMs: null
 		});
-		if (stage.startedAt === null && stageFull(stage)) {
-			const durationMs = stage.durationSeconds * 1e3;
-			setStage(connected ? {
-				...stage,
-				startedAt: cursor,
-				endsAt: cursor + durationMs,
-				remainingMs: null
-			} : {
-				...stage,
-				startedAt: cursor,
-				endsAt: null,
-				remainingMs: durationMs
-			});
-		}
 		if (stage.endsAt === null) {
 			earn(segEnd);
 			break;
@@ -13912,11 +15169,21 @@ function simulateBuildings(buildings) {
 		return Math.min(bonus, SIMULATION.serviceHappinessMax);
 	};
 	const pollutionFor = (b, def) => {
-		const c = buildingCenter(b, def);
+		const f = footprintTiles(def, b.x, b.y, b.rotation);
 		let penalty = 0;
 		for (const p of defs) {
 			if (!p.def.pollution) continue;
-			if (distance(c, buildingCenter(p.b, p.def)) <= SIMULATION.pollutionRadius) penalty += p.def.pollution * SIMULATION.pollutionPenaltyPerPointNearHouse;
+			const pf = footprintTiles(p.def, p.b.x, p.b.y, p.b.rotation);
+			const pcx = pf.reduce((s, t) => s + t.x + .5, 0) / pf.length;
+			const pcy = pf.reduce((s, t) => s + t.y + .5, 0) / pf.length;
+			const dirty = p.def.dirtyArea ?? {
+				width: Math.max(p.def.width, p.def.height) + 4,
+				height: Math.max(p.def.width, p.def.height) + 4
+			};
+			const x0 = pcx - dirty.width / 2, x1 = pcx + dirty.width / 2;
+			const y0 = pcy - dirty.height / 2, y1 = pcy + dirty.height / 2;
+			if (!f.some((t) => t.x + 1 > x0 && t.x < x1 && t.y + 1 > y0 && t.y < y1)) continue;
+			penalty += p.def.pollution * SIMULATION.pollutionPenaltyPerPointNearHouse;
 		}
 		return penalty;
 	};
@@ -14310,7 +15577,7 @@ function gainXp(state, amount, now) {
 	let { xp, level } = state;
 	xp += amount;
 	const events = [];
-	while (level < 99 && xp >= xpNeededForLevel(level)) {
+	while (level < 100 && xp >= xpNeededForLevel(level)) {
 		xp -= xpNeededForLevel(level);
 		level += 1;
 		const unlocked = BUILDINGS.filter((b) => b.unlockLevel === level && !b.fixed).map((b) => b.id);
@@ -15339,6 +16606,29 @@ function bulldozeBuilding(city, buildingId, now = Date.now(), idempotencyKey) {
 		state: withIdempotencyKey(state, idempotencyKey)
 	};
 }
+/**
+* Every tile that could be part of a legal footprint for `type` at `rotation`,
+* considering only positional rules: buildable bounds, occupancy, and
+* road-network adjacency (required for everything except roads and the City
+* Hall). City-wide rules (level, cost, utility coverage) are ignored —
+* validatePlacement has the final say. Returns [] for roads, the City Hall,
+* fixed/unknown types: "anywhere" isn't a useful highlight for those.
+*/
+function validPlacementTiles(city, type, rotation = 0) {
+	const def = BUILDING_BY_ID.get(type);
+	if (!def || def.fixed || def.category === "road" || def.id === CITY_HALL_ID) return [];
+	const occupied = occupiedTiles(city.buildings);
+	const networkTiles = roadNetworkTiles(city.buildings);
+	const out = /* @__PURE__ */ new Map();
+	for (let y = 2; y < GRID.height - 2; y++) for (let x = 2; x < GRID.width - 2; x++) {
+		const tiles = footprintTiles(def, x, y, rotation);
+		if (!footprintInBounds(tiles)) continue;
+		if (tiles.some((t) => occupied.has(key(t.x, t.y)))) continue;
+		if (!tiles.some((t) => TOUCH_DELTAS.some(([dx, dy]) => networkTiles.has(key(t.x + dx, t.y + dy))))) continue;
+		for (const t of tiles) out.set(key(t.x, t.y), t);
+	}
+	return [...out.values()];
+}
 function roadNetworkTiles(buildings, excludeId) {
 	const connected = computeConnected(buildings.filter((b) => b.id !== excludeId));
 	const networkTiles = /* @__PURE__ */ new Set();
@@ -15421,7 +16711,8 @@ function upgradeBuilding(city, buildingId, now = Date.now(), idempotencyKey) {
 	const isHousing = def.category === "housing";
 	if (isHousing && isTierZone(target)) return fail$21(err("invalid_state", "Residential zones upgrade through their Building Plan — use Request upgrade."));
 	const commercialDef = !isHousing ? COMMERCIAL_BUILDINGS.find((cb) => cb.id === target.type) : void 0;
-	if (!isHousing && !commercialDef) return fail$21(err("invalid_state", "Only houses and shops can be upgraded."));
+	const serviceLevels = !isHousing && !commercialDef ? serviceLevelDataFor(target.type) : void 0;
+	if (!isHousing && !commercialDef && !serviceLevels) return fail$21(err("invalid_state", "Only houses, shops and service buildings can be upgraded."));
 	if (target.status !== "active") return fail$21(err("under_construction", "That building isn't finished yet."));
 	if (target.pendingLevel !== void 0) return fail$21(err("under_construction", "An upgrade is already in progress."));
 	let cost;
@@ -15435,12 +16726,18 @@ function upgradeBuilding(city, buildingId, now = Date.now(), idempotencyKey) {
 			if (v === void 0) continue;
 			cost[k] = Math.ceil(v * scale);
 		}
-	} else {
+	} else if (commercialDef) {
 		const tier = commercialDef.upgrades[target.level - 1];
 		if (!tier) return fail$21(err("limit_reached", "That shop is at maximum star level."));
 		if (tier.price === null || tier.unlockLevel === null) return fail$21(err("invalid_state", "That shop upgrade tier is not yet verified."));
 		if (city.level < tier.unlockLevel) return fail$21(err("locked", `That upgrade unlocks at city level ${tier.unlockLevel}.`));
 		cost = { coins: tier.price };
+	} else {
+		const maxLevel = serviceMaxLevel(target.type);
+		if (maxLevel !== null && target.level >= maxLevel) return fail$21(err("limit_reached", "That service building is at maximum upgrade level."));
+		const upgradeCost = serviceUpgradeCostAtLevel(target.type, target.level + 1);
+		if (upgradeCost === null) return fail$21(err("invalid_state", "That service upgrade tier is not yet verified."));
+		cost = { coins: upgradeCost };
 	}
 	if (!canAfford(city, cost)) return fail$21(err("unaffordable", "You can't afford that upgrade."));
 	const targetLevel = target.level + 1;
@@ -16452,6 +17749,11 @@ var ERROR_CODES = {
 	insufficientFunds: "insufficient_funds",
 	insufficientInput: "insufficient_input",
 	listingUnavailable: "listing_unavailable",
+	insufficientStock: "insufficient_stock",
+	insufficientCc: "insufficient_cc",
+	duplicateRequest: "duplicate_request",
+	marketplaceTradeNotAllowed: "marketplace_trade_not_allowed",
+	marketplaceRankRequired: "marketplace_rank_required",
 	regionCooldown: "region_cooldown",
 	regionFull: "region_full"
 };
@@ -16473,11 +17775,6 @@ Object.values(ERROR_CODES);
 * Concurrency: `updateDoc` uses WATCH/MULTI/EXEC for optimistic writes.
 * `withTransaction` buffers writes and commits them with MULTI/EXEC.
 */
-var db_exports = /* @__PURE__ */ __exportAll({
-	docGet: () => docGet,
-	docSet: () => docSet,
-	tableAll: () => tableAll
-});
 var injected;
 /** Test/local override for the Devvit Redis singleton. */
 function setRedisClient(client) {
@@ -16571,10 +17868,6 @@ async function tablePut(table, row, r = getRedis()) {
 	await r.hSet(tableRedisKey(table), { [id]: JSON.stringify(row) });
 }
 // lib/server/cities.ts
-var cities_exports = /* @__PURE__ */ __exportAll({
-	allCityMeta: () => allCityMeta,
-	loadCity: () => loadCity
-});
 setMarketplaceEnabled(true);
 /**
 * City repository over Redis (Req 8.4, 8.5, 8.6, 8.9, 8.10).
@@ -16817,6 +18110,10 @@ function canonicalize(value) {
 /** SHA-256 over the key-order-independent JSON of the request body. */
 function hashRequest(body) {
 	return createHash("sha256").update(JSON.stringify(canonicalize(body) ?? null)).digest("hex");
+}
+/** Random idempotency key for clients that do not supply one. */
+function newIdempotencyKey() {
+	return randomBytes(16).toString("base64url");
 }
 /** Returns the stored record for (account, key), or null when the key was never applied. */
 async function findApplied(accountId, key, store = getRedis()) {
@@ -17712,25 +19009,25 @@ function storeGet(run) {
 	return withDatabaseGuard(withAuth(async (_req, ctx) => storeOutcomeResponse(await run(ctx.accountId), ctx.requestId, ctx.accountId)));
 }
 // app/api/airport/build/route.ts
-var route_exports$78 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$52,
-	dynamic: () => dynamic$78,
-	runtime: () => runtime$76
+var route_exports$188 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$103,
+	dynamic: () => dynamic$188,
+	runtime: () => runtime$186
 });
-var runtime$76 = "nodejs";
-var dynamic$78 = "force-dynamic";
+var runtime$186 = "nodejs";
+var dynamic$188 = "force-dynamic";
 /** POST /api/airport/build: pays the cost and starts the build timer (Req 15.3, 19.3). */
-var POST$52 = storePost(z.object({ ...mutationFields }).strict(), "airport_build", (base) => buildAirport(base));
+var POST$103 = storePost(z.object({ ...mutationFields }).strict(), "airport_build", (base) => buildAirport(base));
 // app/api/airport/claim/route.ts
-var route_exports$77 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$51,
-	dynamic: () => dynamic$77,
-	runtime: () => runtime$75
+var route_exports$187 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$102,
+	dynamic: () => dynamic$187,
+	runtime: () => runtime$185
 });
-var runtime$75 = "nodejs";
-var dynamic$77 = "force-dynamic";
+var runtime$185 = "nodejs";
+var dynamic$187 = "force-dynamic";
 /** POST /api/airport/claim: grants a finished dispatch's reward once (Req 15.9 to 15.11, 19.4). */
-var POST$51 = storePost(z.object({
+var POST$102 = storePost(z.object({
 	...mutationFields,
 	planeId: z.string().min(1).max(64)
 }).strict(), "airport_claim", (base, b) => claimPlaneReward({
@@ -17738,15 +19035,15 @@ var POST$51 = storePost(z.object({
 	planeId: b.planeId
 }));
 // app/api/airport/dispatch/route.ts
-var route_exports$76 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$50,
-	dynamic: () => dynamic$76,
-	runtime: () => runtime$74
+var route_exports$186 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$101,
+	dynamic: () => dynamic$186,
+	runtime: () => runtime$184
 });
-var runtime$74 = "nodejs";
-var dynamic$76 = "force-dynamic";
+var runtime$184 = "nodejs";
+var dynamic$186 = "force-dynamic";
 /** POST /api/airport/dispatch: sends a plane to an Airline_Destination (Req 15.6 to 15.8, 19.4). */
-var POST$50 = storePost(z.object({
+var POST$101 = storePost(z.object({
 	...mutationFields,
 	planeId: z.string().min(1).max(64),
 	destinationId: z.string().min(1).max(64)
@@ -17756,25 +19053,25 @@ var POST$50 = storePost(z.object({
 	destinationId: b.destinationId
 }));
 // app/api/airport/route.ts
-var route_exports$75 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$36,
-	dynamic: () => dynamic$75,
-	runtime: () => runtime$73
+var route_exports$185 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$106,
+	dynamic: () => dynamic$185,
+	runtime: () => runtime$183
 });
-var runtime$73 = "nodejs";
-var dynamic$75 = "force-dynamic";
+var runtime$183 = "nodejs";
+var dynamic$185 = "force-dynamic";
 /** GET /api/airport: Airport state, plane timers and destinations (Req 15.14, 19.2). */
-var GET$36 = storeGet((accountId) => getAirport(accountId));
+var GET$106 = storeGet((accountId) => getAirport(accountId));
 // app/api/airport/skip/route.ts
-var route_exports$74 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$49,
-	dynamic: () => dynamic$74,
-	runtime: () => runtime$72
+var route_exports$184 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$100,
+	dynamic: () => dynamic$184,
+	runtime: () => runtime$182
 });
-var runtime$72 = "nodejs";
-var dynamic$74 = "force-dynamic";
+var runtime$182 = "nodejs";
+var dynamic$184 = "force-dynamic";
 /** POST /api/airport/skip: pays SimCash to finish the build (Req 15.4, 19.3). */
-var POST$49 = storePost(z.object({ ...mutationFields }).strict(), "airport_skip", (base) => skipAirportTimer(base));
+var POST$100 = storePost(z.object({ ...mutationFields }).strict(), "airport_skip", (base) => skipAirportTimer(base));
 // lib/game/shipments.ts
 function hashString$3(text) {
 	let h = 0x811c9dc5;
@@ -18174,12 +19471,12 @@ function hqContext(city, buildingId) {
 function isHqError(v) {
 	return "message" in v;
 }
-var DAY_MS$1 = 24 * HOUR_MS$1;
+var DAY_MS$4 = 24 * HOUR_MS$1;
 var OPEN_WINDOW_MS = EXPORT_HQ.openDurationHours * HOUR_MS$1;
 /** Deterministic draw of the closed gap (1-4 days) before the next open window. */
 function drawClosedGapMs(seed) {
 	const rng = rngFor$3(`exporthq-cycle|${seed}`);
-	return (EXPORT_HQ.openCycleDaysMin + Math.floor(rng() * (EXPORT_HQ.openCycleDaysMax - EXPORT_HQ.openCycleDaysMin + 1))) * DAY_MS$1;
+	return (EXPORT_HQ.openCycleDaysMin + Math.floor(rng() * (EXPORT_HQ.openCycleDaysMax - EXPORT_HQ.openCycleDaysMin + 1))) * DAY_MS$4;
 }
 /** True while the HQ's open window covers `now`. States without window fields count as open. */
 function exportHqOpen(state, now) {
@@ -19980,6 +21277,7 @@ var CityActionSchema = z.discriminatedUnion("kind", [
 		material: storableId,
 		qty: quantity
 	})),
+	action("startPlanStage", building),
 	action("requestResidentialUpgrade", building),
 	action("discardItem", z.strictObject({
 		itemId: discardable,
@@ -20202,6 +21500,10 @@ function engineCallFor(req) {
 			const p = req.payload;
 			return (c, now, k) => deliverMaterial(c, p.buildingId, p.material, p.qty, now, k);
 		}
+		case "startPlanStage": {
+			const p = req.payload;
+			return (c, now, k) => startPlanStage(c, p.buildingId, now, k);
+		}
 		case "requestResidentialUpgrade": {
 			const p = req.payload;
 			return (c, now, k) => requestResidentialUpgrade(c, p.buildingId, now, k);
@@ -20390,887 +21692,25 @@ function engineCallFor(req) {
 * Design_Challenge track claims storage (Redis). One document per account:
 * `doc:designclaims:{accountId}` -> { [rewardId]: claimedAtMs }.
 */
-var TABLE$7 = "designclaims";
+var TABLE$8 = "designclaims";
 async function listDesignClaims(accountId, r = getRedis()) {
-	const claims = await docGet(TABLE$7, accountId, r) ?? {};
+	const claims = await docGet(TABLE$8, accountId, r) ?? {};
 	return Object.entries(claims).map(([rewardId, claimedAt]) => ({
 		rewardId,
 		claimedAt
 	})).sort((a, b) => a.claimedAt - b.claimedAt || a.rewardId.localeCompare(b.rewardId));
 }
 async function addDesignClaim(accountId, rewardId, at = Date.now(), r = getRedis()) {
-	const claims = { ...await docGet(TABLE$7, accountId, r) ?? {} };
+	const claims = { ...await docGet(TABLE$8, accountId, r) ?? {} };
 	if (!(rewardId in claims)) {
 		claims[rewardId] = at;
-		await docSet(TABLE$7, accountId, claims, r);
+		await docSet(TABLE$8, accountId, claims, r);
 	}
 }
 /** Reward ids in claim order (used by the action pipeline). */
 async function claimedRewardIds(accountId, r = getRedis()) {
 	return (await listDesignClaims(accountId, r)).map((c) => c.rewardId);
 }
-// lib/server/pipeline.ts
-/** Returns the violated limit, or null when every balance and quantity is in range (Req 10.2, 10.3). */
-function findLimitViolation(before, after) {
-	for (const c of ["simoleons", "cityCash"]) {
-		const v = after[c];
-		if (!Number.isFinite(v) || v < 0) return ERROR_CODES.limitExceeded;
-		if (v > CURRENCY.cap && v > before[c]) return ERROR_CODES.limitExceeded;
-	}
-	for (const qty of Object.values(after.inventory ?? {})) if (typeof qty === "number" && (!Number.isFinite(qty) || qty < 0)) return ERROR_CODES.limitExceeded;
-	for (const [id, qty] of Object.entries(after.specialItems ?? {})) {
-		const max = SPECIAL_ITEMS[id]?.maxHeld ?? 1e400;
-		if (typeof qty !== "number" || !Number.isFinite(qty) || qty < 0) return ERROR_CODES.limitExceeded;
-		if (qty > max && qty > (before.specialItems?.[id] ?? 0)) return ERROR_CODES.limitExceeded;
-	}
-	const used = storageUsed(after.inventory);
-	if (used > storageCapacity(after) && used > storageUsed(before.inventory)) return ERROR_CODES.storageFull;
-	return null;
-}
-var MAX_ATTEMPTS$1 = 4;
-/** Applies one Action to an Account's City with optimistic concurrency. */
-async function runAction(input) {
-	const clock = input.clock ?? Date.now;
-	const r = getRedis();
-	for (let attempt = 0; attempt < MAX_ATTEMPTS$1; attempt++) {
-		const loaded = await loadCity(input.accountId, { redis: r });
-		if (!loaded.ok) return loaded.error === ERROR_CODES.newerVersion ? { kind: "newer_version" } : { kind: "not_found" };
-		const stored = loaded.city;
-		const now = clock();
-		let replay;
-		try {
-			replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, r);
-		} catch (e) {
-			if (e instanceof IdempotencyMismatchError) return { kind: "key_reuse" };
-			throw e;
-		}
-		if (replay) return {
-			kind: "replayed",
-			body: replay.result
-		};
-		if (stored.version !== input.cityVersion) return {
-			kind: "version_conflict",
-			city: settle(stored.state, now).state,
-			cityVersion: stored.version,
-			serverTime: now
-		};
-		const settled = settle(stored.state, now).state;
-		const granted = grantedRewardBuildings(await claimedRewardIds(input.accountId, r));
-		const result = input.apply(settled, now, input.idempotencyKey, granted);
-		if (!result.ok) return {
-			kind: "engine_rejected",
-			code: result.error.code,
-			message: result.error.message,
-			serverTime: now
-		};
-		const next = result.state;
-		const violation = findLimitViolation(stored.state, next);
-		if (violation) return {
-			kind: "limit_exceeded",
-			code: violation,
-			serverTime: now
-		};
-		let body;
-		const committed = await commitCity(input.accountId, next, stored.version, {
-			redis: r,
-			lastSettledAt: new Date(now),
-			extra: async (txn) => {
-				await writeLedger(txn, input.accountId, stored.id, stored.state, next, input.reason, now);
-				const { recordEventAction } = await Promise.resolve().then(() => regionEvents_exports);
-				const { recordSeasonAction } = await Promise.resolve().then(() => seasons_exports);
-				const { recordCityWarAction } = await Promise.resolve().then(() => cityWars_exports);
-				if (stored.regionId) await recordEventAction(txn, input.accountId, stored.regionId, input.reason, now);
-				await recordSeasonAction(txn, input.accountId, input.reason, now);
-				await recordCityWarAction(txn, input.accountId, input.reason, now);
-				body = {
-					city: next,
-					cityVersion: stored.version + 1,
-					serverTime: now,
-					events: result.events ?? []
-				};
-				await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
-			}
-		});
-		if (committed.ok) return {
-			kind: "applied",
-			body
-		};
-		if (committed.error === ERROR_CODES.versionConflict) continue;
-		return committed.error === ERROR_CODES.notFound ? { kind: "not_found" } : {
-			kind: "version_conflict",
-			city: stored.state,
-			cityVersion: stored.version,
-			serverTime: now
-		};
-	}
-	const loaded = await loadCity(input.accountId, { redis: r });
-	if (!loaded.ok) return { kind: "not_found" };
-	return {
-		kind: "version_conflict",
-		city: settle(loaded.city.state, clock()).state,
-		cityVersion: loaded.city.version,
-		serverTime: clock()
-	};
-}
-/** Maps a pipeline result to the HTTP response (design: Engine rejections are 200 with `ok: false`). */
-function toActionResponse(ctx, r) {
-	switch (r.kind) {
-		case "applied": return Response.json({
-			ok: true,
-			...r.body
-		});
-		case "replayed": return Response.json(r.body);
-		case "version_conflict":
-			logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.versionConflict);
-			return Response.json({
-				ok: false,
-				error: ERROR_CODES.versionConflict,
-				city: r.city,
-				cityVersion: r.cityVersion,
-				serverTime: r.serverTime
-			}, { status: 409 });
-		case "engine_rejected":
-			logRejection(ctx.requestId, ctx.accountId, r.code);
-			return Response.json({
-				ok: false,
-				error: r.code,
-				message: r.message,
-				serverTime: r.serverTime
-			});
-		case "limit_exceeded":
-			logRejection(ctx.requestId, ctx.accountId, r.code);
-			return Response.json({
-				ok: false,
-				error: r.code,
-				serverTime: r.serverTime
-			});
-		case "key_reuse":
-			logRejection(ctx.requestId, ctx.accountId, "idempotency_key_reuse");
-			return errorResponse(409, ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
-		case "newer_version": return errorResponse(409, ERROR_CODES.newerVersion);
-		case "not_found": return errorResponse(404, ERROR_CODES.notFound);
-	}
-}
-/** Loads the City settled to Server_Time without persisting the settlement (Req 9.5, 11.8). */
-async function loadSettledCity(accountId, clock = Date.now) {
-	const loaded = await loadCity(accountId);
-	if (!loaded.ok) return loaded;
-	const serverTime = clock();
-	return {
-		ok: true,
-		city: settle(loaded.city.state, serverTime).state,
-		cityVersion: loaded.city.version,
-		serverTime
-	};
-}
-// app/api/city/action/route.ts
-var route_exports$73 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$48,
-	dynamic: () => dynamic$73,
-	runtime: () => runtime$71
-});
-var runtime$71 = "nodejs";
-var dynamic$73 = "force-dynamic";
-var BodySchema$3 = z.preprocess(stripClientTimestamps, CityActionSchema);
-/** POST /api/city/action: runs one Engine Action through the pipeline (Req 9.4, 9.7, 9.10, 9.11). */
-var POST$48 = withDatabaseGuard(withAuth(async (req, ctx) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	return withValidation(BodySchema$3, async (_req, body) => {
-		try {
-			return toActionResponse(ctx, await runAction({
-				accountId: ctx.accountId,
-				cityVersion: body.cityVersion,
-				idempotencyKey: body.idempotencyKey,
-				requestHash: hashRequest({
-					kind: body.kind,
-					payload: body.payload
-				}),
-				reason: body.kind,
-				apply: engineCallFor(body)
-			}));
-		} catch (err) {
-			if (isDatabaseUnavailable(err)) throw err;
-			console.error("action commit failed", {
-				requestId: ctx.requestId,
-				accountId: ctx.accountId,
-				kind: body.kind,
-				err
-			});
-			logRejection(ctx.requestId, ctx.accountId, "action_not_applied");
-			return errorResponse(503, ERROR_CODES.databaseUnavailable);
-		}
-	})(req, ctx);
-}));
-// lib/server/saveMigration.ts
-async function migrateLocalSave(_accountId, _save, _clock) {
-	return {
-		ok: false,
-		error: ERROR_CODES.invalidSave
-	};
-}
-async function migrateStoredCity(_accountId, _clock = Date.now) {
-	return {
-		ok: true,
-		migrated: false
-	};
-}
-// app/api/city/migrate/route.ts
-var route_exports$72 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$47,
-	dynamic: () => dynamic$72
-});
-var dynamic$72 = "force-dynamic";
-z.object({ save: z.object({
-	v: z.number().int().optional(),
-	city: z.record(z.string(), z.unknown())
-}) });
-/** POST /api/city/migrate: Local_Save upload. On Reddit there are no local saves; always invalid_save. */
-var POST$47 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
-	const r = await migrateLocalSave(ctx.accountId, body.save);
-	if (!r.ok) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidSave);
-		return errorResponse(400, ERROR_CODES.invalidSave, { save: r.error });
-	}
-	return Response.json({
-		ok: true,
-		city: r.city,
-		cityVersion: r.cityVersion,
-		serverTime: r.serverTime,
-		messages: r.warnings
-	}, { headers: { "Cache-Control": "no-store" } });
-}));
-// lib/server/regions.ts
-/**
-* Region assignment and change (Req 19.1, 19.2, 19.6, 19.7, 19.8).
-*
-* Devvit port: a subreddit installation is a single Region — the "region" is
-* `context.subredditName`. There is exactly one Region per installation, so
-* Region_Change always resolves to `same_region`.
-*/
-/** The Region id for this installation (the subreddit name). */
-async function currentRegionId(_r = getRedis()) {
-	try {
-		return context.subredditName || "subreddit";
-	} catch {
-		return "subreddit";
-	}
-}
-/**
-* Gives a City that has no Region one. Cheap no-op when the City already has
-* a Region (Req 19.1).
-*/
-async function ensureRegion(accountId, _clock = Date.now) {
-	const meta = await cityMeta(accountId);
-	if (!meta) return null;
-	if (meta.regionId) return meta.regionId;
-	const regionId = await currentRegionId();
-	await setCityRegionId(accountId, regionId);
-	return regionId;
-}
-async function getRegionMap(accountId, now = Date.now()) {
-	const regionId = await ensureRegion(accountId);
-	if (!regionId) return {
-		ok: false,
-		error: ERROR_CODES.notFound
-	};
-	const cities = (await allCityMeta()).filter((m) => m.regionId === regionId).sort((a, b) => a.username.localeCompare(b.username) || a.id.localeCompare(b.id));
-	const own = cities.find((c) => c.accountId === accountId);
-	const last = own?.regionChangedAt ? Date.parse(own.regionChangedAt) : null;
-	const next = last !== null && last + 2592e6 > now ? last + REGION_CHANGE_COOLDOWN_MS : null;
-	return {
-		ok: true,
-		region: {
-			regionId,
-			cityCount: cities.length,
-			maxCities: MARKET.regionMaxCities,
-			nextChangeAt: next,
-			cities: cities.map((r) => ({
-				cityId: r.id,
-				ownerName: r.username,
-				level: r.level,
-				population: r.population
-			}))
-		}
-	};
-}
-/**
-* Moves the Account's City to `targetRegionId`. With a single Region per
-* installation every target resolves to `same_region`.
-*/
-async function changeRegion(accountId, targetRegionId, now = Date.now()) {
-	await ensureRegion(accountId);
-	await currentRegionId();
-	const loaded = await loadCity(accountId);
-	if (!loaded.ok) return {
-		ok: false,
-		error: ERROR_CODES.notFound
-	};
-	const city = loaded.city;
-	const check = checkRegionChange({
-		currentRegionId: city.regionId,
-		target: {
-			id: targetRegionId,
-			cityCount: 1
-		},
-		lastChangedAt: city.regionChangedAt ? city.regionChangedAt.getTime() : null,
-		now
-	});
-	if (!check.ok) {
-		if (check.error === "region_cooldown") {
-			const retryAt = (city.regionChangedAt?.getTime() ?? now) + REGION_CHANGE_COOLDOWN_MS;
-			return {
-				ok: false,
-				error: ERROR_CODES.regionCooldown,
-				fields: { region: "cooldown" },
-				retryAt
-			};
-		}
-		if (check.error === "region_full") return {
-			ok: false,
-			error: ERROR_CODES.regionFull,
-			fields: { region: "full" }
-		};
-		if (check.error === "same_region") return {
-			ok: false,
-			error: ERROR_CODES.invalidRequest,
-			fields: { regionId: "same_region" }
-		};
-		return {
-			ok: false,
-			error: ERROR_CODES.notFound,
-			fields: { regionId: "unknown_region" }
-		};
-	}
-	return {
-		ok: false,
-		error: ERROR_CODES.invalidRequest,
-		fields: { regionId: "unknown_region" }
-	};
-}
-// lib/server/accounts.ts
-var accounts_exports = /* @__PURE__ */ __exportAll({ getAccount: () => getAccount });
-var ACCOUNT_TABLE = "account";
-async function getAccount(accountId, r = getRedis()) {
-	return docGet(ACCOUNT_TABLE, accountId, r);
-}
-async function putAccount(account, r = getRedis()) {
-	await docSet(ACCOUNT_TABLE, account.id, account, r);
-}
-/**
-* Returns the Account for `accountId`, creating the record and the initial
-* City on first use. Idempotent: concurrent first requests converge on the
-* same City because `createCity` is atomic.
-*/
-async function ensureAccount(accountId, username, r = getRedis()) {
-	let account = await getAccount(accountId, r);
-	if (!account) {
-		account = {
-			id: accountId,
-			username: username ?? currentUsername() ?? accountId,
-			createdAt: Date.now()
-		};
-		await putAccount(account, r);
-	}
-	const regionId = await currentRegionId(r);
-	const city = await createCity(accountId, createInitialCity(`city-${accountId}`, Date.now()), {
-		regionId,
-		username: account.username,
-		redis: r
-	});
-	return {
-		ok: true,
-		accountId,
-		username: account.username,
-		cityCreated: city.ok
-	};
-}
-// lib/server/legacyTrade.ts
-async function convertLegacyTrade(accountId, _clock = Date.now, r = getRedis()) {
-	return {
-		converted: 0,
-		listingsRemoved: 0
-	};
-}
-// app/api/city/route.ts
-var route_exports$71 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$35,
-	dynamic: () => dynamic$71,
-	runtime: () => runtime$70
-});
-var runtime$70 = "nodejs";
-var dynamic$71 = "force-dynamic";
-/** GET /api/city: the City settled to Server_Time, with `serverTime` and `cityVersion` (Req 9.5, 11.8). */
-var GET$35 = withDatabaseGuard(withAuth(async (_req, ctx) => {
-	const redditUsername = await reddit.getCurrentUsername().catch(() => void 0);
-	const account = await ensureAccount(ctx.accountId, redditUsername);
-	if (!account.ok) return errorResponse(404, account.error);
-	await ensureRegion(ctx.accountId);
-	await convertLegacyTrade(ctx.accountId);
-	await migrateStoredCity(ctx.accountId);
-	const r = await loadSettledCity(ctx.accountId);
-	if (!r.ok) return r.error === ERROR_CODES.newerVersion ? errorResponse(409, ERROR_CODES.newerVersion) : errorResponse(404, ERROR_CODES.notFound);
-	return okResponse({
-		city: r.city,
-		cityVersion: r.cityVersion,
-		serverTime: r.serverTime,
-		username: account.username
-	}, { headers: { "Cache-Control": "no-store" } });
-}));
-// lib/game/satellite.ts
-/**
-* Unlock state of a region on the Region_Ladder (Req 10.3, 10.4, 10.6). The list, order and gates come from
-* `OFFICIAL_REGIONS` only: a `capital_level` gate needs that Capital_City level, a `population` gate needs that
-* total Population. Monotonic in both inputs. Unknown and legacy ids return undefined.
-*/
-function regionUnlockStatus(themeId, capitalLevel, totalPopulation) {
-	const region = OFFICIAL_REGIONS.find((r) => r.id === themeId);
-	if (!region) return void 0;
-	if (region.gate.kind === "capital_level") return {
-		themeId,
-		unlocked: capitalLevel >= region.gate.level,
-		condition: "capital_level",
-		required: region.gate.level,
-		progress: capitalLevel
-	};
-	const required = region.gate.threshold;
-	return {
-		themeId,
-		unlocked: totalPopulation >= required,
-		condition: "total_population",
-		required,
-		progress: totalPopulation
-	};
-}
-/** Whether an Account may found a Satellite_City in a region now (Req 10.2, 10.3, 10.4, 10.6). */
-function checkSatelliteCreation(input) {
-	const unlock = regionUnlockStatus(input.themeId, input.capitalLevel, input.totalPopulation);
-	if (!unlock) return {
-		ok: false,
-		error: "unknown_theme"
-	};
-	if (input.existingThemes.includes(input.themeId)) return {
-		ok: false,
-		error: "limit_reached"
-	};
-	if (!unlock.unlocked) return {
-		ok: false,
-		error: "region_locked",
-		unlock
-	};
-	return { ok: true };
-}
-/**
-* A new Satellite_City: its own empty grid, Inventory and settlement time
-* (Req 26.4). It starts at the owner's level with no currency, so founding
-* one grants nothing the main City could not already hold.
-*/
-function createSatelliteCity(id, accountId, themeId, ownerLevel, now) {
-	const base = createInitialCity(id, now);
-	return {
-		...base,
-		level: ownerLevel,
-		simoleons: 0,
-		cityCash: 0,
-		inventory: Object.fromEntries(Object.keys(base.inventory).map((k) => [k, 0])),
-		buildings: [],
-		satelliteOf: accountId,
-		satelliteTheme: themeId
-	};
-}
-var TRANSFERABLE = /* @__PURE__ */ new Set([
-	...RESOURCES,
-	...MATERIAL_IDS,
-	...ITEM_IDS
-]);
-/**
-* Moves items from `source` to `destination` in one step (Req 26.6-26.8).
-* Each quantity must be a positive integer within the source's stock, and the
-* destination may not exceed its Storage_Capacity. All-or-nothing: any
-* rejection returns no new state, so neither Inventory changes.
-* Total quantity per item across both Inventories is conserved (Req 26.10).
-*/
-function transferItems(source, destination, items) {
-	const entries = Object.entries(items);
-	if (entries.length === 0) return {
-		ok: false,
-		code: "invalid_request",
-		field: "items"
-	};
-	let total = 0;
-	for (const [id, qty] of entries) {
-		if (!TRANSFERABLE.has(id)) return {
-			ok: false,
-			code: "invalid_request",
-			field: id
-		};
-		if (typeof qty !== "number" || !Number.isInteger(qty) || qty <= 0) return {
-			ok: false,
-			code: "invalid_request",
-			field: id
-		};
-		if (qty > (source.inventory[id] ?? 0)) return {
-			ok: false,
-			code: "insufficient_input",
-			field: id
-		};
-		total += qty;
-	}
-	if (storageUsed(destination.inventory) + total > storageCapacity(destination)) return {
-		ok: false,
-		code: "storage_full",
-		field: "items"
-	};
-	const out = { ...source.inventory };
-	const into = { ...destination.inventory };
-	for (const [id, qty] of entries) {
-		out[id] = (out[id] ?? 0) - qty;
-		into[id] = (into[id] ?? 0) + qty;
-	}
-	return {
-		ok: true,
-		source: {
-			...source,
-			inventory: out
-		},
-		destination: {
-			...destination,
-			inventory: into
-		}
-	};
-}
-// lib/server/satellite.ts
-var TABLE$6 = "satellite";
-async function satellitesOf(accountId, r = getRedis()) {
-	return (await tableAll(TABLE$6, r)).filter((s) => s.accountId === accountId);
-}
-function toStored(d) {
-	const theme = officialRegionId(d.theme) ?? d.theme;
-	let state = migrateRegion(d.state).city;
-	if (state.satelliteTheme !== void 0 && state.satelliteTheme !== theme && !isRetiredRegion(d.theme)) state = {
-		...state,
-		satelliteTheme: theme
-	};
-	return {
-		id: d.id,
-		accountId: d.accountId,
-		theme,
-		version: d.version,
-		state,
-		lastSettledAt: new Date(d.lastSettledAt)
-	};
-}
-var fail$12 = (error, fields) => ({
-	ok: false,
-	error,
-	...fields ? { fields } : {}
-});
-/** Founds the Account's Satellite_City in a Themed_Region, one per region (Req 10.2-10.4, 10.6). */
-async function createSatellite(accountId, themeId, clock = Date.now) {
-	const r = getRedis();
-	const main = await loadCity(accountId, { redis: r });
-	if (!main.ok) return fail$12(ERROR_CODES.notFound);
-	const now = clock();
-	const existing = (await satellitesOf(accountId, r)).map(toStored);
-	const totalPopulation = main.city.state.population + existing.reduce((sum, e) => sum + (e.state.population ?? 0), 0);
-	const check = checkSatelliteCreation({
-		capitalLevel: main.city.state.level,
-		totalPopulation,
-		existingThemes: existing.map((e) => e.theme),
-		themeId
-	});
-	if (!check.ok) {
-		if (check.error === "limit_reached") return fail$12(ERROR_CODES.limitExceeded, { satellite: "limit_reached" });
-		if (check.error === "region_locked") {
-			const { condition, required, progress } = check.unlock;
-			return fail$12(ERROR_CODES.forbidden, {
-				region: "region_locked",
-				condition,
-				required: String(required),
-				progress: String(progress)
-			});
-		}
-		return fail$12(ERROR_CODES.invalidRequest, { themeId: "unknown_theme" });
-	}
-	const id = randomUUID();
-	const doc = {
-		id,
-		accountId,
-		theme: themeId,
-		version: 0,
-		state: createSatelliteCity(id, accountId, themeId, main.city.state.level, now),
-		lastSettledAt: now
-	};
-	await docSet(TABLE$6, id, doc, r);
-	await writeAudit(r, accountId, "satellite_created", {
-		satelliteId: id,
-		theme: themeId
-	}, now);
-	return {
-		ok: true,
-		satellite: toStored(doc),
-		serverTime: now
-	};
-}
-/** The Account's Satellite_Cities settled to Server_Time and the region ladder (Req 10.6, 26.9). */
-async function getSatellite(accountId, clock = Date.now) {
-	const r = getRedis();
-	const serverTime = clock();
-	const docs = (await satellitesOf(accountId, r)).map(toStored).filter((s) => officialRegionId(s.theme) !== null || OFFICIAL_REGIONS.some((t) => t.id === s.theme));
-	const unmapped = (await satellitesOf(accountId, r)).map(toStored).filter((s) => officialRegionId(s.theme) === null && !OFFICIAL_REGIONS.some((t) => t.id === s.theme)).map((s) => s.theme);
-	const main = await loadCity(accountId, { redis: r });
-	const mainState = main.ok ? main.city.state : null;
-	const satellites = docs.map((satellite) => ({
-		satellite,
-		city: settle(satellite.state, serverTime).state
-	}));
-	const totalPopulation = (mainState?.population ?? 0) + docs.reduce((sum, s) => sum + (s.state.population ?? 0), 0);
-	const regions = OFFICIAL_REGIONS.flatMap((t) => regionUnlockStatus(t.id, mainState?.level ?? 0, totalPopulation) ?? []);
-	return {
-		satellite: satellites[0]?.satellite ?? null,
-		city: satellites[0]?.city ?? null,
-		satellites,
-		regions,
-		unmappedRegions: unmapped,
-		serverTime
-	};
-}
-/** Debits one Inventory and credits the other, committing both Cities atomically-ish (Req 26.6-26.9). */
-async function transferBetweenCities(input) {
-	const clock = input.clock ?? Date.now;
-	const r = getRedis();
-	const kv = r;
-	const main = await loadCity(input.accountId, { redis: r });
-	if (!main.ok) return {
-		ok: false,
-		error: main.error
-	};
-	const sats = (await satellitesOf(input.accountId, r)).map(toStored);
-	const sat = input.themeId ? sats.find((x) => x.theme === input.themeId) : sats[0];
-	if (!sat) return {
-		ok: false,
-		error: ERROR_CODES.notFound,
-		fields: { satellite: "none" }
-	};
-	const now = clock();
-	let replay;
-	try {
-		replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, kv);
-	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return {
-			ok: false,
-			error: ERROR_CODES.invalidRequest,
-			fields: { idempotencyKey: "key_reused_with_different_content" }
-		};
-		throw e;
-	}
-	if (replay) return {
-		ok: true,
-		replayed: true,
-		body: replay.result
-	};
-	if (main.city.version !== input.cityVersion) return {
-		ok: false,
-		error: ERROR_CODES.versionConflict,
-		conflict: {
-			city: main.city.state,
-			cityVersion: main.city.version,
-			satellite: sat.state,
-			satelliteVersion: sat.version,
-			serverTime: now
-		}
-	};
-	const mainSettled = settle(main.city.state, now).state;
-	const satSettled = settle(sat.state, now).state;
-	const toSatellite = input.direction === "to_satellite";
-	const r2 = transferItems(toSatellite ? mainSettled : satSettled, toSatellite ? satSettled : mainSettled, input.items);
-	if (!r2.ok) return {
-		ok: false,
-		error: r2.code === "insufficient_input" ? ERROR_CODES.insufficientFunds : ERROR_CODES.invalidRequest,
-		fields: { reason: r2.code }
-	};
-	const nextMain = toSatellite ? r2.source : r2.destination;
-	const nextSat = toSatellite ? r2.destination : r2.source;
-	const committed = await commitCity(input.accountId, nextMain, main.city.version, {
-		redis: r,
-		lastSettledAt: new Date(now),
-		extra: async (txn) => {
-			await writeLedger(txn, input.accountId, main.city.id, main.city.state, nextMain, `satellite_transfer:${input.direction}`, now);
-			const satDoc = await docGet(TABLE$6, sat.id, r) ?? {
-				id: sat.id,
-				accountId: sat.accountId,
-				theme: sat.theme,
-				version: sat.version,
-				state: sat.state,
-				lastSettledAt: sat.lastSettledAt.getTime()
-			};
-			satDoc.state = nextSat;
-			satDoc.version += 1;
-			satDoc.lastSettledAt = now;
-			await docSet(TABLE$6, sat.id, satDoc, r);
-			await writeAudit(txn, input.accountId, "satellite_transfer", {
-				direction: input.direction,
-				satelliteId: sat.id
-			}, now);
-			const body = {
-				city: nextMain,
-				cityVersion: main.city.version + 1,
-				satellite: nextSat,
-				satelliteVersion: satDoc.version,
-				serverTime: now
-			};
-			await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
-		}
-	});
-	if (!committed.ok) {
-		if (committed.error === ERROR_CODES.versionConflict) return {
-			ok: false,
-			error: ERROR_CODES.versionConflict,
-			conflict: {
-				city: mainSettled,
-				cityVersion: main.city.version,
-				satellite: satSettled,
-				satelliteVersion: sat.version,
-				serverTime: now
-			}
-		};
-		return {
-			ok: false,
-			error: committed.error
-		};
-	}
-	return {
-		ok: true,
-		replayed: false,
-		body: {
-			city: nextMain,
-			cityVersion: main.city.version + 1,
-			satellite: nextSat,
-			satelliteVersion: sat.version + 1,
-			serverTime: now
-		}
-	};
-}
-// app/api/city/satellite/route.ts
-var route_exports$70 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$34,
-	POST: () => POST$46,
-	dynamic: () => dynamic$70,
-	runtime: () => runtime$69
-});
-var runtime$69 = "nodejs";
-var dynamic$70 = "force-dynamic";
-var CreateSchema = z.object({ themeId: z.string().min(1).max(64) }).strict();
-/** GET /api/city/satellite: the Satellite_City settled to Server_Time, if any (Req 26.4, 26.9). */
-var GET$34 = withDatabaseGuard(withAuth(async (_req, ctx) => {
-	const r = await getSatellite(ctx.accountId);
-	return okResponse({
-		satellite: r.satellite ? {
-			id: r.satellite.id,
-			theme: r.satellite.theme,
-			version: r.satellite.version,
-			city: r.city
-		} : null,
-		satellites: r.satellites.map((x) => ({
-			id: x.satellite.id,
-			theme: x.satellite.theme,
-			version: x.satellite.version,
-			city: x.city
-		})),
-		regions: r.regions,
-		themes: ALL_REGION_DEFS.filter((t) => OFFICIAL_REGIONS.some((o) => o.id === t.id)).map((t) => ({
-			id: t.id,
-			name: t.name,
-			outputMultipliers: t.outputMultipliers,
-			terrain: t.mapLayout.terrain,
-			theme: t.theme
-		})),
-		unmappedRegions: r.unmappedRegions,
-		serverTime: r.serverTime
-	}, { headers: { "Cache-Control": "no-store" } });
-}));
-/** POST /api/city/satellite: founds the Account's Satellite_City in a Themed_Region (Req 26.1-26.3). */
-var POST$46 = withDatabaseGuard(withAuth(async (req, ctx) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	return withValidation(CreateSchema, async (_req, body) => {
-		try {
-			const r = await createSatellite(ctx.accountId, body.themeId);
-			if (!r.ok) {
-				logRejection(ctx.requestId, ctx.accountId, r.error);
-				return errorResponse(r.error === ERROR_CODES.notFound ? 404 : r.error === ERROR_CODES.forbidden ? 403 : 400, r.error, r.fields);
-			}
-			return okResponse({
-				satellite: {
-					id: r.satellite.id,
-					theme: r.satellite.theme,
-					version: r.satellite.version,
-					city: r.satellite.state
-				},
-				serverTime: r.serverTime
-			});
-		} catch (err) {
-			if (isDatabaseUnavailable(err)) throw err;
-			logRejection(ctx.requestId, ctx.accountId, "satellite_not_created");
-			return errorResponse(503, ERROR_CODES.databaseUnavailable);
-		}
-	})(req, ctx);
-}));
-// app/api/city/transfer/route.ts
-var route_exports$69 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$45,
-	dynamic: () => dynamic$69,
-	runtime: () => runtime$68
-});
-var runtime$68 = "nodejs";
-var dynamic$69 = "force-dynamic";
-var TransferSchema = z.object({
-	direction: z.enum(["to_satellite", "to_main"]),
-	items: z.record(z.string().min(1).max(64), z.number()).refine((r) => Object.keys(r).length <= 64),
-	themeId: z.string().min(1).max(64).optional(),
-	cityVersion: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
-	idempotencyKey: z.string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
-}).strict();
-/** POST /api/city/transfer: moves items between the City and its Satellite_City atomically (Req 26.6-26.8). */
-var POST$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	return withValidation(TransferSchema, async (_req, body) => {
-		try {
-			const r = await transferBetweenCities({
-				accountId: ctx.accountId,
-				direction: body.direction,
-				items: body.items,
-				themeId: body.themeId,
-				cityVersion: body.cityVersion,
-				idempotencyKey: body.idempotencyKey,
-				requestHash: hashRequest({
-					direction: body.direction,
-					items: body.items,
-					...body.themeId ? { themeId: body.themeId } : {}
-				})
-			});
-			if (r.ok) return okResponse(r.body);
-			logRejection(ctx.requestId, ctx.accountId, r.error);
-			if (r.error === ERROR_CODES.versionConflict && r.conflict) return Response.json({
-				ok: false,
-				error: r.error,
-				...r.conflict
-			}, { status: 409 });
-			return errorResponse(r.error === ERROR_CODES.notFound ? 404 : r.error === ERROR_CODES.versionConflict ? 409 : 400, r.error, r.fields);
-		} catch (err) {
-			if (isDatabaseUnavailable(err)) throw err;
-			logRejection(ctx.requestId, ctx.accountId, "transfer_not_applied");
-			return errorResponse(503, ERROR_CODES.databaseUnavailable);
-		}
-	})(req, ctx);
-}));
 // lib/game/cityWars.ts
 var own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 /**
@@ -21592,6 +22032,150 @@ function matchmakingEligibility(memberCount, inActiveRound, inCooldown = false, 
 	};
 	return { ok: true };
 }
+// lib/server/regions.ts
+/**
+* Region assignment and change (Req 19.1, 19.2, 19.6, 19.7, 19.8).
+*
+* Devvit port: a subreddit installation is a single Region — the "region" is
+* `context.subredditName`. There is exactly one Region per installation, so
+* Region_Change always resolves to `same_region`.
+*/
+/** The Region id for this installation (the subreddit name). */
+async function currentRegionId(_r = getRedis()) {
+	try {
+		return context.subredditName || "subreddit";
+	} catch {
+		return "subreddit";
+	}
+}
+/**
+* Gives a City that has no Region one. Cheap no-op when the City already has
+* a Region (Req 19.1).
+*/
+async function ensureRegion(accountId, _clock = Date.now) {
+	const meta = await cityMeta(accountId);
+	if (!meta) return null;
+	if (meta.regionId) return meta.regionId;
+	const regionId = await currentRegionId();
+	await setCityRegionId(accountId, regionId);
+	return regionId;
+}
+async function getRegionMap(accountId, now = Date.now()) {
+	const regionId = await ensureRegion(accountId);
+	if (!regionId) return {
+		ok: false,
+		error: ERROR_CODES.notFound
+	};
+	const cities = (await allCityMeta()).filter((m) => m.regionId === regionId).sort((a, b) => a.username.localeCompare(b.username) || a.id.localeCompare(b.id));
+	const own = cities.find((c) => c.accountId === accountId);
+	const last = own?.regionChangedAt ? Date.parse(own.regionChangedAt) : null;
+	const next = last !== null && last + 2592e6 > now ? last + REGION_CHANGE_COOLDOWN_MS : null;
+	return {
+		ok: true,
+		region: {
+			regionId,
+			cityCount: cities.length,
+			maxCities: MARKET.regionMaxCities,
+			nextChangeAt: next,
+			cities: cities.map((r) => ({
+				cityId: r.id,
+				ownerName: r.username,
+				level: r.level,
+				population: r.population
+			}))
+		}
+	};
+}
+/**
+* Moves the Account's City to `targetRegionId`. With a single Region per
+* installation every target resolves to `same_region`.
+*/
+async function changeRegion(accountId, targetRegionId, now = Date.now()) {
+	await ensureRegion(accountId);
+	await currentRegionId();
+	const loaded = await loadCity(accountId);
+	if (!loaded.ok) return {
+		ok: false,
+		error: ERROR_CODES.notFound
+	};
+	const city = loaded.city;
+	const check = checkRegionChange({
+		currentRegionId: city.regionId,
+		target: {
+			id: targetRegionId,
+			cityCount: 1
+		},
+		lastChangedAt: city.regionChangedAt ? city.regionChangedAt.getTime() : null,
+		now
+	});
+	if (!check.ok) {
+		if (check.error === "region_cooldown") {
+			const retryAt = (city.regionChangedAt?.getTime() ?? now) + REGION_CHANGE_COOLDOWN_MS;
+			return {
+				ok: false,
+				error: ERROR_CODES.regionCooldown,
+				fields: { region: "cooldown" },
+				retryAt
+			};
+		}
+		if (check.error === "region_full") return {
+			ok: false,
+			error: ERROR_CODES.regionFull,
+			fields: { region: "full" }
+		};
+		if (check.error === "same_region") return {
+			ok: false,
+			error: ERROR_CODES.invalidRequest,
+			fields: { regionId: "same_region" }
+		};
+		return {
+			ok: false,
+			error: ERROR_CODES.notFound,
+			fields: { regionId: "unknown_region" }
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.invalidRequest,
+		fields: { regionId: "unknown_region" }
+	};
+}
+// lib/server/accounts.ts
+var ACCOUNT_TABLE = "account";
+async function getAccount(accountId, r = getRedis()) {
+	return docGet(ACCOUNT_TABLE, accountId, r);
+}
+async function putAccount(account, r = getRedis()) {
+	await docSet(ACCOUNT_TABLE, account.id, account, r);
+}
+/**
+* Returns the Account for `accountId`, creating the record and the initial
+* City on first use. Idempotent: concurrent first requests converge on the
+* same City because `createCity` is atomic.
+*/
+async function ensureAccount(accountId, username, r = getRedis()) {
+	let account = await getAccount(accountId, r);
+	if (!account) {
+		account = {
+			id: accountId,
+			username: username ?? currentUsername() ?? accountId,
+			createdAt: Date.now()
+		};
+		await putAccount(account, r);
+	}
+	const regionId = await currentRegionId(r);
+	const city = await createCity(accountId, createInitialCity(`city-${accountId}`, Date.now()), {
+		regionId,
+		username: account.username,
+		redis: r
+	});
+	return {
+		ok: true,
+		accountId,
+		username: account.username,
+		cityCreated: city.ok
+	};
+}
 // lib/server/clubs.ts
 var CLUBS_TABLE = "clubs";
 var MEMBERS_TABLE = "club_members";
@@ -21622,7 +22206,7 @@ async function viewOf$1(club, r) {
 		memberCount: views.length
 	};
 }
-var fail$11 = (error, fields) => ({
+var fail$12 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -21634,8 +22218,8 @@ function validName(raw) {
 async function createClub(accountId, rawName, open = true) {
 	const r = getRedis();
 	const name = validName(rawName);
-	if (!name) return fail$11(ERROR_CODES.invalidRequest, { name: "invalid" });
-	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$11(ERROR_CODES.invalidRequest, { club: "already_in_club" });
+	if (!name) return fail$12(ERROR_CODES.invalidRequest, { name: "invalid" });
+	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$12(ERROR_CODES.invalidRequest, { club: "already_in_club" });
 	const club = {
 		id: randomUUID(),
 		name,
@@ -21660,9 +22244,9 @@ async function createClub(accountId, rawName, open = true) {
 async function joinClub(accountId, clubId) {
 	const r = getRedis();
 	const club = await loadClub(clubId, r);
-	if (!club) return fail$11(ERROR_CODES.notFound);
-	if (!club.open) return fail$11(ERROR_CODES.invalidRequest, { club: "invite_only" });
-	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$11(ERROR_CODES.invalidRequest, { club: "already_in_club" });
+	if (!club) return fail$12(ERROR_CODES.notFound);
+	if (!club.open) return fail$12(ERROR_CODES.invalidRequest, { club: "invite_only" });
+	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$12(ERROR_CODES.invalidRequest, { club: "already_in_club" });
 	await docSet(MEMBERS_TABLE, `${clubId}:${accountId}`, {
 		id: `${clubId}:${accountId}`,
 		clubId,
@@ -21679,8 +22263,8 @@ async function inviteToClub(accountId, targetId) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
 	const club = mine ? await loadClub(mine.clubId, r) : void 0;
-	if (!club) return fail$11(ERROR_CODES.notFound);
-	if (!await getAccount(targetId, r)) return fail$11(ERROR_CODES.notFound);
+	if (!club) return fail$12(ERROR_CODES.notFound);
+	if (!await getAccount(targetId, r)) return fail$12(ERROR_CODES.notFound);
 	if (!(await membersOf(club.id, r)).some((m) => m.accountId === targetId)) await docSet(MEMBERS_TABLE, `${club.id}:${targetId}`, {
 		id: `${club.id}:${targetId}`,
 		clubId: club.id,
@@ -21693,8 +22277,8 @@ async function inviteToClub(accountId, targetId) {
 async function leaveClub(accountId) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
-	if (!mine) return fail$11(ERROR_CODES.notFound);
-	if ((await loadClub(mine.clubId, r))?.ownerId === accountId) return fail$11(ERROR_CODES.invalidRequest, { club: "transfer_ownership_first" });
+	if (!mine) return fail$12(ERROR_CODES.notFound);
+	if ((await loadClub(mine.clubId, r))?.ownerId === accountId) return fail$12(ERROR_CODES.invalidRequest, { club: "transfer_ownership_first" });
 	await r.del(`doc:${MEMBERS_TABLE}:${mine.id}`);
 	return { ok: true };
 }
@@ -21702,9 +22286,9 @@ async function removeClubMember(accountId, targetId) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
 	const club = mine ? await loadClub(mine.clubId, r) : void 0;
-	if (!club || club.ownerId !== accountId && mine?.role !== "officer") return fail$11(ERROR_CODES.notFound);
+	if (!club || club.ownerId !== accountId && mine?.role !== "officer") return fail$12(ERROR_CODES.notFound);
 	const target = (await membersOf(club.id, r)).find((m) => m.accountId === targetId);
-	if (!target || target.role === "owner") return fail$11(ERROR_CODES.notFound);
+	if (!target || target.role === "owner") return fail$12(ERROR_CODES.notFound);
 	await r.del(`doc:${MEMBERS_TABLE}:${target.id}`);
 	return { ok: true };
 }
@@ -21712,9 +22296,9 @@ async function transferClubOwnership(accountId, targetId) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
 	const club = mine ? await loadClub(mine.clubId, r) : void 0;
-	if (!club || club.ownerId !== accountId) return fail$11(ERROR_CODES.notFound);
+	if (!club || club.ownerId !== accountId) return fail$12(ERROR_CODES.notFound);
 	const target = (await membersOf(club.id, r)).find((m) => m.accountId === targetId);
-	if (!target) return fail$11(ERROR_CODES.notFound);
+	if (!target) return fail$12(ERROR_CODES.notFound);
 	club.ownerId = targetId;
 	target.role = "owner";
 	mine.role = "member";
@@ -21727,9 +22311,9 @@ async function setClubMemberRole(accountId, targetId, role) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
 	const club = mine ? await loadClub(mine.clubId, r) : void 0;
-	if (!club || club.ownerId !== accountId) return fail$11(ERROR_CODES.notFound);
+	if (!club || club.ownerId !== accountId) return fail$12(ERROR_CODES.notFound);
 	const target = (await membersOf(club.id, r)).find((m) => m.accountId === targetId && m.role !== "owner");
-	if (!target) return fail$11(ERROR_CODES.notFound);
+	if (!target) return fail$12(ERROR_CODES.notFound);
 	target.role = role;
 	await docSet(MEMBERS_TABLE, target.id, target, r);
 	return { ok: true };
@@ -21748,8 +22332,7 @@ async function listJoinableClubs(accountId, limit = 50) {
 	return await Promise.all(clubs.filter((c) => c.open && c.id !== mine?.clubId).slice(0, limit).map((c) => viewOf$1(c, r)));
 }
 // lib/server/cityWars.ts
-var cityWars_exports = /* @__PURE__ */ __exportAll({ recordCityWarAction: () => recordCityWarAction });
-var fail$10 = (error, fields) => ({
+var fail$11 = (error, fields) => ({
 	ok: false,
 	error,
 	...fields ? { fields } : {}
@@ -21819,12 +22402,12 @@ async function joinMatchmaking(accountId) {
 	const r = getRedis();
 	const now = Date.now();
 	const club = await getOwnClub(accountId);
-	if (!club) return fail$10(ERROR_CODES.notFound, { club: "no_club" });
+	if (!club) return fail$11(ERROR_CODES.notFound, { club: "no_club" });
 	const existing = await allRounds(r);
-	for (const d of existing) if (!d.round.settled && d.memberClub[accountId]) return fail$10(ERROR_CODES.invalidRequest, { queue: "already_in_round" });
+	for (const d of existing) if (!d.round.settled && d.memberClub[accountId]) return fail$11(ERROR_CODES.invalidRequest, { queue: "already_in_round" });
 	if (await queueOf(accountId, r)) return { ok: true };
 	const elig = matchmakingEligibility(club.members.length, false);
-	if (!elig.ok) return fail$10(ERROR_CODES.invalidRequest, { queue: elig.reason ?? "ineligible" });
+	if (!elig.ok) return fail$11(ERROR_CODES.invalidRequest, { queue: elig.reason ?? "ineligible" });
 	await docSet(QUEUE_TABLE, accountId, {
 		accountId,
 		joinedAt: now
@@ -21833,7 +22416,7 @@ async function joinMatchmaking(accountId) {
 }
 async function cancelMatchmaking(accountId) {
 	const r = getRedis();
-	if (!await queueOf(accountId, r)) return fail$10(ERROR_CODES.notFound);
+	if (!await queueOf(accountId, r)) return fail$11(ERROR_CODES.notFound);
 	await r.del(`doc:${QUEUE_TABLE}:${accountId}`);
 	return { ok: true };
 }
@@ -22023,10 +22606,10 @@ async function getCityWar(accountId, now = Date.now()) {
 async function loadRoundContext(accountId, now) {
 	const r = getRedis();
 	const club = await getOwnClub(accountId);
-	if (!club) return { error: fail$10(ERROR_CODES.notFound, { club: "no_club" }) };
+	if (!club) return { error: fail$11(ERROR_CODES.notFound, { club: "no_club" }) };
 	const rounds = (await allRounds(r)).filter((d) => d.memberClub[accountId] && !d.round.settled);
 	const active = rounds.find((d) => isRoundActive(d.round, now)) ?? rounds.find((d) => isRoundPreparing(d.round, now));
-	if (!active) return { error: fail$10(ERROR_CODES.invalidRequest, { round: "no_active_round" }) };
+	if (!active) return { error: fail$11(ERROR_CODES.invalidRequest, { round: "no_active_round" }) };
 	return {
 		doc: active,
 		clubId: club.id,
@@ -22042,7 +22625,7 @@ async function combatGuard(input) {
 	try {
 		replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, kv);
 	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return { error: fail$10(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" }) };
+		if (e instanceof IdempotencyMismatchError) return { error: fail$11(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" }) };
 		throw e;
 	}
 	if (replay) return { error: {
@@ -22053,8 +22636,8 @@ async function combatGuard(input) {
 		points: replay.result.points ?? 0
 	} };
 	const loaded = await loadCity(input.accountId, { redis: r });
-	if (!loaded.ok) return { error: fail$10(ERROR_CODES.notFound) };
-	if (loaded.city.version !== input.cityVersion) return { error: fail$10(ERROR_CODES.versionConflict) };
+	if (!loaded.ok) return { error: fail$11(ERROR_CODES.notFound) };
+	if (loaded.city.version !== input.cityVersion) return { error: fail$11(ERROR_CODES.versionConflict) };
 	const rc = await loadRoundContext(input.accountId, now);
 	if ("error" in rc) return { error: rc.error };
 	return {
@@ -22100,8 +22683,8 @@ async function commitCombat(input, ctx, stored, next, points, reason, extra = {}
 		}
 	});
 	if (committed.ok) return body;
-	if (committed.error === ERROR_CODES.versionConflict) return fail$10(ERROR_CODES.versionConflict);
-	return fail$10(committed.error);
+	if (committed.error === ERROR_CODES.versionConflict) return fail$11(ERROR_CODES.versionConflict);
+	return fail$11(committed.error);
 }
 /** Attacks a rival member (or plays a defence action) for Club points (Req 7.1-7.7). */
 async function performAttack(input) {
@@ -22109,21 +22692,21 @@ async function performAttack(input) {
 	if ("error" in guard) return guard.error;
 	const { ctx, loaded } = guard;
 	const now = (input.clock ?? Date.now)();
-	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
+	if (!isRoundActive(ctx.doc.round, now)) return fail$11(ERROR_CODES.invalidRequest, { round: "not_active" });
 	const settled = settle(loaded.state, now).state;
 	const def = ATTACK_ACTIONS[input.actionId];
 	const isDefence = def?.kind === "defence";
 	if (isDefence) {
 		const remaining_cd = cooldownRemaining(input.actionId, void 0, now);
-		if (remaining_cd > 0) return fail$10(ERROR_CODES.invalidRequest, { cooldown: String(remaining_cd) });
+		if (remaining_cd > 0) return fail$11(ERROR_CODES.invalidRequest, { cooldown: String(remaining_cd) });
 	} else {
-		if (!def || def.kind !== "attack") return fail$10(ERROR_CODES.invalidRequest, { action: "unknown_action" });
-		if (!input.targetAccountId) return fail$10(ERROR_CODES.invalidRequest, { target: "required" });
+		if (!def || def.kind !== "attack") return fail$11(ERROR_CODES.invalidRequest, { action: "unknown_action" });
+		if (!input.targetAccountId) return fail$11(ERROR_CODES.invalidRequest, { target: "required" });
 		const targetClub = ctx.doc.memberClub[input.targetAccountId];
-		if (!targetClub || targetClub === ctx.clubId) return fail$10(ERROR_CODES.invalidRequest, { target: "invalid" });
+		if (!targetClub || targetClub === ctx.clubId) return fail$11(ERROR_CODES.invalidRequest, { target: "invalid" });
 	}
 	const charged = chargeAttackCost(settled, input.actionId);
-	if (!charged.ok) return fail$10(ERROR_CODES.insufficientFunds);
+	if (!charged.ok) return fail$11(ERROR_CODES.insufficientFunds);
 	let damaged;
 	const targetId = input.targetAccountId;
 	if (!isDefence && targetId) {
@@ -22153,12 +22736,12 @@ async function playDisasterCard(input) {
 	if ("error" in guard) return guard.error;
 	const { ctx, loaded } = guard;
 	const now = (input.clock ?? Date.now)();
-	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
+	if (!isRoundActive(ctx.doc.round, now)) return fail$11(ERROR_CODES.invalidRequest, { round: "not_active" });
 	const targetClub = ctx.doc.memberClub[input.targetAccountId];
-	if (!targetClub || targetClub === ctx.clubId) return fail$10(ERROR_CODES.invalidRequest, { target: "invalid" });
+	if (!targetClub || targetClub === ctx.clubId) return fail$11(ERROR_CODES.invalidRequest, { target: "invalid" });
 	const owned = loaded.state.disasterCards?.[input.cardId] ?? 0;
 	const r = applyDisasterCard(input.cardId, owned, now);
-	if (!r.ok) return fail$10(ERROR_CODES.invalidRequest, { card: String(r.error) });
+	if (!r.ok) return fail$11(ERROR_CODES.invalidRequest, { card: String(r.error) });
 	const points = r.points;
 	return commitCombat(input, ctx, loaded, {
 		...loaded.state,
@@ -22177,9 +22760,9 @@ async function repairWarDamage(input) {
 	if ("error" in guard) return guard.error;
 	const { ctx, loaded } = guard;
 	const now = (input.clock ?? Date.now)();
-	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
+	if (!isRoundActive(ctx.doc.round, now)) return fail$11(ERROR_CODES.invalidRequest, { round: "not_active" });
 	const r = repairBuilding(settle(loaded.state, now).state, input.buildingId);
-	if (!r.ok) return fail$10(ERROR_CODES.invalidRequest, { repair: String(r.error) });
+	if (!r.ok) return fail$11(ERROR_CODES.invalidRequest, { repair: String(r.error) });
 	return commitCombat(input, ctx, loaded, r.state, 0, "city_war_repair", { repaired: {
 		buildingId: input.buildingId,
 		cost: r.cost
@@ -22191,19 +22774,1168 @@ async function attackMonster(input) {
 	if ("error" in guard) return guard.error;
 	const { ctx, loaded } = guard;
 	const now = (input.clock ?? Date.now)();
-	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
-	if (!ctx.doc.monster || ctx.doc.monster.status !== "alive") return fail$10(ERROR_CODES.invalidRequest, { monster: "none" });
+	if (!isRoundActive(ctx.doc.round, now)) return fail$11(ERROR_CODES.invalidRequest, { round: "not_active" });
+	if (!ctx.doc.monster || ctx.doc.monster.status !== "alive") return fail$11(ERROR_CODES.invalidRequest, { monster: "none" });
 	const settled = settle(loaded.state, now).state;
 	const def = ATTACK_ACTIONS[input.actionId];
-	if (!def || def.kind !== "defence" || (def.monsterDamage ?? 0) <= 0) return fail$10(ERROR_CODES.invalidRequest, { action: "not_a_monster_action" });
+	if (!def || def.kind !== "defence" || (def.monsterDamage ?? 0) <= 0) return fail$11(ERROR_CODES.invalidRequest, { action: "not_a_monster_action" });
 	const charged = chargeAttackCost(settled, input.actionId);
-	if (!charged.ok) return fail$10(ERROR_CODES.insufficientFunds);
+	if (!charged.ok) return fail$11(ERROR_CODES.insufficientFunds);
 	const damage = monsterDamageOf(input.actionId);
 	ctx.doc.monster = applyMonsterDamage(ctx.doc.monster, input.accountId, damage);
 	if (ctx.doc.monster.status === "defeated") ctx.doc.monster = closeMonsterRound(ctx.doc.monster);
 	const points = Math.floor(damage / 10);
 	return commitCombat(input, ctx, loaded, charged.state, points, "city_war_monster", { monster: monsterView(ctx.doc.monster) });
 }
+// lib/game/leaderboard.ts
+/**
+* Pure Leaderboard ranking (Req 21.5, 21.9, 21.10). Players are ordered by
+* metric value descending, then by the earliest time the metric reached its
+* current value, then by the lowest Account id. The comparison is a strict
+* total order over distinct Account ids.
+*/
+var LEADERBOARD_METRICS = [
+	"population",
+	"level",
+	"achievements",
+	"trade_volume",
+	"exports",
+	"wealth",
+	"buildings",
+	"weekly_trade_volume"
+];
+function compareStrings(a, b) {
+	return a < b ? -1 : a > b ? 1 : 0;
+}
+function compareEntries(a, b) {
+	if (a.value !== b.value) return b.value - a.value;
+	if (a.reachedAt !== b.reachedAt) return a.reachedAt - b.reachedAt;
+	return compareStrings(a.accountId, b.accountId);
+}
+/** Ranks every entry 1..n. Duplicate Account ids keep only the first occurrence. */
+function rankEntries(entries) {
+	const seen = /* @__PURE__ */ new Set();
+	return entries.filter((e) => seen.has(e.accountId) ? false : (seen.add(e.accountId), true)).sort(compareEntries).map((e, i) => ({
+		...e,
+		rank: i + 1
+	}));
+}
+// lib/game/regionEvents.ts
+/**
+* Regional_Event templates and pure logic (Req 23). Events recur on a fixed
+* cycle anchored at EVENT_EPOCH_MS, so the start and end of the event window
+* containing a Server_Time depend only on the template and that time (23.1).
+* All times are whole seconds in ms.
+*/
+var EVENT_EPOCH_MS = 17e11;
+var HOUR = 36e5;
+var EVENT_TEMPLATES = [{
+	id: "builders_rush",
+	name: "Builders' Rush",
+	periodMs: 24 * HOUR,
+	durationMs: 6 * HOUR,
+	points: {
+		placeBuilding: 10,
+		upgradeBuilding: 15,
+		expandPlot: 25
+	},
+	tiers: [
+		{
+			maxRank: 1,
+			simoleons: 1e3
+		},
+		{
+			maxRank: 3,
+			simoleons: 500
+		},
+		{
+			maxRank: 10,
+			simoleons: 200
+		}
+	],
+	participation: 50
+}, {
+	id: "production_sprint",
+	name: "Production Sprint",
+	periodMs: 12 * HOUR,
+	durationMs: 3 * HOUR,
+	points: {
+		startProductionJob: 5,
+		startFactoryJob: 8,
+		startCraftJob: 8,
+		collectBuildingOutput: 3
+	},
+	tiers: [
+		{
+			maxRank: 1,
+			simoleons: 600
+		},
+		{
+			maxRank: 3,
+			simoleons: 300
+		},
+		{
+			maxRank: 10,
+			simoleons: 120
+		}
+	],
+	participation: 30
+}];
+function getTemplate(id) {
+	return EVENT_TEMPLATES.find((t) => t.id === id);
+}
+/**
+* The most recent event window of `template` that has started at `serverTime`
+* (it may already have ended). Deterministic: same inputs, same output.
+*/
+function eventWindow(template, serverTime) {
+	const t = Math.floor(serverTime / 1e3) * 1e3;
+	const startsAt = EVENT_EPOCH_MS + Math.floor((t - EVENT_EPOCH_MS) / template.periodMs) * template.periodMs;
+	return {
+		startsAt,
+		endsAt: startsAt + template.durationMs
+	};
+}
+/** The window containing `serverTime`, or null when the template is between windows. */
+function activeWindow$1(template, serverTime) {
+	const w = eventWindow(template, serverTime);
+	return serverTime >= w.startsAt && serverTime < w.endsAt ? w : null;
+}
+/** Points the template awards for an Action kind (0 when it does not qualify). */
+function pointsFor(template, actionKind) {
+	const p = Object.prototype.hasOwnProperty.call(template.points, actionKind) ? template.points[actionKind] : 0;
+	return Number.isFinite(p) && p > 0 ? p : 0;
+}
+/**
+* Adds an Action's points to a participant's score. An Action at or after
+* `endsAt` (or before `startsAt`), or one that earns no points, leaves the
+* scores unchanged (Req 23.7). Returns the same object in that case.
+*/
+function addScore(scores, template, window, accountId, actionKind, actionTime) {
+	if (actionTime < window.startsAt || actionTime >= window.endsAt) return scores;
+	const pts = pointsFor(template, actionKind);
+	if (pts === 0) return scores;
+	const prev = scores[accountId]?.points ?? 0;
+	return {
+		...scores,
+		[accountId]: {
+			points: prev + pts,
+			reachedAt: actionTime
+		}
+	};
+}
+/** Ranks participants with score > 0 by the Req 21.5 rule; zero scores are excluded (Req 23.4). */
+function rankScores(scores) {
+	return rankEntries(Object.entries(scores).filter(([, s]) => s.points > 0).map(([accountId, s]) => ({
+		accountId,
+		value: s.points,
+		reachedAt: s.reachedAt
+	})));
+}
+/** Simoleons for a rank under the template's tiers. */
+function rewardForRank(template, rank) {
+	for (const tier of template.tiers) if (rank <= tier.maxRank) return tier.simoleons;
+	return template.participation;
+}
+/**
+* Rewards owed by an ended event: one entry per ranked participant that is not
+* already in `alreadyRewarded` (Req 23.3, 23.4, 23.6).
+*/
+function planRewards(template, scores, alreadyRewarded) {
+	const done = new Set(alreadyRewarded);
+	return rankScores(scores).filter((e) => !done.has(e.accountId)).map((e) => ({
+		accountId: e.accountId,
+		rank: e.rank,
+		simoleons: rewardForRank(template, e.rank)
+	})).filter((r) => r.simoleons > 0);
+}
+var TABLE$7 = "event";
+async function allEvents(r = getRedis()) {
+	return tableAll(TABLE$7, r);
+}
+async function saveEvent(e, r) {
+	await docSet(TABLE$7, e.id, e, r);
+}
+/** Creates the region's active event windows lazily (Req 23.1, 23.2). */
+async function ensureActiveEvents(_db, regionId, now) {
+	const r = getRedis();
+	const existing = await allEvents(r);
+	for (const t of EVENT_TEMPLATES) {
+		const win = activeWindow$1(t, now);
+		if (!win) continue;
+		if (existing.some((e) => e.templateId === t.id && e.regionId === regionId && e.startsAt === win.startsAt && !e.settled)) continue;
+		await saveEvent({
+			id: `${regionId}:${t.id}:${win.startsAt}`,
+			regionId,
+			templateId: t.id,
+			startsAt: win.startsAt,
+			endsAt: win.endsAt,
+			scores: {},
+			rewarded: [],
+			settled: false
+		}, r);
+	}
+}
+/** Scores one Action against every active event of the region (Req 23.7). Runs inside the Action commit. */
+async function recordEventAction(_db, accountId, regionId, actionKind, now = Date.now()) {
+	if (!EVENT_TEMPLATES.some((t) => t.points[actionKind] > 0)) return;
+	const r = getRedis();
+	const events = (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now);
+	for (const e of events) {
+		const t = getTemplate(e.templateId);
+		if (!t) continue;
+		if ((t.points[actionKind] ?? 0) <= 0) continue;
+		e.scores = addScore(e.scores, t, {
+			startsAt: e.startsAt,
+			endsAt: e.endsAt
+		}, accountId, actionKind, now);
+		await saveEvent(e, r);
+	}
+}
+/** Settles due events: ranks scores, grants tier rewards once per account (Req 23.3-23.6). */
+async function settleDueEvents(now = Date.now(), filter = {}) {
+	const r = getRedis();
+	const due = (await allEvents(r)).filter((e) => !e.settled && e.endsAt <= now && (!filter.regionId || e.regionId === filter.regionId));
+	let settled = 0;
+	for (const e of due) {
+		const t = getTemplate(e.templateId);
+		if (!t) {
+			e.settled = true;
+			await saveEvent(e, r);
+			continue;
+		}
+		const plan = planRewards(t, e.scores, e.rewarded);
+		for (const reward of plan) {
+			if (e.rewarded.includes(reward.accountId)) continue;
+			const loaded = await loadCity(reward.accountId, { redis: r });
+			if (!loaded.ok) continue;
+			const before = loaded.city.state;
+			const after = {
+				...before,
+				simoleons: Math.min(CURRENCY.cap, before.simoleons + reward.simoleons)
+			};
+			if ((await commitCity(reward.accountId, after, loaded.city.version, {
+				redis: r,
+				extra: async (txn) => {
+					await writeLedger(txn, reward.accountId, loaded.city.id, before, after, `event_reward:${e.templateId}`, now);
+					await writeAudit(txn, reward.accountId, "event_reward", {
+						eventId: e.id,
+						simoleons: reward.simoleons
+					}, now);
+				}
+			})).ok) e.rewarded.push(reward.accountId);
+		}
+		e.settled = true;
+		await saveEvent(e, r);
+		settled++;
+	}
+	return settled;
+}
+/** Active events of the Account's Region (creates them lazily, settles due ones first). */
+async function listActiveEvents(accountId, now = Date.now()) {
+	const r = getRedis();
+	const regionId = (await allCityMeta(r)).find((m) => m.accountId === accountId)?.regionId ?? null;
+	if (!regionId) return {
+		ok: false,
+		error: ERROR_CODES.notFound,
+		fields: { region: "no_region" }
+	};
+	await settleDueEvents(now, { regionId });
+	await ensureActiveEvents(r, regionId, now);
+	const events = [];
+	for (const row of (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now).sort((a, b) => a.endsAt - b.endsAt)) {
+		const t = getTemplate(row.templateId);
+		if (!t) continue;
+		const ranked = rankScores(row.scores);
+		const own = ranked.find((e2) => e2.accountId === accountId);
+		events.push({
+			id: row.id,
+			templateId: row.templateId,
+			name: t.name,
+			startsAt: row.startsAt,
+			endsAt: row.endsAt,
+			remainingSeconds: Math.max(0, Math.ceil((row.endsAt - now) / 1e3)),
+			ownScore: row.scores[accountId]?.points ?? 0,
+			ownRank: own?.rank ?? null,
+			top: ranked.slice(0, 10).map((e2) => ({
+				rank: e2.rank,
+				accountId: e2.accountId,
+				score: e2.value
+			}))
+		});
+	}
+	return {
+		ok: true,
+		events,
+		serverTime: now
+	};
+}
+// lib/game/seasons.ts
+var DAY$1 = 864e5;
+var SEASON_EPOCH_MS = 17e11;
+var SEASON_CONFIG = {
+	lengthMs: 28 * DAY$1,
+	points: {
+		placeBuilding: 5,
+		upgradeBuilding: 8,
+		expandPlot: 12,
+		collectTaxes: 1
+	},
+	tiers: [
+		{
+			threshold: 50,
+			simoleons: 500
+		},
+		{
+			threshold: 150,
+			simoleons: 1500
+		},
+		{
+			threshold: 400,
+			simoleons: 4e3
+		}
+	]
+};
+/** Season number (0-based) containing `now`. */
+function seasonAt(now, cfg = SEASON_CONFIG) {
+	return Math.floor((now - SEASON_EPOCH_MS) / cfg.lengthMs);
+}
+function seasonEnd(season, cfg = SEASON_CONFIG) {
+	return SEASON_EPOCH_MS + (season + 1) * cfg.lengthMs;
+}
+/** Req 27.10: every reached, unclaimed tier index, ascending (includes all tiers crossed at once). */
+function claimableTiers(p, cfg = SEASON_CONFIG) {
+	const out = [];
+	cfg.tiers.forEach((t, i) => {
+		if (p.progress >= t.threshold && !p.claimed.includes(i)) out.push(i);
+	});
+	return out;
+}
+/** Req 27.10, 27.11: grants a reached tier once; otherwise rejects with a reason and no reward. */
+function claimTier(p, tier, cfg = SEASON_CONFIG) {
+	const t = cfg.tiers[tier];
+	if (!t) return {
+		ok: false,
+		error: "unknown_tier"
+	};
+	if (p.claimed.includes(tier)) return {
+		ok: false,
+		error: "tier_already_claimed"
+	};
+	if (p.progress < t.threshold) return {
+		ok: false,
+		error: "tier_not_reached"
+	};
+	return {
+		ok: true,
+		progress: {
+			...p,
+			claimed: [...p.claimed, tier]
+		},
+		simoleons: t.simoleons
+	};
+}
+// lib/server/seasons.ts
+var fail$10 = (error, fields) => ({
+	ok: false,
+	error,
+	fields
+});
+var seasonDocKey = (season, accountId) => `season:${season}:${accountId}`;
+async function readRow(r, season, accountId) {
+	return await docGet("season", seasonDocKey(season, accountId), r) ?? {
+		progress: 0,
+		claimed: [],
+		forfeited: [],
+		forfeitedAt: null
+	};
+}
+async function writeRow(r, season, accountId, row) {
+	await docSet("season", seasonDocKey(season, accountId), row, r);
+}
+function toProgress(season, row) {
+	return {
+		season,
+		progress: row.progress,
+		claimed: row.claimed
+	};
+}
+/** Adds the Config progress for a qualifying Action to the current Season (Req 27.9). */
+async function recordSeasonAction(db, accountId, actionKind, now = Date.now()) {
+	const pts = SEASON_CONFIG.points[actionKind];
+	if (!(pts > 0)) return;
+	const r = getRedis();
+	const season = seasonAt(now);
+	const row = await readRow(r, season, accountId);
+	row.progress += pts;
+	await writeRow(r, season, accountId, row);
+}
+async function getSeason(accountId, now = Date.now()) {
+	const season = seasonAt(now);
+	const p = toProgress(season, await readRow(getRedis(), season, accountId));
+	const open = new Set(claimableTiers(p));
+	const endsAt = seasonEnd(season);
+	return {
+		season,
+		endsAt,
+		remainingSeconds: Math.max(0, Math.ceil((endsAt - now) / 1e3)),
+		progress: p.progress,
+		tiers: SEASON_CONFIG.tiers.map((t, i) => ({
+			index: i,
+			threshold: t.threshold,
+			simoleons: t.simoleons,
+			claimable: open.has(i),
+			claimed: p.claimed.includes(i)
+		})),
+		serverTime: now
+	};
+}
+/** Req 27.10, 27.11: grants a reached tier of the current Season once. */
+async function claimSeasonTier(accountId, tier, now = Date.now()) {
+	const r = getRedis();
+	const loaded = await loadCity(accountId, { redis: r });
+	if (!loaded.ok) return fail$10(ERROR_CODES.notFound);
+	const season = seasonAt(now);
+	const row = await readRow(r, season, accountId);
+	const res = claimTier(toProgress(season, row), tier);
+	if (!res.ok) return fail$10(res.error === "unknown_tier" ? ERROR_CODES.notFound : ERROR_CODES.invalidRequest, { reason: res.error });
+	const before = loaded.city.state;
+	const after = {
+		...before,
+		simoleons: Math.min(CURRENCY.cap, before.simoleons + res.simoleons)
+	};
+	row.claimed = [...res.progress.claimed];
+	if (!(await commitCity(accountId, after, loaded.city.version, {
+		redis: r,
+		extra: async (txn) => {
+			await writeRow(r, season, accountId, row);
+			await writeLedger(txn, accountId, loaded.city.id, before, after, "season_reward", now);
+			await writeAudit(txn, accountId, "season_reward", {
+				season,
+				tier,
+				simoleons: res.simoleons
+			}, now);
+		}
+	})).ok) return fail$10(ERROR_CODES.versionConflict);
+	return {
+		ok: true,
+		simoleons: res.simoleons
+	};
+}
+// lib/server/pipeline.ts
+/** Returns the violated limit, or null when every balance and quantity is in range (Req 10.2, 10.3). */
+function findLimitViolation(before, after) {
+	for (const c of ["simoleons", "cityCash"]) {
+		const v = after[c];
+		if (!Number.isFinite(v) || v < 0) return ERROR_CODES.limitExceeded;
+		if (v > CURRENCY.cap && v > before[c]) return ERROR_CODES.limitExceeded;
+	}
+	for (const qty of Object.values(after.inventory ?? {})) if (typeof qty === "number" && (!Number.isFinite(qty) || qty < 0)) return ERROR_CODES.limitExceeded;
+	for (const [id, qty] of Object.entries(after.specialItems ?? {})) {
+		const max = SPECIAL_ITEMS[id]?.maxHeld ?? 1e400;
+		if (typeof qty !== "number" || !Number.isFinite(qty) || qty < 0) return ERROR_CODES.limitExceeded;
+		if (qty > max && qty > (before.specialItems?.[id] ?? 0)) return ERROR_CODES.limitExceeded;
+	}
+	const used = storageUsed(after.inventory);
+	if (used > storageCapacity(after) && used > storageUsed(before.inventory)) return ERROR_CODES.storageFull;
+	return null;
+}
+var MAX_ATTEMPTS$1 = 4;
+/** Applies one Action to an Account's City with optimistic concurrency. */
+async function runAction(input) {
+	const clock = input.clock ?? Date.now;
+	const r = getRedis();
+	for (let attempt = 0; attempt < MAX_ATTEMPTS$1; attempt++) {
+		const loaded = await loadCity(input.accountId, { redis: r });
+		if (!loaded.ok) return loaded.error === ERROR_CODES.newerVersion ? { kind: "newer_version" } : { kind: "not_found" };
+		const stored = loaded.city;
+		const now = clock();
+		let replay;
+		try {
+			replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, r);
+		} catch (e) {
+			if (e instanceof IdempotencyMismatchError) return { kind: "key_reuse" };
+			throw e;
+		}
+		if (replay) return {
+			kind: "replayed",
+			body: replay.result
+		};
+		if (stored.version !== input.cityVersion) return {
+			kind: "version_conflict",
+			city: settle(stored.state, now).state,
+			cityVersion: stored.version,
+			serverTime: now
+		};
+		const settled = settle(stored.state, now).state;
+		const granted = grantedRewardBuildings(await claimedRewardIds(input.accountId, r));
+		const result = input.apply(settled, now, input.idempotencyKey, granted);
+		if (!result.ok) return {
+			kind: "engine_rejected",
+			code: result.error.code,
+			message: result.error.message,
+			serverTime: now
+		};
+		const next = result.state;
+		const violation = findLimitViolation(stored.state, next);
+		if (violation) return {
+			kind: "limit_exceeded",
+			code: violation,
+			serverTime: now
+		};
+		let body;
+		const committed = await commitCity(input.accountId, next, stored.version, {
+			redis: r,
+			lastSettledAt: new Date(now),
+			extra: async (txn) => {
+				await writeLedger(txn, input.accountId, stored.id, stored.state, next, input.reason, now);
+				if (stored.regionId) await recordEventAction(txn, input.accountId, stored.regionId, input.reason, now);
+				await recordSeasonAction(txn, input.accountId, input.reason, now);
+				await recordCityWarAction(txn, input.accountId, input.reason, now);
+				body = {
+					city: next,
+					cityVersion: stored.version + 1,
+					serverTime: now,
+					events: result.events ?? []
+				};
+				await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+			}
+		});
+		if (committed.ok) return {
+			kind: "applied",
+			body
+		};
+		if (committed.error === ERROR_CODES.versionConflict) continue;
+		return committed.error === ERROR_CODES.notFound ? { kind: "not_found" } : {
+			kind: "version_conflict",
+			city: stored.state,
+			cityVersion: stored.version,
+			serverTime: now
+		};
+	}
+	const loaded = await loadCity(input.accountId, { redis: r });
+	if (!loaded.ok) return { kind: "not_found" };
+	return {
+		kind: "version_conflict",
+		city: settle(loaded.city.state, clock()).state,
+		cityVersion: loaded.city.version,
+		serverTime: clock()
+	};
+}
+/** Maps a pipeline result to the HTTP response (design: Engine rejections are 200 with `ok: false`). */
+function toActionResponse(ctx, r) {
+	switch (r.kind) {
+		case "applied": return Response.json({
+			ok: true,
+			...r.body
+		});
+		case "replayed": return Response.json(r.body);
+		case "version_conflict":
+			logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.versionConflict);
+			return Response.json({
+				ok: false,
+				error: ERROR_CODES.versionConflict,
+				city: r.city,
+				cityVersion: r.cityVersion,
+				serverTime: r.serverTime
+			}, { status: 409 });
+		case "engine_rejected":
+			logRejection(ctx.requestId, ctx.accountId, r.code);
+			return Response.json({
+				ok: false,
+				error: r.code,
+				message: r.message,
+				serverTime: r.serverTime
+			});
+		case "limit_exceeded":
+			logRejection(ctx.requestId, ctx.accountId, r.code);
+			return Response.json({
+				ok: false,
+				error: r.code,
+				serverTime: r.serverTime
+			});
+		case "key_reuse":
+			logRejection(ctx.requestId, ctx.accountId, "idempotency_key_reuse");
+			return errorResponse(409, ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
+		case "newer_version": return errorResponse(409, ERROR_CODES.newerVersion);
+		case "not_found": return errorResponse(404, ERROR_CODES.notFound);
+	}
+}
+/** Loads the City settled to Server_Time without persisting the settlement (Req 9.5, 11.8). */
+async function loadSettledCity(accountId, clock = Date.now) {
+	const loaded = await loadCity(accountId);
+	if (!loaded.ok) return loaded;
+	const serverTime = clock();
+	return {
+		ok: true,
+		city: settle(loaded.city.state, serverTime).state,
+		cityVersion: loaded.city.version,
+		serverTime
+	};
+}
+// app/api/city/action/route.ts
+var route_exports$183 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$99,
+	dynamic: () => dynamic$183,
+	runtime: () => runtime$181
+});
+var runtime$181 = "nodejs";
+var dynamic$183 = "force-dynamic";
+var BodySchema$6 = z.preprocess(stripClientTimestamps, CityActionSchema);
+/** POST /api/city/action: runs one Engine Action through the pipeline (Req 9.4, 9.7, 9.10, 9.11). */
+var POST$99 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(BodySchema$6, async (_req, body) => {
+		try {
+			return toActionResponse(ctx, await runAction({
+				accountId: ctx.accountId,
+				cityVersion: body.cityVersion,
+				idempotencyKey: body.idempotencyKey,
+				requestHash: hashRequest({
+					kind: body.kind,
+					payload: body.payload
+				}),
+				reason: body.kind,
+				apply: engineCallFor(body)
+			}));
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			console.error("action commit failed", {
+				requestId: ctx.requestId,
+				accountId: ctx.accountId,
+				kind: body.kind,
+				err
+			});
+			logRejection(ctx.requestId, ctx.accountId, "action_not_applied");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
+// lib/server/saveMigration.ts
+async function migrateLocalSave(_accountId, _save, _clock) {
+	return {
+		ok: false,
+		error: ERROR_CODES.invalidSave
+	};
+}
+async function migrateStoredCity(_accountId, _clock = Date.now) {
+	return {
+		ok: true,
+		migrated: false
+	};
+}
+// app/api/city/migrate/route.ts
+var route_exports$182 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$98,
+	dynamic: () => dynamic$182
+});
+var dynamic$182 = "force-dynamic";
+z.object({ save: z.object({
+	v: z.number().int().optional(),
+	city: z.record(z.string(), z.unknown())
+}) });
+/** POST /api/city/migrate: Local_Save upload. On Reddit there are no local saves; always invalid_save. */
+var POST$98 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
+	const r = await migrateLocalSave(ctx.accountId, body.save);
+	if (!r.ok) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidSave);
+		return errorResponse(400, ERROR_CODES.invalidSave, { save: r.error });
+	}
+	return Response.json({
+		ok: true,
+		city: r.city,
+		cityVersion: r.cityVersion,
+		serverTime: r.serverTime,
+		messages: r.warnings
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+// lib/server/legacyTrade.ts
+async function convertLegacyTrade(accountId, _clock = Date.now, r = getRedis()) {
+	return {
+		converted: 0,
+		listingsRemoved: 0
+	};
+}
+// app/api/city/route.ts
+var route_exports$181 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$105,
+	dynamic: () => dynamic$181,
+	runtime: () => runtime$180
+});
+var runtime$180 = "nodejs";
+var dynamic$181 = "force-dynamic";
+/** GET /api/city: the City settled to Server_Time, with `serverTime` and `cityVersion` (Req 9.5, 11.8). */
+var GET$105 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+	const redditUsername = await reddit.getCurrentUsername().catch(() => void 0);
+	const account = await ensureAccount(ctx.accountId, redditUsername);
+	if (!account.ok) return errorResponse(404, account.error);
+	await ensureRegion(ctx.accountId);
+	await convertLegacyTrade(ctx.accountId);
+	await migrateStoredCity(ctx.accountId);
+	const r = await loadSettledCity(ctx.accountId);
+	if (!r.ok) return r.error === ERROR_CODES.newerVersion ? errorResponse(409, ERROR_CODES.newerVersion) : errorResponse(404, ERROR_CODES.notFound);
+	return okResponse({
+		city: r.city,
+		cityVersion: r.cityVersion,
+		serverTime: r.serverTime,
+		username: account.username
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+// lib/game/satellite.ts
+/**
+* Unlock state of a region on the Region_Ladder (Req 10.3, 10.4, 10.6). The list, order and gates come from
+* `OFFICIAL_REGIONS` only: a `capital_level` gate needs that Capital_City level, a `population` gate needs that
+* total Population. Monotonic in both inputs. Unknown and legacy ids return undefined.
+*/
+function regionUnlockStatus(themeId, capitalLevel, totalPopulation) {
+	const region = OFFICIAL_REGIONS.find((r) => r.id === themeId);
+	if (!region) return void 0;
+	if (region.gate.kind === "capital_level") return {
+		themeId,
+		unlocked: capitalLevel >= region.gate.level,
+		condition: "capital_level",
+		required: region.gate.level,
+		progress: capitalLevel
+	};
+	const required = region.gate.threshold;
+	return {
+		themeId,
+		unlocked: totalPopulation >= required,
+		condition: "total_population",
+		required,
+		progress: totalPopulation
+	};
+}
+/** Whether an Account may found a Satellite_City in a region now (Req 10.2, 10.3, 10.4, 10.6). */
+function checkSatelliteCreation(input) {
+	const unlock = regionUnlockStatus(input.themeId, input.capitalLevel, input.totalPopulation);
+	if (!unlock) return {
+		ok: false,
+		error: "unknown_theme"
+	};
+	if (input.existingThemes.includes(input.themeId)) return {
+		ok: false,
+		error: "limit_reached"
+	};
+	if (!unlock.unlocked) return {
+		ok: false,
+		error: "region_locked",
+		unlock
+	};
+	return { ok: true };
+}
+/**
+* A new Satellite_City: its own empty grid, Inventory and settlement time
+* (Req 26.4). It starts at the owner's level with no currency, so founding
+* one grants nothing the main City could not already hold.
+*/
+function createSatelliteCity(id, accountId, themeId, ownerLevel, now) {
+	const base = createInitialCity(id, now);
+	return {
+		...base,
+		level: ownerLevel,
+		simoleons: 0,
+		cityCash: 0,
+		inventory: Object.fromEntries(Object.keys(base.inventory).map((k) => [k, 0])),
+		buildings: [],
+		satelliteOf: accountId,
+		satelliteTheme: themeId
+	};
+}
+var TRANSFERABLE = /* @__PURE__ */ new Set([
+	...RESOURCES,
+	...MATERIAL_IDS,
+	...ITEM_IDS
+]);
+/**
+* Moves items from `source` to `destination` in one step (Req 26.6-26.8).
+* Each quantity must be a positive integer within the source's stock, and the
+* destination may not exceed its Storage_Capacity. All-or-nothing: any
+* rejection returns no new state, so neither Inventory changes.
+* Total quantity per item across both Inventories is conserved (Req 26.10).
+*/
+function transferItems(source, destination, items) {
+	const entries = Object.entries(items);
+	if (entries.length === 0) return {
+		ok: false,
+		code: "invalid_request",
+		field: "items"
+	};
+	let total = 0;
+	for (const [id, qty] of entries) {
+		if (!TRANSFERABLE.has(id)) return {
+			ok: false,
+			code: "invalid_request",
+			field: id
+		};
+		if (typeof qty !== "number" || !Number.isInteger(qty) || qty <= 0) return {
+			ok: false,
+			code: "invalid_request",
+			field: id
+		};
+		if (qty > (source.inventory[id] ?? 0)) return {
+			ok: false,
+			code: "insufficient_input",
+			field: id
+		};
+		total += qty;
+	}
+	if (storageUsed(destination.inventory) + total > storageCapacity(destination)) return {
+		ok: false,
+		code: "storage_full",
+		field: "items"
+	};
+	const out = { ...source.inventory };
+	const into = { ...destination.inventory };
+	for (const [id, qty] of entries) {
+		out[id] = (out[id] ?? 0) - qty;
+		into[id] = (into[id] ?? 0) + qty;
+	}
+	return {
+		ok: true,
+		source: {
+			...source,
+			inventory: out
+		},
+		destination: {
+			...destination,
+			inventory: into
+		}
+	};
+}
+// lib/server/satellite.ts
+var TABLE$6 = "satellite";
+async function satellitesOf(accountId, r = getRedis()) {
+	return (await tableAll(TABLE$6, r)).filter((s) => s.accountId === accountId);
+}
+function toStored(d) {
+	const theme = officialRegionId(d.theme) ?? d.theme;
+	let state = migrateRegion(d.state).city;
+	if (state.satelliteTheme !== void 0 && state.satelliteTheme !== theme && !isRetiredRegion(d.theme)) state = {
+		...state,
+		satelliteTheme: theme
+	};
+	return {
+		id: d.id,
+		accountId: d.accountId,
+		theme,
+		version: d.version,
+		state,
+		lastSettledAt: new Date(d.lastSettledAt)
+	};
+}
+var fail$9 = (error, fields) => ({
+	ok: false,
+	error,
+	...fields ? { fields } : {}
+});
+/** Founds the Account's Satellite_City in a Themed_Region, one per region (Req 10.2-10.4, 10.6). */
+async function createSatellite(accountId, themeId, clock = Date.now) {
+	const r = getRedis();
+	const main = await loadCity(accountId, { redis: r });
+	if (!main.ok) return fail$9(ERROR_CODES.notFound);
+	const now = clock();
+	const existing = (await satellitesOf(accountId, r)).map(toStored);
+	const totalPopulation = main.city.state.population + existing.reduce((sum, e) => sum + (e.state.population ?? 0), 0);
+	const check = checkSatelliteCreation({
+		capitalLevel: main.city.state.level,
+		totalPopulation,
+		existingThemes: existing.map((e) => e.theme),
+		themeId
+	});
+	if (!check.ok) {
+		if (check.error === "limit_reached") return fail$9(ERROR_CODES.limitExceeded, { satellite: "limit_reached" });
+		if (check.error === "region_locked") {
+			const { condition, required, progress } = check.unlock;
+			return fail$9(ERROR_CODES.forbidden, {
+				region: "region_locked",
+				condition,
+				required: String(required),
+				progress: String(progress)
+			});
+		}
+		return fail$9(ERROR_CODES.invalidRequest, { themeId: "unknown_theme" });
+	}
+	const id = randomUUID();
+	const doc = {
+		id,
+		accountId,
+		theme: themeId,
+		version: 0,
+		state: createSatelliteCity(id, accountId, themeId, main.city.state.level, now),
+		lastSettledAt: now
+	};
+	await docSet(TABLE$6, id, doc, r);
+	await writeAudit(r, accountId, "satellite_created", {
+		satelliteId: id,
+		theme: themeId
+	}, now);
+	return {
+		ok: true,
+		satellite: toStored(doc),
+		serverTime: now
+	};
+}
+/** The Account's Satellite_Cities settled to Server_Time and the region ladder (Req 10.6, 26.9). */
+async function getSatellite(accountId, clock = Date.now) {
+	const r = getRedis();
+	const serverTime = clock();
+	const docs = (await satellitesOf(accountId, r)).map(toStored).filter((s) => officialRegionId(s.theme) !== null || OFFICIAL_REGIONS.some((t) => t.id === s.theme));
+	const unmapped = (await satellitesOf(accountId, r)).map(toStored).filter((s) => officialRegionId(s.theme) === null && !OFFICIAL_REGIONS.some((t) => t.id === s.theme)).map((s) => s.theme);
+	const main = await loadCity(accountId, { redis: r });
+	const mainState = main.ok ? main.city.state : null;
+	const satellites = docs.map((satellite) => ({
+		satellite,
+		city: settle(satellite.state, serverTime).state
+	}));
+	const totalPopulation = (mainState?.population ?? 0) + docs.reduce((sum, s) => sum + (s.state.population ?? 0), 0);
+	const regions = OFFICIAL_REGIONS.flatMap((t) => regionUnlockStatus(t.id, mainState?.level ?? 0, totalPopulation) ?? []);
+	return {
+		satellite: satellites[0]?.satellite ?? null,
+		city: satellites[0]?.city ?? null,
+		satellites,
+		regions,
+		unmappedRegions: unmapped,
+		serverTime
+	};
+}
+/** Debits one Inventory and credits the other, committing both Cities atomically-ish (Req 26.6-26.9). */
+async function transferBetweenCities(input) {
+	const clock = input.clock ?? Date.now;
+	const r = getRedis();
+	const kv = r;
+	const main = await loadCity(input.accountId, { redis: r });
+	if (!main.ok) return {
+		ok: false,
+		error: main.error
+	};
+	const sats = (await satellitesOf(input.accountId, r)).map(toStored);
+	const sat = input.themeId ? sats.find((x) => x.theme === input.themeId) : sats[0];
+	if (!sat) return {
+		ok: false,
+		error: ERROR_CODES.notFound,
+		fields: { satellite: "none" }
+	};
+	const now = clock();
+	let replay;
+	try {
+		replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, kv);
+	} catch (e) {
+		if (e instanceof IdempotencyMismatchError) return {
+			ok: false,
+			error: ERROR_CODES.invalidRequest,
+			fields: { idempotencyKey: "key_reused_with_different_content" }
+		};
+		throw e;
+	}
+	if (replay) return {
+		ok: true,
+		replayed: true,
+		body: replay.result
+	};
+	if (main.city.version !== input.cityVersion) return {
+		ok: false,
+		error: ERROR_CODES.versionConflict,
+		conflict: {
+			city: main.city.state,
+			cityVersion: main.city.version,
+			satellite: sat.state,
+			satelliteVersion: sat.version,
+			serverTime: now
+		}
+	};
+	const mainSettled = settle(main.city.state, now).state;
+	const satSettled = settle(sat.state, now).state;
+	const toSatellite = input.direction === "to_satellite";
+	const r2 = transferItems(toSatellite ? mainSettled : satSettled, toSatellite ? satSettled : mainSettled, input.items);
+	if (!r2.ok) return {
+		ok: false,
+		error: r2.code === "insufficient_input" ? ERROR_CODES.insufficientFunds : ERROR_CODES.invalidRequest,
+		fields: { reason: r2.code }
+	};
+	const nextMain = toSatellite ? r2.source : r2.destination;
+	const nextSat = toSatellite ? r2.destination : r2.source;
+	const committed = await commitCity(input.accountId, nextMain, main.city.version, {
+		redis: r,
+		lastSettledAt: new Date(now),
+		extra: async (txn) => {
+			await writeLedger(txn, input.accountId, main.city.id, main.city.state, nextMain, `satellite_transfer:${input.direction}`, now);
+			const satDoc = await docGet(TABLE$6, sat.id, r) ?? {
+				id: sat.id,
+				accountId: sat.accountId,
+				theme: sat.theme,
+				version: sat.version,
+				state: sat.state,
+				lastSettledAt: sat.lastSettledAt.getTime()
+			};
+			satDoc.state = nextSat;
+			satDoc.version += 1;
+			satDoc.lastSettledAt = now;
+			await docSet(TABLE$6, sat.id, satDoc, r);
+			await writeAudit(txn, input.accountId, "satellite_transfer", {
+				direction: input.direction,
+				satelliteId: sat.id
+			}, now);
+			const body = {
+				city: nextMain,
+				cityVersion: main.city.version + 1,
+				satellite: nextSat,
+				satelliteVersion: satDoc.version,
+				serverTime: now
+			};
+			await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+		}
+	});
+	if (!committed.ok) {
+		if (committed.error === ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: ERROR_CODES.versionConflict,
+			conflict: {
+				city: mainSettled,
+				cityVersion: main.city.version,
+				satellite: satSettled,
+				satelliteVersion: sat.version,
+				serverTime: now
+			}
+		};
+		return {
+			ok: false,
+			error: committed.error
+		};
+	}
+	return {
+		ok: true,
+		replayed: false,
+		body: {
+			city: nextMain,
+			cityVersion: main.city.version + 1,
+			satellite: nextSat,
+			satelliteVersion: sat.version + 1,
+			serverTime: now
+		}
+	};
+}
+// app/api/city/satellite/route.ts
+var route_exports$180 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$104,
+	POST: () => POST$97,
+	dynamic: () => dynamic$180,
+	runtime: () => runtime$179
+});
+var runtime$179 = "nodejs";
+var dynamic$180 = "force-dynamic";
+var CreateSchema$1 = z.object({ themeId: z.string().min(1).max(64) }).strict();
+/** GET /api/city/satellite: the Satellite_City settled to Server_Time, if any (Req 26.4, 26.9). */
+var GET$104 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+	const r = await getSatellite(ctx.accountId);
+	return okResponse({
+		satellite: r.satellite ? {
+			id: r.satellite.id,
+			theme: r.satellite.theme,
+			version: r.satellite.version,
+			city: r.city
+		} : null,
+		satellites: r.satellites.map((x) => ({
+			id: x.satellite.id,
+			theme: x.satellite.theme,
+			version: x.satellite.version,
+			city: x.city
+		})),
+		regions: r.regions,
+		themes: ALL_REGION_DEFS.filter((t) => OFFICIAL_REGIONS.some((o) => o.id === t.id)).map((t) => ({
+			id: t.id,
+			name: t.name,
+			outputMultipliers: t.outputMultipliers,
+			terrain: t.mapLayout.terrain,
+			theme: t.theme
+		})),
+		unmappedRegions: r.unmappedRegions,
+		serverTime: r.serverTime
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+/** POST /api/city/satellite: founds the Account's Satellite_City in a Themed_Region (Req 26.1-26.3). */
+var POST$97 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(CreateSchema$1, async (_req, body) => {
+		try {
+			const r = await createSatellite(ctx.accountId, body.themeId);
+			if (!r.ok) {
+				logRejection(ctx.requestId, ctx.accountId, r.error);
+				return errorResponse(r.error === ERROR_CODES.notFound ? 404 : r.error === ERROR_CODES.forbidden ? 403 : 400, r.error, r.fields);
+			}
+			return okResponse({
+				satellite: {
+					id: r.satellite.id,
+					theme: r.satellite.theme,
+					version: r.satellite.version,
+					city: r.satellite.state
+				},
+				serverTime: r.serverTime
+			});
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			logRejection(ctx.requestId, ctx.accountId, "satellite_not_created");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
+// app/api/city/transfer/route.ts
+var route_exports$179 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$96,
+	dynamic: () => dynamic$179,
+	runtime: () => runtime$178
+});
+var runtime$178 = "nodejs";
+var dynamic$179 = "force-dynamic";
+var TransferSchema = z.object({
+	direction: z.enum(["to_satellite", "to_main"]),
+	items: z.record(z.string().min(1).max(64), z.number()).refine((r) => Object.keys(r).length <= 64),
+	themeId: z.string().min(1).max(64).optional(),
+	cityVersion: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+	idempotencyKey: z.string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
+}).strict();
+/** POST /api/city/transfer: moves items between the City and its Satellite_City atomically (Req 26.6-26.8). */
+var POST$96 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(TransferSchema, async (_req, body) => {
+		try {
+			const r = await transferBetweenCities({
+				accountId: ctx.accountId,
+				direction: body.direction,
+				items: body.items,
+				themeId: body.themeId,
+				cityVersion: body.cityVersion,
+				idempotencyKey: body.idempotencyKey,
+				requestHash: hashRequest({
+					direction: body.direction,
+					items: body.items,
+					...body.themeId ? { themeId: body.themeId } : {}
+				})
+			});
+			if (r.ok) return okResponse(r.body);
+			logRejection(ctx.requestId, ctx.accountId, r.error);
+			if (r.error === ERROR_CODES.versionConflict && r.conflict) return Response.json({
+				ok: false,
+				error: r.error,
+				...r.conflict
+			}, { status: 409 });
+			return errorResponse(r.error === ERROR_CODES.notFound ? 404 : r.error === ERROR_CODES.versionConflict ? 409 : 400, r.error, r.fields);
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			logRejection(ctx.requestId, ctx.accountId, "transfer_not_applied");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
 // lib/server/contractsHttp.ts
 /** Maps a contract failure to its HTTP response. */
 function contractFailureResponse(ctx, f) {
@@ -22245,25 +23977,25 @@ function combatFailureResponse(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : f.error === ERROR_CODES.forbidden ? 403 : f.error === ERROR_CODES.versionConflict ? 409 : 400, f.error, f.fields);
 }
 // app/api/city-wars/attack/route.ts
-var route_exports$68 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$44,
-	dynamic: () => dynamic$68,
-	runtime: () => runtime$67
+var route_exports$178 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$95,
+	dynamic: () => dynamic$178,
+	runtime: () => runtime$177
 });
-var runtime$67 = "nodejs";
-var dynamic$68 = "force-dynamic";
-var Schema$22 = z.object({
+var runtime$177 = "nodejs";
+var dynamic$178 = "force-dynamic";
+var Schema$61 = z.object({
 	...combatBaseShape,
 	actionId: z.string().min(1).max(64),
 	targetAccountId: z.uuid().optional()
 }).strict();
 /** POST /api/city-wars/attack: Attack_Action on a rival member or a defence action (Req 7.4-7.7). */
-var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$95 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$22, async (_req, body) => {
+	return withValidation(Schema$61, async (_req, body) => {
 		const key = resolveIdempotencyKey(req, body.idempotencyKey);
 		if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields);
 		if (!key.key) return errorResponse(400, ERROR_CODES.invalidRequest, { idempotencyKey: "required" });
@@ -22285,25 +24017,25 @@ var POST$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/disaster/route.ts
-var route_exports$67 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$43,
-	dynamic: () => dynamic$67,
-	runtime: () => runtime$66
+var route_exports$177 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$94,
+	dynamic: () => dynamic$177,
+	runtime: () => runtime$176
 });
-var runtime$66 = "nodejs";
-var dynamic$67 = "force-dynamic";
-var Schema$21 = z.object({
+var runtime$176 = "nodejs";
+var dynamic$177 = "force-dynamic";
+var Schema$60 = z.object({
 	...combatBaseShape,
 	cardId: z.string().min(1).max(64),
 	targetAccountId: z.uuid()
 }).strict();
 /** POST /api/city-wars/disaster: plays an owned Disaster_Card on a rival member (Req 8.2, 8.3). */
-var POST$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$94 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$21, async (_req, body) => {
+	return withValidation(Schema$60, async (_req, body) => {
 		const key = resolveIdempotencyKey(req, body.idempotencyKey);
 		if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields);
 		if (!key.key) return errorResponse(400, ERROR_CODES.invalidRequest, { idempotencyKey: "required" });
@@ -22331,14 +24063,14 @@ function competitionFailureResponse(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : f.error === ERROR_CODES.alreadyExists ? 409 : 400, f.error, f.fields);
 }
 // app/api/city-wars/matchmake/route.ts
-var route_exports$66 = /* @__PURE__ */ __exportAll({
-	DELETE: () => DELETE$4,
-	POST: () => POST$42,
-	dynamic: () => dynamic$66,
-	runtime: () => runtime$65
+var route_exports$176 = /* @__PURE__ */ __exportAll({
+	DELETE: () => DELETE$5,
+	POST: () => POST$93,
+	dynamic: () => dynamic$176,
+	runtime: () => runtime$175
 });
-var runtime$65 = "nodejs";
-var dynamic$66 = "force-dynamic";
+var runtime$175 = "nodejs";
+var dynamic$176 = "force-dynamic";
 var EmptySchema = z.object({}).strict();
 /**
 * POST /api/city-wars/matchmake: a Club leader puts the Club into the matching
@@ -22346,7 +24078,7 @@ var EmptySchema = z.object({}).strict();
 * the sweep runs and the caller's round is returned; `war` is null and
 * `searching` true until the Club is paired (Req 6.2-6.6, 30.1, 30.2).
 */
-var POST$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$93 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -22365,7 +24097,7 @@ var POST$42 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 /** DELETE /api/city-wars/matchmake: removes the caller's Club from the matching pool (Req 6.7). */
-var DELETE$4 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var DELETE$5 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -22375,24 +24107,24 @@ var DELETE$4 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return okResponse({});
 }));
 // app/api/city-wars/monster/attack/route.ts
-var route_exports$65 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$41,
-	dynamic: () => dynamic$65,
-	runtime: () => runtime$64
+var route_exports$175 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$92,
+	dynamic: () => dynamic$175,
+	runtime: () => runtime$174
 });
-var runtime$64 = "nodejs";
-var dynamic$65 = "force-dynamic";
-var Schema$20 = z.object({
+var runtime$174 = "nodejs";
+var dynamic$175 = "force-dynamic";
+var Schema$59 = z.object({
 	...combatBaseShape,
 	actionId: z.string().min(1).max(64)
 }).strict();
 /** POST /api/city-wars/monster/attack: defence action against the round's monster (Req 9.2, 9.4). */
-var POST$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$92 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$20, async (_req, body) => {
+	return withValidation(Schema$59, async (_req, body) => {
 		const key = resolveIdempotencyKey(req, body.idempotencyKey);
 		if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields);
 		if (!key.key) return errorResponse(400, ERROR_CODES.invalidRequest, { idempotencyKey: "required" });
@@ -22414,24 +24146,24 @@ var POST$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/repair/route.ts
-var route_exports$64 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$40,
-	dynamic: () => dynamic$64,
-	runtime: () => runtime$63
+var route_exports$174 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$91,
+	dynamic: () => dynamic$174,
+	runtime: () => runtime$173
 });
-var runtime$63 = "nodejs";
-var dynamic$64 = "force-dynamic";
-var Schema$19 = z.object({
+var runtime$173 = "nodejs";
+var dynamic$174 = "force-dynamic";
+var Schema$58 = z.object({
 	...combatBaseShape,
 	buildingId: z.string().min(1).max(128)
 }).strict();
 /** POST /api/city-wars/repair: repairs a damaged building for a cost (Req 7.9). */
-var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$91 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(Schema$19, async (_req, body) => {
+	return withValidation(Schema$58, async (_req, body) => {
 		const key = resolveIdempotencyKey(req, body.idempotencyKey);
 		if (!key.ok) return errorResponse(400, ERROR_CODES.invalidRequest, key.fields);
 		if (!key.key) return errorResponse(400, ERROR_CODES.invalidRequest, { idempotencyKey: "required" });
@@ -22453,15 +24185,15 @@ var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/city-wars/route.ts
-var route_exports$63 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$33,
-	dynamic: () => dynamic$63,
-	runtime: () => runtime$62
+var route_exports$173 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$103,
+	dynamic: () => dynamic$173,
+	runtime: () => runtime$172
 });
-var runtime$62 = "nodejs";
-var dynamic$63 = "force-dynamic";
+var runtime$172 = "nodejs";
+var dynamic$173 = "force-dynamic";
 /** GET /api/city-wars: the caller's Club round (current or latest), scores and reward states (Req 30.3, 30.5-30.8). */
-var GET$33 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$103 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getCityWar(ctx.accountId);
 	if (!r.ok) return competitionFailureResponse(ctx, r);
 	return okResponse({
@@ -22550,14 +24282,14 @@ async function listClubMessages(accountId, since) {
 	};
 }
 // app/api/clubs/chat/route.ts
-var route_exports$62 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$32,
-	POST: () => POST$39,
-	dynamic: () => dynamic$62,
-	runtime: () => runtime$61
+var route_exports$172 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$102,
+	POST: () => POST$90,
+	dynamic: () => dynamic$172,
+	runtime: () => runtime$171
 });
-var runtime$61 = "nodejs";
-var dynamic$62 = "force-dynamic";
+var runtime$171 = "nodejs";
+var dynamic$172 = "force-dynamic";
 var SendSchema = z.object({ text: z.string().max(5e3) }).strict();
 function failureResponse$3(ctx, f) {
 	logRejection(ctx.requestId, ctx.accountId, f.error);
@@ -22565,14 +24297,14 @@ function failureResponse$3(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.forbidden ? 403 : 400, f.error, f.fields);
 }
 /** GET /api/clubs/chat[?since=<cursor>]: own-Club history (latest 100, oldest first) or messages after the cursor. */
-var GET$32 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$102 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const since = new URL(req.url).searchParams.get("since") ?? void 0;
 	const r = await listClubMessages(ctx.accountId, since);
 	if (!r.ok) return failureResponse$3(ctx, r);
 	return okResponse({ messages: r.messages }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/clubs/chat: `{text}` sends a message to the caller's Club (Req 29.7-29.10, 29.17). */
-var POST$39 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$90 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -22584,15 +24316,15 @@ var POST$39 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/clubs/route.ts
-var route_exports$61 = /* @__PURE__ */ __exportAll({
-	DELETE: () => DELETE$3,
-	GET: () => GET$31,
-	POST: () => POST$38,
-	dynamic: () => dynamic$61,
-	runtime: () => runtime$60
+var route_exports$171 = /* @__PURE__ */ __exportAll({
+	DELETE: () => DELETE$4,
+	GET: () => GET$101,
+	POST: () => POST$89,
+	dynamic: () => dynamic$171,
+	runtime: () => runtime$170
 });
-var runtime$60 = "nodejs";
-var dynamic$61 = "force-dynamic";
+var runtime$170 = "nodejs";
+var dynamic$171 = "force-dynamic";
 var PostSchema$3 = z.discriminatedUnion("action", [
 	z.object({
 		action: z.literal("create"),
@@ -22629,7 +24361,7 @@ function respond(ctx, r) {
 	return okResponse(rest);
 }
 /** GET /api/clubs: the caller's Club (with members) and Clubs it can join. */
-var GET$31 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$101 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const club = await getOwnClub(ctx.accountId);
 	return okResponse({
 		club,
@@ -22637,7 +24369,7 @@ var GET$31 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/clubs: `{action: create|join|invite|leave|transfer|setRole, ...}` (Req 29.1-29.6, 29.13-29.15). */
-var POST$38 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$89 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -22654,7 +24386,7 @@ var POST$38 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 /** DELETE /api/clubs: `{accountId}` removes a member of lower role (Req 29.11, 29.12). */
-var DELETE$3 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var DELETE$4 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -22662,17 +24394,16 @@ var DELETE$3 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return withValidation(DeleteSchema$1, async (_req, body) => respond(ctx, await removeClubMember(ctx.accountId, body.accountId)))(req, ctx);
 }));
 // lib/shared/community.ts
-/**
-* Types and constants shared by the Community City server and client.
-* Must stay free of server-only imports (this file is bundled into the webview).
-*/
 var COMMUNITY_CITY_ID = "community";
-var COMMUNITY_ROLES = [
-	"builder",
-	"planner",
-	"entrepreneur",
-	"engineer"
-];
+/** Redis keys and tables shared by community.ts and reputation.ts (kept here to avoid an import cycle). */
+var COMMUNITY_KEYS = {
+	playerTable: "player",
+	activity: "z:activity",
+	contrib: "z:contrib",
+	players: "z:players",
+	/** Last time each player did something (score = epoch ms). Drives allowance eligibility. */
+	seen: "z:seen"
+};
 /** Tunable balance settings (the design calls these "initial settings, not permanent"). */
 var COMMUNITY_CONFIG = {
 	/** Wallet every new player starts with. */
@@ -22690,14 +24421,994 @@ var COMMUNITY_ERRORS = {
 	modOnly: "mod_only",
 	noWorkOrders: "no_work_orders",
 	insufficientWallet: "insufficient_wallet",
+	allowanceExceeded: "allowance_exceeded",
+	dailyBudgetExceeded: "daily_budget_exceeded",
+	treasuryFloor: "treasury_floor",
 	unsupportedCost: "unsupported_cost",
 	busy: "community_busy"
 };
-// lib/server/community.ts
-var community_exports = /* @__PURE__ */ __exportAll({
-	ensureCommunityCity: () => ensureCommunityCity,
-	recordDailySnapshot: () => recordDailySnapshot
+// lib/shared/reputation.ts
+/**
+* Activity ranking: types and tuning constants shared by the server and the client.
+* Must stay free of server-only imports (this file is bundled into the webview).
+*
+* What counts: a non-road building you placed (or upgraded) that STILL STANDS and is healthy
+* 24 hours later. Everything is verified by the server from the city state, never by the client.
+*/
+var COMMUNITY_RANKS = [
+	"newcomer",
+	"resident",
+	"contributor",
+	"proven",
+	"steward"
+];
+var RANK_LABEL = {
+	newcomer: "Newcomer",
+	resident: "Resident",
+	contributor: "Contributor",
+	proven: "Proven Member",
+	steward: "Community Steward"
+};
+var rankIndex = (r) => COMMUNITY_RANKS.indexOf(r);
+/** Building categories collapse into four activity buckets (roads never count). */
+var ACTIVITY_CATEGORIES = [
+	"housing",
+	"commerce",
+	"industry",
+	"services"
+];
+var DAY_MS$3 = 864e5;
+var REPUTATION_CONFIG = {
+	dayMs: DAY_MS$3,
+	/** A task is judged this long after it was created. */
+	verifyDelayMs: DAY_MS$3,
+	/** Rolling window used for the 30-day score and "active days". */
+	windowDays: 30,
+	points: {
+		build: 10,
+		upgrade: 5
+	},
+	/** Most points one player can earn for tasks created on one UTC day. */
+	dailyCap: 50,
+	/** The reliability multiplier only applies once a player has this many judged tasks. */
+	minResolvedForMultiplier: 5,
+	/** Voting eligibility: Resident+ and this many active days in the last N days. */
+	votingMinActiveDays: 3,
+	votingWindowDays: 14,
+	/** Due tasks judged per batch, and batches per job run. */
+	taskBatch: 500,
+	maxBatches: 4,
+	/** Players refreshed per page, and the job's time budget. */
+	refreshPage: 200,
+	jobBudgetMs: 2e4,
+	/** Weekly boards are kept this long after the week they cover. */
+	weeklyBoardTtlSeconds: 1814400
+};
+var RANK_REQUIREMENTS = {
+	resident: {
+		verified: 3,
+		daysSinceFirst: 7,
+		activeDays: 3,
+		acceptance: .7,
+		categories: 1
+	},
+	contributor: {
+		verified: 10,
+		daysSinceFirst: 14,
+		activeDays: 6,
+		acceptance: .8,
+		categories: 2
+	},
+	proven: {
+		verified: 25,
+		daysSinceFirst: 30,
+		activeDays: 10,
+		acceptance: .9,
+		categories: 3
+	},
+	steward: {
+		verified: 40,
+		daysSinceFirst: 60,
+		activeDays: 15,
+		acceptance: .95,
+		categories: 3
+	}
+};
+/** Daily work orders per rank (Newcomer matches the base community setting). */
+var WORK_ORDERS_BY_RANK = {
+	newcomer: COMMUNITY_CONFIG.dailyWorkOrders,
+	resident: 4,
+	contributor: 5,
+	proven: 6,
+	steward: 8
+};
+var LEADERBOARD_BOARDS = [
+	"30d",
+	"week",
+	"all",
+	"newcomers"
+];
+// lib/server/reputation.ts
+/**
+* Activity ranking (see the plan):
+*
+*  1. When a community action commits, `deriveTasks` records one pending task per new (or upgraded)
+*     non-road building the player owns. This happens inside the same atomic commit as the action.
+*  2. `runReputationJob` (hourly) judges tasks that are 24h old against the live city:
+*     the building must still exist, still be owned by the player, and not be abandoned/suspended.
+*  3. Verified tasks earn points (capped per UTC day); rejected tasks only hurt the acceptance rate.
+*  4. Rank comes from absolute milestones. It never drops automatically; moderators can freeze,
+*     override, or appoint Stewards (Steward is never automatic).
+*
+* Reputation lives in its own document (`doc:rep:{id}`), NOT in the player document, so the job
+* never contends with the wallet's `rev` guard on every action.
+*/
+var REP_TABLE = "rep";
+var TASK_TABLE = "task";
+var repKey = (id) => docKey$1(REP_TABLE, id);
+var taskKey = (id) => docKey$1(TASK_TABLE, id);
+var PENDING_KEY = "z:tasks:pending";
+var AUDIT_KEY = "z:rep:audit";
+var CURSOR_KEY = "key:rep:cursor";
+var LB_30D = "z:lb:activity:30d";
+var LB_ALL = "z:lb:activity:all";
+var LB_NEWCOMERS = "z:lb:newcomers";
+var lbWeekKey = (weekStart) => `z:lb:activity:week:${weekStart}`;
+var dayKey$1 = (t) => new Date(t).toISOString().slice(0, 10);
+/** UTC Monday of the week containing `t`, as YYYY-MM-DD. */
+function weekStartKey(t) {
+	const d = new Date(t);
+	const sinceMonday = (d.getUTCDay() + 6) % 7;
+	return dayKey$1(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - sinceMonday));
+}
+function emptyRep(playerId, now) {
+	return {
+		playerId,
+		firstActiveAt: null,
+		rank: "newcomer",
+		rankSince: now,
+		verified: 0,
+		rejected: 0,
+		byCategory: {
+			housing: 0,
+			commerce: 0,
+			industry: 0,
+			services: 0
+		},
+		daily: {},
+		pointsAll: 0,
+		updatedAt: now
+	};
+}
+/** Maps a building type to an activity bucket. Roads and unknown types return null (never count). */
+function categoryBucket(type) {
+	switch (BUILDING_BY_ID.get(type)?.category) {
+		case "housing": return "housing";
+		case "commercial": return "commerce";
+		case "industry":
+		case "resource": return "industry";
+		case "service":
+		case "utility":
+		case "park": return "services";
+		default: return null;
+	}
+}
+var progressOf$1 = (b) => Math.max(b.level ?? 1, b.pendingLevel ?? 0);
+function isUpgrade(prev, b) {
+	return progressOf$1(b) > progressOf$1(prev) || (b.evolutionStage ?? 0) > (prev.evolutionStage ?? 0) || b.tier !== void 0 && b.tier !== prev.tier || b.plan !== void 0 && prev.plan === void 0;
+}
+/**
+* Tasks created by one committed action: a "build" for every new non-road building the player
+* now owns, and an "upgrade" for every building of theirs that levelled up. Pass the post-stamp
+* state so `ownerId` is set on new buildings.
+*/
+function deriveTasks(before, after, playerId, now) {
+	const beforeById = new Map(before.buildings.map((b) => [b.id, b]));
+	const out = [];
+	for (const b of after.buildings) {
+		if (b.ownerId !== playerId) continue;
+		const category = categoryBucket(b.type);
+		if (!category) continue;
+		const prev = beforeById.get(b.id);
+		let kind = null;
+		if (!prev) kind = "build";
+		else if (isUpgrade(prev, b)) kind = "upgrade";
+		if (!kind) continue;
+		out.push({
+			id: `${b.id}.${kind}.${now}`,
+			playerId,
+			kind,
+			buildingId: b.id,
+			category,
+			level: progressOf$1(b),
+			stage: b.evolutionStage ?? 0,
+			createdAt: now,
+			verifyAt: now + REPUTATION_CONFIG.verifyDelayMs,
+			status: "pending"
+		});
+	}
+	return out;
+}
+/** Writes pending tasks inside the action's own transaction, so a task exists iff the action committed. */
+async function recordTasksInTxn(tasks, txn) {
+	for (const t of tasks) {
+		await txn.set(taskKey(t.id), JSON.stringify(t));
+		await txn.zAdd(PENDING_KEY, {
+			member: t.id,
+			score: t.verifyAt
+		});
+	}
+}
+/** A task verifies if the building still exists, is still theirs, is healthy, and kept its level. */
+function judgeTask(task, buildingsById) {
+	const b = buildingsById.get(task.buildingId);
+	if (!b) return "rejected";
+	if (b.ownerId !== task.playerId) return "rejected";
+	if (b.abandoned || b.suspended) return "rejected";
+	if (progressOf$1(b) < task.level) return "rejected";
+	if ((b.evolutionStage ?? 0) < task.stage) return "rejected";
+	return "verified";
+}
+/**
+* Applies judged tasks to a reputation document. Oldest first, so the per-day cap is deterministic.
+* Pure: returns a new document.
+*/
+function applyOutcomes(rep, judged, now) {
+	const next = {
+		...rep,
+		byCategory: { ...rep.byCategory },
+		daily: { ...rep.daily }
+	};
+	const ordered = [...judged].sort((a, b) => a.task.createdAt - b.task.createdAt || a.task.id.localeCompare(b.task.id));
+	for (const { task, outcome } of ordered) {
+		if (outcome === "rejected") {
+			next.rejected += 1;
+			continue;
+		}
+		const day = dayKey$1(task.createdAt);
+		const have = next.daily[day] ?? 0;
+		const add = Math.max(0, Math.min(REPUTATION_CONFIG.points[task.kind], REPUTATION_CONFIG.dailyCap - have));
+		next.daily[day] = have + add;
+		next.pointsAll += add;
+		next.verified += 1;
+		next.byCategory[task.category] += 1;
+		next.firstActiveAt = next.firstActiveAt === null ? task.createdAt : Math.min(next.firstActiveAt, task.createdAt);
+	}
+	const cutoff = dayKey$1(now - (REPUTATION_CONFIG.windowDays + 5) * REPUTATION_CONFIG.dayMs);
+	for (const d of Object.keys(next.daily)) if (d < cutoff) delete next.daily[d];
+	next.updatedAt = now;
+	return next;
+}
+var sumDays = (rep, fromDay) => Object.entries(rep.daily).reduce((n, [d, p]) => d >= fromDay ? n + p : n, 0);
+var countDays = (rep, fromDay) => Object.entries(rep.daily).reduce((n, [d, p]) => d >= fromDay && p > 0 ? n + 1 : n, 0);
+var windowStart = (now, days) => dayKey$1(now - (days - 1) * REPUTATION_CONFIG.dayMs);
+function scoreRep(rep, now) {
+	const resolved = rep.verified + rep.rejected;
+	const acceptance = resolved > 0 ? rep.verified / resolved : null;
+	const multiplier = acceptance !== null && resolved >= REPUTATION_CONFIG.minResolvedForMultiplier ? .5 + .5 * acceptance : 1;
+	const from30 = windowStart(now, REPUTATION_CONFIG.windowDays);
+	const points30 = sumDays(rep, from30);
+	return {
+		points30,
+		pointsAll: rep.pointsAll,
+		score30: Math.round(points30 * multiplier),
+		scoreAll: Math.round(rep.pointsAll * multiplier),
+		scoreWeek: Math.round(sumDays(rep, weekStartKey(now)) * multiplier),
+		acceptance,
+		multiplier,
+		activeDays30: countDays(rep, from30)
+	};
+}
+var categoriesWithWork = (rep) => ACTIVITY_CATEGORIES.filter((c) => rep.byCategory[c] > 0);
+function requirementItems(req, rep, s, now) {
+	const days = rep.firstActiveAt === null ? 0 : Math.floor((now - rep.firstActiveAt) / REPUTATION_CONFIG.dayMs);
+	const pct = (v) => Math.round(v * 100);
+	return [
+		{
+			label: "Verified tasks",
+			have: rep.verified,
+			need: req.verified,
+			met: rep.verified >= req.verified
+		},
+		{
+			label: "Days since first task",
+			have: days,
+			need: req.daysSinceFirst,
+			met: days >= req.daysSinceFirst
+		},
+		{
+			label: "Active days (last 30)",
+			have: s.activeDays30,
+			need: req.activeDays,
+			met: s.activeDays30 >= req.activeDays
+		},
+		{
+			label: "Acceptance rate %",
+			have: s.acceptance === null ? 0 : pct(s.acceptance),
+			need: pct(req.acceptance),
+			met: s.acceptance !== null && s.acceptance >= req.acceptance
+		},
+		{
+			label: "Activity categories",
+			have: categoriesWithWork(rep).length,
+			need: req.categories,
+			met: categoriesWithWork(rep).length >= req.categories
+		}
+	];
+}
+var meets = (req, rep, s, now) => requirementItems(req, rep, s, now).every((i) => i.met);
+/** Highest rank the player has EARNED from activity alone (ignores history, freezes and overrides). */
+function computeRank(rep, now) {
+	const s = scoreRep(rep, now);
+	let best = "newcomer";
+	for (const rank of [
+		"resident",
+		"contributor",
+		"proven"
+	]) if (meets(RANK_REQUIREMENTS[rank], rep, s, now)) best = rank;
+	else break;
+	if (best === "proven" && rep.stewardAppointed && meets(RANK_REQUIREMENTS.steward, rep, s, now)) best = "steward";
+	return best;
+}
+/**
+* The rank to store. A moderator override wins; a freeze keeps the current rank; otherwise rank
+* never drops automatically (inactivity is shown in the UI, it doesn't demote).
+*/
+function evaluateRank(rep, now) {
+	if (rep.override) return rep.override;
+	if (rep.frozen) return rep.rank;
+	const earned = computeRank(rep, now);
+	return rankIndex(earned) > rankIndex(rep.rank) ? earned : rep.rank;
+}
+function votingEligible(rep, now) {
+	if (rankIndex(rep.rank) < rankIndex("resident")) return false;
+	return countDays(rep, windowStart(now, REPUTATION_CONFIG.votingWindowDays)) >= REPUTATION_CONFIG.votingMinActiveDays;
+}
+function profileFromRep(rep, username, pending, now) {
+	const s = scoreRep(rep, now);
+	const nextRank = rep.rank === "steward" ? null : COMMUNITY_RANKS[rankIndex(rep.rank) + 1] ?? null;
+	const progress = nextRank && nextRank !== "newcomer" ? requirementItems(RANK_REQUIREMENTS[nextRank], rep, s, now) : [];
+	return {
+		playerId: rep.playerId,
+		username,
+		rank: rep.rank,
+		points30: s.points30,
+		pointsAll: s.pointsAll,
+		score30: s.score30,
+		verified: rep.verified,
+		rejected: rep.rejected,
+		pending,
+		acceptance: s.acceptance,
+		activeDays30: s.activeDays30,
+		categories: categoriesWithWork(rep),
+		firstActiveAt: rep.firstActiveAt,
+		nextRank,
+		progress,
+		needsAppointment: nextRank === "steward",
+		frozen: rep.frozen === true,
+		votingEligible: votingEligible(rep, now)
+	};
+}
+async function getRep(playerId, r = getRedis()) {
+	return docGet(REP_TABLE, playerId, r);
+}
+/** Current rank (Newcomer when the player has no reputation document yet). Cheap: one GET. */
+async function getRank(playerId, r = getRedis()) {
+	return (await getRep(playerId, r))?.rank ?? "newcomer";
+}
+var usernameOf = async (id, r) => (await docGet(COMMUNITY_KEYS.playerTable, id, r))?.username ?? id;
+/** Counts a player's not-yet-judged tasks (scan of the pending set; fine at community scale). */
+async function pendingCountFor(playerId, r) {
+	const rows = await r.zRange(PENDING_KEY, 0, -1, { by: "rank" });
+	if (rows.length === 0) return 0;
+	return (await r.mGet(rows.map((x) => taskKey(x.member)))).filter((d) => d !== void 0 && JSON.parse(d).playerId === playerId).length;
+}
+async function getActivityProfile(playerId, now = Date.now(), r = getRedis()) {
+	return profileFromRep(await getRep(playerId, r) ?? emptyRep(playerId, now), await usernameOf(playerId, r), await pendingCountFor(playerId, r), now);
+}
+async function getLeaderboard$1(board, limit = 20, now = Date.now(), r = getRedis()) {
+	const key = board === "30d" ? LB_30D : board === "all" ? LB_ALL : board === "newcomers" ? LB_NEWCOMERS : lbWeekKey(weekStartKey(now));
+	const rows = await r.zRange(key, 0, Math.max(0, limit - 1), {
+		reverse: true,
+		by: "rank"
+	});
+	const out = [];
+	for (const row of rows) {
+		if (row.score <= 0) continue;
+		out.push({
+			playerId: row.member,
+			username: await usernameOf(row.member, r),
+			rank: await getRank(row.member, r),
+			score: row.score
+		});
+	}
+	return out;
+}
+/**
+* Read-modify-write of one reputation document under WATCH, retried on conflict. `build` may read
+* through `r` (reads happen after WATCH, so they're covered) and returns null to abort.
+*/
+async function withRep(playerId, now, r, extraWatch, build) {
+	const key = repKey(playerId);
+	for (let attempt = 0; attempt < 6; attempt++) {
+		const txn = await r.watch(key, ...extraWatch);
+		const raw = await r.get(key);
+		const result = await build(raw === void 0 ? emptyRep(playerId, now) : JSON.parse(raw));
+		if (!result) {
+			await txn.discard().catch(() => void 0);
+			return null;
+		}
+		await txn.multi();
+		await txn.set(key, JSON.stringify(result.rep));
+		if (result.writes) await result.writes(txn);
+		const res = await txn.exec();
+		if (res !== null && res !== void 0) return result.rep;
+	}
+	throw new Error(`reputation update conflict for ${playerId}`);
+}
+function promotionEntry(playerId, username, rank, now) {
+	return {
+		id: `rank-${now}-${playerId}-${rank}`,
+		at: now,
+		playerId,
+		username,
+		kind: "rank",
+		summary: `reached ${RANK_LABEL[rank]}`
+	};
+}
+async function recordPromotion(txn, entry) {
+	await txn.zAdd(COMMUNITY_KEYS.activity, {
+		member: JSON.stringify(entry),
+		score: entry.at
+	});
+}
+/** Judges up to `limit` tasks that are due, against the settled live city. Idempotent. */
+async function verifyDueTasks(now, r = getRedis(), limit = REPUTATION_CONFIG.taskBatch) {
+	const result = {
+		verified: 0,
+		rejected: 0,
+		skipped: 0,
+		more: false
+	};
+	const due = await r.zRange(PENDING_KEY, 0, now, {
+		by: "score",
+		limit: {
+			offset: 0,
+			count: limit
+		}
+	});
+	if (due.length === 0) return result;
+	result.more = due.length >= limit;
+	const loaded = await loadCity(COMMUNITY_CITY_ID, { redis: r });
+	if (!loaded.ok) return result;
+	const city = settle(loaded.city.state, now).state;
+	const buildingsById = new Map(city.buildings.map((b) => [b.id, b]));
+	const docs = await r.mGet(due.map((d) => taskKey(d.member)));
+	const orphans = [];
+	const byPlayer = /* @__PURE__ */ new Map();
+	due.forEach((d, i) => {
+		const raw = docs[i];
+		const task = raw === void 0 ? void 0 : JSON.parse(raw);
+		if (!task || task.status !== "pending") {
+			orphans.push(d.member);
+			return;
+		}
+		const list = byPlayer.get(task.playerId) ?? [];
+		list.push(task);
+		byPlayer.set(task.playerId, list);
+	});
+	if (orphans.length) await r.zRem(PENDING_KEY, orphans);
+	for (const [playerId, tasks] of byPlayer) {
+		const username = await usernameOf(playerId, r);
+		let judgedNow = [];
+		if (!await withRep(playerId, now, r, tasks.map((t) => taskKey(t.id)), async (rep) => {
+			const fresh = await r.mGet(tasks.map((t) => taskKey(t.id)));
+			const live = [];
+			fresh.forEach((raw) => {
+				if (raw === void 0) return;
+				const t = JSON.parse(raw);
+				if (t.status === "pending") live.push(t);
+			});
+			if (live.length === 0) return null;
+			const judged = live.map((task) => ({
+				task,
+				outcome: judgeTask(task, buildingsById)
+			}));
+			let next = applyOutcomes(rep, judged, now);
+			const rank = evaluateRank(next, now);
+			const promoted = rank !== next.rank;
+			if (promoted) next = {
+				...next,
+				rank,
+				rankSince: now
+			};
+			judgedNow = judged;
+			return {
+				rep: next,
+				writes: async (txn) => {
+					for (const j of judged) {
+						await txn.set(taskKey(j.task.id), JSON.stringify({
+							...j.task,
+							status: j.outcome
+						}));
+						await txn.zRem("z:tasks:pending", [j.task.id]);
+					}
+					if (promoted) await recordPromotion(txn, promotionEntry(playerId, username, rank, now));
+				}
+			};
+		})) result.skipped += tasks.length;
+		else for (const j of judgedNow) j.outcome === "verified" ? result.verified++ : result.rejected++;
+	}
+	return result;
+}
+async function writeBoards(rep, now, r) {
+	const s = scoreRep(rep, now);
+	const id = rep.playerId;
+	const weekKey = lbWeekKey(weekStartKey(now));
+	await r.zAdd(LB_30D, {
+		member: id,
+		score: s.score30
+	});
+	await r.zAdd(LB_ALL, {
+		member: id,
+		score: s.scoreAll
+	});
+	if (s.scoreWeek > 0) {
+		await r.zAdd(weekKey, {
+			member: id,
+			score: s.scoreWeek
+		});
+		await r.expire(weekKey, REPUTATION_CONFIG.weeklyBoardTtlSeconds);
+	}
+	if (rankIndex(rep.rank) <= rankIndex("resident")) await r.zAdd(LB_NEWCOMERS, {
+		member: id,
+		score: s.score30
+	});
+	else await r.zRem(LB_NEWCOMERS, [id]);
+}
+/** Players who acted before the index existed are found through the old spend board. */
+async function backfillPlayerIndex(r) {
+	const rows = await r.zRange(COMMUNITY_KEYS.contrib, 0, -1, { by: "rank" });
+	for (const row of rows) if (await r.zScore(COMMUNITY_KEYS.players, row.member) === void 0) await r.zAdd(COMMUNITY_KEYS.players, {
+		member: row.member,
+		score: 0
+	});
+}
+/** Re-scores players page by page (old days fall out of the window), resuming from a saved cursor. */
+async function refreshPlayers(now, r = getRedis(), budgetMs = REPUTATION_CONFIG.jobBudgetMs, clock = Date.now) {
+	const started = clock();
+	let cursor = Number(await r.get(CURSOR_KEY) ?? 0) || 0;
+	let refreshed = 0;
+	for (;;) {
+		const page = await r.zRange(COMMUNITY_KEYS.players, cursor, cursor + REPUTATION_CONFIG.refreshPage - 1, { by: "rank" });
+		if (page.length === 0) {
+			await r.set(CURSOR_KEY, "0");
+			return {
+				refreshed,
+				complete: true
+			};
+		}
+		for (const row of page) {
+			const raw = await r.get(repKey(row.member));
+			if (raw === void 0) continue;
+			const stored = JSON.parse(raw);
+			const rank = evaluateRank(stored, now);
+			let rep = stored;
+			if (rank !== stored.rank) {
+				const username = await usernameOf(row.member, r);
+				rep = await withRep(row.member, now, r, [], async (cur) => {
+					const next = evaluateRank(cur, now);
+					if (next === cur.rank) return null;
+					return {
+						rep: {
+							...cur,
+							rank: next,
+							rankSince: now,
+							updatedAt: now
+						},
+						writes: async (txn) => recordPromotion(txn, promotionEntry(row.member, username, next, now))
+					};
+				}) ?? stored;
+			}
+			await writeBoards(rep, now, r);
+			refreshed += 1;
+		}
+		cursor += page.length;
+		if (clock() - started > budgetMs) {
+			await r.set(CURSOR_KEY, String(cursor));
+			return {
+				refreshed,
+				complete: false
+			};
+		}
+	}
+}
+/** Hourly job: index backfill, judge due tasks (a few batches), then refresh scores and boards. */
+async function runReputationJob(now = Date.now(), r = getRedis(), clock = Date.now) {
+	await backfillPlayerIndex(r);
+	const total = {
+		verified: 0,
+		rejected: 0,
+		skipped: 0,
+		more: false
+	};
+	for (let i = 0; i < REPUTATION_CONFIG.maxBatches; i++) {
+		const v = await verifyDueTasks(now, r);
+		total.verified += v.verified;
+		total.rejected += v.rejected;
+		total.skipped += v.skipped;
+		total.more = v.more;
+		if (!v.more) break;
+	}
+	return {
+		verify: total,
+		refresh: await refreshPlayers(now, r, REPUTATION_CONFIG.jobBudgetMs, clock)
+	};
+}
+/** Applies a moderator action and writes an audit entry. The caller must already have checked moderator status. */
+async function applyModAction(actorId, actorName, act, now = Date.now(), r = getRedis()) {
+	if (!act.playerId || act.playerId.length > 64) return {
+		ok: false,
+		code: "invalid_target"
+	};
+	const targetName = await usernameOf(act.playerId, r);
+	if (!(await r.get(docKey$1(COMMUNITY_KEYS.playerTable, act.playerId)) !== void 0)) return {
+		ok: false,
+		code: "invalid_target"
+	};
+	const rep = await withRep(act.playerId, now, r, [], async (cur) => {
+		let next = {
+			...cur,
+			updatedAt: now
+		};
+		switch (act.action) {
+			case "appoint_steward":
+				next.stewardAppointed = true;
+				break;
+			case "revoke_steward":
+				next.stewardAppointed = false;
+				next.rank = rankIndex(next.rank) >= rankIndex("steward") ? computeRank(next, now) : next.rank;
+				break;
+			case "set_rank":
+				if (act.rank === null) {
+					delete next.override;
+					next.rank = computeRank(next, now);
+				} else {
+					next.override = act.rank;
+					next.rank = act.rank;
+				}
+				next.rankSince = now;
+				break;
+			case "freeze": next.frozen = act.frozen;
+		}
+		if (act.action === "appoint_steward") {
+			const rank = evaluateRank(next, now);
+			if (rank !== next.rank) next = {
+				...next,
+				rank,
+				rankSince: now
+			};
+		}
+		const audit = {
+			id: `${now}-${actorId}-${act.action}-${act.playerId}`,
+			at: now,
+			actorId,
+			actorName,
+			targetId: act.playerId,
+			targetName,
+			action: act.action,
+			detail: act
+		};
+		return {
+			rep: next,
+			writes: async (txn) => {
+				await txn.zAdd(AUDIT_KEY, {
+					member: JSON.stringify(audit),
+					score: now
+				});
+				await txn.zRemRangeByRank(AUDIT_KEY, 0, -501);
+			}
+		};
+	});
+	return rep ? {
+		ok: true,
+		rep
+	} : {
+		ok: false,
+		code: "invalid_target"
+	};
+}
+async function getAuditLog(limit = 50, r = getRedis()) {
+	return (await r.zRange(AUDIT_KEY, 0, Math.max(0, limit - 1), {
+		reverse: true,
+		by: "rank"
+	})).map((row) => JSON.parse(row.member));
+}
+// lib/server/adminMode.ts
+/**
+* Admin tooling gate. `ADMIN_MODE=true` (or `1`) in .env enables the
+* moderator `!` comment commands, POST/GET /api/community/admin and the
+* client's Finish-now shortcut. The server bundles read it through Vite
+* `define` (see vite.server.config.ts and scripts/build-server-dev.mjs),
+* which inlines the .env value at build time — flipping it requires a
+* rebuild/redeploy. Outside the bundle (vitest, local node) it reads the
+* real process.env.
+*/
+function adminMode() {
+	return false;
+}
+// lib/shared/treasury.ts
+var TREASURY_CONFIG = {
+	/** Share of the treasury the community may spend over `periodDays`. */
+	spendRatePct: 20,
+	periodDays: 30,
+	/** Unused allowance carries over, capped at this many days of the member's own daily limit. */
+	rolloverDays: 2,
+	/** Spending may never take the treasury below this share of its day-open value. */
+	reservePct: 80,
+	/** Share of the daily budget held back for players who first show up after the day opened. */
+	lateReservePct: 10,
+	/** Smallest weight total used as the divisor, so a tiny community can't hand one member the whole budget. */
+	minTotalWeight: 10,
+	/** A player counts as eligible for a day's allocation when active within this many days. */
+	activeWindowDays: 30
+};
+var SPEND_WEIGHT_BY_RANK = {
+	newcomer: 1,
+	resident: 1.5,
+	contributor: 2,
+	proven: 3,
+	steward: 4
+};
+var weightUnits = (rank) => Math.round(SPEND_WEIGHT_BY_RANK[rank] * 2);
+var NEWCOMER_UNITS = weightUnits("newcomer");
+var EMPTY_ALLOWANCE = {
+	limit: 0,
+	carry: 0,
+	spent: 0,
+	remaining: 0
+};
+var remainingOf = (a) => Math.max(0, a.limit + a.carry - a.spent);
+var toAllowanceView = (a) => ({
+	limit: a.limit,
+	carry: a.carry,
+	spent: a.spent,
+	remaining: remainingOf(a)
 });
+function dailyBudgetOf(treasury, cfg = TREASURY_CONFIG) {
+	return Math.max(0, Math.floor(Math.max(0, treasury) * cfg.spendRatePct / 100 / cfg.periodDays));
+}
+function computeAllocation(day, treasury, members, cfg = TREASURY_CONFIG) {
+	const t = Math.max(0, Math.floor(treasury));
+	const budget = dailyBudgetOf(t, cfg);
+	const lateReserve = Math.floor(budget * cfg.lateReservePct / 100);
+	const pool = budget - lateReserve;
+	const sumWeightUnits = members.reduce((n, m) => n + weightUnits(m.rank), 0);
+	const minWeightUnits = Math.max(0, Math.round(cfg.minTotalWeight * 2));
+	const totalWeightUnits = Math.max(sumWeightUnits, minWeightUnits);
+	const totalWeight = totalWeightUnits / 2;
+	const rosterWeight = sumWeightUnits / 2;
+	const rosterPool = sumWeightUnits > 0 ? Math.floor(pool * sumWeightUnits / totalWeightUnits) : 0;
+	const weightReserve = pool - rosterPool;
+	const limits = {};
+	if (sumWeightUnits > 0) {
+		const shares = members.map((m) => {
+			const numerator = rosterPool * weightUnits(m.rank);
+			return {
+				id: m.id,
+				floor: Math.floor(numerator / sumWeightUnits),
+				remainder: numerator % sumWeightUnits,
+				units: weightUnits(m.rank)
+			};
+		});
+		let leftover = rosterPool - shares.reduce((n, s) => n + s.floor, 0);
+		shares.sort((a, b) => b.remainder - a.remainder || b.units - a.units || a.id.localeCompare(b.id));
+		for (const share of shares) {
+			limits[share.id] = share.floor + (leftover > 0 ? 1 : 0);
+			leftover = Math.max(0, leftover - 1);
+		}
+	}
+	const latePool = budget - Object.values(limits).reduce((n, v) => n + v, 0);
+	const unit = totalWeightUnits > 0 ? Math.floor(pool * NEWCOMER_UNITS / totalWeightUnits) : 0;
+	const unusedWeightSlots = Math.floor(Math.max(0, totalWeightUnits - sumWeightUnits) / NEWCOMER_UNITS);
+	const reserveSlots = unit > 0 ? Math.floor(lateReserve / unit) : 0;
+	const lateSlots = unit > 0 ? Math.min(unusedWeightSlots + reserveSlots, Math.floor(latePool / unit)) : 0;
+	const byRank = Object.keys(SPEND_WEIGHT_BY_RANK).map((rank) => {
+		const values = members.filter((m) => m.rank === rank).map((m) => limits[m.id] ?? 0);
+		return {
+			rank,
+			count: values.length,
+			perMember: values.length ? Math.min(...values) : 0,
+			perMemberMax: values.length ? Math.max(...values) : 0,
+			total: values.reduce((n, v) => n + v, 0)
+		};
+	});
+	return {
+		day,
+		treasuryAtOpen: t,
+		budget,
+		pool,
+		rosterPool,
+		weightReserve,
+		latePool,
+		rosterWeight,
+		totalWeight,
+		limits,
+		lateLimit: unit,
+		lateSlots,
+		lateClaimed: [],
+		floor: Math.floor(t * cfg.reservePct / 100),
+		byRank
+	};
+}
+var DAY_MS$2 = 864e5;
+var prevDay = (day) => (/* @__PURE__ */ new Date(Date.parse(`${day}T00:00:00Z`) - DAY_MS$2)).toISOString().slice(0, 10);
+/**
+* Moves a player's allowance onto `day`. Same day: only the limit is refreshed. Next day: unused allowance
+* carries over up to `rolloverDays` of today's limit. Anything older than yesterday expires.
+*/
+function rollAllowance(prev, day, limit, cfg = TREASURY_CONFIG) {
+	if (prev && prev.date === day) return {
+		...prev,
+		limit
+	};
+	return {
+		date: day,
+		limit,
+		carry: prev && prev.date === prevDay(day) ? Math.min(remainingOf(prev), limit * cfg.rolloverDays) : 0,
+		spent: 0
+	};
+}
+/** The limit a player has on a given day, without claiming anything. */
+function limitFor(alloc, playerId) {
+	const own = alloc.limits[playerId];
+	if (own !== void 0) return own;
+	if (alloc.lateClaimed.includes(playerId)) return alloc.lateLimit;
+	return alloc.lateClaimed.length < alloc.lateSlots ? alloc.lateLimit : 0;
+}
+var rosterAllocatedOf = (a) => Object.values(a.limits).reduce((n, v) => n + v, 0);
+var allocatedOf = (a) => rosterAllocatedOf(a) + a.lateClaimed.length * a.lateLimit;
+/** Late-pool coins still claimable by players who join after day open. */
+var lateRemainingOf = (a) => Math.max(0, (a.lateSlots - a.lateClaimed.length) * a.lateLimit);
+/** Late-pool size at day open. Older allocation docs didn't store it, so derive it from the roster. */
+var latePoolOf = (a) => a.latePool ?? Math.max(0, a.budget - rosterAllocatedOf(a));
+/** Coins inside the late pool that no fixed late-joiner slot can claim. */
+var unallocatedOf = (a) => Math.max(0, latePoolOf(a) - a.lateSlots * a.lateLimit);
+// lib/server/treasury.ts
+/**
+* Community treasury -> daily spending allowance.
+*
+*  - The first request of each UTC day freezes that day's budget and member limits into `doc:alloc:{day}`
+*    (lazy, so correctness never depends on the cron; the 00:00 job only pre-warms it).
+*  - A member's running allowance (limit, carry-over, spent) lives on their PlayerDoc, so it commits under
+*    the same `rev` guard as the wallet and work orders. This module never writes it.
+*  - The only shared mutable state is the late-joiner claim list (WATCHed) and a per-day spend counter.
+*/
+var ALLOC_TABLE = "alloc";
+var allocKey = (day) => docKey$1(ALLOC_TABLE, day);
+var KEEP_SECONDS = 3456e3;
+var DAY_MS$1 = 864e5;
+var dailySpentKey = (day) => `key:alloc:spent:${day}`;
+async function currentTreasury(now, r) {
+	const loaded = await loadCity(COMMUNITY_CITY_ID, { redis: r });
+	if (!loaded.ok) throw new Error("community city not found");
+	return Math.floor(settle(loaded.city.state, now).state.simoleons);
+}
+/** Players active in the window. `z:seen` wins; players that predate it fall back to their join time. */
+async function eligibleMembers(now, r, cfg) {
+	const cutoff = now - cfg.activeWindowDays * DAY_MS$1;
+	const players = await r.zRange(COMMUNITY_KEYS.players, 0, -1, { by: "rank" });
+	const out = [];
+	for (const row of players) if ((await r.zScore(COMMUNITY_KEYS.seen, row.member) ?? row.score) >= cutoff) out.push({
+		id: row.member,
+		rank: await getRank(row.member, r)
+	});
+	return out;
+}
+async function getDayAllocation(day, r = getRedis()) {
+	return docGet(ALLOC_TABLE, day, r);
+}
+/** Returns today's frozen allocation, creating it on first use. Race-safe: concurrent callers converge on one document. */
+async function ensureDayAllocation(now, r = getRedis(), treasury, cfg = TREASURY_CONFIG) {
+	const day = dayKey$1(now);
+	const key = allocKey(day);
+	for (let attempt = 0; attempt < 5; attempt++) {
+		const existing = await getDayAllocation(day, r);
+		if (existing) return existing;
+		const alloc = computeAllocation(day, treasury ?? await currentTreasury(now, r), await eligibleMembers(now, r, cfg), cfg);
+		const txn = await r.watch(key);
+		if (await r.get(key) !== void 0) {
+			await txn.discard().catch(() => void 0);
+			continue;
+		}
+		await txn.multi();
+		await txn.set(key, JSON.stringify(alloc));
+		await txn.expire(key, KEEP_SECONDS);
+		const res = await txn.exec();
+		if (res !== null && res !== void 0) return alloc;
+	}
+	const final = await getDayAllocation(day, r);
+	if (!final) throw new Error("could not open the day's allocation");
+	return final;
+}
+/** Reserves one late-joiner slot for `playerId` (no-op when they're on the roster or no slots are left). */
+async function claimLateSlot(day, playerId, r) {
+	const key = allocKey(day);
+	for (let attempt = 0; attempt < 5; attempt++) {
+		const txn = await r.watch(key);
+		const raw = await r.get(key);
+		if (raw === void 0) {
+			await txn.discard().catch(() => void 0);
+			return;
+		}
+		const alloc = JSON.parse(raw);
+		if (alloc.limits[playerId] !== void 0 || alloc.lateClaimed.includes(playerId) || alloc.lateClaimed.length >= alloc.lateSlots) {
+			await txn.discard().catch(() => void 0);
+			return alloc;
+		}
+		const next = {
+			...alloc,
+			lateClaimed: [...alloc.lateClaimed, playerId]
+		};
+		await txn.multi();
+		await txn.set(key, JSON.stringify(next));
+		const res = await txn.exec();
+		if (res !== null && res !== void 0) return next;
+	}
+	return getDayAllocation(day, r);
+}
+/** Today's allocation plus this player's allowance rolled onto today. Pure read unless `claim` takes a slot. */
+async function currentAllowance(playerId, prev, now, r = getRedis(), opts = { claim: false }) {
+	const cfg = opts.cfg ?? TREASURY_CONFIG;
+	let alloc = await ensureDayAllocation(now, r, opts.treasury, cfg);
+	if (opts.claim && alloc.limits[playerId] === void 0 && limitFor(alloc, playerId) > 0) alloc = await claimLateSlot(alloc.day, playerId, r) ?? alloc;
+	return {
+		alloc,
+		allowance: rollAllowance(prev, alloc.day, limitFor(alloc, playerId), cfg)
+	};
+}
+/** Today's actual community spend, used for both the dashboard and the hard daily cap. */
+async function getSpentToday(day, r = getRedis()) {
+	return Number(await r.get(dailySpentKey(day)) ?? 0) || 0;
+}
+/** Writes the post-commit total inside the city transaction. The caller computes it under WATCH. */
+async function setSpentInTxn(txn, day, total) {
+	await txn.set(dailySpentKey(day), String(Math.max(0, Math.floor(total))));
+	await txn.expire(dailySpentKey(day), KEEP_SECONDS);
+}
+async function getTreasuryView(now = Date.now(), r = getRedis()) {
+	const treasury = await currentTreasury(now, r);
+	const alloc = await ensureDayAllocation(now, r, treasury);
+	const cfg = TREASURY_CONFIG;
+	const spentToday = await getSpentToday(alloc.day, r);
+	const rosterAllocated = rosterAllocatedOf(alloc);
+	return {
+		day: alloc.day,
+		treasury,
+		dailyBudget: alloc.budget,
+		rosterAllocated,
+		lateAllocated: alloc.lateClaimed.length * alloc.lateLimit,
+		lateRemaining: lateRemainingOf(alloc),
+		latePool: latePoolOf(alloc),
+		unallocated: unallocatedOf(alloc),
+		allocated: allocatedOf(alloc),
+		spentToday,
+		remainingBudget: Math.max(0, alloc.budget - spentToday),
+		reserveFloor: alloc.floor,
+		spendRatePct: cfg.spendRatePct,
+		periodDays: cfg.periodDays,
+		rolloverDays: cfg.rolloverDays,
+		byRank: alloc.byRank.map((row) => {
+			const legacy = row;
+			return {
+				...row,
+				perMemberMax: legacy.perMemberMax ?? row.perMember,
+				total: legacy.total ?? row.perMember * row.count
+			};
+		})
+	};
+}
+// lib/server/community.ts
 /**
 * Community City: ONE persistent city per subreddit installation, edited by many players.
 *
@@ -22712,17 +25423,16 @@ var community_exports = /* @__PURE__ */ __exportAll({
 *    on almost every request. The server retries on fresh state and validates semantically
 *    (plot empty, wallet funded, ownership) instead.
 */
-var PLAYER_TABLE = "player";
+var PLAYER_TABLE = COMMUNITY_KEYS.playerTable;
 var playerKey = (id) => docKey$1(PLAYER_TABLE, id);
-var ACTIVITY_KEY = "z:activity";
-var CONTRIB_KEY = "z:contrib";
+var ACTIVITY_KEY = COMMUNITY_KEYS.activity;
+var CONTRIB_KEY = COMMUNITY_KEYS.contrib;
 var MODS_CACHE_KEY = "key:community:mods";
 var dayKey = (now) => new Date(now).toISOString().slice(0, 10);
 function newPlayer(id, username, now) {
 	return {
 		id,
 		username,
-		role: "builder",
 		wallet: COMMUNITY_CONFIG.starterWallet,
 		rev: 0,
 		workOrders: {
@@ -22750,6 +25460,14 @@ async function ensurePlayer(id, username, now = Date.now(), r = getRedis()) {
 		const doc = newPlayer(id, username, now);
 		await txn.multi();
 		await txn.set(key, JSON.stringify(doc));
+		await txn.zAdd(COMMUNITY_KEYS.players, {
+			member: id,
+			score: now
+		});
+		await txn.zAdd(COMMUNITY_KEYS.seen, {
+			member: id,
+			score: now
+		});
 		const res = await txn.exec();
 		if (res !== null && res !== void 0) return doc;
 	}
@@ -22760,39 +25478,27 @@ async function ensurePlayer(id, username, now = Date.now(), r = getRedis()) {
 async function getPlayer(id, r = getRedis()) {
 	return docGet(PLAYER_TABLE, id, r);
 }
-/** Sets the player's (cosmetic) role. Roles are specialisations, not permissions, in this release. */
-async function setPlayerRole(id, role, r = getRedis()) {
-	if (!COMMUNITY_ROLES.includes(role)) return void 0;
-	const key = playerKey(id);
-	for (let attempt = 0; attempt < 5; attempt++) {
-		const txn = await r.watch(key);
-		const raw = await r.get(key);
-		if (raw === void 0) {
-			await txn.discard().catch(() => void 0);
-			return;
-		}
-		const doc = JSON.parse(raw);
-		const next = {
-			...doc,
-			role,
-			rev: doc.rev + 1
-		};
-		await txn.multi();
-		await txn.set(key, JSON.stringify(next));
-		const res = await txn.exec();
-		if (res !== null && res !== void 0) return next;
-	}
+/** `toMe` with the player's stored rank (one extra GET). Use this in routes. */
+async function loadMe(p, isModerator, now, r = getRedis()) {
+	const { allowance } = await currentAllowance(p.id, p.allowance, now, r, { claim: false });
+	const view = toAllowanceView(allowance);
+	if (isUnrestrictedCommunityUser(p.id, p.username)) view.unlimited = true;
+	return toMe(p, isModerator, now, await getRank(p.id, r), view);
 }
-function toMe(p, isModerator, now) {
+function toMe(p, isModerator, now, rank = "newcomer", allowance = EMPTY_ALLOWANCE) {
 	const used = p.workOrders.date === dayKey(now) ? p.workOrders.used : 0;
+	const perDay = WORK_ORDERS_BY_RANK[rank];
 	return {
 		id: p.id,
 		username: p.username,
-		role: p.role,
+		subredditName: safeSubredditName$1(),
+		rank,
 		wallet: p.wallet,
-		workOrdersLeft: Math.max(0, COMMUNITY_CONFIG.dailyWorkOrders - used),
-		workOrdersPerDay: COMMUNITY_CONFIG.dailyWorkOrders,
+		allowance,
+		workOrdersLeft: Math.max(0, perDay - used),
+		workOrdersPerDay: perDay,
 		isModerator,
+		adminMode: adminMode(),
 		stats: p.stats
 	};
 }
@@ -22811,7 +25517,21 @@ async function redditModeratorChecker(_playerId, username) {
 	}
 }
 var moderatorChecker = redditModeratorChecker;
+function safeSubredditName$1() {
+	try {
+		return context.subredditName || "Community City";
+	} catch {
+		return "Community City";
+	}
+}
 var isModerator = (playerId, username) => moderatorChecker(playerId, username);
+/**
+* Accounts exempt from community-city restrictions (dev/admin accounts).
+* Matching is by Reddit account ID (t2_…) or, failing that, username
+* (case-insensitive).
+*/
+var UNRESTRICTED_COMMUNITY_USERS = /* @__PURE__ */ new Set(["t2_pwycdnl8v", "statisticiansure9399"]);
+var isUnrestrictedCommunityUser = (playerId, username) => UNRESTRICTED_COMMUNITY_USERS.has(playerId) || UNRESTRICTED_COMMUNITY_USERS.has(username.toLowerCase());
 /** Creates the one shared city if it doesn't exist. Idempotent and race-safe (createCity is atomic). */
 async function ensureCommunityCity(now = Date.now(), r = getRedis()) {
 	await createCity(COMMUNITY_CITY_ID, {
@@ -22825,26 +25545,31 @@ async function ensureCommunityCity(now = Date.now(), r = getRedis()) {
 /**
 * Allowlist. Anything NOT listed is rejected, which keeps the 60+ BuildIt actions (trade, clubs,
 * omega, disasters...) out of the shared city. Edit this table to open or close gameplay.
+*
+* Production: starting a job or delivering construction materials costs one work order; the
+* materials themselves come out of the shared warehouse and are validated against the engine's
+* own recipe/job records (see `communityCostViolation`), never the client's numbers.
+* `purchaseCraftSlot` stays closed: it spends City Cash, which the community city doesn't use.
 */
 var COMMUNITY_POLICY = {
 	placeBuilding: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	placeRoadPath: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	upgradeRoad: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	upgradeBuilding: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	requestResidentialUpgrade: {
-		payer: "player",
+		payer: "allowance",
 		workOrder: true
 	},
 	moveBuilding: {
@@ -22869,6 +25594,73 @@ var COMMUNITY_POLICY = {
 	},
 	expandPlot: {
 		payer: "treasury",
+		workOrder: false,
+		modOnly: true
+	},
+	setTimeOfDay: {
+		payer: "none",
+		workOrder: false,
+		modOnly: true
+	},
+	setRegionTimeOfDay: {
+		payer: "none",
+		workOrder: false,
+		modOnly: true
+	},
+	startFactoryJob: {
+		payer: "none",
+		workOrder: true
+	},
+	collectFactoryJob: {
+		payer: "none",
+		workOrder: false
+	},
+	cancelFactoryJob: {
+		payer: "none",
+		workOrder: false
+	},
+	startCraftJob: {
+		payer: "none",
+		workOrder: true
+	},
+	collectCraftJob: {
+		payer: "none",
+		workOrder: false
+	},
+	cancelCraftJob: {
+		payer: "none",
+		workOrder: false
+	},
+	startProductionJob: {
+		payer: "none",
+		workOrder: true
+	},
+	collectBuildingOutput: {
+		payer: "none",
+		workOrder: false
+	},
+	cancelProductionJob: {
+		payer: "none",
+		workOrder: false
+	},
+	setBuildingAutoRun: {
+		payer: "none",
+		workOrder: false
+	},
+	deliverMaterial: {
+		payer: "allowance",
+		workOrder: true
+	},
+	startPlanStage: {
+		payer: "allowance",
+		workOrder: true
+	},
+	discardItem: {
+		payer: "none",
+		workOrder: false
+	},
+	expandStorage: {
+		payer: "none",
 		workOrder: false,
 		modOnly: true
 	}
@@ -22911,20 +25703,107 @@ function ownershipViolation(before, after, playerId, isMod) {
 	}
 	return null;
 }
-/** True when the action took cityCash, inventory or special items. The community game doesn't support that. */
-function nonSimoleonCost(before, after) {
-	if (after.cityCash < before.cityCash) return true;
-	for (const [k, v] of Object.entries(before.inventory ?? {})) if (typeof v === "number" && (after.inventory?.[k] ?? 0) < v) return true;
-	for (const [k, v] of Object.entries(before.specialItems ?? {})) if (typeof v === "number" && (after.specialItems?.[k] ?? 0) < v) return true;
-	return false;
+/** Inventory keys an action is allowed to consume, per unit. Empty means "no decrease allowed". */
+function allowedInventoryUse(before, after, kind, payload) {
+	const allowed = {};
+	if (kind === "startCraftJob" || kind === "startProductionJob") {
+		const beforeJobIds = new Set(before.buildings.flatMap((b) => b.jobs.map((j) => j.id)));
+		for (const b of after.buildings) for (const j of b.jobs) {
+			if (beforeJobIds.has(j.id)) continue;
+			for (const [k, v] of Object.entries(j.inputs ?? {})) if (typeof v === "number" && v > 0) allowed[k] = (allowed[k] ?? 0) + v;
+		}
+	} else if (kind === "deliverMaterial") {
+		const p = payload;
+		if (typeof p?.material === "string" && typeof p.qty === "number" && p.qty > 0) allowed[p.material] = p.qty;
+	} else if (kind === "discardItem") {
+		const p = payload;
+		if (typeof p?.itemId === "string" && typeof p.qty === "number" && p.qty > 0 && !SPECIAL_ITEM_IDS.includes(p.itemId)) allowed[p.itemId] = p.qty;
+	}
+	return allowed;
 }
-/** Stamps owner/time on new pieces, and records upgraders as contributors on changed ones. */
+/**
+* Action-aware cost guard, replacing the old blanket "no inventory/special-item decrease" rule.
+* The community city still cannot spend City Cash or Special Items, and the warehouse may only
+* shrink by what the action's own server-side records justify:
+*  - start craft/production jobs: exactly the inputs the engine snapshotted onto the new job;
+*  - deliverMaterial: only the delivered material, at most the requested quantity;
+*  - discardItem: only the discarded stock item, at most the requested quantity;
+*  - everything else (collect, cancel, place, ...): no inventory decrease at all.
+* No inventory balance may go negative.
+*/
+function communityCostViolation(before, after, kind, payload) {
+	const unsupported = (message) => ({
+		code: COMMUNITY_ERRORS.unsupportedCost,
+		message
+	});
+	if (after.cityCash < before.cityCash) return unsupported("That action needs City Cash, which the community city doesn't use.");
+	for (const [k, v] of Object.entries(before.specialItems ?? {})) if (typeof v === "number" && (after.specialItems?.[k] ?? 0) < v) return unsupported("That action needs a special item the community city doesn't have.");
+	const inv = (s) => s.inventory ?? {};
+	const allowed = allowedInventoryUse(before, after, kind, payload);
+	const keys = /* @__PURE__ */ new Set([...Object.keys(inv(before)), ...Object.keys(inv(after))]);
+	for (const k of keys) {
+		const b = inv(before)[k] ?? 0;
+		const a = inv(after)[k] ?? 0;
+		if (a < 0) return unsupported("That would leave the warehouse with a negative balance.");
+		if (a < b) {
+			const cap = allowed[k] ?? 0;
+			if (b - a > cap + 1e-9) return unsupported("That action consumed more materials than its recipe allows.");
+		}
+	}
+	return null;
+}
+var CANCEL_JOB_KINDS = /* @__PURE__ */ new Set([
+	"cancelFactoryJob",
+	"cancelCraftJob",
+	"cancelProductionJob"
+]);
+/**
+* Production-job ownership: anyone may start and collect (output lands in the shared warehouse),
+* but only the member who started a job — or a moderator — may cancel it. Jobs without a
+* recorded starter (legacy saves, engine-spawned) stay community-cancellable.
+*/
+function jobCancelViolation(before, kind, payload, playerId, isMod) {
+	if (isMod || !CANCEL_JOB_KINDS.has(kind)) return null;
+	const p = payload;
+	if (typeof p?.jobId !== "string") return null;
+	for (const b of before.buildings) {
+		if (typeof p.buildingId === "string" && b.id !== p.buildingId) continue;
+		const job = b.jobs.find((j) => j.id === p.jobId);
+		if (!job) continue;
+		if (job.startedByPlayerId && job.startedByPlayerId !== playerId) return {
+			code: COMMUNITY_ERRORS.notOwner,
+			message: "You can only cancel jobs you started."
+		};
+		return null;
+	}
+	return null;
+}
+/** Auto-run would let settle() consume shared materials with no work order; keep it off. */
+function autoRunViolation(before, after) {
+	const beforeById = new Map(before.buildings.map((b) => [b.id, b]));
+	for (const b of after.buildings) {
+		const prev = beforeById.get(b.id);
+		if (prev && !(prev.autoRun ?? false) && (b.autoRun ?? false)) return {
+			code: COMMUNITY_ERRORS.unsupportedCost,
+			message: "Automatic production isn't available in the community city."
+		};
+	}
+	return null;
+}
+/** Stamps owner/time on new pieces and production jobs, and records upgraders as contributors. */
 function stampAuthorship(before, after, playerId, username, now) {
 	const beforeById = new Map(before.buildings.map((b) => [b.id, b]));
+	const jobIds = new Set(before.buildings.flatMap((b) => b.jobs.map((j) => j.id)));
 	const buildings = after.buildings.map((b) => {
 		const prev = beforeById.get(b.id);
+		const jobs = b.jobs.map((j) => jobIds.has(j.id) || j.startedByPlayerId ? j : {
+			...j,
+			startedByPlayerId: playerId,
+			startedByUsername: username
+		});
 		if (!prev) return {
 			...b,
+			jobs,
 			ownerId: playerId,
 			ownerName: username,
 			builtAt: now
@@ -22933,10 +25812,14 @@ function stampAuthorship(before, after, playerId, username, now) {
 			const list = b.contributors ?? [];
 			if (!list.includes(playerId) && list.length < 10) return {
 				...b,
+				jobs,
 				contributors: [...list, playerId]
 			};
 		}
-		return b;
+		return {
+			...b,
+			jobs
+		};
 	});
 	return {
 		...after,
@@ -22963,8 +25846,47 @@ function describeChange(before, after, kind) {
 		case "moveBuilding": return "moved a building";
 		case "collectTaxes": return "collected taxes";
 		case "expandPlot": return "expanded the city";
+		case "startFactoryJob": return "started factory production";
+		case "collectFactoryJob": return "collected factory output";
+		case "cancelFactoryJob": return "cancelled a factory job";
+		case "startCraftJob": return "started a crafting job";
+		case "collectCraftJob": return "collected a crafted item";
+		case "cancelCraftJob": return "cancelled a crafting job";
+		case "startProductionJob": return "started a production job";
+		case "collectBuildingOutput": return "collected production output";
+		case "cancelProductionJob": return "cancelled a production job";
+		case "setBuildingAutoRun": return "changed production mode";
+		case "deliverMaterial": return "delivered construction materials";
+		case "startPlanStage": return "started construction";
+		case "discardItem": return "discarded items";
+		case "expandStorage": return "expanded the warehouse";
 		default: return kind;
 	}
+}
+/**
+* Moderator-only community storage expansion: grants one STORAGE_EXPANSION use directly on the
+* shared city (the personal-city path spends a Storage_Expansion_Item, which the community city
+* cannot obtain yet). Atomic with the rest of the action commit.
+*/
+function communityExpandStorage() {
+	return (city) => {
+		const used = Math.max(0, Math.floor(city.storageExpansionsUsed ?? 0));
+		if (used >= STORAGE_EXPANSION.maxUses) return {
+			ok: false,
+			error: {
+				code: "limit_reached",
+				message: "This city cannot take more storage expansions."
+			}
+		};
+		return {
+			ok: true,
+			state: {
+				...city,
+				storageExpansionsUsed: used + 1
+			},
+			events: []
+		};
+	};
 }
 var MAX_ATTEMPTS = 8;
 async function runCommunityAction(input) {
@@ -22979,7 +25901,8 @@ async function runCommunityAction(input) {
 	const policy = COMMUNITY_POLICY[input.kind];
 	if (!policy) return reject(COMMUNITY_ERRORS.actionNotAllowed, "That action isn't available in the community city.");
 	const mod = await isModerator(input.playerId, input.username);
-	if (policy.modOnly && !mod) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can do that for now.");
+	const unrestricted = isUnrestrictedCommunityUser(input.playerId, input.username);
+	if (policy.modOnly && !mod && !unrestricted) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can do that for now.");
 	await ensureCommunityCity(clock(), r);
 	const pKey = playerKey(input.playerId);
 	const scopedKey = `${input.playerId}:${input.idempotencyKey}`;
@@ -23002,21 +25925,33 @@ async function runCommunityAction(input) {
 		const settled = settle(stored.state, now).state;
 		const today = dayKey(now);
 		const used = player.workOrders.date === today ? player.workOrders.used : 0;
-		if (policy.workOrder && used >= COMMUNITY_CONFIG.dailyWorkOrders) return reject(COMMUNITY_ERRORS.noWorkOrders, "You're out of work orders for today. They reset at 00:00 UTC.");
+		const rank = await getRank(input.playerId, r);
+		if (policy.workOrder && used >= WORK_ORDERS_BY_RANK[rank] && !unrestricted) return reject(COMMUNITY_ERRORS.noWorkOrders, "You're out of work orders for today. They reset at 00:00 UTC.");
+		const { alloc, allowance } = await currentAllowance(input.playerId, player.allowance, now, r, {
+			claim: policy.payer === "allowance",
+			treasury: settled.simoleons,
+			cfg: input.treasuryConfig ?? TREASURY_CONFIG
+		});
+		let allowanceSpent = 0;
 		const result = input.apply(settled, now, scopedKey, /* @__PURE__ */ new Set());
 		if (!result.ok) return reject(result.error.code, result.error.message);
 		let next = result.state;
+		const cancelViolation = jobCancelViolation(settled, input.kind, input.payload, input.playerId, mod);
+		if (cancelViolation) return reject(cancelViolation.code, cancelViolation.message);
+		const autoRun = autoRunViolation(settled, next);
+		if (autoRun) return reject(autoRun.code, autoRun.message);
 		const violation = ownershipViolation(settled, next, input.playerId, mod);
 		if (violation) return reject(violation.code, violation.message);
-		if (nonSimoleonCost(settled, next)) return reject(COMMUNITY_ERRORS.unsupportedCost, "That action needs resources the community city doesn't support yet.");
+		const cost = communityCostViolation(settled, next, input.kind, input.payload);
+		if (cost) return reject(cost.code, cost.message);
 		const delta = next.simoleons - settled.simoleons;
 		let wallet = player.wallet;
 		let spent = 0;
 		if (policy.payer === "player") {
 			if (delta < 0) {
 				spent = -delta;
-				if (wallet < spent) return reject(COMMUNITY_ERRORS.insufficientWallet, `You need $${spent - wallet} more in your wallet.`);
-				wallet -= spent;
+				if (wallet < spent && !unrestricted) return reject(COMMUNITY_ERRORS.insufficientWallet, `You need ${spent - wallet} more Simoleons in your wallet.`);
+				wallet = Math.max(0, wallet - spent);
 				next = {
 					...next,
 					simoleons: settled.simoleons
@@ -23028,11 +25963,33 @@ async function runCommunityAction(input) {
 					simoleons: settled.simoleons
 				};
 			}
+		} else if (policy.payer === "allowance") {
+			if (delta < 0) {
+				spent = -delta;
+				const left = remainingOf(allowance);
+				if (!unrestricted && spent > left) return reject(COMMUNITY_ERRORS.allowanceExceeded, `Your daily allowance has ${Math.floor(left)} Simoleons left; this costs ${spent}.`);
+				if (!unrestricted && next.simoleons < alloc.floor) return reject(COMMUNITY_ERRORS.treasuryFloor, "The community treasury is at its protected reserve.");
+				allowanceSpent = spent;
+			}
 		} else if (policy.payer === "none" && delta < 0) return reject(COMMUNITY_ERRORS.unsupportedCost, "That action unexpectedly costs money.");
-		else if (policy.payer === "treasury" && delta < 0 && !mod) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can spend the treasury for now.");
+		else if (policy.payer === "treasury" && delta < 0 && !mod && !unrestricted) return reject(COMMUNITY_ERRORS.modOnly, "Only moderators can spend the treasury for now.");
+		if (allowanceSpent > 0 && !unrestricted) {
+			const spentToday = await getSpentToday(alloc.day, r);
+			const globalLeft = Math.max(0, alloc.budget - spentToday);
+			const amount = Math.ceil(allowanceSpent);
+			if (amount > globalLeft) return reject(COMMUNITY_ERRORS.dailyBudgetExceeded, `The community's daily spending budget has ${Math.floor(globalLeft)} Simoleons left; this costs ${amount}.`);
+		}
+		if (policy.payer === "player") {
+			const settledIds = new Set(settled.ledger.map((e) => e.id));
+			next = {
+				...next,
+				ledger: next.ledger.filter((e) => settledIds.has(e.id) || e.resource !== "simoleons")
+			};
+		}
 		next = stampAuthorship(settled, next, input.playerId, player.username, now);
 		const limit = findLimitViolation(stored.state, next);
 		if (limit) return reject(limit, "That would exceed a game limit.");
+		const tasks = policy.workOrder ? deriveTasks(settled, next, input.playerId, now) : [];
 		const builtNonRoad = next.buildings.filter((b) => !settled.buildings.some((o) => o.id === b.id)).filter((b) => !isRoadPiece(b)).length;
 		const nextPlayer = {
 			...player,
@@ -23045,6 +26002,10 @@ async function runCommunityAction(input) {
 			stats: {
 				built: player.stats.built + builtNonRoad,
 				spent: player.stats.spent + spent
+			},
+			allowance: {
+				...allowance,
+				spent: allowance.spent + allowanceSpent
 			}
 		};
 		const entry = {
@@ -23057,17 +26018,31 @@ async function runCommunityAction(input) {
 			...spent > 0 ? { cost: spent } : {}
 		};
 		let body;
+		let spentAfter = 0;
 		const committed = await commitCity(COMMUNITY_CITY_ID, next, stored.version, {
 			redis: r,
 			lastSettledAt: new Date(now),
-			watchKeys: [pKey],
+			watchKeys: [pKey, ...allowanceSpent > 0 ? [dailySpentKey(alloc.day)] : []],
 			guard: async (rr) => {
 				const raw = await rr.get(pKey);
-				return raw !== void 0 && JSON.parse(raw).rev === player.rev;
+				if (raw === void 0 || JSON.parse(raw).rev !== player.rev) return false;
+				if (allowanceSpent > 0) {
+					const spentToday = await getSpentToday(alloc.day, rr);
+					const amount = Math.ceil(allowanceSpent);
+					if (!unrestricted && spentToday + amount > alloc.budget) return false;
+					spentAfter = spentToday + amount;
+				}
+				return true;
 			},
 			extra: async (txn) => {
 				await writeLedger(txn, input.playerId, stored.id, stored.state, next, input.kind, now);
 				await txn.set(pKey, JSON.stringify(nextPlayer));
+				await txn.zAdd(COMMUNITY_KEYS.seen, {
+					member: input.playerId,
+					score: now
+				});
+				if (allowanceSpent > 0) await setSpentInTxn(txn, alloc.day, spentAfter);
+				await recordTasksInTxn(tasks, txn);
 				if (input.kind !== "collectTaxes") {
 					await txn.zAdd(ACTIVITY_KEY, {
 						member: JSON.stringify(entry),
@@ -23084,7 +26059,7 @@ async function runCommunityAction(input) {
 					cityVersion: stored.version + 1,
 					serverTime: now,
 					events: result.events ?? [],
-					me: toMe(nextPlayer, mod, now)
+					me: toMe(nextPlayer, mod, now, rank, toAllowanceView(nextPlayer.allowance))
 				};
 				await recordAppliedInTxn(input.playerId, input.idempotencyKey, input.requestHash, {
 					ok: true,
@@ -23155,21 +26130,21 @@ async function recordDailySnapshot(now = Date.now(), r = getRedis()) {
 	return snap;
 }
 // app/api/community/action/route.ts
-var route_exports$60 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$37,
-	dynamic: () => dynamic$60,
-	runtime: () => runtime$59
+var route_exports$170 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$88,
+	dynamic: () => dynamic$170,
+	runtime: () => runtime$169
 });
-var runtime$59 = "nodejs";
-var dynamic$60 = "force-dynamic";
-var BodySchema$2 = z.preprocess(stripClientTimestamps, CityActionSchema);
+var runtime$169 = "nodejs";
+var dynamic$170 = "force-dynamic";
+var BodySchema$5 = z.preprocess(stripClientTimestamps, CityActionSchema);
 /** POST /api/community/action: one allowlisted City Action against the shared city, paid from the player's wallet. */
-var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$88 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
 	}
-	return withValidation(BodySchema$2, async (_req, body) => {
+	return withValidation(BodySchema$5, async (_req, body) => {
 		try {
 			const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 			const result = await runCommunityAction({
@@ -23181,7 +26156,8 @@ var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
 					kind: body.kind,
 					payload: body.payload
 				}),
-				apply: engineCallFor(body)
+				apply: engineCallFor(body),
+				payload: body.payload
 			});
 			switch (result.kind) {
 				case "applied": return Response.json({
@@ -23222,20 +26198,468 @@ var POST$37 = withDatabaseGuard(withAuth(async (req, ctx) => {
 		}
 	})(req, ctx);
 }));
-// app/api/community/city/route.ts
-var route_exports$59 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$30,
-	dynamic: () => dynamic$59,
-	runtime: () => runtime$58
+// app/api/community/activity/route.ts
+var route_exports$169 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$100,
+	dynamic: () => dynamic$169,
+	runtime: () => runtime$168
 });
-var runtime$58 = "nodejs";
-var dynamic$59 = "force-dynamic";
+var runtime$168 = "nodejs";
+var dynamic$169 = "force-dynamic";
+/**
+* GET /api/community/activity: rank, points, progress toward the next rank and voting eligibility.
+* Defaults to the caller; `?playerId=t2_...` shows another player (rank and activity are public).
+*/
+var GET$100 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const now = Date.now();
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	await ensureCommunityCity(now);
+	await ensurePlayer(ctx.accountId, username, now);
+	const requested = new URL(req.url).searchParams.get("playerId");
+	const playerId = requested && requested.length <= 64 ? requested : ctx.accountId;
+	if (playerId !== ctx.accountId && !await getPlayer(playerId)) return errorResponse(404, ERROR_CODES.notFound);
+	return okResponse({ profile: await getActivityProfile(playerId, now) }, { headers: { "Cache-Control": "no-store" } });
+}));
+// lib/server/communityAdmin.ts
+/**
+* Shared admin patch logic for the community city, used by both
+* POST /api/community/admin (in-app, moderator-gated) and the
+* /internal/admin/comment trigger (! commands from subreddit moderators).
+*/
+/** CityState keys that must never be overwritten by a patch. */
+var ADMIN_PATCH_DENYLIST = /* @__PURE__ */ new Set(["id"]);
+function summary(state, cityVersion) {
+	return {
+		cityVersion,
+		level: state.level,
+		xp: state.xp,
+		simoleons: state.simoleons,
+		cityCash: state.cityCash,
+		population: state.population,
+		buildings: state.buildings.length
+	};
+}
+/** Validates patch keys against the denylist. Returns the offending keys, or null. */
+function adminPatchDeniedKeys(patch) {
+	return Object.keys(patch).filter((k) => ADMIN_PATCH_DENYLIST.has(k));
+}
+/**
+* Merges `patch` onto the community city's top-level state fields and commits
+* with optimistic version checking (one retry on a concurrent bump).
+*/
+async function applyCommunityAdminPatch(patch) {
+	const entries = Object.entries(patch);
+	if (!entries.length) return {
+		ok: false,
+		error: "empty_patch"
+	};
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		let effective = entries;
+		if (typeof patch.level === "number" && patch.xp === void 0) {
+			const target = patch.level;
+			const xp = target >= loaded.city.state.level ? xpNeededForLevel(target - 1) : Math.max(0, xpNeededForLevel(target) - 1);
+			effective = [
+				...entries.filter(([k]) => k !== "level"),
+				["level", target],
+				["xp", xp]
+			];
+		}
+		const next = { ...loaded.city.state };
+		for (const [k, v] of effective) next[k] = v;
+		const r = await commitCity(COMMUNITY_CITY_ID, next, loaded.city.version);
+		if (r.ok) return {
+			ok: true,
+			applied: effective.map(([k]) => k),
+			...summary(r.city.state, r.city.version)
+		};
+		if (r.error !== ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: r.error
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.versionConflict
+	};
+}
+/**
+* Admin grant: adds `qty` of a storable item (`all` grants every material and
+* item) to the community city inventory. Goes through `tryAddToInventory`, so
+* unknown ids are rejected and Storage_Capacity is still enforced.
+*/
+async function grantCommunityItems(item, qty) {
+	if (!Number.isInteger(qty) || qty < 1 || qty > 1e5) return {
+		ok: false,
+		error: "invalid_quantity"
+	};
+	const ids = item === "all" ? STORABLE_IDS : [item];
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		let granted = settle(loaded.city.state, Date.now()).state;
+		for (const id of ids) {
+			const r = tryAddToInventory(granted, id, qty);
+			if (!r.ok) return {
+				ok: false,
+				error: `${id}:${r.error}`
+			};
+			granted = r.state;
+		}
+		const c = await commitCity(COMMUNITY_CITY_ID, granted, loaded.city.version);
+		if (c.ok) return {
+			ok: true,
+			applied: [`give:${item}x${qty}`],
+			...summary(c.city.state, c.city.version)
+		};
+		if (c.error !== ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: c.error
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.versionConflict
+	};
+}
+/**
+* Admin craft: instantly produces `qty` runs of a recipe's outputs — no
+* timer, job slots, shop level or city-level gate. Inputs are still consumed
+* from the city inventory (grant them first with `give` if needed) and
+* Storage_Capacity is enforced.
+*/
+async function craftCommunityRecipe(recipeId, qty) {
+	if (!Number.isInteger(qty) || qty < 1 || qty > 1e3) return {
+		ok: false,
+		error: "invalid_quantity"
+	};
+	let recipe;
+	for (const def of Object.values(ITEM_RECIPES)) {
+		const r = def.recipes.find((x) => x.id === recipeId);
+		if (r) {
+			recipe = r;
+			break;
+		}
+	}
+	if (!recipe) return {
+		ok: false,
+		error: `unknown_recipe:${recipeId}`
+	};
+	const inputs = Object.entries(recipe.inputs).filter(([, q]) => q > 0);
+	const consumedPerRun = inputs.reduce((n, [, q]) => n + q, 0);
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		let state = settle(loaded.city.state, Date.now()).state;
+		const baseOutputs = themedOutputs(state, recipe.outputs ?? { [recipe.output]: recipe.outputQty });
+		const outputs = Object.entries(baseOutputs).filter(([, q]) => q > 0);
+		const produced = outputs.reduce((n, [, q]) => n + q * qty, 0);
+		const consumed = consumedPerRun * qty;
+		for (const [id, q] of inputs) {
+			const need = q * qty;
+			const have = state.inventory[id] ?? 0;
+			if (have < need) return {
+				ok: false,
+				error: `insufficient_input:${id}:need ${need} have ${have}`
+			};
+		}
+		if (produced > storageFree(state) + consumed) return {
+			ok: false,
+			error: "storage_full"
+		};
+		for (const [id, q] of inputs) state = {
+			...state,
+			inventory: {
+				...state.inventory,
+				[id]: (state.inventory[id] ?? 0) - q * qty
+			}
+		};
+		for (const [id, q] of outputs) {
+			const added = tryAddToInventory(state, id, q * qty);
+			if (!added.ok) return {
+				ok: false,
+				error: `${id}:${added.error}`
+			};
+			state = added.state;
+		}
+		const c = await commitCity(COMMUNITY_CITY_ID, state, loaded.city.version);
+		if (c.ok) return {
+			ok: true,
+			applied: [`craft:${recipeId}x${qty}`],
+			...summary(c.city.state, c.city.version)
+		};
+		if (c.error !== ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: c.error
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.versionConflict
+	};
+}
+/**
+* Admin fast-forward: instantly finishes everything time-gated on the
+* community city — construction, star upgrades, running production jobs
+* (marked ready to collect) and every remaining Building_Plan stage
+* (materials treated as delivered, timers expired). All progress goes
+* through the real `settle` so population, unlocks and tax stay consistent.
+*/
+async function finishCommunityConstruction() {
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		const now = Date.now();
+		let state = settle(loaded.city.state, now).state;
+		state = {
+			...state,
+			buildings: state.buildings.map((b) => ({
+				...b,
+				endsAt: b.endsAt !== null && b.endsAt > now ? now : b.endsAt,
+				jobs: b.jobs.map((j) => j.status === "running" && j.endsAt > now ? {
+					...j,
+					endsAt: now
+				} : j)
+			}))
+		};
+		state = settle(state, now).state;
+		for (let guard = 0; guard < 32; guard++) {
+			if (!state.buildings.filter((b) => b.plan).length) break;
+			let progressed = false;
+			const buildings = state.buildings.map((b) => {
+				const plan = b.plan;
+				const stage = plan?.stages[plan.stage - 1];
+				if (!plan || !stage) return b;
+				progressed = true;
+				const delivered = { ...stage.delivered };
+				for (const [m, req] of Object.entries(stage.materials)) if ((req ?? 0) > 0) delivered[m] = req;
+				return {
+					...b,
+					plan: {
+						...plan,
+						stages: plan.stages.map((s, i) => i === plan.stage - 1 ? {
+							...s,
+							delivered,
+							startedAt: now,
+							endsAt: now,
+							remainingMs: null
+						} : s)
+					}
+				};
+			});
+			if (!progressed) break;
+			state = settle({
+				...state,
+				buildings
+			}, now).state;
+		}
+		const c = await commitCity(COMMUNITY_CITY_ID, state, loaded.city.version);
+		if (c.ok) return {
+			ok: true,
+			applied: ["finish:construction"],
+			...summary(c.city.state, c.city.version)
+		};
+		if (c.error !== ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: c.error
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.versionConflict
+	};
+}
+async function communityAdminSummary() {
+	const loaded = await loadCity(COMMUNITY_CITY_ID);
+	if (!loaded.ok) return {
+		ok: false,
+		error: loaded.error
+	};
+	return {
+		ok: true,
+		...summary(loaded.city.state, loaded.city.version)
+	};
+}
+/**
+* Admin placement: runs the real engine `placeBuilding` at the first valid
+* tile touching the road network, then marks the building finished instantly
+* (admin grant — skips build time). Cost is still paid from the city.
+*/
+async function placeCommunityBuilding(type) {
+	if (!BUILDING_BY_ID.has(type)) return {
+		ok: false,
+		error: `unknown_building:${type}`
+	};
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		const now = Date.now();
+		const settled = settle(loaded.city.state, now).state;
+		const candidates = validPlacementTiles(settled, type).slice(0, 500);
+		let placed = null;
+		for (const t of candidates) {
+			const r = placeBuilding(settled, {
+				type,
+				x: t.x,
+				y: t.y,
+				rotation: 0
+			}, now);
+			if (r.ok) {
+				placed = r.state;
+				break;
+			}
+		}
+		if (!placed) return {
+			ok: false,
+			error: candidates.length ? "placement_rejected" : "no_valid_spot"
+		};
+		const addedId = placed.buildings[placed.buildings.length - 1]?.id;
+		const c = await commitCity(COMMUNITY_CITY_ID, {
+			...placed,
+			buildings: placed.buildings.map((b) => b.id === addedId ? {
+				...b,
+				status: "active",
+				endsAt: null
+			} : b)
+		}, loaded.city.version);
+		if (c.ok) return {
+			ok: true,
+			applied: [`place:${type}`],
+			...summary(c.city.state, c.city.version)
+		};
+		if (c.error !== ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: c.error
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.versionConflict
+	};
+}
+// app/api/community/admin/route.ts
+var route_exports$168 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$99,
+	POST: () => POST$87,
+	dynamic: () => dynamic$168,
+	runtime: () => runtime$167
+});
+var runtime$167 = "nodejs";
+var dynamic$168 = "force-dynamic";
+/**
+* POST/GET /api/community/admin — dev admin for the shared community city.
+*
+* Hard gates, in order:
+*  1. The app must be installed on r/simcity_test (context.subredditName).
+*  2. The caller must be a moderator of that subreddit.
+*
+* PATCH semantics: `patch` is merged onto the top-level CityState fields
+* (level, xp, simoleons, cityCash, buildings, inventory, ...). `id` cannot be
+* patched. The write goes through commitCity's optimistic version check.
+*/
+var ADMIN_SUBREDDIT = "simcity_test";
+var BodySchema$4 = z.strictObject({
+	patch: z.record(z.string(), z.unknown()).optional(),
+	/** Place a building id (e.g. "wind_turbine") at the first valid road-side tile. */
+	place: z.string().optional(),
+	/** Grant qty of a material/item ("all" = every storable) into city inventory. */
+	give: z.object({
+		item: z.string(),
+		qty: z.number().int().positive().max(1e5)
+	}).strict().optional(),
+	/** Instantly produce qty runs of a recipe (inputs consumed, no timer/slots). */
+	craft: z.object({
+		recipe: z.string(),
+		qty: z.number().int().positive().max(1e3).default(1)
+	}).strict().optional(),
+	/** Instantly complete all construction, upgrades, jobs and plan stages. */
+	finish: z.literal(true).optional()
+});
+async function requireAdmin(accountId) {
+	if (!adminMode()) return false;
+	try {
+		if (context.subredditName !== ADMIN_SUBREDDIT) return false;
+	} catch {
+		return false;
+	}
+	return isModerator(accountId, await reddit.getCurrentUsername().catch(() => void 0) ?? accountId);
+}
+/** GET /api/community/admin: current level and currencies of the shared city. */
+var GET$99 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+	if (!await requireAdmin(ctx.accountId)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbidden);
+		return errorResponse(403, ERROR_CODES.forbidden);
+	}
+	const r = await communityAdminSummary();
+	if (!r.ok) return errorResponse(404, ERROR_CODES.notFound);
+	return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+}));
+/** POST /api/community/admin: merge `patch` into the shared city's top-level state fields. */
+var POST$87 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!await requireAdmin(ctx.accountId)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbidden);
+		return errorResponse(403, ERROR_CODES.forbidden);
+	}
+	return withValidation(BodySchema$4, async (_req, body) => {
+		if (body.place) {
+			const r = await placeCommunityBuilding(body.place);
+			if (!r.ok) return errorResponse(400, r.error ?? ERROR_CODES.invalidRequest);
+			return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+		}
+		if (body.give) {
+			const r = await grantCommunityItems(body.give.item, body.give.qty);
+			if (!r.ok) return errorResponse(400, r.error ?? ERROR_CODES.invalidRequest);
+			return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+		}
+		if (body.craft) {
+			const r = await craftCommunityRecipe(body.craft.recipe, body.craft.qty);
+			if (!r.ok) return errorResponse(400, r.error ?? ERROR_CODES.invalidRequest);
+			return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+		}
+		if (body.finish) {
+			const r = await finishCommunityConstruction();
+			if (!r.ok) return errorResponse(400, r.error ?? ERROR_CODES.invalidRequest);
+			return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+		}
+		const patch = body.patch ?? {};
+		const denied = adminPatchDeniedKeys(patch);
+		if (denied.length) return errorResponse(400, ERROR_CODES.invalidRequest, { patch: `cannot set: ${denied.join(", ")}` });
+		if (!Object.keys(patch).length) return errorResponse(400, ERROR_CODES.invalidRequest, { patch: "empty" });
+		const r = await applyCommunityAdminPatch(patch);
+		if (!r.ok) return errorResponse(r.error === ERROR_CODES.notFound ? 404 : 409, r.error ?? ERROR_CODES.invalidRequest);
+		return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+	})(req, ctx);
+}));
+// app/api/community/city/route.ts
+var route_exports$167 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$98,
+	dynamic: () => dynamic$167,
+	runtime: () => runtime$166
+});
+var runtime$166 = "nodejs";
+var dynamic$167 = "force-dynamic";
 /**
 * GET /api/community/city: the ONE shared city, settled to Server_Time, plus the caller's player.
 * `?sinceVersion=N` makes polling cheap: when nothing has been committed since N the response is
 * `{ ok: true, unchanged: true }` without loading or sending the city document.
 */
-var GET$30 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$98 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	const now = Date.now();
 	await ensureCommunityCity(now);
@@ -23249,7 +26673,8 @@ var GET$30 = withDatabaseGuard(withAuth(async (req, ctx) => {
 			unchanged: true,
 			cityVersion: meta.version,
 			serverTime: now,
-			me: toMe(player, mod, now)
+			subredditName: safeSubredditName$1(),
+			me: await loadMe(player, mod, now)
 		}, { headers: { "Cache-Control": "no-store" } });
 	}
 	const r = await loadSettledCity(COMMUNITY_CITY_ID);
@@ -23259,19 +26684,20 @@ var GET$30 = withDatabaseGuard(withAuth(async (req, ctx) => {
 		cityVersion: r.cityVersion,
 		serverTime: r.serverTime,
 		username: player.username,
-		me: toMe(player, mod, now)
+		subredditName: safeSubredditName$1(),
+		me: await loadMe(player, mod, now)
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
 // app/api/community/feed/route.ts
-var route_exports$58 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$29,
-	dynamic: () => dynamic$58,
-	runtime: () => runtime$57
+var route_exports$166 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$97,
+	dynamic: () => dynamic$166,
+	runtime: () => runtime$165
 });
-var runtime$57 = "nodejs";
-var dynamic$58 = "force-dynamic";
+var runtime$165 = "nodejs";
+var dynamic$166 = "force-dynamic";
 /** GET /api/community/feed: recent activity (newest first) and the contribution leaderboard. */
-var GET$29 = withDatabaseGuard(withAuth(async (req) => {
+var GET$97 = withDatabaseGuard(withAuth(async (req) => {
 	const limit = Math.min(100, Math.max(1, Number(new URL(req.url).searchParams.get("limit")) || 50));
 	const [activity, leaderboard] = await Promise.all([getActivity(limit), getContributionLeaderboard(20)]);
 	return okResponse({
@@ -23279,41 +26705,191 @@ var GET$29 = withDatabaseGuard(withAuth(async (req) => {
 		leaderboard
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
-// app/api/community/me/route.ts
-var route_exports$57 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$28,
-	POST: () => POST$36,
-	dynamic: () => dynamic$57,
-	runtime: () => runtime$56
+// app/api/community/leaderboard/route.ts
+var route_exports$165 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$96,
+	dynamic: () => dynamic$165,
+	runtime: () => runtime$164
 });
-var runtime$56 = "nodejs";
-var dynamic$57 = "force-dynamic";
-/** GET /api/community/me: the caller's wallet, work orders, role and stats. */
-var GET$28 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var runtime$164 = "nodejs";
+var dynamic$165 = "force-dynamic";
+/** GET /api/community/leaderboard?board=30d|week|all|newcomers&limit=20: ranked by verified activity score. */
+var GET$96 = withDatabaseGuard(withAuth(async (req) => {
+	const url = new URL(req.url);
+	const board = url.searchParams.get("board") ?? "30d";
+	if (!LEADERBOARD_BOARDS.includes(board)) return errorResponse(400, ERROR_CODES.invalidRequest);
+	return okResponse({
+		board,
+		rows: await getLeaderboard$1(board, Math.min(50, Math.max(1, Number(url.searchParams.get("limit")) || 20)))
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+// app/api/community/me/route.ts
+var route_exports$164 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$95,
+	dynamic: () => dynamic$164,
+	runtime: () => runtime$163
+});
+var runtime$163 = "nodejs";
+var dynamic$164 = "force-dynamic";
+/** GET /api/community/me: the caller's wallet, work orders and stats. */
+var GET$95 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
 	const now = Date.now();
 	await ensureCommunityCity(now);
 	const player = await ensurePlayer(ctx.accountId, username, now);
-	return okResponse({ me: toMe(player, await isModerator(ctx.accountId, player.username), now) }, { headers: { "Cache-Control": "no-store" } });
+	return okResponse({ me: await loadMe(player, await isModerator(ctx.accountId, player.username), now) }, { headers: { "Cache-Control": "no-store" } });
 }));
-var RoleBody = z.strictObject({ role: z.enum(COMMUNITY_ROLES) });
-/** POST /api/community/me: choose a role (a specialisation, not a permission). */
-var POST$36 = withDatabaseGuard(withAuth(async (req, ctx) => withValidation(RoleBody, async (_req, body) => {
-	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+// app/api/community/mod/route.ts
+var route_exports$163 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$94,
+	POST: () => POST$86,
+	dynamic: () => dynamic$163,
+	runtime: () => runtime$162
+});
+var runtime$162 = "nodejs";
+var dynamic$163 = "force-dynamic";
+var playerId = z.string().min(1).max(64);
+var BodySchema$3 = z.discriminatedUnion("action", [
+	z.strictObject({
+		action: z.literal("appoint_steward"),
+		playerId
+	}),
+	z.strictObject({
+		action: z.literal("revoke_steward"),
+		playerId
+	}),
+	z.strictObject({
+		action: z.literal("set_rank"),
+		playerId,
+		rank: z.enum(COMMUNITY_RANKS).nullable()
+	}),
+	z.strictObject({
+		action: z.literal("freeze"),
+		playerId,
+		frozen: z.boolean()
+	})
+]);
+async function requireModerator(accountId) {
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? accountId;
+	await ensureCommunityCity();
+	await ensurePlayer(accountId, username);
+	return await isModerator(accountId, username) ? username : null;
+}
+/** GET /api/community/mod: the moderator audit log (moderators only). */
+var GET$94 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+	if (!await requireModerator(ctx.accountId)) return errorResponse(403, ERROR_CODES.forbidden);
+	return okResponse({ audit: await getAuditLog(100) }, { headers: { "Cache-Control": "no-store" } });
+}));
+/** POST /api/community/mod: appoint/revoke Stewards, override or freeze a rank (moderators only, audit-logged). */
+var POST$86 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const actor = await requireModerator(ctx.accountId);
+	if (!actor) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbidden);
+		return errorResponse(403, ERROR_CODES.forbidden);
+	}
+	return withValidation(BodySchema$3, async (_req, body) => {
+		const result = await applyModAction(ctx.accountId, actor, body);
+		if (!result.ok) return errorResponse(404, ERROR_CODES.notFound);
+		return okResponse({
+			rank: result.rep.rank,
+			stewardAppointed: result.rep.stewardAppointed === true,
+			frozen: result.rep.frozen === true
+		});
+	})(req, ctx);
+}));
+// app/api/community/storage-expansion/route.ts
+var route_exports$162 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$85,
+	dynamic: () => dynamic$162,
+	runtime: () => runtime$161
+});
+var runtime$161 = "nodejs";
+var dynamic$162 = "force-dynamic";
+var BodySchema$2 = z.strictObject({
+	cityVersion: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+	idempotencyKey: z.string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
+});
+/** POST /api/community/storage-expansion: one storage expansion on the shared city (moderators). */
+var POST$85 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(BodySchema$2, async (_req, body) => {
+		try {
+			const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+			const result = await runCommunityAction({
+				playerId: ctx.accountId,
+				username,
+				kind: "expandStorage",
+				idempotencyKey: body.idempotencyKey,
+				requestHash: hashRequest({ kind: "expandStorage" }),
+				apply: communityExpandStorage(),
+				payload: {}
+			});
+			switch (result.kind) {
+				case "applied": return Response.json({
+					ok: true,
+					...result.body
+				});
+				case "replayed": return Response.json(result.body);
+				case "rejected":
+					logRejection(ctx.requestId, ctx.accountId, result.code);
+					return Response.json({
+						ok: false,
+						error: result.code,
+						message: result.message,
+						serverTime: result.serverTime
+					});
+				case "key_reuse":
+					logRejection(ctx.requestId, ctx.accountId, "idempotency_key_reuse");
+					return errorResponse(409, ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
+				case "busy": return Response.json({
+					ok: false,
+					error: COMMUNITY_ERRORS.busy,
+					message: "The city is busy. Try again.",
+					serverTime: result.serverTime
+				}, { status: 503 });
+				case "newer_version": return errorResponse(409, ERROR_CODES.newerVersion);
+				case "not_found": return errorResponse(404, ERROR_CODES.notFound);
+			}
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			console.error("community storage expansion failed", {
+				requestId: ctx.requestId,
+				accountId: ctx.accountId,
+				err
+			});
+			logRejection(ctx.requestId, ctx.accountId, "action_not_applied");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
+// app/api/community/treasury/route.ts
+var route_exports$161 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$93,
+	dynamic: () => dynamic$161,
+	runtime: () => runtime$160
+});
+var runtime$160 = "nodejs";
+var dynamic$161 = "force-dynamic";
+/** GET /api/community/treasury: treasury, today's spending budget, what's allocated/spent, and the per-rank limits. */
+var GET$93 = withDatabaseGuard(withAuth(async () => {
 	const now = Date.now();
 	await ensureCommunityCity(now);
-	await ensurePlayer(ctx.accountId, username, now);
-	const updated = await setPlayerRole(ctx.accountId, body.role);
-	if (!updated) return errorResponse(404, ERROR_CODES.notFound);
-	return okResponse({ me: toMe(updated, await isModerator(ctx.accountId, updated.username), now) });
-})(req, ctx)));
+	return okResponse({ treasury: await getTreasuryView(now) }, { headers: { "Cache-Control": "no-store" } });
+}));
 // lib/game/competitions.ts
-var DAY$1 = 864e5;
+var DAY = 864e5;
 var COMPETITION_EPOCH_MS = 17e11;
 var COMPETITION_CONFIG = {
-	periodMs: 7 * DAY$1,
-	submissionMs: 3 * DAY$1,
-	votingMs: 3 * DAY$1,
+	periodMs: 7 * DAY,
+	submissionMs: 3 * DAY,
+	votingMs: 3 * DAY,
 	rewards: [
 		5e3,
 		3e3,
@@ -23430,7 +27006,7 @@ function settleCompetition(c, now, cfg = COMPETITION_CONFIG) {
 	};
 }
 // lib/server/competitions.ts
-var fail$9 = (error, fields) => ({
+var fail$8 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -23438,9 +27014,9 @@ var fail$9 = (error, fields) => ({
 function mapError(e) {
 	switch (e) {
 		case "duplicate_submission":
-		case "duplicate_vote": return fail$9(ERROR_CODES.alreadyExists, { reason: e });
-		case "submission_not_found": return fail$9(ERROR_CODES.notFound, { reason: e });
-		default: return fail$9(ERROR_CODES.invalidRequest, { reason: e });
+		case "duplicate_vote": return fail$8(ERROR_CODES.alreadyExists, { reason: e });
+		case "submission_not_found": return fail$8(ERROR_CODES.notFound, { reason: e });
+		default: return fail$8(ERROR_CODES.invalidRequest, { reason: e });
 	}
 }
 var TABLE$5 = "competition";
@@ -23490,9 +27066,9 @@ async function submitDesign(accountId, now = Date.now()) {
 	const r = getRedis();
 	const id = await ensureCompetition(r, now);
 	const doc = await loadDoc$1(id);
-	if (!doc) return fail$9(ERROR_CODES.notFound);
+	if (!doc) return fail$8(ERROR_CODES.notFound);
 	const city = await loadCity(accountId, { redis: r });
-	if (!city.ok) return fail$9(city.error === ERROR_CODES.notFound ? ERROR_CODES.notFound : ERROR_CODES.invalidSave);
+	if (!city.ok) return fail$8(city.error === ERROR_CODES.notFound ? ERROR_CODES.notFound : ERROR_CODES.invalidSave);
 	const res = submitEntry(toCompetition(doc), accountId, city.city.state, now);
 	if (!res.ok) return mapError(res.error);
 	doc.submissions = res.competition.submissions;
@@ -23505,7 +27081,7 @@ async function submitDesign(accountId, now = Date.now()) {
 /** Req 27.4-27.6: records one vote on the submission of `submissionAccountId`. */
 async function voteOnSubmission(accountId, submissionAccountId, now = Date.now()) {
 	const doc = await loadDoc$1(await ensureCompetition(getRedis(), now));
-	if (!doc) return fail$9(ERROR_CODES.notFound);
+	if (!doc) return fail$8(ERROR_CODES.notFound);
 	const res = castVote(toCompetition(doc), accountId, submissionAccountId, now);
 	if (!res.ok) return mapError(res.error);
 	doc.submissions = res.competition.submissions;
@@ -23593,17 +27169,17 @@ async function getSubmissionSnapshot(submissionAccountId, now = Date.now()) {
 	return (await docGet(TABLE$5, `comp:${competitionWindow(now).startsAt}`, getRedis()))?.submissions.find((s) => s.playerId === submissionAccountId)?.snapshot ?? null;
 }
 // app/api/competitions/route.ts
-var route_exports$56 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$27,
-	POST: () => POST$35,
-	dynamic: () => dynamic$56,
-	runtime: () => runtime$55
+var route_exports$160 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$92,
+	POST: () => POST$84,
+	dynamic: () => dynamic$160,
+	runtime: () => runtime$159
 });
-var runtime$55 = "nodejs";
-var dynamic$56 = "force-dynamic";
+var runtime$159 = "nodejs";
+var dynamic$160 = "force-dynamic";
 var SubmitSchema = z.object({}).strict();
 /** GET /api/competitions: current Design_Competition with ranked entries; `?snapshot=<accountId>` returns one entry's City snapshot. */
-var GET$27 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$92 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const snapshotOf = new URL(req.url).searchParams.get("snapshot");
 	if (snapshotOf !== null) {
 		if (!z.uuid().safeParse(snapshotOf).success) return errorResponse(400, ERROR_CODES.invalidRequest, { snapshot: "invalid" });
@@ -23614,7 +27190,7 @@ var GET$27 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return okResponse({ competition: await getCurrentCompetition(ctx.accountId) }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/competitions: submits a snapshot of the caller's City (Req 27.1-27.3). */
-var POST$35 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$84 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -23626,16 +27202,16 @@ var POST$35 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/competitions/votes/route.ts
-var route_exports$55 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$34,
-	dynamic: () => dynamic$55,
-	runtime: () => runtime$54
+var route_exports$159 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$83,
+	dynamic: () => dynamic$159,
+	runtime: () => runtime$158
 });
-var runtime$54 = "nodejs";
-var dynamic$55 = "force-dynamic";
+var runtime$158 = "nodejs";
+var dynamic$159 = "force-dynamic";
 var VoteSchema = z.object({ submissionAccountId: z.uuid() }).strict();
 /** POST /api/competitions/votes: one vote on another Player's submission (Req 27.4-27.6). */
-var POST$34 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$83 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -23785,7 +27361,7 @@ function passReward(track, tier, season) {
 	return def ? def.tiers[tier - 1]?.rewards[track] : MAYORS_PASS_REWARDS[track][tier - 1];
 }
 /** Validate a claim without changing anything (Req 12.4, 12.9, 12.10). A claim needs an active season; outside every season it is rejected. */
-function checkPassClaim(progress, claims, track, tier, now, season = activeWindow$1(now)) {
+function checkPassClaim(progress, claims, track, tier, now, season = activeWindow(now)) {
 	if (!PASS_TRACKS.includes(track) || !Number.isInteger(tier) || tier < 1 || tier > MAYORS_PASS.tiers) return {
 		ok: false,
 		code: "invalid_tier",
@@ -23827,7 +27403,7 @@ function checkPassClaim(progress, claims, track, tier, now, season = activeWindo
 		reward
 	};
 }
-function activeWindow$1(now) {
+function activeWindow(now) {
 	const def = passSeasonAt(now);
 	return def ? seasonWindow(def) : void 0;
 }
@@ -24636,15 +28212,15 @@ function claimContestAssignment(input) {
 	});
 }
 // app/api/contest/claim/route.ts
-var route_exports$54 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$33,
-	dynamic: () => dynamic$54,
-	runtime: () => runtime$53
+var route_exports$158 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$82,
+	dynamic: () => dynamic$158,
+	runtime: () => runtime$157
 });
-var runtime$53 = "nodejs";
-var dynamic$54 = "force-dynamic";
+var runtime$157 = "nodejs";
+var dynamic$158 = "force-dynamic";
 /** POST /api/contest/claim: claims one completed Assignment once per week (Req 9.10 to 9.12, 9.18). */
-var POST$33 = storePost(z.object({
+var POST$82 = storePost(z.object({
 	...mutationFields,
 	templateId: z.string().min(1).max(64)
 }).strict(), "contest_claim", (base, b) => claimContestAssignment({
@@ -24652,15 +28228,15 @@ var POST$33 = storePost(z.object({
 	templateId: b.templateId
 }));
 // app/api/contest/pick/route.ts
-var route_exports$53 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$32,
-	dynamic: () => dynamic$53,
-	runtime: () => runtime$52
+var route_exports$157 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$81,
+	dynamic: () => dynamic$157,
+	runtime: () => runtime$156
 });
-var runtime$52 = "nodejs";
-var dynamic$53 = "force-dynamic";
+var runtime$156 = "nodejs";
+var dynamic$157 = "force-dynamic";
 /** POST /api/contest/pick: picks an offered choice for a slot and starts its timer (Req 8.1). */
-var POST$32 = storePost(z.object({
+var POST$81 = storePost(z.object({
 	...mutationFields,
 	slotIndex: z.number().int().min(0),
 	choiceId: z.string().min(1).max(64)
@@ -24670,15 +28246,15 @@ var POST$32 = storePost(z.object({
 	choiceId: b.choiceId
 }));
 // app/api/contest/reroll/route.ts
-var route_exports$52 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$31,
-	dynamic: () => dynamic$52,
-	runtime: () => runtime$51
+var route_exports$156 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$80,
+	dynamic: () => dynamic$156,
+	runtime: () => runtime$155
 });
-var runtime$51 = "nodejs";
-var dynamic$52 = "force-dynamic";
+var runtime$155 = "nodejs";
+var dynamic$156 = "force-dynamic";
 /** POST /api/contest/reroll: rerolls a slot's choices and charges the Reroll cost (Req 8.2). */
-var POST$31 = storePost(z.object({
+var POST$80 = storePost(z.object({
 	...mutationFields,
 	slotIndex: z.number().int().min(0)
 }).strict(), "contest_reroll", (base, b) => rerollContestSlot({
@@ -24686,15 +28262,15 @@ var POST$31 = storePost(z.object({
 	slotIndex: b.slotIndex
 }));
 // app/api/contest/route.ts
-var route_exports$51 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$26,
-	dynamic: () => dynamic$51,
-	runtime: () => runtime$50
+var route_exports$155 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$91,
+	dynamic: () => dynamic$155,
+	runtime: () => runtime$154
 });
-var runtime$50 = "nodejs";
-var dynamic$51 = "force-dynamic";
+var runtime$154 = "nodejs";
+var dynamic$155 = "force-dynamic";
 /** GET /api/contest: current Assignments, progress, claim states and League (Req 9.18). */
-var GET$26 = storeGet((accountId) => getContest(accountId));
+var GET$91 = storeGet((accountId) => getContest(accountId));
 var CONTRACT_MESSAGE_CODES = [
 	{
 		id: "fair_deal",
@@ -24730,7 +28306,7 @@ var CONTRACT_MESSAGE_CODES = [
 	}
 ].map((m) => m.id);
 var isContractMessageCode = (v) => typeof v === "string" && CONTRACT_MESSAGE_CODES.includes(v);
-var fail$8 = (error, fields) => ({
+var fail$7 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -24742,7 +28318,7 @@ async function replayOf(accountId, key, requestHash, r) {
 		const found = await checkReplay(accountId, key, requestHash, r);
 		return found ? found.result : null;
 	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return fail$8(ERROR_CODES.invalidRequest, KEY_REUSE_FIELDS);
+		if (e instanceof IdempotencyMismatchError) return fail$7(ERROR_CODES.invalidRequest, KEY_REUSE_FIELDS);
 		throw e;
 	}
 }
@@ -24905,13 +28481,13 @@ async function proposeContract(input) {
 	const now = (input.clock ?? Date.now)();
 	const { accountId, recipientAccountId } = input;
 	const valid = validateProposal(input, now);
-	if (!valid.ok) return fail$8(ERROR_CODES.invalidRequest, valid.fields);
+	if (!valid.ok) return fail$7(ERROR_CODES.invalidRequest, valid.fields);
 	const messageCode = input.messageCode ?? null;
-	if (messageCode !== null && !isContractMessageCode(messageCode)) return fail$8(ERROR_CODES.invalidRequest, { messageCode: "unknown_message" });
-	if (recipientAccountId === accountId) return fail$8(ERROR_CODES.selfTrade, { recipientAccountId: "self" });
+	if (messageCode !== null && !isContractMessageCode(messageCode)) return fail$7(ERROR_CODES.invalidRequest, { messageCode: "unknown_message" });
+	if (recipientAccountId === accountId) return fail$7(ERROR_CODES.selfTrade, { recipientAccountId: "self" });
 	const r = getRedis();
 	const own = await loadCity(accountId, { redis: r });
-	if (!own.ok) return fail$8(ERROR_CODES.notFound);
+	if (!own.ok) return fail$7(ERROR_CODES.notFound);
 	const requestHash = hashRequest({
 		op: "propose",
 		recipientAccountId,
@@ -24923,13 +28499,13 @@ async function proposeContract(input) {
 	const replay = await replayOf(accountId, input.idempotencyKey, requestHash, r);
 	if (replay) return replay;
 	const recipientMeta = await cityMeta(recipientAccountId, r);
-	if (!await getAccount(recipientAccountId, r)) return fail$8(ERROR_CODES.notFound, { recipientAccountId: "not_found" });
+	if (!await getAccount(recipientAccountId, r)) return fail$7(ERROR_CODES.notFound, { recipientAccountId: "not_found" });
 	const isFriend = (await tableAll("friends", r)).some((f) => f.status === "accepted" && (f.a === accountId && f.b === recipientAccountId || f.a === recipientAccountId && f.b === accountId));
 	const sameRegion = own.city.regionId != null && recipientMeta?.regionId === own.city.regionId;
-	if (!isFriend && !sameRegion) return fail$8(ERROR_CODES.forbidden, { recipientAccountId: "not_friend_or_region_member" });
-	if ((await allContracts(r)).filter((c) => c.proposerAccountId === accountId && c.status === "pending").length >= 10) return fail$8(ERROR_CODES.limitExceeded, { limit: String(10) });
+	if (!isFriend && !sameRegion) return fail$7(ERROR_CODES.forbidden, { recipientAccountId: "not_friend_or_region_member" });
+	if ((await allContracts(r)).filter((c) => c.proposerAccountId === accountId && c.status === "pending").length >= 10) return fail$7(ERROR_CODES.limitExceeded, { limit: String(10) });
 	const lacking = shortfall(own.city.state, valid.offered);
-	if (lacking) return fail$8(lacking);
+	if (lacking) return fail$7(lacking);
 	const id = `ctr:${Date.now()}:${Math.random().toString(36).slice(2, 10)}`;
 	const doc = {
 		id,
@@ -24948,7 +28524,7 @@ async function proposeContract(input) {
 		rev: 0
 	};
 	const written = await saveCity(accountId, own.city.version, own.city.state, own.city.id, debit(own.city.state, valid.offered), "contract_propose", now, r);
-	if (!written) return fail$8(ERROR_CODES.versionConflict);
+	if (!written) return fail$7(ERROR_CODES.versionConflict);
 	await docSet(TABLE$3, id, doc, r);
 	const contract = await enrich(toContract(doc), r);
 	await audit(contract, null, "pending", accountId, r, now);
@@ -24993,7 +28569,7 @@ async function actOnContract(input) {
 	const { accountId, contractId, action } = input;
 	const r = getRedis();
 	const doc = await docGet(TABLE$3, contractId, r);
-	if (!doc) return fail$8(ERROR_CODES.notFound);
+	if (!doc) return fail$7(ERROR_CODES.notFound);
 	const c = toContract(doc);
 	const requestHash = hashRequest({
 		op: "act",
@@ -25003,17 +28579,17 @@ async function actOnContract(input) {
 	const replay = await replayOf(accountId, input.idempotencyKey, requestHash, r);
 	if (replay) return replay;
 	const allowed = action === "cancel" ? c.proposerAccountId === accountId : c.recipientAccountId === accountId;
-	if (c.proposerAccountId !== accountId && c.recipientAccountId !== accountId) return fail$8(ERROR_CODES.notFound);
-	if (!allowed) return fail$8(ERROR_CODES.forbidden, { contract: action === "cancel" ? "not_proposer" : "not_recipient" });
-	if (c.status !== "pending") return fail$8(ERROR_CODES.invalidRequest, { contract: "not_pending" });
+	if (c.proposerAccountId !== accountId && c.recipientAccountId !== accountId) return fail$7(ERROR_CODES.notFound);
+	if (!allowed) return fail$7(ERROR_CODES.forbidden, { contract: action === "cancel" ? "not_proposer" : "not_recipient" });
+	if (c.status !== "pending") return fail$7(ERROR_CODES.invalidRequest, { contract: "not_pending" });
 	if (c.expiresAt <= now) {
 		await returnEscrowAndClose(c, "expired", null, "contract_expire", now, r);
-		return fail$8(ERROR_CODES.invalidRequest, { contract: "expired" });
+		return fail$7(ERROR_CODES.invalidRequest, { contract: "expired" });
 	}
 	if (action !== "accept") {
 		const to = action === "cancel" ? "cancelled" : "declined";
 		const written = await returnEscrowAndClose(c, to, accountId, action === "cancel" ? "contract_cancel" : "contract_decline", now, r);
-		if (!written) return fail$8(ERROR_CODES.versionConflict);
+		if (!written) return fail$7(ERROR_CODES.versionConflict);
 		const result = {
 			ok: true,
 			contract: {
@@ -25029,19 +28605,19 @@ async function actOnContract(input) {
 	}
 	const proposer = await loadCity(c.proposerAccountId, { redis: r });
 	const recipient = await loadCity(c.recipientAccountId, { redis: r });
-	if (!proposer.ok || !recipient.ok) return fail$8(ERROR_CODES.notFound);
+	if (!proposer.ok || !recipient.ok) return fail$7(ERROR_CODES.notFound);
 	const lacking = shortfall(recipient.city.state, c.requested);
-	if (lacking) return fail$8(lacking, { recipient: "lacks_requested" });
+	if (lacking) return fail$7(lacking, { recipient: "lacks_requested" });
 	const recipientAfter = creditStrict(debit(recipient.city.state, c.requested), c.offered);
-	if (!recipientAfter) return fail$8(ERROR_CODES.storageFull, { recipient: "no_space" });
+	if (!recipientAfter) return fail$7(ERROR_CODES.storageFull, { recipient: "no_space" });
 	const proposerAfter = creditStrict(proposer.city.state, c.requested);
-	if (!proposerAfter) return fail$8(ERROR_CODES.storageFull, { proposer: "no_space" });
+	if (!proposerAfter) return fail$7(ERROR_CODES.storageFull, { proposer: "no_space" });
 	const recWritten = await saveCity(c.recipientAccountId, recipient.city.version, recipient.city.state, recipient.city.id, recipientAfter, "contract_accept", now, r);
-	if (!recWritten) return fail$8(ERROR_CODES.versionConflict);
+	if (!recWritten) return fail$7(ERROR_CODES.versionConflict);
 	if (!await saveCity(c.proposerAccountId, proposer.city.version, proposer.city.state, proposer.city.id, proposerAfter, "contract_accept", now, r)) {
 		const rec2 = await loadCity(c.recipientAccountId, { redis: r });
 		if (rec2.ok) await saveCity(c.recipientAccountId, rec2.city.version, rec2.city.state, rec2.city.id, debit(rec2.city.state, c.requested), "contract_accept_rollback", now, r);
-		return fail$8(ERROR_CODES.versionConflict);
+		return fail$7(ERROR_CODES.versionConflict);
 	}
 	doc.status = "completed";
 	doc.rev += 1;
@@ -25072,13 +28648,13 @@ async function listContracts(accountId, opts = {}) {
 	return Promise.all(docs.map((d) => enrich(toContract(d), r)));
 }
 // app/api/contracts/[id]/[action]/route.ts
-var route_exports$50 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$30,
-	dynamic: () => dynamic$50,
-	runtime: () => runtime$49
+var route_exports$154 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$79,
+	dynamic: () => dynamic$154,
+	runtime: () => runtime$153
 });
-var runtime$49 = "nodejs";
-var dynamic$50 = "force-dynamic";
+var runtime$153 = "nodejs";
+var dynamic$154 = "force-dynamic";
 var ActionSchema = z.enum([
 	"accept",
 	"cancel",
@@ -25086,7 +28662,7 @@ var ActionSchema = z.enum([
 ]);
 var BodySchema$1 = z.object({ idempotencyKey: idempotencyKeyField }).strict();
 /** POST /api/contracts/:id/:action where action is accept, cancel or decline (Req 16.5-16.10). */
-var POST$30 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+var POST$79 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -25120,14 +28696,14 @@ var POST$30 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
 	})(req, ctx);
 }));
 // app/api/contracts/route.ts
-var route_exports$49 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$25,
-	POST: () => POST$29,
-	dynamic: () => dynamic$49,
-	runtime: () => runtime$48
+var route_exports$153 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$90,
+	POST: () => POST$78,
+	dynamic: () => dynamic$153,
+	runtime: () => runtime$152
 });
-var runtime$48 = "nodejs";
-var dynamic$49 = "force-dynamic";
+var runtime$152 = "nodejs";
+var dynamic$153 = "force-dynamic";
 var SideSchema = z.object({
 	items: z.record(z.string(), z.number()).optional(),
 	simoleons: z.number().optional()
@@ -25148,14 +28724,14 @@ var StatusSchema$1 = z.enum([
 	"expired"
 ]);
 /** GET /api/contracts: the Account's contracts (optional `?status=`). */
-var GET$25 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$90 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const raw = new URL(req.url).searchParams.get("status");
 	const status = raw === null ? void 0 : StatusSchema$1.safeParse(raw);
 	if (status && !status.success) return errorResponse(400, ERROR_CODES.invalidRequest, { status: "invalid" });
 	return okResponse({ contracts: await listContracts(ctx.accountId, { status: status?.data }) }, { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/contracts: proposes a Trade_Contract and escrows the offered goods (Req 16.1-16.4, 16.11, 16.12). */
-var POST$29 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$78 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -25184,7 +28760,7 @@ var POST$29 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // lib/server/designChallenges.ts
-var fail$7 = (error, fields) => ({
+var fail$6 = (error, fields) => ({
 	ok: false,
 	error,
 	...fields ? { fields } : {}
@@ -25201,7 +28777,6 @@ async function settleEnded(now) {
 	const ended = (await allChallenges(r)).filter((c) => !c.settled && c.endsAt <= now).sort((a, b) => a.endsAt - b.endsAt);
 	for (const challenge of ended) {
 		const progressDocs = await tableAll(PROGRESS_TABLE, r);
-		const { tableAll: allDocs } = await Promise.resolve().then(() => db_exports);
 		for (const p of progressDocs) p._key;
 		const participants = (await tableAll(PROGRESS_TABLE, r)).filter((p) => p.challengeId === challenge.id).map((p) => ({
 			accountId: p.accountId,
@@ -25401,7 +28976,7 @@ function buildBody(challenge, state, league, now) {
 /** The current Design_Challenge with the Account's progress, currency, League and track (Req 14.1, 14.2). */
 async function getDesignChallenge(accountId, clock = Date.now) {
 	const loaded = await loadCity(accountId);
-	if (!loaded.ok) return fail$7(loaded.error);
+	if (!loaded.ok) return fail$6(loaded.error);
 	const now = clock();
 	const challenge = await ensureActive(now);
 	const { state: locked, league } = await lockAccount(accountId);
@@ -25421,13 +28996,13 @@ async function claimChallengeReward(input) {
 	const clock = input.clock ?? Date.now;
 	const r = getRedis();
 	const loaded = await loadCity(input.accountId, { redis: r });
-	if (!loaded.ok) return fail$7(loaded.error);
+	if (!loaded.ok) return fail$6(loaded.error);
 	const { state: first, league } = await lockAccount(input.accountId);
 	let replay;
 	try {
 		replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, r);
 	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return fail$7(ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
+		if (e instanceof IdempotencyMismatchError) return fail$6(ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
 		throw e;
 	}
 	if (replay) return {
@@ -25445,11 +29020,11 @@ async function claimChallengeReward(input) {
 		claimedRewards: fresh.state.claimedRewards
 	}, input.rewardId);
 	if (isChallengeError(claimed)) {
-		if (claimed.code === "unknown_reward") return fail$7(ERROR_CODES.notFound, { rewardId: "unknown_reward" });
-		if (claimed.code === "already_claimed") return fail$7(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" });
-		return fail$7(ERROR_CODES.insufficientFunds, { designCurrency: String(claimed.code === "insufficient_currency" ? claimed.missing : 0) });
+		if (claimed.code === "unknown_reward") return fail$6(ERROR_CODES.notFound, { rewardId: "unknown_reward" });
+		if (claimed.code === "already_claimed") return fail$6(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" });
+		return fail$6(ERROR_CODES.insufficientFunds, { designCurrency: String(claimed.code === "insufficient_currency" ? claimed.missing : 0) });
 	}
-	if ((await listDesignClaims(input.accountId, r)).some((c) => c.rewardId === input.rewardId)) return fail$7(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" });
+	if ((await listDesignClaims(input.accountId, r)).some((c) => c.rewardId === input.rewardId)) return fail$6(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" });
 	await addDesignClaim(input.accountId, input.rewardId, now, r);
 	const acc = await docGet(ACCOUNTS_TABLE, input.accountId, r) ?? {
 		league: "bronze",
@@ -25470,19 +29045,19 @@ async function claimChallengeReward(input) {
 	};
 }
 // app/api/design-challenges/claim/route.ts
-var route_exports$48 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$28,
-	dynamic: () => dynamic$48,
-	runtime: () => runtime$47
+var route_exports$152 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$77,
+	dynamic: () => dynamic$152,
+	runtime: () => runtime$151
 });
-var runtime$47 = "nodejs";
-var dynamic$48 = "force-dynamic";
+var runtime$151 = "nodejs";
+var dynamic$152 = "force-dynamic";
 var ClaimSchema$1 = z.object({
 	rewardId: z.string().regex(/^[a-z0-9_]{1,64}$/),
 	idempotencyKey: z.string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
 }).strict();
 /** POST /api/design-challenges/claim: claims one reward-track entry (Req 14.6, 14.9). */
-var POST$28 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$77 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -25509,15 +29084,15 @@ var POST$28 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/design-challenges/route.ts
-var route_exports$47 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$24,
-	dynamic: () => dynamic$47,
-	runtime: () => runtime$46
+var route_exports$151 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$89,
+	dynamic: () => dynamic$151,
+	runtime: () => runtime$150
 });
-var runtime$46 = "nodejs";
-var dynamic$47 = "force-dynamic";
+var runtime$150 = "nodejs";
+var dynamic$151 = "force-dynamic";
 /** GET /api/design-challenges: the current Design_Challenge with the Account's progress (Req 14.1, 14.2). */
-var GET$24 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$89 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	const r = await getDesignChallenge(ctx.accountId);
 	if (!r.ok) {
 		logRejection(ctx.requestId, ctx.accountId, r.error);
@@ -25671,15 +29246,15 @@ function collectEpicTokensOp(input) {
 	});
 }
 // app/api/epic-projects/collect/route.ts
-var route_exports$46 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$27,
-	dynamic: () => dynamic$46,
-	runtime: () => runtime$45
+var route_exports$150 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$76,
+	dynamic: () => dynamic$150,
+	runtime: () => runtime$149
 });
-var runtime$45 = "nodejs";
-var dynamic$46 = "force-dynamic";
+var runtime$149 = "nodejs";
+var dynamic$150 = "force-dynamic";
 /** POST /api/epic-projects/collect: collects Speed-Up Token Parts from an Epic Building. */
-var POST$27 = storePost(z.object({
+var POST$76 = storePost(z.object({
 	...mutationFields,
 	buildingId: z.string().min(1).max(64)
 }).strict(), "epic_collect", (base, b) => collectEpicTokensOp({
@@ -25687,25 +29262,25 @@ var POST$27 = storePost(z.object({
 	buildingId: b.buildingId
 }));
 // app/api/epic-projects/route.ts
-var route_exports$45 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$23,
-	dynamic: () => dynamic$45,
-	runtime: () => runtime$44
+var route_exports$149 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$88,
+	dynamic: () => dynamic$149,
+	runtime: () => runtime$148
 });
-var runtime$44 = "nodejs";
-var dynamic$45 = "force-dynamic";
+var runtime$148 = "nodejs";
+var dynamic$149 = "force-dynamic";
 /** GET /api/epic-projects: project catalogue and the city's progress (Req 16.11). */
-var GET$23 = storeGet((accountId) => getEpicProjects(accountId));
+var GET$88 = storeGet((accountId) => getEpicProjects(accountId));
 // app/api/epic-projects/select/route.ts
-var route_exports$44 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$26,
-	dynamic: () => dynamic$44,
-	runtime: () => runtime$43
+var route_exports$148 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$75,
+	dynamic: () => dynamic$148,
+	runtime: () => runtime$147
 });
-var runtime$43 = "nodejs";
-var dynamic$44 = "force-dynamic";
+var runtime$147 = "nodejs";
+var dynamic$148 = "force-dynamic";
 /** POST /api/epic-projects/select: places or moves the Epic Project helmet (charges the move fee). */
-var POST$26 = storePost(z.object({
+var POST$75 = storePost(z.object({
 	...mutationFields,
 	buildingId: z.string().min(1).max(64),
 	specializationId: z.string().min(1).max(64)
@@ -25715,15 +29290,15 @@ var POST$26 = storePost(z.object({
 	specializationId: b.specializationId
 }));
 // app/api/epic-projects/start/route.ts
-var route_exports$43 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$25,
-	dynamic: () => dynamic$43,
-	runtime: () => runtime$42
+var route_exports$147 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$74,
+	dynamic: () => dynamic$147,
+	runtime: () => runtime$146
 });
-var runtime$42 = "nodejs";
-var dynamic$43 = "force-dynamic";
+var runtime$146 = "nodejs";
+var dynamic$147 = "force-dynamic";
 /** POST /api/epic-projects/start: starts an Epic Project on an eligible zone (Epic Projects rebuild). */
-var POST$25 = storePost(z.object({
+var POST$74 = storePost(z.object({
 	...mutationFields,
 	buildingId: z.string().min(1).max(64),
 	specializationId: z.string().min(1).max(64)
@@ -25733,15 +29308,15 @@ var POST$25 = storePost(z.object({
 	specializationId: b.specializationId
 }));
 // app/api/epic-projects/task/route.ts
-var route_exports$42 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$24,
-	dynamic: () => dynamic$42,
-	runtime: () => runtime$41
+var route_exports$146 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$73,
+	dynamic: () => dynamic$146,
+	runtime: () => runtime$145
 });
-var runtime$41 = "nodejs";
-var dynamic$42 = "force-dynamic";
+var runtime$145 = "nodejs";
+var dynamic$146 = "force-dynamic";
 /** POST /api/epic-projects/task: completes one Epic Task, deducting its item and awarding Epic Points. */
-var POST$24 = storePost(z.object({
+var POST$73 = storePost(z.object({
 	...mutationFields,
 	taskId: z.string().min(1).max(96)
 }).strict(), "epic_task", (base, b) => completeEpicTaskOp({
@@ -25749,22 +29324,22 @@ var POST$24 = storePost(z.object({
 	taskId: b.taskId
 }));
 // app/api/epic-projects/upgrade/route.ts
-var route_exports$41 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$23,
-	dynamic: () => dynamic$41,
-	runtime: () => runtime$40
+var route_exports$145 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$72,
+	dynamic: () => dynamic$145,
+	runtime: () => runtime$144
 });
-var runtime$40 = "nodejs";
-var dynamic$41 = "force-dynamic";
+var runtime$144 = "nodejs";
+var dynamic$145 = "force-dynamic";
 /** POST /api/epic-projects/upgrade: converts the finished project's zone into an Epic Building. */
-var POST$23 = storePost(z.object({ ...mutationFields }).strict(), "epic_upgrade", (base) => upgradeEpicProjectOp(base));
+var POST$72 = storePost(z.object({ ...mutationFields }).strict(), "epic_upgrade", (base) => upgradeEpicProjectOp(base));
 // lib/game/friends.ts
 /** The UTC day (YYYY-MM-DD) containing `now`; a gift resets at 00:00:00 UTC (Req 20.10, 20.11). */
 function utcDay(now) {
 	return new Date(now).toISOString().slice(0, 10);
 }
 // lib/server/friends.ts
-var fail$6 = (error, fields) => ({
+var fail$5 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -25834,13 +29409,13 @@ async function countBy(accountId, status, r) {
 	return (await linksFor(accountId, r)).filter((f) => f.status === status && f.a === accountId).length;
 }
 async function sendFriendRequest(accountId, targetId) {
-	if (accountId === targetId) return fail$6(ERROR_CODES.invalidRequest, { accountId: "self" });
+	if (accountId === targetId) return fail$5(ERROR_CODES.invalidRequest, { accountId: "self" });
 	const r = getRedis();
-	if (!await getAccount(targetId, r)) return fail$6(ERROR_CODES.invalidRequest, { accountId: "unknown" });
+	if (!await getAccount(targetId, r)) return fail$5(ERROR_CODES.invalidRequest, { accountId: "unknown" });
 	const id = pairId(accountId, targetId);
-	if (await docGet(FRIENDS_TABLE, id, r)) return fail$6(ERROR_CODES.invalidRequest, { accountId: "duplicate" });
+	if (await docGet(FRIENDS_TABLE, id, r)) return fail$5(ERROR_CODES.invalidRequest, { accountId: "duplicate" });
 	const [accepted, pending] = await Promise.all([countBy(accountId, "accepted", r), countBy(accountId, "pending", r)]);
-	if (accepted >= 100 || pending >= 50) return fail$6(ERROR_CODES.limitExceeded);
+	if (accepted >= 100 || pending >= 50) return fail$5(ERROR_CODES.limitExceeded);
 	await docSet(FRIENDS_TABLE, id, {
 		id,
 		a: accountId,
@@ -25855,9 +29430,9 @@ async function acceptFriendRequest(accountId, senderId) {
 	const r = getRedis();
 	const id = pairId(accountId, senderId);
 	const row = await docGet(FRIENDS_TABLE, id, r);
-	if (!row || row.status !== "pending" || row.b !== accountId) return fail$6(ERROR_CODES.notFound);
+	if (!row || row.status !== "pending" || row.b !== accountId) return fail$5(ERROR_CODES.notFound);
 	const [mine, theirs] = await Promise.all([countBy(accountId, "accepted", r), countBy(senderId, "accepted", r)]);
-	if (mine >= 100 || theirs >= 100) return fail$6(ERROR_CODES.limitExceeded);
+	if (mine >= 100 || theirs >= 100) return fail$5(ERROR_CODES.limitExceeded);
 	row.status = "accepted";
 	await docSet(FRIENDS_TABLE, id, row, r);
 	return { ok: true };
@@ -25866,7 +29441,7 @@ async function acceptFriendRequest(accountId, senderId) {
 async function removeFriendLink(accountId, otherId) {
 	const r = getRedis();
 	const id = pairId(accountId, otherId);
-	if (!await docGet(FRIENDS_TABLE, id, r)) return fail$6(ERROR_CODES.notFound);
+	if (!await docGet(FRIENDS_TABLE, id, r)) return fail$5(ERROR_CODES.notFound);
 	await r.del(`doc:${FRIENDS_TABLE}:${id}`);
 	return { ok: true };
 }
@@ -25892,7 +29467,7 @@ function toVisitSnapshot(cityId, ownerId, ownerName, state) {
 }
 async function getVisitSnapshot(cityId) {
 	const r = getRedis();
-	const meta = (await (await Promise.resolve().then(() => cities_exports)).allCityMeta(r)).find((m) => m.id === cityId);
+	const meta = (await allCityMeta(r)).find((m) => m.id === cityId);
 	if (!meta) return {
 		ok: false,
 		error: ERROR_CODES.notFound
@@ -25902,7 +29477,6 @@ async function getVisitSnapshot(cityId) {
 		ok: false,
 		error: ERROR_CODES.notFound
 	};
-	const { getAccount } = await Promise.resolve().then(() => accounts_exports);
 	const account = await getAccount(meta.accountId, r);
 	return {
 		ok: true,
@@ -25960,16 +29534,16 @@ async function giftFriend(visitorId, hostId, now = Date.now()) {
 	};
 }
 // app/api/friends/gift/route.ts
-var route_exports$40 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$22,
-	dynamic: () => dynamic$40,
-	runtime: () => runtime$39
+var route_exports$144 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$71,
+	dynamic: () => dynamic$144,
+	runtime: () => runtime$143
 });
-var runtime$39 = "nodejs";
-var dynamic$40 = "force-dynamic";
+var runtime$143 = "nodejs";
+var dynamic$144 = "force-dynamic";
 var GiftSchema = z.object({ accountId: z.uuid() }).strict();
 /** POST /api/friends/gift: `{accountId}` gifts a Friend once per UTC day (Req 20.10, 20.11). */
-var POST$22 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$71 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -25995,15 +29569,15 @@ var POST$22 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/friends/route.ts
-var route_exports$39 = /* @__PURE__ */ __exportAll({
-	DELETE: () => DELETE$2,
-	GET: () => GET$22,
-	POST: () => POST$21,
-	dynamic: () => dynamic$39,
-	runtime: () => runtime$38
+var route_exports$143 = /* @__PURE__ */ __exportAll({
+	DELETE: () => DELETE$3,
+	GET: () => GET$87,
+	POST: () => POST$70,
+	dynamic: () => dynamic$143,
+	runtime: () => runtime$142
 });
-var runtime$38 = "nodejs";
-var dynamic$39 = "force-dynamic";
+var runtime$142 = "nodejs";
+var dynamic$143 = "force-dynamic";
 var PostSchema$2 = z.object({
 	action: z.enum(["request", "accept"]),
 	accountId: z.uuid().optional(),
@@ -26015,11 +29589,11 @@ function failureResponse$1(ctx, f) {
 	return errorResponse(f.error === ERROR_CODES.notFound ? 404 : 400, f.error, f.fields);
 }
 /** GET /api/friends: Friends plus incoming and outgoing pending requests (poll for notifications, Req 20.5). */
-var GET$22 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+var GET$87 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 	return okResponse(await listFriends(ctx.accountId), { headers: { "Cache-Control": "no-store" } });
 }));
 /** POST /api/friends: `{action:"request"|"accept", accountId | username}` (Req 20.5, 20.6, 20.8, 20.9). */
-var POST$21 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var POST$70 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -26040,7 +29614,7 @@ var POST$21 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 /** DELETE /api/friends: `{accountId}` removes the link in both directions (Req 20.7). */
-var DELETE$2 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var DELETE$3 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	if (!checkCsrf(req)) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
 		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
@@ -26052,21 +29626,3710 @@ var DELETE$2 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // app/api/friends/search/route.ts
-var route_exports$38 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$21,
-	dynamic: () => dynamic$38,
-	runtime: () => runtime$37
+var route_exports$142 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$86,
+	dynamic: () => dynamic$142,
+	runtime: () => runtime$141
 });
-var runtime$37 = "nodejs";
-var dynamic$38 = "force-dynamic";
+var runtime$141 = "nodejs";
+var dynamic$142 = "force-dynamic";
 /** GET /api/friends/search?q=: up to 20 Accounts whose username matches `q` (2+ characters; Req 4.2). */
-var GET$21 = withDatabaseGuard(withAuth(async (req, ctx) => {
+var GET$86 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	const q = (new URL(req.url).searchParams.get("q") ?? "").trim();
 	if (q.length < 2 || q.length > 64) {
 		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidRequest);
 		return errorResponse(400, ERROR_CODES.invalidRequest, { q: "length" });
 	}
 	return okResponse({ results: await searchAccounts(q, 20, ctx.accountId) }, { headers: { "Cache-Control": "no-store" } });
+}));
+var MAX_BUILDINGS = 2e3;
+var MAX_MILESTONES = 100;
+function publicBuilding(b) {
+	return {
+		id: b.id,
+		type: b.type,
+		x: b.x,
+		y: b.y,
+		level: b.level ?? 1,
+		rotation: b.rotation ?? 0
+	};
+}
+/** Recent community activity, already public in the local feed. */
+function publicActivity(entries) {
+	return entries.slice(-50).map((e) => ({
+		at: e.at,
+		kind: e.kind,
+		summary: e.summary
+	}));
+}
+function buildGlobalSnapshot(state, opts) {
+	const stats = simulate(state);
+	const buildings = state.buildings.slice(0, MAX_BUILDINGS).map(publicBuilding);
+	const milestones = [];
+	if (state.level >= 5) milestones.push(`level_${Math.floor(state.level / 5) * 5}`);
+	for (const [id, progress] of Object.entries(state.achievements ?? {})) if ((progress.claimedTiers ?? []).length > 0) milestones.push(`achievement:${id}`);
+	return {
+		schemaVersion: 1,
+		cityName: opts.cityName.slice(0, 100),
+		level: Math.floor(state.level),
+		population: Math.floor(stats.population),
+		happiness: Math.round(stats.happiness),
+		specialisation: state.economicFocus ?? null,
+		category: opts.category ?? null,
+		stats: {
+			buildingCount: state.buildings.length,
+			roadCount: state.buildings.filter((b) => b.type.startsWith("road_")).length,
+			unlockedPlots: state.unlockedPlots.length,
+			achievementsUnlocked: milestones.filter((m) => m.startsWith("achievement:")).length
+		},
+		buildings,
+		milestones: milestones.slice(0, MAX_MILESTONES),
+		activity: publicActivity(opts.activity ?? [])
+	};
+}
+/** Loads the local COMMUNITY_CITY_ID shared city and builds its snapshot. */
+async function buildCommunitySnapshot(now = Date.now()) {
+	const loaded = await loadCity(COMMUNITY_CITY_ID);
+	if (!loaded.ok) return null;
+	const activity = await getActivity(50).catch(() => []);
+	const subredditName = safeSubredditName();
+	return buildGlobalSnapshot(loaded.city.state, {
+		cityName: subredditName,
+		category: void 0,
+		activity: activity.map((a) => ({
+			at: a.at,
+			kind: a.kind,
+			summary: a.summary
+		}))
+	});
+}
+function safeSubredditName() {
+	try {
+		return context.subredditName ?? "Community City";
+	} catch {
+		return "Community City";
+	}
+}
+// lib/server/global.ts
+var INSTALL_TABLE = "global_install";
+/** process.env access that is safe inside the Devvit sandbox (no process). */
+function env(name) {
+	try {
+		return typeof process !== "undefined" ? process.env?.[name] : void 0;
+	} catch {
+		return;
+	}
+}
+async function globalConfig() {
+	try {
+		const url = await settings.get("mayors_world_api_url");
+		const secret = await settings.get("mayors_world_secret");
+		if (url && secret) return {
+			url: url.replace(/\/+$/, ""),
+			secret
+		};
+	} catch {}
+	const url = env("MAYORS_WORLD_API_URL");
+	const secret = env("MAYORS_WORLD_SECRET");
+	if (!url || !secret) return null;
+	return {
+		url: url.replace(/\/+$/, ""),
+		secret
+	};
+}
+async function call(path, opts = {}) {
+	const cfg = await globalConfig();
+	if (!cfg) return {
+		ok: false,
+		error: "global_not_configured"
+	};
+	const headers = { "content-type": "application/json" };
+	if (opts.globalKey) headers["x-mw-key"] = cfg.secret;
+	if (opts.token) headers.authorization = `Bearer ${opts.token}`;
+	let res;
+	try {
+		res = await fetch(`${cfg.url}${path}`, {
+			method: opts.method ?? (opts.body !== void 0 ? "POST" : "GET"),
+			headers,
+			body: opts.body !== void 0 ? JSON.stringify(opts.body) : void 0
+		});
+	} catch (e) {
+		console.error(`global fetch failed ${opts.method ?? "GET"} ${cfg.url}${path}:`, e);
+		return {
+			ok: false,
+			error: "global_unreachable"
+		};
+	}
+	let json = {};
+	try {
+		json = await res.json();
+	} catch {
+		return {
+			ok: false,
+			error: "global_bad_response",
+			status: res.status
+		};
+	}
+	if (!res.ok || json.ok !== true) {
+		const { ok: _ok, error: _err, message: _msg, ...details } = json;
+		return {
+			ok: false,
+			error: String(json.error ?? "global_error"),
+			status: res.status,
+			details
+		};
+	}
+	return {
+		ok: true,
+		...json
+	};
+}
+function subredditIdentity() {
+	try {
+		const id = context.subredditId;
+		const name = context.subredditName;
+		if (id && name) return {
+			subredditId: String(id),
+			subredditName: String(name)
+		};
+	} catch {}
+	const id = env("DEV_SUBREDDIT_ID");
+	const name = env("DEV_SUBREDDIT_NAME");
+	return id && name ? {
+		subredditId: id,
+		subredditName: name
+	} : null;
+}
+/**
+* Reddit user id, or — only when local two-city dev mode is opted into via
+* DEV_SUBREDDIT_ID (see scripts/dev-two-cities.sh) — the dev account id.
+* Returns null for logged-out users in production.
+*/
+function globalUserId() {
+	try {
+		const uid = context.userId;
+		if (uid) return String(uid);
+	} catch {}
+	if (!env("DEV_SUBREDDIT_ID")) return null;
+	return env("DEV_ACCOUNT_ID") ?? "dev-mayor";
+}
+/** Dev-only reputation override for local two-city testing. */
+function globalRankOverride() {
+	return env("DEV_SUBREDDIT_ID") ? env("DEV_GLOBAL_RANK") ?? null : null;
+}
+/** memberRef asserted to the shared service; null when logged out. */
+function globalMemberRef(cityId) {
+	const uid = globalUserId();
+	return uid ? `${cityId}:${uid}` : null;
+}
+async function saveInstall(patch) {
+	const cur = await getInstall();
+	if (!cur) return null;
+	const next = {
+		...cur,
+		...patch
+	};
+	await docSet(INSTALL_TABLE, "self", next);
+	return next;
+}
+async function getInstall() {
+	return await docGet(INSTALL_TABLE, "self") ?? null;
+}
+/**
+* Registers (or re-registers) this installation's community city with the
+* shared service. Idempotent: the service returns the same cityId for the
+* same subredditId and rotates the installKey.
+*/
+async function ensureGlobalRegistration(now = Date.now()) {
+	const id = subredditIdentity();
+	if (!id) return {
+		ok: false,
+		error: "no_subreddit_context"
+	};
+	const existing = await getInstall();
+	if (existing && existing.subredditId === id.subredditId && existing.installKey) return {
+		ok: true,
+		install: existing
+	};
+	let appVersion = "";
+	try {
+		appVersion = context.appVersion ?? "";
+	} catch {
+		appVersion = "";
+	}
+	const r = await call("/v1/registry/register", {
+		method: "POST",
+		globalKey: true,
+		body: {
+			...id,
+			displayName: id.subredditName,
+			appVersion
+		}
+	});
+	if (!r.ok) return r;
+	const install = {
+		cityId: r.city.cityId,
+		subredditId: id.subredditId,
+		subredditName: id.subredditName,
+		installKey: r.installKey,
+		snapshotVersion: 0,
+		registeredAt: now
+	};
+	await docSet(INSTALL_TABLE, "self", install);
+	return {
+		ok: true,
+		install
+	};
+}
+async function globalHeartbeat() {
+	const install = await ensureGlobalRegistration();
+	if (!install.ok) return install;
+	return call("/v1/heartbeat", {
+		method: "POST",
+		token: install.install.installKey,
+		body: { subredditId: install.install.subredditId }
+	});
+}
+/** Publishes the allowlisted community-city snapshot. Version is monotonic. */
+async function publishGlobalSnapshot(now = Date.now()) {
+	const install = await ensureGlobalRegistration(now);
+	if (!install.ok) return install;
+	const payload = await buildCommunitySnapshot(now);
+	if (!payload) return {
+		ok: false,
+		error: "community_city_missing"
+	};
+	const version = install.install.snapshotVersion + 1;
+	const r = await call("/v1/snapshot", {
+		method: "PUT",
+		token: install.install.installKey,
+		body: {
+			subredditId: install.install.subredditId,
+			version,
+			schemaVersion: payload.schemaVersion,
+			payload
+		}
+	});
+	if (r.ok) await saveInstall({ snapshotVersion: version });
+	return r.ok ? {
+		ok: true,
+		snapshotVersion: version
+	} : r;
+}
+/**
+* Best-effort presence: register + heartbeat + first snapshot so this
+* installation shows up online and visitable in the directory. Called from
+* global reads; never throws and must not block the response.
+*/
+async function ensureGlobalPresence(now = Date.now()) {
+	try {
+		const existing = await getInstall();
+		if (existing?.lastPresenceAt && now - existing.lastPresenceAt < 6e5) return;
+		await saveInstall({ lastPresenceAt: now });
+		if (!(await globalHeartbeat()).ok) return;
+		await saveInstall({ lastPresenceAt: now });
+		const install = await getInstall();
+		if (install && install.snapshotVersion === 0) await publishGlobalSnapshot(now);
+	} catch {}
+}
+/** Raw signed call to the shared service; exported for the economy module. */
+var globalServiceCall = call;
+var globalDirectory = (query) => call(`/v1/cities?${new URLSearchParams(query)}`);
+var globalProfile = (cityId) => call(`/v1/cities/${encodeURIComponent(cityId)}`);
+var globalSnapshot = (cityId) => call(`/v1/cities/${encodeURIComponent(cityId)}/snapshot`);
+var globalCompare = (cityIds) => call(`/v1/compare?cities=${encodeURIComponent(cityIds.join(","))}`);
+/** Records a visit start; attributes it to the member when logged in. */
+async function globalVisitStart(cityId) {
+	const install = await ensureGlobalRegistration();
+	if (!install.ok) return install;
+	const ref = globalMemberRef(install.install.cityId);
+	const body = {};
+	if (ref) {
+		body.homeCityId = install.install.cityId;
+		body.memberRef = ref;
+	}
+	return call(`/v1/cities/${encodeURIComponent(cityId)}/visit`, {
+		method: "POST",
+		token: install.install.installKey,
+		body
+	});
+}
+async function memberCall(path, opts = {}) {
+	const install = await ensureGlobalRegistration();
+	if (!install.ok) return install;
+	const ref = globalMemberRef(install.install.cityId);
+	if (!ref) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	const method = opts.method ?? "POST";
+	if (method === "GET") {
+		const params = new URLSearchParams({
+			subredditId: install.install.subredditId,
+			memberRef: ref
+		});
+		return call(`${path}${path.includes("?") ? "&" : "?"}${params}`, {
+			method: "GET",
+			token: install.install.installKey
+		});
+	}
+	const body = {
+		...opts.body ?? {},
+		subredditId: install.install.subredditId,
+		memberRef: ref
+	};
+	return call(path, {
+		method,
+		token: install.install.installKey,
+		body
+	});
+}
+var globalSetBookmark = (cityId, save, username) => memberCall(`/v1/cities/${encodeURIComponent(cityId)}/bookmark`, {
+	method: "PUT",
+	body: {
+		save,
+		username
+	}
+});
+var globalListBookmarks = () => memberCall("/v1/me/bookmarks", { method: "GET" });
+var globalSetFollow = (cityId, follow, username) => memberCall(`/v1/cities/${encodeURIComponent(cityId)}/follow`, {
+	method: "PUT",
+	body: {
+		follow,
+		username
+	}
+});
+var globalListFollowing = () => memberCall("/v1/me/following", { method: "GET" });
+var globalUpsertReview = (cityId, review, username) => memberCall(`/v1/cities/${encodeURIComponent(cityId)}/review`, {
+	method: "PUT",
+	body: {
+		...review,
+		username
+	}
+});
+var globalDeleteReview = (cityId) => memberCall(`/v1/cities/${encodeURIComponent(cityId)}/review`, { method: "DELETE" });
+var globalListReviews = (cityId, query = {}) => call(`/v1/cities/${encodeURIComponent(cityId)}/reviews?${new URLSearchParams(query)}`);
+// lib/server/globalCompetitions.ts
+async function compContext(opts = {}) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		error: reg.error
+	};
+	const install = reg.install;
+	const memberRef = globalMemberRef(install.cityId);
+	if (opts.requireMember && !memberRef) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	let rank = "newcomer";
+	if (memberRef) try {
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
+	} catch {
+		rank = "newcomer";
+	}
+	return {
+		ok: true,
+		installKey: install.installKey,
+		subredditId: install.subredditId,
+		cityId: install.cityId,
+		memberRef,
+		rank
+	};
+}
+function body$5(ctx, extra = {}) {
+	return {
+		subredditId: ctx.subredditId,
+		...ctx.memberRef ? {
+			memberRef: ctx.memberRef,
+			rank: ctx.rank
+		} : {},
+		...extra
+	};
+}
+async function cityCall$4(path, opts = {}) {
+	const ctx = await compContext({ requireMember: opts.method !== "GET" });
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const method = opts.method ?? "POST";
+	if (method === "GET") {
+		const params = new URLSearchParams({ subredditId: ctx.subredditId });
+		for (const [k, v] of Object.entries(opts.query ?? {})) if (v) params.set(k, v);
+		return globalServiceCall(`${path}${path.includes("?") ? "&" : "?"}${params}`, { token: ctx.installKey });
+	}
+	return globalServiceCall(path, {
+		method,
+		token: ctx.installKey,
+		body: body$5(ctx, opts.body ?? {})
+	});
+}
+var globalMetricDefs = () => globalServiceCall("/v1/metrics");
+var globalLeaderboard = (query = {}) => {
+	const params = new URLSearchParams();
+	for (const [k, v] of Object.entries(query)) if (v) params.set(k, v);
+	const qs = params.toString();
+	return globalServiceCall(`/v1/leaderboard${qs ? `?${qs}` : ""}`);
+};
+var globalNews = (limit) => globalServiceCall(`/v1/news${limit ? `?limit=${limit}` : ""}`);
+var globalAwardBoard = (limit) => globalServiceCall(`/v1/awards${limit ? `?limit=${limit}` : ""}`);
+var globalCityAwards = (cityId) => globalServiceCall(`/v1/cities/${encodeURIComponent(cityId)}/awards`);
+var globalSeasons = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/seasons${params ? `?${params}` : ""}`);
+};
+var globalSeasonDetail = (seasonId) => globalServiceCall(`/v1/seasons/${encodeURIComponent(seasonId)}`);
+var globalSubmissions = (seasonId) => globalServiceCall(`/v1/seasons/${encodeURIComponent(seasonId)}/submissions`);
+var globalChallengeProgress = (seasonId) => globalServiceCall(`/v1/seasons/${encodeURIComponent(seasonId)}/challenge`);
+var globalSubmitDesign = (seasonId, input) => cityCall$4(`/v1/seasons/${encodeURIComponent(seasonId)}/submissions`, { body: input });
+var globalVoteDesign = (seasonId, submissionId) => cityCall$4(`/v1/seasons/${encodeURIComponent(seasonId)}/vote`, { body: { submissionId } });
+// lib/server/globalHttp.ts
+/**
+* Maps a shared-service result onto the game's `{ok}` response convention.
+* The shared service is a separate availability domain: unreachable or
+* unconfigured degrades to 503 database_unavailable rather than breaking
+* local gameplay.
+*/
+function globalResponse(ctx, r, pick) {
+	if (!r.ok) {
+		logRejection(ctx.requestId, ctx.accountId, `global_${r.error}`);
+		if (r.error === "not_found") return errorResponse(404, ERROR_CODES.notFound);
+		if (r.error === "unauthenticated") return errorResponse(401, ERROR_CODES.unauthenticated);
+		if (r.error === "forbidden" || r.error === "marketplace_trade_not_allowed") return errorResponse(403, r.error === "marketplace_trade_not_allowed" ? ERROR_CODES.marketplaceTradeNotAllowed : ERROR_CODES.forbidden);
+		if (r.error === "marketplace_rank_required") {
+			const d = r.details ?? {};
+			const fields = Object.fromEntries([
+				"requiredRank",
+				"requiredRankLabel",
+				"currentRank"
+			].filter((k) => typeof d[k] === "string").map((k) => [k, String(d[k])]));
+			return errorResponse(403, ERROR_CODES.marketplaceRankRequired, fields);
+		}
+		if (r.error === "insufficient_cc") return errorResponse(409, ERROR_CODES.insufficientCc);
+		if (r.error === "insufficient_stock") return errorResponse(409, ERROR_CODES.insufficientStock);
+		if (r.error === "listing_unavailable") return errorResponse(409, ERROR_CODES.listingUnavailable);
+		if (r.error === "city_daily_limit" || r.error === "member_daily_limit") return errorResponse(429, ERROR_CODES.limitExceeded);
+		if (r.error === "restricted_good" || r.error === "city_not_active") return errorResponse(403, ERROR_CODES.forbidden);
+		if (r.status !== void 0 && r.status >= 400 && r.status < 500) return errorResponse(r.status, ERROR_CODES.invalidRequest);
+		return errorResponse(503, ERROR_CODES.databaseUnavailable);
+	}
+	const { ok: _ok, ...rest } = r;
+	return okResponse({
+		...pick ? pick(r) : rest,
+		serverTime: Date.now()
+	});
+}
+// app/api/global/awards/route.ts
+var route_exports$141 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$85,
+	dynamic: () => dynamic$141,
+	runtime: () => runtime$140
+});
+var runtime$140 = "nodejs";
+var dynamic$141 = "force-dynamic";
+/** GET /api/global/awards?limit=: public award history board. */
+var GET$85 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalAwardBoard(Number(new URL(req.url).searchParams.get("limit")) || void 0));
+}));
+// app/api/global/cities/[cityId]/awards/route.ts
+var route_exports$140 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$84,
+	dynamic: () => dynamic$140,
+	runtime: () => runtime$139
+});
+var runtime$139 = "nodejs";
+var dynamic$140 = "force-dynamic";
+/** GET /api/global/cities/:cityId/awards: a city's honour roll. */
+var GET$84 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { cityId } = await route.params;
+	return globalResponse(ctx, await globalCityAwards(cityId));
+}));
+// app/api/global/cities/[cityId]/bookmark/route.ts
+var route_exports$139 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$69,
+	dynamic: () => dynamic$139,
+	runtime: () => runtime$138
+});
+var runtime$138 = "nodejs";
+var dynamic$139 = "force-dynamic";
+var Schema$49 = z.object({ save: z.boolean() }).strict();
+/** POST /api/global/cities/:cityId/bookmark: `{save}` saves or removes a bookmark. */
+var POST$69 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { cityId } = await route.params;
+	return withValidation(Schema$49, async (_req, body) => {
+		return globalResponse(ctx, await globalSetBookmark(cityId, body.save, currentUsername() ?? "unknown"), (j) => ({ bookmarked: j.bookmarked === true }));
+	})(req, ctx);
+}));
+// app/api/global/cities/[cityId]/follow/route.ts
+var route_exports$138 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$68,
+	dynamic: () => dynamic$138,
+	runtime: () => runtime$137
+});
+var runtime$137 = "nodejs";
+var dynamic$138 = "force-dynamic";
+var Schema$48 = z.object({ follow: z.boolean() }).strict();
+/** POST /api/global/cities/:cityId/follow: `{follow}` follows or unfollows a global city. */
+var POST$68 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { cityId } = await route.params;
+	return withValidation(Schema$48, async (_req, body) => {
+		return globalResponse(ctx, await globalSetFollow(cityId, body.follow, currentUsername() ?? "unknown"), (j) => ({ following: j.following === true }));
+	})(req, ctx);
+}));
+// app/api/global/cities/[cityId]/review/route.ts
+var route_exports$137 = /* @__PURE__ */ __exportAll({
+	DELETE: () => DELETE$2,
+	POST: () => POST$67,
+	dynamic: () => dynamic$137,
+	runtime: () => runtime$136
+});
+var runtime$136 = "nodejs";
+var dynamic$137 = "force-dynamic";
+var Schema$47 = z.object({
+	rating: z.number().int().min(1).max(5),
+	title: z.string().max(120).optional(),
+	body: z.string().max(2e3).optional()
+}).strict();
+/** POST /api/global/cities/:cityId/review: create or edit the member's review (one active per member). */
+var POST$67 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { cityId } = await route.params;
+	return withValidation(Schema$47, async (_req, body) => {
+		return globalResponse(ctx, await globalUpsertReview(cityId, body, currentUsername() ?? "unknown"));
+	})(req, ctx);
+}));
+/** DELETE /api/global/cities/:cityId/review: remove the member's active review. */
+var DELETE$2 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { cityId } = await route.params;
+	return globalResponse(ctx, await globalDeleteReview(cityId));
+}));
+// app/api/global/cities/[cityId]/reviews/route.ts
+var route_exports$136 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$83,
+	dynamic: () => dynamic$136,
+	runtime: () => runtime$135
+});
+var runtime$135 = "nodejs";
+var dynamic$136 = "force-dynamic";
+/** GET /api/global/cities/:cityId/reviews: public review list + aggregate. */
+var GET$83 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	const { cityId } = await route.params;
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of ["limit", "offset"]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalListReviews(cityId, query));
+}));
+// app/api/global/cities/[cityId]/route.ts
+var route_exports$135 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$82,
+	dynamic: () => dynamic$135,
+	runtime: () => runtime$134
+});
+var runtime$134 = "nodejs";
+var dynamic$135 = "force-dynamic";
+/** GET /api/global/cities/:cityId: public global city profile. */
+var GET$82 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	const { cityId } = await route.params;
+	return globalResponse(ctx, await globalProfile(cityId));
+}));
+// app/api/global/cities/[cityId]/snapshot/route.ts
+var route_exports$134 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$81,
+	dynamic: () => dynamic$134,
+	runtime: () => runtime$133
+});
+var runtime$133 = "nodejs";
+var dynamic$134 = "force-dynamic";
+/** GET /api/global/cities/:cityId/snapshot: raw public snapshot (read-only visit data). */
+var GET$81 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	const { cityId } = await route.params;
+	return globalResponse(ctx, await globalSnapshot(cityId));
+}));
+// app/api/global/cities/[cityId]/visit/route.ts
+var route_exports$133 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$66,
+	dynamic: () => dynamic$133,
+	runtime: () => runtime$132
+});
+var runtime$132 = "nodejs";
+var dynamic$133 = "force-dynamic";
+/**
+* POST /api/global/cities/:cityId/visit: records a global visit start
+* (privacy-safe aggregate + attributed when logged in) and returns the public
+* snapshot used to render the city read-only. This is a NEW flow — it does
+* not touch the local /api/visits/:cityId contract.
+*/
+var POST$66 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	const { cityId } = await route.params;
+	const visit = await globalVisitStart(cityId);
+	if (!visit.ok) return globalResponse(ctx, visit);
+	return globalResponse(ctx, await globalSnapshot(cityId));
+}));
+// app/api/global/cities/route.ts
+var route_exports$132 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$80,
+	dynamic: () => dynamic$132,
+	runtime: () => runtime$131
+});
+var runtime$131 = "nodejs";
+var dynamic$132 = "force-dynamic";
+var ALLOWED = [
+	"search",
+	"category",
+	"status",
+	"sort",
+	"order",
+	"limit",
+	"offset",
+	"online"
+];
+/** GET /api/global/cities: global city directory (search/filter/sort). */
+var GET$80 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of ALLOWED) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	ensureGlobalPresence();
+	return globalResponse(ctx, await globalDirectory(query));
+}));
+// app/api/global/compare/route.ts
+var route_exports$131 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$79,
+	dynamic: () => dynamic$131,
+	runtime: () => runtime$130
+});
+var runtime$130 = "nodejs";
+var dynamic$131 = "force-dynamic";
+/** GET /api/global/compare?cities=a,b: side-by-side public comparison (max 4). */
+var GET$79 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalCompare((new URL(req.url).searchParams.get("cities") ?? "").split(",").map((s) => s.trim()).filter(Boolean)));
+}));
+// lib/server/globalEconomy.ts
+/**
+* Mayor's World Phase 2 — CC economy client for the shared service.
+*
+* Every call is proxied through this installation's installKey; member
+* identity is asserted as `memberRef = "<cityId>:<devvitUserId>"` and the
+* member's rank is read from the LOCAL verified reputation model — the shared
+* service never trusts client-supplied rank/balance.
+*
+* Local durability (Redis docs, crash-safe retries):
+*  - `global_outbox`  keyed by idempotencyKey: record of each order/transfer
+*    submitted, so a retry after a crash replays the same key.
+*  - `global_inbox`   keyed by deliveryId: the local acknowledgement state of
+*    each inbound delivery claim; acks are idempotent on both sides.
+*
+* CC is integer minor units and is NEVER merged with local Simoleons/City
+* Cash — these functions only talk to the shared service.
+*/
+var OUTBOX_TABLE = "global_outbox";
+var INBOX_TABLE = "global_delivery_inbox";
+async function economyContext(opts = {}) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		error: reg.error
+	};
+	const install = reg.install;
+	let memberRef = null;
+	let rank = "newcomer";
+	try {
+		const uid = globalUserId();
+		if (uid) {
+			memberRef = `${install.cityId}:${uid}`;
+			rank = globalRankOverride() ?? await getRank(String(uid));
+		}
+	} catch {
+		memberRef = null;
+	}
+	if (opts.requireMember && !memberRef) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	return {
+		ok: true,
+		install,
+		subredditId: install.subredditId,
+		cityId: install.cityId,
+		memberRef,
+		rank
+	};
+}
+function body$4(subredditId, ctx, extra = {}) {
+	return {
+		subredditId,
+		...ctx.memberRef ? {
+			memberRef: ctx.memberRef,
+			rank: ctx.rank
+		} : {},
+		...extra
+	};
+}
+async function globalEconomyBalance() {
+	const ctx = await economyContext();
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	return globalServiceCall("/v1/economy/balance", {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: body$4(ctx.subredditId, ctx)
+	});
+}
+var globalTreasurySummary = () => globalServiceCall("/v1/economy/treasury");
+/** City-to-city CC transfer. Idempotent via `idempotencyKey` (outbox-recorded). */
+async function globalTransfer(input) {
+	const ctx = await economyContext();
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const idemKey = input.idempotencyKey ?? `xfer-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+	const r = await globalServiceCall("/v1/treasury/transfer", {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: body$4(ctx.subredditId, ctx, {
+			toCityId: input.toCityId,
+			amount: input.amount,
+			idempotencyKey: idemKey
+		})
+	});
+	if (r.ok) await docSet(OUTBOX_TABLE, idemKey, {
+		kind: "transfer",
+		refId: input.toCityId,
+		amount: input.amount,
+		at: Date.now()
+	});
+	return r;
+}
+async function globalPlaceOrder(input) {
+	const ctx = await economyContext({ requireMember: true });
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const idemKey = input.idempotencyKey ?? `ord-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+	const r = await globalServiceCall("/v1/market/orders", {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: body$4(ctx.subredditId, ctx, {
+			side: input.side,
+			itemId: input.itemId,
+			quantity: input.quantity,
+			...input.unitPrice != null ? { unitPrice: input.unitPrice } : {},
+			...input.maxUnitPrice != null ? { maxUnitPrice: input.maxUnitPrice } : {},
+			...input.expiresAt != null ? { expiresAt: input.expiresAt } : {},
+			idempotencyKey: idemKey
+		})
+	});
+	if (r.ok) await docSet(OUTBOX_TABLE, idemKey, {
+		kind: "order",
+		refId: r.order?.orderId ?? null,
+		side: input.side,
+		itemId: input.itemId,
+		at: Date.now()
+	});
+	return r;
+}
+async function globalCancelOrder(orderId, idempotencyKey) {
+	const ctx = await economyContext();
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	return globalServiceCall(`/v1/market/orders/${encodeURIComponent(orderId)}/cancel`, {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: body$4(ctx.subredditId, ctx, { idempotencyKey: idempotencyKey ?? `cancel-${orderId}-${Date.now()}` })
+	});
+}
+async function globalMyOrders(status) {
+	const ctx = await economyContext();
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const params = new URLSearchParams({ subredditId: ctx.subredditId });
+	if (status) params.set("status", status);
+	return globalServiceCall(`/v1/market/my-orders?${params}`, { token: ctx.install.installKey });
+}
+var globalOrderBook = (itemId, side) => globalServiceCall(`/v1/market/book?itemId=${encodeURIComponent(itemId)}&side=${side}`);
+var globalMarketStats = (itemId, days) => {
+	const params = new URLSearchParams();
+	if (itemId) params.set("itemId", itemId);
+	if (days) params.set("days", String(days));
+	const q = params.toString();
+	return globalServiceCall(`/v1/market/stats${q ? `?${q}` : ""}`);
+};
+async function globalDeliveries(role = "buyer", state) {
+	const ctx = await economyContext();
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const params = new URLSearchParams({
+		subredditId: ctx.subredditId,
+		role
+	});
+	if (state) params.set("state", state);
+	return globalServiceCall(`/v1/deliveries?${params}`, { token: ctx.install.installKey });
+}
+/**
+* Acknowledges a delivery claim. Idempotent locally (inbox doc) AND on the
+* shared service (ack:<key> ledger dedupe) — a crash between the two retries
+* safely because both sides dedupe on the same key.
+*/
+async function globalAckDelivery(deliveryId, outcome, idempotencyKey) {
+	const ctx = await economyContext();
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const idemKey = idempotencyKey ?? `ack-${deliveryId}-${Date.now()}`;
+	const prior = await docGet(INBOX_TABLE, deliveryId);
+	if (prior && prior.idemKey === idemKey) return {
+		ok: true,
+		idempotent: true,
+		delivery: {
+			deliveryId,
+			state: prior.state
+		}
+	};
+	const r = await globalServiceCall(`/v1/deliveries/${encodeURIComponent(deliveryId)}/ack`, {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: body$4(ctx.subredditId, ctx, {
+			outcome,
+			idempotencyKey: idemKey
+		})
+	});
+	if (r.ok) await docSet(INBOX_TABLE, deliveryId, {
+		deliveryId,
+		state: outcome === "delivered" ? "delivered" : "failed",
+		outcome,
+		idemKey,
+		ackedAt: Date.now()
+	});
+	return r;
+}
+// app/api/global/deliveries/[deliveryId]/ack/route.ts
+var route_exports$130 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$65,
+	dynamic: () => dynamic$130,
+	runtime: () => runtime$129
+});
+var runtime$129 = "nodejs";
+var dynamic$130 = "force-dynamic";
+var Schema$46 = z.object({
+	outcome: z.enum(["delivered", "failed"]),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** POST /api/global/deliveries/:deliveryId/ack: confirm or fail a delivery claim (idempotent). */
+var POST$65 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { deliveryId } = await route.params;
+	return withValidation(Schema$46, async (_req, body) => globalResponse(ctx, await globalAckDelivery(deliveryId, body.outcome, body.idempotencyKey)))(req, ctx);
+}));
+// app/api/global/deliveries/route.ts
+var route_exports$129 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$78,
+	dynamic: () => dynamic$129,
+	runtime: () => runtime$128
+});
+var runtime$128 = "nodejs";
+var dynamic$129 = "force-dynamic";
+var ROLES$1 = /* @__PURE__ */ new Set(["buyer", "seller"]);
+/** GET /api/global/deliveries?role=&state=: this city's delivery claims. */
+var GET$78 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const role = params.get("role");
+	const state = params.get("state") ?? void 0;
+	return globalResponse(ctx, await globalDeliveries(role && ROLES$1.has(role) ? role : "buyer", state));
+}));
+// lib/server/globalDiplomacy.ts
+async function diploContext(opts = {}) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		error: reg.error
+	};
+	const install = reg.install;
+	const memberRef = globalMemberRef(install.cityId);
+	if (opts.requireMember && !memberRef) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	let rank = "newcomer";
+	if (memberRef) try {
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
+	} catch {
+		rank = "newcomer";
+	}
+	return {
+		ok: true,
+		installKey: install.installKey,
+		subredditId: install.subredditId,
+		cityId: install.cityId,
+		memberRef,
+		rank
+	};
+}
+function body$3(ctx, extra = {}) {
+	return {
+		subredditId: ctx.subredditId,
+		...ctx.memberRef ? {
+			memberRef: ctx.memberRef,
+			rank: ctx.rank
+		} : {},
+		...extra
+	};
+}
+async function cityCall$3(path, opts = {}) {
+	const ctx = await diploContext({ requireMember: opts.method !== "GET" });
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const method = opts.method ?? "POST";
+	if (method === "GET") {
+		const params = new URLSearchParams({ subredditId: ctx.subredditId });
+		for (const [k, v] of Object.entries(opts.query ?? {})) if (v) params.set(k, v);
+		return globalServiceCall(`${path}${path.includes("?") ? "&" : "?"}${params}`, { token: ctx.installKey });
+	}
+	return globalServiceCall(path, {
+		method,
+		token: ctx.installKey,
+		body: body$3(ctx, opts.body ?? {})
+	});
+}
+var globalRelations = () => cityCall$3("/v1/diplomacy/relations", { method: "GET" });
+var globalRelationPair = (cityA, cityB) => globalServiceCall(`/v1/diplomacy/relations/${encodeURIComponent(cityA)}/${encodeURIComponent(cityB)}`);
+var globalTreaties = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/diplomacy/treaties${params ? `?${params}` : ""}`);
+};
+var globalTreatyDetail = (treatyId) => globalServiceCall(`/v1/diplomacy/treaties/${encodeURIComponent(treatyId)}`);
+var globalInvitations = (query = {}) => cityCall$3("/v1/diplomacy/invitations", {
+	method: "GET",
+	query
+});
+var globalMissions = (query = {}) => cityCall$3("/v1/diplomacy/missions", {
+	method: "GET",
+	query
+});
+var globalViolations = (query = {}) => cityCall$3("/v1/diplomacy/violations", {
+	method: "GET",
+	query
+});
+var globalReputation = (cityId) => globalServiceCall(`/v1/diplomacy/reputation/${encodeURIComponent(cityId)}`);
+var globalReputationBoard = (limit) => globalServiceCall(`/v1/diplomacy/reputation${limit ? `?limit=${limit}` : ""}`);
+var globalProposeTreaty = (input) => cityCall$3("/v1/diplomacy/treaties", { body: input });
+var globalDecideTreaty = (treatyId, decision, version) => cityCall$3(`/v1/diplomacy/treaties/${encodeURIComponent(treatyId)}/decide`, { body: {
+	decision,
+	version
+} });
+var globalReviseTreaty = (treatyId, input) => cityCall$3(`/v1/diplomacy/treaties/${encodeURIComponent(treatyId)}/revise`, { body: input });
+var globalCommunityApproveTreaty = (treatyId, version) => cityCall$3(`/v1/diplomacy/treaties/${encodeURIComponent(treatyId)}/community-approve`, { body: { version } });
+var globalWithdrawTreaty = (treatyId) => cityCall$3(`/v1/diplomacy/treaties/${encodeURIComponent(treatyId)}/withdraw`, { body: {} });
+var globalCancelTreaty = (treatyId) => cityCall$3(`/v1/diplomacy/treaties/${encodeURIComponent(treatyId)}/cancel`, { body: {} });
+var globalInvite = (input) => cityCall$3("/v1/diplomacy/invitations", { body: input });
+var globalRespondInvitation = (invitationId, accept) => cityCall$3(`/v1/diplomacy/invitations/${encodeURIComponent(invitationId)}/respond`, { body: { accept } });
+var globalCancelInvitation = (invitationId) => cityCall$3(`/v1/diplomacy/invitations/${encodeURIComponent(invitationId)}/cancel`, { body: {} });
+var globalUpdateMission = (missionId, action) => cityCall$3(`/v1/diplomacy/missions/${encodeURIComponent(missionId)}/status`, { body: { action } });
+var globalReportViolation = (input) => cityCall$3("/v1/diplomacy/violations", { body: input });
+var globalAppealViolation = (violationId) => cityCall$3(`/v1/diplomacy/violations/${encodeURIComponent(violationId)}/appeal`, { body: {} });
+// app/api/global/diplomacy/invitations/[invitationId]/cancel/route.ts
+var route_exports$128 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$64,
+	dynamic: () => dynamic$128,
+	runtime: () => runtime$127
+});
+var runtime$127 = "nodejs";
+var dynamic$128 = "force-dynamic";
+/** POST /api/global/diplomacy/invitations/:invitationId/cancel */
+var POST$64 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { invitationId } = await route.params;
+	return globalResponse(ctx, await globalCancelInvitation(invitationId));
+}));
+// app/api/global/diplomacy/invitations/[invitationId]/respond/route.ts
+var route_exports$127 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$63,
+	dynamic: () => dynamic$127,
+	runtime: () => runtime$126
+});
+var runtime$126 = "nodejs";
+var dynamic$127 = "force-dynamic";
+var Schema$45 = z.object({ accept: z.boolean() }).strict();
+/** POST /api/global/diplomacy/invitations/:invitationId/respond */
+var POST$63 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { invitationId } = await route.params;
+	return withValidation(Schema$45, async (_req, body) => globalResponse(ctx, await globalRespondInvitation(invitationId, body.accept)))(req, ctx);
+}));
+// app/api/global/diplomacy/invitations/route.ts
+var route_exports$126 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$77,
+	POST: () => POST$62,
+	dynamic: () => dynamic$126,
+	runtime: () => runtime$125
+});
+var runtime$125 = "nodejs";
+var dynamic$126 = "force-dynamic";
+var Schema$44 = z.object({
+	toCityId: z.string().min(1).max(64),
+	kind: z.enum(["mission", "treaty_interest"]).optional(),
+	message: z.string().max(1e3).optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** GET /api/global/diplomacy/invitations?direction=&status= */
+var GET$77 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	const direction = params.get("direction");
+	const status = params.get("status");
+	if (direction === "sent" || direction === "received") query.direction = direction;
+	if (status) query.status = status;
+	return globalResponse(ctx, await globalInvitations(query));
+}));
+/** POST /api/global/diplomacy/invitations: send a mission/treaty-interest invitation. */
+var POST$62 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$44, async (_req, body) => globalResponse(ctx, await globalInvite(body)))(req, ctx);
+}));
+// app/api/global/diplomacy/missions/[missionId]/status/route.ts
+var route_exports$125 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$61,
+	dynamic: () => dynamic$125,
+	runtime: () => runtime$124
+});
+var runtime$124 = "nodejs";
+var dynamic$125 = "force-dynamic";
+var Schema$43 = z.object({ action: z.enum([
+	"accept",
+	"complete",
+	"cancel"
+]) }).strict();
+/** POST /api/global/diplomacy/missions/:missionId/status */
+var POST$61 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { missionId } = await route.params;
+	return withValidation(Schema$43, async (_req, body) => globalResponse(ctx, await globalUpdateMission(missionId, body.action)))(req, ctx);
+}));
+// app/api/global/diplomacy/missions/route.ts
+var route_exports$124 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$76,
+	dynamic: () => dynamic$124,
+	runtime: () => runtime$123
+});
+var runtime$123 = "nodejs";
+var dynamic$124 = "force-dynamic";
+/** GET /api/global/diplomacy/missions?status= */
+var GET$76 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const status = new URL(req.url).searchParams.get("status");
+	return globalResponse(ctx, await globalMissions(status ? { status } : {}));
+}));
+// app/api/global/diplomacy/relations/[a]/[b]/route.ts
+var route_exports$123 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$75,
+	dynamic: () => dynamic$123,
+	runtime: () => runtime$122
+});
+var runtime$122 = "nodejs";
+var dynamic$123 = "force-dynamic";
+/** GET /api/global/diplomacy/relations/:a/:b: derived relationship level + treaties (public). */
+var GET$75 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { a, b } = await route.params;
+	return globalResponse(ctx, await globalRelationPair(a, b));
+}));
+// app/api/global/diplomacy/relations/route.ts
+var route_exports$122 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$74,
+	dynamic: () => dynamic$122,
+	runtime: () => runtime$121
+});
+var runtime$121 = "nodejs";
+var dynamic$122 = "force-dynamic";
+/** GET /api/global/diplomacy/relations: this city's relationships + pending invitations. */
+var GET$74 = withDatabaseGuard(withAuth(async (req, ctx) => globalResponse(ctx, await globalRelations())));
+// app/api/global/diplomacy/reputation/[cityId]/route.ts
+var route_exports$121 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$73,
+	dynamic: () => dynamic$121,
+	runtime: () => runtime$120
+});
+var runtime$120 = "nodejs";
+var dynamic$121 = "force-dynamic";
+/** GET /api/global/diplomacy/reputation/:cityId: score + audited event history (public). */
+var GET$73 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { cityId } = await route.params;
+	return globalResponse(ctx, await globalReputation(cityId));
+}));
+// app/api/global/diplomacy/reputation/route.ts
+var route_exports$120 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$72,
+	dynamic: () => dynamic$120,
+	runtime: () => runtime$119
+});
+var runtime$119 = "nodejs";
+var dynamic$120 = "force-dynamic";
+/** GET /api/global/diplomacy/reputation?limit=: reputation leaderboard (public). */
+var GET$72 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalReputationBoard(Number(new URL(req.url).searchParams.get("limit")) || void 0));
+}));
+// app/api/global/diplomacy/treaties/[treatyId]/cancel/route.ts
+var route_exports$119 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$60,
+	dynamic: () => dynamic$119,
+	runtime: () => runtime$118
+});
+var runtime$118 = "nodejs";
+var dynamic$119 = "force-dynamic";
+/** POST /api/global/diplomacy/treaties/:treatyId/cancel */
+var POST$60 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { treatyId } = await route.params;
+	return globalResponse(ctx, await globalCancelTreaty(treatyId));
+}));
+// app/api/global/diplomacy/treaties/[treatyId]/community-approve/route.ts
+var route_exports$118 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$59,
+	dynamic: () => dynamic$118,
+	runtime: () => runtime$117
+});
+var runtime$117 = "nodejs";
+var dynamic$118 = "force-dynamic";
+var Schema$42 = z.object({ version: z.number().int().positive() }).strict();
+/** POST /api/global/diplomacy/treaties/:treatyId/community-approve: attest this community's poll passed. */
+var POST$59 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { treatyId } = await route.params;
+	return withValidation(Schema$42, async (_req, body) => globalResponse(ctx, await globalCommunityApproveTreaty(treatyId, body.version)))(req, ctx);
+}));
+// app/api/global/diplomacy/treaties/[treatyId]/decide/route.ts
+var route_exports$117 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$58,
+	dynamic: () => dynamic$117,
+	runtime: () => runtime$116
+});
+var runtime$116 = "nodejs";
+var dynamic$117 = "force-dynamic";
+var Schema$41 = z.object({
+	decision: z.enum(["approve", "reject"]),
+	version: z.number().int().positive()
+}).strict();
+/** POST /api/global/diplomacy/treaties/:treatyId/decide: endpoint-city approval of the current version. */
+var POST$58 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { treatyId } = await route.params;
+	return withValidation(Schema$41, async (_req, body) => globalResponse(ctx, await globalDecideTreaty(treatyId, body.decision, body.version)))(req, ctx);
+}));
+// app/api/global/diplomacy/treaties/[treatyId]/revise/route.ts
+var route_exports$116 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$57,
+	dynamic: () => dynamic$116,
+	runtime: () => runtime$115
+});
+var runtime$115 = "nodejs";
+var dynamic$116 = "force-dynamic";
+var Schema$40 = z.object({
+	kind: z.enum([
+		"friendship",
+		"trade",
+		"transport",
+		"economic_alliance",
+		"exclusive_trade",
+		"defence",
+		"research"
+	]).optional(),
+	terms: z.record(z.string(), z.unknown()).optional(),
+	benefits: z.record(z.string(), z.number().int()).optional(),
+	obligations: z.record(z.string(), z.unknown()).optional(),
+	durationMs: z.number().int().positive().nullable().optional(),
+	renewal: z.enum(["none", "auto"]).optional(),
+	noticeMs: z.number().int().nonnegative().optional(),
+	cancelPenaltyBps: z.number().int().min(0).max(1e4).optional(),
+	bondCc: z.number().int().nonnegative().optional(),
+	requiresCommunityVote: z.boolean().optional()
+}).strict();
+/** POST /api/global/diplomacy/treaties/:treatyId/revise: counterproposal (new version, approvals reset). */
+var POST$57 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { treatyId } = await route.params;
+	return withValidation(Schema$40, async (_req, body) => globalResponse(ctx, await globalReviseTreaty(treatyId, body)))(req, ctx);
+}));
+// app/api/global/diplomacy/treaties/[treatyId]/route.ts
+var route_exports$115 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$71,
+	dynamic: () => dynamic$115,
+	runtime: () => runtime$114
+});
+var runtime$114 = "nodejs";
+var dynamic$115 = "force-dynamic";
+/** GET /api/global/diplomacy/treaties/:treatyId: treaty + version history + events. */
+var GET$71 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { treatyId } = await route.params;
+	return globalResponse(ctx, await globalTreatyDetail(treatyId));
+}));
+// app/api/global/diplomacy/treaties/[treatyId]/withdraw/route.ts
+var route_exports$114 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$56,
+	dynamic: () => dynamic$114,
+	runtime: () => runtime$113
+});
+var runtime$113 = "nodejs";
+var dynamic$114 = "force-dynamic";
+/** POST /api/global/diplomacy/treaties/:treatyId/withdraw */
+var POST$56 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { treatyId } = await route.params;
+	return globalResponse(ctx, await globalWithdrawTreaty(treatyId));
+}));
+// app/api/global/diplomacy/treaties/route.ts
+var route_exports$113 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$70,
+	POST: () => POST$55,
+	dynamic: () => dynamic$113,
+	runtime: () => runtime$112
+});
+var runtime$112 = "nodejs";
+var dynamic$113 = "force-dynamic";
+var Schema$39 = z.object({
+	toCityId: z.string().min(1).max(64),
+	kind: z.enum([
+		"friendship",
+		"trade",
+		"transport",
+		"economic_alliance",
+		"exclusive_trade",
+		"defence",
+		"research"
+	]),
+	terms: z.record(z.string(), z.unknown()).optional(),
+	benefits: z.record(z.string(), z.number().int()).optional(),
+	obligations: z.record(z.string(), z.unknown()).optional(),
+	durationMs: z.number().int().positive().nullable().optional(),
+	renewal: z.enum(["none", "auto"]).optional(),
+	noticeMs: z.number().int().nonnegative().optional(),
+	cancelPenaltyBps: z.number().int().min(0).max(1e4).optional(),
+	bondCc: z.number().int().nonnegative().optional(),
+	requiresCommunityVote: z.boolean().optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** GET /api/global/diplomacy/treaties?cityId=&status=&kind= (public list). */
+var GET$70 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of [
+		"cityId",
+		"status",
+		"kind"
+	]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalTreaties(query));
+}));
+/** POST /api/global/diplomacy/treaties: propose a versioned treaty. */
+var POST$55 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$39, async (_req, body) => globalResponse(ctx, await globalProposeTreaty(body)))(req, ctx);
+}));
+// app/api/global/diplomacy/violations/[violationId]/appeal/route.ts
+var route_exports$112 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$54,
+	dynamic: () => dynamic$112,
+	runtime: () => runtime$111
+});
+var runtime$111 = "nodejs";
+var dynamic$112 = "force-dynamic";
+/** POST /api/global/diplomacy/violations/:violationId/appeal */
+var POST$54 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { violationId } = await route.params;
+	return globalResponse(ctx, await globalAppealViolation(violationId));
+}));
+// app/api/global/diplomacy/violations/route.ts
+var route_exports$111 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$69,
+	POST: () => POST$53,
+	dynamic: () => dynamic$111,
+	runtime: () => runtime$110
+});
+var runtime$110 = "nodejs";
+var dynamic$111 = "force-dynamic";
+var Schema$38 = z.object({
+	reportedCityId: z.string().min(1).max(64),
+	category: z.enum([
+		"treaty_breach",
+		"trade_default",
+		"shipment_loss",
+		"sabotage",
+		"other"
+	]),
+	description: z.string().min(1).max(2e3),
+	treatyId: z.string().max(64).optional(),
+	evidence: z.array(z.object({
+		type: z.string().max(32),
+		id: z.string().max(128)
+	}).strict()).max(10).optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** GET /api/global/diplomacy/violations?role=&status= */
+var GET$69 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	const role = params.get("role");
+	const status = params.get("status");
+	if (role === "reported" || role === "reported_by") query.role = role;
+	if (status) query.status = status;
+	return globalResponse(ctx, await globalViolations(query));
+}));
+/** POST /api/global/diplomacy/violations: report a violation with evidence refs. */
+var POST$53 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$38, async (_req, body) => globalResponse(ctx, await globalReportViolation(body)))(req, ctx);
+}));
+// lib/server/globalGovernance.ts
+async function govContext(opts = {}) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		error: reg.error
+	};
+	const install = reg.install;
+	const memberRef = globalMemberRef(install.cityId);
+	if (opts.requireMember && !memberRef) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	let rank = "newcomer";
+	if (memberRef) try {
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
+	} catch {
+		rank = "newcomer";
+	}
+	return {
+		ok: true,
+		installKey: install.installKey,
+		subredditId: install.subredditId,
+		cityId: install.cityId,
+		memberRef,
+		rank
+	};
+}
+function body$2(ctx, extra = {}) {
+	return {
+		subredditId: ctx.subredditId,
+		...ctx.memberRef ? {
+			memberRef: ctx.memberRef,
+			rank: ctx.rank
+		} : {},
+		...extra
+	};
+}
+async function cityCall$2(path, opts = {}) {
+	const ctx = await govContext({ requireMember: opts.method !== "GET" });
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const method = opts.method ?? "POST";
+	if (method === "GET") {
+		const params = new URLSearchParams({ subredditId: ctx.subredditId });
+		for (const [k, v] of Object.entries(opts.query ?? {})) if (v) params.set(k, v);
+		return globalServiceCall(`${path}${path.includes("?") ? "&" : "?"}${params}`, { token: ctx.installKey });
+	}
+	return globalServiceCall(path, {
+		method,
+		token: ctx.installKey,
+		body: body$2(ctx, opts.body ?? {})
+	});
+}
+var globalConstitution = () => globalServiceCall("/v1/governance/constitution");
+var globalCouncil = () => globalServiceCall("/v1/governance/council");
+var globalGovProposals = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/governance/proposals${params ? `?${params}` : ""}`);
+};
+var globalGovProposal = (proposalId) => globalServiceCall(`/v1/governance/proposals/${encodeURIComponent(proposalId)}`);
+var globalGovRules = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/governance/rules${params ? `?${params}` : ""}`);
+};
+var globalTreasuryOps = () => globalServiceCall("/v1/governance/treasury-ops");
+var globalAuditReport = (kind, query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/governance/audit/${encodeURIComponent(kind)}${params ? `?${params}` : ""}`);
+};
+var globalAuditHistory = () => globalServiceCall("/v1/governance/audit");
+var globalProposeGov = (input) => cityCall$2("/v1/governance/proposals", { body: input });
+var globalVoteGov = (proposalId, vote) => cityCall$2(`/v1/governance/proposals/${encodeURIComponent(proposalId)}/vote`, { body: { vote } });
+var globalProposeTreasuryOp = (input) => cityCall$2("/v1/governance/treasury-ops", { body: input });
+var globalDecideTreasuryOp = (opId, approve) => cityCall$2(`/v1/governance/treasury-ops/${encodeURIComponent(opId)}/decide`, { body: { approve } });
+var globalMyDisputes = (query = {}) => cityCall$2("/v1/disputes", {
+	method: "GET",
+	query
+});
+var globalDisputeDetail = (disputeId) => cityCall$2(`/v1/disputes/${encodeURIComponent(disputeId)}`, { method: "GET" });
+var globalPublicDispute = (disputeId) => globalServiceCall(`/v1/disputes/${encodeURIComponent(disputeId)}/public`);
+var globalOpenDispute = (input) => cityCall$2("/v1/disputes", { body: input });
+var globalRespondDispute = (disputeId, input) => cityCall$2(`/v1/disputes/${encodeURIComponent(disputeId)}/respond`, { body: input });
+var globalAppealDispute = (disputeId, input) => cityCall$2(`/v1/disputes/${encodeURIComponent(disputeId)}/appeal`, { body: input });
+var globalSanctions = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/sanctions${params ? `?${params}` : ""}`);
+};
+var globalEvents = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/events${params ? `?${params}` : ""}`);
+};
+var globalEventDetail = (eventId) => globalServiceCall(`/v1/events/${encodeURIComponent(eventId)}`);
+var globalParticipateEvent = (eventId, input = {}) => cityCall$2(`/v1/events/${encodeURIComponent(eventId)}/participate`, { body: input });
+// app/api/global/disputes/[disputeId]/appeal/route.ts
+var route_exports$110 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$52,
+	dynamic: () => dynamic$110,
+	runtime: () => runtime$109
+});
+var runtime$109 = "nodejs";
+var dynamic$110 = "force-dynamic";
+var Schema$37 = z.object({ body: z.string().max(2e3).optional() }).strict();
+/** POST /api/global/disputes/:disputeId/appeal: one appeal per party per dispute. */
+var POST$52 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { disputeId } = await route.params;
+	return withValidation(Schema$37, async (_req, body) => globalResponse(ctx, await globalAppealDispute(disputeId, body)))(req, ctx);
+}));
+// app/api/global/disputes/[disputeId]/public/route.ts
+var route_exports$109 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$68,
+	dynamic: () => dynamic$109,
+	runtime: () => runtime$108
+});
+var runtime$108 = "nodejs";
+var dynamic$109 = "force-dynamic";
+/** GET /api/global/disputes/:disputeId/public: privacy-safe projection (no evidence). */
+var GET$68 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { disputeId } = await route.params;
+	return globalResponse(ctx, await globalPublicDispute(disputeId));
+}));
+// app/api/global/disputes/[disputeId]/respond/route.ts
+var route_exports$108 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$51,
+	dynamic: () => dynamic$108,
+	runtime: () => runtime$107
+});
+var runtime$107 = "nodejs";
+var dynamic$108 = "force-dynamic";
+var Schema$36 = z.object({
+	body: z.string().max(4e3).optional(),
+	evidence: z.record(z.string(), z.unknown()).optional()
+}).strict();
+/** POST /api/global/disputes/:disputeId/respond: respondent evidence within window. */
+var POST$51 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { disputeId } = await route.params;
+	return withValidation(Schema$36, async (_req, body) => globalResponse(ctx, await globalRespondDispute(disputeId, body)))(req, ctx);
+}));
+// app/api/global/disputes/[disputeId]/route.ts
+var route_exports$107 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$67,
+	dynamic: () => dynamic$107,
+	runtime: () => runtime$106
+});
+var runtime$106 = "nodejs";
+var dynamic$107 = "force-dynamic";
+/** GET /api/global/disputes/:disputeId: party-scoped detail incl. evidence. */
+var GET$67 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { disputeId } = await route.params;
+	return globalResponse(ctx, await globalDisputeDetail(disputeId));
+}));
+// app/api/global/disputes/route.ts
+var route_exports$106 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$66,
+	POST: () => POST$50,
+	dynamic: () => dynamic$106,
+	runtime: () => runtime$105
+});
+var runtime$105 = "nodejs";
+var dynamic$106 = "force-dynamic";
+var Schema$35 = z.object({
+	kind: z.enum([
+		"marketplace_order",
+		"delivery",
+		"treaty_violation",
+		"route_funding",
+		"project_contribution",
+		"governance",
+		"election",
+		"other"
+	]),
+	summary: z.string().min(1).max(4e3),
+	publicSummary: z.string().max(1e3).optional(),
+	againstCityId: z.string().max(64).optional(),
+	refType: z.string().max(40).optional(),
+	refId: z.string().max(80).optional(),
+	evidence: z.record(z.string(), z.unknown()).optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** GET /api/global/disputes?status=: disputes where this city is a party. */
+var GET$66 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	const status = params.get("status");
+	if (status) query.status = status;
+	return globalResponse(ctx, await globalMyDisputes(query));
+}));
+/** POST /api/global/disputes: open a dispute (evidence stays party-scoped). */
+var POST$50 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$35, async (_req, body) => globalResponse(ctx, await globalOpenDispute(body)))(req, ctx);
+}));
+// app/api/global/economy/balance/route.ts
+var route_exports$105 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$65,
+	dynamic: () => dynamic$105,
+	runtime: () => runtime$104
+});
+var runtime$104 = "nodejs";
+var dynamic$105 = "force-dynamic";
+/** GET /api/global/economy/balance: this city's CC balance + daily limits. */
+var GET$65 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalEconomyBalance())));
+// app/api/global/economy/treasury/route.ts
+var route_exports$104 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$64,
+	dynamic: () => dynamic$104,
+	runtime: () => runtime$103
+});
+var runtime$103 = "nodejs";
+var dynamic$104 = "force-dynamic";
+/** GET /api/global/economy/treasury: global CC conservation summary. */
+var GET$64 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalTreasurySummary())));
+// app/api/global/events/[eventId]/participate/route.ts
+var route_exports$103 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$49,
+	dynamic: () => dynamic$103,
+	runtime: () => runtime$102
+});
+var runtime$102 = "nodejs";
+var dynamic$103 = "force-dynamic";
+var Schema$34 = z.object({ amountCc: z.number().int().nonnegative().optional() }).strict();
+/** POST /api/global/events/:eventId/participate: join / contribute CC to a live event. */
+var POST$49 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { eventId } = await route.params;
+	return withValidation(Schema$34, async (_req, body) => globalResponse(ctx, await globalParticipateEvent(eventId, body)))(req, ctx);
+}));
+// app/api/global/events/[eventId]/route.ts
+var route_exports$102 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$63,
+	dynamic: () => dynamic$102,
+	runtime: () => runtime$101
+});
+var runtime$101 = "nodejs";
+var dynamic$102 = "force-dynamic";
+/** GET /api/global/events/:eventId: event + participants + effects + rewards. */
+var GET$63 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { eventId } = await route.params;
+	return globalResponse(ctx, await globalEventDetail(eventId));
+}));
+// app/api/global/events/route.ts
+var route_exports$101 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$62,
+	dynamic: () => dynamic$101,
+	runtime: () => runtime$100
+});
+var runtime$100 = "nodejs";
+var dynamic$101 = "force-dynamic";
+/** GET /api/global/events?status=&template=: world event calendar. */
+var GET$62 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of ["status", "template"]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalEvents(query));
+}));
+// app/api/global/governance/audit/[kind]/route.ts
+var route_exports$100 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$61,
+	dynamic: () => dynamic$100,
+	runtime: () => runtime$99
+});
+var runtime$99 = "nodejs";
+var dynamic$100 = "force-dynamic";
+/** GET /api/global/governance/audit/:kind?since=&until=: generated transparency report. */
+var GET$61 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	const { kind } = await route.params;
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of ["since", "until"]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalAuditReport(kind, query));
+}));
+// app/api/global/governance/audit/route.ts
+var route_exports$99 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$60,
+	dynamic: () => dynamic$99,
+	runtime: () => runtime$98
+});
+var runtime$98 = "nodejs";
+var dynamic$99 = "force-dynamic";
+/** GET /api/global/governance/audit: generated report history. */
+var GET$60 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalAuditHistory())));
+// app/api/global/governance/constitution/route.ts
+var route_exports$98 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$59,
+	dynamic: () => dynamic$98,
+	runtime: () => runtime$97
+});
+var runtime$97 = "nodejs";
+var dynamic$98 = "force-dynamic";
+/** GET /api/global/governance/constitution: safety invariants + authority matrix + versions. */
+var GET$59 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalConstitution())));
+// app/api/global/governance/council/route.ts
+var route_exports$97 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$58,
+	dynamic: () => dynamic$97,
+	runtime: () => runtime$96
+});
+var runtime$96 = "nodejs";
+var dynamic$97 = "force-dynamic";
+/** GET /api/global/governance/council: seated cities + eligible count. */
+var GET$58 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalCouncil())));
+// app/api/global/governance/proposals/[proposalId]/route.ts
+var route_exports$96 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$57,
+	dynamic: () => dynamic$96,
+	runtime: () => runtime$95
+});
+var runtime$95 = "nodejs";
+var dynamic$96 = "force-dynamic";
+/** GET /api/global/governance/proposals/:proposalId: proposal + per-city votes. */
+var GET$57 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { proposalId } = await route.params;
+	return globalResponse(ctx, await globalGovProposal(proposalId));
+}));
+// app/api/global/governance/proposals/[proposalId]/vote/route.ts
+var route_exports$95 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$48,
+	dynamic: () => dynamic$95,
+	runtime: () => runtime$94
+});
+var runtime$94 = "nodejs";
+var dynamic$95 = "force-dynamic";
+var Schema$33 = z.object({ vote: z.enum([
+	"yes",
+	"no",
+	"abstain"
+]) }).strict();
+/** POST /api/global/governance/proposals/:proposalId/vote: one valid vote per city. */
+var POST$48 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { proposalId } = await route.params;
+	return withValidation(Schema$33, async (_req, body) => globalResponse(ctx, await globalVoteGov(proposalId, body.vote)))(req, ctx);
+}));
+// app/api/global/governance/proposals/route.ts
+var route_exports$94 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$56,
+	POST: () => POST$47,
+	dynamic: () => dynamic$94,
+	runtime: () => runtime$93
+});
+var runtime$93 = "nodejs";
+var dynamic$94 = "force-dynamic";
+var Schema$32 = z.object({
+	kind: z.enum([
+		"rule_change",
+		"appointment",
+		"sanction",
+		"event",
+		"treasury"
+	]),
+	title: z.string().min(1).max(140),
+	doc: z.record(z.string(), z.unknown()).optional(),
+	opensAt: z.number().int().optional(),
+	closesAt: z.number().int().optional(),
+	quorum: z.number().int().positive().optional(),
+	thresholdBps: z.number().int().min(1).max(1e4).optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** GET /api/global/governance/proposals?status= */
+var GET$56 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	const status = params.get("status");
+	if (status) query.status = status;
+	return globalResponse(ctx, await globalGovProposals(query));
+}));
+/** POST /api/global/governance/proposals: open a council proposal (one city one vote). */
+var POST$47 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$32, async (_req, body) => globalResponse(ctx, await globalProposeGov(body)))(req, ctx);
+}));
+// app/api/global/governance/rules/route.ts
+var route_exports$93 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$55,
+	dynamic: () => dynamic$93,
+	runtime: () => runtime$92
+});
+var runtime$92 = "nodejs";
+var dynamic$93 = "force-dynamic";
+/** GET /api/global/governance/rules?domain=&status=: enacted/amended policy rules. */
+var GET$55 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of ["domain", "status"]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalGovRules(query));
+}));
+// app/api/global/governance/treasury-ops/[opId]/decide/route.ts
+var route_exports$92 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$46,
+	dynamic: () => dynamic$92,
+	runtime: () => runtime$91
+});
+var runtime$91 = "nodejs";
+var dynamic$92 = "force-dynamic";
+var Schema$31 = z.object({ approve: z.boolean().optional() }).strict();
+/** POST /api/global/governance/treasury-ops/:opId/decide: approve+execute or reject (approver != proposer). */
+var POST$46 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { opId } = await route.params;
+	return withValidation(Schema$31, async (_req, body) => globalResponse(ctx, await globalDecideTreasuryOp(opId, body.approve !== false)))(req, ctx);
+}));
+// app/api/global/governance/treasury-ops/route.ts
+var route_exports$91 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$54,
+	POST: () => POST$45,
+	dynamic: () => dynamic$91,
+	runtime: () => runtime$90
+});
+var runtime$90 = "nodejs";
+var dynamic$91 = "force-dynamic";
+var Schema$30 = z.object({
+	action: z.enum([
+		"issue",
+		"allocate",
+		"burn",
+		"reserve_move"
+	]),
+	amountCc: z.number().int().positive(),
+	params: z.record(z.string(), z.unknown()).optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** GET /api/global/governance/treasury-ops: proposed/approved/executed ops. */
+var GET$54 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalTreasuryOps())));
+/** POST /api/global/governance/treasury-ops: propose a treasury op (separate approver required). */
+var POST$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$30, async (_req, body) => globalResponse(ctx, await globalProposeTreasuryOp(body)))(req, ctx);
+}));
+// app/api/global/leaderboard/route.ts
+var route_exports$90 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$53,
+	dynamic: () => dynamic$90,
+	runtime: () => runtime$89
+});
+var runtime$89 = "nodejs";
+var dynamic$90 = "force-dynamic";
+/** GET /api/global/leaderboard?category=&limit=&offset= (live provisional standings). */
+var GET$53 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of [
+		"category",
+		"limit",
+		"offset"
+	]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalLeaderboard(query));
+}));
+// app/api/global/market/book/route.ts
+var route_exports$89 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$52,
+	dynamic: () => dynamic$89,
+	runtime: () => runtime$88
+});
+var runtime$88 = "nodejs";
+var dynamic$89 = "force-dynamic";
+/** GET /api/global/market/book?itemId=&side=: aggregated price levels (public). */
+var GET$52 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const itemId = params.get("itemId");
+	if (!itemId) return errorResponse(400, ERROR_CODES.invalidRequest);
+	const side = params.get("side") === "sell" ? "sell" : "buy";
+	const r = await globalOrderBook(itemId, side);
+	if (!r.ok) return globalResponse(ctx, r);
+	return okResponse({
+		levels: r.levels ?? [],
+		itemId,
+		side,
+		serverTime: Date.now()
+	});
+}));
+// app/api/global/market/my-orders/route.ts
+var route_exports$88 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$51,
+	dynamic: () => dynamic$88,
+	runtime: () => runtime$87
+});
+var runtime$87 = "nodejs";
+var dynamic$88 = "force-dynamic";
+var STATUSES$2 = /* @__PURE__ */ new Set([
+	"open",
+	"partially_filled",
+	"filled",
+	"cancelled",
+	"expired",
+	"failed"
+]);
+/** GET /api/global/market/my-orders?status=: this city's orders. */
+var GET$51 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const status = new URL(req.url).searchParams.get("status") ?? void 0;
+	return globalResponse(ctx, await globalMyOrders(status && STATUSES$2.has(status) ? status : void 0));
+}));
+// app/api/global/market/orders/[orderId]/cancel/route.ts
+var route_exports$87 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$44,
+	dynamic: () => dynamic$87,
+	runtime: () => runtime$86
+});
+var runtime$86 = "nodejs";
+var dynamic$87 = "force-dynamic";
+var Schema$29 = z.object({ idempotencyKey: z.string().min(1).max(128).optional() }).strict();
+/** POST /api/global/market/orders/:orderId/cancel: cancel an open order. */
+var POST$44 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { orderId } = await route.params;
+	return withValidation(Schema$29, async (_req, body) => globalResponse(ctx, await globalCancelOrder(orderId, body.idempotencyKey)))(req, ctx);
+}));
+// app/api/global/market/orders/route.ts
+var route_exports$86 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$43,
+	dynamic: () => dynamic$86,
+	runtime: () => runtime$85
+});
+var runtime$85 = "nodejs";
+var dynamic$86 = "force-dynamic";
+var Schema$28 = z.object({
+	side: z.enum(["buy", "sell"]),
+	itemId: z.string().min(1).max(64),
+	quantity: z.number().int().positive().max(1e6),
+	unitPrice: z.number().int().positive().optional(),
+	maxUnitPrice: z.number().int().positive().optional(),
+	idempotencyKey: z.string().min(1).max(128).optional(),
+	expiresAt: z.number().int().positive().optional()
+}).strict();
+/** POST /api/global/market/orders: place a buy or sell order on the global book. */
+var POST$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$28, async (_req, body) => globalResponse(ctx, await globalPlaceOrder(body)))(req, ctx);
+}));
+// app/api/global/market/stats/route.ts
+var route_exports$85 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$50,
+	dynamic: () => dynamic$85,
+	runtime: () => runtime$84
+});
+var runtime$84 = "nodejs";
+var dynamic$85 = "force-dynamic";
+/** GET /api/global/market/stats?itemId=&days=: price history + global price index. */
+var GET$50 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const days = Number(params.get("days"));
+	return globalResponse(ctx, await globalMarketStats(params.get("itemId") ?? void 0, Number.isFinite(days) ? days : void 0));
+}));
+// lib/shared/marketplace.ts
+/**
+* Shared types for the one global material marketplace. Safe for client bundles.
+*/
+/** Minimum community rank required to create listings or make purchases. */
+var MARKETPLACE_MIN_TRADE_RANK = "proven";
+var MARKETPLACE_MIN_TRADE_RANK_LABEL = RANK_LABEL[MARKETPLACE_MIN_TRADE_RANK];
+/** True when `rank` meets the marketplace trading threshold (proven and above, e.g. steward). */
+function marketplaceCanTrade(rank) {
+	return rank != null && rankIndex(rank) >= rankIndex("proven");
+}
+var MARKETPLACE_ERRORS = {
+	insufficientStock: "insufficient_stock",
+	insufficientCc: "insufficient_cc",
+	listingUnavailable: "listing_unavailable",
+	duplicateRequest: "duplicate_request",
+	storageFull: "storage_full",
+	tradeNotAllowed: "marketplace_trade_not_allowed",
+	rankRequired: "marketplace_rank_required"
+};
+// lib/server/globalMarketplace.ts
+/**
+* Global material marketplace client + local warehouse saga.
+*
+* The shared service owns listings, CC settlement, pending deliveries and
+* cancellation returns. This installation owns the physical units: listing
+* creation deducts them from the ONE community city atomically, inbound
+* deliveries are added only when Storage_Capacity allows, and cancellation
+* returns are added back the same way. Every service write uses a stable
+* idempotency key so retries cannot charge, list or confirm twice.
+*/
+var ESCROW_TABLE = "global_marketplace_escrow";
+var LISTING_MAP_TABLE = "global_marketplace_listing";
+var DELIVERY_INBOX_TABLE = "global_marketplace_delivery_inbox";
+var RETURN_INBOX_TABLE = "global_marketplace_return_inbox";
+var MATERIAL_SET = new Set(MATERIAL_IDS);
+async function marketplaceContext(opts = {}) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		error: reg.error
+	};
+	const install = reg.install;
+	let memberRef = null;
+	let rank = "newcomer";
+	try {
+		const uid = globalUserId();
+		if (uid) {
+			memberRef = `${install.cityId}:${uid}`;
+			rank = globalRankOverride() ?? await getRank(String(uid));
+		}
+	} catch {
+		rank = "newcomer";
+	}
+	if (opts.requireMember && !memberRef) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	let moderator = false;
+	if (opts.actor?.username) try {
+		const player = await ensurePlayer(opts.actor.accountId, opts.actor.username);
+		moderator = await isModerator(opts.actor.accountId, player.username);
+	} catch {
+		moderator = false;
+	}
+	return {
+		ok: true,
+		install,
+		subredditId: install.subredditId,
+		cityId: install.cityId,
+		memberRef,
+		rank,
+		moderator
+	};
+}
+function serviceBody(ctx, extra = {}) {
+	return {
+		subredditId: ctx.subredditId,
+		...ctx.memberRef ? {
+			memberRef: ctx.memberRef,
+			rank: ctx.rank,
+			moderator: ctx.moderator
+		} : {},
+		...extra
+	};
+}
+function escrowBody(doc, subredditId) {
+	return {
+		subredditId,
+		memberRef: doc.memberRef,
+		rank: doc.rank,
+		moderator: doc.moderator,
+		materialId: doc.materialId,
+		materialName: doc.materialName,
+		category: doc.category,
+		quantity: doc.quantity,
+		unitPriceCc: doc.unitPriceCc,
+		idempotencyKey: doc.requestKey
+	};
+}
+function isMaterialId(value) {
+	return MATERIAL_SET.has(value);
+}
+function intInRange(value, min, max) {
+	return typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
+}
+async function mutateCommunityInventory(materialId, delta, reason, opts = {}) {
+	const now = opts.now ?? Date.now();
+	for (let attempt = 0; attempt < 5; attempt++) {
+		if (opts.precheck && !await opts.precheck()) return {
+			ok: false,
+			error: "conflict_precheck"
+		};
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		const before = settle(loaded.city.state, now).state;
+		const inventory = { ...before.inventory ?? {} };
+		const held = inventory[materialId] ?? 0;
+		if (delta < 0 && held + delta < 0) return {
+			ok: false,
+			error: "insufficient_stock",
+			message: "The shared warehouse does not have enough units."
+		};
+		if (delta > 0 && storageFree(before, now) < delta) return {
+			ok: false,
+			error: "storage_full",
+			message: "The shared warehouse is full."
+		};
+		const nextHeld = held + delta;
+		if (nextHeld <= 0) delete inventory[materialId];
+		else inventory[materialId] = nextHeld;
+		const next = {
+			...before,
+			inventory
+		};
+		const committed = await commitCity(COMMUNITY_CITY_ID, next, loaded.city.version, {
+			lastSettledAt: new Date(now),
+			extra: async (txn) => {
+				await writeLedger(txn, COMMUNITY_CITY_ID, COMMUNITY_CITY_ID, before, next, reason, now);
+				if (opts.doc) await txn.set(docKey$1(opts.doc.table, opts.doc.id), JSON.stringify(opts.doc.value));
+			}
+		});
+		if (committed.ok) return {
+			ok: true,
+			city: committed.city.state,
+			cityVersion: committed.city.version
+		};
+		if (committed.error !== "version_conflict") return {
+			ok: false,
+			error: committed.error
+		};
+	}
+	return {
+		ok: false,
+		error: "community_busy",
+		message: "The shared city is busy. Try again."
+	};
+}
+async function publishEscrow(doc) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return reg;
+	const r = await globalServiceCall("/v1/marketplace/listings", {
+		method: "POST",
+		token: reg.install.installKey,
+		body: escrowBody(doc, reg.install.subredditId)
+	});
+	if (r.ok) {
+		if (r.listing?.listingId) {
+			const active = {
+				...doc,
+				state: "active",
+				listingId: r.listing.listingId,
+				updatedAt: Date.now()
+			};
+			await docSet(ESCROW_TABLE, doc.requestKey, active);
+			await docSet(LISTING_MAP_TABLE, r.listing.listingId, {
+				requestKey: doc.requestKey,
+				state: "active"
+			});
+			return {
+				...r,
+				listing: r.listing
+			};
+		}
+		return r;
+	}
+	const status = r.status ?? 0;
+	if (status >= 400 && status < 500) await restoreEscrow(doc, r.error ?? "service_rejected");
+	return r;
+}
+async function restoreEscrow(doc, reason) {
+	const current = await docGet(ESCROW_TABLE, doc.requestKey);
+	if (!current || current.state === "active" || current.state === "closed") return { ok: true };
+	const restored = await mutateCommunityInventory(doc.materialId, doc.quantity, "global_marketplace_restore", {
+		doc: {
+			table: ESCROW_TABLE,
+			id: doc.requestKey,
+			value: {
+				...current,
+				state: "closed",
+				lastError: reason,
+				updatedAt: Date.now()
+			}
+		},
+		precheck: async () => {
+			const cur = await docGet(ESCROW_TABLE, doc.requestKey);
+			return !!cur && cur.state !== "active" && cur.state !== "closed";
+		}
+	});
+	if (!restored.ok) {
+		if (restored.error === "conflict_precheck") return { ok: true };
+		await docSet(ESCROW_TABLE, doc.requestKey, {
+			...current,
+			state: "pending_restore",
+			lastError: restored.error,
+			updatedAt: Date.now()
+		});
+		return {
+			ok: false,
+			error: restored.error
+		};
+	}
+	await docSet(ESCROW_TABLE, doc.requestKey, {
+		...current,
+		state: "closed",
+		lastError: reason,
+		updatedAt: Date.now()
+	});
+	return { ok: true };
+}
+async function resumeEscrow(doc) {
+	if (doc.state === "pending_restore") {
+		const restored = await restoreEscrow(doc, doc.lastError ?? "retry");
+		return restored.ok ? {
+			ok: true,
+			listing: void 0
+		} : {
+			ok: false,
+			error: restored.error ?? "restore_failed"
+		};
+	}
+	return publishEscrow(doc);
+}
+async function globalMarketplaceCreateListing(input, actor) {
+	if (!isMaterialId(input.materialId)) return {
+		ok: false,
+		error: "invalid_material"
+	};
+	if (!intInRange(input.quantity, 1, 1e6)) return {
+		ok: false,
+		error: "invalid_quantity"
+	};
+	if (!intInRange(input.unitPriceCc, 1, 1e9)) return {
+		ok: false,
+		error: "invalid_price"
+	};
+	const requestKey = input.idempotencyKey ?? newIdempotencyKey();
+	const prior = await docGet(ESCROW_TABLE, requestKey);
+	if (prior) {
+		if (prior.state === "active" && prior.listingId) {
+			const detail = await globalMarketplaceListing(prior.listingId);
+			return detail.ok ? {
+				ok: true,
+				listing: detail.listing,
+				idempotent: true
+			} : detail;
+		}
+		return resumeEscrow(prior);
+	}
+	const ctx = await marketplaceContext({
+		requireMember: true,
+		actor
+	});
+	if (!ctx.ok) return ctx;
+	if (!marketplaceCanTrade(ctx.rank)) return {
+		ok: false,
+		error: MARKETPLACE_ERRORS.rankRequired,
+		status: 403,
+		details: {
+			requiredRank: MARKETPLACE_MIN_TRADE_RANK,
+			requiredRankLabel: MARKETPLACE_MIN_TRADE_RANK_LABEL,
+			currentRank: ctx.rank,
+			message: `Reach ${RANK_LABEL[MARKETPLACE_MIN_TRADE_RANK]} to buy or sell in the Global Marketplace.`
+		}
+	};
+	await ensureCommunityCity();
+	const now = Date.now();
+	const materialName = (input.materialName ?? input.materialId).trim().slice(0, 80) || input.materialId;
+	const category = (input.category ?? "materials").trim().slice(0, 40) || "materials";
+	const doc = {
+		requestKey,
+		state: "pending_publish",
+		materialId: input.materialId,
+		materialName,
+		category,
+		quantity: input.quantity,
+		unitPriceCc: input.unitPriceCc,
+		memberRef: ctx.memberRef,
+		rank: ctx.rank,
+		moderator: ctx.moderator,
+		createdAt: now,
+		updatedAt: now
+	};
+	const reserved = await mutateCommunityInventory(input.materialId, -input.quantity, "global_marketplace_list", {
+		now,
+		doc: {
+			table: ESCROW_TABLE,
+			id: requestKey,
+			value: doc
+		},
+		precheck: async () => !await docGet(ESCROW_TABLE, requestKey)
+	});
+	if (!reserved.ok) {
+		if (reserved.error === "conflict_precheck") {
+			const existing = await docGet(ESCROW_TABLE, requestKey);
+			if (existing) return resumeEscrow(existing);
+		}
+		return {
+			ok: false,
+			error: reserved.error
+		};
+	}
+	const published = await publishEscrow(doc);
+	if (!published.ok) return published;
+	return {
+		ok: true,
+		listing: published.listing,
+		city: reserved.city,
+		cityVersion: reserved.cityVersion,
+		serverTime: Date.now()
+	};
+}
+async function globalMarketplaceCancelListing(listingId, idempotencyKey, actor) {
+	const ctx = await marketplaceContext({
+		requireMember: true,
+		actor
+	});
+	if (!ctx.ok) return ctx;
+	const key = idempotencyKey ?? newIdempotencyKey();
+	const r = await globalServiceCall(`/v1/marketplace/listings/${encodeURIComponent(listingId)}/cancel`, {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: serviceBody(ctx, { idempotencyKey: key })
+	});
+	if (r.ok) {
+		const map = await docGet(LISTING_MAP_TABLE, listingId);
+		if (map?.requestKey) {
+			const escrow = await docGet(ESCROW_TABLE, map.requestKey);
+			if (escrow) await docSet(ESCROW_TABLE, map.requestKey, {
+				...escrow,
+				state: "closed",
+				updatedAt: Date.now()
+			});
+		}
+		await processMarketplaceReturns().catch(() => void 0);
+	}
+	return r;
+}
+async function globalMarketplacePurchase(listingId, input, actor) {
+	const ctx = await marketplaceContext({
+		requireMember: true,
+		actor
+	});
+	if (!ctx.ok) return ctx;
+	if (!intInRange(input.quantity, 1, 1e6)) return {
+		ok: false,
+		error: "invalid_quantity"
+	};
+	const key = input.idempotencyKey ?? newIdempotencyKey();
+	const r = await globalServiceCall(`/v1/marketplace/listings/${encodeURIComponent(listingId)}/purchase`, {
+		method: "POST",
+		token: ctx.install.installKey,
+		body: serviceBody(ctx, {
+			quantity: input.quantity,
+			idempotencyKey: key
+		})
+	});
+	if (r.ok) await processMarketplaceDeliveries().catch(() => void 0);
+	return r;
+}
+function queryString(params) {
+	const q = new URLSearchParams();
+	for (const [k, v] of Object.entries(params)) if (v !== void 0 && v !== "") q.set(k, String(v));
+	const s = q.toString();
+	return s ? `?${s}` : "";
+}
+var globalMarketplaceListings = (query = {}) => globalServiceCall(`/v1/marketplace/listings${queryString({ ...query })}`);
+var globalMarketplaceListing = (listingId) => globalServiceCall(`/v1/marketplace/listings/${encodeURIComponent(listingId)}`);
+var globalMarketplaceStats = (query = {}) => globalServiceCall(`/v1/marketplace/stats${queryString({ ...query })}`);
+var globalMarketplacePriceHistory = (query = {}) => globalServiceCall(`/v1/marketplace/history/prices${queryString({ ...query })}`);
+async function authedGet(path) {
+	const ctx = await marketplaceContext();
+	if (!ctx.ok) return ctx;
+	const params = new URLSearchParams({ subredditId: ctx.subredditId });
+	return globalServiceCall(`${path}${path.includes("?") ? "&" : "?"}${params}`, { token: ctx.install.installKey });
+}
+var globalMarketplaceMyListings = (status) => authedGet(`/v1/marketplace/my-listings${queryString({ status })}`);
+var globalMarketplaceMyPurchases = (role = "buyer") => authedGet(`/v1/marketplace/my-purchases${queryString({ role })}`);
+var globalMarketplaceMySales = () => globalMarketplaceMyPurchases("seller");
+var globalMarketplaceHistory = (role, materialId) => authedGet(`/v1/marketplace/history${queryString({
+	role,
+	materialId
+})}`);
+var globalMarketplaceDeliveries = (role = "buyer", state) => authedGet(`/v1/marketplace/deliveries${queryString({
+	role,
+	state
+})}`);
+var globalMarketplaceReturns = (state) => authedGet(`/v1/marketplace/returns${queryString({ state })}`);
+async function confirmService(path, idemKey) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return reg;
+	return globalServiceCall(path, {
+		method: "POST",
+		token: reg.install.installKey,
+		body: {
+			subredditId: reg.install.subredditId,
+			idempotencyKey: idemKey
+		}
+	});
+}
+async function receiveDelivery(delivery) {
+	const inboxKey = delivery.deliveryId;
+	const prior = await docGet(DELIVERY_INBOX_TABLE, inboxKey);
+	if (prior?.state === "delivered" || prior?.state === "failed") return prior.state;
+	if (!prior || prior.state !== "received") {
+		if (!isMaterialId(delivery.materialId)) {
+			await docSet(DELIVERY_INBOX_TABLE, inboxKey, {
+				refId: delivery.purchaseId,
+				state: "failed",
+				idemKey: `mkt-dlv-${delivery.deliveryId}`,
+				at: Date.now(),
+				updatedAt: Date.now()
+			});
+			return "unsupported_material";
+		}
+		const received = await mutateCommunityInventory(delivery.materialId, delivery.quantity, "global_marketplace_delivery", {
+			doc: {
+				table: DELIVERY_INBOX_TABLE,
+				id: inboxKey,
+				value: {
+					refId: delivery.purchaseId,
+					state: "received",
+					idemKey: `mkt-dlv-${delivery.deliveryId}`,
+					at: Date.now(),
+					updatedAt: Date.now()
+				}
+			},
+			precheck: async () => {
+				const cur = await docGet(DELIVERY_INBOX_TABLE, inboxKey);
+				return !cur || cur.state !== "received" && cur.state !== "delivered";
+			}
+		});
+		if (!received.ok) return received.error;
+	}
+	const confirm = await confirmService(`/v1/marketplace/deliveries/${encodeURIComponent(delivery.deliveryId)}/confirm`, `mkt-dlv-${delivery.deliveryId}`);
+	if (confirm.ok) {
+		await docSet(DELIVERY_INBOX_TABLE, inboxKey, {
+			refId: delivery.purchaseId,
+			state: "delivered",
+			idemKey: `mkt-dlv-${delivery.deliveryId}`,
+			at: Date.now(),
+			updatedAt: Date.now()
+		});
+		return "delivered";
+	}
+	if (confirm.status === 404) {
+		await docSet(DELIVERY_INBOX_TABLE, inboxKey, {
+			refId: delivery.purchaseId,
+			state: "failed",
+			idemKey: `mkt-dlv-${delivery.deliveryId}`,
+			at: Date.now(),
+			updatedAt: Date.now()
+		});
+		return "missing";
+	}
+	return confirm.error;
+}
+async function receiveReturn(ret) {
+	const inboxKey = ret.returnId;
+	const prior = await docGet(RETURN_INBOX_TABLE, inboxKey);
+	if (prior?.state === "returned" || prior?.state === "failed") return prior.state;
+	if (!prior || prior.state !== "received") {
+		if (!isMaterialId(ret.materialId)) {
+			await docSet(RETURN_INBOX_TABLE, inboxKey, {
+				refId: ret.listingId,
+				state: "failed",
+				idemKey: `mkt-rtn-${ret.returnId}`,
+				at: Date.now(),
+				updatedAt: Date.now()
+			});
+			return "unsupported_material";
+		}
+		const received = await mutateCommunityInventory(ret.materialId, ret.quantity, "global_marketplace_return", {
+			doc: {
+				table: RETURN_INBOX_TABLE,
+				id: inboxKey,
+				value: {
+					refId: ret.listingId,
+					state: "received",
+					idemKey: `mkt-rtn-${ret.returnId}`,
+					at: Date.now(),
+					updatedAt: Date.now()
+				}
+			},
+			precheck: async () => {
+				const cur = await docGet(RETURN_INBOX_TABLE, inboxKey);
+				return !cur || cur.state !== "received" && cur.state !== "returned";
+			}
+		});
+		if (!received.ok) return received.error;
+	}
+	const confirm = await confirmService(`/v1/marketplace/returns/${encodeURIComponent(ret.returnId)}/confirm`, `mkt-rtn-${ret.returnId}`);
+	if (confirm.ok) {
+		await docSet(RETURN_INBOX_TABLE, inboxKey, {
+			refId: ret.listingId,
+			state: "returned",
+			idemKey: `mkt-rtn-${ret.returnId}`,
+			at: Date.now(),
+			updatedAt: Date.now()
+		});
+		return "returned";
+	}
+	if (confirm.status === 404) {
+		await docSet(RETURN_INBOX_TABLE, inboxKey, {
+			refId: ret.listingId,
+			state: "failed",
+			idemKey: `mkt-rtn-${ret.returnId}`,
+			at: Date.now(),
+			updatedAt: Date.now()
+		});
+		return "missing";
+	}
+	return confirm.error;
+}
+async function processMarketplaceDeliveries() {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		processed: 0,
+		results: { error: 1 }
+	};
+	const r = await globalServiceCall(`/v1/marketplace/deliveries?subredditId=${encodeURIComponent(reg.install.subredditId)}&role=buyer&state=pending`, { token: reg.install.installKey });
+	if (!r.ok) return {
+		ok: false,
+		processed: 0,
+		results: { error: 1 }
+	};
+	const results = {};
+	for (const d of r.deliveries ?? []) {
+		const outcome = await receiveDelivery(d);
+		results[outcome] = (results[outcome] ?? 0) + 1;
+	}
+	return {
+		ok: true,
+		processed: r.deliveries?.length ?? 0,
+		results
+	};
+}
+async function processMarketplaceReturns() {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		processed: 0,
+		results: { error: 1 }
+	};
+	const r = await globalServiceCall(`/v1/marketplace/returns?subredditId=${encodeURIComponent(reg.install.subredditId)}&state=pending`, { token: reg.install.installKey });
+	if (!r.ok) return {
+		ok: false,
+		processed: 0,
+		results: { error: 1 }
+	};
+	const results = {};
+	for (const ret of r.returns ?? []) {
+		const outcome = await receiveReturn(ret);
+		results[outcome] = (results[outcome] ?? 0) + 1;
+	}
+	return {
+		ok: true,
+		processed: r.returns?.length ?? 0,
+		results
+	};
+}
+async function processPendingMarketplaceEscrows() {
+	const escrows = await tableAll(ESCROW_TABLE);
+	const results = {};
+	for (const doc of escrows.filter((d) => d.state === "pending_publish" || d.state === "pending_restore")) {
+		const outcome = doc.state === "pending_restore" ? await restoreEscrow(doc, doc.lastError ?? "retry") : await publishEscrow(doc);
+		const key = outcome.ok ? "ok" : outcome.error ?? "error";
+		results[key] = (results[key] ?? 0) + 1;
+	}
+	return {
+		ok: true,
+		processed: escrows.length,
+		results
+	};
+}
+async function processMarketplaceSaga() {
+	return {
+		escrows: await processPendingMarketplaceEscrows().catch((e) => ({
+			ok: false,
+			processed: 0,
+			results: { error: 1 },
+			message: String(e)
+		})),
+		deliveries: await processMarketplaceDeliveries().catch((e) => ({
+			ok: false,
+			processed: 0,
+			results: { error: 1 },
+			message: String(e)
+		})),
+		returns: await processMarketplaceReturns().catch((e) => ({
+			ok: false,
+			processed: 0,
+			results: { error: 1 },
+			message: String(e)
+		}))
+	};
+}
+// app/api/global/marketplace/deliveries/route.ts
+var route_exports$84 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$49,
+	dynamic: () => dynamic$84,
+	runtime: () => runtime$83
+});
+var runtime$83 = "nodejs";
+var dynamic$84 = "force-dynamic";
+/** GET /api/global/marketplace/deliveries?role=buyer|seller&state=: pending/completed material receipts. */
+var GET$49 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	return globalResponse(ctx, await globalMarketplaceDeliveries(params.get("role") === "seller" ? "seller" : "buyer", params.get("state") ?? void 0));
+}));
+// app/api/global/marketplace/history/prices/route.ts
+var route_exports$83 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$48,
+	dynamic: () => dynamic$83,
+	runtime: () => runtime$82
+});
+var runtime$82 = "nodejs";
+var dynamic$83 = "force-dynamic";
+/** GET /api/global/marketplace/history/prices?materialId=&days=: public material price history. */
+var GET$48 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	return globalResponse(ctx, await globalMarketplacePriceHistory({
+		materialId: params.get("materialId") ?? void 0,
+		days: params.get("days") ? Number(params.get("days")) : void 0
+	}));
+}));
+// app/api/global/marketplace/history/route.ts
+var route_exports$82 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$47,
+	dynamic: () => dynamic$82,
+	runtime: () => runtime$81
+});
+var runtime$81 = "nodejs";
+var dynamic$82 = "force-dynamic";
+/** GET /api/global/marketplace/history?role=&materialId=: this city's trade history. */
+var GET$47 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const roleParam = params.get("role");
+	return globalResponse(ctx, await globalMarketplaceHistory(roleParam === "buyer" || roleParam === "seller" ? roleParam : void 0, params.get("materialId") ?? void 0));
+}));
+// app/api/global/marketplace/listings/[listingId]/cancel/route.ts
+var route_exports$81 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$42,
+	dynamic: () => dynamic$81,
+	runtime: () => runtime$80
+});
+var runtime$80 = "nodejs";
+var dynamic$81 = "force-dynamic";
+var Schema$27 = z.object({ idempotencyKey: z.string().min(8).max(128).optional() }).strict();
+/** POST /api/global/marketplace/listings/:listingId/cancel: cancel and queue unsold units for return. */
+var POST$42 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { listingId } = await route.params;
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	return withValidation(Schema$27, async (_req, body) => globalResponse(ctx, await globalMarketplaceCancelListing(listingId, body.idempotencyKey, {
+		accountId: ctx.accountId,
+		username
+	})))(req, ctx);
+}));
+// app/api/global/marketplace/listings/[listingId]/purchase/route.ts
+var route_exports$80 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$41,
+	dynamic: () => dynamic$80,
+	runtime: () => runtime$79
+});
+var runtime$79 = "nodejs";
+var dynamic$80 = "force-dynamic";
+var Schema$26 = z.object({
+	quantity: z.number().int().positive().max(1e6),
+	idempotencyKey: z.string().min(8).max(128).optional()
+}).strict();
+/** POST /api/global/marketplace/listings/:listingId/purchase: atomic CC + escrow settlement. */
+var POST$41 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { listingId } = await route.params;
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	return withValidation(Schema$26, async (_req, body) => globalResponse(ctx, await globalMarketplacePurchase(listingId, body, {
+		accountId: ctx.accountId,
+		username
+	})))(req, ctx);
+}));
+// app/api/global/marketplace/listings/[listingId]/route.ts
+var route_exports$79 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$46,
+	dynamic: () => dynamic$79,
+	runtime: () => runtime$78
+});
+var runtime$78 = "nodejs";
+var dynamic$79 = "force-dynamic";
+/** GET /api/global/marketplace/listings/:listingId: one listing. */
+var GET$46 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { listingId } = await route.params;
+	return globalResponse(ctx, await globalMarketplaceListing(listingId));
+}));
+// app/api/global/marketplace/listings/route.ts
+var route_exports$78 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$45,
+	POST: () => POST$40,
+	dynamic: () => dynamic$78,
+	runtime: () => runtime$77
+});
+var runtime$77 = "nodejs";
+var dynamic$78 = "force-dynamic";
+var CreateSchema = z.object({
+	materialId: z.string().min(1).max(64),
+	materialName: z.string().min(1).max(80).optional(),
+	category: z.string().min(1).max(40).optional(),
+	quantity: z.number().int().positive().max(1e6),
+	unitPriceCc: z.number().int().positive().max(1e9),
+	idempotencyKey: z.string().min(8).max(128).optional()
+}).strict();
+async function actor(ctx) {
+	const username = await reddit.getCurrentUsername().catch(() => void 0) ?? ctx.accountId;
+	return {
+		accountId: ctx.accountId,
+		username
+	};
+}
+/** GET /api/global/marketplace/listings: browse the one global material marketplace. */
+var GET$45 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	return globalResponse(ctx, await globalMarketplaceListings({
+		search: params.get("search") ?? void 0,
+		materialId: params.get("materialId") ?? void 0,
+		category: params.get("category") ?? void 0,
+		cityId: params.get("cityId") ?? void 0,
+		limit: params.get("limit") ? Number(params.get("limit")) : void 0,
+		offset: params.get("offset") ? Number(params.get("offset")) : void 0
+	}));
+}));
+/** POST /api/global/marketplace/listings: reserve warehouse units, then publish the listing. */
+var POST$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(CreateSchema, async (_req, body) => globalResponse(ctx, await globalMarketplaceCreateListing(body, await actor(ctx)), (r) => ({
+		listing: r.listing,
+		city: r.city,
+		cityVersion: r.cityVersion,
+		serverTime: r.serverTime
+	})))(req, ctx);
+}));
+// app/api/global/marketplace/my-listings/route.ts
+var route_exports$77 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$44,
+	dynamic: () => dynamic$77,
+	runtime: () => runtime$76
+});
+var runtime$76 = "nodejs";
+var dynamic$77 = "force-dynamic";
+/** GET /api/global/marketplace/my-listings?status=: this city's listings. */
+var GET$44 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalMarketplaceMyListings(new URL(req.url).searchParams.get("status") ?? void 0));
+}));
+// app/api/global/marketplace/my-purchases/route.ts
+var route_exports$76 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$43,
+	dynamic: () => dynamic$76,
+	runtime: () => runtime$75
+});
+var runtime$75 = "nodejs";
+var dynamic$76 = "force-dynamic";
+/** GET /api/global/marketplace/my-purchases?role=buyer|seller: this city's purchases. */
+var GET$43 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalMarketplaceMyPurchases(new URL(req.url).searchParams.get("role") === "seller" ? "seller" : "buyer"));
+}));
+// app/api/global/marketplace/my-sales/route.ts
+var route_exports$75 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$42,
+	dynamic: () => dynamic$75,
+	runtime: () => runtime$74
+});
+var runtime$74 = "nodejs";
+var dynamic$75 = "force-dynamic";
+/** GET /api/global/marketplace/my-sales: purchases where this city was the seller. */
+var GET$42 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalMarketplaceMySales())));
+// app/api/global/marketplace/returns/route.ts
+var route_exports$74 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$41,
+	dynamic: () => dynamic$74,
+	runtime: () => runtime$73
+});
+var runtime$73 = "nodejs";
+var dynamic$74 = "force-dynamic";
+/** GET /api/global/marketplace/returns?state=: unsold units queued to return to this city. */
+var GET$41 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalMarketplaceReturns(new URL(req.url).searchParams.get("state") ?? void 0));
+}));
+// app/api/global/marketplace/stats/route.ts
+var route_exports$73 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$40,
+	dynamic: () => dynamic$73,
+	runtime: () => runtime$72
+});
+var runtime$72 = "nodejs";
+var dynamic$73 = "force-dynamic";
+/** GET /api/global/marketplace/stats?materialId=: marketplace totals and open supply. */
+var GET$40 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalMarketplaceStats({ materialId: new URL(req.url).searchParams.get("materialId") ?? void 0 }));
+}));
+// app/api/global/me/bookmarks/route.ts
+var route_exports$72 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$39,
+	dynamic: () => dynamic$72,
+	runtime: () => runtime$71
+});
+var runtime$71 = "nodejs";
+var dynamic$72 = "force-dynamic";
+/** GET /api/global/me/bookmarks: the member's saved global cities. */
+var GET$39 = withDatabaseGuard(withAuth(async (req, ctx) => globalResponse(ctx, await globalListBookmarks())));
+// app/api/global/me/following/route.ts
+var route_exports$71 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$38,
+	dynamic: () => dynamic$71,
+	runtime: () => runtime$70
+});
+var runtime$70 = "nodejs";
+var dynamic$71 = "force-dynamic";
+/** GET /api/global/me/following: cities the member follows + latest public activity. */
+var GET$38 = withDatabaseGuard(withAuth(async (req, ctx) => globalResponse(ctx, await globalListFollowing())));
+// app/api/global/metrics/route.ts
+var route_exports$70 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$37,
+	dynamic: () => dynamic$70,
+	runtime: () => runtime$69
+});
+var runtime$69 = "nodejs";
+var dynamic$70 = "force-dynamic";
+/** GET /api/global/metrics: documented metric definitions (source, unit, freshness, normalisation). */
+var GET$37 = withDatabaseGuard(withAuth(async (_req, ctx) => globalResponse(ctx, await globalMetricDefs())));
+// app/api/global/news/route.ts
+var route_exports$69 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$36,
+	dynamic: () => dynamic$69,
+	runtime: () => runtime$68
+});
+var runtime$68 = "nodejs";
+var dynamic$69 = "force-dynamic";
+/** GET /api/global/news?limit=: world news feed (seasons, winners, events). */
+var GET$36 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalNews(Number(new URL(req.url).searchParams.get("limit")) || void 0));
+}));
+// lib/server/globalProjects.ts
+async function projectContext(opts = {}) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		error: reg.error
+	};
+	const install = reg.install;
+	const memberRef = globalMemberRef(install.cityId);
+	if (opts.requireMember && !memberRef) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	let rank = "newcomer";
+	if (memberRef) try {
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
+	} catch {
+		rank = "newcomer";
+	}
+	return {
+		ok: true,
+		installKey: install.installKey,
+		subredditId: install.subredditId,
+		cityId: install.cityId,
+		memberRef,
+		rank
+	};
+}
+function body$1(ctx, extra = {}) {
+	return {
+		subredditId: ctx.subredditId,
+		...ctx.memberRef ? {
+			memberRef: ctx.memberRef,
+			rank: ctx.rank
+		} : {},
+		...extra
+	};
+}
+async function cityCall$1(path, opts = {}) {
+	const ctx = await projectContext({ requireMember: opts.method !== "GET" });
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const method = opts.method ?? "POST";
+	if (method === "GET") {
+		const params = new URLSearchParams({ subredditId: ctx.subredditId });
+		for (const [k, v] of Object.entries(opts.query ?? {})) if (v) params.set(k, v);
+		return globalServiceCall(`${path}${path.includes("?") ? "&" : "?"}${params}`, { token: ctx.installKey });
+	}
+	return globalServiceCall(path, {
+		method,
+		token: ctx.installKey,
+		body: body$1(ctx, opts.body ?? {})
+	});
+}
+var globalProjectTemplates = () => globalServiceCall("/v1/projects/templates");
+var globalProjects = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/projects${params ? `?${params}` : ""}`);
+};
+var globalProjectDetail = (projectId) => globalServiceCall(`/v1/projects/${encodeURIComponent(projectId)}`);
+var globalProjectContributors = (projectId) => globalServiceCall(`/v1/projects/${encodeURIComponent(projectId)}/contributors`);
+var globalContributorBoard = (limit) => globalServiceCall(`/v1/projects/contributors${limit ? `?limit=${limit}` : ""}`);
+var globalProposeProject = (input) => cityCall$1("/v1/projects", { body: input });
+var globalRespondProject = (projectId, response) => cityCall$1(`/v1/projects/${encodeURIComponent(projectId)}/respond`, { body: { response } });
+var globalContributeProject = (projectId, input) => cityCall$1(`/v1/projects/${encodeURIComponent(projectId)}/contribute`, { body: input });
+var globalWithdrawContribution = (projectId, contributionId) => cityCall$1(`/v1/projects/${encodeURIComponent(projectId)}/withdraw`, { body: { contributionId } });
+var globalCancelProject = (projectId) => cityCall$1(`/v1/projects/${encodeURIComponent(projectId)}/cancel`, { body: {} });
+var globalDispatchMaterial = (projectId, deliveryId) => cityCall$1(`/v1/projects/${encodeURIComponent(projectId)}/materials/${encodeURIComponent(deliveryId)}/dispatch`, { body: {} });
+var globalAckMaterial = (projectId, deliveryId, outcome) => cityCall$1(`/v1/projects/${encodeURIComponent(projectId)}/materials/${encodeURIComponent(deliveryId)}/ack`, { body: { outcome } });
+// app/api/global/projects/[projectId]/cancel/route.ts
+var route_exports$68 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$39,
+	dynamic: () => dynamic$68,
+	runtime: () => runtime$67
+});
+var runtime$67 = "nodejs";
+var dynamic$68 = "force-dynamic";
+/** POST /api/global/projects/:projectId/cancel: proposer cancellation (refunds escrow). */
+var POST$39 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { projectId } = await route.params;
+	return globalResponse(ctx, await globalCancelProject(projectId));
+}));
+// app/api/global/projects/[projectId]/contribute/route.ts
+var route_exports$67 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$38,
+	dynamic: () => dynamic$67,
+	runtime: () => runtime$66
+});
+var runtime$66 = "nodejs";
+var dynamic$67 = "force-dynamic";
+var Schema$25 = z.object({
+	kind: z.enum(["cc", "material"]).optional(),
+	amount: z.number().int().positive().optional(),
+	itemId: z.string().min(1).max(64).optional(),
+	quantity: z.number().int().positive().optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** POST /api/global/projects/:projectId/contribute: CC escrow or material promise. */
+var POST$38 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { projectId } = await route.params;
+	return withValidation(Schema$25, async (_req, body) => globalResponse(ctx, await globalContributeProject(projectId, body)))(req, ctx);
+}));
+// app/api/global/projects/[projectId]/contributors/route.ts
+var route_exports$66 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$35,
+	dynamic: () => dynamic$66,
+	runtime: () => runtime$65
+});
+var runtime$65 = "nodejs";
+var dynamic$66 = "force-dynamic";
+/** GET /api/global/projects/:projectId/contributors: per-city contribution totals. */
+var GET$35 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { projectId } = await route.params;
+	return globalResponse(ctx, await globalProjectContributors(projectId));
+}));
+// app/api/global/projects/[projectId]/materials/[deliveryId]/ack/route.ts
+var route_exports$65 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$37,
+	dynamic: () => dynamic$65,
+	runtime: () => runtime$64
+});
+var runtime$64 = "nodejs";
+var dynamic$65 = "force-dynamic";
+var Schema$24 = z.object({ outcome: z.enum(["delivered", "failed"]) }).strict();
+/** POST /api/global/projects/:projectId/materials/:deliveryId/ack: coordinator receipt. */
+var POST$37 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { projectId, deliveryId } = await route.params;
+	return withValidation(Schema$24, async (_req, body) => globalResponse(ctx, await globalAckMaterial(projectId, deliveryId, body.outcome)))(req, ctx);
+}));
+// app/api/global/projects/[projectId]/materials/[deliveryId]/dispatch/route.ts
+var route_exports$64 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$36,
+	dynamic: () => dynamic$64,
+	runtime: () => runtime$63
+});
+var runtime$63 = "nodejs";
+var dynamic$64 = "force-dynamic";
+/** POST /api/global/projects/:projectId/materials/:deliveryId/dispatch */
+var POST$36 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { projectId, deliveryId } = await route.params;
+	return globalResponse(ctx, await globalDispatchMaterial(projectId, deliveryId));
+}));
+// app/api/global/projects/[projectId]/respond/route.ts
+var route_exports$63 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$35,
+	dynamic: () => dynamic$63,
+	runtime: () => runtime$62
+});
+var runtime$62 = "nodejs";
+var dynamic$63 = "force-dynamic";
+var Schema$23 = z.object({ response: z.enum(["approve", "decline"]) }).strict();
+/** POST /api/global/projects/:projectId/respond: participant approval. */
+var POST$35 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { projectId } = await route.params;
+	return withValidation(Schema$23, async (_req, body) => globalResponse(ctx, await globalRespondProject(projectId, body.response)))(req, ctx);
+}));
+// app/api/global/projects/[projectId]/route.ts
+var route_exports$62 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$34,
+	dynamic: () => dynamic$62,
+	runtime: () => runtime$61
+});
+var runtime$61 = "nodejs";
+var dynamic$62 = "force-dynamic";
+/** GET /api/global/projects/:projectId: detail, contributions, material deliveries, events. */
+var GET$34 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { projectId } = await route.params;
+	return globalResponse(ctx, await globalProjectDetail(projectId));
+}));
+// app/api/global/projects/[projectId]/withdraw/route.ts
+var route_exports$61 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$34,
+	dynamic: () => dynamic$61,
+	runtime: () => runtime$60
+});
+var runtime$60 = "nodejs";
+var dynamic$61 = "force-dynamic";
+var Schema$22 = z.object({ contributionId: z.string().min(1).max(128) }).strict();
+/** POST /api/global/projects/:projectId/withdraw: withdraw own contribution (pre-activation refund). */
+var POST$34 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { projectId } = await route.params;
+	return withValidation(Schema$22, async (_req, body) => globalResponse(ctx, await globalWithdrawContribution(projectId, body.contributionId)))(req, ctx);
+}));
+// app/api/global/projects/contributors/route.ts
+var route_exports$60 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$33,
+	dynamic: () => dynamic$60,
+	runtime: () => runtime$59
+});
+var runtime$59 = "nodejs";
+var dynamic$60 = "force-dynamic";
+/** GET /api/global/projects/contributors?limit=: cross-project contributor board (public). */
+var GET$33 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	return globalResponse(ctx, await globalContributorBoard(Number(new URL(req.url).searchParams.get("limit")) || void 0));
+}));
+// app/api/global/projects/route.ts
+var route_exports$59 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$32,
+	POST: () => POST$33,
+	dynamic: () => dynamic$59,
+	runtime: () => runtime$58
+});
+var runtime$58 = "nodejs";
+var dynamic$59 = "force-dynamic";
+var Schema$21 = z.object({
+	templateId: z.string().max(64).optional(),
+	title: z.string().min(1).max(140),
+	purpose: z.string().max(2e3).optional(),
+	targetCc: z.number().int().positive().optional(),
+	rewardCc: z.number().int().nonnegative().optional(),
+	durationMs: z.number().int().positive().optional(),
+	fundingWindowMs: z.number().int().positive().optional(),
+	participants: z.array(z.string().min(1).max(64)).max(32).optional(),
+	milestones: z.array(z.object({
+		title: z.string().max(120).optional(),
+		targetCc: z.number().int().positive()
+	}).strict()).max(20).optional(),
+	requiredMaterials: z.array(z.object({
+		itemId: z.string().max(64),
+		quantity: z.number().int().positive()
+	}).strict()).max(20).optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** GET /api/global/projects?status=&templateId=&cityId= (public list). */
+var GET$32 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of [
+		"status",
+		"templateId",
+		"cityId"
+	]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalProjects(query));
+}));
+/** POST /api/global/projects: propose an international project. */
+var POST$33 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$21, async (_req, body) => globalResponse(ctx, await globalProposeProject(body)))(req, ctx);
+}));
+// app/api/global/projects/templates/route.ts
+var route_exports$58 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$31,
+	dynamic: () => dynamic$58,
+	runtime: () => runtime$57
+});
+var runtime$57 = "nodejs";
+var dynamic$58 = "force-dynamic";
+/** GET /api/global/projects/templates: configurable project templates (public). */
+var GET$31 = withDatabaseGuard(withAuth(async (req, ctx) => globalResponse(ctx, await globalProjectTemplates())));
+// lib/server/globalTransport.ts
+async function transportContext(opts = {}) {
+	const reg = await ensureGlobalRegistration();
+	if (!reg.ok) return {
+		ok: false,
+		error: reg.error
+	};
+	const install = reg.install;
+	const memberRef = globalMemberRef(install.cityId);
+	if (opts.requireMember && !memberRef) return {
+		ok: false,
+		error: "unauthenticated"
+	};
+	let rank = "newcomer";
+	if (memberRef) try {
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
+	} catch {
+		rank = "newcomer";
+	}
+	return {
+		ok: true,
+		installKey: install.installKey,
+		subredditId: install.subredditId,
+		cityId: install.cityId,
+		memberRef,
+		rank
+	};
+}
+function body(ctx, extra = {}) {
+	return {
+		subredditId: ctx.subredditId,
+		...ctx.memberRef ? {
+			memberRef: ctx.memberRef,
+			rank: ctx.rank
+		} : {},
+		...extra
+	};
+}
+async function cityCall(path, opts = {}) {
+	const ctx = await transportContext();
+	if (!ctx.ok) return {
+		ok: false,
+		error: ctx.error
+	};
+	const method = opts.method ?? "POST";
+	if (method === "GET") {
+		const params = new URLSearchParams({ subredditId: ctx.subredditId });
+		for (const [k, v] of Object.entries(opts.query ?? {})) if (v) params.set(k, v);
+		return globalServiceCall(`${path}${path.includes("?") ? "&" : "?"}${params}`, { token: ctx.installKey });
+	}
+	return globalServiceCall(path, {
+		method,
+		token: ctx.installKey,
+		body: body(ctx, opts.body ?? {})
+	});
+}
+var globalListRoutes = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/routes${params ? `?${params}` : ""}`);
+};
+var globalRouteGraph = () => globalServiceCall("/v1/routes/graph");
+var globalRouteDetail = (routeId) => globalServiceCall(`/v1/routes/${encodeURIComponent(routeId)}`);
+var globalListProposals = (query = {}) => {
+	const params = new URLSearchParams(query).toString();
+	return globalServiceCall(`/v1/routes/proposals${params ? `?${params}` : ""}`);
+};
+var globalProposalDetail = (proposalId) => globalServiceCall(`/v1/routes/proposals/${encodeURIComponent(proposalId)}`);
+var globalProposeRoute = (input) => cityCall("/v1/routes/propose", { body: { ...input } });
+var globalReviseProposal = (proposalId, input, idempotencyKey) => cityCall(`/v1/routes/proposals/${encodeURIComponent(proposalId)}/revise`, { body: {
+	...input,
+	idempotencyKey
+} });
+var globalDecideProposal = (proposalId, decision, version) => cityCall(`/v1/routes/proposals/${encodeURIComponent(proposalId)}/decide`, { body: {
+	decision,
+	version
+} });
+var globalWithdrawProposal = (proposalId) => cityCall(`/v1/routes/proposals/${encodeURIComponent(proposalId)}/withdraw`, { body: {} });
+var globalContribute = (proposalId, amount, idempotencyKey) => cityCall(`/v1/routes/proposals/${encodeURIComponent(proposalId)}/contribute`, { body: {
+	amount,
+	idempotencyKey
+} });
+var globalSetRouteStatus = (routeId, action, reason) => cityCall(`/v1/routes/${encodeURIComponent(routeId)}/status`, { body: {
+	action,
+	...reason ? { reason } : {}
+} });
+var globalPayMaintenance = (routeId, amount, idempotencyKey) => cityCall(`/v1/routes/${encodeURIComponent(routeId)}/maintain`, { body: {
+	amount,
+	idempotencyKey
+} });
+var globalListShipments = (query = {}) => cityCall("/v1/shipments", {
+	method: "GET",
+	query
+});
+var globalProposeShipment = (deliveryId) => cityCall("/v1/shipments", { body: { deliveryId } });
+var globalCancelShipment = (shipmentId) => cityCall(`/v1/shipments/${encodeURIComponent(shipmentId)}/cancel`, { body: {} });
+// app/api/global/routes/[routeId]/maintain/route.ts
+var route_exports$57 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$32,
+	dynamic: () => dynamic$57,
+	runtime: () => runtime$56
+});
+var runtime$56 = "nodejs";
+var dynamic$57 = "force-dynamic";
+var Schema$20 = z.object({
+	amount: z.number().int().positive(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** POST /api/global/routes/:routeId/maintain: pay the CC maintenance fee (either endpoint city). */
+var POST$32 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { routeId } = await route.params;
+	return withValidation(Schema$20, async (_req, body) => globalResponse(ctx, await globalPayMaintenance(routeId, body.amount, body.idempotencyKey)))(req, ctx);
+}));
+// app/api/global/routes/[routeId]/route.ts
+var route_exports$56 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$30,
+	dynamic: () => dynamic$56,
+	runtime: () => runtime$55
+});
+var runtime$55 = "nodejs";
+var dynamic$56 = "force-dynamic";
+/** GET /api/global/routes/:routeId: route detail incl. capacity usage. */
+var GET$30 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { routeId } = await route.params;
+	return globalResponse(ctx, await globalRouteDetail(routeId));
+}));
+// app/api/global/routes/[routeId]/status/route.ts
+var route_exports$55 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$31,
+	dynamic: () => dynamic$55,
+	runtime: () => runtime$54
+});
+var runtime$54 = "nodejs";
+var dynamic$55 = "force-dynamic";
+var Schema$19 = z.object({
+	action: z.enum([
+		"disrupt",
+		"restore",
+		"retire"
+	]),
+	reason: z.string().max(200).optional()
+}).strict();
+/** POST /api/global/routes/:routeId/status: disrupt / restore / retire (endpoint cities). */
+var POST$31 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { routeId } = await route.params;
+	return withValidation(Schema$19, async (_req, body) => globalResponse(ctx, await globalSetRouteStatus(routeId, body.action, body.reason)))(req, ctx);
+}));
+// app/api/global/routes/proposals/[proposalId]/contribute/route.ts
+var route_exports$54 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$30,
+	dynamic: () => dynamic$54,
+	runtime: () => runtime$53
+});
+var runtime$53 = "nodejs";
+var dynamic$54 = "force-dynamic";
+var Schema$18 = z.object({
+	amount: z.number().int().positive(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** POST /api/global/routes/proposals/:proposalId/contribute: joint CC construction funding (escrowed). */
+var POST$30 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { proposalId } = await route.params;
+	return withValidation(Schema$18, async (_req, body) => globalResponse(ctx, await globalContribute(proposalId, body.amount, body.idempotencyKey)))(req, ctx);
+}));
+// app/api/global/routes/proposals/[proposalId]/decide/route.ts
+var route_exports$53 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$29,
+	dynamic: () => dynamic$53,
+	runtime: () => runtime$52
+});
+var runtime$52 = "nodejs";
+var dynamic$53 = "force-dynamic";
+var Schema$17 = z.object({
+	decision: z.enum(["approve", "reject"]),
+	version: z.number().int().positive()
+}).strict();
+/** POST /api/global/routes/proposals/:proposalId/decide: endpoint-city approval (version-bound). */
+var POST$29 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { proposalId } = await route.params;
+	return withValidation(Schema$17, async (_req, body) => globalResponse(ctx, await globalDecideProposal(proposalId, body.decision, body.version)))(req, ctx);
+}));
+// app/api/global/routes/proposals/[proposalId]/revise/route.ts
+var route_exports$52 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$28,
+	dynamic: () => dynamic$52,
+	runtime: () => runtime$51
+});
+var runtime$51 = "nodejs";
+var dynamic$52 = "force-dynamic";
+var Schema$16 = z.object({
+	mode: z.enum([
+		"road",
+		"railway",
+		"sea",
+		"air",
+		"bridge"
+	]).optional(),
+	capacity: z.number().int().positive().max(1e6).optional(),
+	durationMs: z.number().int().positive().optional(),
+	buildMs: z.number().int().positive().optional(),
+	costCc: z.number().int().positive().optional(),
+	maintenanceFeeCc: z.number().int().nonnegative().optional(),
+	maintenanceIntervalMs: z.number().int().positive().nullable().optional(),
+	maintenanceGraceMs: z.number().int().nonnegative().optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** POST /api/global/routes/proposals/:proposalId/revise: counterproposal — new version, stale approvals invalidated. */
+var POST$28 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { proposalId } = await route.params;
+	return withValidation(Schema$16, async (_req, body) => globalResponse(ctx, await globalReviseProposal(proposalId, body, body.idempotencyKey)))(req, ctx);
+}));
+// app/api/global/routes/proposals/[proposalId]/route.ts
+var route_exports$51 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$29,
+	dynamic: () => dynamic$51,
+	runtime: () => runtime$50
+});
+var runtime$50 = "nodejs";
+var dynamic$51 = "force-dynamic";
+/** GET /api/global/routes/proposals/:proposalId: proposal + approvals + contributions. */
+var GET$29 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { proposalId } = await route.params;
+	return globalResponse(ctx, await globalProposalDetail(proposalId));
+}));
+// app/api/global/routes/proposals/[proposalId]/withdraw/route.ts
+var route_exports$50 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$27,
+	dynamic: () => dynamic$50,
+	runtime: () => runtime$49
+});
+var runtime$49 = "nodejs";
+var dynamic$50 = "force-dynamic";
+/** POST /api/global/routes/proposals/:proposalId/withdraw: creator withdraws; escrowed funds refund. */
+var POST$27 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { proposalId } = await route.params;
+	return globalResponse(ctx, await globalWithdrawProposal(proposalId));
+}));
+// app/api/global/routes/proposals/route.ts
+var route_exports$49 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$28,
+	dynamic: () => dynamic$49,
+	runtime: () => runtime$48
+});
+var runtime$48 = "nodejs";
+var dynamic$49 = "force-dynamic";
+var STATUSES$1 = /* @__PURE__ */ new Set([
+	"open",
+	"approved",
+	"funded",
+	"rejected",
+	"withdrawn",
+	"expired",
+	"superseded"
+]);
+/** GET /api/global/routes/proposals?status=: route proposals. */
+var GET$28 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const status = new URL(req.url).searchParams.get("status");
+	return globalResponse(ctx, await globalListProposals(status && STATUSES$1.has(status) ? { status } : {}));
+}));
+// app/api/global/routes/propose/route.ts
+var route_exports$48 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$26,
+	dynamic: () => dynamic$48,
+	runtime: () => runtime$47
+});
+var runtime$47 = "nodejs";
+var dynamic$48 = "force-dynamic";
+var Schema$15 = z.object({
+	toCityId: z.string().min(1).max(64),
+	mode: z.enum([
+		"road",
+		"railway",
+		"sea",
+		"air",
+		"bridge"
+	]),
+	capacity: z.number().int().positive().max(1e6),
+	durationMs: z.number().int().positive(),
+	buildMs: z.number().int().positive().optional(),
+	costCc: z.number().int().positive(),
+	maintenanceFeeCc: z.number().int().nonnegative().optional(),
+	maintenanceIntervalMs: z.number().int().positive().optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** POST /api/global/routes/propose: propose a bilateral route (either endpoint city). */
+var POST$26 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$15, async (_req, body) => globalResponse(ctx, await globalProposeRoute(body)))(req, ctx);
+}));
+// app/api/global/routes/route.ts
+var route_exports$47 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$27,
+	dynamic: () => dynamic$47,
+	runtime: () => runtime$46
+});
+var runtime$46 = "nodejs";
+var dynamic$47 = "force-dynamic";
+var STATUSES = /* @__PURE__ */ new Set([
+	"under_construction",
+	"active",
+	"suspended",
+	"disrupted",
+	"maintenance_overdue",
+	"retired"
+]);
+var MODES = /* @__PURE__ */ new Set([
+	"road",
+	"railway",
+	"sea",
+	"air",
+	"bridge"
+]);
+/** GET /api/global/routes: route list (?status=,&mode=) or ?graph=1 for nodes+edges. */
+var GET$27 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	if (params.get("graph") === "1") return globalResponse(ctx, await globalRouteGraph());
+	const query = {};
+	const status = params.get("status");
+	const mode = params.get("mode");
+	if (status && STATUSES.has(status)) query.status = status;
+	if (mode && MODES.has(mode)) query.mode = mode;
+	return globalResponse(ctx, await globalListRoutes(query));
+}));
+// app/api/global/sanctions/route.ts
+var route_exports$46 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$26,
+	dynamic: () => dynamic$46,
+	runtime: () => runtime$45
+});
+var runtime$45 = "nodejs";
+var dynamic$46 = "force-dynamic";
+/** GET /api/global/sanctions?cityId=&status=: public sanction registry. */
+var GET$26 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of ["cityId", "status"]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalSanctions(query));
+}));
+// app/api/global/seasons/[seasonId]/challenge/route.ts
+var route_exports$45 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$25,
+	dynamic: () => dynamic$45,
+	runtime: () => runtime$44
+});
+var runtime$44 = "nodejs";
+var dynamic$45 = "force-dynamic";
+/** GET /api/global/seasons/:seasonId/challenge: live server-side progress. */
+var GET$25 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { seasonId } = await route.params;
+	return globalResponse(ctx, await globalChallengeProgress(seasonId));
+}));
+// app/api/global/seasons/[seasonId]/route.ts
+var route_exports$44 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$24,
+	dynamic: () => dynamic$44,
+	runtime: () => runtime$43
+});
+var runtime$43 = "nodejs";
+var dynamic$44 = "force-dynamic";
+/** GET /api/global/seasons/:seasonId: standings, submissions, rewards, awards. */
+var GET$24 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { seasonId } = await route.params;
+	return globalResponse(ctx, await globalSeasonDetail(seasonId));
+}));
+// app/api/global/seasons/[seasonId]/submissions/route.ts
+var route_exports$43 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$23,
+	POST: () => POST$25,
+	dynamic: () => dynamic$43,
+	runtime: () => runtime$42
+});
+var runtime$42 = "nodejs";
+var dynamic$43 = "force-dynamic";
+var Schema$14 = z.object({
+	title: z.string().min(1).max(140),
+	caption: z.string().max(2e3).optional(),
+	snapshotVersion: z.number().int().positive().optional(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** GET /api/global/seasons/:seasonId/submissions: entries + vote counts. */
+var GET$23 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
+	const { seasonId } = await route.params;
+	return globalResponse(ctx, await globalSubmissions(seasonId));
+}));
+/** POST /api/global/seasons/:seasonId/submissions: enter a design competition. */
+var POST$25 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { seasonId } = await route.params;
+	return withValidation(Schema$14, async (_req, body) => globalResponse(ctx, await globalSubmitDesign(seasonId, body)))(req, ctx);
+}));
+// app/api/global/seasons/[seasonId]/vote/route.ts
+var route_exports$42 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$24,
+	dynamic: () => dynamic$42,
+	runtime: () => runtime$41
+});
+var runtime$41 = "nodejs";
+var dynamic$42 = "force-dynamic";
+var Schema$13 = z.object({ submissionId: z.string().min(1).max(64) }).strict();
+/** POST /api/global/seasons/:seasonId/vote: one valid vote per member per competition. */
+var POST$24 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { seasonId } = await route.params;
+	return withValidation(Schema$13, async (_req, body) => globalResponse(ctx, await globalVoteDesign(seasonId, body.submissionId)))(req, ctx);
+}));
+// app/api/global/seasons/route.ts
+var route_exports$41 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$22,
+	dynamic: () => dynamic$41,
+	runtime: () => runtime$40
+});
+var runtime$40 = "nodejs";
+var dynamic$41 = "force-dynamic";
+/** GET /api/global/seasons?status=&kind=: season/competition calendar. */
+var GET$22 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const query = {};
+	for (const k of ["status", "kind"]) {
+		const v = params.get(k);
+		if (v) query[k] = v;
+	}
+	return globalResponse(ctx, await globalSeasons(query));
+}));
+// app/api/global/shipments/[shipmentId]/cancel/route.ts
+var route_exports$40 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$23,
+	dynamic: () => dynamic$40,
+	runtime: () => runtime$39
+});
+var runtime$39 = "nodejs";
+var dynamic$40 = "force-dynamic";
+/** POST /api/global/shipments/:shipmentId/cancel: buyer cancels; capacity released, delivery returns to pending. */
+var POST$23 = withDatabaseGuard(withAuth(async (req, ctx, route) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	const { shipmentId } = await route.params;
+	return globalResponse(ctx, await globalCancelShipment(shipmentId));
+}));
+// app/api/global/shipments/route.ts
+var route_exports$39 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$21,
+	POST: () => POST$22,
+	dynamic: () => dynamic$39,
+	runtime: () => runtime$38
+});
+var runtime$38 = "nodejs";
+var dynamic$39 = "force-dynamic";
+var ROLES = /* @__PURE__ */ new Set(["buyer", "seller"]);
+var STATES = /* @__PURE__ */ new Set([
+	"booked",
+	"in_transit",
+	"arrived",
+	"held",
+	"cancelled",
+	"failed"
+]);
+/** GET /api/global/shipments?role=&state=: this city's shipments. */
+var GET$21 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	const params = new URL(req.url).searchParams;
+	const role = params.get("role");
+	const state = params.get("state");
+	return globalResponse(ctx, await globalListShipments({
+		role: role && ROLES.has(role) ? role : void 0,
+		state: state && STATES.has(state) ? state : void 0
+	}));
+}));
+var Schema$12 = z.object({ deliveryId: z.string().min(1).max(64) }).strict();
+/** POST /api/global/shipments: route a pending delivery over the global graph. */
+var POST$22 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$12, async (_req, body) => globalResponse(ctx, await globalProposeShipment(body.deliveryId)))(req, ctx);
+}));
+// app/api/global/treasury/transfer/route.ts
+var route_exports$38 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$21,
+	dynamic: () => dynamic$38,
+	runtime: () => runtime$37
+});
+var runtime$37 = "nodejs";
+var dynamic$38 = "force-dynamic";
+var Schema$11 = z.object({
+	toCityId: z.string().min(1).max(64),
+	amount: z.number().int().positive(),
+	idempotencyKey: z.string().min(1).max(128).optional()
+}).strict();
+/** POST /api/global/treasury/transfer: city-to-city CC transfer (integer minor units). */
+var POST$21 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(Schema$11, async (_req, body) => globalResponse(ctx, await globalTransfer(body)))(req, ctx);
 }));
 // app/api/health/route.ts
 var route_exports$37 = /* @__PURE__ */ __exportAll({
@@ -26083,41 +33346,7 @@ async function GET$20(req) {
 		return databaseUnavailableResponse(ctx, err);
 	}
 }
-// lib/game/leaderboard.ts
-/**
-* Pure Leaderboard ranking (Req 21.5, 21.9, 21.10). Players are ordered by
-* metric value descending, then by the earliest time the metric reached its
-* current value, then by the lowest Account id. The comparison is a strict
-* total order over distinct Account ids.
-*/
-var LEADERBOARD_METRICS = [
-	"population",
-	"level",
-	"achievements",
-	"trade_volume",
-	"exports",
-	"wealth",
-	"buildings",
-	"weekly_trade_volume"
-];
-function compareStrings(a, b) {
-	return a < b ? -1 : a > b ? 1 : 0;
-}
-function compareEntries(a, b) {
-	if (a.value !== b.value) return b.value - a.value;
-	if (a.reachedAt !== b.reachedAt) return a.reachedAt - b.reachedAt;
-	return compareStrings(a.accountId, b.accountId);
-}
-/** Ranks every entry 1..n. Duplicate Account ids keep only the first occurrence. */
-function rankEntries(entries) {
-	const seen = /* @__PURE__ */ new Set();
-	return entries.filter((e) => seen.has(e.accountId) ? false : (seen.add(e.accountId), true)).sort(compareEntries).map((e, i) => ({
-		...e,
-		rank: i + 1
-	}));
-}
 // lib/server/leaderboards.ts
-var leaderboards_exports = /* @__PURE__ */ __exportAll({ refreshLeaderboards: () => refreshLeaderboards });
 /**
 * Leaderboards (Req 21). Metric values are derived from City metadata rows
 * (population, level, achievements, wealth, buildings) plus accumulated
@@ -26130,7 +33359,6 @@ var lbTimeKey = (metric) => `tbl:lbtime:${metric}`;
 var refreshKey = "key:lbrefresh";
 var TRADE_VOL_TABLE = "trade_volume";
 async function tradeVolume(accountId, r) {
-	const { docGet } = await Promise.resolve().then(() => db_exports);
 	return await docGet(TRADE_VOL_TABLE, accountId, r) ?? {
 		total: 0,
 		weekly: 0,
@@ -26163,7 +33391,6 @@ async function refreshLeaderboards(maxAgeMs = REFRESH_INTERVAL_MS) {
 	const last = lastRaw ? Number(lastRaw) : 0;
 	const now = Date.now();
 	if (maxAgeMs > 0 && now - last < maxAgeMs) return false;
-	const { allCityMeta } = await Promise.resolve().then(() => cities_exports);
 	const metas = await allCityMeta(r);
 	for (const metric of [
 		"population",
@@ -26196,7 +33423,6 @@ async function refreshLeaderboards(maxAgeMs = REFRESH_INTERVAL_MS) {
 	return true;
 }
 async function friendSet(accountId, r) {
-	const { tableAll } = await Promise.resolve().then(() => db_exports);
 	const friends = await tableAll("friends", r);
 	const set = /* @__PURE__ */ new Set([accountId]);
 	for (const f of friends) {
@@ -26506,7 +33732,7 @@ var linkId = (a, b) => `${a}|${b}`;
 async function allLinks(r = getRedis()) {
 	return tableAll(LINKS_TABLE, r);
 }
-var fail$5 = (error, fields) => ({
+var fail$4 = (error, fields) => ({
 	ok: false,
 	error,
 	...fields ? { fields } : {}
@@ -26518,7 +33744,7 @@ async function metaByCityId(cityId, r) {
 async function listRegionLinks(accountId, now = Date.now()) {
 	const r = getRedis();
 	const own = await loadCity(accountId, { redis: r });
-	if (!own.ok || !own.city.regionId) return fail$5(ERROR_CODES.notFound);
+	if (!own.ok || !own.city.regionId) return fail$4(ERROR_CODES.notFound);
 	const metas = await allCityMeta(r);
 	const links = (await allLinks(r)).filter((l) => isLinkKind(l.kind)).map((l) => {
 		const ma = metas.find((m) => m.accountId === l.a);
@@ -26553,26 +33779,26 @@ async function listRegionLinks(accountId, now = Date.now()) {
 async function buildLink(accountId, targetCityId, kind, now = Date.now()) {
 	const r = getRedis();
 	const targetMeta = await metaByCityId(targetCityId, r);
-	if (!targetMeta) return fail$5(ERROR_CODES.notFound);
-	if (targetMeta.accountId === accountId) return fail$5(ERROR_CODES.invalidRequest, { target: "self" });
+	if (!targetMeta) return fail$4(ERROR_CODES.notFound);
+	if (targetMeta.accountId === accountId) return fail$4(ERROR_CODES.invalidRequest, { target: "self" });
 	const own = await loadCity(accountId, { redis: r });
-	if (!own.ok) return fail$5(ERROR_CODES.notFound);
-	if (!own.city.regionId || own.city.regionId !== targetMeta.regionId) return fail$5(ERROR_CODES.invalidRequest, { target: "different_region" });
+	if (!own.ok) return fail$4(ERROR_CODES.notFound);
+	if (!own.city.regionId || own.city.regionId !== targetMeta.regionId) return fail$4(ERROR_CODES.invalidRequest, { target: "different_region" });
 	const target = await cityMeta(targetMeta.accountId, r);
 	const minLevel = REGION_LINKS[kind].minLevel;
-	if (own.city.state.level < minLevel || (target?.level ?? 1) < minLevel) return fail$5(ERROR_CODES.invalidRequest, { level: `both_cities_need_level_${minLevel}` });
+	if (own.city.state.level < minLevel || (target?.level ?? 1) < minLevel) return fail$4(ERROR_CODES.invalidRequest, { level: `both_cities_need_level_${minLevel}` });
 	const [a, b] = canonicalPair(accountId, targetMeta.accountId);
 	const links = await allLinks(r);
 	const existing = links.find((l) => l.id === linkId(a, b));
-	if (existing && (existing.kind === kind || existing.kind === "rail" && kind === "road")) return fail$5(ERROR_CODES.invalidRequest, { link: "already_linked" });
+	if (existing && (existing.kind === kind || existing.kind === "rail" && kind === "road")) return fail$4(ERROR_CODES.invalidRequest, { link: "already_linked" });
 	const settled = settle(own.city.state, now).state;
 	const mods = economyModifiers(settled, now);
 	if (!existing) {
-		if (links.filter((l) => l.builtBy === accountId).length >= linkSlots(mods.linkSlots)) return fail$5(ERROR_CODES.limitExceeded, { links: "no_free_slots" });
+		if (links.filter((l) => l.builtBy === accountId).length >= linkSlots(mods.linkSlots)) return fail$4(ERROR_CODES.limitExceeded, { links: "no_free_slots" });
 	}
 	const cost = linkCost(kind, mods.linkCost);
 	const spent = spendCurrency(settled, "simoleons", cost, "upgrade_cost", `Built a ${kind} link`, now);
-	if (!spent.ok) return fail$5(ERROR_CODES.insufficientFunds);
+	if (!spent.ok) return fail$4(ERROR_CODES.insufficientFunds);
 	const row = {
 		id: linkId(a, b),
 		a,
@@ -26593,7 +33819,7 @@ async function buildLink(accountId, targetCityId, kind, now = Date.now()) {
 			await tablePut(LINKS_TABLE, row, r);
 		}
 	});
-	if (!committed.ok) return fail$5(committed.error === "not_found" ? ERROR_CODES.notFound : ERROR_CODES.versionConflict);
+	if (!committed.ok) return fail$4(committed.error === "not_found" ? ERROR_CODES.notFound : ERROR_CODES.versionConflict);
 	return {
 		ok: true,
 		cost
@@ -26603,8 +33829,8 @@ async function buildLink(accountId, targetCityId, kind, now = Date.now()) {
 async function removeLink(accountId, targetCityId) {
 	const r = getRedis();
 	const targetMeta = await metaByCityId(targetCityId, r);
-	if (!targetMeta) return fail$5(ERROR_CODES.notFound);
-	if (targetMeta.accountId === accountId) return fail$5(ERROR_CODES.invalidRequest, { target: "self" });
+	if (!targetMeta) return fail$4(ERROR_CODES.notFound);
+	if (targetMeta.accountId === accountId) return fail$4(ERROR_CODES.invalidRequest, { target: "self" });
 	const [a, b] = canonicalPair(accountId, targetMeta.accountId);
 	const id = linkId(a, b);
 	if (!(await allLinks(r)).find((l) => l.id === id)) return {
@@ -26634,7 +33860,6 @@ async function linkKindsAmong(_client, accountIds) {
 async function loadSellFeeResolver(_client, accountIds, now) {
 	const r = getRedis();
 	const ids = [...new Set(accountIds)];
-	const { loadCity } = await Promise.resolve().then(() => cities_exports);
 	const base = /* @__PURE__ */ new Map();
 	for (const id of ids) {
 		const loaded = await loadCity(id, { redis: r });
@@ -26653,7 +33878,7 @@ async function loadSellFeeResolver(_client, accountIds, now) {
 }
 var OPERATION_WINDOW_MS = 6e5;
 var RATE_LIMIT_PERIOD_MS = 6e5;
-var fail$4 = (error, fields) => ({
+var fail$3 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -26774,9 +33999,9 @@ async function placeOrder(input) {
 	const { accountId, side, itemId, quantity, unitPrice, listingId } = input;
 	const r = getRedis();
 	const meta = await cityMeta(accountId, r);
-	if (!meta) return fail$4(ERROR_CODES.notFound);
+	if (!meta) return fail$3(ERROR_CODES.notFound);
 	const regionId = meta.regionId;
-	if (!regionId) return fail$4(ERROR_CODES.notFound, { region: "no_region" });
+	if (!regionId) return fail$3(ERROR_CODES.notFound, { region: "no_region" });
 	const kv = r;
 	const requestHash = hashRequest({
 		side,
@@ -26792,33 +34017,33 @@ async function placeOrder(input) {
 			ok: true
 		};
 	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return fail$4(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" });
+		if (e instanceof IdempotencyMismatchError) return fail$3(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" });
 		throw e;
 	}
 	const loaded = await loadCity(accountId, { redis: r });
-	if (!loaded.ok) return fail$4(ERROR_CODES.notFound);
-	if (loaded.city.regionId !== regionId) return fail$4(ERROR_CODES.versionConflict);
+	if (!loaded.ok) return fail$3(ERROR_CODES.notFound);
+	if (loaded.city.regionId !== regionId) return fail$3(ERROR_CODES.versionConflict);
 	const city = settle(loaded.city.state, now).state;
 	const waitSecs = await rateLimitRemainingSeconds(accountId, now, r);
 	if (waitSecs > 0) return {
-		...fail$4(ERROR_CODES.rateLimited),
+		...fail$3(ERROR_CODES.rateLimited),
 		retryAfterSeconds: waitSecs
 	};
-	if (city.buildings.filter((b) => b.type === "trade_depot" && b.status === "active").length === 0) return fail$4(ERROR_CODES.tradeDepotRequired);
-	if (!isStorableId(itemId)) return fail$4(ERROR_CODES.itemNotTradable, { itemId: "not_tradable" });
-	if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1e3) return fail$4(ERROR_CODES.invalidRequest, { quantity: "out_of_range" });
-	if (!Number.isFinite(unitPrice) || unitPrice <= 0) return fail$4(ERROR_CODES.invalidRequest, { unitPrice: "must_be_positive" });
+	if (city.buildings.filter((b) => b.type === "trade_depot" && b.status === "active").length === 0) return fail$3(ERROR_CODES.tradeDepotRequired);
+	if (!isStorableId(itemId)) return fail$3(ERROR_CODES.itemNotTradable, { itemId: "not_tradable" });
+	if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1e3) return fail$3(ERROR_CODES.invalidRequest, { quantity: "out_of_range" });
+	if (!Number.isFinite(unitPrice) || unitPrice <= 0) return fail$3(ERROR_CODES.invalidRequest, { unitPrice: "must_be_positive" });
 	if (side === "sell") {
-		if ((city.inventory[itemId] ?? 0) < quantity) return fail$4(ERROR_CODES.invalidRequest, { quantity: "insufficient_inventory" });
-	} else if (city.simoleons < quantity * unitPrice) return fail$4(ERROR_CODES.invalidRequest, { quantity: "insufficient_simoleons" });
+		if ((city.inventory[itemId] ?? 0) < quantity) return fail$3(ERROR_CODES.invalidRequest, { quantity: "insufficient_inventory" });
+	} else if (city.simoleons < quantity * unitPrice) return fail$3(ERROR_CODES.invalidRequest, { quantity: "insufficient_simoleons" });
 	const all = await allOrders(r);
 	const myOpen = all.filter((o) => o.accountId === accountId && o.status === "open");
-	if (myOpen.length >= 20) return fail$4(ERROR_CODES.openOrderLimit);
-	if (myOpen.length >= totalDepotSlots(city)) return fail$4(ERROR_CODES.slotsFull);
+	if (myOpen.length >= 20) return fail$3(ERROR_CODES.openOrderLimit);
+	if (myOpen.length >= totalDepotSlots(city)) return fail$3(ERROR_CODES.slotsFull);
 	const opposite = side === "buy" ? "sell" : "buy";
-	if (myOpen.some((o) => o.itemId === itemId && o.regionId === regionId && o.side === opposite && (side === "buy" ? o.unitPrice <= unitPrice : o.unitPrice >= unitPrice))) return fail$4(ERROR_CODES.selfTrade);
+	if (myOpen.some((o) => o.itemId === itemId && o.regionId === regionId && o.side === opposite && (side === "buy" ? o.unitPrice <= unitPrice : o.unitPrice >= unitPrice))) return fail$3(ERROR_CODES.selfTrade);
 	if (listingId !== void 0) {
-		if (!all.find((o) => o.id === listingId && o.regionId === regionId && o.itemId === itemId && o.side === "sell" && o.status === "open" && o.expiresAt > now && o.unitPrice === unitPrice && remaining(o) >= quantity)) return fail$4(ERROR_CODES.listingUnavailable, { listingId: "unavailable" });
+		if (!all.find((o) => o.id === listingId && o.regionId === regionId && o.itemId === itemId && o.side === "sell" && o.status === "open" && o.expiresAt > now && o.unitPrice === unitPrice && remaining(o) >= quantity)) return fail$3(ERROR_CODES.listingUnavailable, { listingId: "unavailable" });
 	}
 	await expireOrders({
 		regionId,
@@ -26860,7 +34085,7 @@ async function placeOrder(input) {
 		...book.sells.map((o) => o.accountId),
 		accountId
 	])], now) });
-	if (result.error) return fail$4(ERROR_CODES.invalidRequest, { match: result.error.code });
+	if (result.error) return fail$3(ERROR_CODES.invalidRequest, { match: result.error.code });
 	const filled = result.executions.reduce((n, e) => n + e.quantity, 0);
 	const final = {
 		...incoming,
@@ -26945,7 +34170,7 @@ async function placeOrder(input) {
 			if (input.idempotencyKey !== void 0) {}
 		}
 	});
-	if (!committed.ok) return fail$4(committed.error);
+	if (!committed.ok) return fail$3(committed.error);
 	const makerIds = [.../* @__PURE__ */ new Set([...items.keys(), ...coins.keys()])].filter((id) => id !== accountId).sort();
 	for (const id of makerIds) {
 		const mi = items.get(id) ?? 0;
@@ -26979,9 +34204,9 @@ async function cancelOrder(input) {
 	const { accountId, orderId } = input;
 	const r = getRedis();
 	const doc = await docGet(TABLE$2, orderId, r);
-	if (!doc || doc.accountId !== accountId) return fail$4(ERROR_CODES.notFound);
+	if (!doc || doc.accountId !== accountId) return fail$3(ERROR_CODES.notFound);
 	const order = toMarketOrder(doc);
-	if (order.status !== "open") return fail$4(ERROR_CODES.invalidRequest, { orderId: "not_open" });
+	if (order.status !== "open") return fail$3(ERROR_CODES.invalidRequest, { orderId: "not_open" });
 	await returnEscrow(order, r, now);
 	doc.status = "cancelled";
 	await saveOrder(doc, r);
@@ -26994,7 +34219,7 @@ async function cancelOrder(input) {
 	await recordOperation(accountId, now, r);
 	await commitDelta(accountId, (s) => s, "market_cancel_noop", now, r);
 	const loaded = await loadCity(accountId, { redis: r });
-	if (!loaded.ok) return fail$4(ERROR_CODES.notFound);
+	if (!loaded.ok) return fail$3(ERROR_CODES.notFound);
 	return {
 		ok: true,
 		order: {
@@ -27216,7 +34441,7 @@ var GET$15 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 // lib/game/maxisManor.ts
 /** Default (locked, none built) state used when a city has no `maxisManor` field. */
 var EMPTY_MAXIS_MANOR = { level: 0 };
-function fail$3(code, message, extra = {}) {
+function fail$2(code, message, extra = {}) {
 	return {
 		ok: false,
 		error: {
@@ -27242,15 +34467,15 @@ function nextMaxisManorCost(state) {
 function performMaxisManorAction(city, action, now = Date.now(), idempotencyKey) {
 	const duplicate = duplicateAction(city, idempotencyKey);
 	if (duplicate) return duplicate;
-	if (typeof action !== "object" || action === null || action.type !== "build") return fail$3("invalid_state", "Invalid input 'action': expected an action of type 'build'.");
-	if (!maxisManorAvailable(city)) return fail$3("locked", `Manor is locked. Requires level 22 and a completed Vu Tower.`, { details: {
+	if (typeof action !== "object" || action === null || action.type !== "build") return fail$2("invalid_state", "Invalid input 'action': expected an action of type 'build'.");
+	if (!maxisManorAvailable(city)) return fail$2("locked", `Manor is locked. Requires level 22 and a completed Vu Tower.`, { details: {
 		requiredLevel: 22,
 		currentLevel: city.level
 	} });
 	const current = maxisManorStateOf(city);
 	const cost = nextMaxisManorCost(current);
-	if (cost === null) return fail$3("limit_reached", `Invalid input 'level': at most 7 Manors can be built.`);
-	if (city.cityCash < cost) return fail$3("unaffordable", "Missing input 'cityCash': not enough SimCash.", { details: { shortfall: cost - city.cityCash } });
+	if (cost === null) return fail$2("limit_reached", `Invalid input 'level': at most 7 Manors can be built.`);
+	if (city.cityCash < cost) return fail$2("unaffordable", "Missing input 'cityCash': not enough SimCash.", { details: { shortfall: cost - city.cityCash } });
 	const paid = spendCurrency(city, "cityCash", cost, "construction_cost", "Build Manor", now, idempotencyKey);
 	if (!paid.ok) return {
 		ok: false,
@@ -28145,261 +35370,6 @@ var POST$13 = withDatabaseGuard(withAuth(async (req, ctx) => {
 		});
 	})(req, ctx);
 }));
-// lib/game/regionEvents.ts
-/**
-* Regional_Event templates and pure logic (Req 23). Events recur on a fixed
-* cycle anchored at EVENT_EPOCH_MS, so the start and end of the event window
-* containing a Server_Time depend only on the template and that time (23.1).
-* All times are whole seconds in ms.
-*/
-var EVENT_EPOCH_MS = 17e11;
-var HOUR = 36e5;
-var EVENT_TEMPLATES = [{
-	id: "builders_rush",
-	name: "Builders' Rush",
-	periodMs: 24 * HOUR,
-	durationMs: 6 * HOUR,
-	points: {
-		placeBuilding: 10,
-		upgradeBuilding: 15,
-		expandPlot: 25
-	},
-	tiers: [
-		{
-			maxRank: 1,
-			simoleons: 1e3
-		},
-		{
-			maxRank: 3,
-			simoleons: 500
-		},
-		{
-			maxRank: 10,
-			simoleons: 200
-		}
-	],
-	participation: 50
-}, {
-	id: "production_sprint",
-	name: "Production Sprint",
-	periodMs: 12 * HOUR,
-	durationMs: 3 * HOUR,
-	points: {
-		startProductionJob: 5,
-		startFactoryJob: 8,
-		startCraftJob: 8,
-		collectBuildingOutput: 3
-	},
-	tiers: [
-		{
-			maxRank: 1,
-			simoleons: 600
-		},
-		{
-			maxRank: 3,
-			simoleons: 300
-		},
-		{
-			maxRank: 10,
-			simoleons: 120
-		}
-	],
-	participation: 30
-}];
-function getTemplate(id) {
-	return EVENT_TEMPLATES.find((t) => t.id === id);
-}
-/**
-* The most recent event window of `template` that has started at `serverTime`
-* (it may already have ended). Deterministic: same inputs, same output.
-*/
-function eventWindow(template, serverTime) {
-	const t = Math.floor(serverTime / 1e3) * 1e3;
-	const startsAt = EVENT_EPOCH_MS + Math.floor((t - EVENT_EPOCH_MS) / template.periodMs) * template.periodMs;
-	return {
-		startsAt,
-		endsAt: startsAt + template.durationMs
-	};
-}
-/** The window containing `serverTime`, or null when the template is between windows. */
-function activeWindow(template, serverTime) {
-	const w = eventWindow(template, serverTime);
-	return serverTime >= w.startsAt && serverTime < w.endsAt ? w : null;
-}
-/** Points the template awards for an Action kind (0 when it does not qualify). */
-function pointsFor(template, actionKind) {
-	const p = Object.prototype.hasOwnProperty.call(template.points, actionKind) ? template.points[actionKind] : 0;
-	return Number.isFinite(p) && p > 0 ? p : 0;
-}
-/**
-* Adds an Action's points to a participant's score. An Action at or after
-* `endsAt` (or before `startsAt`), or one that earns no points, leaves the
-* scores unchanged (Req 23.7). Returns the same object in that case.
-*/
-function addScore(scores, template, window, accountId, actionKind, actionTime) {
-	if (actionTime < window.startsAt || actionTime >= window.endsAt) return scores;
-	const pts = pointsFor(template, actionKind);
-	if (pts === 0) return scores;
-	const prev = scores[accountId]?.points ?? 0;
-	return {
-		...scores,
-		[accountId]: {
-			points: prev + pts,
-			reachedAt: actionTime
-		}
-	};
-}
-/** Ranks participants with score > 0 by the Req 21.5 rule; zero scores are excluded (Req 23.4). */
-function rankScores(scores) {
-	return rankEntries(Object.entries(scores).filter(([, s]) => s.points > 0).map(([accountId, s]) => ({
-		accountId,
-		value: s.points,
-		reachedAt: s.reachedAt
-	})));
-}
-/** Simoleons for a rank under the template's tiers. */
-function rewardForRank(template, rank) {
-	for (const tier of template.tiers) if (rank <= tier.maxRank) return tier.simoleons;
-	return template.participation;
-}
-/**
-* Rewards owed by an ended event: one entry per ranked participant that is not
-* already in `alreadyRewarded` (Req 23.3, 23.4, 23.6).
-*/
-function planRewards(template, scores, alreadyRewarded) {
-	const done = new Set(alreadyRewarded);
-	return rankScores(scores).filter((e) => !done.has(e.accountId)).map((e) => ({
-		accountId: e.accountId,
-		rank: e.rank,
-		simoleons: rewardForRank(template, e.rank)
-	})).filter((r) => r.simoleons > 0);
-}
-// lib/server/regionEvents.ts
-var regionEvents_exports = /* @__PURE__ */ __exportAll({
-	recordEventAction: () => recordEventAction,
-	settleDueEvents: () => settleDueEvents
-});
-var TABLE$1 = "event";
-async function allEvents(r = getRedis()) {
-	return tableAll(TABLE$1, r);
-}
-async function saveEvent(e, r) {
-	await docSet(TABLE$1, e.id, e, r);
-}
-/** Creates the region's active event windows lazily (Req 23.1, 23.2). */
-async function ensureActiveEvents(_db, regionId, now) {
-	const r = getRedis();
-	const existing = await allEvents(r);
-	for (const t of EVENT_TEMPLATES) {
-		const win = activeWindow(t, now);
-		if (!win) continue;
-		if (existing.some((e) => e.templateId === t.id && e.regionId === regionId && e.startsAt === win.startsAt && !e.settled)) continue;
-		await saveEvent({
-			id: `${regionId}:${t.id}:${win.startsAt}`,
-			regionId,
-			templateId: t.id,
-			startsAt: win.startsAt,
-			endsAt: win.endsAt,
-			scores: {},
-			rewarded: [],
-			settled: false
-		}, r);
-	}
-}
-/** Scores one Action against every active event of the region (Req 23.7). Runs inside the Action commit. */
-async function recordEventAction(_db, accountId, regionId, actionKind, now = Date.now()) {
-	if (!EVENT_TEMPLATES.some((t) => t.points[actionKind] > 0)) return;
-	const r = getRedis();
-	const events = (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now);
-	for (const e of events) {
-		const t = getTemplate(e.templateId);
-		if (!t) continue;
-		if ((t.points[actionKind] ?? 0) <= 0) continue;
-		e.scores = addScore(e.scores, t, {
-			startsAt: e.startsAt,
-			endsAt: e.endsAt
-		}, accountId, actionKind, now);
-		await saveEvent(e, r);
-	}
-}
-/** Settles due events: ranks scores, grants tier rewards once per account (Req 23.3-23.6). */
-async function settleDueEvents(now = Date.now(), filter = {}) {
-	const r = getRedis();
-	const due = (await allEvents(r)).filter((e) => !e.settled && e.endsAt <= now && (!filter.regionId || e.regionId === filter.regionId));
-	let settled = 0;
-	for (const e of due) {
-		const t = getTemplate(e.templateId);
-		if (!t) {
-			e.settled = true;
-			await saveEvent(e, r);
-			continue;
-		}
-		const plan = planRewards(t, e.scores, e.rewarded);
-		for (const reward of plan) {
-			if (e.rewarded.includes(reward.accountId)) continue;
-			const loaded = await loadCity(reward.accountId, { redis: r });
-			if (!loaded.ok) continue;
-			const before = loaded.city.state;
-			const after = {
-				...before,
-				simoleons: Math.min(CURRENCY.cap, before.simoleons + reward.simoleons)
-			};
-			if ((await commitCity(reward.accountId, after, loaded.city.version, {
-				redis: r,
-				extra: async (txn) => {
-					await writeLedger(txn, reward.accountId, loaded.city.id, before, after, `event_reward:${e.templateId}`, now);
-					await writeAudit(txn, reward.accountId, "event_reward", {
-						eventId: e.id,
-						simoleons: reward.simoleons
-					}, now);
-				}
-			})).ok) e.rewarded.push(reward.accountId);
-		}
-		e.settled = true;
-		await saveEvent(e, r);
-		settled++;
-	}
-	return settled;
-}
-/** Active events of the Account's Region (creates them lazily, settles due ones first). */
-async function listActiveEvents(accountId, now = Date.now()) {
-	const r = getRedis();
-	const regionId = (await allCityMeta(r)).find((m) => m.accountId === accountId)?.regionId ?? null;
-	if (!regionId) return {
-		ok: false,
-		error: ERROR_CODES.notFound,
-		fields: { region: "no_region" }
-	};
-	await settleDueEvents(now, { regionId });
-	await ensureActiveEvents(r, regionId, now);
-	const events = [];
-	for (const row of (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now).sort((a, b) => a.endsAt - b.endsAt)) {
-		const t = getTemplate(row.templateId);
-		if (!t) continue;
-		const ranked = rankScores(row.scores);
-		const own = ranked.find((e2) => e2.accountId === accountId);
-		events.push({
-			id: row.id,
-			templateId: row.templateId,
-			name: t.name,
-			startsAt: row.startsAt,
-			endsAt: row.endsAt,
-			remainingSeconds: Math.max(0, Math.ceil((row.endsAt - now) / 1e3)),
-			ownScore: row.scores[accountId]?.points ?? 0,
-			ownRank: own?.rank ?? null,
-			top: ranked.slice(0, 10).map((e2) => ({
-				rank: e2.rank,
-				accountId: e2.accountId,
-				score: e2.value
-			}))
-		});
-	}
-	return {
-		ok: true,
-		events,
-		serverTime: now
-	};
-}
 // app/api/region/events/route.ts
 var route_exports$20 = /* @__PURE__ */ __exportAll({
 	GET: () => GET$10,
@@ -28528,13 +35498,12 @@ function computeRewards(contributors, reward) {
 	return out;
 }
 // lib/server/projects.ts
-var projects_exports = /* @__PURE__ */ __exportAll({ settleDueProjects: () => settleDueProjects });
-var fail$2 = (error, fields) => ({
+var fail$1 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
 });
-var TABLE = "project";
+var TABLE$1 = "project";
 function toProject(d, now) {
 	return {
 		id: d.id,
@@ -28555,7 +35524,7 @@ var progressOf = (p) => ({
 });
 async function saveProject(d, r) {
 	d.rev += 1;
-	await docSet(TABLE, d.id, d, r);
+	await docSet(TABLE$1, d.id, d, r);
 }
 async function setStatus(d, status, now, r) {
 	d.status = status;
@@ -28563,7 +35532,7 @@ async function setStatus(d, status, now, r) {
 	await writeAudit(r, null, `region_project_${status}`, { projectId: d.id }, now);
 }
 async function allProjects(r = getRedis()) {
-	return tableAll(TABLE, r);
+	return tableAll(TABLE$1, r);
 }
 /** Pays rewards to every contributor in proportion to their share (Req 22.4). */
 async function payRewards(project, now) {
@@ -28598,7 +35567,7 @@ async function payRewards(project, now) {
 /** Marks a due, incomplete project failed and queues each contributor's items for return (Req 22.6). */
 async function failProject(project, now) {
 	const r = getRedis();
-	const doc = await docGet(TABLE, project.id, r);
+	const doc = await docGet(TABLE$1, project.id, r);
 	if (!doc || doc.status !== "active") return;
 	for (const [accountId, items] of Object.entries(project.contributors)) for (let attempt = 0; attempt < 3; attempt++) {
 		const loaded = await loadCity(accountId, { redis: r });
@@ -28634,7 +35603,7 @@ async function settleDueProjects(now = Date.now(), filter = {}) {
 async function listProjects(accountId, now = Date.now()) {
 	const r = getRedis();
 	const meta = await cityMeta(accountId, r);
-	if (!meta?.regionId) return fail$2(ERROR_CODES.notFound);
+	if (!meta?.regionId) return fail$1(ERROR_CODES.notFound);
 	await settleDueProjects(now, { regionId: meta.regionId });
 	return {
 		ok: true,
@@ -28648,24 +35617,24 @@ async function contribute(input) {
 	const { accountId, projectId, itemId, quantity } = input;
 	const r = getRedis();
 	for (let attempt = 0; attempt < 4; attempt++) {
-		const doc = await docGet(TABLE, projectId, r);
-		if (!doc) return fail$2(ERROR_CODES.notFound);
+		const doc = await docGet(TABLE$1, projectId, r);
+		if (!doc) return fail$1(ERROR_CODES.notFound);
 		const project = toProject(doc, now);
 		const loaded = await loadCity(accountId, { redis: r });
-		if (!loaded.ok) return fail$2(ERROR_CODES.notFound);
-		if ((await cityMeta(accountId, r))?.regionId !== project.regionId) return fail$2(ERROR_CODES.notFound);
+		if (!loaded.ok) return fail$1(ERROR_CODES.notFound);
+		if ((await cityMeta(accountId, r))?.regionId !== project.regionId) return fail$1(ERROR_CODES.notFound);
 		if (project.status === "active" && project.deadline <= now) {
 			await failProject(project, now);
-			return fail$2(ERROR_CODES.invalidRequest, { project: "not_active" });
+			return fail$1(ERROR_CODES.invalidRequest, { project: "not_active" });
 		}
 		const city = settle(loaded.city.state, now).state;
 		const held = isStorableId(itemId) ? city.inventory[itemId] ?? 0 : 0;
 		const applied = applyContribution(progressOf(project), accountId, itemId, quantity, held, project.status === "active");
 		if (!applied.ok) switch (applied.error) {
-			case "insufficient_input": return fail$2(ERROR_CODES.insufficientInput, { quantity: "insufficient" });
-			case "project_inactive": return fail$2(ERROR_CODES.invalidRequest, { project: "not_active" });
-			case "item_not_required": return fail$2(ERROR_CODES.invalidRequest, { itemId: "not_required" });
-			default: return fail$2(ERROR_CODES.invalidRequest, { quantity: "invalid" });
+			case "insufficient_input": return fail$1(ERROR_CODES.insufficientInput, { quantity: "insufficient" });
+			case "project_inactive": return fail$1(ERROR_CODES.invalidRequest, { project: "not_active" });
+			case "item_not_required": return fail$1(ERROR_CODES.invalidRequest, { itemId: "not_required" });
+			default: return fail$1(ERROR_CODES.invalidRequest, { quantity: "invalid" });
 		}
 		const nextCity = {
 			...city,
@@ -28688,7 +35657,7 @@ async function contribute(input) {
 			lastSettledAt: new Date(now),
 			extra: async (txn) => {
 				await writeLedger(txn, accountId, loaded.city.id, loaded.city.state, nextCity, "region_project_contribute", now);
-				await docSet(TABLE, projectId, nextDoc, r);
+				await docSet(TABLE$1, projectId, nextDoc, r);
 				await writeAudit(txn, accountId, "region_project_contribution", {
 					projectId,
 					itemId,
@@ -28699,7 +35668,7 @@ async function contribute(input) {
 		});
 		if (!committed.ok) {
 			if (committed.error === ERROR_CODES.versionConflict) continue;
-			return fail$2(committed.error);
+			return fail$1(committed.error);
 		}
 		finalState = committed.city.state;
 		version = committed.city.version;
@@ -28742,7 +35711,7 @@ async function contribute(input) {
 			serverTime: now
 		};
 	}
-	return fail$2(ERROR_CODES.versionConflict);
+	return fail$1(ERROR_CODES.versionConflict);
 }
 // app/api/region/projects/[id]/contribute/route.ts
 var route_exports$18 = /* @__PURE__ */ __exportAll({
@@ -28832,159 +35801,6 @@ var GET$7 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 		serverTime
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
-// lib/game/seasons.ts
-var DAY = 864e5;
-var SEASON_EPOCH_MS = 17e11;
-var SEASON_CONFIG = {
-	lengthMs: 28 * DAY,
-	points: {
-		placeBuilding: 5,
-		upgradeBuilding: 8,
-		expandPlot: 12,
-		collectTaxes: 1
-	},
-	tiers: [
-		{
-			threshold: 50,
-			simoleons: 500
-		},
-		{
-			threshold: 150,
-			simoleons: 1500
-		},
-		{
-			threshold: 400,
-			simoleons: 4e3
-		}
-	]
-};
-/** Season number (0-based) containing `now`. */
-function seasonAt(now, cfg = SEASON_CONFIG) {
-	return Math.floor((now - SEASON_EPOCH_MS) / cfg.lengthMs);
-}
-function seasonEnd(season, cfg = SEASON_CONFIG) {
-	return SEASON_EPOCH_MS + (season + 1) * cfg.lengthMs;
-}
-/** Req 27.10: every reached, unclaimed tier index, ascending (includes all tiers crossed at once). */
-function claimableTiers(p, cfg = SEASON_CONFIG) {
-	const out = [];
-	cfg.tiers.forEach((t, i) => {
-		if (p.progress >= t.threshold && !p.claimed.includes(i)) out.push(i);
-	});
-	return out;
-}
-/** Req 27.10, 27.11: grants a reached tier once; otherwise rejects with a reason and no reward. */
-function claimTier(p, tier, cfg = SEASON_CONFIG) {
-	const t = cfg.tiers[tier];
-	if (!t) return {
-		ok: false,
-		error: "unknown_tier"
-	};
-	if (p.claimed.includes(tier)) return {
-		ok: false,
-		error: "tier_already_claimed"
-	};
-	if (p.progress < t.threshold) return {
-		ok: false,
-		error: "tier_not_reached"
-	};
-	return {
-		ok: true,
-		progress: {
-			...p,
-			claimed: [...p.claimed, tier]
-		},
-		simoleons: t.simoleons
-	};
-}
-// lib/server/seasons.ts
-var seasons_exports = /* @__PURE__ */ __exportAll({ recordSeasonAction: () => recordSeasonAction });
-var fail$1 = (error, fields) => ({
-	ok: false,
-	error,
-	fields
-});
-var seasonDocKey = (season, accountId) => `season:${season}:${accountId}`;
-async function readRow(r, season, accountId) {
-	return await docGet("season", seasonDocKey(season, accountId), r) ?? {
-		progress: 0,
-		claimed: [],
-		forfeited: [],
-		forfeitedAt: null
-	};
-}
-async function writeRow(r, season, accountId, row) {
-	await docSet("season", seasonDocKey(season, accountId), row, r);
-}
-function toProgress(season, row) {
-	return {
-		season,
-		progress: row.progress,
-		claimed: row.claimed
-	};
-}
-/** Adds the Config progress for a qualifying Action to the current Season (Req 27.9). */
-async function recordSeasonAction(db, accountId, actionKind, now = Date.now()) {
-	const pts = SEASON_CONFIG.points[actionKind];
-	if (!(pts > 0)) return;
-	const r = getRedis();
-	const season = seasonAt(now);
-	const row = await readRow(r, season, accountId);
-	row.progress += pts;
-	await writeRow(r, season, accountId, row);
-}
-async function getSeason(accountId, now = Date.now()) {
-	const season = seasonAt(now);
-	const p = toProgress(season, await readRow(getRedis(), season, accountId));
-	const open = new Set(claimableTiers(p));
-	const endsAt = seasonEnd(season);
-	return {
-		season,
-		endsAt,
-		remainingSeconds: Math.max(0, Math.ceil((endsAt - now) / 1e3)),
-		progress: p.progress,
-		tiers: SEASON_CONFIG.tiers.map((t, i) => ({
-			index: i,
-			threshold: t.threshold,
-			simoleons: t.simoleons,
-			claimable: open.has(i),
-			claimed: p.claimed.includes(i)
-		})),
-		serverTime: now
-	};
-}
-/** Req 27.10, 27.11: grants a reached tier of the current Season once. */
-async function claimSeasonTier(accountId, tier, now = Date.now()) {
-	const r = getRedis();
-	const loaded = await loadCity(accountId, { redis: r });
-	if (!loaded.ok) return fail$1(ERROR_CODES.notFound);
-	const season = seasonAt(now);
-	const row = await readRow(r, season, accountId);
-	const res = claimTier(toProgress(season, row), tier);
-	if (!res.ok) return fail$1(res.error === "unknown_tier" ? ERROR_CODES.notFound : ERROR_CODES.invalidRequest, { reason: res.error });
-	const before = loaded.city.state;
-	const after = {
-		...before,
-		simoleons: Math.min(CURRENCY.cap, before.simoleons + res.simoleons)
-	};
-	row.claimed = [...res.progress.claimed];
-	if (!(await commitCity(accountId, after, loaded.city.version, {
-		redis: r,
-		extra: async (txn) => {
-			await writeRow(r, season, accountId, row);
-			await writeLedger(txn, accountId, loaded.city.id, before, after, "season_reward", now);
-			await writeAudit(txn, accountId, "season_reward", {
-				season,
-				tier,
-				simoleons: res.simoleons
-			}, now);
-		}
-	})).ok) return fail$1(ERROR_CODES.versionConflict);
-	return {
-		ok: true,
-		simoleons: res.simoleons
-	};
-}
 // app/api/seasons/claim/route.ts
 var route_exports$15 = /* @__PURE__ */ __exportAll({
 	POST: () => POST$10,
@@ -29545,6 +36361,62 @@ var POST = readOnly;
 var PUT = readOnly;
 var PATCH = readOnly;
 var DELETE = readOnly;
+// lib/server/gamePost.ts
+/**
+* The permanent game post. Exactly one per installation: the post id is stored in Redis and a
+* counter acts as a lock, so a double-clicked menu item or a re-fired install trigger can't
+* create duplicates.
+*/
+var TABLE = "meta";
+var ID = "gamePost";
+var LOCK_KEY = "key:gamepost:lock";
+var GAME_POST_TITLE = "🏙️ Build Our City — Play Together";
+async function getGamePost(r = getRedis()) {
+	return docGet(TABLE, ID, r);
+}
+/** Creates (and pins) the game post if none exists. Safe to call repeatedly and concurrently. */
+async function ensureGamePost(r = getRedis()) {
+	const existing = await getGamePost(r);
+	if (existing) return {
+		created: false,
+		postId: existing.postId
+	};
+	const subredditName = context.subredditName;
+	if (!subredditName) return {
+		created: false,
+		postId: null,
+		reason: "no_subreddit"
+	};
+	if (await r.incrBy(LOCK_KEY, 1) !== 1) return {
+		created: false,
+		postId: null,
+		reason: "in_progress"
+	};
+	try {
+		const post = await reddit.submitCustomPost({
+			subredditName,
+			title: GAME_POST_TITLE,
+			entry: "default",
+			textFallback: { text: "Every member helps build one shared city. Open this post in the Reddit app or on new Reddit to play." }
+		});
+		await docSet(TABLE, ID, {
+			postId: post.id,
+			createdAt: Date.now()
+		}, r);
+		try {
+			await post.sticky();
+		} catch (e) {
+			console.warn("Could not pin the game post (needs moderator permission):", e);
+		}
+		return {
+			created: true,
+			postId: post.id
+		};
+	} catch (e) {
+		await r.del(LOCK_KEY);
+		throw e;
+	}
+}
 // src/server/index.ts
 /**
 * Devvit server entry. Mounts every existing `/api/...` route handler
@@ -29555,47 +36427,157 @@ var DELETE = readOnly;
 setSessionVerifier(devvitSessionVerifier);
 var app = new Hono();
 var routeModules = /* #__PURE__ */ Object.assign({
-	"../../app/api/airport/build/route.ts": route_exports$78,
-	"../../app/api/airport/claim/route.ts": route_exports$77,
-	"../../app/api/airport/dispatch/route.ts": route_exports$76,
-	"../../app/api/airport/route.ts": route_exports$75,
-	"../../app/api/airport/skip/route.ts": route_exports$74,
-	"../../app/api/city/action/route.ts": route_exports$73,
-	"../../app/api/city/migrate/route.ts": route_exports$72,
-	"../../app/api/city/route.ts": route_exports$71,
-	"../../app/api/city/satellite/route.ts": route_exports$70,
-	"../../app/api/city/transfer/route.ts": route_exports$69,
-	"../../app/api/city-wars/attack/route.ts": route_exports$68,
-	"../../app/api/city-wars/disaster/route.ts": route_exports$67,
-	"../../app/api/city-wars/matchmake/route.ts": route_exports$66,
-	"../../app/api/city-wars/monster/attack/route.ts": route_exports$65,
-	"../../app/api/city-wars/repair/route.ts": route_exports$64,
-	"../../app/api/city-wars/route.ts": route_exports$63,
-	"../../app/api/clubs/chat/route.ts": route_exports$62,
-	"../../app/api/clubs/route.ts": route_exports$61,
-	"../../app/api/community/action/route.ts": route_exports$60,
-	"../../app/api/community/city/route.ts": route_exports$59,
-	"../../app/api/community/feed/route.ts": route_exports$58,
-	"../../app/api/community/me/route.ts": route_exports$57,
-	"../../app/api/competitions/route.ts": route_exports$56,
-	"../../app/api/competitions/votes/route.ts": route_exports$55,
-	"../../app/api/contest/claim/route.ts": route_exports$54,
-	"../../app/api/contest/pick/route.ts": route_exports$53,
-	"../../app/api/contest/reroll/route.ts": route_exports$52,
-	"../../app/api/contest/route.ts": route_exports$51,
-	"../../app/api/contracts/[id]/[action]/route.ts": route_exports$50,
-	"../../app/api/contracts/route.ts": route_exports$49,
-	"../../app/api/design-challenges/claim/route.ts": route_exports$48,
-	"../../app/api/design-challenges/route.ts": route_exports$47,
-	"../../app/api/epic-projects/collect/route.ts": route_exports$46,
-	"../../app/api/epic-projects/route.ts": route_exports$45,
-	"../../app/api/epic-projects/select/route.ts": route_exports$44,
-	"../../app/api/epic-projects/start/route.ts": route_exports$43,
-	"../../app/api/epic-projects/task/route.ts": route_exports$42,
-	"../../app/api/epic-projects/upgrade/route.ts": route_exports$41,
-	"../../app/api/friends/gift/route.ts": route_exports$40,
-	"../../app/api/friends/route.ts": route_exports$39,
-	"../../app/api/friends/search/route.ts": route_exports$38,
+	"../../app/api/airport/build/route.ts": route_exports$188,
+	"../../app/api/airport/claim/route.ts": route_exports$187,
+	"../../app/api/airport/dispatch/route.ts": route_exports$186,
+	"../../app/api/airport/route.ts": route_exports$185,
+	"../../app/api/airport/skip/route.ts": route_exports$184,
+	"../../app/api/city/action/route.ts": route_exports$183,
+	"../../app/api/city/migrate/route.ts": route_exports$182,
+	"../../app/api/city/route.ts": route_exports$181,
+	"../../app/api/city/satellite/route.ts": route_exports$180,
+	"../../app/api/city/transfer/route.ts": route_exports$179,
+	"../../app/api/city-wars/attack/route.ts": route_exports$178,
+	"../../app/api/city-wars/disaster/route.ts": route_exports$177,
+	"../../app/api/city-wars/matchmake/route.ts": route_exports$176,
+	"../../app/api/city-wars/monster/attack/route.ts": route_exports$175,
+	"../../app/api/city-wars/repair/route.ts": route_exports$174,
+	"../../app/api/city-wars/route.ts": route_exports$173,
+	"../../app/api/clubs/chat/route.ts": route_exports$172,
+	"../../app/api/clubs/route.ts": route_exports$171,
+	"../../app/api/community/action/route.ts": route_exports$170,
+	"../../app/api/community/activity/route.ts": route_exports$169,
+	"../../app/api/community/admin/route.ts": route_exports$168,
+	"../../app/api/community/city/route.ts": route_exports$167,
+	"../../app/api/community/feed/route.ts": route_exports$166,
+	"../../app/api/community/leaderboard/route.ts": route_exports$165,
+	"../../app/api/community/me/route.ts": route_exports$164,
+	"../../app/api/community/mod/route.ts": route_exports$163,
+	"../../app/api/community/storage-expansion/route.ts": route_exports$162,
+	"../../app/api/community/treasury/route.ts": route_exports$161,
+	"../../app/api/competitions/route.ts": route_exports$160,
+	"../../app/api/competitions/votes/route.ts": route_exports$159,
+	"../../app/api/contest/claim/route.ts": route_exports$158,
+	"../../app/api/contest/pick/route.ts": route_exports$157,
+	"../../app/api/contest/reroll/route.ts": route_exports$156,
+	"../../app/api/contest/route.ts": route_exports$155,
+	"../../app/api/contracts/[id]/[action]/route.ts": route_exports$154,
+	"../../app/api/contracts/route.ts": route_exports$153,
+	"../../app/api/design-challenges/claim/route.ts": route_exports$152,
+	"../../app/api/design-challenges/route.ts": route_exports$151,
+	"../../app/api/epic-projects/collect/route.ts": route_exports$150,
+	"../../app/api/epic-projects/route.ts": route_exports$149,
+	"../../app/api/epic-projects/select/route.ts": route_exports$148,
+	"../../app/api/epic-projects/start/route.ts": route_exports$147,
+	"../../app/api/epic-projects/task/route.ts": route_exports$146,
+	"../../app/api/epic-projects/upgrade/route.ts": route_exports$145,
+	"../../app/api/friends/gift/route.ts": route_exports$144,
+	"../../app/api/friends/route.ts": route_exports$143,
+	"../../app/api/friends/search/route.ts": route_exports$142,
+	"../../app/api/global/awards/route.ts": route_exports$141,
+	"../../app/api/global/cities/[cityId]/awards/route.ts": route_exports$140,
+	"../../app/api/global/cities/[cityId]/bookmark/route.ts": route_exports$139,
+	"../../app/api/global/cities/[cityId]/follow/route.ts": route_exports$138,
+	"../../app/api/global/cities/[cityId]/review/route.ts": route_exports$137,
+	"../../app/api/global/cities/[cityId]/reviews/route.ts": route_exports$136,
+	"../../app/api/global/cities/[cityId]/route.ts": route_exports$135,
+	"../../app/api/global/cities/[cityId]/snapshot/route.ts": route_exports$134,
+	"../../app/api/global/cities/[cityId]/visit/route.ts": route_exports$133,
+	"../../app/api/global/cities/route.ts": route_exports$132,
+	"../../app/api/global/compare/route.ts": route_exports$131,
+	"../../app/api/global/deliveries/[deliveryId]/ack/route.ts": route_exports$130,
+	"../../app/api/global/deliveries/route.ts": route_exports$129,
+	"../../app/api/global/diplomacy/invitations/[invitationId]/cancel/route.ts": route_exports$128,
+	"../../app/api/global/diplomacy/invitations/[invitationId]/respond/route.ts": route_exports$127,
+	"../../app/api/global/diplomacy/invitations/route.ts": route_exports$126,
+	"../../app/api/global/diplomacy/missions/[missionId]/status/route.ts": route_exports$125,
+	"../../app/api/global/diplomacy/missions/route.ts": route_exports$124,
+	"../../app/api/global/diplomacy/relations/[a]/[b]/route.ts": route_exports$123,
+	"../../app/api/global/diplomacy/relations/route.ts": route_exports$122,
+	"../../app/api/global/diplomacy/reputation/[cityId]/route.ts": route_exports$121,
+	"../../app/api/global/diplomacy/reputation/route.ts": route_exports$120,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/cancel/route.ts": route_exports$119,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/community-approve/route.ts": route_exports$118,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/decide/route.ts": route_exports$117,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/revise/route.ts": route_exports$116,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/route.ts": route_exports$115,
+	"../../app/api/global/diplomacy/treaties/[treatyId]/withdraw/route.ts": route_exports$114,
+	"../../app/api/global/diplomacy/treaties/route.ts": route_exports$113,
+	"../../app/api/global/diplomacy/violations/[violationId]/appeal/route.ts": route_exports$112,
+	"../../app/api/global/diplomacy/violations/route.ts": route_exports$111,
+	"../../app/api/global/disputes/[disputeId]/appeal/route.ts": route_exports$110,
+	"../../app/api/global/disputes/[disputeId]/public/route.ts": route_exports$109,
+	"../../app/api/global/disputes/[disputeId]/respond/route.ts": route_exports$108,
+	"../../app/api/global/disputes/[disputeId]/route.ts": route_exports$107,
+	"../../app/api/global/disputes/route.ts": route_exports$106,
+	"../../app/api/global/economy/balance/route.ts": route_exports$105,
+	"../../app/api/global/economy/treasury/route.ts": route_exports$104,
+	"../../app/api/global/events/[eventId]/participate/route.ts": route_exports$103,
+	"../../app/api/global/events/[eventId]/route.ts": route_exports$102,
+	"../../app/api/global/events/route.ts": route_exports$101,
+	"../../app/api/global/governance/audit/[kind]/route.ts": route_exports$100,
+	"../../app/api/global/governance/audit/route.ts": route_exports$99,
+	"../../app/api/global/governance/constitution/route.ts": route_exports$98,
+	"../../app/api/global/governance/council/route.ts": route_exports$97,
+	"../../app/api/global/governance/proposals/[proposalId]/route.ts": route_exports$96,
+	"../../app/api/global/governance/proposals/[proposalId]/vote/route.ts": route_exports$95,
+	"../../app/api/global/governance/proposals/route.ts": route_exports$94,
+	"../../app/api/global/governance/rules/route.ts": route_exports$93,
+	"../../app/api/global/governance/treasury-ops/[opId]/decide/route.ts": route_exports$92,
+	"../../app/api/global/governance/treasury-ops/route.ts": route_exports$91,
+	"../../app/api/global/leaderboard/route.ts": route_exports$90,
+	"../../app/api/global/market/book/route.ts": route_exports$89,
+	"../../app/api/global/market/my-orders/route.ts": route_exports$88,
+	"../../app/api/global/market/orders/[orderId]/cancel/route.ts": route_exports$87,
+	"../../app/api/global/market/orders/route.ts": route_exports$86,
+	"../../app/api/global/market/stats/route.ts": route_exports$85,
+	"../../app/api/global/marketplace/deliveries/route.ts": route_exports$84,
+	"../../app/api/global/marketplace/history/prices/route.ts": route_exports$83,
+	"../../app/api/global/marketplace/history/route.ts": route_exports$82,
+	"../../app/api/global/marketplace/listings/[listingId]/cancel/route.ts": route_exports$81,
+	"../../app/api/global/marketplace/listings/[listingId]/purchase/route.ts": route_exports$80,
+	"../../app/api/global/marketplace/listings/[listingId]/route.ts": route_exports$79,
+	"../../app/api/global/marketplace/listings/route.ts": route_exports$78,
+	"../../app/api/global/marketplace/my-listings/route.ts": route_exports$77,
+	"../../app/api/global/marketplace/my-purchases/route.ts": route_exports$76,
+	"../../app/api/global/marketplace/my-sales/route.ts": route_exports$75,
+	"../../app/api/global/marketplace/returns/route.ts": route_exports$74,
+	"../../app/api/global/marketplace/stats/route.ts": route_exports$73,
+	"../../app/api/global/me/bookmarks/route.ts": route_exports$72,
+	"../../app/api/global/me/following/route.ts": route_exports$71,
+	"../../app/api/global/metrics/route.ts": route_exports$70,
+	"../../app/api/global/news/route.ts": route_exports$69,
+	"../../app/api/global/projects/[projectId]/cancel/route.ts": route_exports$68,
+	"../../app/api/global/projects/[projectId]/contribute/route.ts": route_exports$67,
+	"../../app/api/global/projects/[projectId]/contributors/route.ts": route_exports$66,
+	"../../app/api/global/projects/[projectId]/materials/[deliveryId]/ack/route.ts": route_exports$65,
+	"../../app/api/global/projects/[projectId]/materials/[deliveryId]/dispatch/route.ts": route_exports$64,
+	"../../app/api/global/projects/[projectId]/respond/route.ts": route_exports$63,
+	"../../app/api/global/projects/[projectId]/route.ts": route_exports$62,
+	"../../app/api/global/projects/[projectId]/withdraw/route.ts": route_exports$61,
+	"../../app/api/global/projects/contributors/route.ts": route_exports$60,
+	"../../app/api/global/projects/route.ts": route_exports$59,
+	"../../app/api/global/projects/templates/route.ts": route_exports$58,
+	"../../app/api/global/routes/[routeId]/maintain/route.ts": route_exports$57,
+	"../../app/api/global/routes/[routeId]/route.ts": route_exports$56,
+	"../../app/api/global/routes/[routeId]/status/route.ts": route_exports$55,
+	"../../app/api/global/routes/proposals/[proposalId]/contribute/route.ts": route_exports$54,
+	"../../app/api/global/routes/proposals/[proposalId]/decide/route.ts": route_exports$53,
+	"../../app/api/global/routes/proposals/[proposalId]/revise/route.ts": route_exports$52,
+	"../../app/api/global/routes/proposals/[proposalId]/route.ts": route_exports$51,
+	"../../app/api/global/routes/proposals/[proposalId]/withdraw/route.ts": route_exports$50,
+	"../../app/api/global/routes/proposals/route.ts": route_exports$49,
+	"../../app/api/global/routes/propose/route.ts": route_exports$48,
+	"../../app/api/global/routes/route.ts": route_exports$47,
+	"../../app/api/global/sanctions/route.ts": route_exports$46,
+	"../../app/api/global/seasons/[seasonId]/challenge/route.ts": route_exports$45,
+	"../../app/api/global/seasons/[seasonId]/route.ts": route_exports$44,
+	"../../app/api/global/seasons/[seasonId]/submissions/route.ts": route_exports$43,
+	"../../app/api/global/seasons/[seasonId]/vote/route.ts": route_exports$42,
+	"../../app/api/global/seasons/route.ts": route_exports$41,
+	"../../app/api/global/shipments/[shipmentId]/cancel/route.ts": route_exports$40,
+	"../../app/api/global/shipments/route.ts": route_exports$39,
+	"../../app/api/global/treasury/transfer/route.ts": route_exports$38,
 	"../../app/api/health/route.ts": route_exports$37,
 	"../../app/api/leaderboards/[metric]/route.ts": route_exports$36,
 	"../../app/api/market/history/route.ts": route_exports$35,
@@ -29666,24 +36648,264 @@ app.post("/internal/health", (c) => c.json({
 	ok: true,
 	serverTime: Date.now()
 }));
-app.post("/internal/install", async (c) => {
+/**
+* onCommentCreate trigger: `!` admin commands on the shared community city.
+* Only moderators of r/simcity_test may use them:
+*   !level <n>      set level (xp reset to 0 — the minimum for that level)
+*   !xp <n>         set xp progress within the current level
+*   !simoleons <n>  set Simoleons
+*   !citycash <n>   set City Cash
+*   !population <n> set population
+*   !give <item> <qty>  add qty of a material/item to city inventory (`all` = every storable)
+*   !craft <recipe> [qty]  instantly produce a recipe's outputs (inputs consumed, no timer)
+*   !finish  instantly complete all construction, upgrades, jobs and plan stages
+*/
+var ADMIN_COMMENT_SUBREDDIT = "simcity_test";
+var ADMIN_COMMENT_COMMANDS = {
+	level: "level",
+	xp: "xp",
+	simoleons: "simoleons",
+	citycash: "cityCash",
+	population: "population"
+};
+app.post("/internal/admin/comment", async (c) => {
+	if (!adminMode()) return c.json({
+		ok: true,
+		ignored: "admin_mode_off"
+	});
+	const raw = await c.req.text().catch(() => "");
+	let body = null;
 	try {
-		const { ensureCommunityCity } = await Promise.resolve().then(() => community_exports);
-		const { ensureGamePost } = await import("./assets/gamePost-C3ZG0zSC.js");
-		await ensureCommunityCity();
-		const result = await ensureGamePost();
+		body = raw ? JSON.parse(raw) : null;
+	} catch {
+		body = null;
+	}
+	const comment = body?.comment ?? {};
+	const text = String(comment.body ?? "").trim();
+	if (!text.startsWith("!")) return c.json({
+		ok: true,
+		ignored: "not_command"
+	});
+	const sub = body?.subreddit ?? {};
+	const author = body?.author ?? {};
+	let ctxSub = "";
+	try {
+		ctxSub = context.subredditName ?? "";
+	} catch {
+		ctxSub = "";
+	}
+	const subName = String(sub.name ?? ctxSub);
+	const authorName = String(author.name ?? comment.author ?? "");
+	console.log("[admin-comment]", JSON.stringify({
+		text,
+		subName,
+		authorName,
+		keys: body ? Object.keys(body) : null
+	}));
+	const placeMatch = /^!place\s+([a-z0-9_]+)/i.exec(text);
+	if (placeMatch) {
+		if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) return c.json({
+			ok: true,
+			ignored: "not_allowed"
+		});
+		try {
+			if (!(await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()).some((m) => m.username.toLowerCase() === authorName.toLowerCase())) return c.json({
+				ok: true,
+				ignored: "not_mod"
+			});
+			const r = await placeCommunityBuilding(placeMatch[1].toLowerCase());
+			console.log("[admin-comment] place result", JSON.stringify(r));
+			return c.json(r.ok ? {
+				ok: true,
+				applied: r.applied
+			} : {
+				ok: false,
+				error: r.error
+			}, r.ok ? 200 : 400);
+		} catch (error) {
+			console.error("[admin-comment] place failed:", error);
+			return c.json({
+				ok: false,
+				error: "internal"
+			}, 500);
+		}
+	}
+	const giveMatch = /^!give\s+([a-z0-9_]+)\s+(\d+)/i.exec(text);
+	if (giveMatch) {
+		if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) return c.json({
+			ok: true,
+			ignored: "not_allowed"
+		});
+		try {
+			if (!(await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()).some((m) => m.username.toLowerCase() === authorName.toLowerCase())) return c.json({
+				ok: true,
+				ignored: "not_mod"
+			});
+			const r = await grantCommunityItems(giveMatch[1].toLowerCase(), Number(giveMatch[2]));
+			console.log("[admin-comment] give result", JSON.stringify(r));
+			return c.json(r.ok ? {
+				ok: true,
+				applied: r.applied
+			} : {
+				ok: false,
+				error: r.error
+			}, r.ok ? 200 : 400);
+		} catch (error) {
+			console.error("[admin-comment] give failed:", error);
+			return c.json({
+				ok: false,
+				error: "internal"
+			}, 500);
+		}
+	}
+	const craftMatch = /^!craft\s+([a-z0-9_]+)(?:\s+(\d+))?/i.exec(text);
+	if (craftMatch) {
+		if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) return c.json({
+			ok: true,
+			ignored: "not_allowed"
+		});
+		try {
+			if (!(await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()).some((m) => m.username.toLowerCase() === authorName.toLowerCase())) return c.json({
+				ok: true,
+				ignored: "not_mod"
+			});
+			const r = await craftCommunityRecipe(craftMatch[1].toLowerCase(), craftMatch[2] ? Number(craftMatch[2]) : 1);
+			console.log("[admin-comment] craft result", JSON.stringify(r));
+			return c.json(r.ok ? {
+				ok: true,
+				applied: r.applied
+			} : {
+				ok: false,
+				error: r.error
+			}, r.ok ? 200 : 400);
+		} catch (error) {
+			console.error("[admin-comment] craft failed:", error);
+			return c.json({
+				ok: false,
+				error: "internal"
+			}, 500);
+		}
+	}
+	if (/^!finish\b/i.test(text)) {
+		if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) return c.json({
+			ok: true,
+			ignored: "not_allowed"
+		});
+		try {
+			if (!(await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()).some((m) => m.username.toLowerCase() === authorName.toLowerCase())) return c.json({
+				ok: true,
+				ignored: "not_mod"
+			});
+			const r = await finishCommunityConstruction();
+			console.log("[admin-comment] finish result", JSON.stringify(r));
+			return c.json(r.ok ? {
+				ok: true,
+				applied: r.applied
+			} : {
+				ok: false,
+				error: r.error
+			}, r.ok ? 200 : 400);
+		} catch (error) {
+			console.error("[admin-comment] finish failed:", error);
+			return c.json({
+				ok: false,
+				error: "internal"
+			}, 500);
+		}
+	}
+	const match = /^!(\w+?)\s*(-?\d+(?:\.\d+)?)/.exec(text);
+	if (!match) {
+		console.log("[admin-comment] ignored: no command match");
 		return c.json({
 			ok: true,
-			...result
+			ignored: "no_match"
+		});
+	}
+	if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) {
+		console.log("[admin-comment] ignored: wrong subreddit or missing author", {
+			subName,
+			authorName
+		});
+		return c.json({
+			ok: true,
+			ignored: "not_allowed"
+		});
+	}
+	try {
+		if (!(await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()).some((m) => m.username.toLowerCase() === authorName.toLowerCase())) {
+			console.log("[admin-comment] ignored: not a moderator", { authorName });
+			return c.json({
+				ok: true,
+				ignored: "not_mod"
+			});
+		}
+		const field = ADMIN_COMMENT_COMMANDS[match[1].toLowerCase()];
+		if (!field) {
+			console.log("[admin-comment] ignored: unknown command", { cmd: match[1] });
+			return c.json({
+				ok: true,
+				ignored: "unknown_command"
+			});
+		}
+		const value = Number(match[2]);
+		const r = await applyCommunityAdminPatch(field === "level" ? { level: value } : { [field]: value });
+		console.log("[admin-comment] result", JSON.stringify(r));
+		return c.json({
+			ok: r.ok,
+			...r.ok ? { applied: r.applied } : { error: r.error }
+		});
+	} catch (error) {
+		console.error("[admin-comment] failed:", error);
+		return c.json({
+			ok: false,
+			error: "internal"
+		}, 500);
+	}
+});
+app.post("/internal/install", async (c) => {
+	try {
+		await ensureCommunityCity();
+		const result = await ensureGamePost();
+		const g = await ensureGlobalRegistration().catch(() => ({
+			ok: false,
+			error: "exception"
+		}));
+		let globalExtra = {};
+		if (g.ok) {
+			const hb = await globalHeartbeat().catch(() => null);
+			const snap = await publishGlobalSnapshot().catch(() => null);
+			globalExtra = {
+				heartbeat: hb?.ok === true,
+				snapshot: snap?.ok === true ? snap.snapshotVersion : snap && "error" in snap ? snap.error : "failed"
+			};
+		}
+		return c.json({
+			ok: true,
+			...result,
+			global: g.ok ? {
+				cityId: g.install.cityId,
+				...globalExtra
+			} : { error: "error" in g ? g.error : "failed" }
 		});
 	} catch (error) {
 		console.error("install failed:", error);
 		return c.json({ ok: false }, 500);
 	}
 });
+app.post("/internal/global/heartbeat", async (c) => {
+	try {
+		const r = await globalHeartbeat();
+		return c.json({
+			ok: r.ok,
+			...r.ok ? {} : { error: r.error }
+		});
+	} catch (error) {
+		console.error("global heartbeat failed:", error);
+		return c.json({ ok: false }, 500);
+	}
+});
 app.post("/internal/menu/create-post", async (c) => {
 	try {
-		const { ensureGamePost } = await import("./assets/gamePost-C3ZG0zSC.js");
 		const result = await ensureGamePost();
 		if (result.created) return c.json({ showToast: "Community city post created and pinned." });
 		if (result.postId) return c.json({ showToast: "The community city post already exists." });
@@ -29693,17 +36915,42 @@ app.post("/internal/menu/create-post", async (c) => {
 		return c.json({ showToast: "Could not create the game post. Check server logs." }, 500);
 	}
 });
+app.post("/internal/scheduler/reputation", async (c) => {
+	try {
+		const result = await runReputationJob(Date.now());
+		return c.json({
+			ok: true,
+			...result
+		});
+	} catch (error) {
+		console.error("reputation job failed:", error);
+		return c.json({ ok: false }, 500);
+	}
+});
+app.post("/internal/scheduler/marketplace", async (c) => {
+	try {
+		const result = await processMarketplaceSaga();
+		return c.json({
+			ok: true,
+			...result
+		});
+	} catch (error) {
+		console.error("marketplace saga failed:", error);
+		return c.json({ ok: false }, 500);
+	}
+});
 app.post("/internal/scheduler/daily", async (c) => {
-	const { settleDueProjects } = await Promise.resolve().then(() => projects_exports);
-	const { settleDueEvents } = await Promise.resolve().then(() => regionEvents_exports);
-	const { refreshLeaderboards } = await Promise.resolve().then(() => leaderboards_exports);
-	const { recordDailySnapshot } = await Promise.resolve().then(() => community_exports);
 	const now = Date.now();
 	const results = await Promise.allSettled([
 		settleDueProjects(now),
 		settleDueEvents(now),
 		refreshLeaderboards(0),
-		recordDailySnapshot(now)
+		recordDailySnapshot(now),
+		publishGlobalSnapshot(now).then((r) => ({ globalSnapshot: r.ok ? r.snapshotVersion : r.error })),
+		ensureCommunityCity(now).then(() => ensureDayAllocation(now)).then((a) => ({
+			allocationDay: a.day,
+			dailyBudget: a.budget
+		}))
 	]);
 	return c.json({
 		ok: true,
@@ -29846,6 +37093,14 @@ function createMemoryRedis() {
 				score
 			}));
 			items.sort((a, b) => a.score - b.score || a.member.localeCompare(b.member));
+			if (o?.by === "score") {
+				const bound = (v) => v === "-inf" ? -1e400 : v === "+inf" || v === "inf" ? 1e400 : Number(v);
+				const lo = bound(start);
+				const hi = bound(stop);
+				let ranged = items.filter((i) => i.score >= lo && i.score <= hi);
+				if (o.reverse) ranged = ranged.reverse();
+				return Promise.resolve(o.limit ? ranged.slice(o.limit.offset, o.limit.offset + o.limit.count) : ranged);
+			}
 			if (o?.reverse) items = items.slice().reverse();
 			const s = typeof start === "number" ? start : parseInt(start, 10);
 			const e = typeof stop === "number" ? stop : parseInt(stop, 10);
@@ -29944,4 +37199,4 @@ setSessionVerifier(async (req) => {
 });
 ensure(DEFAULT_ACCOUNT);
 var dev_default = server_default;
-export { dev_default as default, docSet as n, getRedis as r, docGet as t };
+export { dev_default as default };

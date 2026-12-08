@@ -23,6 +23,8 @@ export interface GlobalInstall {
   installKey: string
   snapshotVersion: number
   registeredAt: number
+  /** Last time ensureGlobalPresence ran a heartbeat/publish check. */
+  lastPresenceAt?: number
 }
 
 const INSTALL_TABLE = "global_install"
@@ -32,15 +34,27 @@ export type GlobalResult<T> =
   | ({ ok: true } & T)
   | { ok: false; error: string; status?: number; details?: Record<string, unknown> }
 
+/** process.env access that is safe inside the Devvit sandbox (no process). */
+function env(name: string): string | undefined {
+  try {
+    return typeof process !== "undefined" ? process.env?.[name] : undefined
+  } catch {
+    return undefined
+  }
+}
+
 async function globalConfig(): Promise<{ url: string; secret: string } | null> {
   try {
     const url = await settings.get<string>("mayors_world_api_url")
     const secret = await settings.get<string>("mayors_world_secret")
-    if (!url || !secret) return null
-    return { url: url.replace(/\/+$/, ""), secret }
+    if (url && secret) return { url: url.replace(/\/+$/, ""), secret }
   } catch {
-    return null
+    // outside Devvit (local dev server) settings are unavailable
   }
+  const url = env("MAYORS_WORLD_API_URL")
+  const secret = env("MAYORS_WORLD_SECRET")
+  if (!url || !secret) return null
+  return { url: url.replace(/\/+$/, ""), secret }
 }
 
 async function call<T = Record<string, unknown>>(
@@ -58,9 +72,9 @@ async function call<T = Record<string, unknown>>(
       method: opts.method ?? (opts.body !== undefined ? "POST" : "GET"),
       headers,
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
-      signal: AbortSignal.timeout(8000),
     })
-  } catch {
+  } catch (e) {
+    console.error(`global fetch failed ${opts.method ?? "GET"} ${cfg.url}${path}:`, e)
     return { ok: false, error: "global_unreachable" }
   }
   let json: Record<string, unknown> = {}
@@ -80,21 +94,40 @@ function subredditIdentity(): { subredditId: string; subredditName: string } | n
   try {
     const id = context.subredditId
     const name = context.subredditName
-    if (!id || !name) return null
-    return { subredditId: String(id), subredditName: String(name) }
+    if (id && name) return { subredditId: String(id), subredditName: String(name) }
   } catch {
-    return null
+    // outside Devvit there is no subreddit context
   }
+  const id = env("DEV_SUBREDDIT_ID")
+  const name = env("DEV_SUBREDDIT_NAME")
+  return id && name ? { subredditId: id, subredditName: name } : null
+}
+
+/**
+ * Reddit user id, or — only when local two-city dev mode is opted into via
+ * DEV_SUBREDDIT_ID (see scripts/dev-two-cities.sh) — the dev account id.
+ * Returns null for logged-out users in production.
+ */
+export function globalUserId(): string | null {
+  try {
+    const uid = context.userId
+    if (uid) return String(uid)
+  } catch {
+    // outside Devvit there is no reddit user context
+  }
+  if (!env("DEV_SUBREDDIT_ID")) return null
+  return env("DEV_ACCOUNT_ID") ?? "dev-mayor"
+}
+
+/** Dev-only reputation override for local two-city testing. */
+export function globalRankOverride(): string | null {
+  return env("DEV_SUBREDDIT_ID") ? (env("DEV_GLOBAL_RANK") ?? null) : null
 }
 
 /** memberRef asserted to the shared service; null when logged out. */
 export function globalMemberRef(cityId: string): string | null {
-  try {
-    const uid = context.userId
-    return uid ? `${cityId}:${uid}` : null
-  } catch {
-    return null
-  }
+  const uid = globalUserId()
+  return uid ? `${cityId}:${uid}` : null
 }
 
 async function saveInstall(patch: Partial<GlobalInstall>): Promise<GlobalInstall | null> {
@@ -169,6 +202,27 @@ export async function publishGlobalSnapshot(now: number = Date.now()): Promise<G
   })
   if (r.ok) await saveInstall({ snapshotVersion: version })
   return r.ok ? { ok: true, snapshotVersion: version } : r
+}
+
+/**
+ * Best-effort presence: register + heartbeat + first snapshot so this
+ * installation shows up online and visitable in the directory. Called from
+ * global reads; never throws and must not block the response.
+ */
+export async function ensureGlobalPresence(now: number = Date.now()): Promise<void> {
+  try {
+    const existing = await getInstall()
+    // Presence checks are cheap but not free; at most once per 10 minutes.
+    if (existing?.lastPresenceAt && now - existing.lastPresenceAt < 10 * 60 * 1000) return
+    await saveInstall({ lastPresenceAt: now })
+    const hb = await globalHeartbeat()
+    if (!hb.ok) return
+    await saveInstall({ lastPresenceAt: now })
+    const install = await getInstall()
+    if (install && install.snapshotVersion === 0) await publishGlobalSnapshot(now)
+  } catch {
+    // presence is best-effort
+  }
 }
 
 // ---------------------------------------------------------------------------

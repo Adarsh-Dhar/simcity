@@ -67,3 +67,35 @@ Admin (`Bearer <MW_ADMIN_TOKEN>`): `POST /v1/admin/cities/:cityId/status`.
 Tests: `node --test test/` (11 tests covering registration idempotency,
 snapshot versioning/allowlist, directory, social lifecycle, visits, admin,
 stale-heartbeat sweep).
+
+## Deploying for Devvit playtest (required for global features)
+
+Devvit server-side `fetch` is domain-allowlisted: custom domains in
+`devvit.json → permissions.http.domains` are reviewed by Reddit on
+upload/playtest (1–2 business days) and personal/tunnel domains
+(`*.ngrok-free.app`, trycloudflare, etc.) are not approvable. Until the
+deployment domain is approved, every global call fails with
+`global_unreachable`.
+
+1. Deploy this service to a host with a stable HTTPS domain, e.g.:
+   - `fly deploy` / `railway up` / `render.com` using the included
+     `Dockerfile` (mount a volume at `/data` for `MW_DATABASE_PATH`), or
+   - any VPS: `MW_GLOBAL_SECRET=… MW_ADMIN_TOKEN=… PORT=8787 node src/server.js`
+     behind Caddy/nginx with a real domain + TLS.
+2. Set `MW_GLOBAL_SECRET` (shared with the Devvit setting
+   `mayors_world_secret`) and `MW_ADMIN_TOKEN`.
+3. Add the exact hostname (no scheme, no wildcards) to
+   `permissions.http.domains` in `devvit.json` for **each** app copy, then
+   `devvit upload`/playtest to submit the domain for review.
+4. Set the app's `mayors_world_api_url` setting to `https://<domain>`.
+5. Check approval at https://developers.reddit.com/apps/<app-slug>/developer-settings.
+
+## Local two-city testing (no Reddit allowlist)
+
+`pnpm dev:two-cities` (scripts/dev-two-cities.sh) runs two local dev
+servers — city A on http://localhost:3100, city B on http://localhost:3101 —
+each with its own account, memory Redis and `DEV_SUBREDDIT_*` identity. Both
+register with the same shared service (configured via `MAYORS_WORLD_API_URL`
+/ `MAYORS_WORLD_SECRET` in `.env.local`) and can trade with each other.
+`DEV_GLOBAL_RANK=proven` is set for both so marketplace trades are not
+rank-gated while testing.

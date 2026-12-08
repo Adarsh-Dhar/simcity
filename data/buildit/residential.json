@@ -3373,7 +3373,7 @@
           "populationCapacity": 104,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -3473,7 +3473,7 @@
           "populationCapacity": 300,
           "materials": {
             "planks": 4,
-            "bricks": 2
+            "nails": 2
           },
           "simoleonCost": 0,
           "constructionSeconds": 1800,
@@ -3513,7 +3513,7 @@
           "populationCapacity": 400,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -3583,7 +3583,7 @@
           "populationCapacity": 104,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -3653,7 +3653,7 @@
           "populationCapacity": 400,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -3723,7 +3723,7 @@
           "populationCapacity": 400,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -3792,7 +3792,7 @@
           "populationCapacity": 125,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -3893,7 +3893,7 @@
           "populationCapacity": 120,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -3994,7 +3994,7 @@
           "populationCapacity": 125,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -4195,7 +4195,7 @@
           "populationCapacity": 120,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -4295,7 +4295,7 @@
           "populationCapacity": 120,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -4395,7 +4395,7 @@
           "populationCapacity": 120,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -4495,7 +4495,7 @@
           "populationCapacity": 120,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -4595,7 +4595,7 @@
           "populationCapacity": 120,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 300,
@@ -4701,7 +4701,7 @@
           "populationCapacity": 360,
           "materials": {
             "planks": 2,
-            "bricks": 1
+            "nails": 1
           },
           "simoleonCost": 0,
           "constructionSeconds": 600,

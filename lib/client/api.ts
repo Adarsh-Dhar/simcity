@@ -46,6 +46,14 @@ export const CLIENT_ERRORS = {
   invalidResponse: "invalid_response",
 } as const
 
+export interface CommunityAdminBody {
+  patch?: Record<string, unknown>
+  place?: string
+  give?: { item: string; qty: number }
+  craft?: { recipe: string; qty?: number }
+  finish?: true
+}
+
 export interface ApiFailure {
   ok: false
   /** Server ErrorCode, engine error code, or a CLIENT_ERRORS value. */
@@ -1282,6 +1290,8 @@ export interface ApiClient {
   pollCommunity(): Promise<{ ok: true; changed: boolean; me?: CommunityMe } | ApiFailure>
   /** GET /api/community/me: wallet, work orders and stats of the signed-in player. */
   communityMe(): Promise<{ ok: true; me: CommunityMe } | ApiFailure>
+  /** POST /api/community/admin: moderator-only shared-city admin actions. */
+  communityAdmin(body: CommunityAdminBody): Promise<{ ok: true; result: Record<string, unknown> } | ApiFailure>
   /** GET /api/community/activity: rank, points, progress toward the next rank and voting eligibility. */
   communityActivity(playerId?: string): Promise<{ ok: true; profile: ActivityProfile } | ApiFailure>
   /** GET /api/community/leaderboard: players ranked by verified activity score. */
@@ -1512,7 +1522,7 @@ export interface ApiClient {
   // --- end Mayor's Pass and Premium_Store ---
   // --- Mayor's World global network ---
   /** GET /api/global/cities: directory with search/filter/sort. */
-  getGlobalCities(query?: { search?: string; category?: string; status?: string; sort?: string; order?: string; limit?: number; offset?: number }): Promise<GlobalDirectoryResult | ApiFailure>
+  getGlobalCities(query?: { search?: string; category?: string; status?: string; sort?: string; order?: string; limit?: number; offset?: number; online?: string }): Promise<GlobalDirectoryResult | ApiFailure>
   /** GET /api/global/cities/:cityId: public profile. */
   getGlobalProfile(cityId: string): Promise<GlobalProfileResult | ApiFailure>
   /** GET /api/global/cities/:cityId/snapshot: raw snapshot payload. */
@@ -2191,6 +2201,12 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       const r = await simple("GET", "/api/community/me")
       if (isFailure(r)) return r
       return r.json?.ok === true && r.json.me ? { ok: true as const, me: r.json.me as CommunityMe } : failure(r)
+    },
+
+    async communityAdmin(body) {
+      const r = await simple("POST", "/api/community/admin", body)
+      if (isFailure(r)) return r
+      return r.json?.ok === true ? { ok: true as const, result: r.json as Record<string, unknown> } : failure(r)
     },
 
     async communityActivity(playerId) {

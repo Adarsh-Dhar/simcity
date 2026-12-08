@@ -2,6 +2,17 @@ import { Hono } from "hono"
 import { setSessionVerifier } from "../../lib/server/http"
 import { devvitSessionVerifier } from "../../lib/server/auth"
 import { context, reddit, createServer, getServerPort } from "@devvit/web/server"
+import { applyCommunityAdminPatch, craftCommunityRecipe, finishCommunityConstruction, grantCommunityItems, placeCommunityBuilding } from "../../lib/server/communityAdmin"
+import { ensureCommunityCity, recordDailySnapshot } from "../../lib/server/community"
+import { ensureGamePost } from "../../lib/server/gamePost"
+import { ensureGlobalRegistration, globalHeartbeat, publishGlobalSnapshot } from "../../lib/server/global"
+import { runReputationJob } from "../../lib/server/reputation"
+import { processMarketplaceSaga } from "../../lib/server/globalMarketplace"
+import { settleDueProjects } from "../../lib/server/projects"
+import { settleDueEvents } from "../../lib/server/regionEvents"
+import { refreshLeaderboards } from "../../lib/server/leaderboards"
+import { ensureDayAllocation } from "../../lib/server/treasury"
+import { adminMode } from "../../lib/server/adminMode"
 
 /**
  * Devvit server entry. Mounts every existing `/api/...` route handler
@@ -51,6 +62,9 @@ app.post("/internal/health", (c) => c.json({ ok: true, serverTime: Date.now() })
  *   !simoleons <n>  set Simoleons
  *   !citycash <n>   set City Cash
  *   !population <n> set population
+ *   !give <item> <qty>  add qty of a material/item to city inventory (`all` = every storable)
+ *   !craft <recipe> [qty]  instantly produce a recipe's outputs (inputs consumed, no timer)
+ *   !finish  instantly complete all construction, upgrades, jobs and plan stages
  */
 const ADMIN_COMMENT_SUBREDDIT = "simcity_test"
 const ADMIN_COMMENT_COMMANDS: Record<string, string> = {
@@ -62,6 +76,7 @@ const ADMIN_COMMENT_COMMANDS: Record<string, string> = {
 }
 
 app.post("/internal/admin/comment", async (c) => {
+  if (!adminMode()) return c.json({ ok: true, ignored: "admin_mode_off" })
   const raw = await c.req.text().catch(() => "")
   let body: Record<string, unknown> | null = null
   try {
@@ -87,8 +102,6 @@ app.post("/internal/admin/comment", async (c) => {
   const authorName = String(author.name ?? comment.author ?? "")
   console.log("[admin-comment]", JSON.stringify({ text, subName, authorName, keys: body ? Object.keys(body) : null }))
 
-  const { applyCommunityAdminPatch, placeCommunityBuilding } = await import("../../lib/server/communityAdmin")
-
   // !place <buildingId> — engine-valid placement anywhere on the road network.
   const placeMatch = /^!place\s+([a-z0-9_]+)/i.exec(text)
   if (placeMatch) {
@@ -105,6 +118,65 @@ app.post("/internal/admin/comment", async (c) => {
       return c.json(r.ok ? { ok: true, applied: r.applied } : { ok: false, error: r.error }, r.ok ? 200 : 400)
     } catch (error) {
       console.error("[admin-comment] place failed:", error)
+      return c.json({ ok: false, error: "internal" }, 500)
+    }
+  }
+
+  // !give <item> <qty> — grant materials/items into the city inventory.
+  const giveMatch = /^!give\s+([a-z0-9_]+)\s+(\d+)/i.exec(text)
+  if (giveMatch) {
+    if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) {
+      return c.json({ ok: true, ignored: "not_allowed" })
+    }
+    try {
+      const mods = await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()
+      if (!mods.some((m) => m.username.toLowerCase() === authorName.toLowerCase())) {
+        return c.json({ ok: true, ignored: "not_mod" })
+      }
+      const r = await grantCommunityItems(giveMatch[1].toLowerCase(), Number(giveMatch[2]))
+      console.log("[admin-comment] give result", JSON.stringify(r))
+      return c.json(r.ok ? { ok: true, applied: r.applied } : { ok: false, error: r.error }, r.ok ? 200 : 400)
+    } catch (error) {
+      console.error("[admin-comment] give failed:", error)
+      return c.json({ ok: false, error: "internal" }, 500)
+    }
+  }
+
+  // !craft <recipe> [qty] — instant recipe output, inputs still consumed.
+  const craftMatch = /^!craft\s+([a-z0-9_]+)(?:\s+(\d+))?/i.exec(text)
+  if (craftMatch) {
+    if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) {
+      return c.json({ ok: true, ignored: "not_allowed" })
+    }
+    try {
+      const mods = await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()
+      if (!mods.some((m) => m.username.toLowerCase() === authorName.toLowerCase())) {
+        return c.json({ ok: true, ignored: "not_mod" })
+      }
+      const r = await craftCommunityRecipe(craftMatch[1].toLowerCase(), craftMatch[2] ? Number(craftMatch[2]) : 1)
+      console.log("[admin-comment] craft result", JSON.stringify(r))
+      return c.json(r.ok ? { ok: true, applied: r.applied } : { ok: false, error: r.error }, r.ok ? 200 : 400)
+    } catch (error) {
+      console.error("[admin-comment] craft failed:", error)
+      return c.json({ ok: false, error: "internal" }, 500)
+    }
+  }
+
+  // !finish — instantly complete all construction, upgrades, jobs and plan stages.
+  if (/^!finish\b/i.test(text)) {
+    if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) {
+      return c.json({ ok: true, ignored: "not_allowed" })
+    }
+    try {
+      const mods = await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()
+      if (!mods.some((m) => m.username.toLowerCase() === authorName.toLowerCase())) {
+        return c.json({ ok: true, ignored: "not_mod" })
+      }
+      const r = await finishCommunityConstruction()
+      console.log("[admin-comment] finish result", JSON.stringify(r))
+      return c.json(r.ok ? { ok: true, applied: r.applied } : { ok: false, error: r.error }, r.ok ? 200 : 400)
+    } catch (error) {
+      console.error("[admin-comment] finish failed:", error)
       return c.json({ ok: false, error: "internal" }, 500)
     }
   }
@@ -139,7 +211,6 @@ app.post("/internal/admin/comment", async (c) => {
     // direction of the level change (min XP going up, max XP going down).
     const patch: Record<string, unknown> =
       field === "level" ? { level: value } : { [field]: value }
-    const { applyCommunityAdminPatch } = await import("../../lib/server/communityAdmin")
     const r = await applyCommunityAdminPatch(patch)
     console.log("[admin-comment] result", JSON.stringify(r))
     return c.json({ ok: r.ok, ...(r.ok ? { applied: r.applied } : { error: r.error }) })
@@ -152,15 +223,23 @@ app.post("/internal/admin/comment", async (c) => {
 app.post("/internal/install", async (c) => {
   // onAppInstall trigger: create the one permanent game post and the shared city.
   try {
-    const { ensureCommunityCity } = await import("../../lib/server/community")
-    const { ensureGamePost } = await import("../../lib/server/gamePost")
     await ensureCommunityCity()
     const result = await ensureGamePost()
     // Mayor's World: register this installation's city with the shared service.
     // Best-effort — a missing/unreachable shared service must not fail install.
-    const { ensureGlobalRegistration } = await import("../../lib/server/global")
     const g = await ensureGlobalRegistration().catch(() => ({ ok: false as const, error: "exception" }))
-    return c.json({ ok: true, ...result, global: g.ok ? { cityId: g.install.cityId } : { error: "error" in g ? g.error : "failed" } })
+    // Heartbeat + first snapshot so the city is online and visitable right away
+    // instead of waiting for the hourly/daily schedulers.
+    let globalExtra: Record<string, unknown> = {}
+    if (g.ok) {
+      const hb = await globalHeartbeat().catch(() => null)
+      const snap = await publishGlobalSnapshot().catch(() => null)
+      globalExtra = {
+        heartbeat: hb?.ok === true,
+        snapshot: snap?.ok === true ? snap.snapshotVersion : snap && "error" in snap ? snap.error : "failed",
+      }
+    }
+    return c.json({ ok: true, ...result, global: g.ok ? { cityId: g.install.cityId, ...globalExtra } : { error: "error" in g ? g.error : "failed" } })
   } catch (error) {
     console.error("install failed:", error)
     return c.json({ ok: false }, 500)
@@ -170,7 +249,6 @@ app.post("/internal/install", async (c) => {
 app.post("/internal/global/heartbeat", async (c) => {
   // Hourly scheduler: keep the shared-service registration alive.
   try {
-    const { globalHeartbeat } = await import("../../lib/server/global")
     const r = await globalHeartbeat()
     return c.json({ ok: r.ok, ...(r.ok ? {} : { error: r.error }) })
   } catch (error) {
@@ -181,7 +259,6 @@ app.post("/internal/global/heartbeat", async (c) => {
 
 app.post("/internal/menu/create-post", async (c) => {
   try {
-    const { ensureGamePost } = await import("../../lib/server/gamePost")
     const result = await ensureGamePost()
     if (result.created) return c.json({ showToast: "Community city post created and pinned." })
     if (result.postId) return c.json({ showToast: "The community city post already exists." })
@@ -195,7 +272,6 @@ app.post("/internal/menu/create-post", async (c) => {
 app.post("/internal/scheduler/reputation", async (c) => {
   // Hourly: judge 24h-old tasks, update ranks, refresh the activity leaderboards.
   try {
-    const { runReputationJob } = await import("../../lib/server/reputation")
     const result = await runReputationJob(Date.now())
     return c.json({ ok: true, ...result })
   } catch (error) {
@@ -207,7 +283,6 @@ app.post("/internal/scheduler/reputation", async (c) => {
 app.post("/internal/scheduler/marketplace", async (c) => {
   // Hourly: retry pending marketplace escrows, inbound deliveries and returns.
   try {
-    const { processMarketplaceSaga } = await import("../../lib/server/globalMarketplace")
     const result = await processMarketplaceSaga()
     return c.json({ ok: true, ...result })
   } catch (error) {
@@ -217,13 +292,6 @@ app.post("/internal/scheduler/marketplace", async (c) => {
 })
 
 app.post("/internal/scheduler/daily", async (c) => {
-  const { settleDueProjects } = await import("../../lib/server/projects")
-  const { settleDueEvents } = await import("../../lib/server/regionEvents")
-  const { refreshLeaderboards } = await import("../../lib/server/leaderboards")
-  const { recordDailySnapshot, ensureCommunityCity } = await import("../../lib/server/community")
-  const { ensureDayAllocation } = await import("../../lib/server/treasury")
-  const { publishGlobalSnapshot } = await import("../../lib/server/global")
-
   const now = Date.now()
 
   const results = await Promise.allSettled([

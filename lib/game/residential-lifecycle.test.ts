@@ -7,7 +7,7 @@ import {
   residentialStage,
   residentialStageCapacity,
 } from "./residential.catalogue"
-import { deliverMaterial, moveBuilding, placeBuilding, requestResidentialUpgrade, settle } from "./engine"
+import { deliverMaterial, moveBuilding, placeBuilding, requestResidentialUpgrade, settle, startPlanStage } from "./engine"
 import type { PlaceRequest } from "./engine"
 import { BASE_TIME, freshCity } from "./test-utils"
 import type { Building, CityState, StorableId } from "./types"
@@ -32,6 +32,7 @@ function readyCity(simoleons = 900_000): { city: CityState; now: number } {
       ...freshCity("res", BASE_TIME).inventory,
       planks: 500,
       bricks: 500,
+      nails: 500,
       hammer: 500,
       cement: 500,
       glass: 500,
@@ -145,7 +146,7 @@ describe("residential plan lifecycle", () => {
     if (!r.ok) expect(r.error.code).toBe("locked")
   })
 
-  it("rejects the completing delivery when the stage coins are unaffordable", () => {
+  it("rejects starting the stage when the coins are unaffordable", () => {
     const { city, now } = readyCity()
     const { city: planned, zoneId } = placedZoneWithPlan(city, now)
     let placed = { ...planned, simoleons: 10 }
@@ -157,20 +158,17 @@ describe("residential plan lifecycle", () => {
       number,
     ][]
 
-    for (const [mat, qty] of entries.slice(0, -1)) {
+    for (const [mat, qty] of entries) {
       const r = deliverMaterial(placed, zoneId, mat, qty, now + 1000)
       if (!r.ok) throw new Error(`unexpected failure: ${JSON.stringify(r)}`)
       placed = r.state
     }
     expect(placed.simoleons).toBe(10)
 
-    const [lastMat, lastQty] = entries[entries.length - 1]
-    const invBefore = placed.inventory[lastMat as keyof CityState["inventory"]]
-    const fail = deliverMaterial(placed, zoneId, lastMat, lastQty, now + 2000)
+    const fail = startPlanStage(placed, zoneId, now + 2000)
     expect(fail.ok).toBe(false)
     if (!fail.ok) expect(fail.error.code).toBe("unaffordable")
     expect(placed.simoleons).toBe(10)
-    expect(placed.inventory[lastMat as keyof CityState["inventory"]]).toBe(invBefore)
     expect(placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[0].startedAt).toBeNull()
   })
 
@@ -187,6 +185,9 @@ describe("residential plan lifecycle", () => {
       if (!r.ok) throw new Error(`deliver failed: ${JSON.stringify(r)}`)
       placed = r.state
     }
+    const started = startPlanStage(placed, zoneId, now + 2000)
+    if (!started.ok) throw new Error(`start failed: ${JSON.stringify(started)}`)
+    placed = started.state
     const st = placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[0]
     expect(st.startedAt).not.toBeNull()
     expect(placed.simoleons).toBe(simoleonsBefore - 500)
@@ -206,6 +207,10 @@ describe("residential plan lifecycle", () => {
         if (!r.ok) throw new Error(`deliver failed: ${JSON.stringify(r)}`)
         placed = r.state
       }
+      t += 1000
+      const started = startPlanStage(placed, zoneId, t)
+      if (!started.ok) throw new Error(`start failed: ${JSON.stringify(started)}`)
+      placed = started.state
       const endsAt = placed.buildings.find((b) => b.id === zoneId)!.plan!.stages[s].endsAt!
       placed = settle(placed, endsAt).state
       t = endsAt

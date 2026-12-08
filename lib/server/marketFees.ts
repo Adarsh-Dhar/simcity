@@ -1,6 +1,6 @@
 import { economyModifiers, sellFeeFractionFor, type EconomyState } from "../game/economyModifiers"
 import { canonicalPair, linkedFee } from "../game/regionLinks"
-import { cityMeta } from "./cities"
+import { cityMeta, loadCity } from "./cities"
 import { getRedis } from "./db"
 import { linkKindsAmong } from "./regionLinks"
 
@@ -15,7 +15,6 @@ export async function loadSellFeeResolver(
 ): Promise<(sellerAccountId: string, buyerAccountId: string) => number> {
   const r = getRedis()
   const ids = [...new Set(accountIds)]
-  const { loadCity } = await import("./cities")
   const base = new Map<string, number>()
   for (const id of ids) {
     const loaded = await loadCity(id, { redis: r })

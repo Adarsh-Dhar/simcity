@@ -1,6 +1,6 @@
 import { LEADERBOARD_TOP_N, rankEntries, type LeaderboardMetric, type RankedEntry } from "../game/leaderboard"
-import { cityMeta, type CityMeta } from "./cities"
-import { getRedis, type RedisLike } from "./db"
+import { allCityMeta, cityMeta, type CityMeta } from "./cities"
+import { docGet, docSet, getRedis, tableAll, type RedisLike } from "./db"
 
 /**
  * Leaderboards (Req 21). Metric values are derived from City metadata rows
@@ -22,7 +22,6 @@ interface TradeVolume {
 }
 
 async function tradeVolume(accountId: string, r: RedisLike): Promise<TradeVolume> {
-  const { docGet } = await import("./db")
   return (await docGet<TradeVolume>(TRADE_VOL_TABLE, accountId, r)) ?? { total: 0, weekly: 0, exports: 0 }
 }
 
@@ -33,7 +32,6 @@ export async function recordTradeVolume(
   kind: "buy" | "sell",
   r: RedisLike = getRedis(),
 ): Promise<void> {
-  const { docGet, docSet } = await import("./db")
   const cur = (await docGet<TradeVolume>(TRADE_VOL_TABLE, accountId, r)) ?? { total: 0, weekly: 0, exports: 0 }
   cur.total += amount
   cur.weekly += amount
@@ -74,7 +72,6 @@ export async function refreshLeaderboards(maxAgeMs: number = REFRESH_INTERVAL_MS
   const last = lastRaw ? Number(lastRaw) : 0
   const now = Date.now()
   if (maxAgeMs > 0 && now - last < maxAgeMs) return false
-  const { allCityMeta } = await import("./cities")
   const metas = await allCityMeta(r)
   const metrics: LeaderboardMetric[] = ["population", "level", "achievements", "trade_volume", "exports", "wealth", "buildings", "weekly_trade_volume"]
   for (const metric of metrics) {
@@ -109,7 +106,6 @@ export interface LeaderboardResult {
 }
 
 async function friendSet(accountId: string, r: RedisLike): Promise<Set<string> | null> {
-  const { tableAll } = await import("./db")
   const friends = await tableAll<{ accountId: string; friendId: string; status: string }>("friends", r)
   const set = new Set<string>([accountId])
   for (const f of friends) {

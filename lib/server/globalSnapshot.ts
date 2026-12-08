@@ -2,6 +2,8 @@ import { context, settings } from "@devvit/web/server"
 import { COMMUNITY_CITY_ID } from "../shared/community"
 import type { CityState } from "../game/types"
 import { simulate } from "../game/engine"
+import { getActivity } from "./community"
+import { loadCity } from "./cities"
 
 /**
  * Public snapshot published to the Mayor's World shared service.
@@ -71,8 +73,6 @@ export function buildGlobalSnapshot(
 
 /** Loads the local COMMUNITY_CITY_ID shared city and builds its snapshot. */
 export async function buildCommunitySnapshot(now: number = Date.now()) {
-  const { loadCity } = await import("./cities")
-  const { getActivity } = await import("./community")
   const loaded = await loadCity(COMMUNITY_CITY_ID)
   if (!loaded.ok) return null
   const activity = await getActivity(50).catch(() => [])

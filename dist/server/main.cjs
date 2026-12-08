@@ -89164,7 +89164,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("residential_zone", 52, CAPITAL),
 			up("residential_zone", 1, 104, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, CAPITAL),
 			up("residential_zone", 2, 154, 900, {
 				planks: 3,
@@ -89202,7 +89202,7 @@ var RESIDENTIAL_DEFINITIONS = {
 		taxMultiplier: 1,
 		stages: [st0("old_town_house", 52, CAPITAL, 6), up("old_town_house", 1, 300, 1800, {
 			planks: 4,
-			bricks: 2
+			nails: 2
 		}, 6, CAPITAL)]
 	},
 	latin_america_zone: {
@@ -89221,7 +89221,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("latin_america_zone", 52, CAPITAL, 6),
 			up("latin_america_zone", 1, 400, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 6, CAPITAL),
 			up("latin_america_zone", 2, 900, 900, {
 				planks: 3,
@@ -89251,7 +89251,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("kyoto_house", 52, CAPITAL, 6),
 			up("kyoto_house", 1, 104, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 6, CAPITAL),
 			up("kyoto_house", 2, 313, 900, {
 				planks: 3,
@@ -89281,7 +89281,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("florentine_zone", 52, CAPITAL, 6),
 			up("florentine_zone", 1, 400, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 6, CAPITAL),
 			up("florentine_zone", 2, 900, 900, {
 				planks: 3,
@@ -89311,7 +89311,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("art_nouveau_zone", 52, CAPITAL, 6),
 			up("art_nouveau_zone", 1, 400, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 6, CAPITAL),
 			up("art_nouveau_zone", 2, 900, 900, {
 				planks: 3,
@@ -89338,7 +89338,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("parisian_zone", 52, CAPITAL, 1),
 			up("parisian_zone", 1, 125, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, CAPITAL),
 			up("parisian_zone", 2, 185, 900, {
 				planks: 3,
@@ -89379,7 +89379,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("london_town_zone", 52, CAPITAL, 1),
 			up("london_town_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, CAPITAL),
 			up("london_town_zone", 2, 180, 900, {
 				planks: 3,
@@ -89420,7 +89420,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("tokyo_town_zone", 52, CAPITAL, 1),
 			up("tokyo_town_zone", 1, 125, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, CAPITAL),
 			up("tokyo_town_zone", 2, 185, 900, {
 				planks: 3,
@@ -89501,7 +89501,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("green_valley_zone", 52, "green_valley", 1),
 			up("green_valley_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "green_valley"),
 			up("green_valley_zone", 2, 180, 900, {
 				planks: 3,
@@ -89541,7 +89541,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("cactus_canyon_zone", 52, "cactus_canyon", 1),
 			up("cactus_canyon_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "cactus_canyon"),
 			up("cactus_canyon_zone", 2, 180, 900, {
 				planks: 3,
@@ -89581,7 +89581,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("sunny_isles_zone", 52, "sunny_isles", 1),
 			up("sunny_isles_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "sunny_isles"),
 			up("sunny_isles_zone", 2, 180, 900, {
 				planks: 3,
@@ -89621,7 +89621,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("frosty_fjords_zone", 52, "frosty_fjords", 1),
 			up("frosty_fjords_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "frosty_fjords"),
 			up("frosty_fjords_zone", 2, 180, 900, {
 				planks: 3,
@@ -89661,7 +89661,7 @@ var RESIDENTIAL_DEFINITIONS = {
 			st0("limestone_cliffs_zone", 52, "limestone_cliffs", 1),
 			up("limestone_cliffs_zone", 1, 120, 300, {
 				planks: 2,
-				bricks: 1
+				nails: 1
 			}, 1, "limestone_cliffs"),
 			up("limestone_cliffs_zone", 2, 180, 900, {
 				planks: 3,
@@ -89728,7 +89728,7 @@ RESIDENTIAL_DEFINITIONS["cozy_homes"] = {
 		st0("cozy_homes", 48, CAPITAL, 1),
 		up("cozy_homes", 1, 360, 600, {
 			planks: 2,
-			bricks: 1
+			nails: 1
 		}, 1, CAPITAL),
 		up("cozy_homes", 2, 950, 1800, {
 			planks: 3,
@@ -92494,8 +92494,7 @@ var PROGRESSION = {
 /**
 * Published BuildIt XP requirement table. Index is the current level; the value
 * is the XP needed to reach the next level. Index 99 is the published
-* requirement for the theoretical level 100 (84,803,000 XP); MAX_LEVEL caps the
-* game at the practical maximum 99, so xpNeededForLevel returns 0 there.
+* requirement for level 100 (84,803,000 XP); MAX_LEVEL caps the game at 100.
 * Source: https://wikiwiki.jp/simcitybuild/レベル (retrieved 2026-11-29).
 */
 var LEVEL_XP_REQUIREMENTS = [
@@ -92601,7 +92600,7 @@ var LEVEL_XP_REQUIREMENTS = [
 	84803e3
 ];
 function xpNeededForLevel(level) {
-	if (!Number.isInteger(level) || level < 1 || level >= 99) return 0;
+	if (!Number.isInteger(level) || level < 1 || level >= 100) return 0;
 	return LEVEL_XP_REQUIREMENTS[level] ?? 0;
 }
 var JOBS = { cancelRefundFraction: .5 };
@@ -95144,7 +95143,7 @@ function currentConfigContent() {
 		rawMaterials: MATERIAL_IDS,
 		baseItems: ITEM_IDS.filter((id) => !ADDED_ITEMS.some((a) => a.id === id)),
 		craftDefs: ITEM_RECIPES,
-		maxLevel: 99
+		maxLevel: 100
 	};
 }
 var isInt = (n) => typeof n === "number" && Number.isInteger(n);
@@ -100593,8 +100592,8 @@ function stageFull(stage) {
 /**
 * Deliver Materials from the Inventory to the active stage of a zone's
 * Building Plan. Delivery is clamped to what the stage still needs; only the
-* transferred quantity leaves the Inventory. Starts the stage timer once every
-* required Material is delivered.
+* transferred quantity leaves the Inventory. The stage timer starts separately
+* via `startPlanStage` once every required Material is delivered.
 */
 function deliverMaterial(city, buildingId, material, qty, now = Date.now(), idempotencyKey) {
 	const duplicate = duplicateAction(city, idempotencyKey);
@@ -100618,31 +100617,13 @@ function deliverMaterial(city, buildingId, material, qty, now = Date.now(), idem
 	const held = base.inventory[material] ?? 0;
 	if (qty > held) return fail$21(err("insufficient_input", `Not enough ${material}.`));
 	const transfer = Math.min(qty, required - delivered);
-	const coinsCost = Object.entries(stage.materials).every(([m, need]) => {
-		return (m === material ? delivered + transfer : stage.delivered[m] ?? 0) >= need;
-	}) ? stage.coinsCost ?? 0 : 0;
-	if (coinsCost > 0 && !canAfford(city, { coins: coinsCost })) return fail$21(err("unaffordable", `This stage needs ${coinsCost} Simoleons to start construction.`));
-	let nextStage = {
+	const nextStage = {
 		...stage,
 		delivered: {
 			...stage.delivered,
 			[material]: delivered + transfer
 		}
 	};
-	if (stageFull(nextStage)) {
-		const durationMs = nextStage.durationSeconds * 1e3;
-		nextStage = target.connected ? {
-			...nextStage,
-			startedAt: now,
-			endsAt: now + durationMs,
-			remainingMs: null
-		} : {
-			...nextStage,
-			startedAt: now,
-			endsAt: null,
-			remainingMs: durationMs
-		};
-	}
 	const nextPlan = {
 		...plan,
 		stages: plan.stages.map((s, i) => i === plan.stage - 1 ? nextStage : s)
@@ -100658,7 +100639,6 @@ function deliverMaterial(city, buildingId, material, qty, now = Date.now(), idem
 			plan: nextPlan
 		} : b)
 	};
-	if (coinsCost > 0) state = payCost(state, { coins: coinsCost }, "construction_cost", `Started ${target.type} stage ${plan.stage} construction`, now, idempotencyKey);
 	state = withEntry(state, makeEntry("production_input", material, -transfer, `Delivered ${material} to ${target.type}`, now, idempotencyKey));
 	state = bumpObjective(state, "deliver_material", transfer);
 	state = bumpEventTask(state, "deliver_material", now, transfer);
@@ -100668,9 +100648,62 @@ function deliverMaterial(city, buildingId, material, qty, now = Date.now(), idem
 	};
 }
 /**
-* Start an upgrade of a complete, non-abandoned residential zone: attaches a
+* Start construction on the active stage of a zone's Building Plan. Requires
+* every required Material to be delivered already; charges the stage's
+* `coinsCost` (if any) and begins the stage timer.
+*/
+function startPlanStage(city, buildingId, now = Date.now(), idempotencyKey) {
+	const duplicate = duplicateAction(city, idempotencyKey);
+	if (duplicate) return duplicate;
+	const base = withConnectivity(city);
+	const target = base.buildings.find((b) => b.id === buildingId);
+	if (!target) return fail$21(err("not_found", "Building not found."));
+	const plan = target.plan;
+	if (!plan) return fail$21(err("invalid_state", "That zone has no active Building Plan."));
+	const stage = plan.stages[plan.stage - 1];
+	if (!stage) return fail$21(err("invalid_state", "That zone has no active Building Plan."));
+	if (stage.startedAt !== null) return fail$21(err("invalid_state", "This stage is already under construction."));
+	if (!stageFull(stage)) return fail$21(err("insufficient_input", "Deliver every required material first."));
+	if (stage.unlockCondition) {
+		if (!isUnlockConditionSatisfied(void 0, city, stage.unlockCondition, now)) return fail$21(err("locked", `This stage is locked — ${unlockConditionReason(void 0, city, stage.unlockCondition, now) ?? "requirement not met"}.`));
+	} else if (stage.unlockLevel !== void 0 && city.level < stage.unlockLevel) return fail$21(err("locked", `This stage unlocks at city level ${stage.unlockLevel}.`));
+	const coinsCost = stage.coinsCost ?? 0;
+	if (coinsCost > 0 && !canAfford(city, { coins: coinsCost })) return fail$21(err("unaffordable", `This stage needs ${coinsCost} Simoleons to start construction.`));
+	const durationMs = stage.durationSeconds * 1e3;
+	const nextStage = target.connected ? {
+		...stage,
+		startedAt: now,
+		endsAt: now + durationMs,
+		remainingMs: null
+	} : {
+		...stage,
+		startedAt: now,
+		endsAt: null,
+		remainingMs: durationMs
+	};
+	const nextPlan = {
+		...plan,
+		stages: plan.stages.map((s, i) => i === plan.stage - 1 ? nextStage : s)
+	};
+	let state = {
+		...base,
+		buildings: base.buildings.map((b) => b.id === buildingId ? {
+			...b,
+			plan: nextPlan
+		} : b)
+	};
+	if (coinsCost > 0) state = payCost(state, { coins: coinsCost }, "construction_cost", `Started ${target.type} stage ${plan.stage} construction`, now, idempotencyKey);
+	return {
+		ok: true,
+		state: withIdempotencyKey(state, idempotencyKey)
+	};
+}
+/**
+* Start an upgrade of a complete residential zone: attaches a
 * Building Plan for the next tier. The zone keeps its current Resident
-* capacity, tier and tax output until the new plan completes.
+* capacity, tier and tax output until the new plan completes. Abandoned zones
+* may be upgraded too — the plan runs while the zone is empty and residents
+* return through the usual complaint resolution once services are restored.
 */
 function requestResidentialUpgrade(city, buildingId, now = Date.now(), idempotencyKey) {
 	const duplicate = duplicateAction(city, idempotencyKey);
@@ -100679,7 +100712,6 @@ function requestResidentialUpgrade(city, buildingId, now = Date.now(), idempoten
 	if (!target) return fail$21(err("not_found", "Building not found."));
 	const defId = zoneTier(target);
 	if (!defId || !isTierZone(target)) return fail$21(err("invalid_state", "That building is not a residential zone."));
-	if (target.abandoned) return fail$21(err("invalid_state", "Abandoned zones can't be upgraded."));
 	if (target.epic) return fail$21(err("invalid_state", "Epic Buildings are already fully upgraded."));
 	if (target.plan || target.status !== "active" || target.residents === void 0) return fail$21(err("invalid_state", "Finish the current Building Plan before upgrading."));
 	const zoneDef = residentialDefinition(defId);
@@ -100740,20 +100772,6 @@ function stepZone(zone, connected, segStart, segEnd, taxMultiplier = 1) {
 			endsAt: cursor + Math.max(0, stage.remainingMs ?? 0),
 			remainingMs: null
 		});
-		if (stage.startedAt === null && stageFull(stage)) {
-			const durationMs = stage.durationSeconds * 1e3;
-			setStage(connected ? {
-				...stage,
-				startedAt: cursor,
-				endsAt: cursor + durationMs,
-				remainingMs: null
-			} : {
-				...stage,
-				startedAt: cursor,
-				endsAt: null,
-				remainingMs: durationMs
-			});
-		}
 		if (stage.endsAt === null) {
 			earn(segEnd);
 			break;
@@ -101284,7 +101302,7 @@ function gainXp(state, amount, now) {
 	let { xp, level } = state;
 	xp += amount;
 	const events = [];
-	while (level < 99 && xp >= xpNeededForLevel(level)) {
+	while (level < 100 && xp >= xpNeededForLevel(level)) {
 		xp -= xpNeededForLevel(level);
 		level += 1;
 		const unlocked = BUILDINGS.filter((b) => b.unlockLevel === level && !b.fixed).map((b) => b.id);
@@ -103482,11 +103500,6 @@ Object.values(ERROR_CODES);
 * Concurrency: `updateDoc` uses WATCH/MULTI/EXEC for optimistic writes.
 * `withTransaction` buffers writes and commits them with MULTI/EXEC.
 */
-var db_exports = /* @__PURE__ */ __exportAll({
-	docGet: () => docGet,
-	docSet: () => docSet,
-	tableAll: () => tableAll
-});
 var injected;
 function devvitSetOptions(seconds) {
 	return seconds !== void 0 ? { expiration: new Date(Date.now() + seconds * 1e3) } : void 0;
@@ -103576,10 +103589,6 @@ async function tablePut(table, row, r = getRedis()) {
 	await r.hSet(tableRedisKey(table), { [id]: JSON.stringify(row) });
 }
 // lib/server/cities.ts
-var cities_exports = /* @__PURE__ */ __exportAll({
-	allCityMeta: () => allCityMeta,
-	loadCity: () => loadCity
-});
 setMarketplaceEnabled(true);
 /**
 * City repository over Redis (Req 8.4, 8.5, 8.6, 8.9, 8.10).
@@ -106989,6 +106998,7 @@ var CityActionSchema = discriminatedUnion("kind", [
 		material: storableId,
 		qty: quantity
 	})),
+	action("startPlanStage", building),
 	action("requestResidentialUpgrade", building),
 	action("discardItem", strictObject({
 		itemId: discardable,
@@ -107211,6 +107221,10 @@ function engineCallFor(req) {
 			const p = req.payload;
 			return (c, now, k) => deliverMaterial(c, p.buildingId, p.material, p.qty, now, k);
 		}
+		case "startPlanStage": {
+			const p = req.payload;
+			return (c, now, k) => startPlanStage(c, p.buildingId, now, k);
+		}
 		case "requestResidentialUpgrade": {
 			const p = req.payload;
 			return (c, now, k) => requestResidentialUpgrade(c, p.buildingId, now, k);
@@ -107399,887 +107413,25 @@ function engineCallFor(req) {
 * Design_Challenge track claims storage (Redis). One document per account:
 * `doc:designclaims:{accountId}` -> { [rewardId]: claimedAtMs }.
 */
-var TABLE$7 = "designclaims";
+var TABLE$8 = "designclaims";
 async function listDesignClaims(accountId, r = getRedis()) {
-	const claims = await docGet(TABLE$7, accountId, r) ?? {};
+	const claims = await docGet(TABLE$8, accountId, r) ?? {};
 	return Object.entries(claims).map(([rewardId, claimedAt]) => ({
 		rewardId,
 		claimedAt
 	})).sort((a, b) => a.claimedAt - b.claimedAt || a.rewardId.localeCompare(b.rewardId));
 }
 async function addDesignClaim(accountId, rewardId, at = Date.now(), r = getRedis()) {
-	const claims = { ...await docGet(TABLE$7, accountId, r) ?? {} };
+	const claims = { ...await docGet(TABLE$8, accountId, r) ?? {} };
 	if (!(rewardId in claims)) {
 		claims[rewardId] = at;
-		await docSet(TABLE$7, accountId, claims, r);
+		await docSet(TABLE$8, accountId, claims, r);
 	}
 }
 /** Reward ids in claim order (used by the action pipeline). */
 async function claimedRewardIds(accountId, r = getRedis()) {
 	return (await listDesignClaims(accountId, r)).map((c) => c.rewardId);
 }
-// lib/server/pipeline.ts
-/** Returns the violated limit, or null when every balance and quantity is in range (Req 10.2, 10.3). */
-function findLimitViolation(before, after) {
-	for (const c of ["simoleons", "cityCash"]) {
-		const v = after[c];
-		if (!Number.isFinite(v) || v < 0) return ERROR_CODES.limitExceeded;
-		if (v > CURRENCY.cap && v > before[c]) return ERROR_CODES.limitExceeded;
-	}
-	for (const qty of Object.values(after.inventory ?? {})) if (typeof qty === "number" && (!Number.isFinite(qty) || qty < 0)) return ERROR_CODES.limitExceeded;
-	for (const [id, qty] of Object.entries(after.specialItems ?? {})) {
-		const max = SPECIAL_ITEMS[id]?.maxHeld ?? 1e400;
-		if (typeof qty !== "number" || !Number.isFinite(qty) || qty < 0) return ERROR_CODES.limitExceeded;
-		if (qty > max && qty > (before.specialItems?.[id] ?? 0)) return ERROR_CODES.limitExceeded;
-	}
-	const used = storageUsed(after.inventory);
-	if (used > storageCapacity(after) && used > storageUsed(before.inventory)) return ERROR_CODES.storageFull;
-	return null;
-}
-var MAX_ATTEMPTS$1 = 4;
-/** Applies one Action to an Account's City with optimistic concurrency. */
-async function runAction(input) {
-	const clock = input.clock ?? Date.now;
-	const r = getRedis();
-	for (let attempt = 0; attempt < MAX_ATTEMPTS$1; attempt++) {
-		const loaded = await loadCity(input.accountId, { redis: r });
-		if (!loaded.ok) return loaded.error === ERROR_CODES.newerVersion ? { kind: "newer_version" } : { kind: "not_found" };
-		const stored = loaded.city;
-		const now = clock();
-		let replay;
-		try {
-			replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, r);
-		} catch (e) {
-			if (e instanceof IdempotencyMismatchError) return { kind: "key_reuse" };
-			throw e;
-		}
-		if (replay) return {
-			kind: "replayed",
-			body: replay.result
-		};
-		if (stored.version !== input.cityVersion) return {
-			kind: "version_conflict",
-			city: settle(stored.state, now).state,
-			cityVersion: stored.version,
-			serverTime: now
-		};
-		const settled = settle(stored.state, now).state;
-		const granted = grantedRewardBuildings(await claimedRewardIds(input.accountId, r));
-		const result = input.apply(settled, now, input.idempotencyKey, granted);
-		if (!result.ok) return {
-			kind: "engine_rejected",
-			code: result.error.code,
-			message: result.error.message,
-			serverTime: now
-		};
-		const next = result.state;
-		const violation = findLimitViolation(stored.state, next);
-		if (violation) return {
-			kind: "limit_exceeded",
-			code: violation,
-			serverTime: now
-		};
-		let body;
-		const committed = await commitCity(input.accountId, next, stored.version, {
-			redis: r,
-			lastSettledAt: new Date(now),
-			extra: async (txn) => {
-				await writeLedger(txn, input.accountId, stored.id, stored.state, next, input.reason, now);
-				const { recordEventAction } = await Promise.resolve().then(() => regionEvents_exports);
-				const { recordSeasonAction } = await Promise.resolve().then(() => seasons_exports);
-				const { recordCityWarAction } = await Promise.resolve().then(() => cityWars_exports);
-				if (stored.regionId) await recordEventAction(txn, input.accountId, stored.regionId, input.reason, now);
-				await recordSeasonAction(txn, input.accountId, input.reason, now);
-				await recordCityWarAction(txn, input.accountId, input.reason, now);
-				body = {
-					city: next,
-					cityVersion: stored.version + 1,
-					serverTime: now,
-					events: result.events ?? []
-				};
-				await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
-			}
-		});
-		if (committed.ok) return {
-			kind: "applied",
-			body
-		};
-		if (committed.error === ERROR_CODES.versionConflict) continue;
-		return committed.error === ERROR_CODES.notFound ? { kind: "not_found" } : {
-			kind: "version_conflict",
-			city: stored.state,
-			cityVersion: stored.version,
-			serverTime: now
-		};
-	}
-	const loaded = await loadCity(input.accountId, { redis: r });
-	if (!loaded.ok) return { kind: "not_found" };
-	return {
-		kind: "version_conflict",
-		city: settle(loaded.city.state, clock()).state,
-		cityVersion: loaded.city.version,
-		serverTime: clock()
-	};
-}
-/** Maps a pipeline result to the HTTP response (design: Engine rejections are 200 with `ok: false`). */
-function toActionResponse(ctx, r) {
-	switch (r.kind) {
-		case "applied": return Response.json({
-			ok: true,
-			...r.body
-		});
-		case "replayed": return Response.json(r.body);
-		case "version_conflict":
-			logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.versionConflict);
-			return Response.json({
-				ok: false,
-				error: ERROR_CODES.versionConflict,
-				city: r.city,
-				cityVersion: r.cityVersion,
-				serverTime: r.serverTime
-			}, { status: 409 });
-		case "engine_rejected":
-			logRejection(ctx.requestId, ctx.accountId, r.code);
-			return Response.json({
-				ok: false,
-				error: r.code,
-				message: r.message,
-				serverTime: r.serverTime
-			});
-		case "limit_exceeded":
-			logRejection(ctx.requestId, ctx.accountId, r.code);
-			return Response.json({
-				ok: false,
-				error: r.code,
-				serverTime: r.serverTime
-			});
-		case "key_reuse":
-			logRejection(ctx.requestId, ctx.accountId, "idempotency_key_reuse");
-			return errorResponse(409, ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
-		case "newer_version": return errorResponse(409, ERROR_CODES.newerVersion);
-		case "not_found": return errorResponse(404, ERROR_CODES.notFound);
-	}
-}
-/** Loads the City settled to Server_Time without persisting the settlement (Req 9.5, 11.8). */
-async function loadSettledCity(accountId, clock = Date.now) {
-	const loaded = await loadCity(accountId);
-	if (!loaded.ok) return loaded;
-	const serverTime = clock();
-	return {
-		ok: true,
-		city: settle(loaded.city.state, serverTime).state,
-		cityVersion: loaded.city.version,
-		serverTime
-	};
-}
-// app/api/city/action/route.ts
-var route_exports$183 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$99,
-	dynamic: () => dynamic$183,
-	runtime: () => runtime$181
-});
-var runtime$181 = "nodejs";
-var dynamic$183 = "force-dynamic";
-var BodySchema$6 = preprocess(stripClientTimestamps, CityActionSchema);
-/** POST /api/city/action: runs one Engine Action through the pipeline (Req 9.4, 9.7, 9.10, 9.11). */
-var POST$99 = withDatabaseGuard(withAuth(async (req, ctx) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	return withValidation(BodySchema$6, async (_req, body) => {
-		try {
-			return toActionResponse(ctx, await runAction({
-				accountId: ctx.accountId,
-				cityVersion: body.cityVersion,
-				idempotencyKey: body.idempotencyKey,
-				requestHash: hashRequest({
-					kind: body.kind,
-					payload: body.payload
-				}),
-				reason: body.kind,
-				apply: engineCallFor(body)
-			}));
-		} catch (err) {
-			if (isDatabaseUnavailable(err)) throw err;
-			console.error("action commit failed", {
-				requestId: ctx.requestId,
-				accountId: ctx.accountId,
-				kind: body.kind,
-				err
-			});
-			logRejection(ctx.requestId, ctx.accountId, "action_not_applied");
-			return errorResponse(503, ERROR_CODES.databaseUnavailable);
-		}
-	})(req, ctx);
-}));
-// lib/server/saveMigration.ts
-async function migrateLocalSave(_accountId, _save, _clock) {
-	return {
-		ok: false,
-		error: ERROR_CODES.invalidSave
-	};
-}
-async function migrateStoredCity(_accountId, _clock = Date.now) {
-	return {
-		ok: true,
-		migrated: false
-	};
-}
-// app/api/city/migrate/route.ts
-var route_exports$182 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$98,
-	dynamic: () => dynamic$182
-});
-var dynamic$182 = "force-dynamic";
-object({ save: object({
-	v: number$1().int().optional(),
-	city: record(string(), unknown())
-}) });
-/** POST /api/city/migrate: Local_Save upload. On Reddit there are no local saves; always invalid_save. */
-var POST$98 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
-	const r = await migrateLocalSave(ctx.accountId, body.save);
-	if (!r.ok) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidSave);
-		return errorResponse(400, ERROR_CODES.invalidSave, { save: r.error });
-	}
-	return Response.json({
-		ok: true,
-		city: r.city,
-		cityVersion: r.cityVersion,
-		serverTime: r.serverTime,
-		messages: r.warnings
-	}, { headers: { "Cache-Control": "no-store" } });
-}));
-// lib/server/regions.ts
-/**
-* Region assignment and change (Req 19.1, 19.2, 19.6, 19.7, 19.8).
-*
-* Devvit port: a subreddit installation is a single Region — the "region" is
-* `context.subredditName`. There is exactly one Region per installation, so
-* Region_Change always resolves to `same_region`.
-*/
-/** The Region id for this installation (the subreddit name). */
-async function currentRegionId(_r = getRedis()) {
-	try {
-		return context.subredditName || "subreddit";
-	} catch {
-		return "subreddit";
-	}
-}
-/**
-* Gives a City that has no Region one. Cheap no-op when the City already has
-* a Region (Req 19.1).
-*/
-async function ensureRegion(accountId, _clock = Date.now) {
-	const meta = await cityMeta(accountId);
-	if (!meta) return null;
-	if (meta.regionId) return meta.regionId;
-	const regionId = await currentRegionId();
-	await setCityRegionId(accountId, regionId);
-	return regionId;
-}
-async function getRegionMap(accountId, now = Date.now()) {
-	const regionId = await ensureRegion(accountId);
-	if (!regionId) return {
-		ok: false,
-		error: ERROR_CODES.notFound
-	};
-	const cities = (await allCityMeta()).filter((m) => m.regionId === regionId).sort((a, b) => a.username.localeCompare(b.username) || a.id.localeCompare(b.id));
-	const own = cities.find((c) => c.accountId === accountId);
-	const last = own?.regionChangedAt ? Date.parse(own.regionChangedAt) : null;
-	const next = last !== null && last + 2592e6 > now ? last + REGION_CHANGE_COOLDOWN_MS : null;
-	return {
-		ok: true,
-		region: {
-			regionId,
-			cityCount: cities.length,
-			maxCities: MARKET.regionMaxCities,
-			nextChangeAt: next,
-			cities: cities.map((r) => ({
-				cityId: r.id,
-				ownerName: r.username,
-				level: r.level,
-				population: r.population
-			}))
-		}
-	};
-}
-/**
-* Moves the Account's City to `targetRegionId`. With a single Region per
-* installation every target resolves to `same_region`.
-*/
-async function changeRegion(accountId, targetRegionId, now = Date.now()) {
-	await ensureRegion(accountId);
-	await currentRegionId();
-	const loaded = await loadCity(accountId);
-	if (!loaded.ok) return {
-		ok: false,
-		error: ERROR_CODES.notFound
-	};
-	const city = loaded.city;
-	const check = checkRegionChange({
-		currentRegionId: city.regionId,
-		target: {
-			id: targetRegionId,
-			cityCount: 1
-		},
-		lastChangedAt: city.regionChangedAt ? city.regionChangedAt.getTime() : null,
-		now
-	});
-	if (!check.ok) {
-		if (check.error === "region_cooldown") {
-			const retryAt = (city.regionChangedAt?.getTime() ?? now) + REGION_CHANGE_COOLDOWN_MS;
-			return {
-				ok: false,
-				error: ERROR_CODES.regionCooldown,
-				fields: { region: "cooldown" },
-				retryAt
-			};
-		}
-		if (check.error === "region_full") return {
-			ok: false,
-			error: ERROR_CODES.regionFull,
-			fields: { region: "full" }
-		};
-		if (check.error === "same_region") return {
-			ok: false,
-			error: ERROR_CODES.invalidRequest,
-			fields: { regionId: "same_region" }
-		};
-		return {
-			ok: false,
-			error: ERROR_CODES.notFound,
-			fields: { regionId: "unknown_region" }
-		};
-	}
-	return {
-		ok: false,
-		error: ERROR_CODES.invalidRequest,
-		fields: { regionId: "unknown_region" }
-	};
-}
-// lib/server/accounts.ts
-var accounts_exports = /* @__PURE__ */ __exportAll({ getAccount: () => getAccount });
-var ACCOUNT_TABLE = "account";
-async function getAccount(accountId, r = getRedis()) {
-	return docGet(ACCOUNT_TABLE, accountId, r);
-}
-async function putAccount(account, r = getRedis()) {
-	await docSet(ACCOUNT_TABLE, account.id, account, r);
-}
-/**
-* Returns the Account for `accountId`, creating the record and the initial
-* City on first use. Idempotent: concurrent first requests converge on the
-* same City because `createCity` is atomic.
-*/
-async function ensureAccount(accountId, username, r = getRedis()) {
-	let account = await getAccount(accountId, r);
-	if (!account) {
-		account = {
-			id: accountId,
-			username: username ?? currentUsername() ?? accountId,
-			createdAt: Date.now()
-		};
-		await putAccount(account, r);
-	}
-	const regionId = await currentRegionId(r);
-	const city = await createCity(accountId, createInitialCity(`city-${accountId}`, Date.now()), {
-		regionId,
-		username: account.username,
-		redis: r
-	});
-	return {
-		ok: true,
-		accountId,
-		username: account.username,
-		cityCreated: city.ok
-	};
-}
-// lib/server/legacyTrade.ts
-async function convertLegacyTrade(accountId, _clock = Date.now, r = getRedis()) {
-	return {
-		converted: 0,
-		listingsRemoved: 0
-	};
-}
-// app/api/city/route.ts
-var route_exports$181 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$105,
-	dynamic: () => dynamic$181,
-	runtime: () => runtime$180
-});
-var runtime$180 = "nodejs";
-var dynamic$181 = "force-dynamic";
-/** GET /api/city: the City settled to Server_Time, with `serverTime` and `cityVersion` (Req 9.5, 11.8). */
-var GET$105 = withDatabaseGuard(withAuth(async (_req, ctx) => {
-	const redditUsername = await reddit.getCurrentUsername().catch(() => void 0);
-	const account = await ensureAccount(ctx.accountId, redditUsername);
-	if (!account.ok) return errorResponse(404, account.error);
-	await ensureRegion(ctx.accountId);
-	await convertLegacyTrade(ctx.accountId);
-	await migrateStoredCity(ctx.accountId);
-	const r = await loadSettledCity(ctx.accountId);
-	if (!r.ok) return r.error === ERROR_CODES.newerVersion ? errorResponse(409, ERROR_CODES.newerVersion) : errorResponse(404, ERROR_CODES.notFound);
-	return okResponse({
-		city: r.city,
-		cityVersion: r.cityVersion,
-		serverTime: r.serverTime,
-		username: account.username
-	}, { headers: { "Cache-Control": "no-store" } });
-}));
-// lib/game/satellite.ts
-/**
-* Unlock state of a region on the Region_Ladder (Req 10.3, 10.4, 10.6). The list, order and gates come from
-* `OFFICIAL_REGIONS` only: a `capital_level` gate needs that Capital_City level, a `population` gate needs that
-* total Population. Monotonic in both inputs. Unknown and legacy ids return undefined.
-*/
-function regionUnlockStatus(themeId, capitalLevel, totalPopulation) {
-	const region = OFFICIAL_REGIONS.find((r) => r.id === themeId);
-	if (!region) return void 0;
-	if (region.gate.kind === "capital_level") return {
-		themeId,
-		unlocked: capitalLevel >= region.gate.level,
-		condition: "capital_level",
-		required: region.gate.level,
-		progress: capitalLevel
-	};
-	const required = region.gate.threshold;
-	return {
-		themeId,
-		unlocked: totalPopulation >= required,
-		condition: "total_population",
-		required,
-		progress: totalPopulation
-	};
-}
-/** Whether an Account may found a Satellite_City in a region now (Req 10.2, 10.3, 10.4, 10.6). */
-function checkSatelliteCreation(input) {
-	const unlock = regionUnlockStatus(input.themeId, input.capitalLevel, input.totalPopulation);
-	if (!unlock) return {
-		ok: false,
-		error: "unknown_theme"
-	};
-	if (input.existingThemes.includes(input.themeId)) return {
-		ok: false,
-		error: "limit_reached"
-	};
-	if (!unlock.unlocked) return {
-		ok: false,
-		error: "region_locked",
-		unlock
-	};
-	return { ok: true };
-}
-/**
-* A new Satellite_City: its own empty grid, Inventory and settlement time
-* (Req 26.4). It starts at the owner's level with no currency, so founding
-* one grants nothing the main City could not already hold.
-*/
-function createSatelliteCity(id, accountId, themeId, ownerLevel, now) {
-	const base = createInitialCity(id, now);
-	return {
-		...base,
-		level: ownerLevel,
-		simoleons: 0,
-		cityCash: 0,
-		inventory: Object.fromEntries(Object.keys(base.inventory).map((k) => [k, 0])),
-		buildings: [],
-		satelliteOf: accountId,
-		satelliteTheme: themeId
-	};
-}
-var TRANSFERABLE = /* @__PURE__ */ new Set([
-	...RESOURCES,
-	...MATERIAL_IDS,
-	...ITEM_IDS
-]);
-/**
-* Moves items from `source` to `destination` in one step (Req 26.6-26.8).
-* Each quantity must be a positive integer within the source's stock, and the
-* destination may not exceed its Storage_Capacity. All-or-nothing: any
-* rejection returns no new state, so neither Inventory changes.
-* Total quantity per item across both Inventories is conserved (Req 26.10).
-*/
-function transferItems(source, destination, items) {
-	const entries = Object.entries(items);
-	if (entries.length === 0) return {
-		ok: false,
-		code: "invalid_request",
-		field: "items"
-	};
-	let total = 0;
-	for (const [id, qty] of entries) {
-		if (!TRANSFERABLE.has(id)) return {
-			ok: false,
-			code: "invalid_request",
-			field: id
-		};
-		if (typeof qty !== "number" || !Number.isInteger(qty) || qty <= 0) return {
-			ok: false,
-			code: "invalid_request",
-			field: id
-		};
-		if (qty > (source.inventory[id] ?? 0)) return {
-			ok: false,
-			code: "insufficient_input",
-			field: id
-		};
-		total += qty;
-	}
-	if (storageUsed(destination.inventory) + total > storageCapacity(destination)) return {
-		ok: false,
-		code: "storage_full",
-		field: "items"
-	};
-	const out = { ...source.inventory };
-	const into = { ...destination.inventory };
-	for (const [id, qty] of entries) {
-		out[id] = (out[id] ?? 0) - qty;
-		into[id] = (into[id] ?? 0) + qty;
-	}
-	return {
-		ok: true,
-		source: {
-			...source,
-			inventory: out
-		},
-		destination: {
-			...destination,
-			inventory: into
-		}
-	};
-}
-// lib/server/satellite.ts
-var TABLE$6 = "satellite";
-async function satellitesOf(accountId, r = getRedis()) {
-	return (await tableAll(TABLE$6, r)).filter((s) => s.accountId === accountId);
-}
-function toStored(d) {
-	const theme = officialRegionId(d.theme) ?? d.theme;
-	let state = migrateRegion(d.state).city;
-	if (state.satelliteTheme !== void 0 && state.satelliteTheme !== theme && !isRetiredRegion(d.theme)) state = {
-		...state,
-		satelliteTheme: theme
-	};
-	return {
-		id: d.id,
-		accountId: d.accountId,
-		theme,
-		version: d.version,
-		state,
-		lastSettledAt: new Date(d.lastSettledAt)
-	};
-}
-var fail$12 = (error, fields) => ({
-	ok: false,
-	error,
-	...fields ? { fields } : {}
-});
-/** Founds the Account's Satellite_City in a Themed_Region, one per region (Req 10.2-10.4, 10.6). */
-async function createSatellite(accountId, themeId, clock = Date.now) {
-	const r = getRedis();
-	const main = await loadCity(accountId, { redis: r });
-	if (!main.ok) return fail$12(ERROR_CODES.notFound);
-	const now = clock();
-	const existing = (await satellitesOf(accountId, r)).map(toStored);
-	const totalPopulation = main.city.state.population + existing.reduce((sum, e) => sum + (e.state.population ?? 0), 0);
-	const check = checkSatelliteCreation({
-		capitalLevel: main.city.state.level,
-		totalPopulation,
-		existingThemes: existing.map((e) => e.theme),
-		themeId
-	});
-	if (!check.ok) {
-		if (check.error === "limit_reached") return fail$12(ERROR_CODES.limitExceeded, { satellite: "limit_reached" });
-		if (check.error === "region_locked") {
-			const { condition, required, progress } = check.unlock;
-			return fail$12(ERROR_CODES.forbidden, {
-				region: "region_locked",
-				condition,
-				required: String(required),
-				progress: String(progress)
-			});
-		}
-		return fail$12(ERROR_CODES.invalidRequest, { themeId: "unknown_theme" });
-	}
-	const id = (0, node_crypto.randomUUID)();
-	const doc = {
-		id,
-		accountId,
-		theme: themeId,
-		version: 0,
-		state: createSatelliteCity(id, accountId, themeId, main.city.state.level, now),
-		lastSettledAt: now
-	};
-	await docSet(TABLE$6, id, doc, r);
-	await writeAudit(r, accountId, "satellite_created", {
-		satelliteId: id,
-		theme: themeId
-	}, now);
-	return {
-		ok: true,
-		satellite: toStored(doc),
-		serverTime: now
-	};
-}
-/** The Account's Satellite_Cities settled to Server_Time and the region ladder (Req 10.6, 26.9). */
-async function getSatellite(accountId, clock = Date.now) {
-	const r = getRedis();
-	const serverTime = clock();
-	const docs = (await satellitesOf(accountId, r)).map(toStored).filter((s) => officialRegionId(s.theme) !== null || OFFICIAL_REGIONS.some((t) => t.id === s.theme));
-	const unmapped = (await satellitesOf(accountId, r)).map(toStored).filter((s) => officialRegionId(s.theme) === null && !OFFICIAL_REGIONS.some((t) => t.id === s.theme)).map((s) => s.theme);
-	const main = await loadCity(accountId, { redis: r });
-	const mainState = main.ok ? main.city.state : null;
-	const satellites = docs.map((satellite) => ({
-		satellite,
-		city: settle(satellite.state, serverTime).state
-	}));
-	const totalPopulation = (mainState?.population ?? 0) + docs.reduce((sum, s) => sum + (s.state.population ?? 0), 0);
-	const regions = OFFICIAL_REGIONS.flatMap((t) => regionUnlockStatus(t.id, mainState?.level ?? 0, totalPopulation) ?? []);
-	return {
-		satellite: satellites[0]?.satellite ?? null,
-		city: satellites[0]?.city ?? null,
-		satellites,
-		regions,
-		unmappedRegions: unmapped,
-		serverTime
-	};
-}
-/** Debits one Inventory and credits the other, committing both Cities atomically-ish (Req 26.6-26.9). */
-async function transferBetweenCities(input) {
-	const clock = input.clock ?? Date.now;
-	const r = getRedis();
-	const kv = r;
-	const main = await loadCity(input.accountId, { redis: r });
-	if (!main.ok) return {
-		ok: false,
-		error: main.error
-	};
-	const sats = (await satellitesOf(input.accountId, r)).map(toStored);
-	const sat = input.themeId ? sats.find((x) => x.theme === input.themeId) : sats[0];
-	if (!sat) return {
-		ok: false,
-		error: ERROR_CODES.notFound,
-		fields: { satellite: "none" }
-	};
-	const now = clock();
-	let replay;
-	try {
-		replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, kv);
-	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return {
-			ok: false,
-			error: ERROR_CODES.invalidRequest,
-			fields: { idempotencyKey: "key_reused_with_different_content" }
-		};
-		throw e;
-	}
-	if (replay) return {
-		ok: true,
-		replayed: true,
-		body: replay.result
-	};
-	if (main.city.version !== input.cityVersion) return {
-		ok: false,
-		error: ERROR_CODES.versionConflict,
-		conflict: {
-			city: main.city.state,
-			cityVersion: main.city.version,
-			satellite: sat.state,
-			satelliteVersion: sat.version,
-			serverTime: now
-		}
-	};
-	const mainSettled = settle(main.city.state, now).state;
-	const satSettled = settle(sat.state, now).state;
-	const toSatellite = input.direction === "to_satellite";
-	const r2 = transferItems(toSatellite ? mainSettled : satSettled, toSatellite ? satSettled : mainSettled, input.items);
-	if (!r2.ok) return {
-		ok: false,
-		error: r2.code === "insufficient_input" ? ERROR_CODES.insufficientFunds : ERROR_CODES.invalidRequest,
-		fields: { reason: r2.code }
-	};
-	const nextMain = toSatellite ? r2.source : r2.destination;
-	const nextSat = toSatellite ? r2.destination : r2.source;
-	const committed = await commitCity(input.accountId, nextMain, main.city.version, {
-		redis: r,
-		lastSettledAt: new Date(now),
-		extra: async (txn) => {
-			await writeLedger(txn, input.accountId, main.city.id, main.city.state, nextMain, `satellite_transfer:${input.direction}`, now);
-			const satDoc = await docGet(TABLE$6, sat.id, r) ?? {
-				id: sat.id,
-				accountId: sat.accountId,
-				theme: sat.theme,
-				version: sat.version,
-				state: sat.state,
-				lastSettledAt: sat.lastSettledAt.getTime()
-			};
-			satDoc.state = nextSat;
-			satDoc.version += 1;
-			satDoc.lastSettledAt = now;
-			await docSet(TABLE$6, sat.id, satDoc, r);
-			await writeAudit(txn, input.accountId, "satellite_transfer", {
-				direction: input.direction,
-				satelliteId: sat.id
-			}, now);
-			const body = {
-				city: nextMain,
-				cityVersion: main.city.version + 1,
-				satellite: nextSat,
-				satelliteVersion: satDoc.version,
-				serverTime: now
-			};
-			await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
-		}
-	});
-	if (!committed.ok) {
-		if (committed.error === ERROR_CODES.versionConflict) return {
-			ok: false,
-			error: ERROR_CODES.versionConflict,
-			conflict: {
-				city: mainSettled,
-				cityVersion: main.city.version,
-				satellite: satSettled,
-				satelliteVersion: sat.version,
-				serverTime: now
-			}
-		};
-		return {
-			ok: false,
-			error: committed.error
-		};
-	}
-	return {
-		ok: true,
-		replayed: false,
-		body: {
-			city: nextMain,
-			cityVersion: main.city.version + 1,
-			satellite: nextSat,
-			satelliteVersion: sat.version + 1,
-			serverTime: now
-		}
-	};
-}
-// app/api/city/satellite/route.ts
-var route_exports$180 = /* @__PURE__ */ __exportAll({
-	GET: () => GET$104,
-	POST: () => POST$97,
-	dynamic: () => dynamic$180,
-	runtime: () => runtime$179
-});
-var runtime$179 = "nodejs";
-var dynamic$180 = "force-dynamic";
-var CreateSchema$1 = object({ themeId: string().min(1).max(64) }).strict();
-/** GET /api/city/satellite: the Satellite_City settled to Server_Time, if any (Req 26.4, 26.9). */
-var GET$104 = withDatabaseGuard(withAuth(async (_req, ctx) => {
-	const r = await getSatellite(ctx.accountId);
-	return okResponse({
-		satellite: r.satellite ? {
-			id: r.satellite.id,
-			theme: r.satellite.theme,
-			version: r.satellite.version,
-			city: r.city
-		} : null,
-		satellites: r.satellites.map((x) => ({
-			id: x.satellite.id,
-			theme: x.satellite.theme,
-			version: x.satellite.version,
-			city: x.city
-		})),
-		regions: r.regions,
-		themes: ALL_REGION_DEFS.filter((t) => OFFICIAL_REGIONS.some((o) => o.id === t.id)).map((t) => ({
-			id: t.id,
-			name: t.name,
-			outputMultipliers: t.outputMultipliers,
-			terrain: t.mapLayout.terrain,
-			theme: t.theme
-		})),
-		unmappedRegions: r.unmappedRegions,
-		serverTime: r.serverTime
-	}, { headers: { "Cache-Control": "no-store" } });
-}));
-/** POST /api/city/satellite: founds the Account's Satellite_City in a Themed_Region (Req 26.1-26.3). */
-var POST$97 = withDatabaseGuard(withAuth(async (req, ctx) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	return withValidation(CreateSchema$1, async (_req, body) => {
-		try {
-			const r = await createSatellite(ctx.accountId, body.themeId);
-			if (!r.ok) {
-				logRejection(ctx.requestId, ctx.accountId, r.error);
-				return errorResponse(r.error === ERROR_CODES.notFound ? 404 : r.error === ERROR_CODES.forbidden ? 403 : 400, r.error, r.fields);
-			}
-			return okResponse({
-				satellite: {
-					id: r.satellite.id,
-					theme: r.satellite.theme,
-					version: r.satellite.version,
-					city: r.satellite.state
-				},
-				serverTime: r.serverTime
-			});
-		} catch (err) {
-			if (isDatabaseUnavailable(err)) throw err;
-			logRejection(ctx.requestId, ctx.accountId, "satellite_not_created");
-			return errorResponse(503, ERROR_CODES.databaseUnavailable);
-		}
-	})(req, ctx);
-}));
-// app/api/city/transfer/route.ts
-var route_exports$179 = /* @__PURE__ */ __exportAll({
-	POST: () => POST$96,
-	dynamic: () => dynamic$179,
-	runtime: () => runtime$178
-});
-var runtime$178 = "nodejs";
-var dynamic$179 = "force-dynamic";
-var TransferSchema = object({
-	direction: _enum(["to_satellite", "to_main"]),
-	items: record(string().min(1).max(64), number$1()).refine((r) => Object.keys(r).length <= 64),
-	themeId: string().min(1).max(64).optional(),
-	cityVersion: number$1().int().min(0).max(Number.MAX_SAFE_INTEGER),
-	idempotencyKey: string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
-}).strict();
-/** POST /api/city/transfer: moves items between the City and its Satellite_City atomically (Req 26.6-26.8). */
-var POST$96 = withDatabaseGuard(withAuth(async (req, ctx) => {
-	if (!checkCsrf(req)) {
-		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
-		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
-	}
-	return withValidation(TransferSchema, async (_req, body) => {
-		try {
-			const r = await transferBetweenCities({
-				accountId: ctx.accountId,
-				direction: body.direction,
-				items: body.items,
-				themeId: body.themeId,
-				cityVersion: body.cityVersion,
-				idempotencyKey: body.idempotencyKey,
-				requestHash: hashRequest({
-					direction: body.direction,
-					items: body.items,
-					...body.themeId ? { themeId: body.themeId } : {}
-				})
-			});
-			if (r.ok) return okResponse(r.body);
-			logRejection(ctx.requestId, ctx.accountId, r.error);
-			if (r.error === ERROR_CODES.versionConflict && r.conflict) return Response.json({
-				ok: false,
-				error: r.error,
-				...r.conflict
-			}, { status: 409 });
-			return errorResponse(r.error === ERROR_CODES.notFound ? 404 : r.error === ERROR_CODES.versionConflict ? 409 : 400, r.error, r.fields);
-		} catch (err) {
-			if (isDatabaseUnavailable(err)) throw err;
-			logRejection(ctx.requestId, ctx.accountId, "transfer_not_applied");
-			return errorResponse(503, ERROR_CODES.databaseUnavailable);
-		}
-	})(req, ctx);
-}));
 // lib/game/cityWars.ts
 var own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 /**
@@ -108601,6 +107753,150 @@ function matchmakingEligibility(memberCount, inActiveRound, inCooldown = false, 
 	};
 	return { ok: true };
 }
+// lib/server/regions.ts
+/**
+* Region assignment and change (Req 19.1, 19.2, 19.6, 19.7, 19.8).
+*
+* Devvit port: a subreddit installation is a single Region — the "region" is
+* `context.subredditName`. There is exactly one Region per installation, so
+* Region_Change always resolves to `same_region`.
+*/
+/** The Region id for this installation (the subreddit name). */
+async function currentRegionId(_r = getRedis()) {
+	try {
+		return context.subredditName || "subreddit";
+	} catch {
+		return "subreddit";
+	}
+}
+/**
+* Gives a City that has no Region one. Cheap no-op when the City already has
+* a Region (Req 19.1).
+*/
+async function ensureRegion(accountId, _clock = Date.now) {
+	const meta = await cityMeta(accountId);
+	if (!meta) return null;
+	if (meta.regionId) return meta.regionId;
+	const regionId = await currentRegionId();
+	await setCityRegionId(accountId, regionId);
+	return regionId;
+}
+async function getRegionMap(accountId, now = Date.now()) {
+	const regionId = await ensureRegion(accountId);
+	if (!regionId) return {
+		ok: false,
+		error: ERROR_CODES.notFound
+	};
+	const cities = (await allCityMeta()).filter((m) => m.regionId === regionId).sort((a, b) => a.username.localeCompare(b.username) || a.id.localeCompare(b.id));
+	const own = cities.find((c) => c.accountId === accountId);
+	const last = own?.regionChangedAt ? Date.parse(own.regionChangedAt) : null;
+	const next = last !== null && last + 2592e6 > now ? last + REGION_CHANGE_COOLDOWN_MS : null;
+	return {
+		ok: true,
+		region: {
+			regionId,
+			cityCount: cities.length,
+			maxCities: MARKET.regionMaxCities,
+			nextChangeAt: next,
+			cities: cities.map((r) => ({
+				cityId: r.id,
+				ownerName: r.username,
+				level: r.level,
+				population: r.population
+			}))
+		}
+	};
+}
+/**
+* Moves the Account's City to `targetRegionId`. With a single Region per
+* installation every target resolves to `same_region`.
+*/
+async function changeRegion(accountId, targetRegionId, now = Date.now()) {
+	await ensureRegion(accountId);
+	await currentRegionId();
+	const loaded = await loadCity(accountId);
+	if (!loaded.ok) return {
+		ok: false,
+		error: ERROR_CODES.notFound
+	};
+	const city = loaded.city;
+	const check = checkRegionChange({
+		currentRegionId: city.regionId,
+		target: {
+			id: targetRegionId,
+			cityCount: 1
+		},
+		lastChangedAt: city.regionChangedAt ? city.regionChangedAt.getTime() : null,
+		now
+	});
+	if (!check.ok) {
+		if (check.error === "region_cooldown") {
+			const retryAt = (city.regionChangedAt?.getTime() ?? now) + REGION_CHANGE_COOLDOWN_MS;
+			return {
+				ok: false,
+				error: ERROR_CODES.regionCooldown,
+				fields: { region: "cooldown" },
+				retryAt
+			};
+		}
+		if (check.error === "region_full") return {
+			ok: false,
+			error: ERROR_CODES.regionFull,
+			fields: { region: "full" }
+		};
+		if (check.error === "same_region") return {
+			ok: false,
+			error: ERROR_CODES.invalidRequest,
+			fields: { regionId: "same_region" }
+		};
+		return {
+			ok: false,
+			error: ERROR_CODES.notFound,
+			fields: { regionId: "unknown_region" }
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.invalidRequest,
+		fields: { regionId: "unknown_region" }
+	};
+}
+// lib/server/accounts.ts
+var ACCOUNT_TABLE = "account";
+async function getAccount(accountId, r = getRedis()) {
+	return docGet(ACCOUNT_TABLE, accountId, r);
+}
+async function putAccount(account, r = getRedis()) {
+	await docSet(ACCOUNT_TABLE, account.id, account, r);
+}
+/**
+* Returns the Account for `accountId`, creating the record and the initial
+* City on first use. Idempotent: concurrent first requests converge on the
+* same City because `createCity` is atomic.
+*/
+async function ensureAccount(accountId, username, r = getRedis()) {
+	let account = await getAccount(accountId, r);
+	if (!account) {
+		account = {
+			id: accountId,
+			username: username ?? currentUsername() ?? accountId,
+			createdAt: Date.now()
+		};
+		await putAccount(account, r);
+	}
+	const regionId = await currentRegionId(r);
+	const city = await createCity(accountId, createInitialCity(`city-${accountId}`, Date.now()), {
+		regionId,
+		username: account.username,
+		redis: r
+	});
+	return {
+		ok: true,
+		accountId,
+		username: account.username,
+		cityCreated: city.ok
+	};
+}
 // lib/server/clubs.ts
 var CLUBS_TABLE = "clubs";
 var MEMBERS_TABLE = "club_members";
@@ -108631,7 +107927,7 @@ async function viewOf$1(club, r) {
 		memberCount: views.length
 	};
 }
-var fail$11 = (error, fields) => ({
+var fail$12 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -108643,8 +107939,8 @@ function validName(raw) {
 async function createClub(accountId, rawName, open = true) {
 	const r = getRedis();
 	const name = validName(rawName);
-	if (!name) return fail$11(ERROR_CODES.invalidRequest, { name: "invalid" });
-	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$11(ERROR_CODES.invalidRequest, { club: "already_in_club" });
+	if (!name) return fail$12(ERROR_CODES.invalidRequest, { name: "invalid" });
+	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$12(ERROR_CODES.invalidRequest, { club: "already_in_club" });
 	const club = {
 		id: (0, node_crypto.randomUUID)(),
 		name,
@@ -108669,9 +107965,9 @@ async function createClub(accountId, rawName, open = true) {
 async function joinClub(accountId, clubId) {
 	const r = getRedis();
 	const club = await loadClub(clubId, r);
-	if (!club) return fail$11(ERROR_CODES.notFound);
-	if (!club.open) return fail$11(ERROR_CODES.invalidRequest, { club: "invite_only" });
-	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$11(ERROR_CODES.invalidRequest, { club: "already_in_club" });
+	if (!club) return fail$12(ERROR_CODES.notFound);
+	if (!club.open) return fail$12(ERROR_CODES.invalidRequest, { club: "invite_only" });
+	if ((await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId)) return fail$12(ERROR_CODES.invalidRequest, { club: "already_in_club" });
 	await docSet(MEMBERS_TABLE, `${clubId}:${accountId}`, {
 		id: `${clubId}:${accountId}`,
 		clubId,
@@ -108688,8 +107984,8 @@ async function inviteToClub(accountId, targetId) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
 	const club = mine ? await loadClub(mine.clubId, r) : void 0;
-	if (!club) return fail$11(ERROR_CODES.notFound);
-	if (!await getAccount(targetId, r)) return fail$11(ERROR_CODES.notFound);
+	if (!club) return fail$12(ERROR_CODES.notFound);
+	if (!await getAccount(targetId, r)) return fail$12(ERROR_CODES.notFound);
 	if (!(await membersOf(club.id, r)).some((m) => m.accountId === targetId)) await docSet(MEMBERS_TABLE, `${club.id}:${targetId}`, {
 		id: `${club.id}:${targetId}`,
 		clubId: club.id,
@@ -108702,8 +107998,8 @@ async function inviteToClub(accountId, targetId) {
 async function leaveClub(accountId) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
-	if (!mine) return fail$11(ERROR_CODES.notFound);
-	if ((await loadClub(mine.clubId, r))?.ownerId === accountId) return fail$11(ERROR_CODES.invalidRequest, { club: "transfer_ownership_first" });
+	if (!mine) return fail$12(ERROR_CODES.notFound);
+	if ((await loadClub(mine.clubId, r))?.ownerId === accountId) return fail$12(ERROR_CODES.invalidRequest, { club: "transfer_ownership_first" });
 	await r.del(`doc:${MEMBERS_TABLE}:${mine.id}`);
 	return { ok: true };
 }
@@ -108711,9 +108007,9 @@ async function removeClubMember(accountId, targetId) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
 	const club = mine ? await loadClub(mine.clubId, r) : void 0;
-	if (!club || club.ownerId !== accountId && mine?.role !== "officer") return fail$11(ERROR_CODES.notFound);
+	if (!club || club.ownerId !== accountId && mine?.role !== "officer") return fail$12(ERROR_CODES.notFound);
 	const target = (await membersOf(club.id, r)).find((m) => m.accountId === targetId);
-	if (!target || target.role === "owner") return fail$11(ERROR_CODES.notFound);
+	if (!target || target.role === "owner") return fail$12(ERROR_CODES.notFound);
 	await r.del(`doc:${MEMBERS_TABLE}:${target.id}`);
 	return { ok: true };
 }
@@ -108721,9 +108017,9 @@ async function transferClubOwnership(accountId, targetId) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
 	const club = mine ? await loadClub(mine.clubId, r) : void 0;
-	if (!club || club.ownerId !== accountId) return fail$11(ERROR_CODES.notFound);
+	if (!club || club.ownerId !== accountId) return fail$12(ERROR_CODES.notFound);
 	const target = (await membersOf(club.id, r)).find((m) => m.accountId === targetId);
-	if (!target) return fail$11(ERROR_CODES.notFound);
+	if (!target) return fail$12(ERROR_CODES.notFound);
 	club.ownerId = targetId;
 	target.role = "owner";
 	mine.role = "member";
@@ -108736,9 +108032,9 @@ async function setClubMemberRole(accountId, targetId, role) {
 	const r = getRedis();
 	const mine = (await tableAll(MEMBERS_TABLE, r)).find((m) => m.accountId === accountId);
 	const club = mine ? await loadClub(mine.clubId, r) : void 0;
-	if (!club || club.ownerId !== accountId) return fail$11(ERROR_CODES.notFound);
+	if (!club || club.ownerId !== accountId) return fail$12(ERROR_CODES.notFound);
 	const target = (await membersOf(club.id, r)).find((m) => m.accountId === targetId && m.role !== "owner");
-	if (!target) return fail$11(ERROR_CODES.notFound);
+	if (!target) return fail$12(ERROR_CODES.notFound);
 	target.role = role;
 	await docSet(MEMBERS_TABLE, target.id, target, r);
 	return { ok: true };
@@ -108757,8 +108053,7 @@ async function listJoinableClubs(accountId, limit = 50) {
 	return await Promise.all(clubs.filter((c) => c.open && c.id !== mine?.clubId).slice(0, limit).map((c) => viewOf$1(c, r)));
 }
 // lib/server/cityWars.ts
-var cityWars_exports = /* @__PURE__ */ __exportAll({ recordCityWarAction: () => recordCityWarAction });
-var fail$10 = (error, fields) => ({
+var fail$11 = (error, fields) => ({
 	ok: false,
 	error,
 	...fields ? { fields } : {}
@@ -108828,12 +108123,12 @@ async function joinMatchmaking(accountId) {
 	const r = getRedis();
 	const now = Date.now();
 	const club = await getOwnClub(accountId);
-	if (!club) return fail$10(ERROR_CODES.notFound, { club: "no_club" });
+	if (!club) return fail$11(ERROR_CODES.notFound, { club: "no_club" });
 	const existing = await allRounds(r);
-	for (const d of existing) if (!d.round.settled && d.memberClub[accountId]) return fail$10(ERROR_CODES.invalidRequest, { queue: "already_in_round" });
+	for (const d of existing) if (!d.round.settled && d.memberClub[accountId]) return fail$11(ERROR_CODES.invalidRequest, { queue: "already_in_round" });
 	if (await queueOf(accountId, r)) return { ok: true };
 	const elig = matchmakingEligibility(club.members.length, false);
-	if (!elig.ok) return fail$10(ERROR_CODES.invalidRequest, { queue: elig.reason ?? "ineligible" });
+	if (!elig.ok) return fail$11(ERROR_CODES.invalidRequest, { queue: elig.reason ?? "ineligible" });
 	await docSet(QUEUE_TABLE, accountId, {
 		accountId,
 		joinedAt: now
@@ -108842,7 +108137,7 @@ async function joinMatchmaking(accountId) {
 }
 async function cancelMatchmaking(accountId) {
 	const r = getRedis();
-	if (!await queueOf(accountId, r)) return fail$10(ERROR_CODES.notFound);
+	if (!await queueOf(accountId, r)) return fail$11(ERROR_CODES.notFound);
 	await r.del(`doc:${QUEUE_TABLE}:${accountId}`);
 	return { ok: true };
 }
@@ -109032,10 +108327,10 @@ async function getCityWar(accountId, now = Date.now()) {
 async function loadRoundContext(accountId, now) {
 	const r = getRedis();
 	const club = await getOwnClub(accountId);
-	if (!club) return { error: fail$10(ERROR_CODES.notFound, { club: "no_club" }) };
+	if (!club) return { error: fail$11(ERROR_CODES.notFound, { club: "no_club" }) };
 	const rounds = (await allRounds(r)).filter((d) => d.memberClub[accountId] && !d.round.settled);
 	const active = rounds.find((d) => isRoundActive(d.round, now)) ?? rounds.find((d) => isRoundPreparing(d.round, now));
-	if (!active) return { error: fail$10(ERROR_CODES.invalidRequest, { round: "no_active_round" }) };
+	if (!active) return { error: fail$11(ERROR_CODES.invalidRequest, { round: "no_active_round" }) };
 	return {
 		doc: active,
 		clubId: club.id,
@@ -109051,7 +108346,7 @@ async function combatGuard(input) {
 	try {
 		replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, kv);
 	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return { error: fail$10(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" }) };
+		if (e instanceof IdempotencyMismatchError) return { error: fail$11(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" }) };
 		throw e;
 	}
 	if (replay) return { error: {
@@ -109062,8 +108357,8 @@ async function combatGuard(input) {
 		points: replay.result.points ?? 0
 	} };
 	const loaded = await loadCity(input.accountId, { redis: r });
-	if (!loaded.ok) return { error: fail$10(ERROR_CODES.notFound) };
-	if (loaded.city.version !== input.cityVersion) return { error: fail$10(ERROR_CODES.versionConflict) };
+	if (!loaded.ok) return { error: fail$11(ERROR_CODES.notFound) };
+	if (loaded.city.version !== input.cityVersion) return { error: fail$11(ERROR_CODES.versionConflict) };
 	const rc = await loadRoundContext(input.accountId, now);
 	if ("error" in rc) return { error: rc.error };
 	return {
@@ -109109,8 +108404,8 @@ async function commitCombat(input, ctx, stored, next, points, reason, extra = {}
 		}
 	});
 	if (committed.ok) return body;
-	if (committed.error === ERROR_CODES.versionConflict) return fail$10(ERROR_CODES.versionConflict);
-	return fail$10(committed.error);
+	if (committed.error === ERROR_CODES.versionConflict) return fail$11(ERROR_CODES.versionConflict);
+	return fail$11(committed.error);
 }
 /** Attacks a rival member (or plays a defence action) for Club points (Req 7.1-7.7). */
 async function performAttack(input) {
@@ -109118,21 +108413,21 @@ async function performAttack(input) {
 	if ("error" in guard) return guard.error;
 	const { ctx, loaded } = guard;
 	const now = (input.clock ?? Date.now)();
-	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
+	if (!isRoundActive(ctx.doc.round, now)) return fail$11(ERROR_CODES.invalidRequest, { round: "not_active" });
 	const settled = settle(loaded.state, now).state;
 	const def = ATTACK_ACTIONS[input.actionId];
 	const isDefence = def?.kind === "defence";
 	if (isDefence) {
 		const remaining_cd = cooldownRemaining(input.actionId, void 0, now);
-		if (remaining_cd > 0) return fail$10(ERROR_CODES.invalidRequest, { cooldown: String(remaining_cd) });
+		if (remaining_cd > 0) return fail$11(ERROR_CODES.invalidRequest, { cooldown: String(remaining_cd) });
 	} else {
-		if (!def || def.kind !== "attack") return fail$10(ERROR_CODES.invalidRequest, { action: "unknown_action" });
-		if (!input.targetAccountId) return fail$10(ERROR_CODES.invalidRequest, { target: "required" });
+		if (!def || def.kind !== "attack") return fail$11(ERROR_CODES.invalidRequest, { action: "unknown_action" });
+		if (!input.targetAccountId) return fail$11(ERROR_CODES.invalidRequest, { target: "required" });
 		const targetClub = ctx.doc.memberClub[input.targetAccountId];
-		if (!targetClub || targetClub === ctx.clubId) return fail$10(ERROR_CODES.invalidRequest, { target: "invalid" });
+		if (!targetClub || targetClub === ctx.clubId) return fail$11(ERROR_CODES.invalidRequest, { target: "invalid" });
 	}
 	const charged = chargeAttackCost(settled, input.actionId);
-	if (!charged.ok) return fail$10(ERROR_CODES.insufficientFunds);
+	if (!charged.ok) return fail$11(ERROR_CODES.insufficientFunds);
 	let damaged;
 	const targetId = input.targetAccountId;
 	if (!isDefence && targetId) {
@@ -109162,12 +108457,12 @@ async function playDisasterCard(input) {
 	if ("error" in guard) return guard.error;
 	const { ctx, loaded } = guard;
 	const now = (input.clock ?? Date.now)();
-	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
+	if (!isRoundActive(ctx.doc.round, now)) return fail$11(ERROR_CODES.invalidRequest, { round: "not_active" });
 	const targetClub = ctx.doc.memberClub[input.targetAccountId];
-	if (!targetClub || targetClub === ctx.clubId) return fail$10(ERROR_CODES.invalidRequest, { target: "invalid" });
+	if (!targetClub || targetClub === ctx.clubId) return fail$11(ERROR_CODES.invalidRequest, { target: "invalid" });
 	const owned = loaded.state.disasterCards?.[input.cardId] ?? 0;
 	const r = applyDisasterCard(input.cardId, owned, now);
-	if (!r.ok) return fail$10(ERROR_CODES.invalidRequest, { card: String(r.error) });
+	if (!r.ok) return fail$11(ERROR_CODES.invalidRequest, { card: String(r.error) });
 	const points = r.points;
 	return commitCombat(input, ctx, loaded, {
 		...loaded.state,
@@ -109186,9 +108481,9 @@ async function repairWarDamage(input) {
 	if ("error" in guard) return guard.error;
 	const { ctx, loaded } = guard;
 	const now = (input.clock ?? Date.now)();
-	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
+	if (!isRoundActive(ctx.doc.round, now)) return fail$11(ERROR_CODES.invalidRequest, { round: "not_active" });
 	const r = repairBuilding(settle(loaded.state, now).state, input.buildingId);
-	if (!r.ok) return fail$10(ERROR_CODES.invalidRequest, { repair: String(r.error) });
+	if (!r.ok) return fail$11(ERROR_CODES.invalidRequest, { repair: String(r.error) });
 	return commitCombat(input, ctx, loaded, r.state, 0, "city_war_repair", { repaired: {
 		buildingId: input.buildingId,
 		cost: r.cost
@@ -109200,19 +108495,1168 @@ async function attackMonster(input) {
 	if ("error" in guard) return guard.error;
 	const { ctx, loaded } = guard;
 	const now = (input.clock ?? Date.now)();
-	if (!isRoundActive(ctx.doc.round, now)) return fail$10(ERROR_CODES.invalidRequest, { round: "not_active" });
-	if (!ctx.doc.monster || ctx.doc.monster.status !== "alive") return fail$10(ERROR_CODES.invalidRequest, { monster: "none" });
+	if (!isRoundActive(ctx.doc.round, now)) return fail$11(ERROR_CODES.invalidRequest, { round: "not_active" });
+	if (!ctx.doc.monster || ctx.doc.monster.status !== "alive") return fail$11(ERROR_CODES.invalidRequest, { monster: "none" });
 	const settled = settle(loaded.state, now).state;
 	const def = ATTACK_ACTIONS[input.actionId];
-	if (!def || def.kind !== "defence" || (def.monsterDamage ?? 0) <= 0) return fail$10(ERROR_CODES.invalidRequest, { action: "not_a_monster_action" });
+	if (!def || def.kind !== "defence" || (def.monsterDamage ?? 0) <= 0) return fail$11(ERROR_CODES.invalidRequest, { action: "not_a_monster_action" });
 	const charged = chargeAttackCost(settled, input.actionId);
-	if (!charged.ok) return fail$10(ERROR_CODES.insufficientFunds);
+	if (!charged.ok) return fail$11(ERROR_CODES.insufficientFunds);
 	const damage = monsterDamageOf(input.actionId);
 	ctx.doc.monster = applyMonsterDamage(ctx.doc.monster, input.accountId, damage);
 	if (ctx.doc.monster.status === "defeated") ctx.doc.monster = closeMonsterRound(ctx.doc.monster);
 	const points = Math.floor(damage / 10);
 	return commitCombat(input, ctx, loaded, charged.state, points, "city_war_monster", { monster: monsterView(ctx.doc.monster) });
 }
+// lib/game/leaderboard.ts
+/**
+* Pure Leaderboard ranking (Req 21.5, 21.9, 21.10). Players are ordered by
+* metric value descending, then by the earliest time the metric reached its
+* current value, then by the lowest Account id. The comparison is a strict
+* total order over distinct Account ids.
+*/
+var LEADERBOARD_METRICS = [
+	"population",
+	"level",
+	"achievements",
+	"trade_volume",
+	"exports",
+	"wealth",
+	"buildings",
+	"weekly_trade_volume"
+];
+function compareStrings(a, b) {
+	return a < b ? -1 : a > b ? 1 : 0;
+}
+function compareEntries(a, b) {
+	if (a.value !== b.value) return b.value - a.value;
+	if (a.reachedAt !== b.reachedAt) return a.reachedAt - b.reachedAt;
+	return compareStrings(a.accountId, b.accountId);
+}
+/** Ranks every entry 1..n. Duplicate Account ids keep only the first occurrence. */
+function rankEntries(entries) {
+	const seen = /* @__PURE__ */ new Set();
+	return entries.filter((e) => seen.has(e.accountId) ? false : (seen.add(e.accountId), true)).sort(compareEntries).map((e, i) => ({
+		...e,
+		rank: i + 1
+	}));
+}
+// lib/game/regionEvents.ts
+/**
+* Regional_Event templates and pure logic (Req 23). Events recur on a fixed
+* cycle anchored at EVENT_EPOCH_MS, so the start and end of the event window
+* containing a Server_Time depend only on the template and that time (23.1).
+* All times are whole seconds in ms.
+*/
+var EVENT_EPOCH_MS = 17e11;
+var HOUR = 36e5;
+var EVENT_TEMPLATES = [{
+	id: "builders_rush",
+	name: "Builders' Rush",
+	periodMs: 24 * HOUR,
+	durationMs: 6 * HOUR,
+	points: {
+		placeBuilding: 10,
+		upgradeBuilding: 15,
+		expandPlot: 25
+	},
+	tiers: [
+		{
+			maxRank: 1,
+			simoleons: 1e3
+		},
+		{
+			maxRank: 3,
+			simoleons: 500
+		},
+		{
+			maxRank: 10,
+			simoleons: 200
+		}
+	],
+	participation: 50
+}, {
+	id: "production_sprint",
+	name: "Production Sprint",
+	periodMs: 12 * HOUR,
+	durationMs: 3 * HOUR,
+	points: {
+		startProductionJob: 5,
+		startFactoryJob: 8,
+		startCraftJob: 8,
+		collectBuildingOutput: 3
+	},
+	tiers: [
+		{
+			maxRank: 1,
+			simoleons: 600
+		},
+		{
+			maxRank: 3,
+			simoleons: 300
+		},
+		{
+			maxRank: 10,
+			simoleons: 120
+		}
+	],
+	participation: 30
+}];
+function getTemplate(id) {
+	return EVENT_TEMPLATES.find((t) => t.id === id);
+}
+/**
+* The most recent event window of `template` that has started at `serverTime`
+* (it may already have ended). Deterministic: same inputs, same output.
+*/
+function eventWindow(template, serverTime) {
+	const t = Math.floor(serverTime / 1e3) * 1e3;
+	const startsAt = EVENT_EPOCH_MS + Math.floor((t - EVENT_EPOCH_MS) / template.periodMs) * template.periodMs;
+	return {
+		startsAt,
+		endsAt: startsAt + template.durationMs
+	};
+}
+/** The window containing `serverTime`, or null when the template is between windows. */
+function activeWindow$1(template, serverTime) {
+	const w = eventWindow(template, serverTime);
+	return serverTime >= w.startsAt && serverTime < w.endsAt ? w : null;
+}
+/** Points the template awards for an Action kind (0 when it does not qualify). */
+function pointsFor(template, actionKind) {
+	const p = Object.prototype.hasOwnProperty.call(template.points, actionKind) ? template.points[actionKind] : 0;
+	return Number.isFinite(p) && p > 0 ? p : 0;
+}
+/**
+* Adds an Action's points to a participant's score. An Action at or after
+* `endsAt` (or before `startsAt`), or one that earns no points, leaves the
+* scores unchanged (Req 23.7). Returns the same object in that case.
+*/
+function addScore(scores, template, window, accountId, actionKind, actionTime) {
+	if (actionTime < window.startsAt || actionTime >= window.endsAt) return scores;
+	const pts = pointsFor(template, actionKind);
+	if (pts === 0) return scores;
+	const prev = scores[accountId]?.points ?? 0;
+	return {
+		...scores,
+		[accountId]: {
+			points: prev + pts,
+			reachedAt: actionTime
+		}
+	};
+}
+/** Ranks participants with score > 0 by the Req 21.5 rule; zero scores are excluded (Req 23.4). */
+function rankScores(scores) {
+	return rankEntries(Object.entries(scores).filter(([, s]) => s.points > 0).map(([accountId, s]) => ({
+		accountId,
+		value: s.points,
+		reachedAt: s.reachedAt
+	})));
+}
+/** Simoleons for a rank under the template's tiers. */
+function rewardForRank(template, rank) {
+	for (const tier of template.tiers) if (rank <= tier.maxRank) return tier.simoleons;
+	return template.participation;
+}
+/**
+* Rewards owed by an ended event: one entry per ranked participant that is not
+* already in `alreadyRewarded` (Req 23.3, 23.4, 23.6).
+*/
+function planRewards(template, scores, alreadyRewarded) {
+	const done = new Set(alreadyRewarded);
+	return rankScores(scores).filter((e) => !done.has(e.accountId)).map((e) => ({
+		accountId: e.accountId,
+		rank: e.rank,
+		simoleons: rewardForRank(template, e.rank)
+	})).filter((r) => r.simoleons > 0);
+}
+var TABLE$7 = "event";
+async function allEvents(r = getRedis()) {
+	return tableAll(TABLE$7, r);
+}
+async function saveEvent(e, r) {
+	await docSet(TABLE$7, e.id, e, r);
+}
+/** Creates the region's active event windows lazily (Req 23.1, 23.2). */
+async function ensureActiveEvents(_db, regionId, now) {
+	const r = getRedis();
+	const existing = await allEvents(r);
+	for (const t of EVENT_TEMPLATES) {
+		const win = activeWindow$1(t, now);
+		if (!win) continue;
+		if (existing.some((e) => e.templateId === t.id && e.regionId === regionId && e.startsAt === win.startsAt && !e.settled)) continue;
+		await saveEvent({
+			id: `${regionId}:${t.id}:${win.startsAt}`,
+			regionId,
+			templateId: t.id,
+			startsAt: win.startsAt,
+			endsAt: win.endsAt,
+			scores: {},
+			rewarded: [],
+			settled: false
+		}, r);
+	}
+}
+/** Scores one Action against every active event of the region (Req 23.7). Runs inside the Action commit. */
+async function recordEventAction(_db, accountId, regionId, actionKind, now = Date.now()) {
+	if (!EVENT_TEMPLATES.some((t) => t.points[actionKind] > 0)) return;
+	const r = getRedis();
+	const events = (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now);
+	for (const e of events) {
+		const t = getTemplate(e.templateId);
+		if (!t) continue;
+		if ((t.points[actionKind] ?? 0) <= 0) continue;
+		e.scores = addScore(e.scores, t, {
+			startsAt: e.startsAt,
+			endsAt: e.endsAt
+		}, accountId, actionKind, now);
+		await saveEvent(e, r);
+	}
+}
+/** Settles due events: ranks scores, grants tier rewards once per account (Req 23.3-23.6). */
+async function settleDueEvents(now = Date.now(), filter = {}) {
+	const r = getRedis();
+	const due = (await allEvents(r)).filter((e) => !e.settled && e.endsAt <= now && (!filter.regionId || e.regionId === filter.regionId));
+	let settled = 0;
+	for (const e of due) {
+		const t = getTemplate(e.templateId);
+		if (!t) {
+			e.settled = true;
+			await saveEvent(e, r);
+			continue;
+		}
+		const plan = planRewards(t, e.scores, e.rewarded);
+		for (const reward of plan) {
+			if (e.rewarded.includes(reward.accountId)) continue;
+			const loaded = await loadCity(reward.accountId, { redis: r });
+			if (!loaded.ok) continue;
+			const before = loaded.city.state;
+			const after = {
+				...before,
+				simoleons: Math.min(CURRENCY.cap, before.simoleons + reward.simoleons)
+			};
+			if ((await commitCity(reward.accountId, after, loaded.city.version, {
+				redis: r,
+				extra: async (txn) => {
+					await writeLedger(txn, reward.accountId, loaded.city.id, before, after, `event_reward:${e.templateId}`, now);
+					await writeAudit(txn, reward.accountId, "event_reward", {
+						eventId: e.id,
+						simoleons: reward.simoleons
+					}, now);
+				}
+			})).ok) e.rewarded.push(reward.accountId);
+		}
+		e.settled = true;
+		await saveEvent(e, r);
+		settled++;
+	}
+	return settled;
+}
+/** Active events of the Account's Region (creates them lazily, settles due ones first). */
+async function listActiveEvents(accountId, now = Date.now()) {
+	const r = getRedis();
+	const regionId = (await allCityMeta(r)).find((m) => m.accountId === accountId)?.regionId ?? null;
+	if (!regionId) return {
+		ok: false,
+		error: ERROR_CODES.notFound,
+		fields: { region: "no_region" }
+	};
+	await settleDueEvents(now, { regionId });
+	await ensureActiveEvents(r, regionId, now);
+	const events = [];
+	for (const row of (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now).sort((a, b) => a.endsAt - b.endsAt)) {
+		const t = getTemplate(row.templateId);
+		if (!t) continue;
+		const ranked = rankScores(row.scores);
+		const own = ranked.find((e2) => e2.accountId === accountId);
+		events.push({
+			id: row.id,
+			templateId: row.templateId,
+			name: t.name,
+			startsAt: row.startsAt,
+			endsAt: row.endsAt,
+			remainingSeconds: Math.max(0, Math.ceil((row.endsAt - now) / 1e3)),
+			ownScore: row.scores[accountId]?.points ?? 0,
+			ownRank: own?.rank ?? null,
+			top: ranked.slice(0, 10).map((e2) => ({
+				rank: e2.rank,
+				accountId: e2.accountId,
+				score: e2.value
+			}))
+		});
+	}
+	return {
+		ok: true,
+		events,
+		serverTime: now
+	};
+}
+// lib/game/seasons.ts
+var DAY$1 = 864e5;
+var SEASON_EPOCH_MS = 17e11;
+var SEASON_CONFIG = {
+	lengthMs: 28 * DAY$1,
+	points: {
+		placeBuilding: 5,
+		upgradeBuilding: 8,
+		expandPlot: 12,
+		collectTaxes: 1
+	},
+	tiers: [
+		{
+			threshold: 50,
+			simoleons: 500
+		},
+		{
+			threshold: 150,
+			simoleons: 1500
+		},
+		{
+			threshold: 400,
+			simoleons: 4e3
+		}
+	]
+};
+/** Season number (0-based) containing `now`. */
+function seasonAt(now, cfg = SEASON_CONFIG) {
+	return Math.floor((now - SEASON_EPOCH_MS) / cfg.lengthMs);
+}
+function seasonEnd(season, cfg = SEASON_CONFIG) {
+	return SEASON_EPOCH_MS + (season + 1) * cfg.lengthMs;
+}
+/** Req 27.10: every reached, unclaimed tier index, ascending (includes all tiers crossed at once). */
+function claimableTiers(p, cfg = SEASON_CONFIG) {
+	const out = [];
+	cfg.tiers.forEach((t, i) => {
+		if (p.progress >= t.threshold && !p.claimed.includes(i)) out.push(i);
+	});
+	return out;
+}
+/** Req 27.10, 27.11: grants a reached tier once; otherwise rejects with a reason and no reward. */
+function claimTier(p, tier, cfg = SEASON_CONFIG) {
+	const t = cfg.tiers[tier];
+	if (!t) return {
+		ok: false,
+		error: "unknown_tier"
+	};
+	if (p.claimed.includes(tier)) return {
+		ok: false,
+		error: "tier_already_claimed"
+	};
+	if (p.progress < t.threshold) return {
+		ok: false,
+		error: "tier_not_reached"
+	};
+	return {
+		ok: true,
+		progress: {
+			...p,
+			claimed: [...p.claimed, tier]
+		},
+		simoleons: t.simoleons
+	};
+}
+// lib/server/seasons.ts
+var fail$10 = (error, fields) => ({
+	ok: false,
+	error,
+	fields
+});
+var seasonDocKey = (season, accountId) => `season:${season}:${accountId}`;
+async function readRow(r, season, accountId) {
+	return await docGet("season", seasonDocKey(season, accountId), r) ?? {
+		progress: 0,
+		claimed: [],
+		forfeited: [],
+		forfeitedAt: null
+	};
+}
+async function writeRow(r, season, accountId, row) {
+	await docSet("season", seasonDocKey(season, accountId), row, r);
+}
+function toProgress(season, row) {
+	return {
+		season,
+		progress: row.progress,
+		claimed: row.claimed
+	};
+}
+/** Adds the Config progress for a qualifying Action to the current Season (Req 27.9). */
+async function recordSeasonAction(db, accountId, actionKind, now = Date.now()) {
+	const pts = SEASON_CONFIG.points[actionKind];
+	if (!(pts > 0)) return;
+	const r = getRedis();
+	const season = seasonAt(now);
+	const row = await readRow(r, season, accountId);
+	row.progress += pts;
+	await writeRow(r, season, accountId, row);
+}
+async function getSeason(accountId, now = Date.now()) {
+	const season = seasonAt(now);
+	const p = toProgress(season, await readRow(getRedis(), season, accountId));
+	const open = new Set(claimableTiers(p));
+	const endsAt = seasonEnd(season);
+	return {
+		season,
+		endsAt,
+		remainingSeconds: Math.max(0, Math.ceil((endsAt - now) / 1e3)),
+		progress: p.progress,
+		tiers: SEASON_CONFIG.tiers.map((t, i) => ({
+			index: i,
+			threshold: t.threshold,
+			simoleons: t.simoleons,
+			claimable: open.has(i),
+			claimed: p.claimed.includes(i)
+		})),
+		serverTime: now
+	};
+}
+/** Req 27.10, 27.11: grants a reached tier of the current Season once. */
+async function claimSeasonTier(accountId, tier, now = Date.now()) {
+	const r = getRedis();
+	const loaded = await loadCity(accountId, { redis: r });
+	if (!loaded.ok) return fail$10(ERROR_CODES.notFound);
+	const season = seasonAt(now);
+	const row = await readRow(r, season, accountId);
+	const res = claimTier(toProgress(season, row), tier);
+	if (!res.ok) return fail$10(res.error === "unknown_tier" ? ERROR_CODES.notFound : ERROR_CODES.invalidRequest, { reason: res.error });
+	const before = loaded.city.state;
+	const after = {
+		...before,
+		simoleons: Math.min(CURRENCY.cap, before.simoleons + res.simoleons)
+	};
+	row.claimed = [...res.progress.claimed];
+	if (!(await commitCity(accountId, after, loaded.city.version, {
+		redis: r,
+		extra: async (txn) => {
+			await writeRow(r, season, accountId, row);
+			await writeLedger(txn, accountId, loaded.city.id, before, after, "season_reward", now);
+			await writeAudit(txn, accountId, "season_reward", {
+				season,
+				tier,
+				simoleons: res.simoleons
+			}, now);
+		}
+	})).ok) return fail$10(ERROR_CODES.versionConflict);
+	return {
+		ok: true,
+		simoleons: res.simoleons
+	};
+}
+// lib/server/pipeline.ts
+/** Returns the violated limit, or null when every balance and quantity is in range (Req 10.2, 10.3). */
+function findLimitViolation(before, after) {
+	for (const c of ["simoleons", "cityCash"]) {
+		const v = after[c];
+		if (!Number.isFinite(v) || v < 0) return ERROR_CODES.limitExceeded;
+		if (v > CURRENCY.cap && v > before[c]) return ERROR_CODES.limitExceeded;
+	}
+	for (const qty of Object.values(after.inventory ?? {})) if (typeof qty === "number" && (!Number.isFinite(qty) || qty < 0)) return ERROR_CODES.limitExceeded;
+	for (const [id, qty] of Object.entries(after.specialItems ?? {})) {
+		const max = SPECIAL_ITEMS[id]?.maxHeld ?? 1e400;
+		if (typeof qty !== "number" || !Number.isFinite(qty) || qty < 0) return ERROR_CODES.limitExceeded;
+		if (qty > max && qty > (before.specialItems?.[id] ?? 0)) return ERROR_CODES.limitExceeded;
+	}
+	const used = storageUsed(after.inventory);
+	if (used > storageCapacity(after) && used > storageUsed(before.inventory)) return ERROR_CODES.storageFull;
+	return null;
+}
+var MAX_ATTEMPTS$1 = 4;
+/** Applies one Action to an Account's City with optimistic concurrency. */
+async function runAction(input) {
+	const clock = input.clock ?? Date.now;
+	const r = getRedis();
+	for (let attempt = 0; attempt < MAX_ATTEMPTS$1; attempt++) {
+		const loaded = await loadCity(input.accountId, { redis: r });
+		if (!loaded.ok) return loaded.error === ERROR_CODES.newerVersion ? { kind: "newer_version" } : { kind: "not_found" };
+		const stored = loaded.city;
+		const now = clock();
+		let replay;
+		try {
+			replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, r);
+		} catch (e) {
+			if (e instanceof IdempotencyMismatchError) return { kind: "key_reuse" };
+			throw e;
+		}
+		if (replay) return {
+			kind: "replayed",
+			body: replay.result
+		};
+		if (stored.version !== input.cityVersion) return {
+			kind: "version_conflict",
+			city: settle(stored.state, now).state,
+			cityVersion: stored.version,
+			serverTime: now
+		};
+		const settled = settle(stored.state, now).state;
+		const granted = grantedRewardBuildings(await claimedRewardIds(input.accountId, r));
+		const result = input.apply(settled, now, input.idempotencyKey, granted);
+		if (!result.ok) return {
+			kind: "engine_rejected",
+			code: result.error.code,
+			message: result.error.message,
+			serverTime: now
+		};
+		const next = result.state;
+		const violation = findLimitViolation(stored.state, next);
+		if (violation) return {
+			kind: "limit_exceeded",
+			code: violation,
+			serverTime: now
+		};
+		let body;
+		const committed = await commitCity(input.accountId, next, stored.version, {
+			redis: r,
+			lastSettledAt: new Date(now),
+			extra: async (txn) => {
+				await writeLedger(txn, input.accountId, stored.id, stored.state, next, input.reason, now);
+				if (stored.regionId) await recordEventAction(txn, input.accountId, stored.regionId, input.reason, now);
+				await recordSeasonAction(txn, input.accountId, input.reason, now);
+				await recordCityWarAction(txn, input.accountId, input.reason, now);
+				body = {
+					city: next,
+					cityVersion: stored.version + 1,
+					serverTime: now,
+					events: result.events ?? []
+				};
+				await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+			}
+		});
+		if (committed.ok) return {
+			kind: "applied",
+			body
+		};
+		if (committed.error === ERROR_CODES.versionConflict) continue;
+		return committed.error === ERROR_CODES.notFound ? { kind: "not_found" } : {
+			kind: "version_conflict",
+			city: stored.state,
+			cityVersion: stored.version,
+			serverTime: now
+		};
+	}
+	const loaded = await loadCity(input.accountId, { redis: r });
+	if (!loaded.ok) return { kind: "not_found" };
+	return {
+		kind: "version_conflict",
+		city: settle(loaded.city.state, clock()).state,
+		cityVersion: loaded.city.version,
+		serverTime: clock()
+	};
+}
+/** Maps a pipeline result to the HTTP response (design: Engine rejections are 200 with `ok: false`). */
+function toActionResponse(ctx, r) {
+	switch (r.kind) {
+		case "applied": return Response.json({
+			ok: true,
+			...r.body
+		});
+		case "replayed": return Response.json(r.body);
+		case "version_conflict":
+			logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.versionConflict);
+			return Response.json({
+				ok: false,
+				error: ERROR_CODES.versionConflict,
+				city: r.city,
+				cityVersion: r.cityVersion,
+				serverTime: r.serverTime
+			}, { status: 409 });
+		case "engine_rejected":
+			logRejection(ctx.requestId, ctx.accountId, r.code);
+			return Response.json({
+				ok: false,
+				error: r.code,
+				message: r.message,
+				serverTime: r.serverTime
+			});
+		case "limit_exceeded":
+			logRejection(ctx.requestId, ctx.accountId, r.code);
+			return Response.json({
+				ok: false,
+				error: r.code,
+				serverTime: r.serverTime
+			});
+		case "key_reuse":
+			logRejection(ctx.requestId, ctx.accountId, "idempotency_key_reuse");
+			return errorResponse(409, ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
+		case "newer_version": return errorResponse(409, ERROR_CODES.newerVersion);
+		case "not_found": return errorResponse(404, ERROR_CODES.notFound);
+	}
+}
+/** Loads the City settled to Server_Time without persisting the settlement (Req 9.5, 11.8). */
+async function loadSettledCity(accountId, clock = Date.now) {
+	const loaded = await loadCity(accountId);
+	if (!loaded.ok) return loaded;
+	const serverTime = clock();
+	return {
+		ok: true,
+		city: settle(loaded.city.state, serverTime).state,
+		cityVersion: loaded.city.version,
+		serverTime
+	};
+}
+// app/api/city/action/route.ts
+var route_exports$183 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$99,
+	dynamic: () => dynamic$183,
+	runtime: () => runtime$181
+});
+var runtime$181 = "nodejs";
+var dynamic$183 = "force-dynamic";
+var BodySchema$6 = preprocess(stripClientTimestamps, CityActionSchema);
+/** POST /api/city/action: runs one Engine Action through the pipeline (Req 9.4, 9.7, 9.10, 9.11). */
+var POST$99 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(BodySchema$6, async (_req, body) => {
+		try {
+			return toActionResponse(ctx, await runAction({
+				accountId: ctx.accountId,
+				cityVersion: body.cityVersion,
+				idempotencyKey: body.idempotencyKey,
+				requestHash: hashRequest({
+					kind: body.kind,
+					payload: body.payload
+				}),
+				reason: body.kind,
+				apply: engineCallFor(body)
+			}));
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			console.error("action commit failed", {
+				requestId: ctx.requestId,
+				accountId: ctx.accountId,
+				kind: body.kind,
+				err
+			});
+			logRejection(ctx.requestId, ctx.accountId, "action_not_applied");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
+// lib/server/saveMigration.ts
+async function migrateLocalSave(_accountId, _save, _clock) {
+	return {
+		ok: false,
+		error: ERROR_CODES.invalidSave
+	};
+}
+async function migrateStoredCity(_accountId, _clock = Date.now) {
+	return {
+		ok: true,
+		migrated: false
+	};
+}
+// app/api/city/migrate/route.ts
+var route_exports$182 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$98,
+	dynamic: () => dynamic$182
+});
+var dynamic$182 = "force-dynamic";
+object({ save: object({
+	v: number$1().int().optional(),
+	city: record(string(), unknown())
+}) });
+/** POST /api/city/migrate: Local_Save upload. On Reddit there are no local saves; always invalid_save. */
+var POST$98 = withDatabaseGuard(withAuth(async (req, ctx, body) => {
+	const r = await migrateLocalSave(ctx.accountId, body.save);
+	if (!r.ok) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.invalidSave);
+		return errorResponse(400, ERROR_CODES.invalidSave, { save: r.error });
+	}
+	return Response.json({
+		ok: true,
+		city: r.city,
+		cityVersion: r.cityVersion,
+		serverTime: r.serverTime,
+		messages: r.warnings
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+// lib/server/legacyTrade.ts
+async function convertLegacyTrade(accountId, _clock = Date.now, r = getRedis()) {
+	return {
+		converted: 0,
+		listingsRemoved: 0
+	};
+}
+// app/api/city/route.ts
+var route_exports$181 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$105,
+	dynamic: () => dynamic$181,
+	runtime: () => runtime$180
+});
+var runtime$180 = "nodejs";
+var dynamic$181 = "force-dynamic";
+/** GET /api/city: the City settled to Server_Time, with `serverTime` and `cityVersion` (Req 9.5, 11.8). */
+var GET$105 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+	const redditUsername = await reddit.getCurrentUsername().catch(() => void 0);
+	const account = await ensureAccount(ctx.accountId, redditUsername);
+	if (!account.ok) return errorResponse(404, account.error);
+	await ensureRegion(ctx.accountId);
+	await convertLegacyTrade(ctx.accountId);
+	await migrateStoredCity(ctx.accountId);
+	const r = await loadSettledCity(ctx.accountId);
+	if (!r.ok) return r.error === ERROR_CODES.newerVersion ? errorResponse(409, ERROR_CODES.newerVersion) : errorResponse(404, ERROR_CODES.notFound);
+	return okResponse({
+		city: r.city,
+		cityVersion: r.cityVersion,
+		serverTime: r.serverTime,
+		username: account.username
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+// lib/game/satellite.ts
+/**
+* Unlock state of a region on the Region_Ladder (Req 10.3, 10.4, 10.6). The list, order and gates come from
+* `OFFICIAL_REGIONS` only: a `capital_level` gate needs that Capital_City level, a `population` gate needs that
+* total Population. Monotonic in both inputs. Unknown and legacy ids return undefined.
+*/
+function regionUnlockStatus(themeId, capitalLevel, totalPopulation) {
+	const region = OFFICIAL_REGIONS.find((r) => r.id === themeId);
+	if (!region) return void 0;
+	if (region.gate.kind === "capital_level") return {
+		themeId,
+		unlocked: capitalLevel >= region.gate.level,
+		condition: "capital_level",
+		required: region.gate.level,
+		progress: capitalLevel
+	};
+	const required = region.gate.threshold;
+	return {
+		themeId,
+		unlocked: totalPopulation >= required,
+		condition: "total_population",
+		required,
+		progress: totalPopulation
+	};
+}
+/** Whether an Account may found a Satellite_City in a region now (Req 10.2, 10.3, 10.4, 10.6). */
+function checkSatelliteCreation(input) {
+	const unlock = regionUnlockStatus(input.themeId, input.capitalLevel, input.totalPopulation);
+	if (!unlock) return {
+		ok: false,
+		error: "unknown_theme"
+	};
+	if (input.existingThemes.includes(input.themeId)) return {
+		ok: false,
+		error: "limit_reached"
+	};
+	if (!unlock.unlocked) return {
+		ok: false,
+		error: "region_locked",
+		unlock
+	};
+	return { ok: true };
+}
+/**
+* A new Satellite_City: its own empty grid, Inventory and settlement time
+* (Req 26.4). It starts at the owner's level with no currency, so founding
+* one grants nothing the main City could not already hold.
+*/
+function createSatelliteCity(id, accountId, themeId, ownerLevel, now) {
+	const base = createInitialCity(id, now);
+	return {
+		...base,
+		level: ownerLevel,
+		simoleons: 0,
+		cityCash: 0,
+		inventory: Object.fromEntries(Object.keys(base.inventory).map((k) => [k, 0])),
+		buildings: [],
+		satelliteOf: accountId,
+		satelliteTheme: themeId
+	};
+}
+var TRANSFERABLE = /* @__PURE__ */ new Set([
+	...RESOURCES,
+	...MATERIAL_IDS,
+	...ITEM_IDS
+]);
+/**
+* Moves items from `source` to `destination` in one step (Req 26.6-26.8).
+* Each quantity must be a positive integer within the source's stock, and the
+* destination may not exceed its Storage_Capacity. All-or-nothing: any
+* rejection returns no new state, so neither Inventory changes.
+* Total quantity per item across both Inventories is conserved (Req 26.10).
+*/
+function transferItems(source, destination, items) {
+	const entries = Object.entries(items);
+	if (entries.length === 0) return {
+		ok: false,
+		code: "invalid_request",
+		field: "items"
+	};
+	let total = 0;
+	for (const [id, qty] of entries) {
+		if (!TRANSFERABLE.has(id)) return {
+			ok: false,
+			code: "invalid_request",
+			field: id
+		};
+		if (typeof qty !== "number" || !Number.isInteger(qty) || qty <= 0) return {
+			ok: false,
+			code: "invalid_request",
+			field: id
+		};
+		if (qty > (source.inventory[id] ?? 0)) return {
+			ok: false,
+			code: "insufficient_input",
+			field: id
+		};
+		total += qty;
+	}
+	if (storageUsed(destination.inventory) + total > storageCapacity(destination)) return {
+		ok: false,
+		code: "storage_full",
+		field: "items"
+	};
+	const out = { ...source.inventory };
+	const into = { ...destination.inventory };
+	for (const [id, qty] of entries) {
+		out[id] = (out[id] ?? 0) - qty;
+		into[id] = (into[id] ?? 0) + qty;
+	}
+	return {
+		ok: true,
+		source: {
+			...source,
+			inventory: out
+		},
+		destination: {
+			...destination,
+			inventory: into
+		}
+	};
+}
+// lib/server/satellite.ts
+var TABLE$6 = "satellite";
+async function satellitesOf(accountId, r = getRedis()) {
+	return (await tableAll(TABLE$6, r)).filter((s) => s.accountId === accountId);
+}
+function toStored(d) {
+	const theme = officialRegionId(d.theme) ?? d.theme;
+	let state = migrateRegion(d.state).city;
+	if (state.satelliteTheme !== void 0 && state.satelliteTheme !== theme && !isRetiredRegion(d.theme)) state = {
+		...state,
+		satelliteTheme: theme
+	};
+	return {
+		id: d.id,
+		accountId: d.accountId,
+		theme,
+		version: d.version,
+		state,
+		lastSettledAt: new Date(d.lastSettledAt)
+	};
+}
+var fail$9 = (error, fields) => ({
+	ok: false,
+	error,
+	...fields ? { fields } : {}
+});
+/** Founds the Account's Satellite_City in a Themed_Region, one per region (Req 10.2-10.4, 10.6). */
+async function createSatellite(accountId, themeId, clock = Date.now) {
+	const r = getRedis();
+	const main = await loadCity(accountId, { redis: r });
+	if (!main.ok) return fail$9(ERROR_CODES.notFound);
+	const now = clock();
+	const existing = (await satellitesOf(accountId, r)).map(toStored);
+	const totalPopulation = main.city.state.population + existing.reduce((sum, e) => sum + (e.state.population ?? 0), 0);
+	const check = checkSatelliteCreation({
+		capitalLevel: main.city.state.level,
+		totalPopulation,
+		existingThemes: existing.map((e) => e.theme),
+		themeId
+	});
+	if (!check.ok) {
+		if (check.error === "limit_reached") return fail$9(ERROR_CODES.limitExceeded, { satellite: "limit_reached" });
+		if (check.error === "region_locked") {
+			const { condition, required, progress } = check.unlock;
+			return fail$9(ERROR_CODES.forbidden, {
+				region: "region_locked",
+				condition,
+				required: String(required),
+				progress: String(progress)
+			});
+		}
+		return fail$9(ERROR_CODES.invalidRequest, { themeId: "unknown_theme" });
+	}
+	const id = (0, node_crypto.randomUUID)();
+	const doc = {
+		id,
+		accountId,
+		theme: themeId,
+		version: 0,
+		state: createSatelliteCity(id, accountId, themeId, main.city.state.level, now),
+		lastSettledAt: now
+	};
+	await docSet(TABLE$6, id, doc, r);
+	await writeAudit(r, accountId, "satellite_created", {
+		satelliteId: id,
+		theme: themeId
+	}, now);
+	return {
+		ok: true,
+		satellite: toStored(doc),
+		serverTime: now
+	};
+}
+/** The Account's Satellite_Cities settled to Server_Time and the region ladder (Req 10.6, 26.9). */
+async function getSatellite(accountId, clock = Date.now) {
+	const r = getRedis();
+	const serverTime = clock();
+	const docs = (await satellitesOf(accountId, r)).map(toStored).filter((s) => officialRegionId(s.theme) !== null || OFFICIAL_REGIONS.some((t) => t.id === s.theme));
+	const unmapped = (await satellitesOf(accountId, r)).map(toStored).filter((s) => officialRegionId(s.theme) === null && !OFFICIAL_REGIONS.some((t) => t.id === s.theme)).map((s) => s.theme);
+	const main = await loadCity(accountId, { redis: r });
+	const mainState = main.ok ? main.city.state : null;
+	const satellites = docs.map((satellite) => ({
+		satellite,
+		city: settle(satellite.state, serverTime).state
+	}));
+	const totalPopulation = (mainState?.population ?? 0) + docs.reduce((sum, s) => sum + (s.state.population ?? 0), 0);
+	const regions = OFFICIAL_REGIONS.flatMap((t) => regionUnlockStatus(t.id, mainState?.level ?? 0, totalPopulation) ?? []);
+	return {
+		satellite: satellites[0]?.satellite ?? null,
+		city: satellites[0]?.city ?? null,
+		satellites,
+		regions,
+		unmappedRegions: unmapped,
+		serverTime
+	};
+}
+/** Debits one Inventory and credits the other, committing both Cities atomically-ish (Req 26.6-26.9). */
+async function transferBetweenCities(input) {
+	const clock = input.clock ?? Date.now;
+	const r = getRedis();
+	const kv = r;
+	const main = await loadCity(input.accountId, { redis: r });
+	if (!main.ok) return {
+		ok: false,
+		error: main.error
+	};
+	const sats = (await satellitesOf(input.accountId, r)).map(toStored);
+	const sat = input.themeId ? sats.find((x) => x.theme === input.themeId) : sats[0];
+	if (!sat) return {
+		ok: false,
+		error: ERROR_CODES.notFound,
+		fields: { satellite: "none" }
+	};
+	const now = clock();
+	let replay;
+	try {
+		replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, kv);
+	} catch (e) {
+		if (e instanceof IdempotencyMismatchError) return {
+			ok: false,
+			error: ERROR_CODES.invalidRequest,
+			fields: { idempotencyKey: "key_reused_with_different_content" }
+		};
+		throw e;
+	}
+	if (replay) return {
+		ok: true,
+		replayed: true,
+		body: replay.result
+	};
+	if (main.city.version !== input.cityVersion) return {
+		ok: false,
+		error: ERROR_CODES.versionConflict,
+		conflict: {
+			city: main.city.state,
+			cityVersion: main.city.version,
+			satellite: sat.state,
+			satelliteVersion: sat.version,
+			serverTime: now
+		}
+	};
+	const mainSettled = settle(main.city.state, now).state;
+	const satSettled = settle(sat.state, now).state;
+	const toSatellite = input.direction === "to_satellite";
+	const r2 = transferItems(toSatellite ? mainSettled : satSettled, toSatellite ? satSettled : mainSettled, input.items);
+	if (!r2.ok) return {
+		ok: false,
+		error: r2.code === "insufficient_input" ? ERROR_CODES.insufficientFunds : ERROR_CODES.invalidRequest,
+		fields: { reason: r2.code }
+	};
+	const nextMain = toSatellite ? r2.source : r2.destination;
+	const nextSat = toSatellite ? r2.destination : r2.source;
+	const committed = await commitCity(input.accountId, nextMain, main.city.version, {
+		redis: r,
+		lastSettledAt: new Date(now),
+		extra: async (txn) => {
+			await writeLedger(txn, input.accountId, main.city.id, main.city.state, nextMain, `satellite_transfer:${input.direction}`, now);
+			const satDoc = await docGet(TABLE$6, sat.id, r) ?? {
+				id: sat.id,
+				accountId: sat.accountId,
+				theme: sat.theme,
+				version: sat.version,
+				state: sat.state,
+				lastSettledAt: sat.lastSettledAt.getTime()
+			};
+			satDoc.state = nextSat;
+			satDoc.version += 1;
+			satDoc.lastSettledAt = now;
+			await docSet(TABLE$6, sat.id, satDoc, r);
+			await writeAudit(txn, input.accountId, "satellite_transfer", {
+				direction: input.direction,
+				satelliteId: sat.id
+			}, now);
+			const body = {
+				city: nextMain,
+				cityVersion: main.city.version + 1,
+				satellite: nextSat,
+				satelliteVersion: satDoc.version,
+				serverTime: now
+			};
+			await recordAppliedInTxn(input.accountId, input.idempotencyKey, input.requestHash, body, txn);
+		}
+	});
+	if (!committed.ok) {
+		if (committed.error === ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: ERROR_CODES.versionConflict,
+			conflict: {
+				city: mainSettled,
+				cityVersion: main.city.version,
+				satellite: satSettled,
+				satelliteVersion: sat.version,
+				serverTime: now
+			}
+		};
+		return {
+			ok: false,
+			error: committed.error
+		};
+	}
+	return {
+		ok: true,
+		replayed: false,
+		body: {
+			city: nextMain,
+			cityVersion: main.city.version + 1,
+			satellite: nextSat,
+			satelliteVersion: sat.version + 1,
+			serverTime: now
+		}
+	};
+}
+// app/api/city/satellite/route.ts
+var route_exports$180 = /* @__PURE__ */ __exportAll({
+	GET: () => GET$104,
+	POST: () => POST$97,
+	dynamic: () => dynamic$180,
+	runtime: () => runtime$179
+});
+var runtime$179 = "nodejs";
+var dynamic$180 = "force-dynamic";
+var CreateSchema$1 = object({ themeId: string().min(1).max(64) }).strict();
+/** GET /api/city/satellite: the Satellite_City settled to Server_Time, if any (Req 26.4, 26.9). */
+var GET$104 = withDatabaseGuard(withAuth(async (_req, ctx) => {
+	const r = await getSatellite(ctx.accountId);
+	return okResponse({
+		satellite: r.satellite ? {
+			id: r.satellite.id,
+			theme: r.satellite.theme,
+			version: r.satellite.version,
+			city: r.city
+		} : null,
+		satellites: r.satellites.map((x) => ({
+			id: x.satellite.id,
+			theme: x.satellite.theme,
+			version: x.satellite.version,
+			city: x.city
+		})),
+		regions: r.regions,
+		themes: ALL_REGION_DEFS.filter((t) => OFFICIAL_REGIONS.some((o) => o.id === t.id)).map((t) => ({
+			id: t.id,
+			name: t.name,
+			outputMultipliers: t.outputMultipliers,
+			terrain: t.mapLayout.terrain,
+			theme: t.theme
+		})),
+		unmappedRegions: r.unmappedRegions,
+		serverTime: r.serverTime
+	}, { headers: { "Cache-Control": "no-store" } });
+}));
+/** POST /api/city/satellite: founds the Account's Satellite_City in a Themed_Region (Req 26.1-26.3). */
+var POST$97 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(CreateSchema$1, async (_req, body) => {
+		try {
+			const r = await createSatellite(ctx.accountId, body.themeId);
+			if (!r.ok) {
+				logRejection(ctx.requestId, ctx.accountId, r.error);
+				return errorResponse(r.error === ERROR_CODES.notFound ? 404 : r.error === ERROR_CODES.forbidden ? 403 : 400, r.error, r.fields);
+			}
+			return okResponse({
+				satellite: {
+					id: r.satellite.id,
+					theme: r.satellite.theme,
+					version: r.satellite.version,
+					city: r.satellite.state
+				},
+				serverTime: r.serverTime
+			});
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			logRejection(ctx.requestId, ctx.accountId, "satellite_not_created");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
+// app/api/city/transfer/route.ts
+var route_exports$179 = /* @__PURE__ */ __exportAll({
+	POST: () => POST$96,
+	dynamic: () => dynamic$179,
+	runtime: () => runtime$178
+});
+var runtime$178 = "nodejs";
+var dynamic$179 = "force-dynamic";
+var TransferSchema = object({
+	direction: _enum(["to_satellite", "to_main"]),
+	items: record(string().min(1).max(64), number$1()).refine((r) => Object.keys(r).length <= 64),
+	themeId: string().min(1).max(64).optional(),
+	cityVersion: number$1().int().min(0).max(Number.MAX_SAFE_INTEGER),
+	idempotencyKey: string().regex(/^[A-Za-z0-9._:-]{8,128}$/)
+}).strict();
+/** POST /api/city/transfer: moves items between the City and its Satellite_City atomically (Req 26.6-26.8). */
+var POST$96 = withDatabaseGuard(withAuth(async (req, ctx) => {
+	if (!checkCsrf(req)) {
+		logRejection(ctx.requestId, ctx.accountId, ERROR_CODES.forbiddenOrigin);
+		return errorResponse(403, ERROR_CODES.forbiddenOrigin);
+	}
+	return withValidation(TransferSchema, async (_req, body) => {
+		try {
+			const r = await transferBetweenCities({
+				accountId: ctx.accountId,
+				direction: body.direction,
+				items: body.items,
+				themeId: body.themeId,
+				cityVersion: body.cityVersion,
+				idempotencyKey: body.idempotencyKey,
+				requestHash: hashRequest({
+					direction: body.direction,
+					items: body.items,
+					...body.themeId ? { themeId: body.themeId } : {}
+				})
+			});
+			if (r.ok) return okResponse(r.body);
+			logRejection(ctx.requestId, ctx.accountId, r.error);
+			if (r.error === ERROR_CODES.versionConflict && r.conflict) return Response.json({
+				ok: false,
+				error: r.error,
+				...r.conflict
+			}, { status: 409 });
+			return errorResponse(r.error === ERROR_CODES.notFound ? 404 : r.error === ERROR_CODES.versionConflict ? 409 : 400, r.error, r.fields);
+		} catch (err) {
+			if (isDatabaseUnavailable(err)) throw err;
+			logRejection(ctx.requestId, ctx.accountId, "transfer_not_applied");
+			return errorResponse(503, ERROR_CODES.databaseUnavailable);
+		}
+	})(req, ctx);
+}));
 // lib/server/contractsHttp.ts
 /** Maps a contract failure to its HTTP response. */
 function contractFailureResponse(ctx, f) {
@@ -109806,7 +110250,6 @@ var LEADERBOARD_BOARDS = [
 	"newcomers"
 ];
 // lib/server/reputation.ts
-var reputation_exports = /* @__PURE__ */ __exportAll({ runReputationJob: () => runReputationJob });
 /**
 * Activity ranking (see the plan):
 *
@@ -110402,6 +110845,19 @@ async function getAuditLog(limit = 50, r = getRedis()) {
 		by: "rank"
 	})).map((row) => JSON.parse(row.member));
 }
+// lib/server/adminMode.ts
+/**
+* Admin tooling gate. `ADMIN_MODE=true` (or `1`) in .env enables the
+* moderator `!` comment commands, POST/GET /api/community/admin and the
+* client's Finish-now shortcut. The server bundles read it through Vite
+* `define` (see vite.server.config.ts and scripts/build-server-dev.mjs),
+* which inlines the .env value at build time — flipping it requires a
+* rebuild/redeploy. Outside the bundle (vitest, local node) it reads the
+* real process.env.
+*/
+function adminMode() {
+	return false;
+}
 // lib/shared/treasury.ts
 var TREASURY_CONFIG = {
 	/** Share of the treasury the community may spend over `periodDays`. */
@@ -110540,7 +110996,6 @@ var latePoolOf = (a) => a.latePool ?? Math.max(0, a.budget - rosterAllocatedOf(a
 /** Coins inside the late pool that no fixed late-joiner slot can claim. */
 var unallocatedOf = (a) => Math.max(0, latePoolOf(a) - a.lateSlots * a.lateLimit);
 // lib/server/treasury.ts
-var treasury_exports = /* @__PURE__ */ __exportAll({ ensureDayAllocation: () => ensureDayAllocation });
 /**
 * Community treasury -> daily spending allowance.
 *
@@ -110675,11 +111130,6 @@ async function getTreasuryView(now = Date.now(), r = getRedis()) {
 	};
 }
 // lib/server/community.ts
-var community_exports = /* @__PURE__ */ __exportAll({
-	ensureCommunityCity: () => ensureCommunityCity,
-	getActivity: () => getActivity,
-	recordDailySnapshot: () => recordDailySnapshot
-});
 /**
 * Community City: ONE persistent city per subreddit installation, edited by many players.
 *
@@ -110769,6 +111219,7 @@ function toMe(p, isModerator, now, rank = "newcomer", allowance = EMPTY_ALLOWANC
 		workOrdersLeft: Math.max(0, perDay - used),
 		workOrdersPerDay: perDay,
 		isModerator,
+		adminMode: adminMode(),
 		stats: p.stats
 	};
 }
@@ -110918,6 +111369,10 @@ var COMMUNITY_POLICY = {
 		workOrder: false
 	},
 	deliverMaterial: {
+		payer: "allowance",
+		workOrder: true
+	},
+	startPlanStage: {
 		payer: "allowance",
 		workOrder: true
 	},
@@ -111123,6 +111578,7 @@ function describeChange(before, after, kind) {
 		case "cancelProductionJob": return "cancelled a production job";
 		case "setBuildingAutoRun": return "changed production mode";
 		case "deliverMaterial": return "delivered construction materials";
+		case "startPlanStage": return "started construction";
 		case "discardItem": return "discarded items";
 		case "expandStorage": return "expanded the warehouse";
 		default: return kind;
@@ -111486,10 +111942,6 @@ var GET$100 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return okResponse({ profile: await getActivityProfile(playerId, now) }, { headers: { "Cache-Control": "no-store" } });
 }));
 // lib/server/communityAdmin.ts
-var communityAdmin_exports = /* @__PURE__ */ __exportAll({
-	applyCommunityAdminPatch: () => applyCommunityAdminPatch,
-	placeCommunityBuilding: () => placeCommunityBuilding
-});
 /**
 * Shared admin patch logic for the community city, used by both
 * POST /api/community/admin (in-app, moderator-gated) and the
@@ -111549,6 +112001,201 @@ async function applyCommunityAdminPatch(patch) {
 		if (r.error !== ERROR_CODES.versionConflict) return {
 			ok: false,
 			error: r.error
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.versionConflict
+	};
+}
+/**
+* Admin grant: adds `qty` of a storable item (`all` grants every material and
+* item) to the community city inventory. Goes through `tryAddToInventory`, so
+* unknown ids are rejected and Storage_Capacity is still enforced.
+*/
+async function grantCommunityItems(item, qty) {
+	if (!Number.isInteger(qty) || qty < 1 || qty > 1e5) return {
+		ok: false,
+		error: "invalid_quantity"
+	};
+	const ids = item === "all" ? STORABLE_IDS : [item];
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		let granted = settle(loaded.city.state, Date.now()).state;
+		for (const id of ids) {
+			const r = tryAddToInventory(granted, id, qty);
+			if (!r.ok) return {
+				ok: false,
+				error: `${id}:${r.error}`
+			};
+			granted = r.state;
+		}
+		const c = await commitCity(COMMUNITY_CITY_ID, granted, loaded.city.version);
+		if (c.ok) return {
+			ok: true,
+			applied: [`give:${item}x${qty}`],
+			...summary(c.city.state, c.city.version)
+		};
+		if (c.error !== ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: c.error
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.versionConflict
+	};
+}
+/**
+* Admin craft: instantly produces `qty` runs of a recipe's outputs — no
+* timer, job slots, shop level or city-level gate. Inputs are still consumed
+* from the city inventory (grant them first with `give` if needed) and
+* Storage_Capacity is enforced.
+*/
+async function craftCommunityRecipe(recipeId, qty) {
+	if (!Number.isInteger(qty) || qty < 1 || qty > 1e3) return {
+		ok: false,
+		error: "invalid_quantity"
+	};
+	let recipe;
+	for (const def of Object.values(ITEM_RECIPES)) {
+		const r = def.recipes.find((x) => x.id === recipeId);
+		if (r) {
+			recipe = r;
+			break;
+		}
+	}
+	if (!recipe) return {
+		ok: false,
+		error: `unknown_recipe:${recipeId}`
+	};
+	const inputs = Object.entries(recipe.inputs).filter(([, q]) => q > 0);
+	const consumedPerRun = inputs.reduce((n, [, q]) => n + q, 0);
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		let state = settle(loaded.city.state, Date.now()).state;
+		const baseOutputs = themedOutputs(state, recipe.outputs ?? { [recipe.output]: recipe.outputQty });
+		const outputs = Object.entries(baseOutputs).filter(([, q]) => q > 0);
+		const produced = outputs.reduce((n, [, q]) => n + q * qty, 0);
+		const consumed = consumedPerRun * qty;
+		for (const [id, q] of inputs) {
+			const need = q * qty;
+			const have = state.inventory[id] ?? 0;
+			if (have < need) return {
+				ok: false,
+				error: `insufficient_input:${id}:need ${need} have ${have}`
+			};
+		}
+		if (produced > storageFree(state) + consumed) return {
+			ok: false,
+			error: "storage_full"
+		};
+		for (const [id, q] of inputs) state = {
+			...state,
+			inventory: {
+				...state.inventory,
+				[id]: (state.inventory[id] ?? 0) - q * qty
+			}
+		};
+		for (const [id, q] of outputs) {
+			const added = tryAddToInventory(state, id, q * qty);
+			if (!added.ok) return {
+				ok: false,
+				error: `${id}:${added.error}`
+			};
+			state = added.state;
+		}
+		const c = await commitCity(COMMUNITY_CITY_ID, state, loaded.city.version);
+		if (c.ok) return {
+			ok: true,
+			applied: [`craft:${recipeId}x${qty}`],
+			...summary(c.city.state, c.city.version)
+		};
+		if (c.error !== ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: c.error
+		};
+	}
+	return {
+		ok: false,
+		error: ERROR_CODES.versionConflict
+	};
+}
+/**
+* Admin fast-forward: instantly finishes everything time-gated on the
+* community city — construction, star upgrades, running production jobs
+* (marked ready to collect) and every remaining Building_Plan stage
+* (materials treated as delivered, timers expired). All progress goes
+* through the real `settle` so population, unlocks and tax stay consistent.
+*/
+async function finishCommunityConstruction() {
+	for (let attempt = 0; attempt < 2; attempt++) {
+		const loaded = await loadCity(COMMUNITY_CITY_ID);
+		if (!loaded.ok) return {
+			ok: false,
+			error: loaded.error
+		};
+		const now = Date.now();
+		let state = settle(loaded.city.state, now).state;
+		state = {
+			...state,
+			buildings: state.buildings.map((b) => ({
+				...b,
+				endsAt: b.endsAt !== null && b.endsAt > now ? now : b.endsAt,
+				jobs: b.jobs.map((j) => j.status === "running" && j.endsAt > now ? {
+					...j,
+					endsAt: now
+				} : j)
+			}))
+		};
+		state = settle(state, now).state;
+		for (let guard = 0; guard < 32; guard++) {
+			if (!state.buildings.filter((b) => b.plan).length) break;
+			let progressed = false;
+			const buildings = state.buildings.map((b) => {
+				const plan = b.plan;
+				const stage = plan?.stages[plan.stage - 1];
+				if (!plan || !stage) return b;
+				progressed = true;
+				const delivered = { ...stage.delivered };
+				for (const [m, req] of Object.entries(stage.materials)) if ((req ?? 0) > 0) delivered[m] = req;
+				return {
+					...b,
+					plan: {
+						...plan,
+						stages: plan.stages.map((s, i) => i === plan.stage - 1 ? {
+							...s,
+							delivered,
+							startedAt: now,
+							endsAt: now,
+							remainingMs: null
+						} : s)
+					}
+				};
+			});
+			if (!progressed) break;
+			state = settle({
+				...state,
+				buildings
+			}, now).state;
+		}
+		const c = await commitCity(COMMUNITY_CITY_ID, state, loaded.city.version);
+		if (c.ok) return {
+			ok: true,
+			applied: ["finish:construction"],
+			...summary(c.city.state, c.city.version)
+		};
+		if (c.error !== ERROR_CODES.versionConflict) return {
+			ok: false,
+			error: c.error
 		};
 	}
 	return {
@@ -111651,9 +112298,22 @@ var ADMIN_SUBREDDIT = "simcity_test";
 var BodySchema$4 = strictObject({
 	patch: record(string(), unknown()).optional(),
 	/** Place a building id (e.g. "wind_turbine") at the first valid road-side tile. */
-	place: string().optional()
+	place: string().optional(),
+	/** Grant qty of a material/item ("all" = every storable) into city inventory. */
+	give: object({
+		item: string(),
+		qty: number$1().int().positive().max(1e5)
+	}).strict().optional(),
+	/** Instantly produce qty runs of a recipe (inputs consumed, no timer/slots). */
+	craft: object({
+		recipe: string(),
+		qty: number$1().int().positive().max(1e3).default(1)
+	}).strict().optional(),
+	/** Instantly complete all construction, upgrades, jobs and plan stages. */
+	finish: literal(true).optional()
 });
 async function requireAdmin(accountId) {
+	if (!adminMode()) return false;
 	try {
 		if (context.subredditName !== ADMIN_SUBREDDIT) return false;
 	} catch {
@@ -111680,6 +112340,21 @@ var POST$87 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	return withValidation(BodySchema$4, async (_req, body) => {
 		if (body.place) {
 			const r = await placeCommunityBuilding(body.place);
+			if (!r.ok) return errorResponse(400, r.error ?? ERROR_CODES.invalidRequest);
+			return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+		}
+		if (body.give) {
+			const r = await grantCommunityItems(body.give.item, body.give.qty);
+			if (!r.ok) return errorResponse(400, r.error ?? ERROR_CODES.invalidRequest);
+			return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+		}
+		if (body.craft) {
+			const r = await craftCommunityRecipe(body.craft.recipe, body.craft.qty);
+			if (!r.ok) return errorResponse(400, r.error ?? ERROR_CODES.invalidRequest);
+			return okResponse(r, { headers: { "Cache-Control": "no-store" } });
+		}
+		if (body.finish) {
+			const r = await finishCommunityConstruction();
 			if (!r.ok) return errorResponse(400, r.error ?? ERROR_CODES.invalidRequest);
 			return okResponse(r, { headers: { "Cache-Control": "no-store" } });
 		}
@@ -111930,12 +112605,12 @@ var GET$93 = withDatabaseGuard(withAuth(async () => {
 	return okResponse({ treasury: await getTreasuryView(now) }, { headers: { "Cache-Control": "no-store" } });
 }));
 // lib/game/competitions.ts
-var DAY$1 = 864e5;
+var DAY = 864e5;
 var COMPETITION_EPOCH_MS = 17e11;
 var COMPETITION_CONFIG = {
-	periodMs: 7 * DAY$1,
-	submissionMs: 3 * DAY$1,
-	votingMs: 3 * DAY$1,
+	periodMs: 7 * DAY,
+	submissionMs: 3 * DAY,
+	votingMs: 3 * DAY,
 	rewards: [
 		5e3,
 		3e3,
@@ -112052,7 +112727,7 @@ function settleCompetition(c, now, cfg = COMPETITION_CONFIG) {
 	};
 }
 // lib/server/competitions.ts
-var fail$9 = (error, fields) => ({
+var fail$8 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -112060,9 +112735,9 @@ var fail$9 = (error, fields) => ({
 function mapError(e) {
 	switch (e) {
 		case "duplicate_submission":
-		case "duplicate_vote": return fail$9(ERROR_CODES.alreadyExists, { reason: e });
-		case "submission_not_found": return fail$9(ERROR_CODES.notFound, { reason: e });
-		default: return fail$9(ERROR_CODES.invalidRequest, { reason: e });
+		case "duplicate_vote": return fail$8(ERROR_CODES.alreadyExists, { reason: e });
+		case "submission_not_found": return fail$8(ERROR_CODES.notFound, { reason: e });
+		default: return fail$8(ERROR_CODES.invalidRequest, { reason: e });
 	}
 }
 var TABLE$5 = "competition";
@@ -112112,9 +112787,9 @@ async function submitDesign(accountId, now = Date.now()) {
 	const r = getRedis();
 	const id = await ensureCompetition(r, now);
 	const doc = await loadDoc$1(id);
-	if (!doc) return fail$9(ERROR_CODES.notFound);
+	if (!doc) return fail$8(ERROR_CODES.notFound);
 	const city = await loadCity(accountId, { redis: r });
-	if (!city.ok) return fail$9(city.error === ERROR_CODES.notFound ? ERROR_CODES.notFound : ERROR_CODES.invalidSave);
+	if (!city.ok) return fail$8(city.error === ERROR_CODES.notFound ? ERROR_CODES.notFound : ERROR_CODES.invalidSave);
 	const res = submitEntry(toCompetition(doc), accountId, city.city.state, now);
 	if (!res.ok) return mapError(res.error);
 	doc.submissions = res.competition.submissions;
@@ -112127,7 +112802,7 @@ async function submitDesign(accountId, now = Date.now()) {
 /** Req 27.4-27.6: records one vote on the submission of `submissionAccountId`. */
 async function voteOnSubmission(accountId, submissionAccountId, now = Date.now()) {
 	const doc = await loadDoc$1(await ensureCompetition(getRedis(), now));
-	if (!doc) return fail$9(ERROR_CODES.notFound);
+	if (!doc) return fail$8(ERROR_CODES.notFound);
 	const res = castVote(toCompetition(doc), accountId, submissionAccountId, now);
 	if (!res.ok) return mapError(res.error);
 	doc.submissions = res.competition.submissions;
@@ -112407,7 +113082,7 @@ function passReward(track, tier, season) {
 	return def ? def.tiers[tier - 1]?.rewards[track] : MAYORS_PASS_REWARDS[track][tier - 1];
 }
 /** Validate a claim without changing anything (Req 12.4, 12.9, 12.10). A claim needs an active season; outside every season it is rejected. */
-function checkPassClaim(progress, claims, track, tier, now, season = activeWindow$1(now)) {
+function checkPassClaim(progress, claims, track, tier, now, season = activeWindow(now)) {
 	if (!PASS_TRACKS.includes(track) || !Number.isInteger(tier) || tier < 1 || tier > MAYORS_PASS.tiers) return {
 		ok: false,
 		code: "invalid_tier",
@@ -112449,7 +113124,7 @@ function checkPassClaim(progress, claims, track, tier, now, season = activeWindo
 		reward
 	};
 }
-function activeWindow$1(now) {
+function activeWindow(now) {
 	const def = passSeasonAt(now);
 	return def ? seasonWindow(def) : void 0;
 }
@@ -113352,7 +114027,7 @@ var CONTRACT_MESSAGE_CODES = [
 	}
 ].map((m) => m.id);
 var isContractMessageCode = (v) => typeof v === "string" && CONTRACT_MESSAGE_CODES.includes(v);
-var fail$8 = (error, fields) => ({
+var fail$7 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -113364,7 +114039,7 @@ async function replayOf(accountId, key, requestHash, r) {
 		const found = await checkReplay(accountId, key, requestHash, r);
 		return found ? found.result : null;
 	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return fail$8(ERROR_CODES.invalidRequest, KEY_REUSE_FIELDS);
+		if (e instanceof IdempotencyMismatchError) return fail$7(ERROR_CODES.invalidRequest, KEY_REUSE_FIELDS);
 		throw e;
 	}
 }
@@ -113527,13 +114202,13 @@ async function proposeContract(input) {
 	const now = (input.clock ?? Date.now)();
 	const { accountId, recipientAccountId } = input;
 	const valid = validateProposal(input, now);
-	if (!valid.ok) return fail$8(ERROR_CODES.invalidRequest, valid.fields);
+	if (!valid.ok) return fail$7(ERROR_CODES.invalidRequest, valid.fields);
 	const messageCode = input.messageCode ?? null;
-	if (messageCode !== null && !isContractMessageCode(messageCode)) return fail$8(ERROR_CODES.invalidRequest, { messageCode: "unknown_message" });
-	if (recipientAccountId === accountId) return fail$8(ERROR_CODES.selfTrade, { recipientAccountId: "self" });
+	if (messageCode !== null && !isContractMessageCode(messageCode)) return fail$7(ERROR_CODES.invalidRequest, { messageCode: "unknown_message" });
+	if (recipientAccountId === accountId) return fail$7(ERROR_CODES.selfTrade, { recipientAccountId: "self" });
 	const r = getRedis();
 	const own = await loadCity(accountId, { redis: r });
-	if (!own.ok) return fail$8(ERROR_CODES.notFound);
+	if (!own.ok) return fail$7(ERROR_CODES.notFound);
 	const requestHash = hashRequest({
 		op: "propose",
 		recipientAccountId,
@@ -113545,13 +114220,13 @@ async function proposeContract(input) {
 	const replay = await replayOf(accountId, input.idempotencyKey, requestHash, r);
 	if (replay) return replay;
 	const recipientMeta = await cityMeta(recipientAccountId, r);
-	if (!await getAccount(recipientAccountId, r)) return fail$8(ERROR_CODES.notFound, { recipientAccountId: "not_found" });
+	if (!await getAccount(recipientAccountId, r)) return fail$7(ERROR_CODES.notFound, { recipientAccountId: "not_found" });
 	const isFriend = (await tableAll("friends", r)).some((f) => f.status === "accepted" && (f.a === accountId && f.b === recipientAccountId || f.a === recipientAccountId && f.b === accountId));
 	const sameRegion = own.city.regionId != null && recipientMeta?.regionId === own.city.regionId;
-	if (!isFriend && !sameRegion) return fail$8(ERROR_CODES.forbidden, { recipientAccountId: "not_friend_or_region_member" });
-	if ((await allContracts(r)).filter((c) => c.proposerAccountId === accountId && c.status === "pending").length >= 10) return fail$8(ERROR_CODES.limitExceeded, { limit: String(10) });
+	if (!isFriend && !sameRegion) return fail$7(ERROR_CODES.forbidden, { recipientAccountId: "not_friend_or_region_member" });
+	if ((await allContracts(r)).filter((c) => c.proposerAccountId === accountId && c.status === "pending").length >= 10) return fail$7(ERROR_CODES.limitExceeded, { limit: String(10) });
 	const lacking = shortfall(own.city.state, valid.offered);
-	if (lacking) return fail$8(lacking);
+	if (lacking) return fail$7(lacking);
 	const id = `ctr:${Date.now()}:${Math.random().toString(36).slice(2, 10)}`;
 	const doc = {
 		id,
@@ -113570,7 +114245,7 @@ async function proposeContract(input) {
 		rev: 0
 	};
 	const written = await saveCity(accountId, own.city.version, own.city.state, own.city.id, debit(own.city.state, valid.offered), "contract_propose", now, r);
-	if (!written) return fail$8(ERROR_CODES.versionConflict);
+	if (!written) return fail$7(ERROR_CODES.versionConflict);
 	await docSet(TABLE$3, id, doc, r);
 	const contract = await enrich(toContract(doc), r);
 	await audit(contract, null, "pending", accountId, r, now);
@@ -113615,7 +114290,7 @@ async function actOnContract(input) {
 	const { accountId, contractId, action } = input;
 	const r = getRedis();
 	const doc = await docGet(TABLE$3, contractId, r);
-	if (!doc) return fail$8(ERROR_CODES.notFound);
+	if (!doc) return fail$7(ERROR_CODES.notFound);
 	const c = toContract(doc);
 	const requestHash = hashRequest({
 		op: "act",
@@ -113625,17 +114300,17 @@ async function actOnContract(input) {
 	const replay = await replayOf(accountId, input.idempotencyKey, requestHash, r);
 	if (replay) return replay;
 	const allowed = action === "cancel" ? c.proposerAccountId === accountId : c.recipientAccountId === accountId;
-	if (c.proposerAccountId !== accountId && c.recipientAccountId !== accountId) return fail$8(ERROR_CODES.notFound);
-	if (!allowed) return fail$8(ERROR_CODES.forbidden, { contract: action === "cancel" ? "not_proposer" : "not_recipient" });
-	if (c.status !== "pending") return fail$8(ERROR_CODES.invalidRequest, { contract: "not_pending" });
+	if (c.proposerAccountId !== accountId && c.recipientAccountId !== accountId) return fail$7(ERROR_CODES.notFound);
+	if (!allowed) return fail$7(ERROR_CODES.forbidden, { contract: action === "cancel" ? "not_proposer" : "not_recipient" });
+	if (c.status !== "pending") return fail$7(ERROR_CODES.invalidRequest, { contract: "not_pending" });
 	if (c.expiresAt <= now) {
 		await returnEscrowAndClose(c, "expired", null, "contract_expire", now, r);
-		return fail$8(ERROR_CODES.invalidRequest, { contract: "expired" });
+		return fail$7(ERROR_CODES.invalidRequest, { contract: "expired" });
 	}
 	if (action !== "accept") {
 		const to = action === "cancel" ? "cancelled" : "declined";
 		const written = await returnEscrowAndClose(c, to, accountId, action === "cancel" ? "contract_cancel" : "contract_decline", now, r);
-		if (!written) return fail$8(ERROR_CODES.versionConflict);
+		if (!written) return fail$7(ERROR_CODES.versionConflict);
 		const result = {
 			ok: true,
 			contract: {
@@ -113651,19 +114326,19 @@ async function actOnContract(input) {
 	}
 	const proposer = await loadCity(c.proposerAccountId, { redis: r });
 	const recipient = await loadCity(c.recipientAccountId, { redis: r });
-	if (!proposer.ok || !recipient.ok) return fail$8(ERROR_CODES.notFound);
+	if (!proposer.ok || !recipient.ok) return fail$7(ERROR_CODES.notFound);
 	const lacking = shortfall(recipient.city.state, c.requested);
-	if (lacking) return fail$8(lacking, { recipient: "lacks_requested" });
+	if (lacking) return fail$7(lacking, { recipient: "lacks_requested" });
 	const recipientAfter = creditStrict(debit(recipient.city.state, c.requested), c.offered);
-	if (!recipientAfter) return fail$8(ERROR_CODES.storageFull, { recipient: "no_space" });
+	if (!recipientAfter) return fail$7(ERROR_CODES.storageFull, { recipient: "no_space" });
 	const proposerAfter = creditStrict(proposer.city.state, c.requested);
-	if (!proposerAfter) return fail$8(ERROR_CODES.storageFull, { proposer: "no_space" });
+	if (!proposerAfter) return fail$7(ERROR_CODES.storageFull, { proposer: "no_space" });
 	const recWritten = await saveCity(c.recipientAccountId, recipient.city.version, recipient.city.state, recipient.city.id, recipientAfter, "contract_accept", now, r);
-	if (!recWritten) return fail$8(ERROR_CODES.versionConflict);
+	if (!recWritten) return fail$7(ERROR_CODES.versionConflict);
 	if (!await saveCity(c.proposerAccountId, proposer.city.version, proposer.city.state, proposer.city.id, proposerAfter, "contract_accept", now, r)) {
 		const rec2 = await loadCity(c.recipientAccountId, { redis: r });
 		if (rec2.ok) await saveCity(c.recipientAccountId, rec2.city.version, rec2.city.state, rec2.city.id, debit(rec2.city.state, c.requested), "contract_accept_rollback", now, r);
-		return fail$8(ERROR_CODES.versionConflict);
+		return fail$7(ERROR_CODES.versionConflict);
 	}
 	doc.status = "completed";
 	doc.rev += 1;
@@ -113806,7 +114481,7 @@ var POST$78 = withDatabaseGuard(withAuth(async (req, ctx) => {
 	})(req, ctx);
 }));
 // lib/server/designChallenges.ts
-var fail$7 = (error, fields) => ({
+var fail$6 = (error, fields) => ({
 	ok: false,
 	error,
 	...fields ? { fields } : {}
@@ -113823,7 +114498,6 @@ async function settleEnded(now) {
 	const ended = (await allChallenges(r)).filter((c) => !c.settled && c.endsAt <= now).sort((a, b) => a.endsAt - b.endsAt);
 	for (const challenge of ended) {
 		const progressDocs = await tableAll(PROGRESS_TABLE, r);
-		const { tableAll: allDocs } = await Promise.resolve().then(() => db_exports);
 		for (const p of progressDocs) p._key;
 		const participants = (await tableAll(PROGRESS_TABLE, r)).filter((p) => p.challengeId === challenge.id).map((p) => ({
 			accountId: p.accountId,
@@ -114023,7 +114697,7 @@ function buildBody(challenge, state, league, now) {
 /** The current Design_Challenge with the Account's progress, currency, League and track (Req 14.1, 14.2). */
 async function getDesignChallenge(accountId, clock = Date.now) {
 	const loaded = await loadCity(accountId);
-	if (!loaded.ok) return fail$7(loaded.error);
+	if (!loaded.ok) return fail$6(loaded.error);
 	const now = clock();
 	const challenge = await ensureActive(now);
 	const { state: locked, league } = await lockAccount(accountId);
@@ -114043,13 +114717,13 @@ async function claimChallengeReward(input) {
 	const clock = input.clock ?? Date.now;
 	const r = getRedis();
 	const loaded = await loadCity(input.accountId, { redis: r });
-	if (!loaded.ok) return fail$7(loaded.error);
+	if (!loaded.ok) return fail$6(loaded.error);
 	const { state: first, league } = await lockAccount(input.accountId);
 	let replay;
 	try {
 		replay = await checkReplay(input.accountId, input.idempotencyKey, input.requestHash, r);
 	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return fail$7(ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
+		if (e instanceof IdempotencyMismatchError) return fail$6(ERROR_CODES.invalidRequest, { idempotencyKey: "key_reused_with_different_content" });
 		throw e;
 	}
 	if (replay) return {
@@ -114067,11 +114741,11 @@ async function claimChallengeReward(input) {
 		claimedRewards: fresh.state.claimedRewards
 	}, input.rewardId);
 	if (isChallengeError(claimed)) {
-		if (claimed.code === "unknown_reward") return fail$7(ERROR_CODES.notFound, { rewardId: "unknown_reward" });
-		if (claimed.code === "already_claimed") return fail$7(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" });
-		return fail$7(ERROR_CODES.insufficientFunds, { designCurrency: String(claimed.code === "insufficient_currency" ? claimed.missing : 0) });
+		if (claimed.code === "unknown_reward") return fail$6(ERROR_CODES.notFound, { rewardId: "unknown_reward" });
+		if (claimed.code === "already_claimed") return fail$6(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" });
+		return fail$6(ERROR_CODES.insufficientFunds, { designCurrency: String(claimed.code === "insufficient_currency" ? claimed.missing : 0) });
 	}
-	if ((await listDesignClaims(input.accountId, r)).some((c) => c.rewardId === input.rewardId)) return fail$7(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" });
+	if ((await listDesignClaims(input.accountId, r)).some((c) => c.rewardId === input.rewardId)) return fail$6(ERROR_CODES.invalidRequest, { rewardId: "already_claimed" });
 	await addDesignClaim(input.accountId, input.rewardId, now, r);
 	const acc = await docGet(ACCOUNTS_TABLE, input.accountId, r) ?? {
 		league: "bronze",
@@ -114386,7 +115060,7 @@ function utcDay(now) {
 	return new Date(now).toISOString().slice(0, 10);
 }
 // lib/server/friends.ts
-var fail$6 = (error, fields) => ({
+var fail$5 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -114456,13 +115130,13 @@ async function countBy(accountId, status, r) {
 	return (await linksFor(accountId, r)).filter((f) => f.status === status && f.a === accountId).length;
 }
 async function sendFriendRequest(accountId, targetId) {
-	if (accountId === targetId) return fail$6(ERROR_CODES.invalidRequest, { accountId: "self" });
+	if (accountId === targetId) return fail$5(ERROR_CODES.invalidRequest, { accountId: "self" });
 	const r = getRedis();
-	if (!await getAccount(targetId, r)) return fail$6(ERROR_CODES.invalidRequest, { accountId: "unknown" });
+	if (!await getAccount(targetId, r)) return fail$5(ERROR_CODES.invalidRequest, { accountId: "unknown" });
 	const id = pairId(accountId, targetId);
-	if (await docGet(FRIENDS_TABLE, id, r)) return fail$6(ERROR_CODES.invalidRequest, { accountId: "duplicate" });
+	if (await docGet(FRIENDS_TABLE, id, r)) return fail$5(ERROR_CODES.invalidRequest, { accountId: "duplicate" });
 	const [accepted, pending] = await Promise.all([countBy(accountId, "accepted", r), countBy(accountId, "pending", r)]);
-	if (accepted >= 100 || pending >= 50) return fail$6(ERROR_CODES.limitExceeded);
+	if (accepted >= 100 || pending >= 50) return fail$5(ERROR_CODES.limitExceeded);
 	await docSet(FRIENDS_TABLE, id, {
 		id,
 		a: accountId,
@@ -114477,9 +115151,9 @@ async function acceptFriendRequest(accountId, senderId) {
 	const r = getRedis();
 	const id = pairId(accountId, senderId);
 	const row = await docGet(FRIENDS_TABLE, id, r);
-	if (!row || row.status !== "pending" || row.b !== accountId) return fail$6(ERROR_CODES.notFound);
+	if (!row || row.status !== "pending" || row.b !== accountId) return fail$5(ERROR_CODES.notFound);
 	const [mine, theirs] = await Promise.all([countBy(accountId, "accepted", r), countBy(senderId, "accepted", r)]);
-	if (mine >= 100 || theirs >= 100) return fail$6(ERROR_CODES.limitExceeded);
+	if (mine >= 100 || theirs >= 100) return fail$5(ERROR_CODES.limitExceeded);
 	row.status = "accepted";
 	await docSet(FRIENDS_TABLE, id, row, r);
 	return { ok: true };
@@ -114488,7 +115162,7 @@ async function acceptFriendRequest(accountId, senderId) {
 async function removeFriendLink(accountId, otherId) {
 	const r = getRedis();
 	const id = pairId(accountId, otherId);
-	if (!await docGet(FRIENDS_TABLE, id, r)) return fail$6(ERROR_CODES.notFound);
+	if (!await docGet(FRIENDS_TABLE, id, r)) return fail$5(ERROR_CODES.notFound);
 	await r.del(`doc:${FRIENDS_TABLE}:${id}`);
 	return { ok: true };
 }
@@ -114514,7 +115188,7 @@ function toVisitSnapshot(cityId, ownerId, ownerName, state) {
 }
 async function getVisitSnapshot(cityId) {
 	const r = getRedis();
-	const meta = (await (await Promise.resolve().then(() => cities_exports)).allCityMeta(r)).find((m) => m.id === cityId);
+	const meta = (await allCityMeta(r)).find((m) => m.id === cityId);
 	if (!meta) return {
 		ok: false,
 		error: ERROR_CODES.notFound
@@ -114524,7 +115198,6 @@ async function getVisitSnapshot(cityId) {
 		ok: false,
 		error: ERROR_CODES.notFound
 	};
-	const { getAccount } = await Promise.resolve().then(() => accounts_exports);
 	const account = await getAccount(meta.accountId, r);
 	return {
 		ok: true,
@@ -114737,8 +115410,6 @@ function buildGlobalSnapshot(state, opts) {
 }
 /** Loads the local COMMUNITY_CITY_ID shared city and builds its snapshot. */
 async function buildCommunitySnapshot(now = Date.now()) {
-	const { loadCity } = await Promise.resolve().then(() => cities_exports);
-	const { getActivity } = await Promise.resolve().then(() => community_exports);
 	const loaded = await loadCity(COMMUNITY_CITY_ID);
 	if (!loaded.ok) return null;
 	const activity = await getActivity(50).catch(() => []);
@@ -114761,24 +115432,31 @@ function safeSubredditName() {
 	}
 }
 // lib/server/global.ts
-var global_exports = /* @__PURE__ */ __exportAll({
-	ensureGlobalRegistration: () => ensureGlobalRegistration,
-	globalHeartbeat: () => globalHeartbeat,
-	publishGlobalSnapshot: () => publishGlobalSnapshot
-});
 var INSTALL_TABLE = "global_install";
+/** process.env access that is safe inside the Devvit sandbox (no process). */
+function env(name) {
+	try {
+		return typeof process !== "undefined" ? process.env?.[name] : void 0;
+	} catch {
+		return;
+	}
+}
 async function globalConfig() {
 	try {
 		const url = await settings.get("mayors_world_api_url");
 		const secret = await settings.get("mayors_world_secret");
-		if (!url || !secret) return null;
-		return {
+		if (url && secret) return {
 			url: url.replace(/\/+$/, ""),
 			secret
 		};
-	} catch {
-		return null;
-	}
+	} catch {}
+	const url = env("MAYORS_WORLD_API_URL");
+	const secret = env("MAYORS_WORLD_SECRET");
+	if (!url || !secret) return null;
+	return {
+		url: url.replace(/\/+$/, ""),
+		secret
+	};
 }
 async function call(path, opts = {}) {
 	const cfg = await globalConfig();
@@ -114794,10 +115472,10 @@ async function call(path, opts = {}) {
 		res = await fetch(`${cfg.url}${path}`, {
 			method: opts.method ?? (opts.body !== void 0 ? "POST" : "GET"),
 			headers,
-			body: opts.body !== void 0 ? JSON.stringify(opts.body) : void 0,
-			signal: AbortSignal.timeout(8e3)
+			body: opts.body !== void 0 ? JSON.stringify(opts.body) : void 0
 		});
-	} catch {
+	} catch (e) {
+		console.error(`global fetch failed ${opts.method ?? "GET"} ${cfg.url}${path}:`, e);
 		return {
 			ok: false,
 			error: "global_unreachable"
@@ -114831,23 +115509,39 @@ function subredditIdentity() {
 	try {
 		const id = context.subredditId;
 		const name = context.subredditName;
-		if (!id || !name) return null;
-		return {
+		if (id && name) return {
 			subredditId: String(id),
 			subredditName: String(name)
 		};
-	} catch {
-		return null;
-	}
+	} catch {}
+	const id = env("DEV_SUBREDDIT_ID");
+	const name = env("DEV_SUBREDDIT_NAME");
+	return id && name ? {
+		subredditId: id,
+		subredditName: name
+	} : null;
+}
+/**
+* Reddit user id, or — only when local two-city dev mode is opted into via
+* DEV_SUBREDDIT_ID (see scripts/dev-two-cities.sh) — the dev account id.
+* Returns null for logged-out users in production.
+*/
+function globalUserId() {
+	try {
+		const uid = context.userId;
+		if (uid) return String(uid);
+	} catch {}
+	if (!env("DEV_SUBREDDIT_ID")) return null;
+	return env("DEV_ACCOUNT_ID") ?? "dev-mayor";
+}
+/** Dev-only reputation override for local two-city testing. */
+function globalRankOverride() {
+	return env("DEV_SUBREDDIT_ID") ? env("DEV_GLOBAL_RANK") ?? null : null;
 }
 /** memberRef asserted to the shared service; null when logged out. */
 function globalMemberRef(cityId) {
-	try {
-		const uid = context.userId;
-		return uid ? `${cityId}:${uid}` : null;
-	} catch {
-		return null;
-	}
+	const uid = globalUserId();
+	return uid ? `${cityId}:${uid}` : null;
 }
 async function saveInstall(patch) {
 	const cur = await getInstall();
@@ -114943,6 +115637,22 @@ async function publishGlobalSnapshot(now = Date.now()) {
 		snapshotVersion: version
 	} : r;
 }
+/**
+* Best-effort presence: register + heartbeat + first snapshot so this
+* installation shows up online and visitable in the directory. Called from
+* global reads; never throws and must not block the response.
+*/
+async function ensureGlobalPresence(now = Date.now()) {
+	try {
+		const existing = await getInstall();
+		if (existing?.lastPresenceAt && now - existing.lastPresenceAt < 6e5) return;
+		await saveInstall({ lastPresenceAt: now });
+		if (!(await globalHeartbeat()).ok) return;
+		await saveInstall({ lastPresenceAt: now });
+		const install = await getInstall();
+		if (install && install.snapshotVersion === 0) await publishGlobalSnapshot(now);
+	} catch {}
+}
 /** Raw signed call to the shared service; exported for the economy module. */
 var globalServiceCall = call;
 var globalDirectory = (query) => call(`/v1/cities?${new URLSearchParams(query)}`);
@@ -115035,8 +115745,8 @@ async function compContext(opts = {}) {
 	};
 	let rank = "newcomer";
 	if (memberRef) try {
-		const uid = context.userId;
-		if (uid) rank = await getRank(String(uid));
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
 	} catch {
 		rank = "newcomer";
 	}
@@ -115311,7 +116021,8 @@ var ALLOWED = [
 	"sort",
 	"order",
 	"limit",
-	"offset"
+	"offset",
+	"online"
 ];
 /** GET /api/global/cities: global city directory (search/filter/sort). */
 var GET$80 = withDatabaseGuard(withAuth(async (req, ctx) => {
@@ -115321,6 +116032,7 @@ var GET$80 = withDatabaseGuard(withAuth(async (req, ctx) => {
 		const v = params.get(k);
 		if (v) query[k] = v;
 	}
+	ensureGlobalPresence();
 	return globalResponse(ctx, await globalDirectory(query));
 }));
 // app/api/global/compare/route.ts
@@ -115365,10 +116077,10 @@ async function economyContext(opts = {}) {
 	let memberRef = null;
 	let rank = "newcomer";
 	try {
-		const uid = context.userId;
+		const uid = globalUserId();
 		if (uid) {
 			memberRef = `${install.cityId}:${uid}`;
-			rank = await getRank(String(uid));
+			rank = globalRankOverride() ?? await getRank(String(uid));
 		}
 	} catch {
 		memberRef = null;
@@ -115596,8 +116308,8 @@ async function diploContext(opts = {}) {
 	};
 	let rank = "newcomer";
 	if (memberRef) try {
-		const uid = context.userId;
-		if (uid) rank = await getRank(String(uid));
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
 	} catch {
 		rank = "newcomer";
 	}
@@ -116077,8 +116789,8 @@ async function govContext(opts = {}) {
 	};
 	let rank = "newcomer";
 	if (memberRef) try {
-		const uid = context.userId;
-		if (uid) rank = await getRank(String(uid));
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
 	} catch {
 		rank = "newcomer";
 	}
@@ -116672,7 +117384,6 @@ var MARKETPLACE_ERRORS = {
 	rankRequired: "marketplace_rank_required"
 };
 // lib/server/globalMarketplace.ts
-var globalMarketplace_exports = /* @__PURE__ */ __exportAll({ processMarketplaceSaga: () => processMarketplaceSaga });
 /**
 * Global material marketplace client + local warehouse saga.
 *
@@ -116698,10 +117409,10 @@ async function marketplaceContext(opts = {}) {
 	let memberRef = null;
 	let rank = "newcomer";
 	try {
-		const uid = context.userId;
+		const uid = globalUserId();
 		if (uid) {
 			memberRef = `${install.cityId}:${uid}`;
-			rank = await getRank(String(uid));
+			rank = globalRankOverride() ?? await getRank(String(uid));
 		}
 	} catch {
 		rank = "newcomer";
@@ -117540,8 +118251,8 @@ async function projectContext(opts = {}) {
 	};
 	let rank = "newcomer";
 	if (memberRef) try {
-		const uid = context.userId;
-		if (uid) rank = await getRank(String(uid));
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
 	} catch {
 		rank = "newcomer";
 	}
@@ -117822,8 +118533,8 @@ async function transportContext(opts = {}) {
 	};
 	let rank = "newcomer";
 	if (memberRef) try {
-		const uid = context.userId;
-		if (uid) rank = await getRank(String(uid));
+		const uid = globalUserId();
+		if (uid) rank = globalRankOverride() ?? await getRank(String(uid));
 	} catch {
 		rank = "newcomer";
 	}
@@ -118356,41 +119067,7 @@ async function GET$20(req) {
 		return databaseUnavailableResponse(ctx, err);
 	}
 }
-// lib/game/leaderboard.ts
-/**
-* Pure Leaderboard ranking (Req 21.5, 21.9, 21.10). Players are ordered by
-* metric value descending, then by the earliest time the metric reached its
-* current value, then by the lowest Account id. The comparison is a strict
-* total order over distinct Account ids.
-*/
-var LEADERBOARD_METRICS = [
-	"population",
-	"level",
-	"achievements",
-	"trade_volume",
-	"exports",
-	"wealth",
-	"buildings",
-	"weekly_trade_volume"
-];
-function compareStrings(a, b) {
-	return a < b ? -1 : a > b ? 1 : 0;
-}
-function compareEntries(a, b) {
-	if (a.value !== b.value) return b.value - a.value;
-	if (a.reachedAt !== b.reachedAt) return a.reachedAt - b.reachedAt;
-	return compareStrings(a.accountId, b.accountId);
-}
-/** Ranks every entry 1..n. Duplicate Account ids keep only the first occurrence. */
-function rankEntries(entries) {
-	const seen = /* @__PURE__ */ new Set();
-	return entries.filter((e) => seen.has(e.accountId) ? false : (seen.add(e.accountId), true)).sort(compareEntries).map((e, i) => ({
-		...e,
-		rank: i + 1
-	}));
-}
 // lib/server/leaderboards.ts
-var leaderboards_exports = /* @__PURE__ */ __exportAll({ refreshLeaderboards: () => refreshLeaderboards });
 /**
 * Leaderboards (Req 21). Metric values are derived from City metadata rows
 * (population, level, achievements, wealth, buildings) plus accumulated
@@ -118403,7 +119080,6 @@ var lbTimeKey = (metric) => `tbl:lbtime:${metric}`;
 var refreshKey = "key:lbrefresh";
 var TRADE_VOL_TABLE = "trade_volume";
 async function tradeVolume(accountId, r) {
-	const { docGet } = await Promise.resolve().then(() => db_exports);
 	return await docGet(TRADE_VOL_TABLE, accountId, r) ?? {
 		total: 0,
 		weekly: 0,
@@ -118436,7 +119112,6 @@ async function refreshLeaderboards(maxAgeMs = REFRESH_INTERVAL_MS) {
 	const last = lastRaw ? Number(lastRaw) : 0;
 	const now = Date.now();
 	if (maxAgeMs > 0 && now - last < maxAgeMs) return false;
-	const { allCityMeta } = await Promise.resolve().then(() => cities_exports);
 	const metas = await allCityMeta(r);
 	for (const metric of [
 		"population",
@@ -118469,7 +119144,6 @@ async function refreshLeaderboards(maxAgeMs = REFRESH_INTERVAL_MS) {
 	return true;
 }
 async function friendSet(accountId, r) {
-	const { tableAll } = await Promise.resolve().then(() => db_exports);
 	const friends = await tableAll("friends", r);
 	const set = /* @__PURE__ */ new Set([accountId]);
 	for (const f of friends) {
@@ -118779,7 +119453,7 @@ var linkId = (a, b) => `${a}|${b}`;
 async function allLinks(r = getRedis()) {
 	return tableAll(LINKS_TABLE, r);
 }
-var fail$5 = (error, fields) => ({
+var fail$4 = (error, fields) => ({
 	ok: false,
 	error,
 	...fields ? { fields } : {}
@@ -118791,7 +119465,7 @@ async function metaByCityId(cityId, r) {
 async function listRegionLinks(accountId, now = Date.now()) {
 	const r = getRedis();
 	const own = await loadCity(accountId, { redis: r });
-	if (!own.ok || !own.city.regionId) return fail$5(ERROR_CODES.notFound);
+	if (!own.ok || !own.city.regionId) return fail$4(ERROR_CODES.notFound);
 	const metas = await allCityMeta(r);
 	const links = (await allLinks(r)).filter((l) => isLinkKind(l.kind)).map((l) => {
 		const ma = metas.find((m) => m.accountId === l.a);
@@ -118826,26 +119500,26 @@ async function listRegionLinks(accountId, now = Date.now()) {
 async function buildLink(accountId, targetCityId, kind, now = Date.now()) {
 	const r = getRedis();
 	const targetMeta = await metaByCityId(targetCityId, r);
-	if (!targetMeta) return fail$5(ERROR_CODES.notFound);
-	if (targetMeta.accountId === accountId) return fail$5(ERROR_CODES.invalidRequest, { target: "self" });
+	if (!targetMeta) return fail$4(ERROR_CODES.notFound);
+	if (targetMeta.accountId === accountId) return fail$4(ERROR_CODES.invalidRequest, { target: "self" });
 	const own = await loadCity(accountId, { redis: r });
-	if (!own.ok) return fail$5(ERROR_CODES.notFound);
-	if (!own.city.regionId || own.city.regionId !== targetMeta.regionId) return fail$5(ERROR_CODES.invalidRequest, { target: "different_region" });
+	if (!own.ok) return fail$4(ERROR_CODES.notFound);
+	if (!own.city.regionId || own.city.regionId !== targetMeta.regionId) return fail$4(ERROR_CODES.invalidRequest, { target: "different_region" });
 	const target = await cityMeta(targetMeta.accountId, r);
 	const minLevel = REGION_LINKS[kind].minLevel;
-	if (own.city.state.level < minLevel || (target?.level ?? 1) < minLevel) return fail$5(ERROR_CODES.invalidRequest, { level: `both_cities_need_level_${minLevel}` });
+	if (own.city.state.level < minLevel || (target?.level ?? 1) < minLevel) return fail$4(ERROR_CODES.invalidRequest, { level: `both_cities_need_level_${minLevel}` });
 	const [a, b] = canonicalPair(accountId, targetMeta.accountId);
 	const links = await allLinks(r);
 	const existing = links.find((l) => l.id === linkId(a, b));
-	if (existing && (existing.kind === kind || existing.kind === "rail" && kind === "road")) return fail$5(ERROR_CODES.invalidRequest, { link: "already_linked" });
+	if (existing && (existing.kind === kind || existing.kind === "rail" && kind === "road")) return fail$4(ERROR_CODES.invalidRequest, { link: "already_linked" });
 	const settled = settle(own.city.state, now).state;
 	const mods = economyModifiers(settled, now);
 	if (!existing) {
-		if (links.filter((l) => l.builtBy === accountId).length >= linkSlots(mods.linkSlots)) return fail$5(ERROR_CODES.limitExceeded, { links: "no_free_slots" });
+		if (links.filter((l) => l.builtBy === accountId).length >= linkSlots(mods.linkSlots)) return fail$4(ERROR_CODES.limitExceeded, { links: "no_free_slots" });
 	}
 	const cost = linkCost(kind, mods.linkCost);
 	const spent = spendCurrency(settled, "simoleons", cost, "upgrade_cost", `Built a ${kind} link`, now);
-	if (!spent.ok) return fail$5(ERROR_CODES.insufficientFunds);
+	if (!spent.ok) return fail$4(ERROR_CODES.insufficientFunds);
 	const row = {
 		id: linkId(a, b),
 		a,
@@ -118866,7 +119540,7 @@ async function buildLink(accountId, targetCityId, kind, now = Date.now()) {
 			await tablePut(LINKS_TABLE, row, r);
 		}
 	});
-	if (!committed.ok) return fail$5(committed.error === "not_found" ? ERROR_CODES.notFound : ERROR_CODES.versionConflict);
+	if (!committed.ok) return fail$4(committed.error === "not_found" ? ERROR_CODES.notFound : ERROR_CODES.versionConflict);
 	return {
 		ok: true,
 		cost
@@ -118876,8 +119550,8 @@ async function buildLink(accountId, targetCityId, kind, now = Date.now()) {
 async function removeLink(accountId, targetCityId) {
 	const r = getRedis();
 	const targetMeta = await metaByCityId(targetCityId, r);
-	if (!targetMeta) return fail$5(ERROR_CODES.notFound);
-	if (targetMeta.accountId === accountId) return fail$5(ERROR_CODES.invalidRequest, { target: "self" });
+	if (!targetMeta) return fail$4(ERROR_CODES.notFound);
+	if (targetMeta.accountId === accountId) return fail$4(ERROR_CODES.invalidRequest, { target: "self" });
 	const [a, b] = canonicalPair(accountId, targetMeta.accountId);
 	const id = linkId(a, b);
 	if (!(await allLinks(r)).find((l) => l.id === id)) return {
@@ -118907,7 +119581,6 @@ async function linkKindsAmong(_client, accountIds) {
 async function loadSellFeeResolver(_client, accountIds, now) {
 	const r = getRedis();
 	const ids = [...new Set(accountIds)];
-	const { loadCity } = await Promise.resolve().then(() => cities_exports);
 	const base = /* @__PURE__ */ new Map();
 	for (const id of ids) {
 		const loaded = await loadCity(id, { redis: r });
@@ -118926,7 +119599,7 @@ async function loadSellFeeResolver(_client, accountIds, now) {
 }
 var OPERATION_WINDOW_MS = 6e5;
 var RATE_LIMIT_PERIOD_MS = 6e5;
-var fail$4 = (error, fields) => ({
+var fail$3 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
@@ -119047,9 +119720,9 @@ async function placeOrder(input) {
 	const { accountId, side, itemId, quantity, unitPrice, listingId } = input;
 	const r = getRedis();
 	const meta = await cityMeta(accountId, r);
-	if (!meta) return fail$4(ERROR_CODES.notFound);
+	if (!meta) return fail$3(ERROR_CODES.notFound);
 	const regionId = meta.regionId;
-	if (!regionId) return fail$4(ERROR_CODES.notFound, { region: "no_region" });
+	if (!regionId) return fail$3(ERROR_CODES.notFound, { region: "no_region" });
 	const kv = r;
 	const requestHash = hashRequest({
 		side,
@@ -119065,33 +119738,33 @@ async function placeOrder(input) {
 			ok: true
 		};
 	} catch (e) {
-		if (e instanceof IdempotencyMismatchError) return fail$4(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" });
+		if (e instanceof IdempotencyMismatchError) return fail$3(ERROR_CODES.invalidRequest, { idempotencyKey: "reused_with_different_content" });
 		throw e;
 	}
 	const loaded = await loadCity(accountId, { redis: r });
-	if (!loaded.ok) return fail$4(ERROR_CODES.notFound);
-	if (loaded.city.regionId !== regionId) return fail$4(ERROR_CODES.versionConflict);
+	if (!loaded.ok) return fail$3(ERROR_CODES.notFound);
+	if (loaded.city.regionId !== regionId) return fail$3(ERROR_CODES.versionConflict);
 	const city = settle(loaded.city.state, now).state;
 	const waitSecs = await rateLimitRemainingSeconds(accountId, now, r);
 	if (waitSecs > 0) return {
-		...fail$4(ERROR_CODES.rateLimited),
+		...fail$3(ERROR_CODES.rateLimited),
 		retryAfterSeconds: waitSecs
 	};
-	if (city.buildings.filter((b) => b.type === "trade_depot" && b.status === "active").length === 0) return fail$4(ERROR_CODES.tradeDepotRequired);
-	if (!isStorableId(itemId)) return fail$4(ERROR_CODES.itemNotTradable, { itemId: "not_tradable" });
-	if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1e3) return fail$4(ERROR_CODES.invalidRequest, { quantity: "out_of_range" });
-	if (!Number.isFinite(unitPrice) || unitPrice <= 0) return fail$4(ERROR_CODES.invalidRequest, { unitPrice: "must_be_positive" });
+	if (city.buildings.filter((b) => b.type === "trade_depot" && b.status === "active").length === 0) return fail$3(ERROR_CODES.tradeDepotRequired);
+	if (!isStorableId(itemId)) return fail$3(ERROR_CODES.itemNotTradable, { itemId: "not_tradable" });
+	if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1e3) return fail$3(ERROR_CODES.invalidRequest, { quantity: "out_of_range" });
+	if (!Number.isFinite(unitPrice) || unitPrice <= 0) return fail$3(ERROR_CODES.invalidRequest, { unitPrice: "must_be_positive" });
 	if (side === "sell") {
-		if ((city.inventory[itemId] ?? 0) < quantity) return fail$4(ERROR_CODES.invalidRequest, { quantity: "insufficient_inventory" });
-	} else if (city.simoleons < quantity * unitPrice) return fail$4(ERROR_CODES.invalidRequest, { quantity: "insufficient_simoleons" });
+		if ((city.inventory[itemId] ?? 0) < quantity) return fail$3(ERROR_CODES.invalidRequest, { quantity: "insufficient_inventory" });
+	} else if (city.simoleons < quantity * unitPrice) return fail$3(ERROR_CODES.invalidRequest, { quantity: "insufficient_simoleons" });
 	const all = await allOrders(r);
 	const myOpen = all.filter((o) => o.accountId === accountId && o.status === "open");
-	if (myOpen.length >= 20) return fail$4(ERROR_CODES.openOrderLimit);
-	if (myOpen.length >= totalDepotSlots(city)) return fail$4(ERROR_CODES.slotsFull);
+	if (myOpen.length >= 20) return fail$3(ERROR_CODES.openOrderLimit);
+	if (myOpen.length >= totalDepotSlots(city)) return fail$3(ERROR_CODES.slotsFull);
 	const opposite = side === "buy" ? "sell" : "buy";
-	if (myOpen.some((o) => o.itemId === itemId && o.regionId === regionId && o.side === opposite && (side === "buy" ? o.unitPrice <= unitPrice : o.unitPrice >= unitPrice))) return fail$4(ERROR_CODES.selfTrade);
+	if (myOpen.some((o) => o.itemId === itemId && o.regionId === regionId && o.side === opposite && (side === "buy" ? o.unitPrice <= unitPrice : o.unitPrice >= unitPrice))) return fail$3(ERROR_CODES.selfTrade);
 	if (listingId !== void 0) {
-		if (!all.find((o) => o.id === listingId && o.regionId === regionId && o.itemId === itemId && o.side === "sell" && o.status === "open" && o.expiresAt > now && o.unitPrice === unitPrice && remaining(o) >= quantity)) return fail$4(ERROR_CODES.listingUnavailable, { listingId: "unavailable" });
+		if (!all.find((o) => o.id === listingId && o.regionId === regionId && o.itemId === itemId && o.side === "sell" && o.status === "open" && o.expiresAt > now && o.unitPrice === unitPrice && remaining(o) >= quantity)) return fail$3(ERROR_CODES.listingUnavailable, { listingId: "unavailable" });
 	}
 	await expireOrders({
 		regionId,
@@ -119133,7 +119806,7 @@ async function placeOrder(input) {
 		...book.sells.map((o) => o.accountId),
 		accountId
 	])], now) });
-	if (result.error) return fail$4(ERROR_CODES.invalidRequest, { match: result.error.code });
+	if (result.error) return fail$3(ERROR_CODES.invalidRequest, { match: result.error.code });
 	const filled = result.executions.reduce((n, e) => n + e.quantity, 0);
 	const final = {
 		...incoming,
@@ -119218,7 +119891,7 @@ async function placeOrder(input) {
 			if (input.idempotencyKey !== void 0) {}
 		}
 	});
-	if (!committed.ok) return fail$4(committed.error);
+	if (!committed.ok) return fail$3(committed.error);
 	const makerIds = [.../* @__PURE__ */ new Set([...items.keys(), ...coins.keys()])].filter((id) => id !== accountId).sort();
 	for (const id of makerIds) {
 		const mi = items.get(id) ?? 0;
@@ -119252,9 +119925,9 @@ async function cancelOrder(input) {
 	const { accountId, orderId } = input;
 	const r = getRedis();
 	const doc = await docGet(TABLE$2, orderId, r);
-	if (!doc || doc.accountId !== accountId) return fail$4(ERROR_CODES.notFound);
+	if (!doc || doc.accountId !== accountId) return fail$3(ERROR_CODES.notFound);
 	const order = toMarketOrder(doc);
-	if (order.status !== "open") return fail$4(ERROR_CODES.invalidRequest, { orderId: "not_open" });
+	if (order.status !== "open") return fail$3(ERROR_CODES.invalidRequest, { orderId: "not_open" });
 	await returnEscrow(order, r, now);
 	doc.status = "cancelled";
 	await saveOrder(doc, r);
@@ -119267,7 +119940,7 @@ async function cancelOrder(input) {
 	await recordOperation(accountId, now, r);
 	await commitDelta(accountId, (s) => s, "market_cancel_noop", now, r);
 	const loaded = await loadCity(accountId, { redis: r });
-	if (!loaded.ok) return fail$4(ERROR_CODES.notFound);
+	if (!loaded.ok) return fail$3(ERROR_CODES.notFound);
 	return {
 		ok: true,
 		order: {
@@ -119489,7 +120162,7 @@ var GET$15 = withDatabaseGuard(withAuth(async (_req, ctx, route) => {
 // lib/game/maxisManor.ts
 /** Default (locked, none built) state used when a city has no `maxisManor` field. */
 var EMPTY_MAXIS_MANOR = { level: 0 };
-function fail$3(code, message, extra = {}) {
+function fail$2(code, message, extra = {}) {
 	return {
 		ok: false,
 		error: {
@@ -119515,15 +120188,15 @@ function nextMaxisManorCost(state) {
 function performMaxisManorAction(city, action, now = Date.now(), idempotencyKey) {
 	const duplicate = duplicateAction(city, idempotencyKey);
 	if (duplicate) return duplicate;
-	if (typeof action !== "object" || action === null || action.type !== "build") return fail$3("invalid_state", "Invalid input 'action': expected an action of type 'build'.");
-	if (!maxisManorAvailable(city)) return fail$3("locked", `Manor is locked. Requires level 22 and a completed Vu Tower.`, { details: {
+	if (typeof action !== "object" || action === null || action.type !== "build") return fail$2("invalid_state", "Invalid input 'action': expected an action of type 'build'.");
+	if (!maxisManorAvailable(city)) return fail$2("locked", `Manor is locked. Requires level 22 and a completed Vu Tower.`, { details: {
 		requiredLevel: 22,
 		currentLevel: city.level
 	} });
 	const current = maxisManorStateOf(city);
 	const cost = nextMaxisManorCost(current);
-	if (cost === null) return fail$3("limit_reached", `Invalid input 'level': at most 7 Manors can be built.`);
-	if (city.cityCash < cost) return fail$3("unaffordable", "Missing input 'cityCash': not enough SimCash.", { details: { shortfall: cost - city.cityCash } });
+	if (cost === null) return fail$2("limit_reached", `Invalid input 'level': at most 7 Manors can be built.`);
+	if (city.cityCash < cost) return fail$2("unaffordable", "Missing input 'cityCash': not enough SimCash.", { details: { shortfall: cost - city.cityCash } });
 	const paid = spendCurrency(city, "cityCash", cost, "construction_cost", "Build Manor", now, idempotencyKey);
 	if (!paid.ok) return {
 		ok: false,
@@ -120418,261 +121091,6 @@ var POST$13 = withDatabaseGuard(withAuth(async (req, ctx) => {
 		});
 	})(req, ctx);
 }));
-// lib/game/regionEvents.ts
-/**
-* Regional_Event templates and pure logic (Req 23). Events recur on a fixed
-* cycle anchored at EVENT_EPOCH_MS, so the start and end of the event window
-* containing a Server_Time depend only on the template and that time (23.1).
-* All times are whole seconds in ms.
-*/
-var EVENT_EPOCH_MS = 17e11;
-var HOUR = 36e5;
-var EVENT_TEMPLATES = [{
-	id: "builders_rush",
-	name: "Builders' Rush",
-	periodMs: 24 * HOUR,
-	durationMs: 6 * HOUR,
-	points: {
-		placeBuilding: 10,
-		upgradeBuilding: 15,
-		expandPlot: 25
-	},
-	tiers: [
-		{
-			maxRank: 1,
-			simoleons: 1e3
-		},
-		{
-			maxRank: 3,
-			simoleons: 500
-		},
-		{
-			maxRank: 10,
-			simoleons: 200
-		}
-	],
-	participation: 50
-}, {
-	id: "production_sprint",
-	name: "Production Sprint",
-	periodMs: 12 * HOUR,
-	durationMs: 3 * HOUR,
-	points: {
-		startProductionJob: 5,
-		startFactoryJob: 8,
-		startCraftJob: 8,
-		collectBuildingOutput: 3
-	},
-	tiers: [
-		{
-			maxRank: 1,
-			simoleons: 600
-		},
-		{
-			maxRank: 3,
-			simoleons: 300
-		},
-		{
-			maxRank: 10,
-			simoleons: 120
-		}
-	],
-	participation: 30
-}];
-function getTemplate(id) {
-	return EVENT_TEMPLATES.find((t) => t.id === id);
-}
-/**
-* The most recent event window of `template` that has started at `serverTime`
-* (it may already have ended). Deterministic: same inputs, same output.
-*/
-function eventWindow(template, serverTime) {
-	const t = Math.floor(serverTime / 1e3) * 1e3;
-	const startsAt = EVENT_EPOCH_MS + Math.floor((t - EVENT_EPOCH_MS) / template.periodMs) * template.periodMs;
-	return {
-		startsAt,
-		endsAt: startsAt + template.durationMs
-	};
-}
-/** The window containing `serverTime`, or null when the template is between windows. */
-function activeWindow(template, serverTime) {
-	const w = eventWindow(template, serverTime);
-	return serverTime >= w.startsAt && serverTime < w.endsAt ? w : null;
-}
-/** Points the template awards for an Action kind (0 when it does not qualify). */
-function pointsFor(template, actionKind) {
-	const p = Object.prototype.hasOwnProperty.call(template.points, actionKind) ? template.points[actionKind] : 0;
-	return Number.isFinite(p) && p > 0 ? p : 0;
-}
-/**
-* Adds an Action's points to a participant's score. An Action at or after
-* `endsAt` (or before `startsAt`), or one that earns no points, leaves the
-* scores unchanged (Req 23.7). Returns the same object in that case.
-*/
-function addScore(scores, template, window, accountId, actionKind, actionTime) {
-	if (actionTime < window.startsAt || actionTime >= window.endsAt) return scores;
-	const pts = pointsFor(template, actionKind);
-	if (pts === 0) return scores;
-	const prev = scores[accountId]?.points ?? 0;
-	return {
-		...scores,
-		[accountId]: {
-			points: prev + pts,
-			reachedAt: actionTime
-		}
-	};
-}
-/** Ranks participants with score > 0 by the Req 21.5 rule; zero scores are excluded (Req 23.4). */
-function rankScores(scores) {
-	return rankEntries(Object.entries(scores).filter(([, s]) => s.points > 0).map(([accountId, s]) => ({
-		accountId,
-		value: s.points,
-		reachedAt: s.reachedAt
-	})));
-}
-/** Simoleons for a rank under the template's tiers. */
-function rewardForRank(template, rank) {
-	for (const tier of template.tiers) if (rank <= tier.maxRank) return tier.simoleons;
-	return template.participation;
-}
-/**
-* Rewards owed by an ended event: one entry per ranked participant that is not
-* already in `alreadyRewarded` (Req 23.3, 23.4, 23.6).
-*/
-function planRewards(template, scores, alreadyRewarded) {
-	const done = new Set(alreadyRewarded);
-	return rankScores(scores).filter((e) => !done.has(e.accountId)).map((e) => ({
-		accountId: e.accountId,
-		rank: e.rank,
-		simoleons: rewardForRank(template, e.rank)
-	})).filter((r) => r.simoleons > 0);
-}
-// lib/server/regionEvents.ts
-var regionEvents_exports = /* @__PURE__ */ __exportAll({
-	recordEventAction: () => recordEventAction,
-	settleDueEvents: () => settleDueEvents
-});
-var TABLE$1 = "event";
-async function allEvents(r = getRedis()) {
-	return tableAll(TABLE$1, r);
-}
-async function saveEvent(e, r) {
-	await docSet(TABLE$1, e.id, e, r);
-}
-/** Creates the region's active event windows lazily (Req 23.1, 23.2). */
-async function ensureActiveEvents(_db, regionId, now) {
-	const r = getRedis();
-	const existing = await allEvents(r);
-	for (const t of EVENT_TEMPLATES) {
-		const win = activeWindow(t, now);
-		if (!win) continue;
-		if (existing.some((e) => e.templateId === t.id && e.regionId === regionId && e.startsAt === win.startsAt && !e.settled)) continue;
-		await saveEvent({
-			id: `${regionId}:${t.id}:${win.startsAt}`,
-			regionId,
-			templateId: t.id,
-			startsAt: win.startsAt,
-			endsAt: win.endsAt,
-			scores: {},
-			rewarded: [],
-			settled: false
-		}, r);
-	}
-}
-/** Scores one Action against every active event of the region (Req 23.7). Runs inside the Action commit. */
-async function recordEventAction(_db, accountId, regionId, actionKind, now = Date.now()) {
-	if (!EVENT_TEMPLATES.some((t) => t.points[actionKind] > 0)) return;
-	const r = getRedis();
-	const events = (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now);
-	for (const e of events) {
-		const t = getTemplate(e.templateId);
-		if (!t) continue;
-		if ((t.points[actionKind] ?? 0) <= 0) continue;
-		e.scores = addScore(e.scores, t, {
-			startsAt: e.startsAt,
-			endsAt: e.endsAt
-		}, accountId, actionKind, now);
-		await saveEvent(e, r);
-	}
-}
-/** Settles due events: ranks scores, grants tier rewards once per account (Req 23.3-23.6). */
-async function settleDueEvents(now = Date.now(), filter = {}) {
-	const r = getRedis();
-	const due = (await allEvents(r)).filter((e) => !e.settled && e.endsAt <= now && (!filter.regionId || e.regionId === filter.regionId));
-	let settled = 0;
-	for (const e of due) {
-		const t = getTemplate(e.templateId);
-		if (!t) {
-			e.settled = true;
-			await saveEvent(e, r);
-			continue;
-		}
-		const plan = planRewards(t, e.scores, e.rewarded);
-		for (const reward of plan) {
-			if (e.rewarded.includes(reward.accountId)) continue;
-			const loaded = await loadCity(reward.accountId, { redis: r });
-			if (!loaded.ok) continue;
-			const before = loaded.city.state;
-			const after = {
-				...before,
-				simoleons: Math.min(CURRENCY.cap, before.simoleons + reward.simoleons)
-			};
-			if ((await commitCity(reward.accountId, after, loaded.city.version, {
-				redis: r,
-				extra: async (txn) => {
-					await writeLedger(txn, reward.accountId, loaded.city.id, before, after, `event_reward:${e.templateId}`, now);
-					await writeAudit(txn, reward.accountId, "event_reward", {
-						eventId: e.id,
-						simoleons: reward.simoleons
-					}, now);
-				}
-			})).ok) e.rewarded.push(reward.accountId);
-		}
-		e.settled = true;
-		await saveEvent(e, r);
-		settled++;
-	}
-	return settled;
-}
-/** Active events of the Account's Region (creates them lazily, settles due ones first). */
-async function listActiveEvents(accountId, now = Date.now()) {
-	const r = getRedis();
-	const regionId = (await allCityMeta(r)).find((m) => m.accountId === accountId)?.regionId ?? null;
-	if (!regionId) return {
-		ok: false,
-		error: ERROR_CODES.notFound,
-		fields: { region: "no_region" }
-	};
-	await settleDueEvents(now, { regionId });
-	await ensureActiveEvents(r, regionId, now);
-	const events = [];
-	for (const row of (await allEvents(r)).filter((e) => e.regionId === regionId && !e.settled && e.startsAt <= now && e.endsAt > now).sort((a, b) => a.endsAt - b.endsAt)) {
-		const t = getTemplate(row.templateId);
-		if (!t) continue;
-		const ranked = rankScores(row.scores);
-		const own = ranked.find((e2) => e2.accountId === accountId);
-		events.push({
-			id: row.id,
-			templateId: row.templateId,
-			name: t.name,
-			startsAt: row.startsAt,
-			endsAt: row.endsAt,
-			remainingSeconds: Math.max(0, Math.ceil((row.endsAt - now) / 1e3)),
-			ownScore: row.scores[accountId]?.points ?? 0,
-			ownRank: own?.rank ?? null,
-			top: ranked.slice(0, 10).map((e2) => ({
-				rank: e2.rank,
-				accountId: e2.accountId,
-				score: e2.value
-			}))
-		});
-	}
-	return {
-		ok: true,
-		events,
-		serverTime: now
-	};
-}
 // app/api/region/events/route.ts
 var route_exports$20 = /* @__PURE__ */ __exportAll({
 	GET: () => GET$10,
@@ -120801,13 +121219,12 @@ function computeRewards(contributors, reward) {
 	return out;
 }
 // lib/server/projects.ts
-var projects_exports = /* @__PURE__ */ __exportAll({ settleDueProjects: () => settleDueProjects });
-var fail$2 = (error, fields) => ({
+var fail$1 = (error, fields) => ({
 	ok: false,
 	error,
 	fields
 });
-var TABLE = "project";
+var TABLE$1 = "project";
 function toProject(d, now) {
 	return {
 		id: d.id,
@@ -120828,7 +121245,7 @@ var progressOf = (p) => ({
 });
 async function saveProject(d, r) {
 	d.rev += 1;
-	await docSet(TABLE, d.id, d, r);
+	await docSet(TABLE$1, d.id, d, r);
 }
 async function setStatus(d, status, now, r) {
 	d.status = status;
@@ -120836,7 +121253,7 @@ async function setStatus(d, status, now, r) {
 	await writeAudit(r, null, `region_project_${status}`, { projectId: d.id }, now);
 }
 async function allProjects(r = getRedis()) {
-	return tableAll(TABLE, r);
+	return tableAll(TABLE$1, r);
 }
 /** Pays rewards to every contributor in proportion to their share (Req 22.4). */
 async function payRewards(project, now) {
@@ -120871,7 +121288,7 @@ async function payRewards(project, now) {
 /** Marks a due, incomplete project failed and queues each contributor's items for return (Req 22.6). */
 async function failProject(project, now) {
 	const r = getRedis();
-	const doc = await docGet(TABLE, project.id, r);
+	const doc = await docGet(TABLE$1, project.id, r);
 	if (!doc || doc.status !== "active") return;
 	for (const [accountId, items] of Object.entries(project.contributors)) for (let attempt = 0; attempt < 3; attempt++) {
 		const loaded = await loadCity(accountId, { redis: r });
@@ -120907,7 +121324,7 @@ async function settleDueProjects(now = Date.now(), filter = {}) {
 async function listProjects(accountId, now = Date.now()) {
 	const r = getRedis();
 	const meta = await cityMeta(accountId, r);
-	if (!meta?.regionId) return fail$2(ERROR_CODES.notFound);
+	if (!meta?.regionId) return fail$1(ERROR_CODES.notFound);
 	await settleDueProjects(now, { regionId: meta.regionId });
 	return {
 		ok: true,
@@ -120921,24 +121338,24 @@ async function contribute(input) {
 	const { accountId, projectId, itemId, quantity } = input;
 	const r = getRedis();
 	for (let attempt = 0; attempt < 4; attempt++) {
-		const doc = await docGet(TABLE, projectId, r);
-		if (!doc) return fail$2(ERROR_CODES.notFound);
+		const doc = await docGet(TABLE$1, projectId, r);
+		if (!doc) return fail$1(ERROR_CODES.notFound);
 		const project = toProject(doc, now);
 		const loaded = await loadCity(accountId, { redis: r });
-		if (!loaded.ok) return fail$2(ERROR_CODES.notFound);
-		if ((await cityMeta(accountId, r))?.regionId !== project.regionId) return fail$2(ERROR_CODES.notFound);
+		if (!loaded.ok) return fail$1(ERROR_CODES.notFound);
+		if ((await cityMeta(accountId, r))?.regionId !== project.regionId) return fail$1(ERROR_CODES.notFound);
 		if (project.status === "active" && project.deadline <= now) {
 			await failProject(project, now);
-			return fail$2(ERROR_CODES.invalidRequest, { project: "not_active" });
+			return fail$1(ERROR_CODES.invalidRequest, { project: "not_active" });
 		}
 		const city = settle(loaded.city.state, now).state;
 		const held = isStorableId(itemId) ? city.inventory[itemId] ?? 0 : 0;
 		const applied = applyContribution(progressOf(project), accountId, itemId, quantity, held, project.status === "active");
 		if (!applied.ok) switch (applied.error) {
-			case "insufficient_input": return fail$2(ERROR_CODES.insufficientInput, { quantity: "insufficient" });
-			case "project_inactive": return fail$2(ERROR_CODES.invalidRequest, { project: "not_active" });
-			case "item_not_required": return fail$2(ERROR_CODES.invalidRequest, { itemId: "not_required" });
-			default: return fail$2(ERROR_CODES.invalidRequest, { quantity: "invalid" });
+			case "insufficient_input": return fail$1(ERROR_CODES.insufficientInput, { quantity: "insufficient" });
+			case "project_inactive": return fail$1(ERROR_CODES.invalidRequest, { project: "not_active" });
+			case "item_not_required": return fail$1(ERROR_CODES.invalidRequest, { itemId: "not_required" });
+			default: return fail$1(ERROR_CODES.invalidRequest, { quantity: "invalid" });
 		}
 		const nextCity = {
 			...city,
@@ -120961,7 +121378,7 @@ async function contribute(input) {
 			lastSettledAt: new Date(now),
 			extra: async (txn) => {
 				await writeLedger(txn, accountId, loaded.city.id, loaded.city.state, nextCity, "region_project_contribute", now);
-				await docSet(TABLE, projectId, nextDoc, r);
+				await docSet(TABLE$1, projectId, nextDoc, r);
 				await writeAudit(txn, accountId, "region_project_contribution", {
 					projectId,
 					itemId,
@@ -120972,7 +121389,7 @@ async function contribute(input) {
 		});
 		if (!committed.ok) {
 			if (committed.error === ERROR_CODES.versionConflict) continue;
-			return fail$2(committed.error);
+			return fail$1(committed.error);
 		}
 		finalState = committed.city.state;
 		version = committed.city.version;
@@ -121015,7 +121432,7 @@ async function contribute(input) {
 			serverTime: now
 		};
 	}
-	return fail$2(ERROR_CODES.versionConflict);
+	return fail$1(ERROR_CODES.versionConflict);
 }
 // app/api/region/projects/[id]/contribute/route.ts
 var route_exports$18 = /* @__PURE__ */ __exportAll({
@@ -121105,159 +121522,6 @@ var GET$7 = withDatabaseGuard(withAuth(async (_req, ctx) => {
 		serverTime
 	}, { headers: { "Cache-Control": "no-store" } });
 }));
-// lib/game/seasons.ts
-var DAY = 864e5;
-var SEASON_EPOCH_MS = 17e11;
-var SEASON_CONFIG = {
-	lengthMs: 28 * DAY,
-	points: {
-		placeBuilding: 5,
-		upgradeBuilding: 8,
-		expandPlot: 12,
-		collectTaxes: 1
-	},
-	tiers: [
-		{
-			threshold: 50,
-			simoleons: 500
-		},
-		{
-			threshold: 150,
-			simoleons: 1500
-		},
-		{
-			threshold: 400,
-			simoleons: 4e3
-		}
-	]
-};
-/** Season number (0-based) containing `now`. */
-function seasonAt(now, cfg = SEASON_CONFIG) {
-	return Math.floor((now - SEASON_EPOCH_MS) / cfg.lengthMs);
-}
-function seasonEnd(season, cfg = SEASON_CONFIG) {
-	return SEASON_EPOCH_MS + (season + 1) * cfg.lengthMs;
-}
-/** Req 27.10: every reached, unclaimed tier index, ascending (includes all tiers crossed at once). */
-function claimableTiers(p, cfg = SEASON_CONFIG) {
-	const out = [];
-	cfg.tiers.forEach((t, i) => {
-		if (p.progress >= t.threshold && !p.claimed.includes(i)) out.push(i);
-	});
-	return out;
-}
-/** Req 27.10, 27.11: grants a reached tier once; otherwise rejects with a reason and no reward. */
-function claimTier(p, tier, cfg = SEASON_CONFIG) {
-	const t = cfg.tiers[tier];
-	if (!t) return {
-		ok: false,
-		error: "unknown_tier"
-	};
-	if (p.claimed.includes(tier)) return {
-		ok: false,
-		error: "tier_already_claimed"
-	};
-	if (p.progress < t.threshold) return {
-		ok: false,
-		error: "tier_not_reached"
-	};
-	return {
-		ok: true,
-		progress: {
-			...p,
-			claimed: [...p.claimed, tier]
-		},
-		simoleons: t.simoleons
-	};
-}
-// lib/server/seasons.ts
-var seasons_exports = /* @__PURE__ */ __exportAll({ recordSeasonAction: () => recordSeasonAction });
-var fail$1 = (error, fields) => ({
-	ok: false,
-	error,
-	fields
-});
-var seasonDocKey = (season, accountId) => `season:${season}:${accountId}`;
-async function readRow(r, season, accountId) {
-	return await docGet("season", seasonDocKey(season, accountId), r) ?? {
-		progress: 0,
-		claimed: [],
-		forfeited: [],
-		forfeitedAt: null
-	};
-}
-async function writeRow(r, season, accountId, row) {
-	await docSet("season", seasonDocKey(season, accountId), row, r);
-}
-function toProgress(season, row) {
-	return {
-		season,
-		progress: row.progress,
-		claimed: row.claimed
-	};
-}
-/** Adds the Config progress for a qualifying Action to the current Season (Req 27.9). */
-async function recordSeasonAction(db, accountId, actionKind, now = Date.now()) {
-	const pts = SEASON_CONFIG.points[actionKind];
-	if (!(pts > 0)) return;
-	const r = getRedis();
-	const season = seasonAt(now);
-	const row = await readRow(r, season, accountId);
-	row.progress += pts;
-	await writeRow(r, season, accountId, row);
-}
-async function getSeason(accountId, now = Date.now()) {
-	const season = seasonAt(now);
-	const p = toProgress(season, await readRow(getRedis(), season, accountId));
-	const open = new Set(claimableTiers(p));
-	const endsAt = seasonEnd(season);
-	return {
-		season,
-		endsAt,
-		remainingSeconds: Math.max(0, Math.ceil((endsAt - now) / 1e3)),
-		progress: p.progress,
-		tiers: SEASON_CONFIG.tiers.map((t, i) => ({
-			index: i,
-			threshold: t.threshold,
-			simoleons: t.simoleons,
-			claimable: open.has(i),
-			claimed: p.claimed.includes(i)
-		})),
-		serverTime: now
-	};
-}
-/** Req 27.10, 27.11: grants a reached tier of the current Season once. */
-async function claimSeasonTier(accountId, tier, now = Date.now()) {
-	const r = getRedis();
-	const loaded = await loadCity(accountId, { redis: r });
-	if (!loaded.ok) return fail$1(ERROR_CODES.notFound);
-	const season = seasonAt(now);
-	const row = await readRow(r, season, accountId);
-	const res = claimTier(toProgress(season, row), tier);
-	if (!res.ok) return fail$1(res.error === "unknown_tier" ? ERROR_CODES.notFound : ERROR_CODES.invalidRequest, { reason: res.error });
-	const before = loaded.city.state;
-	const after = {
-		...before,
-		simoleons: Math.min(CURRENCY.cap, before.simoleons + res.simoleons)
-	};
-	row.claimed = [...res.progress.claimed];
-	if (!(await commitCity(accountId, after, loaded.city.version, {
-		redis: r,
-		extra: async (txn) => {
-			await writeRow(r, season, accountId, row);
-			await writeLedger(txn, accountId, loaded.city.id, before, after, "season_reward", now);
-			await writeAudit(txn, accountId, "season_reward", {
-				season,
-				tier,
-				simoleons: res.simoleons
-			}, now);
-		}
-	})).ok) return fail$1(ERROR_CODES.versionConflict);
-	return {
-		ok: true,
-		simoleons: res.simoleons
-	};
-}
 // app/api/seasons/claim/route.ts
 var route_exports$15 = /* @__PURE__ */ __exportAll({
 	POST: () => POST$10,
@@ -123832,6 +124096,62 @@ var Hono = class extends Hono$1 {
 		this.router = options.router ?? new SmartRouter({ routers: [new RegExpRouter(), new TrieRouter()] });
 	}
 };
+// lib/server/gamePost.ts
+/**
+* The permanent game post. Exactly one per installation: the post id is stored in Redis and a
+* counter acts as a lock, so a double-clicked menu item or a re-fired install trigger can't
+* create duplicates.
+*/
+var TABLE = "meta";
+var ID = "gamePost";
+var LOCK_KEY = "key:gamepost:lock";
+var GAME_POST_TITLE = "🏙️ Build Our City — Play Together";
+async function getGamePost(r = getRedis()) {
+	return docGet(TABLE, ID, r);
+}
+/** Creates (and pins) the game post if none exists. Safe to call repeatedly and concurrently. */
+async function ensureGamePost(r = getRedis()) {
+	const existing = await getGamePost(r);
+	if (existing) return {
+		created: false,
+		postId: existing.postId
+	};
+	const subredditName = context.subredditName;
+	if (!subredditName) return {
+		created: false,
+		postId: null,
+		reason: "no_subreddit"
+	};
+	if (await r.incrBy(LOCK_KEY, 1) !== 1) return {
+		created: false,
+		postId: null,
+		reason: "in_progress"
+	};
+	try {
+		const post = await reddit.submitCustomPost({
+			subredditName,
+			title: GAME_POST_TITLE,
+			entry: "default",
+			textFallback: { text: "Every member helps build one shared city. Open this post in the Reddit app or on new Reddit to play." }
+		});
+		await docSet(TABLE, ID, {
+			postId: post.id,
+			createdAt: Date.now()
+		}, r);
+		try {
+			await post.sticky();
+		} catch (e) {
+			console.warn("Could not pin the game post (needs moderator permission):", e);
+		}
+		return {
+			created: true,
+			postId: post.id
+		};
+	} catch (e) {
+		await r.del(LOCK_KEY);
+		throw e;
+	}
+}
 // src/server/index.ts
 /**
 * Devvit server entry. Mounts every existing `/api/...` route handler
@@ -124071,6 +124391,9 @@ app.post("/internal/health", (c) => c.json({
 *   !simoleons <n>  set Simoleons
 *   !citycash <n>   set City Cash
 *   !population <n> set population
+*   !give <item> <qty>  add qty of a material/item to city inventory (`all` = every storable)
+*   !craft <recipe> [qty]  instantly produce a recipe's outputs (inputs consumed, no timer)
+*   !finish  instantly complete all construction, upgrades, jobs and plan stages
 */
 var ADMIN_COMMENT_SUBREDDIT = "simcity_test";
 var ADMIN_COMMENT_COMMANDS = {
@@ -124081,6 +124404,10 @@ var ADMIN_COMMENT_COMMANDS = {
 	population: "population"
 };
 app.post("/internal/admin/comment", async (c) => {
+	if (!adminMode()) return c.json({
+		ok: true,
+		ignored: "admin_mode_off"
+	});
 	const raw = await c.req.text().catch(() => "");
 	let body = null;
 	try {
@@ -124110,7 +124437,6 @@ app.post("/internal/admin/comment", async (c) => {
 		authorName,
 		keys: body ? Object.keys(body) : null
 	}));
-	const { applyCommunityAdminPatch, placeCommunityBuilding } = await Promise.resolve().then(() => communityAdmin_exports);
 	const placeMatch = /^!place\s+([a-z0-9_]+)/i.exec(text);
 	if (placeMatch) {
 		if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) return c.json({
@@ -124133,6 +124459,89 @@ app.post("/internal/admin/comment", async (c) => {
 			}, r.ok ? 200 : 400);
 		} catch (error) {
 			console.error("[admin-comment] place failed:", error);
+			return c.json({
+				ok: false,
+				error: "internal"
+			}, 500);
+		}
+	}
+	const giveMatch = /^!give\s+([a-z0-9_]+)\s+(\d+)/i.exec(text);
+	if (giveMatch) {
+		if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) return c.json({
+			ok: true,
+			ignored: "not_allowed"
+		});
+		try {
+			if (!(await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()).some((m) => m.username.toLowerCase() === authorName.toLowerCase())) return c.json({
+				ok: true,
+				ignored: "not_mod"
+			});
+			const r = await grantCommunityItems(giveMatch[1].toLowerCase(), Number(giveMatch[2]));
+			console.log("[admin-comment] give result", JSON.stringify(r));
+			return c.json(r.ok ? {
+				ok: true,
+				applied: r.applied
+			} : {
+				ok: false,
+				error: r.error
+			}, r.ok ? 200 : 400);
+		} catch (error) {
+			console.error("[admin-comment] give failed:", error);
+			return c.json({
+				ok: false,
+				error: "internal"
+			}, 500);
+		}
+	}
+	const craftMatch = /^!craft\s+([a-z0-9_]+)(?:\s+(\d+))?/i.exec(text);
+	if (craftMatch) {
+		if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) return c.json({
+			ok: true,
+			ignored: "not_allowed"
+		});
+		try {
+			if (!(await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()).some((m) => m.username.toLowerCase() === authorName.toLowerCase())) return c.json({
+				ok: true,
+				ignored: "not_mod"
+			});
+			const r = await craftCommunityRecipe(craftMatch[1].toLowerCase(), craftMatch[2] ? Number(craftMatch[2]) : 1);
+			console.log("[admin-comment] craft result", JSON.stringify(r));
+			return c.json(r.ok ? {
+				ok: true,
+				applied: r.applied
+			} : {
+				ok: false,
+				error: r.error
+			}, r.ok ? 200 : 400);
+		} catch (error) {
+			console.error("[admin-comment] craft failed:", error);
+			return c.json({
+				ok: false,
+				error: "internal"
+			}, 500);
+		}
+	}
+	if (/^!finish\b/i.test(text)) {
+		if (subName !== ADMIN_COMMENT_SUBREDDIT || !authorName) return c.json({
+			ok: true,
+			ignored: "not_allowed"
+		});
+		try {
+			if (!(await reddit.getModerators({ subredditName: ADMIN_COMMENT_SUBREDDIT }).all()).some((m) => m.username.toLowerCase() === authorName.toLowerCase())) return c.json({
+				ok: true,
+				ignored: "not_mod"
+			});
+			const r = await finishCommunityConstruction();
+			console.log("[admin-comment] finish result", JSON.stringify(r));
+			return c.json(r.ok ? {
+				ok: true,
+				applied: r.applied
+			} : {
+				ok: false,
+				error: r.error
+			}, r.ok ? 200 : 400);
+		} catch (error) {
+			console.error("[admin-comment] finish failed:", error);
 			return c.json({
 				ok: false,
 				error: "internal"
@@ -124174,9 +124583,7 @@ app.post("/internal/admin/comment", async (c) => {
 			});
 		}
 		const value = Number(match[2]);
-		const patch = field === "level" ? { level: value } : { [field]: value };
-		const { applyCommunityAdminPatch } = await Promise.resolve().then(() => communityAdmin_exports);
-		const r = await applyCommunityAdminPatch(patch);
+		const r = await applyCommunityAdminPatch(field === "level" ? { level: value } : { [field]: value });
 		console.log("[admin-comment] result", JSON.stringify(r));
 		return c.json({
 			ok: r.ok,
@@ -124192,19 +124599,28 @@ app.post("/internal/admin/comment", async (c) => {
 });
 app.post("/internal/install", async (c) => {
 	try {
-		const { ensureCommunityCity } = await Promise.resolve().then(() => community_exports);
-		const { ensureGamePost } = await Promise.resolve().then(() => require("./assets/gamePost-C5Kxswc1.js"));
 		await ensureCommunityCity();
 		const result = await ensureGamePost();
-		const { ensureGlobalRegistration } = await Promise.resolve().then(() => global_exports);
 		const g = await ensureGlobalRegistration().catch(() => ({
 			ok: false,
 			error: "exception"
 		}));
+		let globalExtra = {};
+		if (g.ok) {
+			const hb = await globalHeartbeat().catch(() => null);
+			const snap = await publishGlobalSnapshot().catch(() => null);
+			globalExtra = {
+				heartbeat: hb?.ok === true,
+				snapshot: snap?.ok === true ? snap.snapshotVersion : snap && "error" in snap ? snap.error : "failed"
+			};
+		}
 		return c.json({
 			ok: true,
 			...result,
-			global: g.ok ? { cityId: g.install.cityId } : { error: "error" in g ? g.error : "failed" }
+			global: g.ok ? {
+				cityId: g.install.cityId,
+				...globalExtra
+			} : { error: "error" in g ? g.error : "failed" }
 		});
 	} catch (error) {
 		console.error("install failed:", error);
@@ -124213,7 +124629,6 @@ app.post("/internal/install", async (c) => {
 });
 app.post("/internal/global/heartbeat", async (c) => {
 	try {
-		const { globalHeartbeat } = await Promise.resolve().then(() => global_exports);
 		const r = await globalHeartbeat();
 		return c.json({
 			ok: r.ok,
@@ -124226,7 +124641,6 @@ app.post("/internal/global/heartbeat", async (c) => {
 });
 app.post("/internal/menu/create-post", async (c) => {
 	try {
-		const { ensureGamePost } = await Promise.resolve().then(() => require("./assets/gamePost-C5Kxswc1.js"));
 		const result = await ensureGamePost();
 		if (result.created) return c.json({ showToast: "Community city post created and pinned." });
 		if (result.postId) return c.json({ showToast: "The community city post already exists." });
@@ -124238,7 +124652,6 @@ app.post("/internal/menu/create-post", async (c) => {
 });
 app.post("/internal/scheduler/reputation", async (c) => {
 	try {
-		const { runReputationJob } = await Promise.resolve().then(() => reputation_exports);
 		const result = await runReputationJob(Date.now());
 		return c.json({
 			ok: true,
@@ -124251,7 +124664,6 @@ app.post("/internal/scheduler/reputation", async (c) => {
 });
 app.post("/internal/scheduler/marketplace", async (c) => {
 	try {
-		const { processMarketplaceSaga } = await Promise.resolve().then(() => globalMarketplace_exports);
 		const result = await processMarketplaceSaga();
 		return c.json({
 			ok: true,
@@ -124263,12 +124675,6 @@ app.post("/internal/scheduler/marketplace", async (c) => {
 	}
 });
 app.post("/internal/scheduler/daily", async (c) => {
-	const { settleDueProjects } = await Promise.resolve().then(() => projects_exports);
-	const { settleDueEvents } = await Promise.resolve().then(() => regionEvents_exports);
-	const { refreshLeaderboards } = await Promise.resolve().then(() => leaderboards_exports);
-	const { recordDailySnapshot, ensureCommunityCity } = await Promise.resolve().then(() => community_exports);
-	const { ensureDayAllocation } = await Promise.resolve().then(() => treasury_exports);
-	const { publishGlobalSnapshot } = await Promise.resolve().then(() => global_exports);
 	const now = Date.now();
 	const results = await Promise.allSettled([
 		settleDueProjects(now),
@@ -124313,10 +124719,5 @@ var server = createServer(async (req, res) => {
 */
 server.listen(getServerPort());
 var main_default = server_default;
-exports.context = context;
 exports.default = main_default;
-exports.docGet = docGet;
-exports.docSet = docSet;
-exports.getRedis = getRedis;
-exports.reddit = reddit;
 exports.server = server;

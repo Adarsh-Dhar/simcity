@@ -4,8 +4,9 @@
   "private": true,
   "packageManager": "pnpm@12.3.4",
   "scripts": {
-    "dev": "vite build --watch",
+    "dev": "vite build --watch --bypass-lock",
     "dev:ui": "vite --port 3000",
+    "dev:two-cities": "bash scripts/dev-two-cities.sh",
     "build:server-dev": "node scripts/build-server-dev.mjs",
     "build": "vite build && vite build --config vite.server.config.ts",
     "start": "node scripts/start.mjs",

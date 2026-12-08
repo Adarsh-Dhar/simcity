@@ -1,6 +1,5 @@
-import { context } from "@devvit/web/server"
 import { docGet, docSet } from "./db"
-import { ensureGlobalRegistration, globalServiceCall, type GlobalInstall, type GlobalResult } from "./global"
+import { ensureGlobalRegistration, globalRankOverride, globalServiceCall, globalUserId, type GlobalInstall, type GlobalResult } from "./global"
 import { getRank } from "./reputation"
 import type { CommunityRank } from "../shared/reputation"
 
@@ -41,10 +40,10 @@ async function economyContext(opts: { requireMember?: boolean } = {}): Promise<E
   let memberRef: string | null = null
   let rank: CommunityRank = "newcomer"
   try {
-    const uid = context.userId
+    const uid = globalUserId()
     if (uid) {
       memberRef = `${install.cityId}:${uid}`
-      rank = await getRank(String(uid))
+      rank = (globalRankOverride() as CommunityRank | null) ?? (await getRank(String(uid)))
     }
   } catch {
     memberRef = null

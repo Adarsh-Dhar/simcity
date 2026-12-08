@@ -1,6 +1,6 @@
-import { cityMeta } from "./cities"
+import { allCityMeta, cityMeta, loadCity, commitCity } from "./cities"
+import { getAccount } from "./accounts"
 import { docGet, getRedis } from "./db"
-import { loadCity, commitCity } from "./cities"
 import { areFriends } from "./friends"
 import { GIFT_REWARD_SIMOLEONS, utcDay } from "../game/friends"
 import { CURRENCY } from "../game/config"
@@ -44,12 +44,11 @@ export function toVisitSnapshot(cityId: string, ownerId: string, ownerName: stri
 
 export async function getVisitSnapshot(cityId: string): Promise<VisitResult> {
   const r = getRedis()
-  const metas = await (await import("./cities")).allCityMeta(r)
+  const metas = await allCityMeta(r)
   const meta = metas.find((m) => m.id === cityId)
   if (!meta) return { ok: false, error: ERROR_CODES.notFound }
   const loaded = await loadCity(meta.accountId, { redis: r })
   if (!loaded.ok) return { ok: false, error: ERROR_CODES.notFound }
-  const { getAccount } = await import("./accounts")
   const account = await getAccount(meta.accountId, r)
   return { ok: true, snapshot: toVisitSnapshot(cityId, meta.accountId, account?.username ?? meta.username, loaded.city.state) }
 }

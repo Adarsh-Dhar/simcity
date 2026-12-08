@@ -1,7 +1,9 @@
 import { COMMUNITY_CITY_ID } from "../shared/community"
-import { BUILDING_BY_ID, xpNeededForLevel } from "../game/config"
-import { placeBuilding, settle, validPlacementTiles } from "../game/engine"
-import type { CityState } from "../game/types"
+import { BUILDING_BY_ID, ITEM_RECIPES, STORABLE_IDS, xpNeededForLevel } from "../game/config"
+import type { ItemRecipe } from "../game/config"
+import { placeBuilding, settle, storageFree, tryAddToInventory, validPlacementTiles } from "../game/engine"
+import { themedOutputs } from "../game/themes"
+import type { CityState, InventoryKey, StorableId } from "../game/types"
 import { commitCity, loadCity } from "./cities"
 import { ERROR_CODES } from "../shared/errorCodes"
 
@@ -74,6 +76,145 @@ export async function applyCommunityAdminPatch(patch: Record<string, unknown>): 
     const r = await commitCity(COMMUNITY_CITY_ID, next as unknown as CityState, loaded.city.version)
     if (r.ok) return { ok: true, applied: effective.map(([k]) => k), ...summary(r.city.state, r.city.version) }
     if (r.error !== ERROR_CODES.versionConflict) return { ok: false, error: r.error }
+  }
+  return { ok: false, error: ERROR_CODES.versionConflict }
+}
+
+/**
+ * Admin grant: adds `qty` of a storable item (`all` grants every material and
+ * item) to the community city inventory. Goes through `tryAddToInventory`, so
+ * unknown ids are rejected and Storage_Capacity is still enforced.
+ */
+export async function grantCommunityItems(item: string, qty: number): Promise<AdminPatchResult> {
+  if (!Number.isInteger(qty) || qty < 1 || qty > 100000) return { ok: false, error: "invalid_quantity" }
+  const ids: readonly StorableId[] = item === "all" ? STORABLE_IDS : [item as StorableId]
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const loaded = await loadCity(COMMUNITY_CITY_ID)
+    if (!loaded.ok) return { ok: false, error: loaded.error }
+    const next = settle(loaded.city.state, Date.now()).state
+    let granted = next
+    for (const id of ids) {
+      const r = tryAddToInventory(granted, id, qty)
+      if (!r.ok) return { ok: false, error: `${id}:${r.error}` }
+      granted = r.state
+    }
+    const c = await commitCity(COMMUNITY_CITY_ID, granted, loaded.city.version)
+    if (c.ok) return { ok: true, applied: [`give:${item}x${qty}`], ...summary(c.city.state, c.city.version) }
+    if (c.error !== ERROR_CODES.versionConflict) return { ok: false, error: c.error }
+  }
+  return { ok: false, error: ERROR_CODES.versionConflict }
+}
+
+/**
+ * Admin craft: instantly produces `qty` runs of a recipe's outputs — no
+ * timer, job slots, shop level or city-level gate. Inputs are still consumed
+ * from the city inventory (grant them first with `give` if needed) and
+ * Storage_Capacity is enforced.
+ */
+export async function craftCommunityRecipe(recipeId: string, qty: number): Promise<AdminPatchResult> {
+  if (!Number.isInteger(qty) || qty < 1 || qty > 1000) return { ok: false, error: "invalid_quantity" }
+  let recipe: ItemRecipe | undefined
+  for (const def of Object.values(ITEM_RECIPES)) {
+    const r = def.recipes.find((x) => x.id === recipeId)
+    if (r) {
+      recipe = r
+      break
+    }
+  }
+  if (!recipe) return { ok: false, error: `unknown_recipe:${recipeId}` }
+
+  const inputs = (Object.entries(recipe.inputs) as [string, number][]).filter(([, q]) => q > 0)
+  const consumedPerRun = inputs.reduce((n, [, q]) => n + q, 0)
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const loaded = await loadCity(COMMUNITY_CITY_ID)
+    if (!loaded.ok) return { ok: false, error: loaded.error }
+    let state = settle(loaded.city.state, Date.now()).state
+    const baseOutputs = themedOutputs(state, (recipe.outputs ?? { [recipe.output]: recipe.outputQty }) as Record<string, number>)
+    const outputs = (Object.entries(baseOutputs) as [string, number][]).filter(([, q]) => q > 0) as [StorableId, number][]
+    const produced = outputs.reduce((n, [, q]) => n + q * qty, 0)
+    const consumed = consumedPerRun * qty
+    for (const [id, q] of inputs) {
+      const need = q * qty
+      const have = state.inventory[id as InventoryKey] ?? 0
+      if (have < need) return { ok: false, error: `insufficient_input:${id}:need ${need} have ${have}` }
+    }
+    if (produced > storageFree(state) + consumed) return { ok: false, error: "storage_full" }
+    for (const [id, q] of inputs) {
+      state = {
+        ...state,
+        inventory: { ...state.inventory, [id as InventoryKey]: (state.inventory[id as InventoryKey] ?? 0) - q * qty },
+      }
+    }
+    for (const [id, q] of outputs) {
+      const added = tryAddToInventory(state, id, q * qty)
+      if (!added.ok) return { ok: false, error: `${id}:${added.error}` }
+      state = added.state
+    }
+    const c = await commitCity(COMMUNITY_CITY_ID, state, loaded.city.version)
+    if (c.ok) return { ok: true, applied: [`craft:${recipeId}x${qty}`], ...summary(c.city.state, c.city.version) }
+    if (c.error !== ERROR_CODES.versionConflict) return { ok: false, error: c.error }
+  }
+  return { ok: false, error: ERROR_CODES.versionConflict }
+}
+
+/**
+ * Admin fast-forward: instantly finishes everything time-gated on the
+ * community city — construction, star upgrades, running production jobs
+ * (marked ready to collect) and every remaining Building_Plan stage
+ * (materials treated as delivered, timers expired). All progress goes
+ * through the real `settle` so population, unlocks and tax stay consistent.
+ */
+export async function finishCommunityConstruction(): Promise<AdminPatchResult> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const loaded = await loadCity(COMMUNITY_CITY_ID)
+    if (!loaded.ok) return { ok: false, error: loaded.error }
+    const now = Date.now()
+    let state = settle(loaded.city.state, now).state
+
+    // Expire construction/upgrade timers and running jobs; settle promotes them.
+    state = {
+      ...state,
+      buildings: state.buildings.map((b) => ({
+        ...b,
+        endsAt: b.endsAt !== null && b.endsAt > now ? now : b.endsAt,
+        jobs: b.jobs.map((j) => (j.status === "running" && j.endsAt > now ? { ...j, endsAt: now } : j)),
+      })),
+    }
+    state = settle(state, now).state
+
+    // Complete plan stages one at a time: mark the stage's materials fully
+    // delivered and its timer expired, then settle advances the plan.
+    for (let guard = 0; guard < 32; guard++) {
+      const pending = state.buildings.filter((b) => b.plan)
+      if (!pending.length) break
+      let progressed = false
+      const buildings = state.buildings.map((b) => {
+        const plan = b.plan
+        const stage = plan?.stages[plan.stage - 1]
+        if (!plan || !stage) return b
+        progressed = true
+        const delivered = { ...stage.delivered }
+        for (const [m, req] of Object.entries(stage.materials)) {
+          if ((req ?? 0) > 0) delivered[m as StorableId] = req
+        }
+        return {
+          ...b,
+          plan: {
+            ...plan,
+            stages: plan.stages.map((s, i) =>
+              i === plan.stage - 1 ? { ...s, delivered, startedAt: now, endsAt: now, remainingMs: null } : s,
+            ),
+          },
+        }
+      })
+      if (!progressed) break
+      state = settle({ ...state, buildings }, now).state
+    }
+
+    const c = await commitCity(COMMUNITY_CITY_ID, state, loaded.city.version)
+    if (c.ok) return { ok: true, applied: ["finish:construction"], ...summary(c.city.state, c.city.version) }
+    if (c.error !== ERROR_CODES.versionConflict) return { ok: false, error: c.error }
   }
   return { ok: false, error: ERROR_CODES.versionConflict }
 }

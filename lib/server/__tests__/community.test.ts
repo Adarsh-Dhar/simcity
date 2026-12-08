@@ -495,13 +495,21 @@ describe("community production", () => {
 
     const deliver = await act("t3_liam", "deliverMaterial", { buildingId: cottageId, material: "wood", qty: 4 })
     expect(deliver.kind).toBe("applied")
-    const s = (await city()).state
+    let s = (await city()).state
     expect(s.inventory.wood).toBe(6)
+    let stage = buildingPlanStage(s, cottageId)
+    expect(stage.delivered.wood).toBe(4)
+    // Delivering materials alone does not start construction or bill coins.
+    expect(stage.startedAt).toBeNull()
+    expect((await getPlayer("t3_liam", redis))!.allowance!.spent).toBe(0)
+
+    const start = await act("t3_liam", "startPlanStage", { buildingId: cottageId })
+    expect(start.kind).toBe("applied")
+    s = (await city()).state
     const liam = (await getPlayer("t3_liam", redis))!
     expect(liam.allowance!.spent).toBe(50) // stage coinsCost billed to the allowance
-    expect(liam.workOrders.used).toBe(1)
-    const stage = buildingPlanStage(s, cottageId)
-    expect(stage.delivered.wood).toBe(4)
+    expect(liam.workOrders.used).toBe(2)
+    stage = buildingPlanStage(s, cottageId)
     expect(stage.startedAt).not.toBeNull()
   })
 

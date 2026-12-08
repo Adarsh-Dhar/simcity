@@ -145,6 +145,7 @@ export const CityActionSchema = z.discriminatedUnion("kind", [
   action("purchaseCraftSlot", building),
   action("cancelCraftJob", z.strictObject({ buildingId: entityId, jobId: entityId })),
   action("deliverMaterial", z.strictObject({ buildingId: entityId, material: storableId, qty: quantity })),
+  action("startPlanStage", building),
   action("requestResidentialUpgrade", building),
   action("discardItem", z.strictObject({ itemId: discardable, qty: quantity })),
   action(
@@ -320,6 +321,10 @@ export function engineCallFor(req: CityActionRequest): EngineCall {
     case "deliverMaterial": {
       const p = req.payload
       return (c, now, k) => engine.deliverMaterial(c, p.buildingId, p.material as never, p.qty, now, k)
+    }
+    case "startPlanStage": {
+      const p = req.payload
+      return (c, now, k) => engine.startPlanStage(c, p.buildingId, now, k)
     }
     case "requestResidentialUpgrade": {
       const p = req.payload

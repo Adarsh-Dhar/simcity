@@ -7,6 +7,7 @@ import { simulateVehicles } from "@/lib/game/vehicles"
 import { ownsOmegaBuilding } from "@/lib/game/omega"
 import { COMPLAINT_TYPES } from "@/lib/game/config"
 import { nextExpansionCost } from "@/lib/game/plots"
+import { residentialStageCapacity } from "@/lib/game/residential.catalogue"
 import { exportHqRegionId } from "@/lib/game/regions"
 import { specializationFor } from "@/lib/game/specializations"
 import {
@@ -22,16 +23,15 @@ import {
   errorToastMessage,
   findPanelBuilding,
   menuCategoryForComplaint,
+  materialSourceHint,
   networkPills,
   planStageView,
   formatTotalBonus,
   specializationBuildingInfo,
   specializationGroups,
-  speedupButtonState,
   togglePanel,
   unlockNamesForLevel,
   type BuildMenuCategoryId,
-  type InfoTimer,
   type PanelId,
 } from "./ui-logic"
 import InventoryPanel from "./inventory-panel"
@@ -42,6 +42,7 @@ import EventsPanel from "./events-panel"
 import {
   planRoadPath,
   isTierZone,
+  residentialDefinitionIdForType,
   storageCapacity,
   footprintTiles,
   isWorking,
@@ -63,7 +64,8 @@ import { layoutFeatures, resolveTilePlacementTap } from "./layout-logic"
 import { useLayoutMode } from "./use-layout-mode"
 import { VisualEffectsLayer, hudEffectClass, useVisualEffects } from "./visual-effects"
 import type { RegionListingView, VisitSnapshotView } from "@/lib/client/api"
-import { RANK_LABEL, type CommunityRank } from "@/lib/shared/reputation"
+import { RANK_LABEL, rankForCityLevel } from "@/lib/shared/reputation"
+import type { CommunityMe } from "@/lib/shared/community"
 import RankingsPanel from "./rankings-panel"
 import CommunityPanel from "./community-panel"
 import ShowcasePanel from "./showcase-panel"
@@ -95,6 +97,7 @@ import MeteorologyPanel from "./meteorology-panel"
 import VipClubPanel from "./vip-club-panel"
 import PremiumStorePanel from "./premium-store-panel"
 import WorldPanel from "./world-panel"
+import CitySearch from "./city-search"
 import { grantedDesignBuildings } from "./ui-logic"
 import { api, type ActionKind, type ActionPayload } from "@/lib/client/api"
 import { serverClock } from "@/lib/client/clock"
@@ -430,18 +433,17 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
   }, [city, now])
   // Design_Challenge reward buildings (deco_*, bp_*) granted to the Account; listed in the Build_Menu (Req 14.9).
   const [grantedDesigns, setGrantedDesigns] = useState<string[]>([])
-  const [communityRank, setCommunityRank] = useState<CommunityRank | null>(null)
   const [subredditName, setSubredditName] = useState<string | null>(subredditNameProp || null)
+  const [communityMe, setCommunityMe] = useState<CommunityMe | null>(null)
   useEffect(() => {
     let live = true
     void api.getDesignChallenge().then((r) => {
       if (live && r.ok) setGrantedDesigns(grantedDesignBuildings(r.challenge))
     })
     void api.communityMe().then((r) => {
-      if (live && r.ok) {
-        setCommunityRank(r.me.rank)
-        if (r.me.subredditName) setSubredditName(r.me.subredditName)
-      }
+      if (!live || !r.ok) return
+      setCommunityMe(r.me)
+      if (r.me.subredditName) setSubredditName(r.me.subredditName)
     })
     return () => { live = false }
   }, [])
@@ -529,7 +531,7 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
       if (document.visibilityState !== "visible") return
       const r = await api.pollCommunity()
       if (r.ok) {
-        if (r.me) setCommunityRank(r.me.rank)
+        if (r.me) setCommunityMe(r.me)
         if (r.changed) adoptHeldCity()
       }
     }, 8000)
@@ -594,6 +596,33 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
   }
 
   const stats = useMemo(() => simulate(city), [city])
+  // Happiness is only simulated for legacy houses; tier zones are tracked via
+  // complaints instead. When a city has residents but no legacy housing,
+  // happiness shows the share of zone residents in complaint-free zones —
+  // the same condition that earns the happy-resident tax bonus.
+  const hasLegacyHousing = useMemo(
+    () => city.buildings.some((b) => BUILDING_BY_ID.get(b.type)?.category === "housing" && !isTierZone(b)),
+    [city.buildings],
+  )
+  const zoneResidentStats = useMemo(() => {
+    let total = 0
+    let happy = 0
+    for (const b of city.buildings) {
+      if (!isTierZone(b) || b.abandoned) continue
+      const r = b.residents ?? 0
+      if (r <= 0) continue
+      total += r
+      if ((b.complaints ?? []).length === 0) happy += r
+    }
+    return { total, happy }
+  }, [city.buildings])
+  const happinessLabel = hasLegacyHousing
+    ? `${stats.happiness}%`
+    : zoneResidentStats.total > 0
+      ? `${Math.round((zoneResidentStats.happy / zoneResidentStats.total) * 100)}%`
+      : stats.population > 0
+        ? "—"
+        : "0%"
   const vehicleSim = useMemo(() => simulateVehicles({ buildings: city.buildings, population: city.population, elapsedMs: 0, seed: 1 }), [city.buildings, city.population])
   const cov = useMemo(() => computeCoverage(city.buildings), [city])
   const servicePercent = useMemo(() => computeServiceCoverage(city.buildings), [city.buildings])
@@ -604,6 +633,52 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
   const movingBuilding = moving ? city.buildings.find((b) => b.id === moving.id) ?? null : null
   const movingDef = movingBuilding ? BUILDING_BY_ID.get(movingBuilding.type) : undefined
   const hasCityHall = city.buildings.some((b) => b.type === "city_hall")
+
+  // Unrestricted accounts (admins/testers) skip work orders server-side, so
+  // plan materials they hold in storage are delivered automatically — the
+  // delivered tally always matches inventory without extra taps. Regular
+  // players keep the manual Deliver button since each delivery spends a work
+  // order.
+  const autoDeliverRef = useRef<Set<string>>(new Set())
+  const [autoDeliverTick, setAutoDeliverTick] = useState(0)
+  const canAutoDeliver = Boolean(communityMe && communityMe.adminMode && (communityMe.allowance.unlimited || communityMe.isModerator))
+  useEffect(() => {
+    if (!canAutoDeliver || !selected?.plan) {
+      autoDeliverRef.current.clear()
+      return
+    }
+    const view = planStageView(selected)
+    if (!view || view.started) return
+    for (const row of view.rows) {
+      const remaining = row.required - row.delivered
+      const held = Math.floor(city.inventory[row.material as keyof typeof city.inventory] ?? 0)
+      const qty = Math.min(remaining, held)
+      if (qty <= 0) continue
+      const key = `${selected.id}:${row.material}:${row.delivered}`
+      if (autoDeliverRef.current.has(key)) continue
+      autoDeliverRef.current.add(key)
+      void act("deliverMaterial", { buildingId: selected.id, material: row.material as never, qty }).then((ok) => {
+        if (!ok) {
+          // Surface the rejection once, then retry on the next tick.
+          autoDeliverRef.current.delete(key)
+          window.setTimeout(() => setAutoDeliverTick((t) => t + 1), 4000)
+        }
+      })
+    }
+    // act is a plain closure; the ref guards against repeat sends.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canAutoDeliver, selected, city, autoDeliverTick])
+
+  /** Moderator/unrestricted: instantly complete all construction and plan stages. */
+  const finishConstructionNow = async () => {
+    const r = await api.communityAdmin({ finish: true })
+    if (r.ok) {
+      showToast("Construction finished.")
+      void api.loadCity().then((res) => res.ok && adoptHeldCity())
+    } else {
+      showToast(r.message ?? "Could not finish construction.")
+    }
+  }
 
   const xpIntoLevel = city.xp
   const xpForNext = xpNeededForLevel(city.level)
@@ -1011,7 +1086,7 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
         <div className="mn-stat-list">
           <div><Users size={15} /><span>Population</span><b>{fmt(stats.population)}</b></div>
           <div><Home size={15} /><span>Housing</span><b>{fmt(stats.housingCapacity)}</b></div>
-          <div><Heart size={15} /><span>Happiness</span><b>{stats.happiness}%</b></div>
+          <div><Heart size={15} /><span>Happiness</span><b>{happinessLabel}</b></div>
           <div><Zap size={15} /><span>Jobs</span><b>{fmt(stats.jobs)}</b></div>
           <div><Gauge size={15} /><span>Employment</span><b>{Math.round(stats.employment * 100)}%</b></div>
           <div><MapIcon size={15} /><span>Connectivity</span><b>{stats.connectedBuildings}/{stats.totalBuildings}</b></div>
@@ -1237,7 +1312,7 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
         </div>
         <div className="mn-map-foot">
           <span>
-            GRID {GRID.width} × {GRID.height} · {fmt(stats.population)} residents · {stats.happiness}% happy
+            GRID {GRID.width} × {GRID.height} · {fmt(stats.population)} residents · {hasLegacyHousing || zoneResidentStats.total > 0 ? `${happinessLabel} happy` : stats.population > 0 ? "happiness n/a" : "0% happy"}
           </span>
           <span className="mn-muted">
             {placingDef?.category === "road" ? "Drag to paint roads · " : demolishing ? "Drag to demolish · " : ""}{compact ? (cityFullscreen || mapTouchEnabled || placing || moving || demolishing || upgradingRoad ? "Drag pans · pinch zooms · tap selects" : "Swipe to scroll · tap Move map to pan") : "Left-drag pans · right-drag rotates · scroll zooms"}
@@ -1287,12 +1362,11 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
     const timers = activeTimers(selected, now)
     const planView = planStageView(selected)
     const complaints = complaintRows(selected)
+    const zoneDefId = isTierZone(selected) ? (selected.tier ?? residentialDefinitionIdForType(selected.type)) : undefined
+    const zoneCapacity = zoneDefId ? residentialStageCapacity(zoneDefId, selected.evolutionStage ?? 0) : null
     const factoryDef = FACTORY_RECIPES[selected.type]
     const craftDef = ITEM_RECIPES[selected.type]
-    const canUpgradeZone = isTierZone(selected) && !selected.abandoned && !selected.plan && selected.status === "active" && selected.residents !== undefined
-    // Plan-stage speed-ups settle straight away so the stage advances within the 300 ms budget (Req 19.8).
-    const speedUp = (tm: InfoTimer) =>
-      act("spendCityCashSpeedup", { buildingId: selected.id, timer: tm.timer.kind === "job" ? { kind: "job", jobId: tm.timer.jobId } : { kind: tm.timer.kind } } as never, "Timer finished.")
+    const canUpgradeZone = isTierZone(selected) && !selected.plan && selected.status === "active" && selected.residents !== undefined
 
     return (
       <Card title={selectedDef.name}>
@@ -1309,7 +1383,10 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
           {selectedDef.provides && [`Provides ${[selectedDef.provides.power ? `${fmt(selectedDef.provides.power)} power` : "", selectedDef.provides.water ? `${fmt(selectedDef.provides.water)} water` : ""].filter(Boolean).join(" + ")}`, `range ${fmt(selectedDef.provides.range)}`].join(" · ") + "."}
           {selectedDef.needs && (selectedDef.needs.power || selectedDef.needs.water) && `Needs ${[selectedDef.needs.power ? `${fmt(selectedDef.needs.power)} power` : "", selectedDef.needs.water ? `${fmt(selectedDef.needs.water)} water` : ""].filter(Boolean).join(" + ")}.`}
           {serviceEntries(selectedDef).map((s) => `Service ${s.kind}: radius ${fmt(s.radius)}${s.capacity ? `, covers ${fmt(s.capacity)} households` : ""}.`).join(" ")}
-          {selectedDef.category === "housing" && `Houses ${fmt(HOUSING_CAPACITY[selectedDef.id] ?? 0)} people at level 1.`}
+          {selectedDef.category === "housing" &&
+            (zoneCapacity !== null
+              ? `Houses ${fmt(selected.residents ?? 0)} residents at stage ${(selected.evolutionStage ?? 0) + 1} (capacity ${fmt(zoneCapacity)}).`
+              : `Houses ${fmt(HOUSING_CAPACITY[selectedDef.id] ?? 0)} people at level 1.`)}
           {selectedDef.taxBonus ? `Adds +${Math.round(selectedDef.taxBonus * 100)}% to city taxes.` : ""}
           {!selectedDef.produces && !selectedDef.sells && !selectedDef.recipe && !selectedDef.provides && !selectedDef.needs && serviceEntries(selectedDef).length === 0 && selectedDef.category !== "housing" && !selectedDef.taxBonus && "A civic building."}
         </p>
@@ -1357,9 +1434,23 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
                   >
                     Deliver
                   </button>
+                  {!planView.started && remaining > 0 && held < remaining && (
+                    <small className="mn-plan-hint mn-muted">Have {held} · {materialSourceHint(row.material)}</small>
+                  )}
                 </div>
               )
             })}
+            {!planView.started && (
+              <button
+                className="mn-btn primary"
+                data-testid="start-plan-stage"
+                disabled={!planView.ready}
+                title={planView.ready ? "Start this stage's construction" : "Deliver every required material first"}
+                onClick={() => act("startPlanStage", { buildingId: selected.id }, "Construction started.")}
+              >
+                <ArrowUp size={14} /> Start upgrade{planView.durationSeconds > 0 ? ` · ${fmtDuration(planView.durationSeconds * 1000)}` : ""}
+              </button>
+            )}
             {planView.started && <small className="mn-muted">All materials delivered — stage in progress.</small>}
           </div>
         )}
@@ -1369,7 +1460,10 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
           </div>
         )}
         <div className="mn-stat-list">
-          <div><Check size={15} /><span>Status</span><b>{selected.status === "under_construction" ? "Under construction" : operational ? "Working" : working ? "Idle (no coverage)" : "Idle (no road)"}</b></div>
+          <div><Check size={15} /><span>Status</span><b>{selected.abandoned ? "Abandoned" : selected.status === "under_construction" ? "Under construction" : operational ? "Working" : working ? "Idle (no coverage)" : "Idle (no road)"}</b></div>
+          {isTierZone(selected) && (
+            <div data-testid="zone-residents"><Users size={15} /><span>Residents</span><b>{fmt(selected.residents ?? 0)}{selected.abandoned ? " (left)" : ""}</b></div>
+          )}
           {selectedDef.produces && (
             <div><Package size={15} /><span>Buffer</span><b>{fmt(selected.buffer, 1)}/{fmt(selectedDef.produces.bufferSize)}</b></div>
           )}
@@ -1379,24 +1473,13 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
         </div>
         {timers.length > 0 && (
           <div className="mn-timer-list" data-testid="timers">
-            {timers.map((tm) => {
-              const speedup = speedupButtonState(city.cityCash, tm.remainingMs)
-              return (
-                <div key={tm.key} className="mn-timer">
-                  <Timer size={15} />
-                  <span>{tm.label}</span>
-                  <b>{fmtDuration(tm.remainingMs)}</b>
-                  <button
-                    className="mn-btn small"
-                    disabled={speedup.disabled}
-                    title={speedup.disabled ? `Needs ${speedup.cost} ${CURRENCY_LABELS.cityCash} (you have ${fmt(city.cityCash)})` : "Finish this timer now"}
-                    onClick={() => speedUp(tm)}
-                  >
-                    <Gem size={14} /> {speedup.label}
-                  </button>
-                </div>
-              )
-            })}
+            {timers.map((tm) => (
+              <div key={tm.key} className="mn-timer">
+                <Timer size={15} />
+                <span>{tm.label}</span>
+                <b>{fmtDuration(tm.remainingMs)}</b>
+              </div>
+            ))}
           </div>
         )}
         {(factoryDef || craftDef) && selected.status === "active" && (
@@ -1416,17 +1499,28 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
             ))}
             {!selected.jobs.length && <small className="mn-muted">No jobs yet.</small>}
             <div className="mn-inspector-actions">
-              {(factoryDef?.recipes ?? craftDef?.recipes ?? []).map((r) => (
-                <button
-                  key={r.id}
-                  className="mn-btn small"
-                  disabled={city.level < r.unlockLevel}
-                  title={city.level < r.unlockLevel ? `Unlocks at level ${r.unlockLevel}` : `${fmtDuration(r.durationSeconds * 1000)}${"inputs" in r && r.inputs ? ` · uses ${Object.entries(r.inputs).map(([k, v]) => `${v} ${k}`).join(", ")}` : ""}`}
-                  onClick={() => act(factoryDef ? "startFactoryJob" : "startCraftJob", { buildingId: selected.id, recipeId: r.id as never }, "Job started.")}
-                >
-                  Start {r.id.replace(/^craft_/, "").replace(/_/g, " ")}
-                </button>
-              ))}
+              {(factoryDef?.recipes ?? craftDef?.recipes ?? []).map((r) => {
+                const locked = city.level < r.unlockLevel
+                const inputs = ("inputs" in r ? Object.entries(r.inputs ?? {}) : []) as [string, number | undefined][]
+                const inputText = inputs.length ? `uses ${inputs.map(([k, v]) => `${v ?? 0} ${k.replace(/_/g, " ")}`).join(", ")}` : "no inputs needed"
+                const missing = inputs.some(([k, v]) => (v ?? 0) > 0 && (city.inventory[k as keyof typeof city.inventory] ?? 0) < (v ?? 0))
+                return (
+                  <div key={r.id} className="mn-recipe">
+                    <button
+                      className="mn-btn small"
+                      disabled={locked || missing}
+                      title={locked ? `Unlocks at city level ${r.unlockLevel}` : `${inputText} · ${fmtDuration(r.durationSeconds * 1000)}`}
+                      onClick={() => act(factoryDef ? "startFactoryJob" : "startCraftJob", { buildingId: selected.id, recipeId: r.id as never }, "Job started.")}
+                    >
+                      Start {r.id.replace(/^craft_/, "").replace(/_/g, " ")}
+                    </button>
+                    <small className="mn-muted">
+                      {inputText} · {fmtDuration(r.durationSeconds * 1000)}
+                      {locked ? ` · unlocks L${r.unlockLevel}` : missing ? " · missing materials" : ""}
+                    </small>
+                  </div>
+                )
+              })}
             </div>
           </div>
         )}
@@ -1452,6 +1546,11 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
               onClick={() => act("setBuildingAutoRun", { buildingId: selected.id, autoRun: !isAutoRun }, isAutoRun ? "Auto-run off — start jobs manually." : "Auto-run on.")}
             >
               {isAutoRun ? "Auto-run: ON" : "Auto-run: OFF"}
+            </button>
+          )}
+          {canAutoDeliver && planView && (
+            <button className="mn-btn primary" onClick={() => void finishConstructionNow()}>
+              <Zap size={14} /> Finish now
             </button>
           )}
           {canUpgradeZone && (
@@ -1890,6 +1989,7 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
         </div>
       </div>
       {screen === "city" && screenNav}
+      <CitySearch onVisit={(snap) => enterVisit(snap, [])} onError={showToast} />
       <div className="mn-topstats">
         <span className={`mn-stat-chip coins${hudEffectClass(visualEffects, "currency")}`} title="Simoleons"><Icon id={iconId.currency("simoleons")} size={32} className="mn-chip-icon" /> {fmt(Math.floor(city.simoleons))}</span>
         <span className="mn-stat-chip" title={CURRENCY_LABELS.cityCash}><Icon id={iconId.currency("cityCash")} size={32} className="mn-chip-icon" /> {fmt(city.cityCash)}</span>
@@ -1898,9 +1998,9 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
         )}
         <span className="mn-stat-chip" title="City level"><b>L{city.level}</b></span>
         <span className="mn-stat-chip" title="XP toward next level">XP {fmt(xpIntoLevel)} / {fmt(xpForNext)}</span>
-        {communityRank ? <span className="mn-stat-chip" title="Community rank"><b>{RANK_LABEL[communityRank]}</b></span> : null}
+        <span className="mn-stat-chip" title="City rank"><b>{RANK_LABEL[rankForCityLevel(city.level)]}</b></span>
         <span className="mn-stat-chip" title="Population"><Users size={13} /> {fmt(stats.population)}</span>
-        <span className="mn-stat-chip" title="Happiness"><Heart size={13} /> {stats.happiness}%</span>
+        <span className="mn-stat-chip" title="Happiness"><Heart size={13} /> {happinessLabel}</span>
         <span className="mn-stat-chip taxes" title="Pending taxes"><Wallet size={13} /> {fmt(city.pendingTaxes, 0)}</span>
         <button className={`mn-btn small ${showTraffic ? "primary" : ""}`} aria-pressed={showTraffic} onClick={() => setShowTraffic((v) => !v)} title="Toggle traffic overlay">
           <Car size={14} /> Traffic
@@ -1933,9 +2033,10 @@ export default function GameApp({ username, initialCity, subredditName: subreddi
           <div className="mn-page-bar">
             <div className="mn-page-brand"><span className="mn-logo"><Home size={19} /></span><span><b>Mayor&apos;s Network</b><small>{subredditName ? `r/${subredditName}` : "YOUR CITY, YOUR STORY"}</small></span></div>
             {screenNav}
+            <CitySearch onVisit={(snap) => enterVisit(snap, [])} onError={showToast} />
             <div className="mn-page-stats">
               <span className="mn-stat-chip" title="City level"><b>L{city.level}</b></span>
-              {communityRank ? <span className="mn-stat-chip" title="Community rank"><b>{RANK_LABEL[communityRank]}</b></span> : null}
+              <span className="mn-stat-chip" title="City rank"><b>{RANK_LABEL[rankForCityLevel(city.level)]}</b></span>
             </div>
           </div>
           <main className="mn-main">

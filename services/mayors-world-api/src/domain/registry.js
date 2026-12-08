@@ -258,6 +258,7 @@ const STATUSES = new Set(CITY_STATUSES)
 
 export function directory(query = {}) {
   const db = getDb()
+  const t = now()
   const where = []
   const args = []
   if (query.search) {
@@ -276,6 +277,13 @@ export function directory(query = {}) {
     // Default: hide deregistered cities from the public directory.
     where.push("status != 'deregistered'")
   }
+  // online=1: only installs that are running right now (fresh heartbeat,
+  // not suspended/deregistered) — mirrors isOnline() in auth.js.
+  if (String(query.online ?? "") === "1" || String(query.online ?? "") === "true") {
+    where.push("status NOT IN ('suspended', 'deregistered')")
+    where.push("last_heartbeat_at IS NOT NULL AND last_heartbeat_at >= ?")
+    args.push(t - config().onlineWindowMs)
+  }
   const sortKey = SORTS[query.sort] ?? "registered_at"
   const dir = String(query.order ?? "desc").toLowerCase() === "asc" ? "ASC" : "DESC"
   const limit = Math.min(Math.max(Number(query.limit) || 50, 1), 200)
@@ -285,7 +293,6 @@ export function directory(query = {}) {
     .prepare(`SELECT * FROM cities ${whereSql} ORDER BY ${sortKey} ${dir} NULLS LAST LIMIT ? OFFSET ?`)
     .all(...args, limit, offset)
   const total = db.prepare(`SELECT COUNT(*) AS n FROM cities ${whereSql}`).get(...args).n
-  const t = now()
   return {
     ok: true,
     cities: rows.map((r) => publicCity(r, t)),

@@ -20,6 +20,18 @@ export const RANK_LABEL: Record<CommunityRank, string> = {
 
 export const rankIndex = (r: CommunityRank): number => COMMUNITY_RANKS.indexOf(r)
 
+/** Levels per rank band on the city HUD: 1-20 Newcomer … 81-100 Community Steward. */
+export const RANK_BAND_SIZE = 20
+
+/** Mayor rank tag shown next to the city level, derived from level bands of {@link RANK_BAND_SIZE}. */
+export function rankForCityLevel(level: number): CommunityRank {
+  const band = Math.min(
+    COMMUNITY_RANKS.length - 1,
+    Math.max(0, Math.floor((Math.max(1, Math.floor(level)) - 1) / RANK_BAND_SIZE)),
+  )
+  return COMMUNITY_RANKS[band]
+}
+
 /** Building categories collapse into four activity buckets (roads never count). */
 export const ACTIVITY_CATEGORIES = ["housing", "commerce", "industry", "services"] as const
 export type ActivityCategory = (typeof ACTIVITY_CATEGORIES)[number]

@@ -19,6 +19,20 @@ export function visitErrorMessage(error: string | undefined, kind: "visit" | "gi
 
 // --- Visit_Mode rendering (Req 5.1, 5.2, 5.5) ---
 import type { Building, Rotation } from "@/lib/game/types"
+import type { GlobalVisitResult, VisitSnapshotView } from "@/lib/client/api"
+
+/** Converts a Mayor's World visit response into the snapshot shape Visit_Mode renders. */
+export function globalVisitToSnapshot(r: GlobalVisitResult): VisitSnapshotView {
+  const p = r.snapshot.payload
+  return {
+    cityId: r.city.cityId,
+    ownerId: `global:${r.city.cityId}`,
+    ownerName: p.cityName ?? r.city.displayName,
+    level: p.level ?? r.city.level ?? 1,
+    population: p.population ?? r.city.population ?? 0,
+    buildings: (p.buildings ?? []).map((b) => ({ id: b.id, type: b.type, x: b.x, y: b.y, rotation: b.rotation, level: b.level })),
+  }
+}
 
 /** Public building fields a visit snapshot carries. */
 export interface VisitBuildingLike {

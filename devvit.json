@@ -19,7 +19,24 @@
   },
   "permissions": {
     "redis": true,
-    "reddit": true
+    "reddit": true,
+    "http": {
+      "enable": true,
+      "domains": ["6e71-210-212-2-133.ngrok-free.app", "87ec-210-212-2-133.ngrok-free.app"]
+    }
+  },
+  "settings": {
+    "global": {
+      "mayors_world_api_url": {
+        "type": "string",
+        "label": "Mayor's World API URL"
+      },
+      "mayors_world_secret": {
+        "type": "string",
+        "label": "Mayor's World shared secret",
+        "isSecret": true
+      }
+    }
   },
   "triggers": {
     "onAppInstall": "/internal/install",
@@ -56,6 +73,9 @@
   },
   "scripts": {
     "build": "vite build && vite build --config vite.server.config.ts",
-    "dev": "vite build --watch"
+    "dev": "vite build --watch --bypass-lock"
+  },
+  "dev": {
+    "subreddit": "simcity_adrs23_dev"
   }
 }

@@ -10,6 +10,9 @@ import { errorResponse, logRejection, type RequestContext } from "./http"
 import { checkReplay, IdempotencyMismatchError, recordAppliedInTxn } from "./idempotency"
 import { writeLedger, type ZWriter } from "./ledger"
 import { writeAudit, type AuditWriter } from "./audit"
+import { recordCityWarAction } from "./cityWars"
+import { recordEventAction } from "./regionEvents"
+import { recordSeasonAction } from "./seasons"
 
 /**
  * The single Action pipeline (Req 9.4, 9.7, 9.10, 10.3, 10.4, 8.11, 8.12).
@@ -122,9 +125,6 @@ export async function runAction(input: ActionInput): Promise<PipelineResult> {
         const writer: ZWriter & AuditWriter = txn
         await writeLedger(writer, input.accountId, stored.id, stored.state, next, input.reason, now)
         // Regional_Events, Season and City_Wars scoring share the commit (Req 23.2, 27.9, 30.3).
-        const { recordEventAction } = await import("./regionEvents")
-        const { recordSeasonAction } = await import("./seasons")
-        const { recordCityWarAction } = await import("./cityWars")
         if (stored.regionId) await recordEventAction(txn, input.accountId, stored.regionId, input.reason, now)
         await recordSeasonAction(txn, input.accountId, input.reason, now)
         await recordCityWarAction(txn, input.accountId, input.reason, now)

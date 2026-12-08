@@ -20,6 +20,7 @@ import { checkReplay, IdempotencyMismatchError, recordAppliedInTxn } from "./ide
 import { writeLedger, type ZWriter } from "./ledger"
 import { findLimitViolation } from "./pipeline"
 import { deriveTasks, getRank, recordTasksInTxn } from "./reputation"
+import { adminMode as adminModeEnabled } from "./adminMode"
 import { WORK_ORDERS_BY_RANK, type CommunityRank } from "../shared/reputation"
 import { EMPTY_ALLOWANCE, TREASURY_CONFIG, remainingOf, toAllowanceView, type AllowanceView, type PlayerAllowance, type TreasuryConfig } from "../shared/treasury"
 import { currentAllowance, dailySpentKey, getSpentToday, setSpentInTxn } from "./treasury"
@@ -141,6 +142,7 @@ export function toMe(
     workOrdersLeft: Math.max(0, perDay - used),
     workOrdersPerDay: perDay,
     isModerator,
+    adminMode: adminModeEnabled(),
     stats: p.stats,
   }
 }
@@ -262,8 +264,9 @@ export const COMMUNITY_POLICY: Partial<Record<CommunityActionKind, Policy>> = {
   collectBuildingOutput: { payer: "none", workOrder: false },
   cancelProductionJob: { payer: "none", workOrder: false },
   setBuildingAutoRun: { payer: "none", workOrder: false },
-  // deliverMaterial can charge Simoleons when the last delivery starts the stage timer.
+  // deliverMaterial/startPlanStage can charge Simoleons when the stage timer starts.
   deliverMaterial: { payer: "allowance", workOrder: true },
+  startPlanStage: { payer: "allowance", workOrder: true },
   discardItem: { payer: "none", workOrder: false },
   expandStorage: { payer: "none", workOrder: false, modOnly: true },
 }
@@ -483,6 +486,8 @@ export function describeChange(before: CityState, after: CityState, kind: string
       return "changed production mode"
     case "deliverMaterial":
       return "delivered construction materials"
+    case "startPlanStage":
+      return "started construction"
     case "discardItem":
       return "discarded items"
     case "expandStorage":

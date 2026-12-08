@@ -326,11 +326,11 @@ describe("unlock levels and XP (Req 14.4, 14.5, 14.11)", () => {
   })
 
   it("level XP requirements use the sourced table and practical cap", () => {
-    expect(MAX_LEVEL).toBe(99)
+    expect(MAX_LEVEL).toBe(100)
     expect(LEVEL_XP_REQUIREMENTS).toHaveLength(100)
     expect(xpNeededForLevel(1)).toBe(50)
     expect(xpNeededForLevel(98)).toBe(812_720)
-    expect(xpNeededForLevel(99)).toBe(0)
+    expect(xpNeededForLevel(99)).toBe(84_803_000)
     expect(xpNeededForLevel(100)).toBe(0)
     expect(xpNeededForLevel(0)).toBe(0)
   })

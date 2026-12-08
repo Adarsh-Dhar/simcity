@@ -3,9 +3,10 @@ import { z } from "zod"
 import { withDatabaseGuard } from "@/lib/server/availability"
 import "@/lib/server/auth"
 import { isModerator } from "@/lib/server/community"
-import { adminPatchDeniedKeys, applyCommunityAdminPatch, communityAdminSummary, placeCommunityBuilding } from "@/lib/server/communityAdmin"
+import { adminPatchDeniedKeys, applyCommunityAdminPatch, communityAdminSummary, craftCommunityRecipe, finishCommunityConstruction, grantCommunityItems, placeCommunityBuilding } from "@/lib/server/communityAdmin"
 import { errorResponse, logRejection, okResponse, withAuth, withValidation } from "@/lib/server/http"
 import { ERROR_CODES } from "@/lib/shared/errorCodes"
+import { adminMode } from "@/lib/server/adminMode"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -28,9 +29,16 @@ const BodySchema = z.strictObject({
   patch: z.record(z.string(), z.unknown()).optional(),
   /** Place a building id (e.g. "wind_turbine") at the first valid road-side tile. */
   place: z.string().optional(),
+  /** Grant qty of a material/item ("all" = every storable) into city inventory. */
+  give: z.object({ item: z.string(), qty: z.number().int().positive().max(100000) }).strict().optional(),
+  /** Instantly produce qty runs of a recipe (inputs consumed, no timer/slots). */
+  craft: z.object({ recipe: z.string(), qty: z.number().int().positive().max(1000).default(1) }).strict().optional(),
+  /** Instantly complete all construction, upgrades, jobs and plan stages. */
+  finish: z.literal(true).optional(),
 })
 
 async function requireAdmin(accountId: string): Promise<boolean> {
+  if (!adminMode()) return false
   try {
     if (context.subredditName !== ADMIN_SUBREDDIT) return false
   } catch {
@@ -63,6 +71,21 @@ export const POST = withDatabaseGuard(
     return withValidation(BodySchema, async (_req, body) => {
       if (body.place) {
         const r = await placeCommunityBuilding(body.place)
+        if (!r.ok) return errorResponse(400, (r.error ?? ERROR_CODES.invalidRequest) as never)
+        return okResponse(r, { headers: { "Cache-Control": "no-store" } })
+      }
+      if (body.give) {
+        const r = await grantCommunityItems(body.give.item, body.give.qty)
+        if (!r.ok) return errorResponse(400, (r.error ?? ERROR_CODES.invalidRequest) as never)
+        return okResponse(r, { headers: { "Cache-Control": "no-store" } })
+      }
+      if (body.craft) {
+        const r = await craftCommunityRecipe(body.craft.recipe, body.craft.qty)
+        if (!r.ok) return errorResponse(400, (r.error ?? ERROR_CODES.invalidRequest) as never)
+        return okResponse(r, { headers: { "Cache-Control": "no-store" } })
+      }
+      if (body.finish) {
+        const r = await finishCommunityConstruction()
         if (!r.ok) return errorResponse(400, (r.error ?? ERROR_CODES.invalidRequest) as never)
         return okResponse(r, { headers: { "Cache-Control": "no-store" } })
       }

@@ -408,6 +408,9 @@ export interface PlanStageView {
   rows: PlanStageRow[]
   /** True once every material is delivered and the stage timer started. */
   started: boolean
+  /** True when every required material is delivered — the stage can be started. */
+  ready: boolean
+  durationSeconds: number
 }
 
 /** Active Building_Plan stage with Materials required and delivered (Req 19.5). */
@@ -418,7 +421,43 @@ export function planStageView(b: Pick<Building, "plan">): PlanStageView | null {
   const rows = Object.entries(stage.materials)
     .filter(([, required]) => (required ?? 0) > 0)
     .map(([material, required]) => ({ material, required: required ?? 0, delivered: Math.min(required ?? 0, stage.delivered[material as keyof typeof stage.delivered] ?? 0) }))
-  return { stage: plan.stage, stageCount: plan.stages.length, rows, started: stage.startedAt !== null }
+  return {
+    stage: plan.stage,
+    stageCount: plan.stages.length,
+    rows,
+    started: stage.startedAt !== null,
+    ready: rows.every((r) => r.delivered >= r.required),
+    durationSeconds: stage.durationSeconds,
+  }
+}
+
+/**
+ * Where a storable material/item can be obtained: the craft recipe or
+ * raw-material factory job with the lowest city-level gate that produces it,
+ * else the marketplace. Shown when a Building Plan delivery is short on stock.
+ */
+export function materialSourceHint(material: string): string {
+  const candidates: { kind: "craft" | "produce"; name: string; unlockLevel: number }[] = []
+  for (const def of Object.values(ITEM_RECIPES)) {
+    if (def.retired) continue
+    for (const r of def.recipes) {
+      const outputs: string[] = r.outputs ? Object.keys(r.outputs) : [r.output]
+      if (outputs.includes(material)) candidates.push({ kind: "craft", name: def.name, unlockLevel: r.unlockLevel })
+    }
+  }
+  for (const def of Object.values(FACTORY_RECIPES)) {
+    if (BUILDING_BY_ID.get(def.buildingId)?.retired) continue
+    for (const r of def.recipes) {
+      if ((r.output as string) === material) candidates.push({ kind: "produce", name: def.name, unlockLevel: r.unlockLevel })
+    }
+  }
+  const best = candidates.sort((a, b) => a.unlockLevel - b.unlockLevel)[0]
+  if (best) {
+    return best.kind === "craft"
+      ? `Craft at ${best.name} (city L${best.unlockLevel})`
+      : `Produce at ${best.name} (city L${best.unlockLevel})`
+  }
+  return "Buy it on the Marketplace (Global Trade HQ)"
 }
 
 export type NetworkPillState = "served" | "unserved" | "not_needed"

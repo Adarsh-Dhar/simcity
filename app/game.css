@@ -173,8 +173,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-map-foot { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #5c7488; }
 .mn-side { min-height: 0; overflow-y: auto; }
 .mn-map.is-3d { padding: 0; }
-.mn-map.is-3d > div { height: 100%; }
-.mn-map.is-3d canvas { display: block; }
+.mn-map.is-3d > div { position: relative; height: 100%; }
+/* R3F writes pixel width/height inline on the canvas and sets the bitmap
+   attributes to match. In the compact layout the map's height is
+   content-driven, so an in-flow canvas would feed its own size back into the
+   container and keep the map stretched after exiting full screen. Taking the
+   canvas out of flow and pinning it to the wrapper breaks that loop; !important
+   overrides R3F's inline pixel size. */
+.mn-map.is-3d canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; }
 .mn-map-fs { position: absolute; top: 10px; right: 10px; z-index: 6; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: #ffffffd9; color: #547083; display: grid; place-items: center; box-shadow: 0 4px 12px #20384d26; }
 .mn-map-fs:hover { background: #fff; color: #2379bd; }
 
@@ -222,6 +228,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-chip.ok { background: #eefaf1; border-color: #d5eed9; color: #3d7a4c; }
 .mn-chip.bad { background: #fdf0ee; border-color: #f3d2cc; color: #b4554a; }
 .mn-inspector-actions { display: flex; flex-direction: column; gap: 7px; margin-top: auto; }
+.mn-recipe { display: flex; flex-direction: column; gap: 2px; }
+.mn-recipe .mn-btn { align-self: flex-start; }
+.mn-recipe .mn-muted { font-size: 9px; }
 
 /* ---------- build ---------- */
 .mn-build-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; max-width: 1100px; align-items: start; }
@@ -337,6 +346,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-build-search .mn-panel-input { flex: 1; width: auto; min-width: 0; }
 .mn-build-search .mn-btn { padding: 4px 7px; }
 .mn-build-group.is-highlighted { outline: 2px solid #e0a53a; border-radius: 8px; }
+
+/* ---------- header city search ---------- */
+.mn-city-search { position: relative; display: flex; align-items: center; gap: 6px; color: var(--muted); background: #f6f9fb; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.mn-city-search:focus-within { border-color: #b9d9ef; background: #fff; box-shadow: 0 0 0 2px #b9d9ef55; }
+.mn-city-search input { flex: 1; width: 170px; min-width: 120px; border: 0; background: transparent; box-shadow: none; padding: 2px 0; }
+.mn-city-search input:focus { outline: none; background: transparent; }
+.mn-city-search input::placeholder { color: var(--muted); }
+.mn-city-search-results { position: absolute; top: calc(100% + 8px); left: 0; min-width: 260px; max-width: min(340px, calc(100vw - 32px)); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 34px #20384d2e; padding: 6px; z-index: 60; display: flex; flex-direction: column; gap: 2px; }
+.mn-city-search-item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; border: 0; background: transparent; border-radius: 8px; padding: 7px 9px; text-align: left; font: inherit; cursor: pointer; color: var(--ink); }
+.mn-city-search-item:hover:not(:disabled) { background: #eef4f8; }
+.mn-city-search-item:disabled { opacity: .55; cursor: default; }
+.mn-city-search-item b { font-size: 12px; }
+.mn-city-search-item small { font-size: 10px; }
+.dark .mn-city-search-item:hover:not(:disabled) { background: #2a2f36; }
+.dark .mn-city-search { background: #171b20; border-color: #333a42; color: #93a1b0; }
+.dark .mn-city-search:focus-within { border-color: #4a5a70; background: #1c2126; }
 .mn-spec-group h5 { margin: 8px 0 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
 /* ---------- building info panel (Req 19.5-19.8, 6.7, 6.8, 8.5, 9.4) ---------- */
@@ -350,6 +375,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mn-complaint { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border: 1px solid #f3d2cc; background: #fdf6f4; border-radius: 10px; padding: 7px 10px; font-size: 11px; font-weight: 800; color: #8c463d; }
 .mn-complaint small { font-size: 9px; font-weight: 800; color: #a9776f; }
 .mn-plan-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: #54687c; }
+.mn-plan-hint { grid-column: 1 / -1; font-weight: 600; }
 .mn-plan-name { text-transform: capitalize; }
 .mn-timer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11px; font-weight: 800; color: #54687c; }
 .mn-timer span { flex: 1; min-width: 80px; }

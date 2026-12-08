@@ -1809,8 +1809,7 @@ export const PROGRESSION = {
 /**
  * Published BuildIt XP requirement table. Index is the current level; the value
  * is the XP needed to reach the next level. Index 99 is the published
- * requirement for the theoretical level 100 (84,803,000 XP); MAX_LEVEL caps the
- * game at the practical maximum 99, so xpNeededForLevel returns 0 there.
+ * requirement for level 100 (84,803,000 XP); MAX_LEVEL caps the game at 100.
  * Source: https://wikiwiki.jp/simcitybuild/レベル (retrieved 2026-11-29).
  */
 export const LEVEL_XP_REQUIREMENTS = [
@@ -2115,7 +2114,7 @@ export const CURRENCY = {
 
 /** Player-facing currency names. Internal ids (`cityCash`) are unchanged. */
 export const CURRENCY_LABELS = { simoleons: "Simoleons", cityCash: "SimCash" } as const
-export const MAX_LEVEL = 99
+export const MAX_LEVEL = 100
 
 /** XP awards (non-negative integers). */
 export const XP_AWARDS = {

@@ -1,4 +1,3 @@
-import { context } from "@devvit/web/server"
 import { MATERIAL_IDS } from "../game/config"
 import { settle, storageFree } from "../game/engine"
 import type { CityState } from "../game/types"
@@ -18,7 +17,7 @@ import { RANK_LABEL } from "../shared/reputation"
 import { commitCity, loadCity } from "./cities"
 import { ensureCommunityCity, ensurePlayer, isModerator } from "./community"
 import { docGet, docKey, docSet, getRedis, tableAll } from "./db"
-import { ensureGlobalRegistration, globalServiceCall, type GlobalInstall, type GlobalResult } from "./global"
+import { ensureGlobalRegistration, globalRankOverride, globalServiceCall, globalUserId, type GlobalInstall, type GlobalResult } from "./global"
 import { newIdempotencyKey } from "./idempotency"
 import { writeLedger } from "./ledger"
 import { getRank } from "./reputation"
@@ -90,10 +89,10 @@ async function marketplaceContext(opts: { requireMember?: boolean; actor?: Actor
   let memberRef: string | null = null
   let rank: CommunityRank = "newcomer"
   try {
-    const uid = context.userId
+    const uid = globalUserId()
     if (uid) {
       memberRef = `${install.cityId}:${uid}`
-      rank = await getRank(String(uid))
+      rank = (globalRankOverride() as CommunityRank | null) ?? (await getRank(String(uid)))
     }
   } catch {
     // Rank lookup failed: keep the member ref but fail closed as a Newcomer

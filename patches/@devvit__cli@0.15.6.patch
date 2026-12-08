@@ -1,0 +1,70 @@
+diff --git a/dist/commands/playtest.js b/dist/commands/playtest.js
+index 2b24a9de4e40147f6e001d8a4670dfa22f95fcb3..7c6e0fca7dcc8e24a21bd2b86aa84cfb08fe9015 100644
+--- a/dist/commands/playtest.js
++++ b/dist/commands/playtest.js
+@@ -189,13 +189,27 @@ class Playtest extends DevvitCommand {
+                 const appVersionCreator = new AppVersionUploader(this, {
+                     verbose: Boolean(__classPrivateFieldGet(this, _Playtest_flags, "f")?.verbose),
+                 });
+-                const appVersionInfo = await appVersionCreator.createVersion({
+-                    appId: __classPrivateFieldGet(this, _Playtest_appInfo, "f").app.id,
+-                    appSlug: __classPrivateFieldGet(this, _Playtest_appInfo, "f").app.slug,
+-                    appSemver: __classPrivateFieldGet(this, _Playtest_version, "f"),
+-                    visibility: VersionVisibility.PRIVATE,
+-                }, __classPrivateFieldGet(this, _Playtest_lastBundles, "f"), true // The playtest subreddit should've already been created so we prevent creating a new one
+-                );
++                // PATCH(concurrent-playtest): another playtest/upload session may
++                // grab the same prerelease number first; bump and retry on conflict.
++                let appVersionInfo;
++                for (let _vAttempt = 0; ; _vAttempt++) {
++                    try {
++                        appVersionInfo = await appVersionCreator.createVersion({
++                            appId: __classPrivateFieldGet(this, _Playtest_appInfo, "f").app.id,
++                            appSlug: __classPrivateFieldGet(this, _Playtest_appInfo, "f").app.slug,
++                            appSemver: __classPrivateFieldGet(this, _Playtest_version, "f"),
++                            visibility: VersionVisibility.PRIVATE,
++                        }, __classPrivateFieldGet(this, _Playtest_lastBundles, "f"), true // The playtest subreddit should've already been created so we prevent creating a new one
++                        );
++                        break;
++                    }
++                    catch (err) {
++                        const _msg = StringUtil.caughtToString(err, 'message');
++                        if (_vAttempt >= 4 || !/already exists/i.test(_msg)) throw err;
++                        __classPrivateFieldGet(this, _Playtest_version, "f").bumpVersion(VersionBumpType.Prerelease);
++                        updateBundleVersion(__classPrivateFieldGet(this, _Playtest_lastBundles, "f"), __classPrivateFieldGet(this, _Playtest_version, "f").toString());
++                    }
++                }
+                 if (__classPrivateFieldGet(this, _Playtest_lastQueuedBundles, "f")) {
+                     // No need to go further if there's a newer playtest version is waiting
+                     __classPrivateFieldGet(this, _Playtest_instances, "m", _Playtest_runQueuedBundlePlaytest).call(this, __classPrivateFieldGet(this, _Playtest_lastQueuedBundles, "f"));
+@@ -347,12 +361,24 @@ class Playtest extends DevvitCommand {
+                 this.log(chalk.green(`We'll create a default playtest subreddit for your app!`));
+             }
+             __classPrivateFieldGet(this, _Playtest_version, "f").bumpVersion(VersionBumpType.Prerelease);
+-            latestVersion = await __classPrivateFieldGet(this, _Playtest_instances, "m", _Playtest_createPlaytestVersion).call(this, {
+-                version: __classPrivateFieldGet(this, _Playtest_version, "f"),
+-                username: userInfo.username,
+-                firstBuild,
+-                preventSubredditCreation: !shouldCreatePlaytestSubreddit,
+-            });
++            // PATCH(concurrent-playtest): retry with a fresh prerelease number when
++            // another session uploads the same version first.
++            for (let _vAttempt = 0; ; _vAttempt++) {
++                try {
++                    latestVersion = await __classPrivateFieldGet(this, _Playtest_instances, "m", _Playtest_createPlaytestVersion).call(this, {
++                        version: __classPrivateFieldGet(this, _Playtest_version, "f"),
++                        username: userInfo.username,
++                        firstBuild,
++                        preventSubredditCreation: !shouldCreatePlaytestSubreddit,
++                    });
++                    break;
++                }
++                catch (err) {
++                    const _msg = StringUtil.caughtToString(err, 'message');
++                    if (_vAttempt >= 5 || !/already exists/i.test(_msg)) throw err;
++                    __classPrivateFieldGet(this, _Playtest_version, "f").bumpVersion(VersionBumpType.Prerelease);
++                }
++            }
+             if (shouldCreatePlaytestSubreddit) {
+                 await __classPrivateFieldGet(this, _Playtest_instances, "m", _Playtest_refreshAppInfoAndSetSubreddit).call(this);
+                 // Delay writing to the config so we can write the subreddit name from the installation instead of the ID

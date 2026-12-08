@@ -5,6 +5,7 @@ import { api, type GlobalCityView, type GlobalProfileResult, type GlobalReviewsR
 import { WorldDiplomacy, WorldProjects } from "./world-diplomacy"
 import { WorldCompetitions } from "./world-competitions"
 import { WorldGovernance } from "./world-governance"
+import { globalVisitToSnapshot } from "./visit-logic"
 import { MATERIAL_IDS } from "@/lib/game/config"
 import type { MarketplaceDelivery, MarketplaceListing, MarketplacePurchase, MarketplaceReturn } from "@/lib/shared/marketplace"
 import { MARKETPLACE_MIN_TRADE_RANK_LABEL, marketplaceCanTrade } from "@/lib/shared/marketplace"
@@ -107,16 +108,7 @@ export default function WorldPanel({ onVisit }: { onVisit?: (snapshot: VisitSnap
       setMessage(r.error === "database_unavailable" ? "The global network is unavailable." : "That city could not be opened.")
       return
     }
-    const p = r.snapshot.payload
-    const snap: VisitSnapshotView = {
-      cityId: r.city.cityId,
-      ownerId: `global:${r.city.cityId}`,
-      ownerName: p.cityName ?? r.city.displayName,
-      level: p.level ?? r.city.level ?? 1,
-      population: p.population ?? r.city.population ?? 0,
-      buildings: (p.buildings ?? []).map((b) => ({ id: b.id, type: b.type, x: b.x, y: b.y, rotation: b.rotation, level: b.level })),
-    }
-    onVisit?.(snap, [])
+    onVisit?.(globalVisitToSnapshot(r), [])
   }
 
   const toggleBookmark = async (cityId: string) => {

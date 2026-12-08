@@ -210,7 +210,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1, // UNSOURCED
     stages: [
       st0("residential_zone", 52, CAPITAL),
-      up("residential_zone", 1, 104, 300, { planks: 2, bricks: 1 }, 1, CAPITAL),
+      up("residential_zone", 1, 104, 300, { planks: 2, nails: 1 }, 1, CAPITAL),
       up("residential_zone", 2, 154, 900, { planks: 3, bricks: 2, glass: 1 }, 1, CAPITAL),
       up("residential_zone", 3, 313, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, CAPITAL),
       up("residential_zone", 4, 752, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, CAPITAL),
@@ -231,7 +231,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1, // UNSOURCED
     stages: [
       st0("old_town_house", 52, CAPITAL, 6),
-      up("old_town_house", 1, 300, 1800, { planks: 4, bricks: 2 }, 6, CAPITAL),
+      up("old_town_house", 1, 300, 1800, { planks: 4, nails: 2 }, 6, CAPITAL),
     ],
   },
   latin_america_zone: {
@@ -245,7 +245,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1, // UNSOURCED
     stages: [
       st0("latin_america_zone", 52, CAPITAL, 6),
-      up("latin_america_zone", 1, 400, 300, { planks: 2, bricks: 1 }, 6, CAPITAL),
+      up("latin_america_zone", 1, 400, 300, { planks: 2, nails: 1 }, 6, CAPITAL),
       up("latin_america_zone", 2, 900, 900, { planks: 3, bricks: 2, glass: 1 }, 6, CAPITAL),
       up("latin_america_zone", 3, 1836, 1800, { bricks: 4, cement: 2, hammer: 1 }, 6, CAPITAL),
     ],
@@ -263,7 +263,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
       st0("kyoto_house", 52, CAPITAL, 6),
       // Stage populations 104/313 are ea_official (EA staff post, Kyoto
       // announcement); construction costs remain UNSOURCED approximations.
-      up("kyoto_house", 1, 104, 300, { planks: 2, bricks: 1 }, 6, CAPITAL),
+      up("kyoto_house", 1, 104, 300, { planks: 2, nails: 1 }, 6, CAPITAL),
       up("kyoto_house", 2, 313, 900, { planks: 3, bricks: 2, glass: 1 }, 6, CAPITAL),
       up("kyoto_house", 3, 1836, 1800, { bricks: 4, cement: 2, hammer: 1 }, 6, CAPITAL),
     ],
@@ -279,7 +279,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1, // UNSOURCED
     stages: [
       st0("florentine_zone", 52, CAPITAL, 6),
-      up("florentine_zone", 1, 400, 300, { planks: 2, bricks: 1 }, 6, CAPITAL),
+      up("florentine_zone", 1, 400, 300, { planks: 2, nails: 1 }, 6, CAPITAL),
       up("florentine_zone", 2, 900, 900, { planks: 3, bricks: 2, glass: 1 }, 6, CAPITAL),
       up("florentine_zone", 3, 1836, 1800, { bricks: 4, cement: 2, hammer: 1 }, 6, CAPITAL),
     ],
@@ -295,7 +295,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1, // UNSOURCED
     stages: [
       st0("art_nouveau_zone", 52, CAPITAL, 6),
-      up("art_nouveau_zone", 1, 400, 300, { planks: 2, bricks: 1 }, 6, CAPITAL),
+      up("art_nouveau_zone", 1, 400, 300, { planks: 2, nails: 1 }, 6, CAPITAL),
       up("art_nouveau_zone", 2, 900, 900, { planks: 3, bricks: 2, glass: 1 }, 6, CAPITAL),
       up("art_nouveau_zone", 3, 1836, 1800, { bricks: 4, cement: 2, hammer: 1 }, 6, CAPITAL),
     ],
@@ -314,7 +314,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1.25, // UNSOURCED
     stages: [
       st0("parisian_zone", 52, CAPITAL, 1),
-      up("parisian_zone", 1, 125, 300, { planks: 2, bricks: 1 }, 1, CAPITAL),
+      up("parisian_zone", 1, 125, 300, { planks: 2, nails: 1 }, 1, CAPITAL),
       up("parisian_zone", 2, 185, 900, { planks: 3, bricks: 2, glass: 1 }, 1, CAPITAL),
       up("parisian_zone", 3, 375, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, CAPITAL),
       up("parisian_zone", 4, 902, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, CAPITAL),
@@ -332,7 +332,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1.25, // UNSOURCED
     stages: [
       st0("london_town_zone", 52, CAPITAL, 1),
-      up("london_town_zone", 1, 120, 300, { planks: 2, bricks: 1 }, 1, CAPITAL),
+      up("london_town_zone", 1, 120, 300, { planks: 2, nails: 1 }, 1, CAPITAL),
       up("london_town_zone", 2, 180, 900, { planks: 3, bricks: 2, glass: 1 }, 1, CAPITAL),
       up("london_town_zone", 3, 360, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, CAPITAL),
       up("london_town_zone", 4, 880, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, CAPITAL),
@@ -350,7 +350,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1.25, // UNSOURCED
     stages: [
       st0("tokyo_town_zone", 52, CAPITAL, 1),
-      up("tokyo_town_zone", 1, 125, 300, { planks: 2, bricks: 1 }, 1, CAPITAL),
+      up("tokyo_town_zone", 1, 125, 300, { planks: 2, nails: 1 }, 1, CAPITAL),
       up("tokyo_town_zone", 2, 185, 900, { planks: 3, bricks: 2, glass: 1 }, 1, CAPITAL),
       up("tokyo_town_zone", 3, 375, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, CAPITAL),
       up("tokyo_town_zone", 4, 902, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, CAPITAL),
@@ -392,7 +392,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1.25, // UNSOURCED
     stages: [
       st0("green_valley_zone", 52, "green_valley", 1),
-      up("green_valley_zone", 1, 120, 300, { planks: 2, bricks: 1 }, 1, "green_valley"),
+      up("green_valley_zone", 1, 120, 300, { planks: 2, nails: 1 }, 1, "green_valley"),
       up("green_valley_zone", 2, 180, 900, { planks: 3, bricks: 2, glass: 1 }, 1, "green_valley"),
       up("green_valley_zone", 3, 370, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, "green_valley"),
       up("green_valley_zone", 4, 900, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, "green_valley"),
@@ -410,7 +410,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1.25, // UNSOURCED
     stages: [
       st0("cactus_canyon_zone", 52, "cactus_canyon", 1),
-      up("cactus_canyon_zone", 1, 120, 300, { planks: 2, bricks: 1 }, 1, "cactus_canyon"),
+      up("cactus_canyon_zone", 1, 120, 300, { planks: 2, nails: 1 }, 1, "cactus_canyon"),
       up("cactus_canyon_zone", 2, 180, 900, { planks: 3, bricks: 2, glass: 1 }, 1, "cactus_canyon"),
       up("cactus_canyon_zone", 3, 370, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, "cactus_canyon"),
       up("cactus_canyon_zone", 4, 900, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, "cactus_canyon"),
@@ -428,7 +428,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1.25, // UNSOURCED
     stages: [
       st0("sunny_isles_zone", 52, "sunny_isles", 1),
-      up("sunny_isles_zone", 1, 120, 300, { planks: 2, bricks: 1 }, 1, "sunny_isles"),
+      up("sunny_isles_zone", 1, 120, 300, { planks: 2, nails: 1 }, 1, "sunny_isles"),
       up("sunny_isles_zone", 2, 180, 900, { planks: 3, bricks: 2, glass: 1 }, 1, "sunny_isles"),
       up("sunny_isles_zone", 3, 370, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, "sunny_isles"),
       up("sunny_isles_zone", 4, 900, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, "sunny_isles"),
@@ -446,7 +446,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1.25, // UNSOURCED
     stages: [
       st0("frosty_fjords_zone", 52, "frosty_fjords", 1),
-      up("frosty_fjords_zone", 1, 120, 300, { planks: 2, bricks: 1 }, 1, "frosty_fjords"),
+      up("frosty_fjords_zone", 1, 120, 300, { planks: 2, nails: 1 }, 1, "frosty_fjords"),
       up("frosty_fjords_zone", 2, 180, 900, { planks: 3, bricks: 2, glass: 1 }, 1, "frosty_fjords"),
       up("frosty_fjords_zone", 3, 370, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, "frosty_fjords"),
       up("frosty_fjords_zone", 4, 900, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, "frosty_fjords"),
@@ -464,7 +464,7 @@ export const RESIDENTIAL_DEFINITIONS: Record<ResidentialDefinitionId, Residentia
     taxMultiplier: 1.25, // UNSOURCED
     stages: [
       st0("limestone_cliffs_zone", 52, "limestone_cliffs", 1),
-      up("limestone_cliffs_zone", 1, 120, 300, { planks: 2, bricks: 1 }, 1, "limestone_cliffs"),
+      up("limestone_cliffs_zone", 1, 120, 300, { planks: 2, nails: 1 }, 1, "limestone_cliffs"),
       up("limestone_cliffs_zone", 2, 180, 900, { planks: 3, bricks: 2, glass: 1 }, 1, "limestone_cliffs"),
       up("limestone_cliffs_zone", 3, 370, 1800, { bricks: 4, cement: 2, hammer: 1 }, 1, "limestone_cliffs"),
       up("limestone_cliffs_zone", 4, 900, 3600, { cement: 4, glass: 3, hammer: 2 }, 1, "limestone_cliffs"),
@@ -509,7 +509,7 @@ RESIDENTIAL_DEFINITIONS["cozy_homes"] = {
   taxMultiplier: 1, // UNSOURCED
   stages: [
     st0("cozy_homes", 48, CAPITAL, 1), // UNSOURCED stage-0 capacity
-    up("cozy_homes", 1, 360, 600, { planks: 2, bricks: 1 }, 1, CAPITAL), // UNSOURCED
+    up("cozy_homes", 1, 360, 600, { planks: 2, nails: 1 }, 1, CAPITAL), // UNSOURCED
     up("cozy_homes", 2, 950, 1800, { planks: 3, bricks: 2, glass: 1 }, 1, CAPITAL), // UNSOURCED
     up("cozy_homes", 3, 1836, 3600, { bricks: 4, cement: 2, hammer: 1 }, 1, CAPITAL), // max population community_reference
   ],
