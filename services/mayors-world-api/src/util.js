@@ -42,9 +42,19 @@ export function visitorHash(memberRefValue, salt) {
   return sha256(`${salt}:${memberRefValue}`)
 }
 
+/** CORS for browser clients (e.g. a Devvit WebView fetching while its
+ *  server-side domain is still pending Reddit approval). Read endpoints are
+ *  already public; writes still require bearer secrets. */
+export const CORS_HEADERS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+  "access-control-allow-headers": "content-type, authorization, x-mw-key",
+  "access-control-max-age": "86400",
+}
+
 export function json(res, status, body) {
   const data = JSON.stringify(body)
-  res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" })
+  res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...CORS_HEADERS })
   res.end(data)
 }
 

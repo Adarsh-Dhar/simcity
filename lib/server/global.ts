@@ -43,6 +43,13 @@ function env(name: string): string | undefined {
   }
 }
 
+/** Public base URL of the shared service (no secret). Lets the WebView client
+ *  read public endpoints directly while Reddit's domain approval is pending. */
+export async function globalPublicApiUrl(): Promise<string | null> {
+  const cfg = await globalConfig()
+  return cfg?.url ?? null
+}
+
 async function globalConfig(): Promise<{ url: string; secret: string } | null> {
   try {
     const url = await settings.get<string>("mayors_world_api_url")

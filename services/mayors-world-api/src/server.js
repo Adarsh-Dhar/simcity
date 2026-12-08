@@ -1,6 +1,6 @@
 import http from "node:http"
 import { getDb } from "./db.js"
-import { json, readJson, HttpError } from "./util.js"
+import { json, readJson, HttpError, CORS_HEADERS } from "./util.js"
 import * as registry from "./domain/registry.js"
 import * as social from "./domain/social.js"
 import * as economy from "./domain/economy.js"
@@ -301,6 +301,10 @@ export function createApp() {
   getDb() // ensure schema exists
   return http.createServer(async (req, res) => {
     try {
+      if (req.method === "OPTIONS") {
+        res.writeHead(204, CORS_HEADERS)
+        return res.end()
+      }
       const url = new URL(req.url, "http://x")
       const query = Object.fromEntries(url.searchParams)
       let handled = false

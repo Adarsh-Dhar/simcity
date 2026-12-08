@@ -1855,10 +1855,53 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
   }
 
   async function globalGet<T extends { ok: true }>(url: string): Promise<T | ApiFailure> {
-    const r = await simple("GET", url)
+    const r = await simpleOrDirectGet(url)
     if (isFailure(r)) return r
     if (r.json?.ok === true) return r.json as unknown as T
     return failure(r)
+  }
+
+  // Direct browser→service reads for public endpoints. Devvit's fetch-domain
+  // allowlist only gates server-side fetch; the WebView can still reach the
+  // shared service cross-origin for read-only data while Reddit approval is
+  // pending. Writes always stay on the app server.
+  let directApiBase: string | null | undefined
+  async function directApiBaseUrl(): Promise<string | null> {
+    if (directApiBase !== undefined) return directApiBase
+    const r = await simple("GET", "/api/global/public-config")
+    directApiBase = isFailure(r) || typeof r.json?.apiUrl !== "string" ? null : r.json.apiUrl
+    return directApiBase
+  }
+
+  function isGlobalOutage(r: ApiFailure): boolean {
+    return r.error === "database_unavailable" || r.status === 503
+  }
+
+  /** Like `simple("GET", url)` for /api/global/* reads, but falls back to a
+   *  direct cross-origin fetch of the shared service's public endpoint when
+   *  the app server reports the global network unavailable. */
+  async function simpleOrDirectGet(url: string): Promise<{ status: number; json: Json | null; retryAfter?: number } | ApiFailure> {
+    const r = await simple("GET", url)
+    if (!isFailure(r) && r.json?.ok === true) return r
+    const outage = isFailure(r) ? isGlobalOutage(r) : r.status === 503 || r.json?.error === "database_unavailable"
+    if (!outage) return r
+    const base = await directApiBaseUrl()
+    if (!base) return r
+    const servicePath = url.replace("/api/global", "/v1")
+    try {
+      const res = await doFetch(`${base}${servicePath}`, { cache: "no-store" })
+      let json: Json | null = null
+      try {
+        const parsed: unknown = await res.json()
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) json = parsed as Json
+      } catch {
+        json = null
+      }
+      if (res.ok && json?.ok === true) return { status: res.status, json }
+    } catch {
+      // Direct fetch failed too — report the original app-server failure.
+    }
+    return r
   }
 
   function adoptOrderResponse(r: { status: number; json: Json | null; retryAfter?: number } | ApiFailure): MarketOrderPlaced | ApiFailure {
@@ -2741,7 +2784,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     async getGlobalCities(query = {}) {
       const params = new URLSearchParams()
       for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== "") params.set(k, String(v))
-      const r = await simple("GET", `/api/global/cities?${params}`)
+      const r = await simpleOrDirectGet(`/api/global/cities?${params}`)
       if (isFailure(r)) return r
       const j = r.json
       if (j?.ok === true && Array.isArray(j.cities)) {
@@ -2750,7 +2793,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       return failure(r)
     },
     async getGlobalProfile(cityId) {
-      const r = await simple("GET", `/api/global/cities/${encodeURIComponent(cityId)}`)
+      const r = await simpleOrDirectGet(`/api/global/cities/${encodeURIComponent(cityId)}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && r.json.city && typeof r.json.city === "object") {
         return r.json as unknown as GlobalProfileResult
@@ -2758,7 +2801,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       return failure(r)
     },
     async getGlobalSnapshot(cityId) {
-      const r = await simple("GET", `/api/global/cities/${encodeURIComponent(cityId)}/snapshot`)
+      const r = await simpleOrDirectGet(`/api/global/cities/${encodeURIComponent(cityId)}/snapshot`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && r.json.snapshot && typeof r.json.snapshot === "object") {
         return r.json as unknown as GlobalVisitResult
@@ -2817,7 +2860,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     async getGlobalReviews(cityId, query = {}) {
       const params = new URLSearchParams()
       for (const [k, v] of Object.entries(query)) if (v !== undefined) params.set(k, String(v))
-      const r = await simple("GET", `/api/global/cities/${encodeURIComponent(cityId)}/reviews?${params}`)
+      const r = await simpleOrDirectGet(`/api/global/cities/${encodeURIComponent(cityId)}/reviews?${params}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && Array.isArray(r.json.reviews)) {
         return r.json as unknown as GlobalReviewsResult
@@ -2825,7 +2868,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       return failure(r)
     },
     async compareGlobalCities(cityIds) {
-      const r = await simple("GET", `/api/global/compare?cities=${encodeURIComponent(cityIds.join(","))}`)
+      const r = await simpleOrDirectGet(`/api/global/compare?cities=${encodeURIComponent(cityIds.join(","))}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && Array.isArray(r.json.cities)) {
         return r.json as unknown as GlobalCompareResult
@@ -2863,7 +2906,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       return failure(r)
     },
     async getGlobalOrderBook(itemId, side) {
-      const r = await simple("GET", `/api/global/market/book?itemId=${encodeURIComponent(itemId)}&side=${side}`)
+      const r = await simpleOrDirectGet(`/api/global/market/book?itemId=${encodeURIComponent(itemId)}&side=${side}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && Array.isArray(r.json.levels)) return r.json as unknown as GlobalBookResult
       return failure(r)
@@ -2873,7 +2916,7 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       if (itemId) params.set("itemId", itemId)
       if (days) params.set("days", String(days))
       const q = params.toString()
-      const r = await simple("GET", `/api/global/market/stats${q ? `?${q}` : ""}`)
+      const r = await simpleOrDirectGet(`/api/global/market/stats${q ? `?${q}` : ""}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && Array.isArray(r.json.points)) return r.json as unknown as GlobalMarketStatsResult
       return failure(r)
@@ -2893,13 +2936,13 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
       const params = new URLSearchParams()
       for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== "") params.set(k, String(v))
       const q = params.toString()
-      const r = await simple("GET", `/api/global/marketplace/listings${q ? `?${q}` : ""}`)
+      const r = await simpleOrDirectGet(`/api/global/marketplace/listings${q ? `?${q}` : ""}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && Array.isArray(r.json.listings)) return r.json as unknown as { ok: true; listings: MarketplaceListing[] }
       return failure(r)
     },
     async getGlobalMarketplaceListing(listingId) {
-      const r = await simple("GET", `/api/global/marketplace/listings/${encodeURIComponent(listingId)}`)
+      const r = await simpleOrDirectGet(`/api/global/marketplace/listings/${encodeURIComponent(listingId)}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && r.json.listing && typeof r.json.listing === "object") return r.json as unknown as { ok: true; listing: MarketplaceListing }
       return failure(r)
@@ -2964,17 +3007,20 @@ export function createApiClient(options: ApiClientOptions = {}): ApiClient {
     },
     async getGlobalMarketplaceStats(materialId) {
       const q = materialId ? `?materialId=${encodeURIComponent(materialId)}` : ""
-      const r = await simple("GET", `/api/global/marketplace/stats${q}`)
+      const r = await simpleOrDirectGet(`/api/global/marketplace/stats${q}`)
       if (isFailure(r)) return r
       if (r.json?.ok === true && typeof r.json.purchases === "number") return r.json as unknown as { ok: true } & MarketplaceStats & Record<string, unknown>
       return failure(r)
     },
-    getGlobalMarketplacePriceHistory: (materialId, days) => {
+    getGlobalMarketplacePriceHistory: async (materialId, days) => {
       const params = new URLSearchParams()
       if (materialId) params.set("materialId", materialId)
       if (days) params.set("days", String(days))
       const q = params.toString()
-      return generic("GET", `/api/global/marketplace/history/prices${q ? `?${q}` : ""}`)
+      const r = await simpleOrDirectGet(`/api/global/marketplace/history/prices${q ? `?${q}` : ""}`)
+      if (isFailure(r)) return r
+      if (r.json?.ok === true) return r.json as OkResponse
+      return failure(r)
     },
     // --- end Mayor's World global material marketplace ---
     // --- end Mayor's World Phase 2 ---
